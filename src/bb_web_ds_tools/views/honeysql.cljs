@@ -10,21 +10,6 @@
             [bb-web-ds-tools.portal :as portal :refer [portal-frame portal-panel]]
             [bb-web-ds-tools.theme :as t]))
 
-;; Helper
-(defn get-honeysql-state
-  "Retrieves the HoneySQL state from the database.
-
-  Args:
-    db (map): The application database.
-
-  Returns:
-    map: A map containing :input and :output."
-  [db]
-  (let [user-input (get-in db [:user-input :honeysql :default])
-        component-state (::honeysql db)]
-    {:input (:input user-input)
-     :output (:output component-state)}))
-
 ;; Event handlers
 (rf/reg-event-db
  :honeysql/initialize
@@ -42,7 +27,7 @@
 (rf/reg-event-fx
  :honeysql/convert-to-sql
  (fn [{:keys [db]} _]
-   (let [{:keys [input]} (get-honeysql-state db)]
+   (let [input (get-in db [:user-input :honeysql :default :input])]
      (if (empty? input)
        {}
        (let [result (c-honeysql/convert-to-sql input)

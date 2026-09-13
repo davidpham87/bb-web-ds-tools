@@ -14,29 +14,15 @@
             [bb-web-ds-tools.workspaces.persistence :as wp]
             [bb-web-ds-tools.utils.io :as io]))
 
-;; --- Utilities ---
-
-(defn deep-merge
-  "Recursively merges maps.
-
-  Args:
-    maps (rest): Maps to merge.
-
-  Returns:
-    map: The merged map."
-  [& maps]
-  (if (every? map? maps)
-    (apply merge-with deep-merge maps)
-    (last maps)))
-
 ;; --- State Management ---
 
 (rf/reg-event-db
  ::initialize
  (fn [db _]
    (-> db
-       (update-in [:user-input :datasets] #(deep-merge % {:items {}
-                                                          :new-dataset-state {:name "New Dataset" :text "" :format :csv :structure :columnar :override-norm? false}}))
+       (update-in [:user-input :datasets :items] #(or % {}))
+       (update-in [:user-input :datasets :new-dataset-state]
+                  #(merge {:name "New Dataset" :text "" :format :csv :structure :columnar :override-norm? false} %))
        (assoc ::datasets {:active-dataset-id :new}))))
 
 (rf/reg-sub

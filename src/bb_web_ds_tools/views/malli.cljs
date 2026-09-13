@@ -246,34 +246,6 @@
  (fn [root _]
    (:json-schema-result root)))
 
-;; Mobile view state
-(rf/reg-event-db
- :malli/set-mobile-view-mode
- (fn [db [_ mode]]
-   (assoc db ::mobile-view-mode mode)))
-
-(rf/reg-sub
- ::mobile-view-mode
- (fn [db _]
-   (get db ::mobile-view-mode :editor)))
-
-(defn mobile-view-toggle [mode set-mode-fn]
-  [:div {:class "flex flex-row space-x-4 p-2 md:hidden justify-center bg-[#2d2d2d] border-b border-[#3f3f3f]"}
-   [:label {:class "flex items-center space-x-2 cursor-pointer"}
-    [:input {:type "radio"
-             :name "malli-mobile-view-mode"
-             :checked (= mode :editor)
-             :on-change #(set-mode-fn :editor)
-             :class "form-radio text-blue-600"}]
-    [:span "Editor"]]
-   [:label {:class "flex items-center space-x-2 cursor-pointer"}
-    [:input {:type "radio"
-             :name "malli-mobile-view-mode"
-             :checked (= mode :portal)
-             :on-change #(set-mode-fn :portal)
-             :class "form-radio text-blue-600"}]
-    [:span "Portal"]]])
-
 ;; Combined Subscriptions
 
 (rf/reg-sub
