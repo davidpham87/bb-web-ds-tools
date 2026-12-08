@@ -5,11 +5,16 @@
             [bb-web-ds-tools.components.editor :as editor]
             [bb-web-ds-tools.components.navigation :as nav]))
 
-(rf/reg-event-db
+(rf/reg-fx
+ ::alert
+ (fn [msg]
+   (js/alert msg)))
+
+(rf/reg-event-fx
  ::save-code
- (fn [db _]
-   (js/alert (str "Saved code successfully!"))
-   db))
+ (fn [{:keys [db]} _]
+   {:db db
+    :fx [[::alert "Saved code successfully!"]]}))
 
 (defn editor-form
   "Renders the editor form.

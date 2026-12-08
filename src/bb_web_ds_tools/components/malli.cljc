@@ -9,8 +9,7 @@
                :clj [clojure.pprint :as pprint])
             [clojure.edn :as reader]
             #?(:clj [cheshire.core :as json])
-            #?(:cljs [bb-web-ds-tools.components.common :as c])
-            #?(:cljs ["@js-joda/core" :as js-joda])))
+            #?(:cljs [bb-web-ds-tools.components.common :as c])))
 
 ;; Utils
 
@@ -24,20 +23,23 @@
   Returns:
     int: Negative if a < b, positive if a > b, 0 if equal."
   [a b]
-  #?(:cljs (.compareTo ^js a b)
+  #?(:cljs (if (and a (.-compareTo ^js a))
+             (.compareTo ^js a b)
+             (compare a b))
      :clj (compare a b)))
 
 (defn parse-int
-  "Parses a string to an integer. Cross-platform.
+  "Parses a string or number to an integer. Cross-platform.
 
   Args:
-    s (string): The string to parse.
+    s (string|int): The value to parse.
 
   Returns:
     integer: The parsed integer."
   [s]
-  #?(:cljs (js/parseInt s)
-     :clj (Integer/parseInt s)))
+  (if (int? s)
+    s
+    (parse-long (str/trim (str s)))))
 
 (defn read-edn
   "Reads EDN from a string. Cross-platform.
@@ -219,18 +221,37 @@
        node))
    tree))
 
+(defn- min-max-by
+  "Single-pass O(N) [min max] using comparator `cmp` over values matching `pred`."
+  [pred cmp xs]
+  (transduce
+   (filter pred)
+   (completing
+    (fn [acc x]
+      (if (nil? acc)
+        [x x]
+        (let [[lo hi] acc]
+          [(if (neg? (cmp x lo)) x lo)
+           (if (pos? (cmp x hi)) x hi)]))))
+   nil
+   xs))
+
 (defn- refine-enum [node max-values]
-  (let [d (:data node)
-        strings (filter string? d)
-        distinct-vals (distinct strings)
-        unique-count (count distinct-vals)
-        total-count (count d)
-        longest-string-len (reduce max 0 (map count distinct-vals))]
+  (let [{:keys [total seen max-len]}
+        (reduce (fn [{:keys [total seen max-len]} x]
+                  (if (string? x)
+                    {:total   (inc total)
+                     :seen    (conj seen x)
+                     :max-len (max max-len (count x))}
+                    {:total (inc total) :seen seen :max-len max-len}))
+                {:total 0 :seen #{} :max-len 0}
+                (:data node))
+        unique-count (count seen)]
     (if (and (pos? unique-count)
              (<= unique-count max-values)
-             (or (< unique-count (* 0.1 total-count))
-                 (< longest-string-len 60)))
-      (assoc node :schema (into [:enum] (sort distinct-vals)))
+             (or (< unique-count (* 0.1 total))
+                 (< max-len 60)))
+      (assoc node :schema (into [:enum] (sort seen)))
       node)))
 
 (defn- add-min-max [node min-val max-val]
@@ -253,26 +274,23 @@
       (or (= s-type 'string?) (= s-type :string))
       (refine-enum node max-values)
 
-      ;; Min/Max Inference (Numbers)
+      ;; Min/Max Inference (Numbers) - single pass O(N)
       (#{:int :double :number 'int? 'double? 'number?} s-type)
-      (let [nums (filter number? d)]
-        (if (seq nums)
-          (add-min-max node (apply min nums) (apply max nums))
-          node))
+      (if-let [[lo hi] (min-max-by number? compare d)]
+        (add-min-max node lo hi)
+        node)
 
-      ;; Min/Max Inference (Dates)
+      ;; Min/Max Inference (Dates) - single pass O(N)
       (or (= s-type 'inst?) (= s-type :inst))
-      (let [dates (sort (filter inst? d))]
-        (if (seq dates)
-          (add-min-max node (first dates) (last dates))
-          node))
+      (if-let [[lo hi] (min-max-by inst? compare d)]
+        (add-min-max node lo hi)
+        node)
 
-      ;; Min/Max Inference (Time Types)
+      ;; Min/Max Inference (Time Types) - single pass O(N)
       (#{:time/instant :time/local-date :time/local-date-time} s-type)
-      (let [times (sort compare-time (filter #(not (nil? %)) d))]
-        (if (seq times)
-          (add-min-max node (first times) (last times))
-          node))
+      (if-let [[lo hi] (min-max-by some? compare-time d)]
+        (add-min-max node lo hi)
+        node)
 
       :else node)))
 
@@ -335,7 +353,7 @@
   Returns:
     map: {:success true :result string} or error."
   [schema data]
-  (if (and schema data)
+  (if (some? schema)
     (try
       (if (m/validate schema data)
         {:success true :result "✅ Data is valid."}

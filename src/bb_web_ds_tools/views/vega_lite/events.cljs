@@ -4,41 +4,25 @@
    [bb-web-ds-tools.views.vega-lite.common :as common]
    [cljs.pprint :refer [pprint]]
    [clojure.edn :as edn]
+   [clojure.string :as str]
    [malli.provider :as mp]
-   [re-frame.core :as rf]
-   [cljs.core.async :refer [go <! timeout chan put! alts! close!]]
-   [bb-web-ds-tools.events.settings :as settings-events]))
+   [re-frame.core :as rf]))
 
-(defonce config-chan (chan))
-(defonce loop-running? (atom false))
+;; --- Debounce Effect (Isolated Timer Registry; no leaked go-loop or rf/subscribe) ---
 
-;; --- Effects ---
+(defonce ^:private debounce-timers (atom {}))
 
 (rf/reg-fx
- :start-debounce-loop
- (fn [_]
-   (when (compare-and-set! loop-running? false true)
-     (go
-       (loop []
-         (when-let [val (<! config-chan)]
-           (loop [v val]
-             (let [debounce-ms @(rf/subscribe [::settings-events/vega-lite-debounce-ms])
-                   timeout-ch (timeout debounce-ms)
-                   [new-val p] (alts! [config-chan timeout-ch])]
-               (if (= p timeout-ch)
-                 (do
-                   (rf/dispatch [::commit-config])
-                   (recur (<! config-chan)))
-                 (if new-val
-                   (recur new-val)
-                   (recur v)))))))))))
-
-(rf/reg-fx
- :core-async
- (fn [{:keys [op chan val]}]
-   (case op
-     :put! (put! chan val)
-     nil)))
+ ::dispatch-debounce
+ (fn [{:keys [id ms dispatch]}]
+   (when-let [prev (get @debounce-timers id)]
+     (js/clearTimeout prev))
+   (let [timer (js/setTimeout
+                (fn []
+                  (swap! debounce-timers dissoc id)
+                  (rf/dispatch dispatch))
+                (or ms 200))]
+     (swap! debounce-timers assoc id timer))))
 
 ;; --- Events ---
 
@@ -53,8 +37,7 @@
                             {:saved-configs {}
                              :default {:data-input ""
                                        :config-input common/default-config-json
-                                       :config-mode :json
-                                       :active-config-name nil}})
+                                       :config-mode :json}})
 
                   (not component-state-exists?)
                   (assoc common/state-key
@@ -66,12 +49,8 @@
                           :active-right-tab :plot})
 
                   (not (get-in db [:runtime :vega-lite :logs]))
-                  (assoc-in [:runtime :vega-lite :logs] [])
-
-                  (not (get-in db [:runtime :vega-lite :error]))
-                  (assoc-in [:runtime :vega-lite :error] nil))]
-     {:db new-db
-      :start-debounce-loop nil})))
+                  (assoc-in [:runtime :vega-lite :logs] []))]
+     {:db new-db})))
 
 (rf/reg-event-db
  ::set-data-input
@@ -79,10 +58,28 @@
    (assoc-in db [:user-input :vega-lite :default :data-input] val)))
 
 (rf/reg-event-fx
+ ::update-data-input
+ (fn [{:keys [db]} [_ val]]
+   {:db (assoc-in db [:user-input :vega-lite :default :data-input] val)
+    :dispatch [::parse-data]}))
+
+(rf/reg-event-fx
+ ::load-example
+ (fn [{:keys [db]} [_ fmt structure]]
+   {:db (-> db
+            (assoc-in [common/state-key :format] fmt)
+            (assoc-in [common/state-key :structure] structure)
+            (assoc-in [:user-input :vega-lite :default :data-input] (dp/example-data fmt structure)))
+    :dispatch [::parse-data]}))
+
+(rf/reg-event-fx
  ::set-config-input
  (fn [{:keys [db]} [_ val]]
-   {:db (assoc-in db [:user-input :vega-lite :default :config-input] val)
-    :core-async {:op :put! :chan config-chan :val val}}))
+   (let [debounce-ms (get-in db [:settings :vega-lite-debounce-ms] 200)]
+     {:db (assoc-in db [:user-input :vega-lite :default :config-input] val)
+      :fx [[::dispatch-debounce {:id ::commit-config
+                                 :ms debounce-ms
+                                 :dispatch [::commit-config]}]]})))
 
 (rf/reg-event-db
  ::set-config-mode
@@ -113,7 +110,9 @@
 (rf/reg-event-db
  ::set-active-config-name
  (fn [db [_ name]]
-   (assoc-in db [:user-input :vega-lite :default :active-config-name] name)))
+   (if (str/blank? name)
+     (update-in db [:user-input :vega-lite :default] dissoc :active-config-name)
+     (assoc-in db [:user-input :vega-lite :default :active-config-name] name))))
 
 (rf/reg-event-db
  ::set-format
@@ -138,19 +137,23 @@
 (rf/reg-event-db
  ::save-config
  (fn [db [_ name]]
-   (let [root (get-in db [:user-input :vega-lite :default])
-         config (select-keys root [:config-input :config-mode])]
-     (-> db
-         (assoc-in [:user-input :vega-lite :saved-configs name] config)
-         (assoc-in [:user-input :vega-lite :default :active-config-name] name)))))
+   (if (str/blank? name)
+     db
+     (let [root (get-in db [:user-input :vega-lite :default])
+           config (select-keys root [:config-input :config-mode])]
+       (-> db
+           (assoc-in [:user-input :vega-lite :saved-configs name] config)
+           (assoc-in [:user-input :vega-lite :default :active-config-name] name))))))
 
 (rf/reg-event-db
  ::load-config
  (fn [db [_ name]]
-   (let [config (get-in db [:user-input :vega-lite :saved-configs name])]
-     (-> db
-         (update-in [:user-input :vega-lite :default] merge config)
-         (assoc-in [:user-input :vega-lite :default :active-config-name] name)))))
+   (if (str/blank? name)
+     (update-in db [:user-input :vega-lite :default] dissoc :active-config-name)
+     (let [config (get-in db [:user-input :vega-lite :saved-configs name])]
+       (-> db
+           (update-in [:user-input :vega-lite :default] merge config)
+           (assoc-in [:user-input :vega-lite :default :active-config-name] name))))))
 
 (rf/reg-event-db
  ::delete-config
@@ -158,7 +161,7 @@
    (let [active-name (get-in db [:user-input :vega-lite :default :active-config-name])]
      (cond-> db
        true (update-in [:user-input :vega-lite :saved-configs] dissoc name)
-       (= active-name name) (assoc-in [:user-input :vega-lite :default :active-config-name] nil)))))
+       (= active-name name) (update-in [:user-input :vega-lite :default] dissoc :active-config-name)))))
 
 (rf/reg-event-fx
  ::import-dataset
@@ -198,12 +201,10 @@
        (let [parsed (case mode
                       :json (js->clj (js/JSON.parse input) :keywordize-keys true)
                       :edn (edn/read-string input))]
-         ;; Basic Vega-Lite validation
          (cond
            (not (map? parsed))
            {:dispatch [::log-error "Config must be a map/object."]}
 
-           ;; Check for at least one major key
            (not (some #(contains? parsed %) [:mark :layer :concat :hconcat :vconcat :repeat :facet :spec :$schema]))
            {:dispatch [::log-error "Config missing required fields (mark, layer, etc)."]}
 
@@ -224,7 +225,7 @@
 (rf/reg-event-db
  ::validation-success
  (fn [db _]
-   (assoc-in db [:runtime :vega-lite :error] nil)))
+   (update-in db [:runtime :vega-lite] dissoc :error)))
 
 (rf/reg-event-db
  ::format-config

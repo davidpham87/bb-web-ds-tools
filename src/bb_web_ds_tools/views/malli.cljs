@@ -8,6 +8,7 @@
    [bb-web-ds-tools.components.layout.tool-view :refer [tool-view]]
    [bb-web-ds-tools.components.malli :as c-malli]
    [bb-web-ds-tools.components.navigation :as nav]
+   [bb-web-ds-tools.domain.formats :as formats]
    [bb-web-ds-tools.portal :as portal :refer [portal-panel]]
    [bb-web-ds-tools.theme :as t]
    [bb-web-ds-tools.views.datasets :as datasets]
@@ -111,14 +112,16 @@
          output (if (:success result) (:output result) (:error result))]
      {:db (assoc-in db [::malli :generated-data] output)})))
 
+(defn- parse-malli-input [input-fmt text]
+  (if (= input-fmt :edn)
+    (c-malli/detect-and-parse text)
+    (dp/parse-dataset input-fmt (formats/default-structure input-fmt) text)))
+
 (rf/reg-event-fx
  :malli/infer-schema
  (fn [{:keys [db]} _]
    (let [{:keys [inference-input input-fmt max-enum-values]} (get-malli-state db)
-         input-data (case input-fmt
-                      :edn (c-malli/detect-and-parse inference-input)
-                      :json (dp/parse-dataset :json :row-maps inference-input)
-                      (dp/parse-dataset input-fmt :columnar inference-input))
+         input-data (parse-malli-input input-fmt inference-input)
          result (c-malli/infer-schema input-data max-enum-values)
          output (if (:success result) (c-malli/pretty-print-str (:schema result)) (str "Invalid input data for format " (name input-fmt) "."))]
      {:db (assoc-in db [::malli :inferred-schema] output)})))
@@ -139,9 +142,12 @@
    (let [dataset (get-in db [:user-input :datasets :items dataset-id])
          data (:data dataset)]
      (if data
-       (-> db
-           (assoc-in [:user-input :malli :default :inference-input] (c-malli/pretty-print-str data))
-           (assoc-in [::malli :input-format] :edn))
+       (let [clean-data (if (and (sequential? data) (map? (first data)))
+                          (mapv #(dissoc % :_uuid) data)
+                          data)]
+         (-> db
+             (assoc-in [:user-input :malli :default :inference-input] (c-malli/pretty-print-str clean-data))
+             (assoc-in [::malli :input-format] :edn)))
        db))))
 
 (rf/reg-event-fx
@@ -149,12 +155,10 @@
  (fn [{:keys [db]} _]
    (let [{:keys [schema-text inference-input input-fmt]} (get-malli-state db)
          schema-result (c-malli/parse-schema-and-generate schema-text)
-         input-data (case input-fmt
-                      :edn (c-malli/detect-and-parse inference-input)
-                      (dp/parse-dataset input-fmt inference-input))]
+         input-data (parse-malli-input input-fmt inference-input)]
      (if (:success schema-result)
        (let [result (c-malli/validate-data (:schema schema-result) input-data)]
-         {:db (assoc-in db [::malli :validation-result] (:result result))})
+         {:db (assoc-in db [::malli :validation-result] (or (:result result) (:error result)))})
        {:db (assoc-in db [::malli :validation-result] (:error schema-result))}))))
 
 (rf/reg-event-fx

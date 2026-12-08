@@ -1,6 +1,5 @@
 (ns bb-web-ds-tools.workers.sci
   (:require
-   [cljs-bean.core :refer (->clj)]
    [clojure.edn :as edn]
    [clojure.set :as set]
    [clojure.string :as str]
@@ -13,6 +12,9 @@
 (def datasets-sci-var (sci/new-var 'datasets datasets-atom))
 (def ^:dynamic *suppress-sync* false)
 
+(def ^:private transit-writer (t/writer :json))
+(def ^:private transit-reader (t/reader :json))
+
 (defn post-msg
   "Posts a message back to the main thread.
 
@@ -22,21 +24,21 @@
   Returns:
     nil."
   [msg]
-  (let [w (t/writer :json)
-        payload (t/write w (if (seq msg) msg "nil"))]
-    (js/postMessage payload)))
+  (js/postMessage (t/write transit-writer (if (seq msg) msg "nil"))))
 
 (add-watch datasets-atom :sync-main
            (fn [_ _ old-state new-state]
              (when-not *suppress-sync*
-               (let [keys-old (set (keys old-state))
-                     keys-new (set (keys new-state))
-                     added (set/difference keys-new keys-old)
-                     common (set/intersection keys-new keys-old)
-                     changed (filter #(not= (get old-state %) (get new-state %)) common)
-                     patch (select-keys new-state (concat added changed))]
-                 (when (seq patch)
-                   (post-msg {:type :patch-datasets :patch patch}))))))
+               (let [patch   (reduce-kv (fn [acc k v]
+                                          (if (not= (get old-state k ::missing) v)
+                                            (assoc acc k v)
+                                            acc))
+                                        {}
+                                        new-state)
+                     removed (into [] (remove #(contains? new-state %)) (keys old-state))]
+                 (when (or (seq patch) (seq removed))
+                   (post-msg (cond-> {:type :patch-datasets :patch patch}
+                               (seq removed) (assoc :removed removed))))))))
 
 (def sci-ctx
   (sci/init {:namespaces
@@ -72,8 +74,8 @@
     (symbol? val) val
     (uuid? val) val
     (inst? val) val
-    (coll? val) val ;; Maps, Vectors, Sets, Lists (Transit handles these)
-    :else (str val))) ;; Functions, Atoms, Promises, Vars, etc. -> String
+    (coll? val) val
+    :else (str val)))
 
 (defn eval-code
   "Evaluates Clojure code using SCI.
@@ -114,11 +116,10 @@
   (js/self.addEventListener
    "message"
    (fn [e]
-     (let [r (t/reader :json)
-           data (t/read r (.-data e))
+     (let [data (t/read transit-reader (.-data e))
            {:keys [type code datasets]} data]
        (case type
          "eval" (eval-code code)
          "update-datasets" (binding [*suppress-sync* true]
-                             (reset! datasets-atom (->clj datasets)))
+                             (reset! datasets-atom (or datasets {})))
          (js/console.warn "Unknown message type:" type))))))

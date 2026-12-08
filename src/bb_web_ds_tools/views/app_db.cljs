@@ -64,7 +64,7 @@
  ::remove-watch-path
  (fn [db [_ path-str]]
    (let [watched-paths (get-in db [:user-input :app-db :watched-paths] [])
-         new-paths (vec (remove #(= % path-str) watched-paths))
+         new-paths (filterv #(not= % path-str) watched-paths)
          active-path (get-in db [:user-input :app-db :active-path])]
      (-> db
          (assoc-in [:user-input :app-db :watched-paths] new-paths)
@@ -75,12 +75,12 @@
  ::update-watch-path
  (fn [db [_ old-path new-path]]
    (let [paths (get-in db [:user-input :app-db :watched-paths] [])
-         idx (.indexOf paths old-path)
          active-path (get-in db [:user-input :app-db :active-path])]
-     (if (neg? idx)
+     (if-not (some #{old-path} paths)
        db
        (-> db
-           (assoc-in [:user-input :app-db :watched-paths] (assoc paths idx new-path))
+           (assoc-in [:user-input :app-db :watched-paths]
+                     (mapv #(if (= % old-path) new-path %) paths))
            (cond-> (= active-path old-path)
              (assoc-in [:user-input :app-db :active-path] new-path)))))))
 

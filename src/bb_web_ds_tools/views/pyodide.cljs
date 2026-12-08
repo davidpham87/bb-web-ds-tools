@@ -53,19 +53,17 @@ chart.to_html()")
       plot-code])))
 
 (def setup-code
-  "Code run at start of pyodide"
-  (str "import pyodide_js\nawait pyodide_js.loadPackage('micropip')"
-       "\n"
-       initial-code))
+  "Code run at start of pyodide (micropip is already loaded before :ready)."
+  initial-code)
 
 (rf/reg-event-fx
  ::handle-dataset-update
- (fn [{:keys [db]} [_ {:keys [key value]}]]
-   {:fx [[:dispatch [::datasets/add-dataset {:name key :data value}]]]}))
+ (fn [_ [_ {:keys [key value]}]]
+   {:fx [[:dispatch [::datasets/add-dataset {:id key :name key :data value}]]]}))
 
 (rf/reg-event-fx
  ::handle-dataset-delete
- (fn [{:keys [db]} [_ {:keys [key]}]]
+ (fn [_ [_ {:keys [key]}]]
    {:fx [[:dispatch [::datasets/delete-dataset key]]]}))
 
 (defn on-worker-message
@@ -91,14 +89,16 @@ chart.to_html()")
 (rf/reg-event-fx
  ::initialize
  (fn [{:keys [db]} _]
-   (let [exists? (get-in db [:user-input :pyodide :default ::code])
-         ready? (get-in db [:pyodide ::ready?])]
+   (let [exists?  (get-in db [:user-input :pyodide :default ::code])
+         ready?   (get-in db [:pyodide ::ready?])
+         loading? (get-in db [:pyodide ::loading?])
+         should-load? (and (not ready?) (not loading?))]
      {:db (-> db
-              (cond->
-               (not exists?)
+              (cond-> (not exists?)
                 (assoc-in [:user-input :pyodide :default ::code] initial-code))
-              (assoc-in [:pyodide ::loading?] (not ready?)))
-      :fx [(when-not ready? [::load-runtime])]})))
+              (cond-> should-load?
+                (assoc-in [:pyodide ::loading?] true)))
+      :fx [(when should-load? [::load-runtime])]})))
 
 (rf/reg-sub
  ::user-input-root

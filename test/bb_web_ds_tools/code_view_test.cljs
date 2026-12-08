@@ -24,8 +24,8 @@
          _ (.appendChild js/document.body root)
          _ (.appendChild root top-bar)]
 
-      ;; Simulate Top Bar mounting and setting ref
-     (rf/dispatch [::nav/set-top-bar-ref top-bar])
+      ;; Simulate Top Bar mounting and setting localized portal ref
+     (nav/set-top-bar-ref! top-bar)
 
      (mount-component [code/panel] root)
      (r/flush)
@@ -35,14 +35,9 @@
            root-text (.-innerText root)]
 
        (println "Top Bar Text:" top-bar-text)
-        ;; We expect "Clojure", "Python", "R", "Editor" tabs
-        ;; BEFORE FIX: These should be MISSING from top-bar-text
-        ;; AFTER FIX: These should be PRESENT in top-bar-text
-
-        ;; Assert failure to confirm bug (optional, but good practice)
-        ;; Note: In a 'reproduce' test, we usually assert the expected correct behavior and watch it fail.
        (is (re-find #"Clojure" top-bar-text) "Tab 'Clojure' should be in top bar")
        (is (re-find #"Python" top-bar-text) "Tab 'Python' should be in top bar"))
 
      (rdom/unmount-component-at-node root)
+     (nav/set-top-bar-ref! nil)
      (.remove root))))

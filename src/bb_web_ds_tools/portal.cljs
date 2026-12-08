@@ -8,7 +8,6 @@
 (rf/reg-fx
  :portal/open
  (fn [{:keys [iframe-parent-id theme]}]
-   (tap> iframe-parent-id)
    (let [options (cond-> {:theme (or (keyword "portal.colors" (name theme)) :portal.colors/zenburn)}
                    iframe-parent-id
                    (assoc :launcher :iframe

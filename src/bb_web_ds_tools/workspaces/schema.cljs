@@ -2,7 +2,7 @@
 
 (def schema
   {:workspace/id          {:db/unique :db.unique/identity}
-   :workspace/name        {:db/unique :db.unique/identity} ;; Workspace names should be unique for simplicity
+   :workspace/name        {}
    :workspace/created-at  {}
    :workspace/updated-at  {}
 
