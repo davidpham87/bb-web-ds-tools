@@ -96,11 +96,19 @@
 (defn parent-path
   "Returns the parent directory path of canonical `path`, or nil for root `/`."
   [path]
-  (let [segs (split-path path)]
-    (cond
-      (empty? segs) nil
-      (= 1 (count segs)) "/"
-      :else (str "/" (str/join "/" (pop segs))))))
+  (if (and (string? path)
+           (not= "/" path)
+           (str/starts-with? path "/")
+           (not (str/ends-with? path "/")))
+    (let [idx (str/last-index-of path "/")]
+      (if (and idx (pos? idx))
+        (subs path 0 idx)
+        "/"))
+    (let [segs (split-path path)]
+      (cond
+        (empty? segs) nil
+        (= 1 (count segs)) "/"
+        :else (str "/" (str/join "/" (pop segs)))))))
 
 (defn file-name
   "Returns the base name of canonical `path`, or `\"\"` for root `/`."
@@ -641,15 +649,31 @@
 ;; Pure Derived Views: Tree, Search, Stats, Export/Import
 ;; ---------------------------------------------------------------------------
 
-(defn- build-tree-node [files dir-path]
+(defn- index-children-by-parent
+  "Groups non-root VFS entries into `{parent-dir-path [entry ...]}` in O(F)."
+  [files]
+  (reduce-kv
+   (fn [acc path entry]
+     (if (= "/" path)
+       acc
+       (if-let [p (parent-path path)]
+         (let [cur (get acc p)]
+           (assoc acc p (if cur (conj cur entry) [entry])))
+         acc)))
+   {}
+   files))
+
+(defn- tree-child-sort-key [e]
+  [(if (= :dir (:file/kind e)) 0 1)
+   (str/lower-case (:file/name e))])
+
+(defn- build-tree-node [files children-by-parent dir-path]
   (let [entry    (get files dir-path)
-        children (->> (vals files)
-                      (filter #(direct-child? dir-path (:file/path %)))
-                      (sort-by (fn [e] [(if (= :dir (:file/kind e)) 0 1)
-                                        (str/lower-case (:file/name e))]))
+        children (->> (get children-by-parent dir-path)
+                      (sort-by tree-child-sort-key)
                       (mapv (fn [child]
                               (if (= :dir (:file/kind child))
-                                (build-tree-node files (:file/path child))
+                                (build-tree-node files children-by-parent (:file/path child))
                                 child))))]
     (assoc entry :node/children children)))
 
@@ -659,7 +683,7 @@
   ([vfs ws-id]
    (let [files (workspace-files vfs ws-id)]
      (when (contains? files "/")
-       (build-tree-node files "/")))))
+       (build-tree-node files (index-children-by-parent files) "/")))))
 
 (defn search-files
   "Searches files (not directories) in `ws-id` (or active workspace) by case-insensitive

@@ -357,6 +357,23 @@ Line 3: 123-456-7890")
   (comp (map #(dissoc % :_uuid))
         (map sanitize-row)))
 
+(def ^:private edn-pprint-max-items 200)
+
+(defn- small-for-pprint?
+  "Returns true when `x` is small enough to pretty-print without stalling the UI thread."
+  [x]
+  (cond
+    (map? x)
+    (and (<= (count x) 50)
+         (every? #(or (not (counted? %))
+                      (<= (count %) edn-pprint-max-items))
+                 (vals x)))
+
+    (counted? x)
+    (<= (count x) edn-pprint-max-items)
+
+    :else false))
+
 (defn convert-data
   "Converts the dataset to the specified format and structure.
 
@@ -391,7 +408,9 @@ Line 3: 123-456-7890")
                             clean-data)]
       (case format
         :json (stringify-json structured-data)
-        :edn  (with-out-str (pprint/pprint structured-data))
+        :edn  (if (small-for-pprint? structured-data)
+                (with-out-str (pprint/pprint structured-data))
+                (pr-str structured-data))
         :yaml (stringify-yaml structured-data)))
 
     "Unsupported format"))

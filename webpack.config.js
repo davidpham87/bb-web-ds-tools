@@ -7,6 +7,7 @@ const commonConfig = {
   resolve: {
     alias: {
       "process/browser": require.resolve("process/browser"),
+      "@bokuweb/zstd-wasm": path.resolve(__dirname, "node_modules/@bokuweb/zstd-wasm/dist/web/index.web.js"),
     },
     fallback: {
       "process": require.resolve("process/browser"),
@@ -45,7 +46,8 @@ const commonConfig = {
     (warning) =>
       warning.module &&
       warning.module.resource &&
-      warning.module.resource.includes("sqlite3.mjs") &&
+      (warning.module.resource.includes("sqlite3.mjs") ||
+       warning.module.resource.includes("duckdb")) &&
       warning.message.includes("Critical dependency"),
   ],
   module: {

@@ -7,6 +7,7 @@
    [bb-web-ds-tools.events.theme :as theme-events]
    [bb-web-ds-tools.portal :as portal]
    [bb-web-ds-tools.theme :as t]
+   [bb-web-ds-tools.utils.compression :as compression]
    [bb-web-ds-tools.utils.share :as share]
    [bb-web-ds-tools.vfs.state :as vfs-state]
    [bb-web-ds-tools.views.app-db :as app-db]
@@ -256,6 +257,8 @@
   (rf/dispatch [::vfs-state/initialize])
   (rf/dispatch [::theme-events/set-theme :zenburn])
   (rf/dispatch [::settings-events/initialize])
+  (-> (compression/init!)
+      (.catch (fn [e] (js/console.warn "Zstd-WASM init failed, using lz-string fallback:" e))))
   (init-routes!)
   (when-let [root (ensure-root!)]
     (rdomc/render root [app])))

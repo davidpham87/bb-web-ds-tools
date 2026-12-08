@@ -210,8 +210,90 @@ Two severe bottlenecks measured in Suites 2 and 5 are pure-CLJS implementation c
 
 ---
 
-## 6. Verification Log
+## 6. Post-Optimization & Tier-1 WASM Verification (Before vs. After)
 
+All three pure-CLJS performance bottlenecks and both Tier-1 WASM integrations recommended in Sections 4–5 have now been implemented in production code and verified end-to-end on the updated release benchmark bundle (`shadow-cljs release bench`, `node target/bench.js`, Suites 1–7, timestamp `2026-12-08T12:42:13.965Z`, total wall time **`104.44 s`**, DCE sink checksum `22763775734` — down from **`240.51 s`** for Suites 1–6 alone).
+
+### Live Production Integrations
+- **Zstd-WASM (`@bokuweb/zstd-wasm` v0.0.28)**:
+  - [`src/bb_web_ds_tools/utils/compression.cljs`](../../src/bb_web_ds_tools/utils/compression.cljs): Idempotent `init!` (0-arg in Node, `js/libs/zstd.wasm` in browser), `z1:` Base64URL-encoded Zstd framing (level 3) with chunked encoding, and seamless synchronous fallback to `lz-string` before WASM readiness or on legacy URLs.
+  - [`src/bb_web_ds_tools/utils/share.cljs`](../../src/bb_web_ds_tools/utils/share.cljs): `encode-state` and `decode-state` delegate to `compression/compress-uri` / `compression/decompress-uri` while preserving backward compatibility for legacy `lz-string` URLs.
+  - [`src/bb_web_ds_tools/vfs/persistence.cljs`](../../src/bb_web_ds_tools/vfs/persistence.cljs): Compresses persisted VFS Transit JSON snapshots exceeding `4096` chars via `z1:` Zstd-WASM.
+  - [`src/bb_web_ds_tools/core.cljs`](../../src/bb_web_ds_tools/core.cljs): Triggers non-blocking `(compression/init!)` during app initialization.
+- **DuckDB-WASM (`@duckdb/duckdb-wasm` v1.30.0)**:
+  - [`src/bb_web_ds_tools/runtime/duckdb.cljs`](../../src/bb_web_ds_tools/runtime/duckdb.cljs): Worker lifecycle (`init!`, `terminate!`), `register-csv!`, `register-json!`, `register-rows!`, `query!`, `query-page!`, `summarize-table!`, `sync-datasets!`, and `:advanced`-safe Arrow Proxy (`StructRow`/`MapRow`) -> CLJS conversion.
+  - [`src/bb_web_ds_tools/views/datasets.cljs`](../../src/bb_web_ds_tools/views/datasets.cljs): `"SQL (WASM)"` mode (`duckdb-sql-view`) enabling streaming local CSV ingest directly into DuckDB-WASM without storing full row maps in `app-db`, `SUMMARIZE (WASM)`, Monaco SQL execution, Portal export, and saving query outputs as datasets.
+  - [`src/bb_web_ds_tools/views/honeysql.cljs`](../../src/bb_web_ds_tools/views/honeysql.cljs): `"Run on DuckDB-WASM"` compiles HoneySQL, syncs active datasets into DuckDB-WASM, and renders tabular SQL results with elapsed timing.
+
+---
+
+### A. Pure-CLJS Optimizations (Before vs. After)
+
+| Optimization & Operation | Scale | Before Median (ms) | After Median (ms) | Speedup | Before -> After Throughput / Footprint |
+|---|---|---:|---:|---:|---|
+| **`convert-data -> EDN`** (`pprint` -> `pr-str` >200 items, [`dataset_processing.cljs`](../../src/bb_web_ds_tools/utils/dataset_processing.cljs#L360-L413)) | 1k rows (`144` -> `130 KB`) | 1,069.509 | **12.807** | **83.5×** | `935.0/s` (`0.13 MB/s`) -> **`78.1k/s`** (`9.94 MB/s`); `-9.7%` bytes |
+| `round-trip EDN (ser+parse)` | 1k rows (`144` -> `130 KB`) | 1,074.948 | **53.932** | **19.9×** | `930.3/s` -> **`18.5k/s`** (`2.36 MB/s`) |
+| **`convert-data -> EDN`** | 10k rows (`1,469` -> `1,322 KB`) | 10,149.640 | **178.099** | **57.0×** | `985.3/s` (`0.14 MB/s`) -> **`56.1k/s`** (`7.25 MB/s`); `-10.0%` bytes |
+| `round-trip EDN (ser+parse)` | 10k rows (`1,469` -> `1,322 KB`) | 10,683.072 | **576.147** | **18.5×** | `936.1/s` -> **`17.4k/s`** (`2.24 MB/s`) |
+| **`vfs/tree`** ($O(D \times F)$ scan -> $O(F)$ `index-children-by-parent` + $O(1)$ `parent-path`, [`vfs/core.cljc`](../../src/bb_web_ds_tools/vfs/core.cljc#L652-L686)) | 50 files (`5` dirs, `38 KB`) | 3.155 | **0.411** | **7.7×** | `15.8k/s` -> **`121.8k/s`**; heap `2,944.2` -> **`121.6 KB`** (`-95.9%`) |
+| **`vfs/tree`** | 500 files (`25` dirs, `384 KB`) | 83.121 | **2.354** | **35.3×** | `6.0k/s` -> **`212.4k/s`** |
+| **`vfs/tree`** | 2,000 files (`80` dirs, `1,539 KB`) | 999.511 | **11.836** | **84.4×** | `2.0k/s` -> **`169.0k/s`** (now `<16.6 ms` frame budget) |
+| **`malli/infer-schema`** (500-row stride sampling + eager `annotate-schema` + `refine-enum` early-exit, [`malli.cljc`](../../src/bb_web_ds_tools/components/malli.cljc#L149-L374)) | 1k rows (8 cols) | 278.643 | **133.065** | **2.1×** | `3.6k/s` -> **`7.5k/s`** (un-sampled `mp/provide`: `245.068 ms`) |
+| **`malli/infer-schema`** | 5k rows (8 cols) | 1,413.125 | **139.794** | **10.1×** | `3.5k/s` -> **`35.8k/s`** (un-sampled `mp/provide`: `1,302.100 ms`) |
+| **`malli/infer-schema`** | 20k rows (8 cols) | 5,701.241 | **198.679** | **28.7×** | `3.5k/s` (`+40.0 MB` heap) -> **`100.7k/s`** (`+3.0 MB` heap, `-92.4%`) |
+
+---
+
+### B. Tier-1 WASM #1: Zstd-WASM vs. `lz-string` (Suite 3 Side-by-Side)
+
+Zstd-WASM initialization (`compression/init!`): **`10.23 ms`** (one-time async startup).
+
+| Workload & Payload | Legacy `lz-string` Median (ms) | Zstd-WASM Median (ms) | Speedup | `lz-string` Throughput (MB/s) | Zstd-WASM Throughput (MB/s) | URI Size (`lz` -> `z1:` Zstd) | URI Size Change |
+|---|---:|---:|---:|---:|---:|---|---:|
+| **Compress** ~10 KB JSON (`10,843 B`) | 2.851 | **0.286** | **10.0×** | 3.63 | **36.19** | `3,839 B` (`35.4%`) -> **`2,105 B`** (`19.4%`) | **-45.2%** |
+| **Decompress** ~10 KB JSON (`10,843 B`) | 0.920 | **0.098** | **9.4×** | 11.24 | **106.03** | `3,839 B` -> **`2,105 B`** | **-45.2%** |
+| **Compress** ~10 KB EDN (`10,893 B`) | 2.624 | **0.123** | **21.3×** | 3.96 | **84.61** | `3,873 B` (`35.6%`) -> **`2,130 B`** (`19.6%`) | **-45.0%** |
+| **Decompress** ~10 KB EDN (`10,893 B`) | 0.846 | **0.064** | **13.2×** | 12.27 | **161.10** | `3,873 B` -> **`2,130 B`** | **-45.0%** |
+| **Compress** ~50 KB JSON (`51,483 B`) | 12.351 | **0.427** | **28.9×** | 3.98 | **114.86** | `13,185 B` (`25.6%`) -> **`8,658 B`** (`16.8%`) | **-34.3%** |
+| **Decompress** ~50 KB JSON (`51,483 B`) | 2.679 | **0.246** | **10.9×** | 18.33 | **199.85** | `13,185 B` -> **`8,658 B`** | **-34.3%** |
+| **Compress** ~50 KB EDN (`51,504 B`) | 13.839 | **0.411** | **33.7×** | 3.55 | **119.48** | `13,317 B` (`25.9%`) -> **`8,826 B`** (`17.1%`) | **-33.7%** |
+| **Decompress** ~50 KB EDN (`51,504 B`) | 2.687 | **0.234** | **11.5×** | 18.28 | **209.50** | `13,317 B` -> **`8,826 B`** | **-33.7%** |
+| **Compress** ~250 KB JSON (`259,923 B`) | 69.859 | **2.027** | **34.5×** *(35.5× vs Sec. 2)* | 3.55 | **122.31** | `53,733 B` (`20.7%`) -> **`44,607 B`** (`17.2%`) | **-17.0%** |
+| **Decompress** ~250 KB JSON (`259,923 B`) | 12.018 | **1.119** | **10.7×** *(11.6× vs Sec. 2)* | 20.63 | **221.47** | `53,733 B` -> **`44,607 B`** | **-17.0%** |
+| **Compress** ~250 KB EDN (`260,188 B`) | 70.984 | **2.021** | **35.1×** *(43.0× vs Sec. 2)* | 3.50 | **122.81** | `54,018 B` (`20.8%`) -> **`45,107 B`** (`17.3%`) | **-16.5%** |
+| **Decompress** ~250 KB EDN (`260,188 B`) | 11.850 | **1.083** | **10.9×** *(11.1× vs Sec. 2)* | 20.94 | **229.03** | `54,018 B` -> **`45,107 B`** | **-16.5%** |
+| **`share/encode-state`** (~10 KB Transit, 65 rows) | 2.442 | **0.522** | **4.7×** *(5.0× vs Sec. 2)* | 3.32 | **15.55** | `2,895 B` -> **`1,867 B`** (`1.8 KB URI`) | **-35.5%** |
+| **`share/decode-state`** (~10 KB Transit, 65 rows) | 0.968 | **0.249** | **3.9×** *(5.4× vs Sec. 2)* | 8.39 | **32.61** | `2,895 B` -> **`1,867 B`** (`1.8 KB URI`) | **-35.5%** |
+
+*Key Result*: At ~250 KB, compression drops from **`69.9–86.9 ms`** (**4.2×–5.2× over** a 16.6 ms 60 fps frame budget, `+13.2 MB` heap) down to **`2.02 ms`** (`+113–115 KB` heap, **-99.1% heap delta**), while shrinking URI payloads by **16.5%–45.2%**.
+
+---
+
+### C. Tier-1 WASM #2: DuckDB-WASM (Worker) vs. CLJS/JS Baselines (Suite 7)
+
+DuckDB-WASM worker initialization (`duckdb/selectBundle` -> `worker_threads.Worker` -> `duckdb-node-eh.worker.cjs` + `duckdb-eh.wasm`): **`1,649.97 ms`** (one-time background worker startup).
+
+| Workload & Operation | Scale | Baseline (CLJS / JS) | DuckDB-WASM (Worker) | Comparison / Impact |
+|---|---|---|---|---|
+| **50k CSV Ingest** (`duckdb/register-csv!`) | 50k rows × 8 cols (`3,038 KB` / `3,111,570 B`) | `dp/parse-dataset`: **616.258 ms** *(Sec. 2)* / **671.313 ms** *(current)* (`+79.1–81.1 MB` heap); `dp` + `ds/transform -> :columnar`: **889.6–922.2 ms**; `Papa.parse` (JS): **260.6–265.7 ms** | **163.782 ms** (`min 161.890`, `p95 166.092`, **`305.3k rows/s`**, `18.12 MB/s`, **`+139.9 KB`** heap) | **3.8×–4.1× faster** than `dp/parse-dataset`, **5.4×–5.6× faster** than parse + columnar transpose, **1.6× faster** than raw `Papa.parse`, and **99.8% less JS heap allocation** |
+| **Filtered + Sorted Page Query** (`duckdb/query!` `WHERE "score" > 50.0 ORDER BY "revenue" DESC LIMIT 25`) | 50k rows -> 25 rows | N/A in-memory without full-table CLJS `filter`/`sort` over 50k maps | **15.694 ms** (`min 10.213`, `p95 24.849`, **`63.7 ops/s`**, `+175.4 KB` heap) | Sub-frame (`<16.6 ms`) interactive filtering & sorting over worker-resident columnar data |
+| **Paginated UI Query** (`duckdb/query-page!` `COUNT(*)` + `ILIKE '%North%' ORDER BY "revenue" DESC LIMIT 25`) | 50k rows -> 25 rows (`12,500` matching) | Requires main-thread full scan + count | **18.310 ms** (`min 16.193`, `p95 22.263`, **`54.6 ops/s`**, `+211.4 KB` heap) | Two sequential SQL round-trips (`COUNT` + `LIMIT 25` slice) off the UI main thread |
+| **Full-Table Summary** (`duckdb/summarize-table!`) | 50k rows × 8 cols (`3,038 KB`) | No single-pass 8-column statistical profiler | **95.064 ms** (`min 90.447`, `p95 108.115`, **`526.0k rows/s`**, `31.21 MB/s`, `+185.8 KB` heap) | Exact `count`/`min`/`max`/`approx_unique`/`avg`/`std`/`q25`/`q50`/`q75`/`null%` across all 8 columns |
+| **250k Float Aggregate** (`duckdb/query!` `SUM/AVG/MIN/MAX`) | 250k floats (`1,953 KB` f64) | `cljs-vec reduce (map acc)`: **59.975 ms** *(Sec. 2)* / **58.630 ms** *(current)*; `cljs-vec 4-pass`: **23.581 ms** *(Sec. 2)* / **19.036 ms** *(current)*; `js/Float64Array`: **0.879–0.972 ms** | **8.170 ms** (`min 7.838`, `p95 8.592`, **`30.60M/s`**, `233.45 MB/s`, `+44.7 KB` heap) | **7.2×–7.3× faster** than CLJS persistent-map `reduce`, **2.3×–2.9× faster** than 4-pass CLJS `reduce` (including worker IPC + Arrow decode); `Float64Array` remains `~9.3×` faster when data is already a local typed array |
+
+*Post-Verification Engineering Note*: Running Suite 7 against real `@duckdb/duckdb-wasm` in Closure `:advanced` mode also caught and resolved a production bug in `runtime/duckdb.cljs` where `goog.object/get` (`key in obj`) returned `undefined` on Apache Arrow v17 `StructRow` / `MapRow` `Proxy` objects (`"toJSON" in row === false`), replacing those lookups with `unchecked-get` (`obj["toJSON"]`).
+
+---
+
+## 7. Verification Log
+
+### Baseline Verification (Pre-Optimization)
 - **Release Benchmark Build**: `PATH="$HOME/.local/bin:$PATH" npx shadow-cljs release bench` -> exit `0` (`201` files, `0` warnings, output `target/bench.js` = `1,237,863` B).
 - **Benchmark Run**: `node target/bench.js` -> exit `0` (`240.51 s`, all assertion checks passed).
 - **Unit Test Suite Isolation (`npm test`)**: `PATH="$HOME/.local/bin:$PATH" npm test` -> exit `0`, Karma ChromeHeadless **Executed 82 of 82 SUCCESS** (`26.17 secs`), confirming `test/bb_web_ds_tools/bench/frontend_bench.cljs` is excluded from `:test` (`:ns-regexp "bb-web-ds-tools.*-test$"`).
+
+### Post-Optimization & Tier-1 WASM Verification
+- **Release Benchmark Build**: `PATH="$HOME/.local/bin:$PATH" npx shadow-cljs release bench` -> exit `0` (`207` files, `0` warnings, output `target/bench.js` = `1,258,991` B).
+- **Benchmark Run (Suites 1–7)**: `node target/bench.js` -> exit `0` (`104.44 s`, sink checksum `22763775734`, all Zstd-WASM, DuckDB-WASM Worker, and CLJS assertions passed).
+- **Unit & Integration Test Suite (`npm test`)**: `PATH="$HOME/.local/bin:$PATH" npm test` -> exit `0`, Karma ChromeHeadless **Executed 102 of 102 SUCCESS** (`18.886 secs`), confirming all Zstd-WASM, DuckDB-WASM, pure-CLJS perf regression, and existing UI tests pass and `frontend_bench.cljs` produces `0` matches in `target/test/` (`:ns-regexp "bb-web-ds-tools.*-test$"`).
+

@@ -13,7 +13,10 @@
             [bb-web-ds-tools.theme :as t]
             [bb-web-ds-tools.utils.dataset-processing :as dp]
             [bb-web-ds-tools.workspaces.persistence :as wp]
-            [bb-web-ds-tools.utils.io :as io]))
+            [bb-web-ds-tools.utils.io :as io]
+            [bb-web-ds-tools.runtime.duckdb :as duckdb]
+            [goog.object :as gobj]
+            ["monaco-editor/esm/vs/basic-languages/sql/sql.contribution.js"]))
 
 ;; --- Utilities ---
 
@@ -85,6 +88,15 @@
 
 ;; --- State Management ---
 
+(def ^:private default-duckdb-state
+  {:status :idle
+   :table-name nil
+   :sql ""
+   :result nil
+   :error nil
+   :loading? false
+   :tables {}})
+
 (rf/reg-event-fx
  ::initialize
  (fn [{:keys [db]} _]
@@ -97,7 +109,8 @@
                             (assoc-in [:user-input :datasets]
                                       (deep-merge {:items {} :new-dataset-state default-new-ds}
                                                   (or existing-ds {})))
-                            (assoc ::datasets (merge {:active-dataset-id :new} (or existing-comp {}))))]
+                            (assoc ::datasets (-> (merge {:active-dataset-id :new} (or existing-comp {}))
+                                                  (update :duckdb #(merge default-duckdb-state %)))))]
      (cond-> {:db new-db}
        (and (nil? vega-list) (not loading-list?) (exists? js/fetch))
        (assoc :dispatch [::fetch-vega-datasets])))))
@@ -340,6 +353,277 @@
              (assoc-in [:user-input :datasets :new-dataset-state :format] fmt)
              (assoc-in [:user-input :datasets :new-dataset-state :structure] (formats/default-structure fmt))
              (assoc-in [::datasets :loading-vega-dataset?] false)))))))
+
+;; --- DuckDB-WASM Integration ---
+
+(defn- js-error-message [err]
+  (cond
+    (string? err) err
+    (and (object? err) (gobj/get err "message")) (gobj/get err "message")
+    :else (str err)))
+
+(rf/reg-fx
+ ::duckdb-init-fx
+ (fn [{:keys [on-success on-failure]}]
+   (-> (duckdb/init!)
+       (.then (fn [_]
+                (rf/dispatch (conj on-success {:status :ready
+                                               :tables (duckdb/registered-tables)}))))
+       (.catch (fn [err]
+                 (rf/dispatch (conj on-failure (js-error-message err))))))))
+
+(rf/reg-fx
+ ::duckdb-sync-fx
+ (fn [{:keys [table-name rows sql preview-sql on-success on-failure]}]
+   (-> (duckdb/register-rows! table-name rows)
+       (.then (fn [_]
+                (if preview-sql
+                  (-> (duckdb/query! preview-sql)
+                      (.then (fn [res]
+                               {:status :ready
+                                :table-name table-name
+                                :tables (duckdb/registered-tables)
+                                :sql sql
+                                :result res})))
+                  {:status :ready
+                   :table-name table-name
+                   :tables (duckdb/registered-tables)
+                   :sql sql})))
+       (.then (fn [payload]
+                (rf/dispatch (conj on-success payload))))
+       (.catch (fn [err]
+                 (rf/dispatch (conj on-failure (js-error-message err))))))))
+
+(rf/reg-fx
+ ::duckdb-query-fx
+ (fn [{:keys [sql auto-sync table-name summarize-table on-success on-failure]}]
+   (-> (if auto-sync
+         (duckdb/register-rows! (:table-name auto-sync) (:rows auto-sync))
+         (duckdb/init!))
+       (.then (fn [_]
+                (if summarize-table
+                  (duckdb/summarize-table! summarize-table)
+                  (duckdb/query! sql))))
+       (.then (fn [res]
+                (rf/dispatch (conj on-success
+                                   (cond-> {:status :ready
+                                            :result res
+                                            :tables (duckdb/registered-tables)}
+                                     table-name (assoc :table-name table-name))))))
+       (.catch (fn [err]
+                 (rf/dispatch (conj on-failure (js-error-message err))))))))
+
+(rf/reg-fx
+ ::duckdb-import-csv-fx
+ (fn [{:keys [file-or-text table-name preview-sql on-success on-failure]}]
+   (-> (if (map? file-or-text)
+         (js/Promise.resolve (or (:csv-text file-or-text) ""))
+         (js-invoke file-or-text "text"))
+       (.then (fn [csv-text]
+                (duckdb/register-csv! table-name csv-text)))
+       (.then (fn [_]
+                (duckdb/query! preview-sql)))
+       (.then (fn [res]
+                (rf/dispatch (conj on-success {:status :ready
+                                               :table-name table-name
+                                               :tables (duckdb/registered-tables)
+                                               :sql preview-sql
+                                               :result res}))))
+       (.catch (fn [err]
+                 (rf/dispatch (conj on-failure (js-error-message err))))))))
+
+(rf/reg-sub
+ ::duckdb-state
+ :<- [::component-root]
+ (fn [root]
+   (merge default-duckdb-state (:duckdb root))))
+
+(rf/reg-event-db
+ ::duckdb-set-sql
+ (fn [db [_ sql]]
+   (assoc-in db [::datasets :duckdb :sql] sql)))
+
+(rf/reg-event-db
+ ::duckdb-result
+ (fn [db [_ payload]]
+   (let [has-result-key? (and (map? payload) (contains? payload :result))
+         res             (if has-result-key? (:result payload) payload)
+         table-name      (when (map? payload) (:table-name payload))
+         tables          (when (map? payload) (:tables payload))
+         sql             (when (map? payload) (:sql payload))
+         status          (or (when (map? payload) (:status payload)) :ready)]
+     (update-in db [::datasets :duckdb]
+                (fn [st]
+                  (cond-> (assoc (merge default-duckdb-state st)
+                                 :status status
+                                 :loading? false
+                                 :error nil)
+                    (some? res)        (assoc :result res)
+                    (some? table-name) (assoc :table-name table-name)
+                    (some? tables)     (assoc :tables tables)
+                    (some? sql)        (assoc :sql sql)))))))
+
+(rf/reg-event-db
+ ::duckdb-error
+ (fn [db [_ err]]
+   (let [msg (if (map? err)
+               (or (:error err) (str err))
+               (js-error-message err))]
+     (update-in db [::datasets :duckdb]
+                (fn [st]
+                  (let [st' (merge default-duckdb-state st)]
+                    (assoc st'
+                           :status (if (= (:status st') :ready) :ready :error)
+                           :loading? false
+                           :error msg)))))))
+
+(rf/reg-event-fx
+ ::duckdb-init
+ (fn [{:keys [db]} _]
+   {:db (update-in db [::datasets :duckdb]
+                   #(assoc (merge default-duckdb-state %)
+                           :status :initializing
+                           :loading? true
+                           :error nil))
+    :fx [[::duckdb-init-fx {:on-success [::duckdb-result]
+                            :on-failure [::duckdb-error]}]]}))
+
+(rf/reg-event-fx
+ ::duckdb-sync-active
+ (fn [{:keys [db]} _]
+   (let [active-id   (get-in db [::datasets :active-dataset-id])
+         active-ds   (get-in db [:user-input :datasets :items active-id])
+         rows        (:data active-ds)]
+     (if (or (nil? active-ds) (empty? rows))
+       {:db (update-in db [::datasets :duckdb]
+                       #(assoc (merge default-duckdb-state %)
+                               :loading? false
+                               :error "No active dataset rows to sync to DuckDB."))}
+       (let [safe-name   (duckdb/sanitize-table-name (:name active-ds))
+             current-sql (get-in db [::datasets :duckdb :sql])
+             blank-sql?  (str/blank? current-sql)
+             preview-sql (str "SELECT * FROM " (duckdb/quote-ident safe-name) " LIMIT 25")
+             next-sql    (if blank-sql? preview-sql current-sql)]
+         {:db (update-in db [::datasets :duckdb]
+                         #(assoc (merge default-duckdb-state %)
+                                 :loading? true
+                                 :error nil
+                                 :table-name safe-name
+                                 :sql next-sql))
+          :fx [[::duckdb-sync-fx {:table-name safe-name
+                                  :rows rows
+                                  :sql next-sql
+                                  :preview-sql (when blank-sql? preview-sql)
+                                  :on-success [::duckdb-result]
+                                  :on-failure [::duckdb-error]}]]})))))
+
+(rf/reg-event-fx
+ ::duckdb-run-query
+ (fn [{:keys [db]} [_ sql-override]]
+   (let [duck-state  (merge default-duckdb-state (get-in db [::datasets :duckdb]))
+         sql         (or sql-override (:sql duck-state))
+         active-id   (get-in db [::datasets :active-dataset-id])
+         active-ds   (get-in db [:user-input :datasets :items active-id])
+         active-name (when (and active-ds (seq (:data active-ds)))
+                       (duckdb/sanitize-table-name (:name active-ds)))
+         auto-sync   (when (and active-name
+                                (not (contains? (:tables duck-state) active-name)))
+                       {:table-name active-name :rows (:data active-ds)})
+         table-name  (or (:table-name duck-state) active-name)]
+     (if (str/blank? sql)
+       {:db (update-in db [::datasets :duckdb]
+                       #(assoc (merge default-duckdb-state %)
+                               :loading? false
+                               :error "Enter a SQL query to execute."))}
+       {:db (update-in db [::datasets :duckdb]
+                       #(cond-> (assoc (merge default-duckdb-state %)
+                                       :loading? true
+                                       :error nil
+                                       :sql sql)
+                          table-name (assoc :table-name table-name)))
+        :fx [[::duckdb-query-fx {:sql sql
+                                 :auto-sync auto-sync
+                                 :table-name table-name
+                                 :on-success [::duckdb-result]
+                                 :on-failure [::duckdb-error]}]]}))))
+
+(rf/reg-event-fx
+ ::duckdb-summarize
+ (fn [{:keys [db]} [_ table-override]]
+   (let [duck-state  (merge default-duckdb-state (get-in db [::datasets :duckdb]))
+         active-id   (get-in db [::datasets :active-dataset-id])
+         active-ds   (get-in db [:user-input :datasets :items active-id])
+         active-name (when (and active-ds (seq (:data active-ds)))
+                       (duckdb/sanitize-table-name (:name active-ds)))
+         raw-tname   (or table-override (:table-name duck-state) active-name)]
+     (if (str/blank? (str (or raw-tname "")))
+       {:db (update-in db [::datasets :duckdb]
+                       #(assoc (merge default-duckdb-state %)
+                               :loading? false
+                               :error "No table available to summarize."))}
+       (let [safe-name (duckdb/sanitize-table-name raw-tname)
+             sql       (str "SUMMARIZE " (duckdb/quote-ident safe-name))
+             auto-sync (when (and active-name
+                                  (= safe-name active-name)
+                                  (not (contains? (:tables duck-state) safe-name)))
+                         {:table-name active-name :rows (:data active-ds)})]
+         {:db (update-in db [::datasets :duckdb]
+                         #(assoc (merge default-duckdb-state %)
+                                 :loading? true
+                                 :error nil
+                                 :table-name safe-name
+                                 :sql sql))
+          :fx [[::duckdb-query-fx {:sql sql
+                                   :auto-sync auto-sync
+                                   :table-name safe-name
+                                   :summarize-table safe-name
+                                   :on-success [::duckdb-result]
+                                   :on-failure [::duckdb-error]}]]})))))
+
+(rf/reg-event-fx
+ ::duckdb-import-csv-file
+ (fn [{:keys [db]} [_ file-or-opts]]
+   (if-not file-or-opts
+     {}
+     (let [raw-name    (cond
+                         (map? file-or-opts) (or (:table-name file-or-opts)
+                                                 (:file-name file-or-opts)
+                                                 "csv_import")
+                         (object? file-or-opts) (or (gobj/get file-or-opts "name") "csv_import")
+                         :else "csv_import")
+           base-name   (str/replace (str raw-name) #"\.(csv|CSV|tsv|TSV)$" "")
+           safe-name   (duckdb/sanitize-table-name base-name)
+           preview-sql (str "SELECT * FROM " (duckdb/quote-ident safe-name) " LIMIT 25")]
+       {:db (update-in db [::datasets :duckdb]
+                       #(assoc (merge default-duckdb-state %)
+                               :loading? true
+                               :error nil
+                               :table-name safe-name
+                               :sql preview-sql))
+        :fx [[::duckdb-import-csv-fx {:file-or-text file-or-opts
+                                      :table-name safe-name
+                                      :preview-sql preview-sql
+                                      :on-success [::duckdb-result]
+                                      :on-failure [::duckdb-error]}]]}))))
+
+(rf/reg-event-fx
+ ::duckdb-save-result-as-dataset
+ (fn [{:keys [db]} [_ custom-name]]
+   (let [duck-state (get-in db [::datasets :duckdb])
+         res        (:result duck-state)
+         table-name (:table-name duck-state)]
+     (if (some? res)
+       (let [ds-name (or (when-not (str/blank? (str (or custom-name ""))) custom-name)
+                         (str (or table-name "duckdb") " (SQL)"))]
+         {:fx [[:dispatch [::add-dataset {:name ds-name :data (vec (:rows res))}]]]})
+       {}))))
+
+(rf/reg-event-fx
+ ::duckdb-send-to-portal
+ (fn [{:keys [db]} _]
+   (if-let [rows (get-in db [::datasets :duckdb :result :rows])]
+     {:fx [[:dispatch [::portal/submit rows :portal.viewer/table]]]}
+     {})))
 
 ;; --- Helper Components ---
 
@@ -663,6 +947,151 @@
                       :language (formats/monaco-language fmt)
                       :options {:readOnly true}}]]]}]))))
 
+(defn- format-sql-cell [v]
+  (cond
+    (nil? v) "null"
+    (or (map? v) (vector? v)) (pr-str v)
+    :else (str v)))
+
+(defn duckdb-sql-view
+  "Renders the DuckDB-WASM SQL query, CSV streaming import, and SUMMARIZE panel."
+  [dataset]
+  (let [duck-sub (rf/subscribe [::duckdb-state])]
+    (r/create-class
+     {:display-name "duckdb-sql-view"
+      :component-did-mount
+      (fn [this]
+        (let [[_ ds] (r/argv this)
+              {:keys [sql]} @duck-sub]
+          (when (and (str/blank? sql) (:name ds))
+            (let [tname (duckdb/sanitize-table-name (:name ds))]
+              (rf/dispatch [::duckdb-set-sql
+                            (str "SELECT * FROM " (duckdb/quote-ident tname) " LIMIT 25")])))))
+      :reagent-render
+      (fn [dataset]
+        (let [{:keys [status table-name sql result error loading? tables]} @duck-sub
+              ds-table    (duckdb/sanitize-table-name (:name dataset))
+              active-tbl  (or table-name ds-table)
+              status-cls  (case status
+                            :ready        "bg-green-900/50 text-green-300 border-green-700/60"
+                            :initializing "bg-yellow-900/50 text-yellow-300 border-yellow-700/60 animate-pulse"
+                            :error        "bg-red-900/50 text-red-300 border-red-700/60"
+                            "bg-black/30 text-gray-300 border-gray-700")
+              status-lbl  (case status
+                            :ready        "DuckDB Ready"
+                            :initializing "Loading WASM..."
+                            :error        "DuckDB Error"
+                            "DuckDB Idle")
+              cols        (:columns result)
+              col-names   (or (seq (:column-names result)) (mapv name cols))
+              rows        (:rows result)
+              max-preview 200
+              shown-rows  (take max-preview rows)]
+          [l/flex-col {:class "space-y-3 p-4 flex-grow overflow-hidden"}
+           ;; Toolbar
+           [l/flex-row {:class (str "flex-wrap gap-2 items-center justify-between " t/bg-toolbar " p-2 rounded shadow-sm")}
+            [l/flex-row {:class "flex-wrap items-center gap-2"}
+             [:span {:class (str "text-xs px-2 py-0.5 rounded border font-medium " status-cls)}
+              status-lbl]
+             [:span {:class (str "text-xs font-mono px-2 py-0.5 rounded bg-black/20 " t/text-secondary)}
+              (str "table: " active-tbl)]
+             (when loading?
+               [:span {:class "text-xs text-yellow-400 animate-pulse"} "Running..."])]
+            [l/flex-row {:class "flex-wrap items-center gap-2"}
+             [c/button {:size :xs
+                        :disabled loading?
+                        :on-click #(rf/dispatch [::duckdb-sync-active])}
+              "Sync Table"]
+             [:label {:class (str "text-xs px-2 py-1 rounded cursor-pointer transition-colors "
+                                  t/bg-button-xs " " t/bg-button-xs-hover " " t/text-button)}
+              "Load CSV to DuckDB"
+              [:input {:type "file"
+                       :accept ".csv,.tsv,text/csv"
+                       :class "hidden"
+                       :on-change (fn [e]
+                                    (let [target (.-target e)
+                                          files  (.-files target)
+                                          file   (when (and files (pos? (.-length files)))
+                                                   (aget files 0))]
+                                      (when file
+                                        (rf/dispatch [::duckdb-import-csv-file file]))
+                                      (set! (.-value target) "")))}]]
+             [c/button {:size :xs
+                        :disabled loading?
+                        :on-click #(rf/dispatch [::duckdb-summarize])}
+              "SUMMARIZE (WASM)"]
+             [c/button {:size :xs
+                        :variant :primary
+                        :disabled loading?
+                        :on-click #(rf/dispatch [::duckdb-run-query])}
+              "Run SQL"]]]
+
+           ;; Registered tables bar
+           (when (seq tables)
+             [l/flex-row {:class "flex-wrap items-center gap-1.5 text-xs"}
+              [:span {:class t/text-muted} "Registered:"]
+              (for [[tname info] tables]
+                ^{:key tname}
+                [:button {:class (str "px-2 py-0.5 rounded font-mono border " t/border-subtle " "
+                                      t/bg-card " hover:opacity-90")
+                          :title "Load SELECT preview for this table"
+                          :on-click #(rf/dispatch [::duckdb-set-sql
+                                                   (str "SELECT * FROM " (duckdb/quote-ident tname) " LIMIT 25")])}
+                 (str tname " (" (:row-count info 0) ")")])])
+
+           ;; SQL Editor
+           [:div {:class (str "h-44 shrink-0 " t/bg-input " rounded overflow-hidden border " t/border-default)}
+            [editor/monaco-editor
+             {:value (or sql "")
+              :language "sql"
+              :on-change [::duckdb-set-sql]}]]
+
+           ;; Error Display
+           (when error
+             [:div {:class "p-2.5 rounded border border-red-500/60 bg-red-950/40 text-red-200 text-xs font-mono whitespace-pre-wrap"}
+              error])
+
+           ;; Results Area
+           (when result
+             [l/flex-col {:class "space-y-2 flex-grow overflow-hidden"}
+              [l/flex-row {:class "items-center justify-between flex-wrap gap-2"}
+               [l/flex-row {:class "items-center gap-3 text-xs"}
+                [:span {:class (str "font-medium " t/text-accent)}
+                 (str (:row-count result (count rows)) " rows")]
+                (when (number? (:elapsed-ms result))
+                  [:span {:class (str "px-2 py-0.5 rounded bg-black/20 font-mono " t/text-secondary)}
+                   (str (.toFixed (double (:elapsed-ms result)) 2) " ms")])
+                (when (> (count rows) max-preview)
+                  [:span {:class t/text-muted}
+                   (str "(showing first " max-preview " rows)")])]
+               [l/flex-row {:class "items-center gap-2"}
+                [c/button {:size :xs
+                           :on-click #(rf/dispatch [::duckdb-save-result-as-dataset])}
+                 "Save Result as Dataset"]
+                [c/button {:size :xs
+                           :on-click #(rf/dispatch [::duckdb-send-to-portal])}
+                 "Send to Portal"]]]
+
+              [c/table-container {:class "flex-grow overflow-auto"}
+               [c/table {}
+                [c/thead {}
+                 (into [c/tr {}]
+                       (map-indexed (fn [idx cname]
+                                      ^{:key idx}
+                                      [c/th {} cname])
+                                    col-names))]
+                (into [c/tbody {}]
+                      (map-indexed
+                       (fn [ridx row]
+                         ^{:key ridx}
+                         (into [c/tr {}]
+                               (map-indexed (fn [cidx col]
+                                              ^{:key cidx}
+                                              [c/td {:class "font-mono text-xs"}
+                                               (format-sql-cell (get row col))])
+                                            cols)))
+                       shown-rows))]]])]))})))
+
 (defn dataset-view
   "Renders the main view for a single dataset (table or portal).
 
@@ -696,7 +1125,11 @@
         [c/button {:size :xs
                    :class (if (= view-mode :export) (str t/bg-button-primary " text-white") "opacity-50 hover:opacity-100")
                    :on-click #(rf/dispatch [::update-view-state (:id dataset) :mode :export])}
-         "Export"]]
+         "Export"]
+        [c/button {:size :xs
+                   :class (if (= view-mode :sql) (str t/bg-button-primary " text-white") "opacity-50 hover:opacity-100")
+                   :on-click #(rf/dispatch [::update-view-state (:id dataset) :mode :sql])}
+         "SQL (WASM)"]]
 
        [c/button {:class (str t/bg-button-danger " " t/bg-button-danger-hover " " t/text-button-primary)
                   :on-click #(rf/dispatch [::delete-dataset (:id dataset)])}
@@ -705,6 +1138,7 @@
      (case view-mode
        :portal [portal-panel dataset]
        :export [dataset-export-view dataset]
+       :sql    [duckdb-sql-view dataset]
        [data-table dataset])]))
 
 (defn dataset-list-item

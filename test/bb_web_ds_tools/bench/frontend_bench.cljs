@@ -1,15 +1,22 @@
 (ns bb-web-ds-tools.bench.frontend-bench
   "Node.js release-mode benchmark harness quantifying front-end ClojureScript / JS
-   data-science execution paths in bb-web-ds-tools to inform WebAssembly ROI."
+   and Tier-1 WASM (Zstd-WASM, DuckDB-WASM) execution paths in bb-web-ds-tools."
   (:require ["os" :as os]
+            ["path" :as path]
+            ["worker_threads" :as wt]
             ["papaparse" :as Papa]
             ["lz-string" :as lz]
+            ["@duckdb/duckdb-wasm" :as duckdb]
             [clojure.string :as str]
+            [cognitect.transit :as t]
+            [goog.object :as gobj]
             [malli.provider :as mp]
             [bb-web-ds-tools.utils.dataset-processing :as dp]
+            [bb-web-ds-tools.utils.compression :as compression]
             [bb-web-ds-tools.impl.datasets :as ds]
             [bb-web-ds-tools.components.malli :as malli-comp]
             [bb-web-ds-tools.utils.share :as share]
+            [bb-web-ds-tools.runtime.duckdb :as duckdb-rt]
             [bb-web-ds-tools.vfs.core :as vfs]))
 
 ;; ---------------------------------------------------------------------------
@@ -158,6 +165,108 @@
            :mb-per-s    mb-s
            :heap-kb     heap-kb
            :note        note})))))
+
+(defn- measure-heap-delta-kb-async
+  [run-fn input sink-fn]
+  (maybe-gc!)
+  (let [h0 (heap-used-bytes)]
+    (-> (run-fn input)
+        (.then (fn [res]
+                 (let [sv (sink-fn res)
+                       h1 (heap-used-bytes)]
+                   (vswap! sink + sv)
+                   (when (nil? res) (vswap! sink + 0))
+                   (/ (- h1 h0) 1024.0)))))))
+
+(defn- run-seq-n-async [n step-fn]
+  (letfn [(loop-step [i]
+            (if (< i n)
+              (.then (step-fn i) (fn [_] (loop-step (inc i))))
+              (js/Promise.resolve nil)))]
+    (loop-step 0)))
+
+(defn- run-bench-async
+  [{:keys [suite name scale warmups iters items-count bytes-count
+           setup-fn run-fn verify-fn sink-fn note]
+    :or   {warmups 3
+           iters   15
+           sink-fn default-sink-val}}]
+  (log-stderr! (str "[bench] " suite " | " name " | " scale " ..."))
+  (let [input  (if setup-fn (setup-fn) nil)
+        t0-dry (now-ms)]
+    (-> (run-fn input)
+        (.then
+         (fn [sample0]
+           (let [dt-dry (- (now-ms) t0-dry)]
+             (when verify-fn
+               (verify-fn sample0 input))
+             (vswap! sink + (sink-fn sample0))
+             (let [extra-warmups    (cond
+                                      (> dt-dry 4000.0) 0
+                                      (> dt-dry 1000.0) (min warmups 1)
+                                      :else             warmups)
+                   reported-warmups (if (> dt-dry 4000.0) 1 extra-warmups)
+                   eff-iters        (cond
+                                      (> dt-dry 15000.0) 2
+                                      (> dt-dry 4000.0)  3
+                                      (> dt-dry 1500.0)  (min iters 4)
+                                      (> dt-dry 500.0)   (min iters 5)
+                                      :else              iters)
+                   samples          (transient [])
+                   last-heap        (volatile! 0.0)]
+               (-> (run-seq-n-async extra-warmups
+                                    (fn [_]
+                                      (.then (run-fn input)
+                                             (fn [r] (vswap! sink + (sink-fn r))))))
+                   (.then (fn [_]
+                            (run-seq-n-async
+                             eff-iters
+                             (fn [idx]
+                               (when (= idx (dec eff-iters))
+                                 (maybe-gc!))
+                               (let [h0 (heap-used-bytes)
+                                     t0 (now-ms)]
+                                 (.then (run-fn input)
+                                        (fn [r]
+                                          (let [dt (- (now-ms) t0)
+                                                sv (sink-fn r)]
+                                            (vswap! sink + sv)
+                                            (when (= idx (dec eff-iters))
+                                              (vreset! last-heap (/ (- (heap-used-bytes) h0) 1024.0)))
+                                            (when (nil? r) (vswap! sink + 0))
+                                            (conj! samples dt)))))))))
+                   (.then (fn [_]
+                            (if (> dt-dry 1500.0)
+                              @last-heap
+                              (measure-heap-delta-kb-async run-fn input sink-fn))))
+                   (.then (fn [heap-kb]
+                            (let [stats   (summarize-samples (persistent! samples))
+                                  med-s   (/ (max (:median stats) 1e-6) 1000.0)
+                                  ops-s   (/ 1.0 med-s)
+                                  items-s (when items-count (/ items-count med-s))
+                                  mb-s    (when bytes-count (/ (/ bytes-count (* 1024.0 1024.0)) med-s))]
+                              (log-stderr! (str "        -> median=" (.toFixed (:median stats) 3)
+                                                "ms (min=" (.toFixed (:min stats) 3)
+                                                ", p95=" (.toFixed (:p95 stats) 3)
+                                                ", dry=" (.toFixed dt-dry 1)
+                                                "ms, w/i=" reported-warmups "/" eff-iters ")"))
+                              {:suite       suite
+                               :name        name
+                               :scale       scale
+                               :warmups     reported-warmups
+                               :iters       eff-iters
+                               :items-count items-count
+                               :bytes-count bytes-count
+                               :min-ms      (:min stats)
+                               :median-ms   (:median stats)
+                               :mean-ms     (:mean stats)
+                               :p95-ms      (:p95 stats)
+                               :max-ms      (:max stats)
+                               :ops-per-s   ops-s
+                               :items-per-s items-s
+                               :mb-per-s    mb-s
+                               :heap-kb     heap-kb
+                               :note        note})))))))))))
 
 ;; ---------------------------------------------------------------------------
 ;; Synthetic Realistic Dataset & Payload Generators
@@ -429,72 +538,139 @@
       configs))))
 
 (defn- bench-suite-3-compression []
-  (let [targets [[10240  "~10 KB"  5 25]
-                 [51200  "~50 KB"  3 15]
-                 [256000 "~250 KB" 2 7]]]
+  (assert (compression/ready?) "Zstd-WASM must be initialized before running Suite 3")
+  (let [targets        [[10240  "~10 KB"  5 25]
+                        [51200  "~50 KB"  3 15]
+                        [256000 "~250 KB" 2 7]]
+        transit-writer (t/writer :json)
+        transit-reader (t/reader :json)
+        suite-name     "3. Compression (lz-string vs Zstd-WASM)"]
     (vec
      (concat
       (mapcat
        (fn [[target-b label warmups iters]]
          (mapcat
           (fn [fmt]
-            (let [payload    (make-target-payload fmt target-b)
-                  in-bytes   (byte-len payload)
-                  compressed (lz/compressToEncodedURIComponent payload)
-                  comp-bytes (byte-len compressed)
-                  ratio-pct  (.toFixed (* 100.0 (/ comp-bytes in-bytes)) 1)
-                  fmt-lbl    (str/upper-case (name fmt))
-                  scale-lbl  (str label " " fmt-lbl " (" (.toFixed (/ in-bytes 1024.0) 1) " KB -> "
-                                  (.toFixed (/ comp-bytes 1024.0) 1) " KB, " ratio-pct "%)")]
+            (let [payload      (make-target-payload fmt target-b)
+                  in-bytes     (byte-len payload)
+                  lz-comp      (lz/compressToEncodedURIComponent payload)
+                  lz-bytes     (byte-len lz-comp)
+                  lz-ratio     (.toFixed (* 100.0 (/ lz-bytes in-bytes)) 1)
+                  zstd-comp    (compression/compress-uri payload)
+                  zstd-bytes   (byte-len zstd-comp)
+                  zstd-ratio   (.toFixed (* 100.0 (/ zstd-bytes in-bytes)) 1)
+                  fmt-lbl      (str/upper-case (name fmt))
+                  lz-scale     (str label " " fmt-lbl " (" (.toFixed (/ in-bytes 1024.0) 1) " KB -> "
+                                    (.toFixed (/ lz-bytes 1024.0) 1) " KB, " lz-ratio "%)")
+                  zstd-scale   (str label " " fmt-lbl " (" (.toFixed (/ in-bytes 1024.0) 1) " KB -> "
+                                    (.toFixed (/ zstd-bytes 1024.0) 1) " KB, " zstd-ratio "%)")]
+              (assert (compression/zstd-encoded? zstd-comp) "Expected z1: Zstd-WASM prefix")
               [(run-bench
-                {:suite "3. Compression (lz-string)"
+                {:suite suite-name
                  :name "lz/compressToEncodedURIComponent"
-                 :scale scale-lbl
+                 :scale lz-scale
                  :warmups warmups
                  :iters iters
                  :bytes-count in-bytes
                  :setup-fn (constantly payload)
                  :run-fn (fn [s] (lz/compressToEncodedURIComponent s))
-                 :verify-fn (fn [c _] (assert (and (string? c) (pos? (.-length c)))))})
+                 :verify-fn (fn [c _] (assert (and (string? c) (pos? (.-length c)))))
+                 :note {:in-bytes in-bytes :compressed-bytes lz-bytes :ratio-pct lz-ratio}})
 
                (run-bench
-                {:suite "3. Compression (lz-string)"
-                 :name "lz/decompressFromEncodedURIComponent"
-                 :scale scale-lbl
+                {:suite suite-name
+                 :name "compression/compress-uri (Zstd-WASM)"
+                 :scale zstd-scale
                  :warmups warmups
                  :iters iters
                  :bytes-count in-bytes
-                 :setup-fn (constantly compressed)
+                 :setup-fn (constantly payload)
+                 :run-fn compression/compress-uri
+                 :verify-fn (fn [c _]
+                              (assert (compression/zstd-encoded? c))
+                              (assert (pos? (count c))))
+                 :note {:in-bytes in-bytes :compressed-bytes zstd-bytes :ratio-pct zstd-ratio}})
+
+               (run-bench
+                {:suite suite-name
+                 :name "lz/decompressFromEncodedURIComponent"
+                 :scale lz-scale
+                 :warmups warmups
+                 :iters iters
+                 :bytes-count in-bytes
+                 :setup-fn (constantly lz-comp)
                  :run-fn (fn [c] (lz/decompressFromEncodedURIComponent c))
-                 :verify-fn (fn [d _] (assert (= d payload)))})]))
+                 :verify-fn (fn [d _] (assert (= d payload)))
+                 :note {:in-bytes in-bytes :compressed-bytes lz-bytes :ratio-pct lz-ratio}})
+
+               (run-bench
+                {:suite suite-name
+                 :name "compression/decompress-uri (Zstd-WASM)"
+                 :scale zstd-scale
+                 :warmups warmups
+                 :iters iters
+                 :bytes-count in-bytes
+                 :setup-fn (constantly zstd-comp)
+                 :run-fn compression/decompress-uri
+                 :verify-fn (fn [d _] (assert (= d payload)))
+                 :note {:in-bytes in-bytes :compressed-bytes zstd-bytes :ratio-pct zstd-ratio}})]))
           [:json :edn]))
        targets)
-      ;; End-to-end Transit + lz-string matching utils/share.cljs
-      (let [state-10k {:workspace "ws-analysis" :rows (make-row-maps 65)}
-            encoded   (share/encode-state state-10k)
-            enc-bytes (byte-len encoded)
-            raw-bytes (byte-len (pr-str state-10k))
-            lbl       (str "Transit+lz ~10 KB (" (.toFixed (/ enc-bytes 1024.0) 1) " KB URI)")]
+      ;; End-to-end Transit + lz-string vs Transit + Zstd-WASM (utils/share.cljs)
+      (let [state-10k      {:workspace "ws-analysis" :rows (make-row-maps 65)}
+            raw-bytes      (byte-len (pr-str state-10k))
+            legacy-encoded (lz/compressToEncodedURIComponent (t/write transit-writer state-10k))
+            legacy-bytes   (byte-len legacy-encoded)
+            legacy-lbl     (str "Transit+lz ~10 KB (" (.toFixed (/ legacy-bytes 1024.0) 1) " KB URI)")
+            zstd-encoded   (share/encode-state state-10k)
+            zstd-bytes     (byte-len zstd-encoded)
+            zstd-lbl       (str "Transit+Zstd ~10 KB (" (.toFixed (/ zstd-bytes 1024.0) 1) " KB URI)")]
+        (assert (compression/zstd-encoded? zstd-encoded) "Expected share/encode-state to produce z1: Zstd URI")
         [(run-bench
-          {:suite "3. Compression (lz-string)"
-           :name "share/encode-state (Transit+lz)"
-           :scale lbl
+          {:suite suite-name
+           :name "Transit + lz-string encode (legacy)"
+           :scale legacy-lbl
+           :warmups 3
+           :iters 15
+           :bytes-count raw-bytes
+           :setup-fn (constantly state-10k)
+           :run-fn (fn [m] (lz/compressToEncodedURIComponent (t/write transit-writer m)))
+           :verify-fn (fn [s _] (assert (string? s)))
+           :note {:raw-bytes raw-bytes :compressed-bytes legacy-bytes}})
+         (run-bench
+          {:suite suite-name
+           :name "share/encode-state (Transit+Zstd)"
+           :scale zstd-lbl
            :warmups 3
            :iters 15
            :bytes-count raw-bytes
            :setup-fn (constantly state-10k)
            :run-fn share/encode-state
-           :verify-fn (fn [s _] (assert (string? s)))})
+           :verify-fn (fn [s _] (assert (compression/zstd-encoded? s)))
+           :note {:raw-bytes raw-bytes :compressed-bytes zstd-bytes}})
          (run-bench
-          {:suite "3. Compression (lz-string)"
-           :name "share/decode-state (lz+Transit)"
-           :scale lbl
+          {:suite suite-name
+           :name "lz-string + Transit decode (legacy)"
+           :scale legacy-lbl
            :warmups 3
            :iters 15
            :bytes-count raw-bytes
-           :setup-fn (constantly encoded)
+           :setup-fn (constantly legacy-encoded)
+           :run-fn (fn [s] (t/read transit-reader (lz/decompressFromEncodedURIComponent s)))
+           :verify-fn (fn [m _] (assert (= 65 (count (:rows m)))))
+           :note {:raw-bytes raw-bytes :compressed-bytes legacy-bytes}})
+         (run-bench
+          {:suite suite-name
+           :name "share/decode-state (Zstd+Transit)"
+           :scale zstd-lbl
+           :warmups 3
+           :iters 15
+           :bytes-count raw-bytes
+           :setup-fn (constantly zstd-encoded)
            :run-fn share/decode-state
-           :verify-fn (fn [m _] (assert (= 65 (count (:rows m)))))})])))))
+           :verify-fn (fn [m _] (assert (= 65 (count (:rows m)))))
+           :note {:raw-bytes raw-bytes :compressed-bytes zstd-bytes}})])))))
+
 
 (defn- bench-suite-4-malli []
   (let [configs [[1000  3 15]
@@ -718,6 +894,202 @@
       configs))))
 
 ;; ---------------------------------------------------------------------------
+;; Suite 7: DuckDB-WASM (Worker)
+;; ---------------------------------------------------------------------------
+
+(defn- make-floats-csv-and-ref [n]
+  (let [f64 (js/Float64Array. n)
+        sb  (js/Array (inc n))]
+    (aset sb 0 "v")
+    (dotimes [i n]
+      (let [x (+ 10.0 (* 0.137 (mod (* i 7919) 10000)))]
+        (aset f64 i x)
+        (aset sb (inc i) (str x))))
+    {:csv     (.join sb "\n")
+     :ref-res (agg-float64-array f64)
+     :bytes   (* n 8)}))
+
+(defn- create-node-duckdb-worker
+  "Wraps a Node.js `worker_threads.Worker` running DuckDB's worker script into the
+   WebWorker interface (`addEventListener`/`removeEventListener`/`postMessage`/`terminate`)
+   expected by `@duckdb/duckdb-wasm`'s `AsyncDuckDB`."
+  [worker-path]
+  (let [WorkerCtor (gobj/get wt "Worker")
+        shim       (str "const { parentPort, workerData } = require('worker_threads');\n"
+                        "globalThis.self = globalThis;\n"
+                        "globalThis.postMessage = (msg, transfer) => parentPort.postMessage(msg, transfer);\n"
+                        "require(workerData.workerPath);\n"
+                        "parentPort.on('message', (data) => {\n"
+                        "  if (globalThis.onmessage) globalThis.onmessage({ data });\n"
+                        "});\n")
+        ^js w      (new WorkerCtor shim (js-obj "eval" true
+                                              "workerData" (js-obj "workerPath" worker-path)))
+        ^js listeners (js/Map.)]
+    (.on w "message"
+         (fn [data]
+           (when-let [^js fns (.get listeners "message")]
+             (.forEach fns (fn [f] (f (js-obj "data" data)))))))
+    (.on w "error"
+         (fn [^js err]
+           (when-let [^js fns (.get listeners "error")]
+             (.forEach fns (fn [f] (f err))))))
+    (.on w "exit"
+         (fn [_]
+           (when-let [^js fns (.get listeners "close")]
+             (.forEach fns (fn [f] (f (js-obj)))))))
+    (js-obj
+     "addEventListener" (fn [t f]
+                          (let [^js s (or (.get listeners t)
+                                          (let [ns (js/Set.)]
+                                            (.set listeners t ns)
+                                            ns))]
+                            (.add s f)))
+     "removeEventListener" (fn [t f]
+                             (when-let [^js s (.get listeners t)]
+                               (.delete s f)))
+     "postMessage" (fn [msg transfer]
+                     (.postMessage w msg transfer))
+     "terminate" (fn []
+                   (.terminate w)))))
+
+(defn- init-duckdb-node! []
+  (let [eh-wasm    (.resolve path "node_modules/@duckdb/duckdb-wasm/dist/duckdb-eh.wasm")
+        eh-worker  (.resolve path "node_modules/@duckdb/duckdb-wasm/dist/duckdb-node-eh.worker.cjs")
+        mvp-wasm   (.resolve path "node_modules/@duckdb/duckdb-wasm/dist/duckdb-mvp.wasm")
+        mvp-worker (.resolve path "node_modules/@duckdb/duckdb-wasm/dist/duckdb-node-mvp.worker.cjs")
+        bundles    (js-obj "mvp" (js-obj "mainModule" mvp-wasm "mainWorker" mvp-worker)
+                           "eh"  (js-obj "mainModule" eh-wasm  "mainWorker" eh-worker))
+        VoidLogger (gobj/get duckdb "VoidLogger")
+        logger     (new VoidLogger)
+        t0         (now-ms)]
+    (-> (js-invoke duckdb "selectBundle" bundles)
+        (.then (fn [^js bundle]
+                 (let [main-mod    (gobj/get bundle "mainModule")
+                       main-worker (gobj/get bundle "mainWorker")
+                       worker      (create-node-duckdb-worker main-worker)]
+                   (duckdb-rt/init! {:bundle (js-obj "mainModule" main-mod "pthreadWorker" nil)
+                                     :worker worker
+                                     :logger logger}))))
+        (.then (fn [_]
+                 (- (now-ms) t0))))))
+
+(defn- bench-suite-7-duckdb []
+  (let [suite-name  "7. DuckDB-WASM (Worker)"
+        csv-50k     (make-csv-text 50000)
+        csv-bytes   (byte-len csv-50k)
+        csv-scale   (str "50k rows (" (int (/ csv-bytes 1024)) " KB)")
+        floats-info (make-floats-csv-and-ref 250000)
+        ref-res     (:ref-res floats-info)
+        acc         (volatile! [])
+        init-ms-box (volatile! nil)]
+    (-> (init-duckdb-node!)
+        (.then (fn [init-ms]
+                 (vreset! init-ms-box init-ms)
+                 (log-stderr! (str "[bench] DuckDB-WASM worker initialized in " (.toFixed init-ms 1) "ms"))
+                 (run-bench-async
+                  {:suite suite-name
+                   :name "duckdb/register-csv! (50k CSV -> table)"
+                   :scale csv-scale
+                   :warmups 2
+                   :iters 5
+                   :items-count 50000
+                   :bytes-count csv-bytes
+                   :setup-fn (constantly csv-50k)
+                   :run-fn (fn [txt] (duckdb-rt/register-csv! "bench_50k" txt))
+                   :verify-fn (fn [info _]
+                                (assert (= "bench_50k" (:table info)))
+                                (assert (= 50000 (:row-count info)))
+                                (assert (= 8 (count (:columns info)))))
+                   :sink-fn :row-count
+                   :note {:duckdb-init-ms init-ms}})))
+        (.then (fn [r1]
+                 (vswap! acc conj r1)
+                 (run-bench-async
+                  {:suite suite-name
+                   :name "duckdb/query! (WHERE + ORDER BY LIMIT 25)"
+                   :scale "50k rows -> 25 rows"
+                   :warmups 3
+                   :iters 15
+                   :items-count nil
+                   :setup-fn (constantly "SELECT * FROM \"bench_50k\" WHERE \"score\" > 50.0 ORDER BY \"revenue\" DESC LIMIT 25")
+                   :run-fn (fn [sql] (duckdb-rt/query! sql))
+                   :verify-fn (fn [res _]
+                                (assert (= 25 (:row-count res)))
+                                (let [rows (:rows res)
+                                      revs (mapv :revenue rows)]
+                                  (assert (every? #(> (:score %) 50.0) rows))
+                                  (assert (= revs (vec (sort > revs))))))
+                   :sink-fn (fn [r] (+ (:row-count r) (count (:columns r))))})))
+        (.then (fn [r2]
+                 (vswap! acc conj r2)
+                 (run-bench-async
+                  {:suite suite-name
+                   :name "duckdb/query-page! (COUNT + LIMIT 25)"
+                   :scale "50k rows -> 25 rows"
+                   :warmups 3
+                   :iters 10
+                   :items-count nil
+                   :setup-fn (constantly {:table "bench_50k"
+                                          :filters {:region "North"}
+                                          :sort-col :revenue
+                                          :sort-dir :desc
+                                          :page 0
+                                          :rows-per-page 25})
+                   :run-fn (fn [opts] (duckdb-rt/query-page! opts))
+                   :verify-fn (fn [res _]
+                                (assert (= 12500 (:total-rows res)))
+                                (assert (= 25 (count (:page-data res))))
+                                (assert (every? #(= "North" (:region %)) (:page-data res))))
+                   :sink-fn (fn [r] (+ (:total-rows r) (count (:page-data r))))})))
+        (.then (fn [r2b]
+                 (vswap! acc conj r2b)
+                 (run-bench-async
+                  {:suite suite-name
+                   :name "duckdb/summarize-table! (SUMMARIZE)"
+                   :scale "50k rows (8 cols)"
+                   :warmups 2
+                   :iters 10
+                   :items-count 50000
+                   :bytes-count csv-bytes
+                   :setup-fn (constantly "bench_50k")
+                   :run-fn (fn [t] (duckdb-rt/summarize-table! t))
+                   :verify-fn (fn [res _]
+                                (assert (= 8 (:row-count res)))
+                                (assert (= "id" (:column_name (first (:rows res))))))
+                   :sink-fn (fn [r] (+ (:row-count r) (count (:columns r))))})))
+        (.then (fn [r3]
+                 (vswap! acc conj r3)
+                 (log-stderr! "[bench] Loading floats_250k into DuckDB-WASM...")
+                 (duckdb-rt/register-csv! "floats_250k" (:csv floats-info))))
+        (.then (fn [finfo]
+                 (assert (= 250000 (:row-count finfo))
+                         (str "Expected 250000 float rows, got " (:row-count finfo)))
+                 (run-bench-async
+                  {:suite suite-name
+                   :name "duckdb/query! (SUM/AVG/MIN/MAX)"
+                   :scale "250k floats (1953 KB f64)"
+                   :warmups 3
+                   :iters 15
+                   :items-count 250000
+                   :bytes-count (:bytes floats-info)
+                   :setup-fn (constantly "SELECT SUM(\"v\") AS s, AVG(\"v\") AS m, MIN(\"v\") AS mn, MAX(\"v\") AS mx FROM \"floats_250k\"")
+                   :run-fn (fn [sql] (duckdb-rt/query! sql))
+                   :verify-fn (fn [res _]
+                                (assert (= 1 (:row-count res)))
+                                (let [row (first (:rows res))]
+                                  (assert (< (js/Math.abs (- (:s row) (:sum ref-res))) 1e-3))
+                                  (assert (< (js/Math.abs (- (:m row) (:mean ref-res))) 1e-6))
+                                  (assert (< (js/Math.abs (- (:mn row) (:min ref-res))) 1e-9))
+                                  (assert (< (js/Math.abs (- (:mx row) (:max ref-res))) 1e-9))))
+                   :sink-fn (fn [r] (int (or (:s (first (:rows r))) 0)))})))
+        (.then (fn [r4]
+                 (vswap! acc conj r4)
+                 {:results @acc
+                  :duckdb-init-ms @init-ms-box}))
+        (.finally (fn []
+                    (duckdb-rt/terminate!))))))
+
+;; ---------------------------------------------------------------------------
 ;; Reporting (Markdown Tables + JSON Summary)
 ;; ---------------------------------------------------------------------------
 
@@ -741,6 +1113,13 @@
                 (:cpu-count env) "x `" (:cpu-model env) "`"))
   (println (str "- Total RAM: `" (.toFixed (/ (:total-mem-bytes env) (* 1024.0 1024.0 1024.0)) 2) " GB`"
                 " | Expose GC: `" (:expose-gc env) "`"))
+  (when (or (:zstd-init-ms env) (:duckdb-init-ms env))
+    (println (str "- WASM Init:"
+                  (when (:zstd-init-ms env)
+                    (str " Zstd-WASM `" (.toFixed (:zstd-init-ms env) 2) " ms`"))
+                  (when (and (:zstd-init-ms env) (:duckdb-init-ms env)) " |")
+                  (when (:duckdb-init-ms env)
+                    (str " DuckDB-WASM Worker `" (.toFixed (:duckdb-init-ms env) 2) " ms`")))))
   (println)
   (doseq [rows (partition-by :suite results)]
     (let [s-name (:suite (first rows))]
@@ -780,28 +1159,51 @@
     (into #{}
           (map #(js/parseInt % 10))
           (str/split (subs arg (count "--suites=")) #","))
-    #{1 2 3 4 5 6}))
+    #{1 2 3 4 5 6 7}))
 
 (defn main [& args]
-  (let [suites  (parse-suites-arg args)
-        env     (collect-env)
-        t-start (now-ms)
-        _       (println "Running bb-web-ds-tools frontend benchmarks (release build)...")
-        s1      (if (suites 1) (bench-suite-1-csv-and-tabular) [])
-        s2      (if (suites 2) (bench-suite-2-format-conversions) [])
-        s3      (if (suites 3) (bench-suite-3-compression) [])
-        s4      (if (suites 4) (bench-suite-4-malli) [])
-        s5      (if (suites 5) (bench-suite-5-vfs) [])
-        s6      (if (suites 6) (bench-suite-6-numerical) [])
-        all-res (vec (concat s1 s2 s3 s4 s5 s6))
-        total-s (/ (- (now-ms) t-start) 1000.0)]
-    (print-markdown-report env all-res)
-    (println (str "Total benchmark wall time: " (.toFixed total-s 2) " s (sink checksum: " @sink ")"))
-    (println "\n## JSON Summary\n")
-    (println (js/JSON.stringify
-              (clj->js {:environment env
-                        :total-wall-seconds total-s
-                        :sink @sink
-                        :results all-res})
-              nil 2))
-    (.exit js/process 0)))
+  (let [suites    (parse-suites-arg args)
+        base-env  (collect-env)
+        t-start   (now-ms)
+        t-zstd0   (now-ms)]
+    (println "Running bb-web-ds-tools frontend benchmarks (release build)...")
+    (-> (compression/init!)
+        (.then (fn [zstd-ok?]
+                 (assert (true? zstd-ok?) "compression/init! must resolve to true")
+                 (let [zstd-init-ms (- (now-ms) t-zstd0)
+                       _  (log-stderr! (str "[bench] Zstd-WASM initialized in " (.toFixed zstd-init-ms 2) "ms"))
+                       s1 (if (suites 1) (bench-suite-1-csv-and-tabular) [])
+                       s2 (if (suites 2) (bench-suite-2-format-conversions) [])
+                       s3 (if (suites 3) (bench-suite-3-compression) [])
+                       s4 (if (suites 4) (bench-suite-4-malli) [])
+                       s5 (if (suites 5) (bench-suite-5-vfs) [])
+                       s6 (if (suites 6) (bench-suite-6-numerical) [])
+                       sync-res (vec (concat s1 s2 s3 s4 s5 s6))]
+                   (if (suites 7)
+                     (-> (bench-suite-7-duckdb)
+                         (.then (fn [{:keys [results duckdb-init-ms]}]
+                                  {:env     (assoc base-env
+                                                   :zstd-init-ms zstd-init-ms
+                                                   :duckdb-init-ms duckdb-init-ms)
+                                   :results (vec (concat sync-res results))})))
+                     (js/Promise.resolve
+                      {:env     (assoc base-env :zstd-init-ms zstd-init-ms)
+                       :results sync-res})))))
+        (.then (fn [{:keys [env results]}]
+                 (let [total-s (/ (- (now-ms) t-start) 1000.0)]
+                   (print-markdown-report env results)
+                   (println (str "Total benchmark wall time: " (.toFixed total-s 2) " s (sink checksum: " @sink ")"))
+                   (println "\n## JSON Summary\n")
+                   (println (js/JSON.stringify
+                             (clj->js {:environment env
+                                       :total-wall-seconds total-s
+                                       :sink @sink
+                                       :results results})
+                             nil 2))
+                   (.exit js/process 0))))
+        (.catch (fn [err]
+                  (js/console.error "Benchmark failed:" err)
+                  (-> (duckdb-rt/terminate!)
+                      (.catch (fn [_] nil))
+                      (.finally (fn [] (.exit js/process 1)))))))))
+

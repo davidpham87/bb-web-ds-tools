@@ -16,7 +16,8 @@ module.exports = function (config) {
         ],
         proxies: {
             '/js/cljs-runtime/': '/base/target/test/js/cljs-runtime/',
-            '/base/target/test/js/cljs-runtime/sqlite3.wasm': '/base/target/test/sqlite3.wasm'
+            '/base/target/test/js/cljs-runtime/sqlite3.wasm': '/base/target/test/sqlite3.wasm',
+            '/js/libs/zstd.wasm': '/base/target/test/zstd.wasm'
         },
         client: {
             args: ["shadow.test.karma.init"],
