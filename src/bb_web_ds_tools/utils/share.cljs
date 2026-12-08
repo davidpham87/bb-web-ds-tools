@@ -1,6 +1,9 @@
 (ns bb-web-ds-tools.utils.share
-  (:require [cognitect.transit :as t]
-            ["lz-string" :as lz]))
+  (:require [bb-web-ds-tools.utils.compression :as compression]
+            [cognitect.transit :as t]))
+
+(def ^:private transit-writer (t/writer :json))
+(def ^:private transit-reader (t/reader :json))
 
 (defn encode-state
   "Encodes a state map using transit and lz-string compression.
@@ -12,9 +15,8 @@
      string: Compressed encoded string."
   [state]
   (try
-    (let [writer (t/writer :json)
-          json-str (t/write writer state)]
-      (lz/compressToEncodedURIComponent json-str))
+    (let [json-str (t/write transit-writer state)]
+      (compression/compress-uri json-str))
     (catch :default e
       (js/console.error "Error encoding state:" e)
       nil)))
@@ -29,10 +31,9 @@
      map: The decoded state, or nil if invalid."
   [s]
   (try
-    (let [json-str (lz/decompressFromEncodedURIComponent s)
-          reader (t/reader :json)]
-      (when json-str
-        (t/read reader json-str)))
+    (when-let [json-str (compression/decompress-uri s)]
+      (when (pos? (count json-str))
+        (t/read transit-reader json-str)))
     (catch :default e
       (js/console.error "Error decoding state:" e)
       nil)))

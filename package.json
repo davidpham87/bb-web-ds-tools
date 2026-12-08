@@ -3,6 +3,8 @@
     "version": "0.6.0",
     "private": true,
     "dependencies": {
+        "@bokuweb/zstd-wasm": "^0.0.28",
+        "@duckdb/duckdb-wasm": "^1.30.0",
         "@js-joda/core": "^5.6.5",
         "@js-joda/timezone": "^2.22.0",
         "@mediapipe/tasks-genai": "^0.10.25",
@@ -39,10 +41,10 @@
     },
     "scripts": {
         "build": "npm install && npx shadow-cljs release app && npx webpack --config-name app",
-        "test": "npx shadow-cljs compile test && npx webpack --config-name test && karma start --single-run",
+        "test": "npx shadow-cljs compile test && npx webpack --config-name test && cp node_modules/@bokuweb/zstd-wasm/dist/web/zstd.wasm target/test/zstd.wasm && karma start --single-run",
         "storybook": "storybook dev -p 6006",
         "build-storybook": "storybook build",
         "dev-stories": "npx shadow-cljs watch stories",
-        "postinstall": "mkdir -p docs/js/libs/vs docs/css docs/js/libs/monaco-esm && cp -r node_modules/monaco-editor/min/vs/* docs/js/libs/vs/ && cp -r node_modules/monaco-editor/esm/* docs/js/libs/monaco-esm/ && cp node_modules/@sqlite.org/sqlite-wasm/sqlite-wasm/jswasm/sqlite3.js docs/js/libs/ && cp node_modules/@sqlite.org/sqlite-wasm/sqlite-wasm/jswasm/sqlite3.wasm docs/js/libs/"
+        "postinstall": "mkdir -p docs/js/libs/vs docs/css docs/js/libs/monaco-esm && cp -r node_modules/monaco-editor/min/vs/* docs/js/libs/vs/ && cp -r node_modules/monaco-editor/esm/* docs/js/libs/monaco-esm/ && cp node_modules/@sqlite.org/sqlite-wasm/sqlite-wasm/jswasm/sqlite3.js docs/js/libs/ && cp node_modules/@sqlite.org/sqlite-wasm/sqlite-wasm/jswasm/sqlite3.wasm docs/js/libs/ && cp node_modules/@bokuweb/zstd-wasm/dist/web/zstd.wasm docs/js/libs/zstd.wasm"
     }
 }
