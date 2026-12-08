@@ -44,14 +44,16 @@
   ["/"
    ["" {:name :landing-page :label "Home" :view landing/landing-page}]
    ["workspaces" {:name :workspaces :label "Workspaces" :view workspaces/main-panel}]
-   ["malli" {:name :malli :label "Malli" :view malli/panel}
-    ["/:tab" {:name :malli-tab :label "Malli" :view malli/panel
+   ["malli" {:label "Malli" :view malli/panel}
+    ["" {:name :malli}]
+    ["/:tab" {:name :malli-tab
               :parameters {:path {:tab string?}}}]]
    ["honeysql" {:name :honeysql :label "HoneySQL" :view honeysql/panel}]
    ["vega-lite" {:name :vega-lite :label "Vega-Lite" :view vega-lite/panel}]
    ["gemma" {:name :gemma :label "Gemma" :view gemma/panel}]
-   ["code" {:name :code :label "Code" :view code/panel}
-    ["/:tab" {:name :code-tab :label "Code" :view code/panel
+   ["code" {:label "Code" :view code/panel}
+    ["" {:name :code}]
+    ["/:tab" {:name :code-tab
               :parameters {:path {:tab string?}}}]]
    ["datasets" {:name :datasets :label "Datasets" :view datasets/panel}]
    ["changelog" {:name :changelog :label "Changelog" :view changelog/panel}]

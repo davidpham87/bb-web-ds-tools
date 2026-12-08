@@ -98,9 +98,9 @@
   "Loads the Pyodide runtime and awaits micropip before signaling :ready."
   []
   (try
-    (js/importScripts "https://cdn.jsdelivr.net/pyodide/v0.29.0/full/pyodide.js")
+    (js/importScripts "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js")
     (-> (js/loadPyodide
-         (clj->js {:indexURL "https://cdn.jsdelivr.net/pyodide/v0.29.0/full/"
+         (clj->js {:indexURL "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/"
                    :stdout (fn [text] (post-msg {:type :stdout :text (str text)}))
                    :stderr (fn [text] (post-msg {:type :error :text (str text)}))}))
         (.then (fn [^js p]

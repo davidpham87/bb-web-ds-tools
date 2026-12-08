@@ -59,3 +59,22 @@
                          (done))
                        500))))))
             500))))
+
+(deftest reconcile-prop-update-test
+  (let [s0 {:last-prop "(+ 1 1)" :pending ["" "new"]}
+        s1 (editor/reconcile-prop-update s0 "" "new")
+        s2 (editor/reconcile-prop-update (dissoc s1 :apply?) "new" "new")
+        s3 (editor/reconcile-prop-update {:last-prop "init" :pending ["a" "b"]} "b" "b")
+        s4 (editor/reconcile-prop-update {:last-prop "a" :pending ["b"]} "a" "b")
+        s5 (editor/reconcile-prop-update {:last-prop "a" :pending ["b"]} "external" "b")]
+    (is (false? (:apply? s1)))
+    (is (= ["new"] (:pending s1)))
+    (is (false? (:apply? s2)))
+    (is (= [] (:pending s2)))
+    (is (false? (:apply? s3)))
+    (is (= [] (:pending s3)))
+    (is (false? (:apply? s4)))
+    (is (= ["b"] (:pending s4)))
+    (is (true? (:apply? s5)))
+    (is (= "external" (:last-prop s5)))
+    (is (= [] (:pending s5)))))

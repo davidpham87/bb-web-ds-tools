@@ -15,7 +15,7 @@
 
 (def packages
   "List of Python packages to install via micropip on initialization."
-  ["numpy" "pandas" "altair" "cytoolz" "scikit-learn" "sqlite3" "protobuf"
+  ["numpy" "pandas" "altair" "cytoolz" "scikit-learn" "protobuf"
    "vega-datasets"])
 
 (def plot-code
@@ -78,7 +78,9 @@ chart.to_html()")
   (let [{:keys [type text value key]} msg]
     (case (keyword type)
       :ready (rf/dispatch [::on-ready])
-      :error (rf/dispatch [::portal/submit msg])
+      :error (do
+               (rf/dispatch [::set-loading false])
+               (rf/dispatch [::portal/submit msg]))
       :result (rf/dispatch [::portal/submit value])
       :stdout (rf/dispatch [::portal/submit [:portal.viewer/code text]
                             :portal.viewer/hiccup])

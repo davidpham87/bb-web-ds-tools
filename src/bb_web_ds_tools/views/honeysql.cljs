@@ -55,11 +55,14 @@
 (rf/reg-event-db
  :honeysql/initialize
  (fn [db _]
-   (-> db
-       (assoc-in [:user-input :honeysql :default]
-                 {:input "{:select [:id :username :email]\n :from [:users]\n :where [:and\n         [:= :active true]\n         [:> :created_at \"2023-01-01\"]]}"})
-       (assoc ::honeysql {:output ""
-                          :duckdb default-duckdb-state}))))
+   (let [existing-input (get-in db [:user-input :honeysql :default :input])]
+     (-> db
+         (cond-> (str/blank? existing-input)
+           (assoc-in [:user-input :honeysql :default]
+                     {:input "{:select [:id :username :email]\n :from [:users]\n :where [:and\n         [:= :active true]\n         [:> :created_at \"2023-01-01\"]]}"}))
+         (update ::honeysql #(merge {:output ""
+                                     :duckdb default-duckdb-state}
+                                    %))))))
 
 (rf/reg-event-db
  :honeysql/update-input
@@ -230,13 +233,14 @@
                 shown-rows))]])]))
 
 (defn panel
-  "Renders the HoneySQL view panel.
+  "Renders the HoneySQL view panel and initializes state on mount.
 
   Returns:
     vector: A hiccup vector."
   []
   (let [state-sub (rf/subscribe [:honeysql/panel-state])
         duck-sub  (rf/subscribe [:honeysql/duckdb-state])]
+    (rf/dispatch [:honeysql/initialize])
     (fn []
       (let [{:keys [input output]} @state-sub
             {:keys [loading? result error] :as duck-state} @duck-sub

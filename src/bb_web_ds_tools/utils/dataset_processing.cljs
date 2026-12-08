@@ -484,7 +484,7 @@ Line 3: 123-456-7890")
   "Sorts the data based on sort column and direction."
   [data sort-col sort-dir]
   (if sort-col
-    (sort-by sort-col (if (= sort-dir :asc) compare #(compare %2 %1)) data)
+    (sort-by #(get % sort-col) (if (= sort-dir :asc) compare #(compare %2 %1)) data)
     data))
 
 (defn get-pagination-info

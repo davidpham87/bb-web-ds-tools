@@ -25,6 +25,33 @@
         "markdown" "markdown"
         "clojure")))
 
+(defn reconcile-prop-update
+  "Pure state transition deciding whether an incoming React `:value` prop
+   represents a genuine external update or a stale echo of in-flight editor edits."
+  [{:keys [last-prop pending]} norm-prop norm-curr]
+  (let [pending   (or pending [])
+        match-idx (first (keep-indexed (fn [idx v] (when (= v norm-prop) idx)) pending))]
+    (cond
+      (some? match-idx)
+      {:apply?    false
+       :last-prop norm-prop
+       :pending   (subvec pending (inc match-idx))}
+
+      (= norm-prop last-prop)
+      {:apply?    false
+       :last-prop norm-prop
+       :pending   pending}
+
+      (= norm-prop norm-curr)
+      {:apply?    false
+       :last-prop norm-prop
+       :pending   []}
+
+      :else
+      {:apply?    true
+       :last-prop norm-prop
+       :pending   []})))
+
 (defn- build-editor-options [value lang theme settings options]
   (merge
    {:value (or value "")
@@ -54,14 +81,15 @@
   Returns:
     vector: A hiccup vector."
   [_]
-  (let [container-ref   (atom nil)
-        editor-instance (atom nil)
-        disposables     (atom [])
-        on-change-ref   (atom nil)
-        last-emitted    (atom nil)
-        last-options    (atom nil)
-        current-theme   (rf/subscribe [::theme-events/current-theme])
-        global-settings (rf/subscribe [::settings-events/editor-settings])]
+  (let [container-ref      (atom nil)
+        editor-instance    (atom nil)
+        disposables        (atom [])
+        on-change-ref      (atom nil)
+        sync-state         (atom {:last-prop nil :pending []})
+        applying-external? (atom false)
+        last-options       (atom nil)
+        current-theme      (rf/subscribe [::theme-events/current-theme])
+        global-settings    (rf/subscribe [::settings-events/editor-settings])]
     (r/create-class
      {:displayName "monaco-editor"
       :component-did-mount
@@ -77,6 +105,7 @@
             (when editor
               (reset! editor-instance editor)
               (reset! on-change-ref on-change)
+              (reset! sync-state {:last-prop (normalize-value value) :pending []})
               (reset! last-options (merge options
                                           {:fontSize (:font-size settings)
                                            :wordWrap (:word-wrap settings)}))
@@ -87,12 +116,20 @@
               (let [content-sub (.onDidChangeModelContent
                                  editor
                                  (fn []
-                                   (let [new-val (.getValue editor)]
-                                     (reset! last-emitted (normalize-value new-val))
-                                     (when-let [handler @on-change-ref]
-                                       (if (vector? handler)
-                                         (rf/dispatch (conj handler new-val))
-                                         (handler new-val))))))
+                                   (when-not @applying-external?
+                                     (let [new-val  (.getValue editor)
+                                           norm-val (normalize-value new-val)]
+                                       (swap! sync-state
+                                              (fn [st]
+                                                (let [next-p (conj (or (:pending st) []) norm-val)
+                                                      capped (if (> (count next-p) 32)
+                                                               (subvec next-p (- (count next-p) 32))
+                                                               next-p)]
+                                                  (assoc st :pending capped))))
+                                       (when-let [handler @on-change-ref]
+                                         (if (vector? handler)
+                                           (rf/dispatch (conj handler new-val))
+                                           (handler new-val)))))))
                     focus-sub   (when on-focus (.onDidFocusEditorText editor on-focus))
                     blur-sub    (when on-blur (.onDidBlurEditorText editor on-blur))]
                 (reset! disposables (into [] (keep identity) [content-sub focus-sub blur-sub])))))
@@ -106,19 +143,26 @@
               settings @global-settings]
           (reset! on-change-ref on-change)
           (when editor
-            ;; Only push external value edits when prop genuinely differs from editor model
+            ;; Only push external value edits when prop genuinely differs from in-flight edits
             (let [norm-prop (normalize-value value)
-                  norm-curr (normalize-value (.getValue editor))]
-              (when (and (not= norm-curr norm-prop)
-                         (not= @last-emitted norm-prop))
-                (let [model (.getModel editor)
-                      full-range (.getFullModelRange model)]
-                  (.executeEdits editor "update-value"
-                                 (clj->js [{:range full-range
-                                            :text (or value "")
-                                            :forceMoveMarkers true}]))
-                  (.pushUndoStop editor)))
-              (reset! last-emitted nil))
+                  norm-curr (normalize-value (.getValue editor))
+                  {:keys [apply? last-prop pending]}
+                  (reconcile-prop-update @sync-state norm-prop norm-curr)]
+              (reset! sync-state {:last-prop last-prop :pending pending})
+              (when apply?
+                (let [model (.getModel editor)]
+                  (reset! applying-external? true)
+                  (try
+                    (if (:readOnly options)
+                      (.setValue model (or value ""))
+                      (let [full-range (.getFullModelRange model)]
+                        (.executeEdits editor "update-value"
+                                       (clj->js [{:range full-range
+                                                  :text (or value "")
+                                                  :forceMoveMarkers true}]))
+                        (.pushUndoStop editor)))
+                    (finally
+                      (reset! applying-external? false))))))
 
             (let [lang (resolve-language language mode)
                   model (.getModel editor)

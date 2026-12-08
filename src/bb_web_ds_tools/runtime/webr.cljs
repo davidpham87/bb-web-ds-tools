@@ -135,7 +135,7 @@
       (if (exists? js/WebR)
         (try
           (let [options {:channelType 3 ;; PostMessage
-                         :baseUrl "https://webr.r-wasm.org/v0.5.7/"}
+                         :baseUrl "https://webr.r-wasm.org/v0.6.1/"}
                 webr (new js/WebR (clj->js options))]
             (<p! (init-obj webr))
             (reset! webr-instance webr)
@@ -262,13 +262,20 @@
         h (:container-height webr-settings)
         s (:canvas-scale webr-settings)]
     (doseq [img (array-seq images)]
-      (let [data-url (image-bitmap->data-url img)
-            canvas-hiccup [:div {:style {:width w :height h}}
+      (let [img-w (get-width img)
+            img-h (get-height img)
+            scaled-w (int (* img-w s))
+            scaled-h (int (* img-h s))
+            data-url (image-bitmap->data-url img)
+            canvas-hiccup [:div {:style {:max-width w :max-height h}}
                            [:canvas
-                            {:width (int (* (get-width img) s))
-                             :height (int (* (get-height img) s))
-                             :style {:background-image (str "url(" data-url ")")
-                                     :background-size "cover"}}]]]
+                            {:width scaled-w
+                             :height scaled-h
+                             :style {:display "block"
+                                     :max-width "100%"
+                                     :background-image (str "url(" data-url ")")
+                                     :background-size "contain"
+                                     :background-repeat "no-repeat"}}]]]
         (rf/dispatch [::portal/submit canvas-hiccup :portal.viewer/hiccup])))))
 
 (defn- is-dataframe? [^js shelter ^js obj]

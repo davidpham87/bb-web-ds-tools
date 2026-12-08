@@ -4,20 +4,20 @@
     "private": true,
     "dependencies": {
         "@bokuweb/zstd-wasm": "^0.0.28",
-        "@duckdb/duckdb-wasm": "^1.30.0",
+        "@duckdb/duckdb-wasm": "^1.32.0",
         "@js-joda/core": "^5.6.5",
         "@js-joda/timezone": "^2.22.0",
-        "@mediapipe/tasks-genai": "^0.10.25",
-        "@sqlite.org/sqlite-wasm": "^3.51.1-build1",
+        "@mediapipe/tasks-genai": "^0.10.30",
+        "@sqlite.org/sqlite-wasm": "^3.54.1-build1",
         "js-yaml": "^4.1.1",
         "lz-string": "^1.5.0",
-        "monaco-editor": "^0.55.1",
+        "monaco-editor": "^0.58.0",
         "papaparse": "^5.5.3",
         "react": "^18.2.0",
         "react-dom": "^18.2.0",
-        "vega": "^6.2.0",
-        "vega-embed": "^7.1.0",
-        "vega-lite": "^6.4.1"
+        "vega": "^6.4.0",
+        "vega-embed": "^7.4.1",
+        "vega-lite": "^6.5.0"
     },
     "devDependencies": {
         "@pyodide/webpack-plugin": "^1.4.0",
@@ -32,12 +32,12 @@
         "playwright": "^1.57.0",
         "process": "^0.11.10",
         "prop-types": "^15.8.1",
-        "pyodide": "^0.29.0",
-        "shadow-cljs": "3.2.1",
+        "pyodide": "^314.0.8",
+        "shadow-cljs": "3.5.15",
         "storybook": "^8.6.14",
         "style-loader": "^4.0.0",
         "webpack": "^5.103.0",
-        "webpack-cli": "^6.0.1"
+        "webpack-cli": "^7.3.3"
     },
     "scripts": {
         "build": "npm install && npx shadow-cljs release app && npx webpack --config-name app",
@@ -45,6 +45,6 @@
         "storybook": "storybook dev -p 6006",
         "build-storybook": "storybook build",
         "dev-stories": "npx shadow-cljs watch stories",
-        "postinstall": "mkdir -p docs/js/libs/vs docs/css docs/js/libs/monaco-esm && cp -r node_modules/monaco-editor/min/vs/* docs/js/libs/vs/ && cp -r node_modules/monaco-editor/esm/* docs/js/libs/monaco-esm/ && cp node_modules/@sqlite.org/sqlite-wasm/sqlite-wasm/jswasm/sqlite3.js docs/js/libs/ && cp node_modules/@sqlite.org/sqlite-wasm/sqlite-wasm/jswasm/sqlite3.wasm docs/js/libs/ && cp node_modules/@bokuweb/zstd-wasm/dist/web/zstd.wasm docs/js/libs/zstd.wasm"
+        "postinstall": "mkdir -p docs/js/libs/vs docs/css docs/js/libs/monaco-esm && cp -r node_modules/monaco-editor/min/vs/* docs/js/libs/vs/ && cp -r node_modules/monaco-editor/esm/* docs/js/libs/monaco-esm/ && cp node_modules/@sqlite.org/sqlite-wasm/dist/index.mjs docs/js/libs/sqlite3.js && cp node_modules/@sqlite.org/sqlite-wasm/dist/sqlite3.wasm docs/js/libs/ && cp node_modules/@bokuweb/zstd-wasm/dist/web/zstd.wasm docs/js/libs/zstd.wasm"
     }
 }
