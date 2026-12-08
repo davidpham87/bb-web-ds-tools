@@ -7,11 +7,14 @@
             [bb-web-ds-tools.components.layout :as l]
             [bb-web-ds-tools.components.layout.tool-view :refer [tool-view]]
             [bb-web-ds-tools.components.navigation :as nav]
+            [bb-web-ds-tools.components.workspace-shell :as ws-shell]
             [bb-web-ds-tools.domain.formats :as formats]
             [bb-web-ds-tools.portal :as portal :refer [portal-frame portal-panel]]
             [bb-web-ds-tools.events.settings :as settings-events]
             [bb-web-ds-tools.theme :as t]
             [bb-web-ds-tools.utils.dataset-processing :as dp]
+            [bb-web-ds-tools.vfs.core :as vfs]
+            [bb-web-ds-tools.vfs.state :as vfs-state]
             [bb-web-ds-tools.workspaces.persistence :as wp]
             [bb-web-ds-tools.utils.io :as io]
             [bb-web-ds-tools.runtime.duckdb :as duckdb]
@@ -69,6 +72,76 @@
                  (filter #(re-find #"\.(json|csv|tsv|md)$" %))
                  matches)))))
 
+(defn- find-dataset-for-vfs-path
+  "Finds an existing `[id item]` pair in `items` matching `norm-path` by `:vfs-path`,
+   or falling back to an unlinked item with matching `:name`."
+  [items norm-path file-name]
+  (or (some (fn [[id item]]
+              (when (= (:vfs-path item) norm-path)
+                [id item]))
+            items)
+      (some (fn [[id item]]
+              (when (and (nil? (:vfs-path item))
+                         (= (:name item) file-name))
+                [id item]))
+            items)))
+
+(defn- parse-vfs-dataset-content
+  "Parses raw VFS file `content` for `fmt`, falling back to `[{:raw content}]`
+   when parsing fails or returns empty for non-tabular text."
+  [fmt content]
+  (let [text (or content "")]
+    (try
+      (let [parsed (dp/parse-dataset fmt (formats/default-structure fmt) text)]
+        (cond
+          (nil? parsed)
+          (if (str/blank? text) [] [{:raw text}])
+
+          (and (coll? parsed)
+               (empty? parsed)
+               (not (str/blank? text))
+               (not (contains? (set formats/dataset-import-formats) fmt)))
+          [{:raw text}]
+
+          :else parsed))
+      (catch :default _
+        [{:raw text}]))))
+
+(defn serialize-dataset-for-path
+  "Serializes `dataset` into text matching the target VFS `path` extension.
+   Defaults to CSV (`:columnar`) when the extension is unknown."
+  [dataset path]
+  (let [rows (or (:data dataset) [])
+        fmt  (formats/format-from-filename path :csv)]
+    (if (contains? (set formats/dataset-export-formats) fmt)
+      (dp/convert-data rows fmt (formats/default-structure fmt))
+      (dp/convert-data rows :csv :columnar))))
+
+(defn- default-new-dataset-save-path
+  "Computes the default VFS save path for the `:new` importer buffer."
+  [new-ds-state]
+  (let [fmt  (or (:format new-ds-state) :csv)
+        ext  (get-in formats/formats [fmt :format/default-ext] "csv")
+        stem (duckdb/sanitize-table-name (or (:name new-ds-state) "dataset"))]
+    (str "/data/" stem "." ext)))
+
+(defn compute-save-context
+  "Computes `{:mode ... :default-path ...}` for `workspace-shell`'s `+ Save File` bar."
+  [{:keys [active-id active-dataset sql-mode? duck-state new-ds-state]}]
+  (cond
+    sql-mode?
+    {:mode :sql
+     :default-path (or (:sql-vfs-path duck-state) "/queries/query.sql")}
+
+    (and active-dataset (not= active-id :new))
+    {:mode :dataset
+     :default-path (or (:vfs-path active-dataset)
+                       (str "/data/" (duckdb/sanitize-table-name (:name active-dataset)) ".csv"))}
+
+    :else
+    {:mode :new
+     :default-path (default-new-dataset-save-path new-ds-state)}))
+
 ;; --- HTTP Effect Boundary ---
 
 (rf/reg-fx
@@ -92,6 +165,7 @@
   {:status :idle
    :table-name nil
    :sql ""
+   :sql-vfs-path nil
    :result nil
    :error nil
    :loading? false
@@ -137,6 +211,12 @@
  :<- [::component-root]
  (fn [root]
    (:active-dataset-id root)))
+
+(rf/reg-sub
+ ::view-tab
+ :<- [::component-root]
+ (fn [root]
+   (:active-sub-tab root)))
 
 (rf/reg-sub
  ::new-dataset-state
@@ -191,6 +271,40 @@
    (assoc-in db [::datasets :active-dataset-id] id)))
 
 (rf/reg-event-db
+ ::set-view-tab
+ (fn [db [_ tab]]
+   (assoc-in db [::datasets :active-sub-tab] tab)))
+
+(rf/reg-event-fx
+ ::select-dataset-item
+ (fn [{:keys [db]} [_ id]]
+   (let [ds      (get-in db [:user-input :datasets :items id])
+         vfs-val (get db vfs-state/vfs-db-key)
+         vfs-p   (:vfs-path ds)
+         in-vfs? (and vfs-val vfs-p (vfs/ok? (vfs/read-file vfs-val vfs-p)))]
+     {:db (-> db
+              (assoc-in [::datasets :active-dataset-id] id)
+              (assoc-in [::datasets :active-sub-tab] nil)
+              (assoc-in [::datasets :duckdb :sql-vfs-path] nil))
+      :fx (if vfs-val
+            (if in-vfs?
+              [[:dispatch [::vfs-state/open-tab :datasets vfs-p]]]
+              [[:dispatch [::vfs-state/activate-scratch :datasets]]])
+            [])})))
+
+(rf/reg-event-fx
+ ::activate-new-dataset
+ (fn [{:keys [db]} _]
+   (let [vfs-val (get db vfs-state/vfs-db-key)]
+     {:db (-> db
+              (assoc-in [::datasets :active-dataset-id] :new)
+              (assoc-in [::datasets :active-sub-tab] nil)
+              (assoc-in [::datasets :duckdb :sql-vfs-path] nil))
+      :fx (if vfs-val
+            [[:dispatch [::vfs-state/activate-scratch :datasets]]]
+            [])})))
+
+(rf/reg-event-db
  ::update-new-dataset-state
  (fn [db [_ k v]]
    (assoc-in db [:user-input :datasets :new-dataset-state k] v)))
@@ -203,26 +317,180 @@
 
 (rf/reg-event-db
  ::add-dataset
- (fn [db [_ {:keys [id name data norm-config]}]]
-   (let [existing-id (when (and id (get-in db [:user-input :datasets :items id])) id)
-         ds-id       (or existing-id id (str (random-uuid)))
+ (fn [db [_ {:keys [id name data norm-config vfs-path]}]]
+   (let [existing-id  (when (and id (get-in db [:user-input :datasets :items id])) id)
+         ds-id        (or existing-id id (str (random-uuid)))
          {:keys [rows columns]} (prepare-dataset-rows data norm-config)
-         view-state  (get-in db [:user-input :datasets :items ds-id :view-state] (default-view-state))]
+         existing-ds  (get-in db [:user-input :datasets :items ds-id])
+         view-state   (get existing-ds :view-state (default-view-state))
+         resolved-vfs (or vfs-path (:vfs-path existing-ds))]
      (-> db
          (assoc-in [:user-input :datasets :items ds-id]
-                   {:id ds-id
-                    :name (or name (get-in db [:user-input :datasets :items ds-id :name]) "Untitled Dataset")
-                    :data rows
-                    :columns columns
-                    :view-state view-state})
-         (assoc-in [::datasets :active-dataset-id] ds-id)))))
+                   (cond-> {:id ds-id
+                            :name (or name (:name existing-ds) "Untitled Dataset")
+                            :data rows
+                            :columns columns
+                            :view-state view-state}
+                     resolved-vfs (assoc :vfs-path resolved-vfs)))
+         (assoc-in [::datasets :active-dataset-id] ds-id)
+         (assoc-in [::datasets :active-sub-tab] nil)))))
 
 (rf/reg-event-db
  ::delete-dataset
  (fn [db [_ id]]
    (-> db
        (update-in [:user-input :datasets :items] dissoc id)
-       (assoc-in [::datasets :active-dataset-id] :new))))
+       (assoc-in [::datasets :active-dataset-id] :new)
+       (assoc-in [::datasets :active-sub-tab] nil))))
+
+(rf/reg-event-fx
+ ::remove-dataset-item
+ (fn [{:keys [db]} [_ id]]
+   (let [ds             (get-in db [:user-input :datasets :items id])
+         vfs-val        (get db vfs-state/vfs-db-key)
+         ws-id          (when vfs-val (vfs/active-workspace-id vfs-val))
+         cur-active-tab (when ws-id
+                          (get-in db [vfs-state/ui-db-key :tabs-by-workspace ws-id :view-active :datasets]))
+         clear-tab?     (and ws-id (:vfs-path ds) (= cur-active-tab (:vfs-path ds)))]
+     {:fx (cond-> [[:dispatch [::delete-dataset id]]]
+            clear-tab?
+            (conj [:dispatch [::vfs-state/activate-scratch :datasets]]))})))
+
+(rf/reg-event-fx
+ ::open-vfs-file
+ (fn [{:keys [db]} [_ path]]
+   (let [vfs-val (get db vfs-state/vfs-db-key)
+         res     (when vfs-val (vfs/read-file vfs-val path))]
+     (if-not (and res (vfs/ok? res))
+       {}
+       (let [{:file/keys [name content format] norm-path :file/path} (:ok res)
+             file-name      (or name (vfs/file-name norm-path))
+             fmt            (or format (formats/format-from-filename norm-path :text))
+             ws-id          (vfs/active-workspace-id vfs-val)
+             cur-active-tab (get-in db [vfs-state/ui-db-key :tabs-by-workspace ws-id :view-active :datasets])
+             open-tab-fx    (if (not= cur-active-tab norm-path)
+                              [[:dispatch [::vfs-state/open-tab :datasets norm-path]]]
+                              [])]
+         (if (= :sql (formats/format-from-filename norm-path fmt))
+           {:db (-> db
+                    (update-in [::datasets :duckdb]
+                               #(assoc (merge default-duckdb-state %)
+                                       :sql (or content "")
+                                       :sql-vfs-path norm-path))
+                    (assoc-in [::datasets :active-sub-tab] :sql))
+            :fx open-tab-fx}
+           (let [items    (get-in db [:user-input :datasets :items] {})
+                 existing (find-dataset-for-vfs-path items norm-path file-name)]
+             (if existing
+               (let [[ds-id ds-item] existing
+                     updated-item    (cond-> ds-item
+                                       (nil? (:vfs-path ds-item))
+                                       (assoc :vfs-path norm-path))]
+                 {:db (-> db
+                          (assoc-in [:user-input :datasets :items ds-id] updated-item)
+                          (assoc-in [::datasets :active-dataset-id] ds-id)
+                          (assoc-in [::datasets :active-sub-tab] nil)
+                          (assoc-in [::datasets :duckdb :sql-vfs-path] nil))
+                  :fx open-tab-fx})
+               (let [parsed (parse-vfs-dataset-content fmt (or content ""))
+                     {:keys [rows columns]} (prepare-dataset-rows parsed nil)
+                     ds-id  (str (random-uuid))
+                     new-ds {:id         ds-id
+                             :name       file-name
+                             :vfs-path   norm-path
+                             :data       rows
+                             :columns    columns
+                             :view-state (default-view-state)}]
+                 {:db (-> db
+                          (assoc-in [:user-input :datasets :items ds-id] new-ds)
+                          (assoc-in [::datasets :active-dataset-id] ds-id)
+                          (assoc-in [::datasets :active-sub-tab] nil)
+                          (assoc-in [::datasets :duckdb :sql-vfs-path] nil))
+                  :fx open-tab-fx})))))))))
+
+(rf/reg-event-db
+ ::set-sql-vfs-path
+ (fn [db [_ path]]
+   (-> db
+       (assoc-in [::datasets :duckdb :sql-vfs-path] path)
+       (assoc-in [::datasets :active-sub-tab] :sql))))
+
+(rf/reg-event-db
+ ::set-dataset-vfs-path
+ (fn [db [_ ds-id path]]
+   (if (get-in db [:user-input :datasets :items ds-id])
+     (assoc-in db [:user-input :datasets :items ds-id :vfs-path] path)
+     db)))
+
+(rf/reg-event-fx
+ ::save-sql-to-vfs
+ (fn [{:keys [db]} [_ save-path]]
+   (let [duck-state (merge default-duckdb-state (get-in db [::datasets :duckdb]))
+         raw-path   (or (when-not (str/blank? (str (or save-path ""))) save-path)
+                        (:sql-vfs-path duck-state)
+                        "/queries/query.sql")
+         norm-res   (vfs/normalize-path raw-path)
+         norm-path  (if (vfs/ok? norm-res) (:ok norm-res) raw-path)
+         sql        (or (:sql duck-state) "")]
+     {:fx [[:dispatch [::vfs-state/create-file-from-buffer
+                       {:path                norm-path
+                        :content             sql
+                        :view-key            :datasets
+                        :on-created-dispatch [::set-sql-vfs-path norm-path]}]]]})))
+
+(rf/reg-event-fx
+ ::save-dataset-to-vfs
+ (fn [{:keys [db]} [_ ds-id save-path override-content]]
+   (if-let [ds (get-in db [:user-input :datasets :items ds-id])]
+     (let [raw-path  (or (when-not (str/blank? (str (or save-path ""))) save-path)
+                         (:vfs-path ds)
+                         (str "/data/" (duckdb/sanitize-table-name (:name ds)) ".csv"))
+           norm-res  (vfs/normalize-path raw-path)
+           norm-path (if (vfs/ok? norm-res) (:ok norm-res) raw-path)
+           content   (if (some? override-content)
+                       override-content
+                       (serialize-dataset-for-path ds norm-path))]
+       {:fx [[:dispatch [::vfs-state/create-file-from-buffer
+                         {:path                norm-path
+                          :content             content
+                          :view-key            :datasets
+                          :on-created-dispatch [::set-dataset-vfs-path ds-id norm-path]}]]]})
+     {})))
+
+(rf/reg-event-fx
+ ::save-new-buffer-to-vfs
+ (fn [{:keys [db]} [_ save-path]]
+   (let [new-ds    (get-in db [:user-input :datasets :new-dataset-state])
+         raw-path  (or (when-not (str/blank? (str (or save-path ""))) save-path)
+                       (default-new-dataset-save-path new-ds))
+         norm-res  (vfs/normalize-path raw-path)
+         norm-path (if (vfs/ok? norm-res) (:ok norm-res) raw-path)
+         content   (or (:text new-ds) "")]
+     {:fx [[:dispatch [::vfs-state/create-file-from-buffer
+                       {:path                norm-path
+                        :content             content
+                        :view-key            :datasets
+                        :on-created-dispatch [::open-vfs-file norm-path]}]]]})))
+
+(rf/reg-event-fx
+ ::save-active-buffer-to-vfs
+ (fn [{:keys [db]} [_ save-path]]
+   (let [active-id      (get-in db [::datasets :active-dataset-id])
+         active-dataset (get-in db [:user-input :datasets :items active-id])
+         active-sub-tab (get-in db [::datasets :active-sub-tab])
+         sql-mode?      (or (= active-sub-tab :sql)
+                            (and active-dataset
+                                 (not= active-id :new)
+                                 (= :sql (get-in active-dataset [:view-state :mode]))))]
+     (cond
+       sql-mode?
+       {:fx [[:dispatch [::save-sql-to-vfs save-path]]]}
+
+       (and active-dataset (not= active-id :new))
+       {:fx [[:dispatch [::save-dataset-to-vfs active-id save-path]]]}
+
+       :else
+       {:fx [[:dispatch [::save-new-buffer-to-vfs save-path]]]}))))
 
 (rf/reg-event-db
  ::update-dataset-name
@@ -438,10 +706,17 @@
  (fn [root]
    (merge default-duckdb-state (:duckdb root))))
 
-(rf/reg-event-db
+(rf/reg-event-fx
  ::duckdb-set-sql
- (fn [db [_ sql]]
-   (assoc-in db [::datasets :duckdb :sql] sql)))
+ (fn [{:keys [db]} [_ sql]]
+   (let [active-sub-tab (get-in db [::datasets :active-sub-tab])
+         sql-vfs-path   (get-in db [::datasets :duckdb :sql-vfs-path])
+         new-sql        (or sql "")
+         db'            (assoc-in db [::datasets :duckdb :sql] new-sql)]
+     (if (and (= active-sub-tab :sql) (some? sql-vfs-path))
+       {:db db'
+        :fx [[:dispatch [::vfs-state/write-file sql-vfs-path new-sql]]]}
+       {:db db'}))))
 
 (rf/reg-event-db
  ::duckdb-result
@@ -695,16 +970,17 @@
                                  :on-change #(when (not-empty (.. % -target -value))
                                                (rf/dispatch [::fetch-vega-dataset (.. % -target -value)]))}
                         [:option {:value ""} "Select Example Data..."]
-                        (mapv (fn [ds] [:option {:key ds :value ds} ds]) @vega-list)])]
+                        (for [ds @vega-list]
+                          ^{:key ds}
+                          [:option {:value ds} ds])])]
 
                     [l/flex-row {:class "space-x-2"}
-                     (mapv (fn [f]
-                             [c/button {:size :xs
-                                        :key f
-                                        :class (if (= fmt f) (str t/bg-button-primary " text-white") "")
-                                        :on-click #(rf/dispatch [::select-import-format f])}
-                              (formats/label f)])
-                           formats/dataset-import-formats)]]
+                     (for [f formats/dataset-import-formats]
+                       ^{:key f}
+                       [c/button {:size :xs
+                                  :class (if (= fmt f) (str t/bg-button-primary " text-white") "")
+                                  :on-click #(rf/dispatch [::select-import-format f])}
+                        (formats/label f)])]]
           :editor [:div {:class "flex flex-col space-y-4 h-full"}
                    [c/input {:value dataset-name
                              :placeholder "Dataset Name"
@@ -713,16 +989,15 @@
                    [l/flex-row {:class "items-center space-x-4 flex-wrap gap-y-2"}
                     [l/flex-row {:class "items-baseline space-x-2"}
                      [:span {:class (str "text-sm " t/text-primary)} "Structure:"]
-                     (mapv (fn [s]
-                             [c/button {:size :xs
-                                        :key s
-                                        :disabled (not (contains? supported-structures s))
-                                        :class (if (= structure s)
-                                                 (str t/bg-button-primary " text-white")
-                                                 (if (not (contains? supported-structures s)) "hidden" ""))
-                                        :on-click #(set-state :structure s)}
-                              (get struct-labels s)])
-                           [:columnar :row-maps :row-arrays :tree :lines :raw])]
+                     (for [s [:columnar :row-maps :row-arrays :tree :lines :raw]]
+                       ^{:key s}
+                       [c/button {:size :xs
+                                  :disabled (not (contains? supported-structures s))
+                                  :class (if (= structure s)
+                                           (str t/bg-button-primary " text-white")
+                                           (if (not (contains? supported-structures s)) "hidden" ""))
+                                  :on-click #(set-state :structure s)}
+                        (get struct-labels s)])]
 
                     (when (= fmt :text)
                       [:div {:class "text-xs text-gray-400 p-2 bg-black/10 rounded space-y-1"}
@@ -765,15 +1040,17 @@
                         [:select {:class (str "text-sm border rounded p-1 " t/bg-input " " t/text-primary " " t/border-default)
                                   :value (name (:case norm-config))
                                   :on-change #(set-state :norm-case (keyword (.. % -target -value)))}
-                         (mapv (fn [c] [:option {:key c :value (name c)} (name c)])
-                               [:snake_case :CamelCase :kebab-case])]]
+                         (for [c [:snake_case :CamelCase :kebab-case]]
+                           ^{:key c}
+                           [:option {:value (name c)} (name c)])]]
                        [:div
                         [:span {:class "text-xs block mb-1 text-gray-400"} "Output"]
                         [:select {:class (str "text-sm border rounded p-1 " t/bg-input " " t/text-primary " " t/border-default)
                                   :value (name (:output norm-config))
                                   :on-change #(set-state :norm-output (keyword (.. % -target -value)))}
-                         (mapv (fn [o] [:option {:key o :value (name o)} (name o)])
-                               [:string :keyword :symbol])]]])]
+                         (for [o [:string :keyword :symbol]]
+                           ^{:key o}
+                           [:option {:value (name o)} (name o)])]]])]
 
                    [:div {:class (str "flex-grow " t/bg-input " rounded overflow-hidden shadow-inner border " t/border-default)}
                     [editor/monaco-editor
@@ -937,9 +1214,20 @@
                    ;; Preview and Download
                    [l/flex-row {:class "justify-between items-center"}
                     [:span {:class "text-sm text-gray-500"} (str "Preview (" filename ")")]
-                    [c/button {:class (str t/bg-button-primary " text-white")
-                               :on-click #(io/download-file preview filename (formats/mime-type fmt))}
-                     "Download"]]
+                    (let [export-ext   (get-in formats/formats [fmt :format/default-ext] (name fmt))
+                          clean-stem   (str/replace (or (:name dataset) "dataset") #"\.[^./]+$" "")
+                          vfs-out-path (if (and (:vfs-path dataset)
+                                                (= fmt (formats/format-from-filename (:vfs-path dataset))))
+                                         (:vfs-path dataset)
+                                         (str "/data/" (duckdb/sanitize-table-name clean-stem) "." export-ext))]
+                      [l/flex-row {:class "items-center gap-2"}
+                       [c/button {:size :xs
+                                  :title (str "Save export to VFS: " vfs-out-path)
+                                  :on-click #(rf/dispatch [::save-dataset-to-vfs (:id dataset) vfs-out-path preview])}
+                        "Save to VFS"]
+                       [c/button {:class (str t/bg-button-primary " text-white")
+                                  :on-click #(io/download-file preview filename (formats/mime-type fmt))}
+                        "Download"]])]
 
                    [:div {:class (str "flex-grow " t/bg-input " rounded overflow-hidden shadow-inner border " t/border-default)}
                     [editor/monaco-editor
@@ -962,31 +1250,37 @@
       :component-did-mount
       (fn [this]
         (let [[_ ds] (r/argv this)
-              {:keys [sql]} @duck-sub]
-          (when (and (str/blank? sql) (:name ds))
+              {:keys [sql sql-vfs-path]} @duck-sub]
+          (when (and (str/blank? sql) (nil? sql-vfs-path) (:name ds))
             (let [tname (duckdb/sanitize-table-name (:name ds))]
               (rf/dispatch [::duckdb-set-sql
                             (str "SELECT * FROM " (duckdb/quote-ident tname) " LIMIT 25")])))))
       :reagent-render
       (fn [dataset]
-        (let [{:keys [status table-name sql result error loading? tables]} @duck-sub
-              ds-table    (duckdb/sanitize-table-name (:name dataset))
-              active-tbl  (or table-name ds-table)
-              status-cls  (case status
-                            :ready        "bg-green-900/50 text-green-300 border-green-700/60"
-                            :initializing "bg-yellow-900/50 text-yellow-300 border-yellow-700/60 animate-pulse"
-                            :error        "bg-red-900/50 text-red-300 border-red-700/60"
-                            "bg-black/30 text-gray-300 border-gray-700")
-              status-lbl  (case status
-                            :ready        "DuckDB Ready"
-                            :initializing "Loading WASM..."
-                            :error        "DuckDB Error"
-                            "DuckDB Idle")
-              cols        (:columns result)
-              col-names   (or (seq (:column-names result)) (mapv name cols))
-              rows        (:rows result)
-              max-preview 200
-              shown-rows  (take max-preview rows)]
+        (let [{:keys [status table-name sql sql-vfs-path result error loading? tables]} @duck-sub
+              ds-table        (duckdb/sanitize-table-name (or (:name dataset) "dataset"))
+              active-tbl      (or table-name ds-table)
+              target-sql-path (or sql-vfs-path
+                                  (str "/queries/"
+                                       (if (and active-tbl (not= active-tbl "dataset"))
+                                         active-tbl
+                                         "query")
+                                       ".sql"))
+              status-cls      (case status
+                                :ready        "bg-green-900/50 text-green-300 border-green-700/60"
+                                :initializing "bg-yellow-900/50 text-yellow-300 border-yellow-700/60 animate-pulse"
+                                :error        "bg-red-900/50 text-red-300 border-red-700/60"
+                                "bg-black/30 text-gray-300 border-gray-700")
+              status-lbl      (case status
+                                :ready        "DuckDB Ready"
+                                :initializing "Loading WASM..."
+                                :error        "DuckDB Error"
+                                "DuckDB Idle")
+              cols            (:columns result)
+              col-names       (or (seq (:column-names result)) (mapv name cols))
+              rows            (:rows result)
+              max-preview     200
+              shown-rows      (take max-preview rows)]
           [l/flex-col {:class "space-y-3 p-4 flex-grow overflow-hidden"}
            ;; Toolbar
            [l/flex-row {:class (str "flex-wrap gap-2 items-center justify-between " t/bg-toolbar " p-2 rounded shadow-sm")}
@@ -995,6 +1289,10 @@
               status-lbl]
              [:span {:class (str "text-xs font-mono px-2 py-0.5 rounded bg-black/20 " t/text-secondary)}
               (str "table: " active-tbl)]
+             (when sql-vfs-path
+               [:span {:class (str "text-xs font-mono px-2 py-0.5 rounded bg-black/20 " t/text-accent)
+                       :title "Synced VFS SQL file"}
+                sql-vfs-path])
              (when loading?
                [:span {:class "text-xs text-yellow-400 animate-pulse"} "Running..."])]
             [l/flex-row {:class "flex-wrap items-center gap-2"}
@@ -1021,6 +1319,10 @@
                         :on-click #(rf/dispatch [::duckdb-summarize])}
               "SUMMARIZE (WASM)"]
              [c/button {:size :xs
+                        :title (str "Save SQL to VFS: " target-sql-path)
+                        :on-click #(rf/dispatch [::save-sql-to-vfs target-sql-path])}
+              "Save SQL → VFS"]
+             [c/button {:size :xs
                         :variant :primary
                         :disabled loading?
                         :on-click #(rf/dispatch [::duckdb-run-query])}
@@ -1041,6 +1343,7 @@
 
            ;; SQL Editor
            [:div {:class (str "h-44 shrink-0 " t/bg-input " rounded overflow-hidden border " t/border-default)}
+            ^{:key (or sql-vfs-path "sql")}
             [editor/monaco-editor
              {:value (or sql "")
               :language "sql"
@@ -1101,45 +1404,51 @@
   Returns:
     vector: A hiccup vector."
   [dataset]
-  (let [view-mode (get-in dataset [:view-state :mode] :table)]
-    [l/flex-col {:class "h-full"}
-     [l/flex-row {:class (str "justify-between " t/bg-toolbar " p-2 rounded shadow-sm m-4 mt-0 mb-0")}
-      [l/flex-row {:class "items-baseline space-x-4"}
-       [:input {:class (str "text-2xl font-bold bg-transparent " t/text-accent " border-b border-transparent "
-                            t/border-focus-accent " " t/outline-none)
-                :value (:name dataset)
-                :on-change #(rf/dispatch [::update-dataset-name (:id dataset) (.. % -target -value)])}]
-       [:span {:class (str t/text-secondary " text-sm")} (str (count (:data dataset)) " rows")]]
+  (let [view-tab-sub (rf/subscribe [::view-tab])]
+    (fn [dataset]
+      (let [active-sub-tab @view-tab-sub
+            view-mode      (or active-sub-tab (get-in dataset [:view-state :mode] :table))
+            switch-mode!   (fn [mode]
+                             (rf/dispatch [::set-view-tab nil])
+                             (rf/dispatch [::update-view-state (:id dataset) :mode mode]))]
+        [l/flex-col {:class "h-full min-h-0 overflow-hidden"}
+         [l/flex-row {:class (str "justify-between " t/bg-toolbar " p-2 rounded shadow-sm m-4 mt-3 mb-0 shrink-0")}
+          [l/flex-row {:class "items-baseline space-x-4"}
+           [:input {:class (str "text-2xl font-bold bg-transparent " t/text-accent " border-b border-transparent "
+                                t/border-focus-accent " " t/outline-none)
+                    :value (:name dataset)
+                    :on-change #(rf/dispatch [::update-dataset-name (:id dataset) (.. % -target -value)])}]
+           [:span {:class (str t/text-secondary " text-sm")} (str (count (:data dataset)) " rows")]]
 
-      [l/flex-row {:class "space-x-2 items-center"}
-       ;; View Toggles
-       [:div {:class "flex rounded bg-black/20 p-1 space-x-1"}
-        [c/button {:size :xs
-                   :class (if (= view-mode :table) (str t/bg-button-primary " text-white") "opacity-50 hover:opacity-100")
-                   :on-click #(rf/dispatch [::update-view-state (:id dataset) :mode :table])}
-         "Table"]
-        [c/button {:size :xs
-                   :class (if (= view-mode :portal) (str t/bg-button-primary " text-white") "opacity-50 hover:opacity-100")
-                   :on-click #(rf/dispatch [::update-view-state (:id dataset) :mode :portal])}
-         "Portal"]
-        [c/button {:size :xs
-                   :class (if (= view-mode :export) (str t/bg-button-primary " text-white") "opacity-50 hover:opacity-100")
-                   :on-click #(rf/dispatch [::update-view-state (:id dataset) :mode :export])}
-         "Export"]
-        [c/button {:size :xs
-                   :class (if (= view-mode :sql) (str t/bg-button-primary " text-white") "opacity-50 hover:opacity-100")
-                   :on-click #(rf/dispatch [::update-view-state (:id dataset) :mode :sql])}
-         "SQL (WASM)"]]
+          [l/flex-row {:class "space-x-2 items-center"}
+           ;; View Toggles
+           [:div {:class "flex rounded bg-black/20 p-1 space-x-1"}
+            [c/button {:size :xs
+                       :class (if (= view-mode :table) (str t/bg-button-primary " text-white") "opacity-50 hover:opacity-100")
+                       :on-click #(switch-mode! :table)}
+             "Table"]
+            [c/button {:size :xs
+                       :class (if (= view-mode :portal) (str t/bg-button-primary " text-white") "opacity-50 hover:opacity-100")
+                       :on-click #(switch-mode! :portal)}
+             "Portal"]
+            [c/button {:size :xs
+                       :class (if (= view-mode :export) (str t/bg-button-primary " text-white") "opacity-50 hover:opacity-100")
+                       :on-click #(switch-mode! :export)}
+             "Export"]
+            [c/button {:size :xs
+                       :class (if (= view-mode :sql) (str t/bg-button-primary " text-white") "opacity-50 hover:opacity-100")
+                       :on-click #(switch-mode! :sql)}
+             "SQL (WASM)"]]
 
-       [c/button {:class (str t/bg-button-danger " " t/bg-button-danger-hover " " t/text-button-primary)
-                  :on-click #(rf/dispatch [::delete-dataset (:id dataset)])}
-        [c/dustbin-icon {:class "w-5 h-5"}]]]]
+           [c/button {:class (str t/bg-button-danger " " t/bg-button-danger-hover " " t/text-button-primary)
+                      :on-click #(rf/dispatch [::remove-dataset-item (:id dataset)])}
+            [c/dustbin-icon {:class "w-5 h-5"}]]]]
 
-     (case view-mode
-       :portal [portal-panel dataset]
-       :export [dataset-export-view dataset]
-       :sql    [duckdb-sql-view dataset]
-       [data-table dataset])]))
+         (case view-mode
+           :portal [:div {:class "flex-1 min-h-0 overflow-hidden"} [portal-panel dataset]]
+           :export [:div {:class "flex-1 min-h-0 overflow-auto"} [dataset-export-view dataset]]
+           :sql    [:div {:class "flex-1 min-h-0 flex flex-col overflow-hidden"} [duckdb-sql-view dataset]]
+           [:div {:class "flex-1 min-h-0 overflow-auto"} [data-table dataset]])]))))
 
 (defn dataset-list-item
   "Renders a single dataset item in the sidebar list.
@@ -1171,16 +1480,23 @@
            [c/button {:size :xs
                       :on-click #(do (rf/dispatch [::update-dataset-name id @temp-name])
                                      (reset! editing? false))} "Save"]]
-          [:div {:class (str "group flex items-center justify-between p-3 rounded cursor-pointer transition-colors text-sm font-medium "
+          [:div {:class (str "group flex items-center justify-between py-2 px-2.5 rounded cursor-pointer transition-colors text-xs font-medium "
                              (if active?
                                (str t/bg-card " " t/text-accent " shadow-sm")
                                (str t/text-primary " " t/bg-item-hover)))
-                 :on-click #(rf/dispatch [::set-active-dataset-id id])}
-           [:span {:class "truncate flex-grow"} (:name ds)]
-           [:div {:class (str "flex space-x-1 opacity-0 group-hover:opacity-100 transition-opacity "
+                 :title (or (:vfs-path ds) (:name ds))
+                 :on-click #(rf/dispatch [::select-dataset-item id])}
+           [:div {:class "flex items-center gap-1.5 min-w-0 flex-grow"}
+            (when (:vfs-path ds)
+              [:span {:class (str "text-[10px] shrink-0 opacity-75 " t/text-secondary)
+                      :aria-hidden "true"}
+               "📄"])
+            [:span {:class "truncate"} (:name ds)]]
+           [:div {:class (str "flex space-x-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0 "
                               (when active? "opacity-100"))}
             ;; Rename button
-            [:button {:class (str "p-1 rounded hover:" t/bg-button-hover " text-xs")
+            [:button {:type "button"
+                      :class (str "p-1 rounded hover:" t/bg-button-hover " text-xs")
                       :title "Rename"
                       :on-click (fn [e]
                                   (.stopPropagation e)
@@ -1188,13 +1504,53 @@
                                   (reset! editing? true))}
              "✎"]
             ;; Delete button
-            [:button {:class (str "p-1 rounded hover:" t/bg-button-danger-hover " hover:text-white text-xs")
+            [:button {:type "button"
+                      :class (str "p-1 rounded hover:" t/bg-button-danger-hover " hover:text-white text-xs")
                       :title "Delete"
                       :on-click (fn [e]
                                   (.stopPropagation e)
                                   (when (js/confirm (str "Delete dataset '" (:name ds) "'?"))
-                                    (rf/dispatch [::delete-dataset id])))}
+                                    (rf/dispatch [::remove-dataset-item id])))}
              [c/dustbin-icon]]]])))))
+
+(defn dataset-list-section
+  "Renders the loaded datasets section embedded inside `workspace-explorer`."
+  []
+  (let [state-sub (rf/subscribe [::dataset-list-state])]
+    (fn []
+      (let [{:keys [items active-id]} @state-sub]
+        [:div {:class (str "w-full border-t " t/border-subtle " " t/bg-sidebar " flex flex-col p-2.5 gap-2")}
+         [:div {:class "flex items-center justify-between"}
+          [:span {:class (str "text-[11px] font-bold uppercase tracking-wider " t/text-accent)}
+           "Datasets"]
+          [c/help-button
+           {:href (nav/get-wiki-url :datasets)
+            :title "Help: Datasets"
+            :class "!p-1 !w-5 !h-5 opacity-50 hover:opacity-100"}]]
+
+         ;; Persistence Controls
+         [l/flex-row {:class "gap-1.5"}
+          [c/button {:size :xs
+                     :class (str "flex-1 " t/bg-button " " t/bg-button-hover)
+                     :title "Save all datasets to browser storage"
+                     :on-click #(rf/dispatch [::wp/save-datasets])}
+           "Save All"]
+          [c/button {:size :xs
+                     :class (str "flex-1 " t/bg-button " " t/bg-button-hover)
+                     :title "Load datasets from browser storage"
+                     :on-click #(rf/dispatch [::wp/load-datasets])}
+           "Load All"]]
+
+         [c/button {:size :xs
+                    :class (str "w-full " t/bg-button " " t/bg-button-hover " justify-center")
+                    :on-click #(rf/dispatch [::activate-new-dataset])}
+          "+ New Dataset"]
+
+         [:div {:class "space-y-1"}
+          (if (seq items)
+            (for [[id ds] items]
+              ^{:key id} [dataset-list-item id ds active-id])
+            [:div {:class (str "text-xs " t/text-muted " italic px-1 py-1")} "No datasets"])]]))))
 
 (defn dataset-list
   "Renders the sidebar list of datasets.
@@ -1228,7 +1584,7 @@
 
           [c/button {:size :xs
                      :class (str "w-full " t/bg-button " " t/bg-button-hover " justify-center")
-                     :on-click #(rf/dispatch [::set-active-dataset-id :new])}
+                     :on-click #(rf/dispatch [::activate-new-dataset])}
            "+ New Dataset"]]
          [:div {:class "flex-grow overflow-y-auto pt-4 space-y-1"}
           (if (seq items)
@@ -1236,22 +1592,109 @@
               ^{:key id} [dataset-list-item id ds active-id])
             [:div {:class (str "text-sm " t/text-muted " italic p-2")} "No datasets"])]]))))
 
+(defn- sql-standalone-view
+  "Renders DuckDB SQL workbench cleanly when viewing a `.sql` VFS file with no active dataset."
+  [duck-state items]
+  [:div {:class "flex flex-col flex-1 min-h-0 overflow-hidden"}
+   [:div {:class (str "flex items-center justify-between px-4 py-2 border-b " t/border-main " " t/bg-toolbar " shrink-0")}
+    [:div {:class "flex items-center gap-2 min-w-0"}
+     [:span {:class (str "text-base font-bold font-mono truncate " t/text-accent)}
+      (or (:sql-vfs-path duck-state) "DuckDB SQL")]
+     [:span {:class (str "text-xs " t/text-secondary)} "DuckDB-WASM SQL"]]
+    (when (seq items)
+      [:span {:class (str "text-xs " t/text-muted)}
+       (str (count items) " dataset(s) loaded")])]
+   [:div {:class "flex-1 min-h-0 flex flex-col overflow-hidden"}
+    [duckdb-sql-view nil]]])
+
 (defn panel-render
-  "Renders the datasets panel content (split view).
+  "Renders the datasets panel content inside the unified workspace shell.
 
   Returns:
     vector: A hiccup vector."
   []
-  (let [state-sub (rf/subscribe [::panel-state])]
-    (fn []
-      (let [{:keys [active-id active-dataset]} @state-sub]
-        [l/split-view {:ratio :1-3}
-         [dataset-list]
-         (if (= active-id :new)
-           [importer-view]
-           (if active-dataset
+  (let [state-sub      (rf/subscribe [::panel-state])
+        active-vfs-sub (rf/subscribe [::vfs-state/active-tab-path :datasets])
+        view-tab-sub   (rf/subscribe [::view-tab])
+        duck-sub       (rf/subscribe [::duckdb-state])
+        new-ds-sub     (rf/subscribe [::new-dataset-state])
+        items-sub      (rf/subscribe [::items])
+        last-vfs-path  (r/atom nil)
+        latest-state   (atom nil)
+        sync-vfs-tab!  (fn []
+                         (let [{:keys [curr-path active-id active-dataset active-sub-tab]} @latest-state
+                               prev-path @last-vfs-path]
+                           (cond
+                             (and (some? curr-path) (not= curr-path prev-path))
+                             (do
+                               (reset! last-vfs-path curr-path)
+                               (rf/dispatch [::open-vfs-file curr-path]))
+
+                             (and (some? prev-path) (nil? curr-path))
+                             (do
+                               (reset! last-vfs-path nil)
+                               (when (or (= active-sub-tab :sql)
+                                         (some? (:vfs-path active-dataset))
+                                         (= active-id :new))
+                                 (rf/dispatch [::activate-new-dataset]))))))]
+    (r/create-class
+     {:display-name "datasets-panel-render"
+      :component-did-mount
+      (fn [_]
+        (sync-vfs-tab!))
+      :component-did-update
+      (fn [_ _]
+        (sync-vfs-tab!))
+      :reagent-render
+      (fn []
+        (let [{:keys [active-id active-dataset]} @state-sub
+              active-sub-tab @view-tab-sub
+              duck-state     @duck-sub
+              new-ds-state   @new-ds-sub
+              items          @items-sub
+              curr-vfs-path  @active-vfs-sub
+              sql-mode?      (or (= active-sub-tab :sql)
+                                 (and active-dataset
+                                      (not= active-id :new)
+                                      (= :sql (get-in active-dataset [:view-state :mode]))))
+              save-ctx       (compute-save-context {:active-id      active-id
+                                                    :active-dataset active-dataset
+                                                    :sql-mode?      sql-mode?
+                                                    :duck-state     duck-state
+                                                    :new-ds-state   new-ds-state})]
+          (reset! latest-state {:curr-path      curr-vfs-path
+                                :active-id      active-id
+                                :active-dataset active-dataset
+                                :active-sub-tab active-sub-tab})
+          [ws-shell/workspace-shell
+           {:view-key                :datasets
+            :scratch-label           "+ New Dataset"
+            :explorer-extra-sections [dataset-list-section]
+            :on-select-file          (fn [entry]
+                                       (when-let [p (:file/path entry)]
+                                         (reset! last-vfs-path p)
+                                         (rf/dispatch [::open-vfs-file p])))
+            :on-new-file             (fn [p]
+                                       (when p
+                                         (reset! last-vfs-path p)
+                                         (rf/dispatch [::open-vfs-file p])))
+            :default-save-path       (:default-path save-ctx)
+            :on-save-as-file         #(rf/dispatch [::save-active-buffer-to-vfs %])}
+           (cond
+             sql-mode?
+             (if (and active-dataset (not= active-id :new))
+               [dataset-view active-dataset]
+               [sql-standalone-view duck-state items])
+
+             (= active-id :new)
+             [:div {:class "flex-1 min-h-0 overflow-auto"}
+              [importer-view]]
+
+             active-dataset
              [dataset-view active-dataset]
-             [:div {:class (str "text-center " t/text-muted " mt-20")} "Select a dataset."]))]))))
+
+             :else
+             [:div {:class (str "text-center " t/text-muted " mt-20")} "Select a dataset."])]))})))
 
 (defn panel
   "Main component for the Datasets view. Initializes state on mount.
