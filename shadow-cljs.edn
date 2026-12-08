@@ -86,4 +86,9 @@
   {:target :node-script
    :output-to "target/e2e.js"
    :main verification.dataset-e2e/main
-   :devtools {:autorun true}}}}
+   :devtools {:autorun true}}
+
+  :bench
+  {:target :node-script
+   :output-to "target/bench.js"
+   :main bb-web-ds-tools.bench.frontend-bench/main}}}
