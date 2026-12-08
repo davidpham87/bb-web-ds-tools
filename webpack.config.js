@@ -8,6 +8,12 @@ const commonConfig = {
     alias: {
       "process/browser": require.resolve("process/browser"),
       "@bokuweb/zstd-wasm": path.resolve(__dirname, "node_modules/@bokuweb/zstd-wasm/dist/web/index.web.js"),
+      "monaco-editor/esm/vs/editor/editor.api.js": path.resolve(__dirname, "node_modules/monaco-editor/esm/vs/editor/editor.api.js"),
+      "monaco-editor/esm/vs/language/json/monaco.contribution.js": path.resolve(__dirname, "node_modules/monaco-editor/esm/vs/language/json/monaco.contribution.js"),
+      "monaco-editor/esm/vs/basic-languages/clojure/clojure.contribution.js": path.resolve(__dirname, "node_modules/monaco-editor/esm/vs/languages/definitions/clojure/register.js"),
+      "monaco-editor/esm/vs/basic-languages/python/python.contribution.js": path.resolve(__dirname, "node_modules/monaco-editor/esm/vs/languages/definitions/python/register.js"),
+      "monaco-editor/esm/vs/basic-languages/r/r.contribution.js": path.resolve(__dirname, "node_modules/monaco-editor/esm/vs/languages/definitions/r/register.js"),
+      "monaco-editor/esm/vs/basic-languages/sql/sql.contribution.js": path.resolve(__dirname, "node_modules/monaco-editor/esm/vs/languages/definitions/sql/register.js"),
     },
     fallback: {
       "process": require.resolve("process/browser"),

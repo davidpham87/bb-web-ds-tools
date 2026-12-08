@@ -63,14 +63,11 @@
                 :external-index "target/index.js"}}
 
   :test
-  {:target :browser-test
+  {:target :karma
    :ns-regexp "bb-web-ds-tools.*-test$"
-   :runner-ns shadow.test.karma
    :output-to "target/test/core.js"
-   :test-dir "target/test"
    :js-options {:js-provider :external
                 :external-index "target/test/npm-index.js"}
-   :module-loader true
    :compiler-options {:pretty-print true}
    :devtools {:autotest true}}
 

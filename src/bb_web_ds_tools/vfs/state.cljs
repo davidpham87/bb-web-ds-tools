@@ -74,6 +74,142 @@
        first
        :file/path))
 
+(def ^:private default-expanded-dirs
+  #{"/" "/data" "/schemas" "/queries" "/charts" "/scripts" "/experiments"})
+
+(defn- default-ui
+  ([] (default-ui nil))
+  ([selected-path]
+   {:selected-path     selected-path
+    :expanded-dirs     default-expanded-dirs
+    :search-query      ""
+    :search-content?   false
+    :sidebar-open?     true
+    :tabs-by-workspace {}
+    :runtime-overrides {}}))
+
+(defn- ui-sidebar-open? [ui]
+  (if (contains? (or ui {}) :sidebar-open?)
+    (boolean (:sidebar-open? ui))
+    true))
+
+(defn- norm-path-or-nil [raw-path]
+  (let [res (vfs/normalize-path raw-path)]
+    (when (vfs/ok? res)
+      (:ok res))))
+
+(defn- file-entry-in-ws [vfs-val ws-id path]
+  (when (and vfs-val ws-id path)
+    (let [entry (get (vfs/workspace-files vfs-val ws-id) path)]
+      (when (= :file (:file/kind entry))
+        entry))))
+
+(defn- append-tab-unique [tabs path]
+  (let [tabs (vec (or tabs []))]
+    (if (some #{path} tabs)
+      tabs
+      (conj tabs path))))
+
+(defn- index-of [coll target]
+  (first (keep-indexed (fn [idx x] (when (= x target) idx)) coll)))
+
+(defn- next-active-after-removal
+  [old-tabs remaining-tabs removed-set cur-active]
+  (if (and cur-active (contains? removed-set cur-active))
+    (when (seq remaining-tabs)
+      (let [old-idx (or (index-of old-tabs cur-active) 0)
+            idx     (min old-idx (dec (count remaining-tabs)))]
+        (nth remaining-tabs idx nil)))
+    cur-active))
+
+(defn- open-tab-in-db
+  [db view-key raw-path]
+  (let [vfs-val   (current-vfs db)
+        ws-id     (when vfs-val (vfs/active-workspace-id vfs-val))
+        norm-path (norm-path-or-nil raw-path)
+        entry     (file-entry-in-ws vfs-val ws-id norm-path)]
+    (if entry
+      (let [ancs (vfs/ancestor-paths norm-path)
+            vk   (or view-key :workspaces)]
+        (-> db
+            (update-in [ui-db-key :tabs-by-workspace ws-id :open-tabs] append-tab-unique norm-path)
+            (assoc-in [ui-db-key :tabs-by-workspace ws-id :view-active vk] norm-path)
+            (assoc-in [ui-db-key :selected-path] norm-path)
+            (update-in [ui-db-key :expanded-dirs] (fnil into #{"/"}) ancs)))
+      db)))
+
+(defn- remove-paths-from-tabs-and-overrides
+  [db ws-id removed-pred known-removed]
+  (let [ws-tabs      (get-in db [ui-db-key :tabs-by-workspace ws-id])
+        old-tabs     (vec (get ws-tabs :open-tabs []))
+        new-tabs     (into [] (remove removed-pred) old-tabs)
+        view-active  (get ws-tabs :view-active {})
+        removed-set  (into (set (or known-removed #{}))
+                           (filter removed-pred)
+                           (concat old-tabs (vals view-active)))
+        view-active' (reduce-kv
+                      (fn [acc vk active-p]
+                        (assoc acc vk (next-active-after-removal old-tabs new-tabs removed-set active-p)))
+                      {}
+                      view-active)]
+    (-> db
+        (cond-> ws-tabs
+          (-> (assoc-in [ui-db-key :tabs-by-workspace ws-id :open-tabs] new-tabs)
+              (assoc-in [ui-db-key :tabs-by-workspace ws-id :view-active] view-active')))
+        (cond-> (seq (get-in db [ui-db-key :runtime-overrides]))
+          (update-in [ui-db-key :runtime-overrides]
+                     (fn [overrides]
+                       (reduce-kv
+                        (fn [acc k v]
+                          (if (and (vector? k)
+                                   (= ws-id (first k))
+                                   (removed-pred (second k)))
+                            acc
+                            (assoc acc k v)))
+                        {}
+                        overrides)))))))
+
+(defn- remap-moved-path [norm-from norm-to p]
+  (cond
+    (not (string? p)) p
+    (= p norm-from) norm-to
+    (str/starts-with? p (str norm-from "/"))
+    (let [suffix (subs p (count norm-from))]
+      (if (= "/" norm-to)
+        suffix
+        (str norm-to suffix)))
+    :else p))
+
+(defn- remap-tabs-and-overrides
+  [db ws-id norm-from norm-to]
+  (let [ws-tabs (get-in db [ui-db-key :tabs-by-workspace ws-id])]
+    (-> db
+        (cond-> ws-tabs
+          (-> (update-in [ui-db-key :tabs-by-workspace ws-id :open-tabs]
+                         (fn [tabs]
+                           (->> (or tabs [])
+                                (map #(remap-moved-path norm-from norm-to %))
+                                distinct
+                                vec)))
+              (update-in [ui-db-key :tabs-by-workspace ws-id :view-active]
+                         (fn [va]
+                           (reduce-kv
+                            (fn [acc vk active-p]
+                              (assoc acc vk (when active-p
+                                              (remap-moved-path norm-from norm-to active-p))))
+                            {}
+                            (or va {}))))))
+        (cond-> (seq (get-in db [ui-db-key :runtime-overrides]))
+          (update-in [ui-db-key :runtime-overrides]
+                     (fn [overrides]
+                       (reduce-kv
+                        (fn [acc k v]
+                          (if (and (vector? k) (= ws-id (first k)))
+                            (assoc acc [ws-id (remap-moved-path norm-from norm-to (second k))] v)
+                            (assoc acc k v)))
+                        {}
+                        overrides)))))))
+
 ;; ---------------------------------------------------------------------------
 ;; Initialization & Hydration
 ;; ---------------------------------------------------------------------------
@@ -88,10 +224,7 @@
            sel     (first-file-path starter)]
        {:db (-> db
                 (assoc vfs-db-key starter)
-                (assoc ui-db-key {:selected-path sel
-                                  :expanded-dirs #{"/" "/data" "/schemas" "/queries" "/charts" "/scripts" "/experiments"}
-                                  :search-query ""
-                                  :search-content? false}))
+                (assoc ui-db-key (default-ui sel)))
         :fx [[:vfs/load ::hydrated]]}))))
 
 (rf/reg-event-db
@@ -113,8 +246,11 @@
          sel     (first-file-path starter)]
      {:db (-> db
               (assoc vfs-db-key starter)
-              (assoc-in [ui-db-key :selected-path] sel)
-              (update ui-db-key dissoc :error))
+              (update ui-db-key #(-> (merge (default-ui sel) %)
+                                     (assoc :selected-path sel
+                                            :tabs-by-workspace {}
+                                            :runtime-overrides {})
+                                     (dissoc :error))))
       :fx [[:vfs/save starter]]})))
 
 ;; ---------------------------------------------------------------------------
@@ -153,7 +289,19 @@
    (let [res (vfs/delete-workspace (current-vfs db) ws-id)]
      (apply-vfs-result db res
                        (fn [db' _]
-                         (assoc-in db' [ui-db-key :selected-path] (first-file-path (:ok res))))))))
+                         (-> db'
+                             (assoc-in [ui-db-key :selected-path] (first-file-path (:ok res)))
+                             (update-in [ui-db-key :tabs-by-workspace] dissoc ws-id)
+                             (cond-> (seq (get-in db' [ui-db-key :runtime-overrides]))
+                               (update-in [ui-db-key :runtime-overrides]
+                                          (fn [overrides]
+                                            (reduce-kv
+                                             (fn [acc k v]
+                                               (if (and (vector? k) (= ws-id (first k)))
+                                                 acc
+                                                 (assoc acc k v)))
+                                             {}
+                                             overrides))))))))))
 
 ;; ---------------------------------------------------------------------------
 ;; File & Directory Events
@@ -188,11 +336,19 @@
    (let [res (vfs/delete-entry (current-vfs db) path {:recursive? true :now now})]
      (apply-vfs-result db res
                        (fn [db' {:keys [deleted-paths]}]
-                         (let [deleted-set (set deleted-paths)
-                               cur-sel     (get-in db' [ui-db-key :selected-path])]
-                           (if (contains? deleted-set cur-sel)
-                             (assoc-in db' [ui-db-key :selected-path] (first-file-path (:ok res)))
-                             db')))))))
+                         (let [ws-id       (vfs/active-workspace-id (:ok res))
+                               norm-path   (norm-path-or-nil path)
+                               deleted-set (set deleted-paths)
+                               removed?    (fn [p]
+                                             (or (contains? deleted-set p)
+                                                 (and norm-path
+                                                      (or (= p norm-path)
+                                                          (str/starts-with? p (str norm-path "/"))))))
+                               cur-sel     (get-in db' [ui-db-key :selected-path])
+                               db''        (remove-paths-from-tabs-and-overrides db' ws-id removed? deleted-paths)]
+                           (if (removed? cur-sel)
+                             (assoc-in db'' [ui-db-key :selected-path] (first-file-path (:ok res)))
+                             db'')))))))
 
 (rf/reg-event-fx
  ::move-entry
@@ -201,10 +357,19 @@
    (let [res (vfs/move-entry (current-vfs db) from-path to-path {:now now})]
      (apply-vfs-result db res
                        (fn [db' entry]
-                         (let [cur-sel (get-in db' [ui-db-key :selected-path])
-                               new-p   (:file/path entry)]
+                         (let [ws-id     (vfs/active-workspace-id (:ok res))
+                               norm-from (norm-path-or-nil from-path)
+                               new-p     (:file/path entry)
+                               cur-sel   (get-in db' [ui-db-key :selected-path])
+                               cur-sel'  (if norm-from
+                                           (remap-moved-path norm-from new-p cur-sel)
+                                           cur-sel)]
                            (cond-> db'
-                             (= cur-sel from-path) (assoc-in [ui-db-key :selected-path] new-p))))))))
+                             (not= cur-sel' cur-sel)
+                             (assoc-in [ui-db-key :selected-path] cur-sel')
+
+                             norm-from
+                             (remap-tabs-and-overrides ws-id norm-from new-p))))))))
 
 (rf/reg-event-fx
  ::copy-to-workspace
@@ -217,13 +382,108 @@
      (apply-vfs-result db res))))
 
 ;; ---------------------------------------------------------------------------
-;; UI Selection, Tree Expansion, Search & Snapshot Export/Import
+;; UI Selection, Tree Expansion, Tabs, Sidebar, Runtime Overrides & Search
 ;; ---------------------------------------------------------------------------
 
 (rf/reg-event-db
  ::select-path
  (fn [db [_ path]]
-   (assoc-in db [ui-db-key :selected-path] path)))
+   (let [vfs-val   (current-vfs db)
+         ws-id     (when vfs-val (vfs/active-workspace-id vfs-val))
+         norm-path (norm-path-or-nil path)]
+     (if (file-entry-in-ws vfs-val ws-id norm-path)
+       (-> db
+           (assoc-in [ui-db-key :selected-path] norm-path)
+           (update-in [ui-db-key :tabs-by-workspace ws-id :open-tabs] append-tab-unique norm-path)
+           (assoc-in [ui-db-key :tabs-by-workspace ws-id :view-active :workspaces] norm-path))
+       (assoc-in db [ui-db-key :selected-path] path)))))
+
+(rf/reg-event-db
+ ::toggle-sidebar
+ (fn [db _]
+   (assoc-in db [ui-db-key :sidebar-open?]
+             (not (ui-sidebar-open? (get db ui-db-key))))))
+
+(rf/reg-event-db
+ ::set-sidebar-open
+ (fn [db [_ open?]]
+   (assoc-in db [ui-db-key :sidebar-open?] (boolean open?))))
+
+(rf/reg-event-db
+ ::open-tab
+ (fn [db [_ & args]]
+   (let [[view-key raw-path] (if (= 1 (count args))
+                               [:workspaces (first args)]
+                               [(or (first args) :workspaces) (second args)])]
+     (open-tab-in-db db view-key raw-path))))
+
+(rf/reg-event-db
+ ::close-tab
+ (fn [db [_ & args]]
+   (let [[_ raw-path] (if (= 1 (count args))
+                        [:workspaces (first args)]
+                        [(or (first args) :workspaces) (second args)])
+         ws-id        (some-> (current-vfs db) vfs/active-workspace-id)
+         norm-path    (norm-path-or-nil raw-path)]
+     (if (and ws-id norm-path)
+       (remove-paths-from-tabs-and-overrides db ws-id #{norm-path} #{norm-path})
+       db))))
+
+(rf/reg-event-db
+ ::activate-scratch
+ (fn [db [_ view-key]]
+   (if-let [ws-id (some-> (current-vfs db) vfs/active-workspace-id)]
+     (assoc-in db [ui-db-key :tabs-by-workspace ws-id :view-active (or view-key :workspaces)] nil)
+     db)))
+
+(rf/reg-event-fx
+ ::create-file-from-buffer
+ [(rf/inject-cofx :vfs/now)]
+ (fn [{:keys [db] :vfs/keys [now]} [_ {:keys [path content view-key runtime on-created-dispatch]}]]
+   (let [norm-res (vfs/normalize-path path)]
+     (if (vfs/error? norm-res)
+       {:db (assoc-in db [ui-db-key :error] (get-in norm-res [:error :error/message]))}
+       (let [norm-path (:ok norm-res)
+             res       (vfs/write-file (current-vfs db) norm-path (or content "") {:now now})]
+         (if (vfs/error? res)
+           {:db (assoc-in db [ui-db-key :error] (get-in res [:error :error/message]))}
+           (let [vfs'    (:ok res)
+                 ws-id   (vfs/active-workspace-id vfs')
+                 auto-rt (:auto-runtime (formats/resolve-buffer-runtime {:path norm-path}))
+                 db'     (-> db
+                             (assoc vfs-db-key vfs')
+                             (update ui-db-key dissoc :error)
+                             (open-tab-in-db (or view-key :workspaces) norm-path)
+                             (cond->
+                              (and (some? runtime) (not= runtime auto-rt))
+                               (assoc-in [ui-db-key :runtime-overrides [ws-id norm-path]] runtime)
+
+                               (= runtime auto-rt)
+                               (update-in [ui-db-key :runtime-overrides] dissoc [ws-id norm-path])))]
+             {:db db'
+              :fx (cond-> [[:vfs/save vfs']]
+                    on-created-dispatch
+                    (conj [:dispatch on-created-dispatch]))})))))))
+
+(rf/reg-event-db
+ ::set-tab-runtime
+ (fn [db [_ path runtime-kw]]
+   (let [ws-id     (some-> (current-vfs db) vfs/active-workspace-id)
+         norm-path (norm-path-or-nil path)]
+     (if (and ws-id norm-path)
+       (if (some? runtime-kw)
+         (assoc-in db [ui-db-key :runtime-overrides [ws-id norm-path]] runtime-kw)
+         (update-in db [ui-db-key :runtime-overrides] dissoc [ws-id norm-path]))
+       db))))
+
+(rf/reg-event-db
+ ::clear-tab-runtime
+ (fn [db [_ path]]
+   (let [ws-id     (some-> (current-vfs db) vfs/active-workspace-id)
+         norm-path (norm-path-or-nil path)]
+     (if (and ws-id norm-path)
+       (update-in db [ui-db-key :runtime-overrides] dissoc [ws-id norm-path])
+       db))))
 
 (rf/reg-event-db
  ::toggle-dir
@@ -284,17 +544,27 @@
    (let [res (vfs/read-file (current-vfs db) path)]
      (if (vfs/error? res)
        {:db (assoc-in db [ui-db-key :error] (get-in res [:error :error/message]))}
-       (let [{:file/keys [name content format]} (:ok res)
-             fmt (or format (formats/format-from-filename name :text))]
+       (let [{:file/keys [name content format] file-path :file/path} (:ok res)
+             fmt      (or format (formats/format-from-filename name :text))
+             view-key (case target-tool
+                        (:code :repl) :code
+                        :malli        :malli
+                        :datasets     :datasets
+                        nil)
+             db'      (if view-key
+                        (open-tab-in-db db view-key file-path)
+                        db)]
          (case target-tool
            :datasets
            (let [struct (formats/default-structure fmt)
                  parsed (dp/parse-dataset fmt struct content)]
-             {:fx [[:dispatch [:bb-web-ds-tools.views.datasets/add-dataset {:name name :data parsed}]]
+             {:db db'
+              :fx [[:dispatch [:bb-web-ds-tools.views.datasets/add-dataset {:name name :data parsed}]]
                    [:dispatch [:bb-web-ds-tools.core/navigate :datasets]]]})
 
            :malli
-           {:fx [[:dispatch [:malli/initialize]]
+           {:db db'
+            :fx [[:dispatch [:malli/initialize]]
                  [:dispatch [:malli/update-schema-text content]]
                  [:dispatch [:bb-web-ds-tools.core/navigate :malli]]]}
 
@@ -309,17 +579,20 @@
                  [:dispatch [:bb-web-ds-tools.views.vega-lite.events/set-active-left-tab :config]]
                  [:dispatch [:bb-web-ds-tools.core/navigate :vega-lite]]]}
 
-           :code
+           (:code :repl)
            (case fmt
              :python
-             {:fx [[:dispatch [:bb-web-ds-tools.views.pyodide/set-code content]]
+             {:db db'
+              :fx [[:dispatch [:bb-web-ds-tools.views.pyodide/set-code content]]
                    [:dispatch [:bb-web-ds-tools.core/navigate :code-tab {:tab "pyodide"}]]]}
              :r
-             {:fx [[:dispatch [:bb-web-ds-tools.views.r-repl/set-code content]]
+             {:db db'
+              :fx [[:dispatch [:bb-web-ds-tools.views.r-repl/set-code content]]
                    [:dispatch [:bb-web-ds-tools.core/navigate :code-tab {:tab "r-repl"}]]]}
              ;; Default: Clojure SCI REPL
              (let [first-repl-id (first (keys (get-in db [:user-input :repl])))]
-               {:fx (cond-> [[:dispatch [:bb-web-ds-tools.core/navigate :code-tab {:tab "clojure-repl"}]]]
+               {:db db'
+                :fx (cond-> [[:dispatch [:bb-web-ds-tools.core/navigate :code-tab {:tab "clojure-repl"}]]]
                       first-repl-id
                       (conj [:dispatch [:bb-web-ds-tools.views.repl/update-code first-repl-id content]]))}))
            {}))))))
@@ -415,3 +688,74 @@
  :<- [::ui]
  (fn [ui _]
    (:error ui)))
+
+(rf/reg-sub
+ ::sidebar-open?
+ :<- [::ui]
+ (fn [ui _]
+   (ui-sidebar-open? ui)))
+
+(rf/reg-sub
+ ::open-tabs
+ :<- [::ui]
+ :<- [::active-workspace]
+ (fn [[ui active-ws] _]
+   (if-let [ws-id (:workspace/id active-ws)]
+     (let [files     (:workspace/files active-ws)
+           tab-paths (get-in ui [:tabs-by-workspace ws-id :open-tabs])]
+       (into []
+             (keep (fn [p]
+                     (when-let [entry (get files p)]
+                       (when (= :file (:file/kind entry))
+                         {:path   p
+                          :name   (:file/name entry)
+                          :format (:file/format entry)
+                          :entry  entry}))))
+             tab-paths))
+     [])))
+
+(rf/reg-sub
+ ::active-tab-path
+ :<- [::ui]
+ :<- [::active-workspace]
+ (fn [[ui active-ws] [_ view-key]]
+   (when-let [ws-id (:workspace/id active-ws)]
+     (let [vk    (or view-key :workspaces)
+           path  (get-in ui [:tabs-by-workspace ws-id :view-active vk])
+           entry (when path (get-in active-ws [:workspace/files path]))]
+       (when (= :file (:file/kind entry))
+         path)))))
+
+(rf/reg-sub
+ ::active-tab-file
+ :<- [::ui]
+ :<- [::active-workspace]
+ (fn [[ui active-ws] [_ view-key]]
+   (when-let [ws-id (:workspace/id active-ws)]
+     (let [vk    (or view-key :workspaces)
+           path  (get-in ui [:tabs-by-workspace ws-id :view-active vk])
+           entry (when path (get-in active-ws [:workspace/files path]))]
+       (when (= :file (:file/kind entry))
+         (assoc entry :path path))))))
+
+(rf/reg-sub
+ ::tab-runtime-override
+ :<- [::ui]
+ :<- [::active-workspace-id]
+ (fn [[ui ws-id] [_ path]]
+   (when (and ui ws-id path)
+     (when-let [norm-path (norm-path-or-nil path)]
+       (get-in ui [:runtime-overrides [ws-id norm-path]])))))
+
+(rf/reg-sub
+ ::resolved-runtime
+ :<- [::ui]
+ :<- [::active-workspace-id]
+ (fn [[ui ws-id] [_ path fallback-runtime monaco-lang]]
+   (let [norm-path (when path (norm-path-or-nil path))
+         override  (when (and ui ws-id norm-path)
+                     (get-in ui [:runtime-overrides [ws-id norm-path]]))]
+     (formats/resolve-buffer-runtime {:path        (or norm-path path)
+                                      :monaco-lang monaco-lang
+                                      :override    override
+                                      :fallback    fallback-runtime}))))

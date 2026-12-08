@@ -5,6 +5,7 @@
   (:require [bb-web-ds-tools.components.common :as c]
             [bb-web-ds-tools.components.editor :as editor]
             [bb-web-ds-tools.components.layout :as l]
+            [bb-web-ds-tools.components.workspace-shell :as ws-shell]
             [bb-web-ds-tools.domain.formats :as formats]
             [bb-web-ds-tools.theme :as t]
             [bb-web-ds-tools.vfs.core :as vfs]
@@ -17,24 +18,6 @@
 ;; Pure View Helpers (Data -> Presentation)
 ;; ---------------------------------------------------------------------------
 
-(def ^:private format-icons
-  {:csv      "📊"
-   :tsv      "📊"
-   :json     "📋"
-   :edn      "🌿"
-   :yaml     "📄"
-   :markdown "📝"
-   :clojure  "λ"
-   :python   "🐍"
-   :r        "📈"
-   :sql      "🍯"
-   :text     "📄"})
-
-(defn- entry-icon [{:file/keys [kind format]}]
-  (if (= kind :dir)
-    "📁"
-    (get format-icons format "📄")))
-
 (defn- recommended-tools
   "Returns ordered `[tool-kw label]` pairs relevant for a file's format."
   [fmt]
@@ -46,8 +29,61 @@
     :sql                        [[:honeysql "HoneySQL"]]
     [[:datasets "Datasets"] [:code "Code REPL"]]))
 
+(defn- text-stats
+  "Computes character, UTF-8 byte, and line counts for `content`."
+  [content]
+  (let [s     (or content "")
+        bytes (if (exists? js/TextEncoder)
+                (.-length (.encode (js/TextEncoder.) s))
+                (count s))
+        lines (if (empty? s)
+                0
+                (count (str/split-lines s)))]
+    {:bytes bytes
+     :lines lines
+     :chars (count s)}))
+
+(defn- default-save-path
+  "Computes the default path prefilled in the tab bar '+ Save File' input."
+  [entry]
+  (cond
+    (nil? entry)
+    "/scripts/untitled.clj"
+
+    (= :dir (:file/kind entry))
+    (let [p (:file/path entry)]
+      (str (when (not= "/" p) p) "/untitled.clj"))
+
+    :else
+    (let [p      (or (:file/path entry) (:path entry))
+          parent (vfs/parent-path p)
+          fname  (or (:file/name entry) (vfs/file-name p) "untitled")
+          ext    (formats/file-extension fname)
+          prefix (if (or (nil? parent) (= "/" parent)) "/" (str parent "/"))]
+      (if ext
+        (let [stem (subs fname 0 (- (count fname) (inc (count ext))))]
+          (str prefix stem "-copy." ext))
+        (str prefix fname "-copy")))))
+
+(defn- resolve-active-entry
+  "Returns the active VFS entry for `:workspaces`.
+   Prefers `::vfs-state/active-tab-file :workspaces`, falling back to
+   `::vfs-state/selected-file` unless `:workspaces` tab state was explicitly
+   closed or cleared in the active workspace."
+  []
+  (let [active-tab-file @(rf/subscribe [::vfs-state/active-tab-file :workspaces])
+        selected-file   @(rf/subscribe [::vfs-state/selected-file])
+        ui              @(rf/subscribe [::vfs-state/ui])
+        active-ws-id    @(rf/subscribe [::vfs-state/active-workspace-id])
+        view-active-map (get-in ui [:tabs-by-workspace active-ws-id :view-active])
+        tab-closed?     (and (contains? view-active-map :workspaces)
+                             (nil? (get view-active-map :workspaces)))]
+    (or active-tab-file
+        (when-not tab-closed?
+          selected-file))))
+
 ;; ---------------------------------------------------------------------------
-;; Workspace Bar (Create / Switch / Rename / Delete / Export / Import)
+;; Workspace Bar (Create / Switch / Rename / Delete / Export / Import / Reset)
 ;; ---------------------------------------------------------------------------
 
 (defn- workspace-bar []
@@ -63,26 +99,26 @@
           active-id  (:workspace/id active-ws)
           stats      @(rf/subscribe [::vfs-state/workspace-stats])
           error-msg  @(rf/subscribe [::vfs-state/error])]
-      [:div {:class (str "border-b " t/border-main " " t/bg-toolbar " px-4 py-2 space-y-2")}
+      [:div {:class (str "border-b " t/border-main " " t/bg-toolbar " px-4 py-2 space-y-2 shrink-0")}
        [:div {:class "flex flex-wrap items-center gap-2"}
         [:span {:class (str "text-xs uppercase tracking-wider font-semibold " t/text-muted)}
          "Workspace:"]
 
         ;; Workspace pills (clear visual indicator that switching changes visible files)
         [:div {:class "flex flex-wrap items-center gap-1.5"}
-         (mapv (fn [ws]
-                 (let [ws-id   (:workspace/id ws)
-                       active? (= ws-id active-id)]
-                   ^{:key ws-id}
-                   [:button
-                    {:class (str "px-3 py-1 rounded text-xs font-medium transition-colors border "
-                                 (if active?
-                                   (str t/bg-button-primary " " t/text-button-primary " " t/border-accent)
-                                   (str t/bg-input " " t/text-primary " " t/border-default " " t/bg-item-hover)))
-                     :on-click #(rf/dispatch [::vfs-state/switch-workspace ws-id])
-                     :title (or (:workspace/description ws) (:workspace/name ws))}
-                    (str "📂 " (:workspace/name ws))]))
-               workspaces)]
+         (for [ws workspaces]
+           (let [ws-id   (:workspace/id ws)
+                 active? (= ws-id active-id)]
+             ^{:key ws-id}
+             [:button
+              {:type "button"
+               :class (str "px-3 py-1 rounded text-xs font-medium transition-colors border "
+                           (if active?
+                             (str t/bg-button-primary " " t/text-button-primary " " t/border-accent)
+                             (str t/bg-input " " t/text-primary " " t/border-default " " t/bg-item-hover)))
+               :on-click #(rf/dispatch [::vfs-state/switch-workspace ws-id])
+               :title (or (:workspace/description ws) (:workspace/name ws))}
+              (str "📂 " (:workspace/name ws))]))]
 
         [:div {:class "flex-grow"}]
 
@@ -92,7 +128,8 @@
            (str (:file-count stats) " files · " (:dir-count stats) " dirs")])
 
         ;; Workspace management buttons
-        [c/button {:size :xs
+        [c/button {:type "button"
+                   :size :xs
                    :on-click #(do (reset! new-ws-name "")
                                   (reset! new-ws-desc "")
                                   (reset! renaming? false)
@@ -100,26 +137,36 @@
                                   (swap! creating? not))}
          "+ Workspace"]
         (when active-ws
-          [c/button {:size :xs
+          [c/button {:type "button"
+                     :size :xs
                      :on-click #(do (reset! rename-val (:workspace/name active-ws))
                                     (reset! creating? false)
                                     (reset! importing? false)
                                     (swap! renaming? not))}
            "Rename"])
         (when (> (count workspaces) 1)
-          [c/button {:size :xs
+          [c/button {:type "button"
+                     :size :xs
                      :class (str t/bg-button-danger " " t/bg-button-danger-hover " " t/text-button-primary)
                      :on-click #(rf/dispatch [::vfs-state/delete-workspace active-id])}
            "Delete"])
-        [c/button {:size :xs
+        [c/button {:type "button"
+                   :size :xs
                    :on-click #(rf/dispatch [::vfs-state/export-active-workspace])}
          "Export EDN"]
-        [c/button {:size :xs
+        [c/button {:type "button"
+                   :size :xs
                    :on-click #(do (reset! import-text "")
                                   (reset! creating? false)
                                   (reset! renaming? false)
                                   (swap! importing? not))}
-         "Import EDN"]]
+         "Import EDN"]
+        [c/button {:type "button"
+                   :size :xs
+                   :title "Reset demo workspaces"
+                   :aria-label "Reset demo workspaces"
+                   :on-click #(rf/dispatch [::vfs-state/reset-starter])}
+         "↺ Reset"]]
 
        ;; Inline Create Workspace Form
        (when @creating?
@@ -136,12 +183,13 @@
                     :placeholder "Description (optional)"
                     :value @new-ws-desc
                     :on-change #(reset! new-ws-desc (.. % -target -value))}]
-          [c/button {:size :xs
+          [c/button {:type "button"
+                     :size :xs
                      :class (str t/bg-button-primary " " t/text-button-primary)
                      :on-click #(do (rf/dispatch [::vfs-state/create-workspace @new-ws-name @new-ws-desc])
                                     (reset! creating? false))}
            "Create"]
-          [c/button {:size :xs :on-click #(reset! creating? false)} "Cancel"]])
+          [c/button {:type "button" :size :xs :on-click #(reset! creating? false)} "Cancel"]])
 
        ;; Inline Rename Workspace Form
        (when (and @renaming? active-ws)
@@ -153,12 +201,13 @@
                     :on-key-down #(when (= "Enter" (.-key %))
                                     (rf/dispatch [::vfs-state/rename-workspace active-id @rename-val])
                                     (reset! renaming? false))}]
-          [c/button {:size :xs
+          [c/button {:type "button"
+                     :size :xs
                      :class (str t/bg-button-primary " " t/text-button-primary)
                      :on-click #(do (rf/dispatch [::vfs-state/rename-workspace active-id @rename-val])
                                     (reset! renaming? false))}
            "Save"]
-          [c/button {:size :xs :on-click #(reset! renaming? false)} "Cancel"]])
+          [c/button {:type "button" :size :xs :on-click #(reset! renaming? false)} "Cancel"]])
 
        ;; Inline Import EDN Snapshot Form
        (when @importing?
@@ -168,276 +217,244 @@
                       :value @import-text
                       :on-change #(reset! import-text (.. % -target -value))}]
           [:div {:class "flex items-center gap-2"}
-           [c/button {:size :xs
+           [c/button {:type "button"
+                      :size :xs
                       :class (str t/bg-button-primary " " t/text-button-primary)
                       :on-click #(do (rf/dispatch [::vfs-state/import-workspace-edn @import-text])
                                      (reset! importing? false))}
             "Import as New Workspace"]
-           [c/button {:size :xs :on-click #(reset! importing? false)} "Cancel"]]])
+           [c/button {:type "button" :size :xs :on-click #(reset! importing? false)} "Cancel"]]])
 
        ;; Error banner
        (when error-msg
-         [:div {:class (str "flex items-center justify-between px-3 py-1.5 rounded text-xs border "
+         [:div {:role "alert"
+                :class (str "flex items-center justify-between px-3 py-1.5 rounded text-xs border "
                             t/border-accent " " t/bg-card " " t/text-danger)}
           [:span error-msg]
-          [:button {:class "ml-2 font-bold"
+          [:button {:type "button"
+                    :aria-label "Dismiss error"
+                    :class "ml-2 font-bold"
                     :on-click #(rf/dispatch [::vfs-state/clear-error])}
            "✕"]])])))
 
 ;; ---------------------------------------------------------------------------
-;; File Explorer Sidebar (Tree + Search + Create/Rename/Delete)
+;; Runtime Badge (Tab Bar Slot)
 ;; ---------------------------------------------------------------------------
 
-(defn- tree-node-view
-  [{:file/keys [path name kind] :node/keys [children] :as node}
-   {:keys [depth selected-path expanded-dirs on-start-rename]}]
-  (let [dir?      (= kind :dir)
-        expanded? (contains? expanded-dirs path)
-        selected? (= path selected-path)]
-    [:div
-     [:div {:class (str "group flex items-center gap-1.5 py-1 pr-2 rounded cursor-pointer text-xs select-none "
-                        (if selected?
-                          (str t/bg-card " " t/text-accent " font-semibold")
-                          (str t/text-primary " " t/bg-item-hover)))
-            :style {:padding-left (str (+ 8 (* depth 14)) "px")}
-            :on-click (fn []
-                        (if dir?
-                          (do (rf/dispatch [::vfs-state/toggle-dir path])
-                              (rf/dispatch [::vfs-state/select-path path]))
-                          (rf/dispatch [::vfs-state/select-path path])))}
-      [:span {:class "w-3 text-center opacity-70"}
-       (if dir? (if expanded? "▾" "▸") "")]
-      [:span (entry-icon node)]
-      [:span {:class "truncate flex-grow font-mono"} (if (= "/" path) "/" name)]
-      (when (not= "/" path)
-        [:div {:class "flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity"}
-         [:button {:class "px-1 hover:opacity-100 opacity-75"
-                   :title "Rename / Move"
-                   :on-click (fn [e]
-                               (.stopPropagation e)
-                               (on-start-rename path))}
-          "✎"]
-         [:button {:class (str "px-1 " t/text-danger)
-                   :title "Delete"
-                   :on-click (fn [e]
-                               (.stopPropagation e)
-                               (rf/dispatch [::vfs-state/delete-entry path]))}
-          "✕"]])]
-     (when (and dir? expanded? (seq children))
-       (into [:div]
-             (mapv (fn [child]
-                     ^{:key (:file/path child)}
-                     [tree-node-view child {:depth (inc depth)
-                                            :selected-path selected-path
-                                            :expanded-dirs expanded-dirs
-                                            :on-start-rename on-start-rename}])
-                   children)))]))
-
-(defn- file-explorer-sidebar []
-  (r/with-let [creating-kind (r/atom nil) ;; :file or :dir
-               new-path (r/atom "")
-               renaming-path (r/atom nil)
-               rename-target (r/atom "")]
-    (let [tree           @(rf/subscribe [::vfs-state/file-tree])
-          selected-path  @(rf/subscribe [::vfs-state/selected-path])
-          expanded-dirs  @(rf/subscribe [::vfs-state/expanded-dirs])
-          search-query   @(rf/subscribe [::vfs-state/search-query])
-          search-content @(rf/subscribe [::vfs-state/search-content?])
-          search-results @(rf/subscribe [::vfs-state/search-results])
-          default-prefix (let [sel-parent (when selected-path
-                                            (let [node @(rf/subscribe [::vfs-state/selected-file])]
-                                              (if (= :dir (:file/kind node))
-                                                selected-path
-                                                (vfs/parent-path selected-path))))]
-                           (if (or (nil? sel-parent) (= "/" sel-parent))
-                             "/"
-                             (str sel-parent "/")))]
-      [:div {:class (str "h-full w-full " t/bg-sidebar " flex flex-col border-r " t/border-main)}
-       ;; Explorer Header & Actions
-       [:div {:class (str "p-3 border-b " t/border-subtle " space-y-2")}
-        [:div {:class "flex items-center justify-between gap-1"}
-         [:span {:class (str "text-xs font-bold uppercase tracking-wider " t/text-accent)}
-          "Files"]
-         [:div {:class "flex items-center gap-1"}
-          [c/button {:size :xs
-                     :title "New File"
-                     :on-click #(do (reset! new-path (str default-prefix "untitled.edn"))
-                                    (reset! creating-kind :file)
-                                    (reset! renaming-path nil))}
-           "+ File"]
-          [c/button {:size :xs
-                     :title "New Folder"
-                     :on-click #(do (reset! new-path (str default-prefix "folder"))
-                                    (reset! creating-kind :dir)
-                                    (reset! renaming-path nil))}
-           "+ Dir"]
-          [c/button {:size :xs
-                     :title "Reset demo workspaces"
-                     :on-click #(rf/dispatch [::vfs-state/reset-starter])}
-           "↺"]]]
-
-        ;; Search Box
-        [:div {:class "flex items-center gap-1"}
-         [c/input {:class "flex-grow text-xs py-1 font-mono"
-                   :placeholder "Filter files..."
-                   :value search-query
-                   :on-change #(rf/dispatch [::vfs-state/set-search-query (.. % -target -value)])}]
-         [:button {:class (str "px-2 py-1 text-xs rounded border "
-                               (if search-content
-                                 (str t/bg-button-primary " " t/text-button-primary " " t/border-accent)
-                                 (str t/bg-input " " t/text-muted " " t/border-default)))
-                   :title "Also search inside file contents"
-                   :on-click #(rf/dispatch [::vfs-state/toggle-search-content])}
-          "Aa"]]
-
-        ;; Inline Create File/Dir Form
-        (when @creating-kind
-          [:div {:class (str "p-2 rounded border " t/border-default " " t/bg-card " space-y-1.5")}
-           [:div {:class (str "text-[11px] font-semibold " t/text-secondary)}
-            (if (= :file @creating-kind) "New File Path" "New Folder Path")]
-           [c/input {:class "w-full text-xs py-1 font-mono"
-                     :value @new-path
-                     :auto-focus true
-                     :on-change #(reset! new-path (.. % -target -value))
-                     :on-key-down #(case (.-key %)
-                                     "Enter" (do (if (= :file @creating-kind)
-                                                   (rf/dispatch [::vfs-state/write-file @new-path ""])
-                                                   (rf/dispatch [::vfs-state/mkdir @new-path]))
-                                                 (reset! creating-kind nil))
-                                     "Escape" (reset! creating-kind nil)
-                                     nil)}]
-           [:div {:class "flex gap-1"}
-            [c/button {:size :xs
-                       :class (str t/bg-button-primary " " t/text-button-primary)
-                       :on-click #(do (if (= :file @creating-kind)
-                                        (rf/dispatch [::vfs-state/write-file @new-path ""])
-                                        (rf/dispatch [::vfs-state/mkdir @new-path]))
-                                      (reset! creating-kind nil))}
-             "Create"]
-            [c/button {:size :xs :on-click #(reset! creating-kind nil)} "Cancel"]]])
-
-        ;; Inline Rename / Move Form
-        (when @renaming-path
-          [:div {:class (str "p-2 rounded border " t/border-default " " t/bg-card " space-y-1.5")}
-           [:div {:class (str "text-[11px] font-semibold " t/text-secondary)}
-            (str "Move / Rename " @renaming-path)]
-           [c/input {:class "w-full text-xs py-1 font-mono"
-                     :value @rename-target
-                     :auto-focus true
-                     :on-change #(reset! rename-target (.. % -target -value))
-                     :on-key-down #(case (.-key %)
-                                     "Enter" (do (rf/dispatch [::vfs-state/move-entry @renaming-path @rename-target])
-                                                 (reset! renaming-path nil))
-                                     "Escape" (reset! renaming-path nil)
-                                     nil)}]
-           [:div {:class "flex gap-1"}
-            [c/button {:size :xs
-                       :class (str t/bg-button-primary " " t/text-button-primary)
-                       :on-click #(do (rf/dispatch [::vfs-state/move-entry @renaming-path @rename-target])
-                                      (reset! renaming-path nil))}
-             "Move"]
-            [c/button {:size :xs :on-click #(reset! renaming-path nil)} "Cancel"]]])]
-
-       ;; Tree or Search Results
-       [:div {:class "flex-grow overflow-y-auto p-2"}
-        (if (not (str/blank? search-query))
-          (if (seq search-results)
-            (into [:div {:class "space-y-1"}]
-                  (mapv (fn [f]
-                          ^{:key (:file/path f)}
-                          [:div {:class (str "flex items-center gap-1.5 px-2 py-1 rounded cursor-pointer text-xs font-mono "
-                                             (if (= (:file/path f) selected-path)
-                                               (str t/bg-card " " t/text-accent)
-                                               (str t/text-primary " " t/bg-item-hover)))
-                                 :on-click #(rf/dispatch [::vfs-state/select-path (:file/path f)])}
-                           [:span (entry-icon f)]
-                           [:span {:class "truncate"} (:file/path f)]])
-                        search-results))
-            [:div {:class (str "text-xs italic p-2 " t/text-muted)} "No matching files in this workspace."])
-          (if (and tree (seq (:node/children tree)))
-            (into [:div {:class "space-y-0.5"}]
-                  (mapv (fn [child]
-                          ^{:key (:file/path child)}
-                          [tree-node-view child {:depth 0
-                                                 :selected-path selected-path
-                                                 :expanded-dirs expanded-dirs
-                                                 :on-start-rename (fn [p]
-                                                                    (reset! renaming-path p)
-                                                                    (reset! rename-target p)
-                                                                    (reset! creating-kind nil))}])
-                        (:node/children tree)))
-            [:div {:class (str "text-xs italic p-3 " t/text-muted)}
-             "This workspace has no files yet. Click '+ File' to add one."]))]])))
+(defn- runtime-badge-view
+  "Renders the buffer runtime selector, auto/override badge, and quick Open in Code pill."
+  [active-path resolved-rt]
+  (when active-path
+    (let [effective-rt (or (:runtime resolved-rt) :editor)
+          rt-source    (:source resolved-rt)
+          rt-spec      (formats/runtime-spec effective-rt)]
+      [:div {:class "flex items-center gap-1.5 shrink-0"}
+       [:span {:class (str "hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-mono "
+                           t/bg-card " " t/text-accent)
+               :title (str "Resolved runtime: " (:runtime/label rt-spec))}
+        (:runtime/icon rt-spec)]
+       [:select {:aria-label "Buffer runtime"
+                 :title "Buffer runtime"
+                 :class (str "text-xs py-0.5 px-1.5 min-h-[24px] rounded border "
+                             t/bg-input " " t/text-primary " " t/border-default " "
+                             t/border-focus " focus-visible:outline focus-visible:outline-2")
+                 :value (name effective-rt)
+                 :on-change (fn [e]
+                              (let [v (.. e -target -value)]
+                                (when-not (str/blank? v)
+                                  (rf/dispatch [::vfs-state/set-tab-runtime active-path (keyword v)]))))}
+        (for [{:runtime/keys [id label]} formats/runtimes]
+          ^{:key id}
+          [:option {:value (name id)} label])]
+       (if (= :override rt-source)
+         [:button {:type "button"
+                   :aria-label "Reset runtime to auto"
+                   :title "Reset buffer runtime to auto-detected default"
+                   :class (str "px-1.5 py-0.5 min-h-[24px] text-[11px] font-mono rounded border "
+                               t/border-accent " " t/bg-card " " t/text-accent " hover:opacity-80")
+                   :on-click #(rf/dispatch [::vfs-state/clear-tab-runtime active-path])}
+          "override ↺"]
+         [:span {:class (str "text-[11px] font-mono px-1 " t/text-muted)}
+          "auto"])
+       [c/button {:type "button"
+                  :size :xs
+                  :class "min-h-[24px] whitespace-nowrap"
+                  :title "Open active file in Code REPL"
+                  :on-click #(rf/dispatch [::vfs-state/open-file-in-tool active-path :code])}
+        "Open in Code"]])))
 
 ;; ---------------------------------------------------------------------------
-;; Right File Editor / Directory Inspector Pane
+;; Empty State & File Editor Pane
 ;; ---------------------------------------------------------------------------
 
-(defn- file-editor-pane []
-  (let [entry      @(rf/subscribe [::vfs-state/selected-file])
-        workspaces @(rf/subscribe [::vfs-state/workspaces])
-        active-id  @(rf/subscribe [::vfs-state/active-workspace-id])
-        other-wss  (filterv #(not= (:workspace/id %) active-id) workspaces)]
-    (cond
-      (nil? entry)
-      [:div {:class (str "h-full w-full flex flex-col items-center justify-center p-6 text-center " t/bg-page " " t/text-muted)}
-       [:div {:class "text-3xl mb-2"} "📂"]
-       [:p {:class "text-sm"} "Select a file from the active workspace or create a new one."]]
+(defn- empty-editor-state
+  "Clean empty state displayed when no file tab is active."
+  [default-path]
+  (r/with-let [creating? (r/atom false)
+               new-path  (r/atom (or default-path "/scripts/untitled.clj"))]
+    (let [submit! (fn []
+                    (let [p (str/trim (or @new-path ""))]
+                      (when-not (str/blank? p)
+                        (rf/dispatch [::vfs-state/create-file-from-buffer
+                                      {:path p
+                                       :content ""
+                                       :view-key :workspaces}])
+                        (reset! creating? false))))]
+      [:div {:class (str "h-full w-full flex flex-col items-center justify-center p-6 text-center "
+                         t/bg-page " " t/text-muted " space-y-4")}
+       [:div {:class "text-3xl"} "📂"]
+       [:div {:class "space-y-1 max-w-md"}
+        [:h2 {:class (str "text-base font-semibold " t/text-primary)}
+         "No file tab open"]
+        [:p {:class "text-xs"}
+         "Select a file from the Explorer sidebar (Ctrl+B to toggle) or create a new file to start editing."]]
 
-      (= :dir (:file/kind entry))
-      (let [path (:file/path entry)]
-        [:div {:class (str "h-full w-full p-6 " t/bg-page " " t/text-primary " space-y-4")}
-         [:div {:class "flex items-center gap-2"}
-          [:span {:class "text-xl"} "📁"]
-          [:h2 {:class (str "text-lg font-mono font-bold " t/text-accent)} path]]
-         [:p {:class (str "text-xs " t/text-muted)}
-          "Directory in the active workspace. Use '+ File' or '+ Dir' in the sidebar to add entries inside this folder."]])
+       (if @creating?
+         [:div {:class (str "flex flex-wrap items-center justify-center gap-2 p-3 rounded border "
+                            t/border-default " " t/bg-card)}
+          [c/input {:class "w-60 text-xs py-1 font-mono"
+                    :aria-label "New workspace file path"
+                    :placeholder "/scripts/untitled.clj"
+                    :auto-focus true
+                    :value @new-path
+                    :on-change #(reset! new-path (.. % -target -value))
+                    :on-key-down #(case (.-key %)
+                                    "Enter" (do (.preventDefault %) (submit!))
+                                    "Escape" (do (.preventDefault %) (reset! creating? false))
+                                    nil)}]
+          [c/button {:type "button"
+                     :size :xs
+                     :variant :primary
+                     :on-click submit!}
+           "Create"]
+          [c/button {:type "button"
+                     :size :xs
+                     :on-click #(reset! creating? false)}
+           "Cancel"]]
+         [c/button {:type "button"
+                    :size :sm
+                    :variant :primary
+                    :on-click (fn [_]
+                                (reset! new-path (or default-path "/scripts/untitled.clj"))
+                                (reset! creating? true))}
+          "+ New File"])
 
-      :else
-      (let [{:file/keys [path name content format mime rev]} entry
-            lang  (formats/monaco-language-from-filename name)
-            tools (recommended-tools format)]
-        [:div {:class (str "h-full w-full flex flex-col " t/bg-page)}
-         ;; File Header & Tool Bridges
-         [:div {:class (str "flex flex-wrap items-center justify-between gap-2 px-4 py-2 border-b " t/border-main " " t/bg-toolbar)}
-          [:div {:class "flex items-center gap-2 min-w-0"}
-           [:span (entry-icon entry)]
-           [:span {:class (str "font-mono text-sm font-bold truncate " t/text-accent)} path]
-           [:span {:class (str "text-xs font-mono px-2 py-0.5 rounded " t/bg-card " " t/text-secondary)}
-            (str (formats/label format) " · rev " (or rev 1) " · " (count (or content "")) " chars")]
-           [:span {:class (str "hidden lg:inline text-[11px] font-mono " t/text-muted)} mime]]
+       [:div {:class (str "flex flex-wrap items-center justify-center gap-2 text-[11px] font-mono " t/text-muted)}
+        [:span {:class (str "px-2 py-0.5 rounded border " t/border-subtle " " t/bg-card)} "Ctrl/Cmd+B Explorer"]
+        [:span {:class (str "px-2 py-0.5 rounded border " t/border-subtle " " t/bg-card)} "+ Save File Tab Bar"]
+        [:span {:class (str "px-2 py-0.5 rounded border " t/border-subtle " " t/bg-card)} "Bridge → REPL / Datasets / Malli"]]])))
 
-          [:div {:class "flex flex-wrap items-center gap-1.5"}
-           ;; Open in front-end tools
-           (mapv (fn [[tool-kw tool-label]]
-                   ^{:key tool-kw}
-                   [c/button {:size :xs
-                              :class (str t/bg-button-primary " " t/text-button-primary)
-                              :on-click #(rf/dispatch [::vfs-state/open-file-in-tool path tool-kw])}
-                    (str "→ " tool-label)])
-                 tools)
+(defn- file-editor-pane
+  "Renders the active workspace file editor, directory view, or empty state."
+  []
+  (r/with-let [renaming?     (r/atom false)
+               rename-target (r/atom "")
+               last-path     (atom nil)]
+    (let [entry      (resolve-active-entry)
+          workspaces @(rf/subscribe [::vfs-state/workspaces])
+          active-id  @(rf/subscribe [::vfs-state/active-workspace-id])
+          other-wss  (filterv #(not= (:workspace/id %) active-id) workspaces)]
+      (cond
+        (nil? entry)
+        [empty-editor-state "/scripts/untitled.clj"]
 
-           ;; Copy to another workspace
-           (when (seq other-wss)
-             [:select {:class (str "text-xs py-1 px-2 rounded border " t/bg-input " " t/text-primary " " t/border-default)
-                       :value ""
-                       :on-change (fn [e]
-                                    (let [target (.. e -target -value)]
-                                      (when (seq target)
-                                        (rf/dispatch [::vfs-state/copy-to-workspace path target]))))}
-              [:option {:value ""} "Copy to workspace..."]
-              (mapv (fn [ws]
-                      ^{:key (:workspace/id ws)}
-                      [:option {:value (:workspace/id ws)} (:workspace/name ws)])
-                    other-wss)])]]
+        (= :dir (:file/kind entry))
+        (let [path (:file/path entry)]
+          [:div {:class (str "h-full w-full p-6 " t/bg-page " " t/text-primary " space-y-4")}
+           [:div {:class "flex items-center gap-2"}
+            [:span {:class "text-xl"} "📁"]
+            [:h2 {:class (str "text-lg font-mono font-bold " t/text-accent)} path]]
+           [:p {:class (str "text-xs " t/text-muted)}
+            "Directory in the active workspace. Use '+ File' or '+ Dir' in the Explorer sidebar to add entries inside this folder."]])
 
-         ;; Live Monaco Editor
-         [:div {:class "flex-grow relative overflow-hidden"}
-          [editor/monaco-editor
-           {:value (or content "")
-            :language lang
-            :options {:minimap {:enabled false} :rulers [80]}
-            :on-change #(rf/dispatch [::vfs-state/write-file path %])}]]]))))
+        :else
+        (let [path    (or (:file/path entry) (:path entry))
+              fname   (or (:file/name entry) (vfs/file-name path))
+              content (or (:file/content entry) "")
+              fmt     (or (:file/format entry) (formats/format-from-filename fname :text))
+              mime    (or (:file/mime entry) (formats/mime-type fmt))
+              rev     (or (:file/rev entry) 1)
+              lang    (formats/monaco-language-from-filename (or path fname))
+              tools   (recommended-tools fmt)
+              {:keys [bytes lines]} (text-stats content)]
+          (when (not= @last-path path)
+            (reset! last-path path)
+            (reset! renaming? false)
+            (reset! rename-target path))
+          [:div {:class (str "flex-1 min-h-0 h-full w-full flex flex-col " t/bg-page)}
+           ;; File Header & Tool Bridges
+           [:div {:class (str "flex flex-wrap items-center justify-between gap-2 px-4 py-2 border-b shrink-0 "
+                              t/border-main " " t/bg-toolbar)}
+            [:div {:class "flex flex-wrap items-center gap-2 min-w-0"}
+             [:span (ws-shell/entry-icon entry)]
+             [:span {:class (str "font-mono text-sm font-bold truncate " t/text-accent)} path]
+             [:span {:class (str "text-xs font-mono font-semibold px-2 py-0.5 rounded border "
+                                 t/border-default " " t/bg-card " " t/text-accent)}
+              (formats/label fmt)]
+             [:span {:class (str "text-xs font-mono px-2 py-0.5 rounded " t/bg-card " " t/text-secondary)}
+              (str "rev " rev " · " lines " lines · " bytes " B")]
+             [:span {:class (str "hidden lg:inline text-[11px] font-mono " t/text-muted)} mime]]
+
+            [:div {:class "flex flex-wrap items-center gap-1.5"}
+             ;; Open in front-end tools
+             (for [[tool-kw tool-label] tools]
+               ^{:key tool-kw}
+               [c/button {:type "button"
+                          :size :xs
+                          :class (str t/bg-button-primary " " t/text-button-primary)
+                          :on-click #(rf/dispatch [::vfs-state/open-file-in-tool path tool-kw])}
+                (str "→ " tool-label)])
+
+             ;; Rename / Move inline control
+             (if @renaming?
+               [:div {:class "flex items-center gap-1"}
+                [c/input {:class "w-44 text-xs py-0.5 px-2 font-mono"
+                          :aria-label "Rename file path"
+                          :value @rename-target
+                          :auto-focus true
+                          :on-change #(reset! rename-target (.. % -target -value))
+                          :on-key-down #(case (.-key %)
+                                          "Enter" (do (.preventDefault %)
+                                                      (rf/dispatch [::vfs-state/move-entry path @rename-target])
+                                                      (reset! renaming? false))
+                                          "Escape" (do (.preventDefault %) (reset! renaming? false))
+                                          nil)}]
+                [c/button {:type "button"
+                           :size :xs
+                           :variant :primary
+                           :on-click #(do (rf/dispatch [::vfs-state/move-entry path @rename-target])
+                                          (reset! renaming? false))}
+                 "Move"]
+                [c/button {:type "button" :size :xs :on-click #(reset! renaming? false)} "Cancel"]]
+               [c/button {:type "button"
+                          :size :xs
+                          :title "Rename or move file"
+                          :on-click #(do (reset! rename-target path)
+                                         (reset! renaming? true))}
+                "Rename"])
+
+             ;; Copy to another workspace
+             (when (seq other-wss)
+               [:select {:aria-label "Copy to workspace"
+                         :class (str "text-xs py-1 px-2 rounded border " t/bg-input " " t/text-primary " " t/border-default)
+                         :value ""
+                         :on-change (fn [e]
+                                      (let [target (.. e -target -value)]
+                                        (when (seq target)
+                                          (rf/dispatch [::vfs-state/copy-to-workspace path target]))))}
+                [:option {:value ""} "Copy to workspace..."]
+                (for [ws other-wss]
+                  ^{:key (:workspace/id ws)}
+                  [:option {:value (:workspace/id ws)} (:workspace/name ws)])])]]
+
+           ;; Live Monaco Editor keyed by file path for isolated undo history & syntax
+           [:div {:class "flex-1 min-h-0 relative overflow-hidden"}
+            ^{:key path}
+            [editor/monaco-editor
+             {:value content
+              :language lang
+              :options {:minimap {:enabled false} :rulers [80]}
+              :on-change #(rf/dispatch [::vfs-state/write-file path %])}]]])))))
 
 ;; ---------------------------------------------------------------------------
 ;; Main Workspaces Panel
@@ -446,12 +463,25 @@
 (defn panel-render
   "Renders the Virtual File System & Workspaces view."
   []
-  [:div {:class "flex flex-col h-full w-full overflow-hidden"}
-   [workspace-bar]
-   [:div {:class "flex-grow overflow-hidden"}
-    [l/split-view {:ratio :1-3}
-     [file-explorer-sidebar]
-     [file-editor-pane]]]])
+  (let [active-entry (resolve-active-entry)
+        active-file  (when (= :file (:file/kind active-entry)) active-entry)
+        active-path  (when active-file (or (:file/path active-file) (:path active-file)))
+        resolved-rt  @(rf/subscribe [::vfs-state/resolved-runtime active-path nil])]
+    [:div {:class "flex flex-col h-full w-full overflow-hidden"}
+     [workspace-bar]
+     [:div {:class "flex-1 min-h-0 flex flex-col overflow-hidden"}
+      [ws-shell/workspace-shell
+       {:view-key :workspaces
+        :show-workspace-switcher? false
+        :scratch-label nil
+        :runtime-badge (runtime-badge-view active-path resolved-rt)
+        :default-save-path (default-save-path active-entry)
+        :on-save-as-file (fn [new-path]
+                           (rf/dispatch [::vfs-state/create-file-from-buffer
+                                         {:path new-path
+                                          :content (or (:file/content active-file) "")
+                                          :view-key :workspaces}]))}
+       [file-editor-pane]]]]))
 
 (defn main-panel
   "Entry point component for the Workspaces VFS view."

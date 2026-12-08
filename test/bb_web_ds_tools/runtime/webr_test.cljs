@@ -66,14 +66,17 @@
   (testing "WebR evaluation"
     (reset! webr/webr-instance mock-webr-proto)
     (let [dispatched (atom [])
-          mock-dispatch (fn [event] (swap! dispatched conj event))
-          orig-dispatch rf/dispatch]
+          orig-dispatch rf/dispatch
+          mock-dispatch (fn [event]
+                          (if (= :bb-web-ds-tools.portal/submit (first event))
+                            (swap! dispatched conj event)
+                            (orig-dispatch event)))]
       (set! rf/dispatch mock-dispatch)
       (async done
              (a/take! (webr/eval-in-main "1 + 1")
                       (fn [_]
+                        (set! rf/dispatch orig-dispatch)
                         (is (= [[:bb-web-ds-tools.portal/submit "1 + 1" :portal.viewer/code]
                                 [:bb-web-ds-tools.portal/submit 42 :portal.viewer/edn]]
                                @dispatched) "Code and result should be submitted")
-                        (set! rf/dispatch orig-dispatch)
                         (done)))))))

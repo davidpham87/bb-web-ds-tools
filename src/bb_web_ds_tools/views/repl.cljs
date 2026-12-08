@@ -206,7 +206,7 @@
     (fn [& [props]]
       (let [instances (rf/subscribe [::instances])]
         [:div {:class "flex flex-col h-full overflow-y-clip"}
-         (into [:div]
+         (into [:div {:class "h-full"}]
                (for [[instance-id] @instances]
                  ^{:key instance-id}
                  [repl-instance (merge {:instance-id instance-id} props)]))]))}))

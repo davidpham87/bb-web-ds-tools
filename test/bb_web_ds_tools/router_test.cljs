@@ -12,8 +12,15 @@
 (deftest route-matching-test
   (testing "Nested tab routes"
     (let [router core/router
+          match-code-root (r/match-by-path router "/code")
+          match-malli-root (r/match-by-path router "/malli")
           match-code (r/match-by-path router "/code/pyodide")
           match-malli (r/match-by-path router "/malli/inference")]
+
+      (is (= :code (get-in match-code-root [:data :name])))
+      (is (= "/code" (:path (r/match-by-name router :code))))
+      (is (= :malli (get-in match-malli-root [:data :name])))
+      (is (= "/malli" (:path (r/match-by-name router :malli))))
 
       (is (= :code-tab (get-in match-code [:data :name])))
       (is (= "pyodide" (get-in match-code [:path-params :tab])))

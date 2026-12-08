@@ -12,7 +12,7 @@
 (def datasets-sci-var (sci/new-var 'datasets datasets-atom))
 (def ^:dynamic *suppress-sync* false)
 
-(def ^:private transit-writer (t/writer :json))
+(def ^:private transit-writer (t/writer :json {:transform t/write-meta}))
 (def ^:private transit-reader (t/reader :json))
 
 (defn post-msg

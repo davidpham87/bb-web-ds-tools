@@ -50,7 +50,8 @@
               :format/monaco-lang       "clojure"
               :format/structures        #{:columnar :row-maps :row-arrays :tree}
               :format/default-structure :row-maps
-              :format/dataset?          true}
+              :format/dataset?          true
+              :format/runtime           :clojure-repl}
    :yaml     {:format/id                :yaml
               :format/label             "YAML"
               :format/extensions        #{"yaml" "yml"}
@@ -83,25 +84,29 @@
               :format/extensions        #{"clj" "cljs" "cljc" "bb"}
               :format/default-ext       "clj"
               :format/mime              "text/x-clojure"
-              :format/monaco-lang       "clojure"}
+              :format/monaco-lang       "clojure"
+              :format/runtime           :clojure-repl}
    :python   {:format/id                :python
               :format/label             "Python"
               :format/extensions        #{"py"}
               :format/default-ext       "py"
               :format/mime              "text/x-python"
-              :format/monaco-lang       "python"}
+              :format/monaco-lang       "python"
+              :format/runtime           :pyodide}
    :r        {:format/id                :r
               :format/label             "R"
               :format/extensions        #{"r"}
               :format/default-ext       "R"
               :format/mime              "text/x-r"
-              :format/monaco-lang       "r"}
+              :format/monaco-lang       "r"
+              :format/runtime           :r-repl}
    :sql      {:format/id                :sql
               :format/label             "SQL"
               :format/extensions        #{"sql"}
               :format/default-ext       "sql"
               :format/mime              "application/sql"
-              :format/monaco-lang       "sql"}})
+              :format/monaco-lang       "sql"
+              :format/runtime           :duckdb}})
 
 (def extension->format
   "Derived lookup map from lowercase file extension string to format keyword."
@@ -177,3 +182,111 @@
   "Infers the Monaco editor language ID from a filename or path."
   [filename]
   (monaco-language (format-from-filename filename :text)))
+
+(def runtimes
+  "Ordered vector of declarative runtime specification maps."
+  [{:runtime/id          :clojure-repl
+    :runtime/label       "Clojure (SCI)"
+    :runtime/short-label "Clojure"
+    :runtime/icon        "λ"
+    :runtime/monaco-lang "clojure"
+    :runtime/default-ext "clj"
+    :runtime/default-dir "/scripts"}
+   {:runtime/id          :pyodide
+    :runtime/label       "Python (Pyodide)"
+    :runtime/short-label "Python"
+    :runtime/icon        "py"
+    :runtime/monaco-lang "python"
+    :runtime/default-ext "py"
+    :runtime/default-dir "/scripts"}
+   {:runtime/id          :r-repl
+    :runtime/label       "R (WebR)"
+    :runtime/short-label "R"
+    :runtime/icon        "R"
+    :runtime/monaco-lang "r"
+    :runtime/default-ext "R"
+    :runtime/default-dir "/scripts"}
+   {:runtime/id          :duckdb
+    :runtime/label       "SQL (DuckDB)"
+    :runtime/short-label "SQL"
+    :runtime/icon        "sql"
+    :runtime/monaco-lang "sql"
+    :runtime/default-ext "sql"
+    :runtime/default-dir "/queries"}
+   {:runtime/id          :editor
+    :runtime/label       "Plain Editor"
+    :runtime/short-label "Editor"
+    :runtime/icon        "txt"
+    :runtime/monaco-lang "markdown"
+    :runtime/default-ext "txt"
+    :runtime/default-dir "/notes"}])
+
+(defn runtime-spec
+  "Returns the specification map from `runtimes` for `runtime-id`, or nil."
+  [runtime-id]
+  (some #(when (= (:runtime/id %) runtime-id) %) runtimes))
+
+(defn runtime-from-format
+  "Returns `:format/runtime` from `(format-spec fmt)`, or nil."
+  [fmt]
+  (:format/runtime (format-spec fmt)))
+
+(defn runtime-from-filename
+  "Infers the runtime keyword from `filename` via `format-from-filename`.
+   Returns nil when `filename` is nil or blank; defaults non-runtime
+   formats to `:editor`."
+  [filename]
+  (when (and (string? filename) (not (str/blank? filename)))
+    (or (runtime-from-format (format-from-filename filename))
+        :editor)))
+
+(defn runtime-from-monaco-lang
+  "Returns the runtime keyword matching `:runtime/monaco-lang` for `lang`
+   (case-insensitive, trimmed), or nil when nil, blank, or unmapped."
+  [lang]
+  (when (and (string? lang) (not (str/blank? lang)))
+    (let [norm (str/lower-case (str/trim lang))]
+      (some (fn [{:runtime/keys [id monaco-lang]}]
+              (when (= (str/lower-case monaco-lang) norm)
+                id))
+            runtimes))))
+
+(defn resolve-buffer-runtime
+  "Resolves the effective buffer runtime from `{:keys [path monaco-lang override fallback]}`.
+   Returns `{:runtime kw :source <:override|:extension|:language|:fallback> :auto-runtime kw}`."
+  ([] (resolve-buffer-runtime {}))
+  ([{:keys [path monaco-lang override fallback]}]
+   (let [ext-rt  (runtime-from-filename path)
+         lang-rt (runtime-from-monaco-lang monaco-lang)
+         auto-rt (or ext-rt lang-rt fallback :clojure-repl)
+         source  (cond
+                   override :override
+                   ext-rt   :extension
+                   lang-rt  :language
+                   :else    :fallback)
+         runtime (or override auto-rt)]
+     {:runtime      runtime
+      :source       source
+      :auto-runtime auto-rt})))
+
+(defn default-file-path
+  "Returns a normalized VFS path such as `\"/scripts/untitled.clj\"` or
+   `\"/queries/my_query.sql\"` using `:runtime/default-dir` and `:runtime/default-ext`
+   from `(or (runtime-spec runtime-id) (runtime-spec :editor))`. Uses `\"untitled\"`
+   when `stem` is nil or blank, strips leading `/`, and appends `.ext` only when
+   `stem` does not already have an extension."
+  ([runtime-id] (default-file-path runtime-id nil))
+  ([runtime-id stem]
+   (let [{:runtime/keys [default-dir default-ext]}
+         (or (runtime-spec runtime-id)
+             (runtime-spec :editor))
+         cleaned (when (string? stem)
+                   (-> stem
+                       str/trim
+                       (str/replace #"^/+" "")
+                       str/trim))
+         base    (if (str/blank? cleaned) "untitled" cleaned)
+         fname   (if (file-extension base)
+                   base
+                   (str base "." default-ext))]
+     (str default-dir "/" fname))))

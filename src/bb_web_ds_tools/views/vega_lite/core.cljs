@@ -106,12 +106,11 @@
                   :class "border-dashed border-white/50"} "Import Dataset ▼"]
        [:div {:class (str "absolute hidden group-hover:block right-0 " t/bg-input " border " t/border-default " p-1 rounded shadow-lg z-10 w-48 max-h-60 overflow-y-auto")}
         (if (seq datasets)
-          (mapv (fn [[id ds]]
-                  [:div {:key id
-                         :class (str "cursor-pointer px-2 py-1 text-xs " t/bg-item-hover " truncate")
-                         :on-click #(rf/dispatch [::events/import-dataset id])}
-                   (:name ds)])
-                datasets)
+          (for [[id ds] datasets]
+            ^{:key id}
+            [:div {:class (str "cursor-pointer px-2 py-1 text-xs " t/bg-item-hover " truncate")
+                   :on-click #(rf/dispatch [::events/import-dataset id])}
+             (:name ds)])
           [:div {:class "text-xs text-gray-500 p-2"} "No datasets created."])]]]
      [:div {:class "flex-grow relative"}
       [editor/monaco-editor

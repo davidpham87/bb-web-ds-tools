@@ -9,18 +9,24 @@ concerns and said, "Nah." We've crammed an entire data science workstation into
 a single ClojureScript Single Page Application. It's fast, it's local, and it's
 slightly overwhelming!
 
+![bb-web-ds-tools Overview](docs/assets/gifs/overview.gif)
+
 ## 🎩 The Magic Tricks (Features)
 
 Here is everything this bad boy can do, right inside your browser:
 
 ### 1. 🧩 Malli Tools
 
-**Schema Inference, Generation, & Validation**
+**Schema Inference, Generation, Validation, & JSON Schema**
 
 - **Inference:** Paste some messy EDN/JSON, and we'll tell you what the schema
   _should_ be. It's like a spellchecker for your data structures.
 - **Generation:** Need dummy data? Give us a schema, and we'll vomit out 100
   rows of valid test data faster than you can say "faker.js".
+- **Validation:** Check EDN, JSON, CSV, or TSV payloads against a Malli schema
+  and catch sneaky bad data before production does.
+- **JSON Schema:** Compile Malli specs straight into standard JSON Schema for
+  every other tool that hasn't seen the Clojure light yet.
 
 _Example:_
 
@@ -37,6 +43,8 @@ _Example:_
    [:active? :boolean]]]]
 ```
 
+![Malli Schema Tools Demo](docs/assets/gifs/malli.gif)
+
 ### 2. 🍯 HoneySQL Tools
 
 **SQL Formatting for Clojurists**
@@ -45,6 +53,8 @@ _Example:_
   we'll compile them into beautiful, syntax-highlighted SQL.
 - _Why?_ Because `{:select [:*] :from [:users]}` is poetry, and
   `SELECT * FROM users` is yelling.
+- **DuckDB-WASM Execution:** Don't just admire the formatted query—run your
+  compiled SQL live in **DuckDB-WASM** directly against your loaded datasets.
 
 _Example:_
 
@@ -59,6 +69,8 @@ _Example:_
 ;; Output
 SELECT id, username, email FROM users WHERE (active = TRUE AND created_at > '2023-01-01')
 ```
+
+![HoneySQL and DuckDB-WASM Demo](docs/assets/gifs/honeysql.gif)
 
 ### 3. 📈 Vega-Lite Visualization
 
@@ -87,6 +99,8 @@ _Example:_
 }
 ```
 
+![Vega-Lite Visualization Demo](docs/assets/gifs/vega-lite.gif)
+
 ### 4. 🤖 Gemma LLM (Browser-side)
 
 **Your Private AI Buddy**
@@ -94,7 +108,13 @@ _Example:_
 - Run Google's Gemma model **locally** via MediaPipe and WebAssembly.
 - **No API keys.** No data leaving your machine. Just your GPU fans spinning up
   like a jet engine.
+- **Gemma 4 Tool Workbench:** Execute VFS scripts in Clojure, Python, or R and
+  render live Vega-Lite dashboard plots side by side in a split workbench.
+- **Demo Mode:** Zero-download simulator lets you try VFS tool calls, code
+  generation, and dashboard plots right away without multi-GB weights.
 - _Example URL:_ `/gemma-2b-it-gpu-int4.bin`
+
+![Gemma LLM Tool Workbench Demo](docs/assets/gifs/gemma.gif)
 
 ### 5. 🐍 Pyodide Integration
 
@@ -111,6 +131,8 @@ x = np.array([1, 2, 3])
 print(x.mean()) # Output: 2.0
 ```
 
+![Pyodide Python REPL Demo](docs/assets/gifs/pyodide.gif)
+
 ### 6. 🇷 WebR Integration
 
 **R in the Browser**
@@ -124,6 +146,8 @@ x <- c(1, 2, 3)
 mean(x) # Output: 2
 ```
 
+![WebR R REPL Demo](docs/assets/gifs/webr.gif)
+
 ### 7. 📝 Code Editor & Datasets
 
 **Monaco Editor & Local Data Hub**
@@ -132,6 +156,10 @@ mean(x) # Output: 2
   included.
 - **Datasets:** Import CSVs/TSVs/JSON, edit in a grid, and use them across all
   other tools.
+- **DuckDB-WASM & Export:** Query datasets with **DuckDB-WASM** SQL or
+  one-click `SUMMARIZE`, and export tables as CSV, JSON, or EDN.
+
+![Datasets and DuckDB-WASM Demo](docs/assets/gifs/datasets.gif)
 
 ### 8. 💻 ClojureScript REPL
 
@@ -145,6 +173,21 @@ _Example:_
 (+ 1 2 3) ;; -> 6
 (js/console.log "Hello from SCI")
 ```
+
+![ClojureScript SCI REPL Demo](docs/assets/gifs/clojure-repl.gif)
+
+### 9. 📂 Workspaces & Virtual File System
+
+**A Mini IDE Inside Your Browser Tab**
+
+- **Isolated Workspaces:** Spin up named workspaces with separate file trees,
+  search across files, and export or import `.workspace.edn` snapshots.
+- **Monaco File Editing:** Create folders and edit CSV, JSON, EDN, or code
+  files directly in a live Monaco editor with automatic syntax highlighting.
+- **One-Click Tool Bridges:** Ship any file straight into other tools like
+  `→ Datasets`, `→ Vega-Lite`, or `→ Malli` without copy-paste gymnastics.
+
+![Workspaces Virtual File System Demo](docs/assets/gifs/workspaces.gif)
 
 ---
 

@@ -10,8 +10,8 @@ module.exports = function (config) {
         frameworks: ['cljs-test'],
         files: [
             'target/test/libs.js',
-            'target/test/js/test.js',
-            {pattern: 'target/test/js/cljs-runtime/**/*.js', included: false, served: true, watched: true},
+            'target/test/core.js',
+            {pattern: 'target/test/vendors-*.js', included: false, served: true, watched: false},
             {pattern: 'target/test/*.wasm', included: false, served: true, watched: true}
         ],
         proxies: {

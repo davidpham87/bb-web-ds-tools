@@ -55,14 +55,13 @@
         [:div {:class (str "border-t " t/border-subtle " my-1")}]
 
         ;; Nav Items
-        (mapv (fn [item]
-                ^{:key (:route item)}
-                [:a {:href (rfe/href (:route item))
-                     :class (str "block px-4 py-2 text-sm " t/text-primary " hover:bg-white/5 flex items-center gap-2")
-                     :on-click close-fn}
-                 [:span (:icon item)]
-                 [:span (:label item)]])
-              common/nav-items)])]))
+        (for [item common/nav-items]
+          ^{:key (:route item)}
+          [:a {:href (rfe/href (:route item))
+               :class (str "block px-4 py-2 text-sm " t/text-primary " hover:bg-white/5 flex items-center gap-2")
+               :on-click close-fn}
+           [:span (:icon item)]
+           [:span (:label item)]])])]))
 
 ;; Localized DOM ref (kept strictly OUT of Re-frame app-db so app-db remains pure immutable EDN)
 (defonce ^:private top-bar-el (r/atom nil))
