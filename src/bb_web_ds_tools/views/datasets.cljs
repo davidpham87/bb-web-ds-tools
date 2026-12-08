@@ -7,6 +7,7 @@
             [bb-web-ds-tools.components.layout :as l]
             [bb-web-ds-tools.components.layout.tool-view :refer [tool-view]]
             [bb-web-ds-tools.components.navigation :as nav]
+            [bb-web-ds-tools.domain.formats :as formats]
             [bb-web-ds-tools.portal :as portal :refer [portal-frame portal-panel]]
             [bb-web-ds-tools.events.settings :as settings-events]
             [bb-web-ds-tools.theme :as t]
@@ -29,15 +30,77 @@
     (apply merge-with deep-merge maps)
     (last maps)))
 
+(defn- default-view-state []
+  {:page 0 :rows-per-page 10 :filters {} :hidden-columns #{} :mode :table})
+
+(defn- prepare-dataset-rows
+  "Coerces, normalizes columns, and stamps :_uuid in a single transducer pass."
+  [data norm-config]
+  (let [raw-rows   (cond
+                     (map? data) [data]
+                     (and (coll? data) (seq data)) data
+                     :else [])
+        coerce-row (fn [row] (if (map? row) row {:value row}))
+        norm-row   (if norm-config
+                     (fn [row]
+                       (reduce-kv (fn [m k v]
+                                    (assoc m (dp/normalize-column-name k norm-config) v))
+                                  {}
+                                  row))
+                     identity)
+        row-xf     (comp (map coerce-row)
+                         (map norm-row)
+                         (map #(if (:_uuid %) % (assoc % :_uuid (str (random-uuid))))))
+        rows       (into [] row-xf raw-rows)
+        cols       (into [] (remove #{:_uuid}) (dp/all-columns rows))]
+    {:rows rows :columns cols}))
+
+(defn- parse-vega-links [html-content]
+  (if (sequential? html-content)
+    (vec html-content)
+    (let [matches (if (exists? js/DOMParser)
+                    (let [doc (.parseFromString (new js/DOMParser) (or html-content "") "text/html")]
+                      (map #(.-innerText %) (array-seq (.querySelectorAll doc "a"))))
+                    (map second (re-seq #">([^<]+)</a>" (or html-content ""))))]
+      (vec (into (sorted-set)
+                 (filter #(re-find #"\.(json|csv|tsv|md)$" %))
+                 matches)))))
+
+;; --- HTTP Effect Boundary ---
+
+(rf/reg-fx
+ ::http-fetch-text
+ (fn [{:keys [url on-success on-failure]}]
+   (-> (js/fetch url)
+       (.then (fn [^js resp]
+                (if (.-ok resp)
+                  (.text resp)
+                  (js/Promise.reject (js/Error. (str "HTTP " (.-status resp)))))))
+       (.then (fn [text]
+                (rf/dispatch (conj on-success text))))
+       (.catch (fn [err]
+                 (js/console.error "HTTP fetch failed:" url err)
+                 (when on-failure
+                   (rf/dispatch (conj on-failure (str err)))))))))
+
 ;; --- State Management ---
 
-(rf/reg-event-db
+(rf/reg-event-fx
  ::initialize
- (fn [db _]
-   (-> db
-       (update-in [:user-input :datasets] #(deep-merge % {:items {}
-                                                          :new-dataset-state {:name "New Dataset" :text "" :format :csv :structure :columnar :override-norm? false}}))
-       (assoc ::datasets {:active-dataset-id :new}))))
+ (fn [{:keys [db]} _]
+   (let [default-new-ds {:name "New Dataset" :text "" :format :csv :structure :columnar :override-norm? false}
+         existing-ds    (get-in db [:user-input :datasets])
+         existing-comp  (::datasets db)
+         vega-list      (:vega-datasets-list existing-comp)
+         loading-list?  (:loading-vega-list? existing-comp)
+         new-db         (-> db
+                            (assoc-in [:user-input :datasets]
+                                      (deep-merge {:items {} :new-dataset-state default-new-ds}
+                                                  (or existing-ds {})))
+                            (assoc ::datasets (merge {:active-dataset-id :new} (or existing-comp {}))))]
+     (cond-> {:db new-db}
+       (and (nil? vega-list) (not loading-list?) (exists? js/fetch))
+       (assoc :dispatch [::fetch-vega-datasets])))))
 
 (rf/reg-sub
  ::user-input-root
@@ -120,38 +183,26 @@
    (assoc-in db [:user-input :datasets :new-dataset-state k] v)))
 
 (rf/reg-event-db
+ ::select-import-format
+ (fn [db [_ fmt]]
+   (update-in db [:user-input :datasets :new-dataset-state]
+              assoc :format fmt :structure (formats/default-structure fmt))))
+
+(rf/reg-event-db
  ::add-dataset
- (fn [db [_ {:keys [name data norm-config]}]]
-   (let [id (str (random-uuid))
-         valid-data (cond
-                      (map? data) [data]
-                      (and (coll? data) (seq data)) (mapv (fn [row]
-                                                            (if (map? row)
-                                                              row
-                                                              {:value row}))
-                                                          data)
-                      :else [])
-         ;; Apply normalization
-         normalized-data (if norm-config
-                           (mapv (fn [row]
-                                   (reduce-kv (fn [m k v]
-                                                (assoc m (dp/normalize-column-name k norm-config) v))
-                                              {}
-                                              row))
-                                 valid-data)
-                           valid-data)
-         data-with-ids (mapv #(assoc % :_uuid (str (random-uuid))) normalized-data)
-         columns (if (seq normalized-data)
-                   (keys (first normalized-data))
-                   [])]
+ (fn [db [_ {:keys [id name data norm-config]}]]
+   (let [existing-id (when (and id (get-in db [:user-input :datasets :items id])) id)
+         ds-id       (or existing-id id (str (random-uuid)))
+         {:keys [rows columns]} (prepare-dataset-rows data norm-config)
+         view-state  (get-in db [:user-input :datasets :items ds-id :view-state] (default-view-state))]
      (-> db
-         (assoc-in [:user-input :datasets :items id]
-                   {:id id
-                    :name (or name "Untitled Dataset")
-                    :data data-with-ids
+         (assoc-in [:user-input :datasets :items ds-id]
+                   {:id ds-id
+                    :name (or name (get-in db [:user-input :datasets :items ds-id :name]) "Untitled Dataset")
+                    :data rows
                     :columns columns
-                    :view-state {:page 0 :rows-per-page 10 :filters {} :hidden-columns {} :mode :table}})
-         (assoc-in [::datasets :active-dataset-id] id)))))
+                    :view-state view-state})
+         (assoc-in [::datasets :active-dataset-id] ds-id)))))
 
 (rf/reg-event-db
  ::delete-dataset
@@ -167,39 +218,35 @@
 
 (rf/reg-event-db
  ::patch-datasets
- (fn [db [_ patch]]
-   (update-in db [:user-input :datasets :items] merge patch)))
+ (fn [db [_ patch removed-keys]]
+   (-> db
+       (update-in [:user-input :datasets :items] merge patch)
+       (cond-> (seq removed-keys)
+         (update-in [:user-input :datasets :items] #(apply dissoc % removed-keys))))))
 
 (rf/reg-event-db
  ::patch-datasets-from-r
  (fn [db [_ r-datasets]]
    (let [current-items (get-in db [:user-input :datasets :items])
-         ;; Create a map of name -> id for existing items to preserve IDs
-         name-to-id (reduce (fn [acc [id item]] (assoc acc (:name item) id)) {} current-items)
-
-         updates (reduce (fn [acc [ds-name data]]
-                           (let [existing-id (get name-to-id ds-name)
-                                 id (or existing-id (str (random-uuid)))
-                                 ;; Data from R is typically columnar (named list/map of arrays) if it was a data frame.
-                                 ;; Or it might be row-maps if we just bound what we sent.
-                                 ;; But user might have modified it.
-                                 ;; If it's a map (columnar), normalize to row-maps.
-                                 normalized-data (cond
-                                                   (map? data) (dp/normalize-columnar data)
-                                                   (sequential? data) (vec data)
-                                                   :else [])
-                                 ;; Ensure UUIDs
-                                 data-with-ids (mapv #(if (:_uuid %) % (assoc % :_uuid (str (random-uuid)))) normalized-data)
-                                 columns (if (seq data-with-ids) (keys (first data-with-ids)) [])]
-                             (assoc acc id {:id id
-                                            :name ds-name
-                                            :data data-with-ids
-                                            :columns columns
-                                            ;; Preserve view state if exists, else default
-                                            :view-state (get-in current-items [id :view-state]
-                                                                {:page 0 :rows-per-page 10 :filters {} :hidden-columns {} :mode :table})})))
-                         {}
-                         r-datasets)]
+         name-to-id    (reduce-kv (fn [acc id item] (assoc acc (:name item) id)) {} current-items)
+         updates       (reduce-kv
+                        (fn [acc ds-name data]
+                          (let [ds-name-str (if (keyword? ds-name) (name ds-name) (str ds-name))
+                                existing-id (get name-to-id ds-name-str)
+                                id          (or existing-id (str (random-uuid)))
+                                raw-rows    (cond
+                                              (map? data) (dp/normalize-columnar data)
+                                              (sequential? data) (vec data)
+                                              :else [])
+                                {:keys [rows columns]} (prepare-dataset-rows raw-rows nil)]
+                            (assoc acc id {:id id
+                                           :name ds-name-str
+                                           :data rows
+                                           :columns columns
+                                           :view-state (get-in current-items [id :view-state]
+                                                               (default-view-state))})))
+                        {}
+                        r-datasets)]
      (update-in db [:user-input :datasets :items] merge updates))))
 
 (rf/reg-event-db
@@ -218,26 +265,41 @@
  (fn [db [_ id key value]]
    (assoc-in db [:user-input :datasets :items id :view-state key] value)))
 
+(rf/reg-event-db
+ ::toggle-sort
+ (fn [db [_ id col]]
+   (update-in db [:user-input :datasets :items id :view-state]
+              (fn [{:keys [sort-col sort-dir] :as vs}]
+                (assoc vs
+                       :sort-col col
+                       :sort-dir (if (and (= sort-col col) (= sort-dir :asc)) :desc :asc))))))
+
+(rf/reg-event-db
+ ::set-filter
+ (fn [db [_ id col val]]
+   (update-in db [:user-input :datasets :items id :view-state :filters]
+              (fn [filters]
+                (if (str/blank? val)
+                  (dissoc (or filters {}) col)
+                  (assoc (or filters {}) col val))))))
+
 (rf/reg-event-fx
  ::fetch-vega-datasets
  (fn [{:keys [db]} _]
-   (-> (js/fetch "https://cdn.jsdelivr.net/npm/vega-datasets/data/")
-       (.then #(.text %))
-       (.then #(rf/dispatch [::receive-vega-datasets %]))
-       (.catch #(js/console.error "Failed to fetch vega datasets list" %)))
-   {:db (assoc-in db [::datasets :loading-vega-list?] true)}))
+   {:db (assoc-in db [::datasets :loading-vega-list?] true)
+    :fx [[::http-fetch-text {:url "https://cdn.jsdelivr.net/npm/vega-datasets/data/"
+                             :on-success [::receive-vega-datasets]
+                             :on-failure [::fetch-vega-datasets-failed]}]]}))
+
+(rf/reg-event-db
+ ::fetch-vega-datasets-failed
+ (fn [db _]
+   (assoc-in db [::datasets :loading-vega-list?] false)))
 
 (rf/reg-event-db
  ::receive-vega-datasets
  (fn [db [_ html-content]]
-   (let [parser (new js/DOMParser)
-         doc (.parseFromString parser html-content "text/html")
-         links (array-seq (.querySelectorAll doc "a"))
-         filenames (->> links
-                        (map #(.-innerText %))
-                        (filter #(re-find #"\.(json|csv|tsv|md)$" %))
-                        (sort)
-                        (distinct))]
+   (let [filenames (parse-vega-links html-content)]
      (-> db
          (assoc-in [::datasets :vega-datasets-list] filenames)
          (assoc-in [::datasets :loading-vega-list?] false)))))
@@ -245,30 +307,39 @@
 (rf/reg-event-fx
  ::fetch-vega-dataset
  (fn [{:keys [db]} [_ filename]]
-   (let [url (str "https://cdn.jsdelivr.net/npm/vega-datasets@3/data/" filename)]
-     (-> (js/fetch url)
-         (.then #(.text %))
-         (.then #(rf/dispatch [::receive-vega-dataset-content filename %]))
-         (.catch #(js/console.error "Failed to fetch vega dataset" %)))
-     {:db (assoc-in db [::datasets :loading-vega-dataset?] true)})))
+   (let [req-id (inc (get-in db [::datasets :vega-fetch-req-id] 0))
+         url    (str "https://cdn.jsdelivr.net/npm/vega-datasets@3/data/" filename)]
+     {:db (-> db
+              (assoc-in [::datasets :loading-vega-dataset?] true)
+              (assoc-in [::datasets :vega-fetch-req-id] req-id))
+      :fx [[::http-fetch-text {:url url
+                               :on-success [::receive-vega-dataset-content filename req-id]
+                               :on-failure [::fetch-vega-dataset-failed req-id]}]]})))
+
+(rf/reg-event-db
+ ::fetch-vega-dataset-failed
+ (fn [db [_ req-id _err]]
+   (if (= req-id (get-in db [::datasets :vega-fetch-req-id]))
+     (assoc-in db [::datasets :loading-vega-dataset?] false)
+     db)))
 
 (rf/reg-event-db
  ::receive-vega-dataset-content
- (fn [db [_ filename content]]
-   (let [extension (last (str/split filename #"\."))
-         format (case extension
-                  "json" :json
-                  "csv" :csv
-                  "tsv" :tsv
-                  "md" :markdown
-                  :csv)]
-     (-> db
-         (assoc-in [:user-input :datasets :new-dataset-state :text] content)
-         (assoc-in [:user-input :datasets :new-dataset-state :name] filename)
-         (assoc-in [:user-input :datasets :new-dataset-state :format] format)
-         (assoc-in [:user-input :datasets :new-dataset-state :structure]
-                   (if (#{:csv :tsv :markdown} format) :columnar :row-maps))
-         (assoc-in [::datasets :loading-vega-dataset?] false)))))
+ (fn [db [_ filename a b]]
+   ;; Supports both 2-arg `[filename content]` (tests) and 3-arg `[filename req-id content]`
+   (let [has-req-id? (some? b)
+         req-id      (when has-req-id? a)
+         content     (if has-req-id? b a)
+         latest-id   (get-in db [::datasets :vega-fetch-req-id])]
+     (if (and has-req-id? latest-id (not= req-id latest-id))
+       db
+       (let [fmt (formats/format-from-filename filename :csv)]
+         (-> db
+             (assoc-in [:user-input :datasets :new-dataset-state :text] content)
+             (assoc-in [:user-input :datasets :new-dataset-state :name] filename)
+             (assoc-in [:user-input :datasets :new-dataset-state :format] fmt)
+             (assoc-in [:user-input :datasets :new-dataset-state :structure] (formats/default-structure fmt))
+             (assoc-in [::datasets :loading-vega-dataset?] false)))))))
 
 ;; --- Helper Components ---
 
@@ -283,18 +354,21 @@
   Returns:
     vector: A hiccup vector."
   [id columns hidden-columns]
-  [:div {:class "relative group"}
-   [:button {:class (str t/bg-input " " t/text-primary " px-4 py-2 rounded border " t/border-default)} "Select Columns"]
-   [:div {:class (str "absolute hidden group-hover:block " t/bg-input " border " t/border-default " p-2 rounded shadow-lg z-10 w-48 max-h-60 overflow-y-auto")}
-    (for [col columns]
-      [:div {:key col :class (str "flex items-center space-x-2 p-1 " t/bg-item-hover)}
-       [c/input {:type "checkbox"
-                 :class "w-auto"
-                 :checked (not (contains? hidden-columns col))
-                 :on-change #(if (contains? hidden-columns col)
-                               (rf/dispatch [::update-view-state id :hidden-columns (disj hidden-columns col)])
-                               (rf/dispatch [::update-view-state id :hidden-columns (conj hidden-columns col)]))}]
-       [:span {:class t/text-primary} (name col)]])]])
+  (let [hidden-set (if (set? hidden-columns) hidden-columns (set (keys hidden-columns)))]
+    [:div {:class "relative group"}
+     [:button {:class (str t/bg-input " " t/text-primary " px-4 py-2 rounded border " t/border-default)} "Select Columns"]
+     (into [:div {:class (str "absolute hidden group-hover:block " t/bg-input " border " t/border-default " p-2 rounded shadow-lg z-10 w-48 max-h-60 overflow-y-auto")}]
+           (map (fn [col]
+                  ^{:key col}
+                  [:div {:class (str "flex items-center space-x-2 p-1 " t/bg-item-hover)}
+                   [c/input {:type "checkbox"
+                             :class "w-auto"
+                             :checked (not (contains? hidden-set col))
+                             :on-change #(if (contains? hidden-set col)
+                                           (rf/dispatch [::update-view-state id :hidden-columns (disj hidden-set col)])
+                                           (rf/dispatch [::update-view-state id :hidden-columns (conj hidden-set col)]))}]
+                   [:span {:class t/text-primary} (name col)]]))
+           columns)]))
 
 ;; --- UI Components ---
 
@@ -321,21 +395,8 @@
 
             set-state (fn [k v] (rf/dispatch [::update-new-dataset-state k v]))
 
-            supported-structures (cond
-                                   (= fmt :text) #{:lines :raw}
-                                   (contains? #{:csv :tsv :markdown} fmt) #{:columnar}
-                                   (contains? #{:json :edn :yaml} fmt) #{:columnar :row-maps :row-arrays :tree}
-                                   :else #{:columnar :row-maps :row-arrays})
-
-            struct-labels {:columnar "Columnar"
-                           :row-maps "Row (Maps)"
-                           :row-arrays "Array (Arrays)"
-                           :tree "Tree (Raw)"
-                           :lines "Lines"
-                           :raw "Raw Text"}]
-
-        (when (and (nil? @vega-list) (not @loading-list?))
-          (rf/dispatch [::fetch-vega-datasets]))
+            supported-structures (formats/supported-structures fmt)
+            struct-labels        formats/structure-labels]
 
         [tool-view
          {:title "Create New Dataset"
@@ -350,20 +411,16 @@
                                  :on-change #(when (not-empty (.. % -target -value))
                                                (rf/dispatch [::fetch-vega-dataset (.. % -target -value)]))}
                         [:option {:value ""} "Select Example Data..."]
-                        (for [ds @vega-list]
-                          [:option {:key ds :value ds} ds])])]
+                        (mapv (fn [ds] [:option {:key ds :value ds} ds]) @vega-list)])]
 
                     [l/flex-row {:class "space-x-2"}
-                     (for [f [:csv :tsv :json :edn :yaml :markdown :text]]
-                       [c/button {:size :xs
-                                  :key f
-                                  :class (if (= fmt f) (str t/bg-button-primary " text-white") "")
-                                  :on-click #(do (set-state :format f)
-                                                 (cond
-                                                   (= f :text) (set-state :structure :lines)
-                                                   (#{:csv :tsv :markdown} f) (set-state :structure :columnar)
-                                                   (#{:json :edn :yaml} f) (set-state :structure :row-maps)))}
-                        (if (= f :markdown) "MD" (str/upper-case (name f)))])]]
+                     (mapv (fn [f]
+                             [c/button {:size :xs
+                                        :key f
+                                        :class (if (= fmt f) (str t/bg-button-primary " text-white") "")
+                                        :on-click #(rf/dispatch [::select-import-format f])}
+                              (formats/label f)])
+                           formats/dataset-import-formats)]]
           :editor [:div {:class "flex flex-col space-y-4 h-full"}
                    [c/input {:value dataset-name
                              :placeholder "Dataset Name"
@@ -372,15 +429,16 @@
                    [l/flex-row {:class "items-center space-x-4 flex-wrap gap-y-2"}
                     [l/flex-row {:class "items-baseline space-x-2"}
                      [:span {:class (str "text-sm " t/text-primary)} "Structure:"]
-                     (for [s [:columnar :row-maps :row-arrays :tree :lines :raw]]
-                       [c/button {:size :xs
-                                  :key s
-                                  :disabled (not (contains? supported-structures s))
-                                  :class (if (= structure s)
-                                           (str t/bg-button-primary " text-white")
-                                           (if (not (contains? supported-structures s)) "hidden" ""))
-                                  :on-click #(set-state :structure s)}
-                        (get struct-labels s)])]
+                     (mapv (fn [s]
+                             [c/button {:size :xs
+                                        :key s
+                                        :disabled (not (contains? supported-structures s))
+                                        :class (if (= structure s)
+                                                 (str t/bg-button-primary " text-white")
+                                                 (if (not (contains? supported-structures s)) "hidden" ""))
+                                        :on-click #(set-state :structure s)}
+                              (get struct-labels s)])
+                           [:columnar :row-maps :row-arrays :tree :lines :raw])]
 
                     (when (= fmt :text)
                       [:div {:class "text-xs text-gray-400 p-2 bg-black/10 rounded space-y-1"}
@@ -400,7 +458,7 @@
 
                     [l/flex-row {:class "items-center gap-2"}
                      [:div {:class (str "text-xs " t/text-secondary)}
-                      "CLI: " [:code {:class "bg-black/20 p-1 rounded"} "bb -x bb-web-ds-tools.cli.datasets/convert"]]
+                      "CLI: " [:code {:class "bg-black/20 p-1 rounded"} "bb -m dstools datasets convert"]]
                      [c/button {:size :xs
                                 :class (str t/bg-button-primary " " t/bg-button-primary-hover " text-white px-4")
                                 :on-click #(let [parsed (dp/parse-dataset fmt structure text)]
@@ -423,38 +481,34 @@
                         [:select {:class (str "text-sm border rounded p-1 " t/bg-input " " t/text-primary " " t/border-default)
                                   :value (name (:case norm-config))
                                   :on-change #(set-state :norm-case (keyword (.. % -target -value)))}
-                         (for [c [:snake_case :CamelCase :kebab-case]]
-                           [:option {:key c :value (name c)} (name c)])]]
+                         (mapv (fn [c] [:option {:key c :value (name c)} (name c)])
+                               [:snake_case :CamelCase :kebab-case])]]
                        [:div
                         [:span {:class "text-xs block mb-1 text-gray-400"} "Output"]
                         [:select {:class (str "text-sm border rounded p-1 " t/bg-input " " t/text-primary " " t/border-default)
                                   :value (name (:output norm-config))
                                   :on-change #(set-state :norm-output (keyword (.. % -target -value)))}
-                         (for [o [:string :keyword :symbol]]
-                           [:option {:key o :value (name o)} (name o)])]]])]
+                         (mapv (fn [o] [:option {:key o :value (name o)} (name o)])
+                               [:string :keyword :symbol])]]])]
 
                    [:div {:class (str "flex-grow " t/bg-input " rounded overflow-hidden shadow-inner border " t/border-default)}
                     [editor/monaco-editor
                      {:value text
-                      :language (case fmt
-                                  :json "json"
-                                  :edn "clojure"
-                                  :markdown "markdown"
-                                  :yaml "yaml"
-                                  "plaintext")
+                      :language (formats/monaco-language fmt)
                       :on-change [::update-new-dataset-state :text]}]]]}]))))
 
 (defn data-row
   "Renders a single data row."
   [id row visible-columns]
   (let [row-uuid (:_uuid row)]
-    [c/tr {:key row-uuid}
-     (for [col visible-columns]
-       [c/td {:key col}
-        [c/input {:class (str "bg-transparent focus:" t/bg-input " focus:ring-1 " t/ring-focus
-                              " rounded px-1 outline-none border-0")
-                  :value (get row col "")
-                  :on-change #(rf/dispatch [::update-cell id row-uuid col (.. % -target -value)])}]])]))
+    (into [c/tr {:key row-uuid}]
+          (map (fn [col]
+                 [c/td {:key col}
+                  [c/input {:class (str "bg-transparent focus:" t/bg-input " focus:ring-1 " t/ring-focus
+                                        " rounded px-1 outline-none border-0")
+                            :value (get row col "")
+                            :on-change #(rf/dispatch [::update-cell id row-uuid col (.. % -target -value)])}]]))
+          visible-columns)))
 
 (defn data-table
   "Renders the interactive data table for a dataset.
@@ -502,7 +556,8 @@
            [c/label "Rows"]
            [c/select {:class "py-1"
                       :value rows-per-page
-                      :on-change #(rf/dispatch [::update-view-state id :rows-per-page (js/parseInt (.. % -target -value))])}
+                      :on-change #(when-let [n (parse-long (.. % -target -value))]
+                                    (rf/dispatch [::update-view-state id :rows-per-page n]))}
             [:option {:value 5} "5"]
             [:option {:value 10} "10"]
             [:option {:value 25} "25"]
@@ -519,7 +574,7 @@
                                     (reset! save-modal-open? true))}
            "Save Filtered"]
           [:div {:class (str "text-sm " t/text-secondary)}
-           (str (inc start-idx) "-" end-idx " of " total-rows)]
+           (str (if (pos? total-rows) (inc start-idx) 0) "-" end-idx " of " total-rows)]
           [l/flex-row {:class "space-x-2"}
            [c/button {:size :xs
                       :on-click #(rf/dispatch [::update-view-state id :page (dec page)])
@@ -532,30 +587,31 @@
          [c/table-container {}
           [c/table {}
            [c/thead {}
-            [c/tr {}
-             (for [col visible-columns]
-               [c/th {:key col
-                      :class (str "cursor-pointer " t/bg-item-hover)
-                      :on-click #(let [new-dir (if (and (= sort-col col) (= sort-dir :asc)) :desc :asc)]
-                                   (rf/dispatch [::update-view-state id :sort-col col])
-                                   (rf/dispatch [::update-view-state id :sort-dir new-dir]))}
-                [:div {:class "flex items-center space-x-1"}
-                 [:span (name col)]
-                 (when (= sort-col col)
-                   [:span {:class "text-[10px] transform translate-y-px"} (if (= sort-dir :asc) "▲" "▼")])]])]]
-           [c/tbody {}
-            ;; Filter Row
-            [c/tr {}
-             (for [col visible-columns]
-               [c/td {:key (str "filter-" col) :class "px-3 py-1.5"}
-                [c/input {:class "text-sm"
-                          :placeholder (str "Filter " (name col) " (expr)")
-                          :title "Enter a value or a Clojure expression (e.g. #(> % 10))"
-                          :value (get filters col "")
-                          :on-change #(rf/dispatch [::update-view-state id :filters (assoc filters col (.. % -target -value))])}]])]
-            ;; Data Rows
-            (for [row page-data]
-              [data-row id row visible-columns])]]]]))))
+            (into [c/tr {}]
+                  (map (fn [col]
+                         [c/th {:key col
+                                :class (str "cursor-pointer " t/bg-item-hover)
+                                :on-click #(rf/dispatch [::toggle-sort id col])}
+                          [:div {:class "flex items-center space-x-1"}
+                           [:span (name col)]
+                           (when (= sort-col col)
+                             [:span {:class "text-[10px] transform translate-y-px"} (if (= sort-dir :asc) "▲" "▼")])]]))
+                  visible-columns)]
+           (into [c/tbody {}
+                  ;; Filter Row
+                  (into [c/tr {}]
+                        (map (fn [col]
+                               [c/td {:key (str "filter-" col) :class "px-3 py-1.5"}
+                                [c/input {:class "text-sm"
+                                          :placeholder (str "Filter " (name col) " (expr)")
+                                          :title "Enter a value or a Clojure expression (e.g. #(> % 10))"
+                                          :value (get filters col "")
+                                          :on-change #(rf/dispatch [::set-filter id col (.. % -target -value)])}]]))
+                        visible-columns)]
+                 ;; Data Rows
+                 (map (fn [row]
+                        ^{:key (:_uuid row)} [data-row id row visible-columns]))
+                 page-data)]]]))))
 
 (defn dataset-export-view
   "Renders the export/download view for a dataset."
@@ -563,66 +619,49 @@
   (let [export-state (r/atom {:fmt :csv :struct :columnar})]
     (fn [dataset]
       (let [{:keys [fmt struct]} @export-state
-            supported-structures (cond
-                                   (contains? #{:csv :tsv :markdown} fmt) #{:columnar}
-                                   (contains? #{:json :edn :yaml} fmt) #{:columnar :row-maps :row-arrays :tree}
-                                   :else #{:columnar})
+            supported-structures (formats/supported-structures fmt)
             preview (try (dp/convert-data (:data dataset) fmt struct) (catch :default e (str "Error: " e)))
-            filename (str (:name dataset) "." (name fmt))]
+            filename (str (:name dataset) "." (get-in formats/formats [fmt :format/default-ext] (name fmt)))]
         [tool-view
          {:title "Export / Download"
           :wiki-key :datasets
           :editor [:div {:class "flex flex-col space-y-4 h-full"}
                    ;; Format selection
-                   [:div {:class "flex flex-row space-x-2"}
-                    (doall (for [f [:csv :tsv :json :edn :yaml :markdown]]
-                             ^{:key f}
-                             [c/button {:size :xs
-                                        :class (if (= fmt f) (str t/bg-button-primary " text-white") "")
-                                        :on-click #(do (swap! export-state assoc :fmt f)
-                                                       (cond
-                                                         (#{:csv :tsv :markdown} f) (swap! export-state assoc :struct :columnar)
-                                                         (#{:json :edn :yaml} f) (swap! export-state assoc :struct :row-maps)))}
-                              (if (= f :markdown) "MD" (str/upper-case (name f)))]))]
+                   (into [:div {:class "flex flex-row space-x-2"}]
+                         (map (fn [f]
+                                ^{:key f}
+                                [c/button {:size :xs
+                                           :class (if (= fmt f) (str t/bg-button-primary " text-white") "")
+                                           :on-click #(reset! export-state {:fmt f :struct (formats/default-structure f)})}
+                                 (formats/label f)]))
+                         formats/dataset-export-formats)
 
                    ;; Structure selection
-                   [:div {:class "flex flex-row items-baseline space-x-2"}
-                    [:span {:class (str "text-sm " t/text-primary)} "Structure:"]
-                    (doall (for [s [:columnar :row-maps :row-arrays :tree]]
-                             ^{:key s}
-                             [c/button {:size :xs
-                                        :disabled (not (contains? supported-structures s))
-                                        :class (if (= struct s)
-                                                 (str t/bg-button-primary " text-white")
-                                                 (if (not (contains? supported-structures s)) "hidden" ""))
-                                        :on-click #(swap! export-state assoc :struct s)}
-                              (name s)]))]
+                   (into [:div {:class "flex flex-row items-baseline space-x-2"}
+                          [:span {:class (str "text-sm " t/text-primary)} "Structure:"]]
+                         (map (fn [s]
+                                ^{:key s}
+                                [c/button {:size :xs
+                                           :disabled (not (contains? supported-structures s))
+                                           :class (if (= struct s)
+                                                    (str t/bg-button-primary " text-white")
+                                                    (if (not (contains? supported-structures s)) "hidden" ""))
+                                           :on-click #(swap! export-state assoc :struct s)}
+                                 (get formats/structure-labels s (name s))]))
+                         [:columnar :row-maps :row-arrays :tree])
 
                    ;; Preview and Download
                    [l/flex-row {:class "justify-between items-center"}
                     [:span {:class "text-sm text-gray-500"} (str "Preview (" filename ")")]
                     [c/button {:class (str t/bg-button-primary " text-white")
-                               :on-click #(io/download-file preview filename (case fmt
-                                                                               :json "application/json"
-                                                                               :csv "text/csv"
-                                                                               :tsv "text/tab-separated-values"
-                                                                               :yaml "text/yaml"
-                                                                               :edn "application/edn"
-                                                                               :markdown "text/markdown"
-                                                                               "text/plain"))}
+                               :on-click #(io/download-file preview filename (formats/mime-type fmt))}
                      "Download"]]
 
                    [:div {:class (str "flex-grow " t/bg-input " rounded overflow-hidden shadow-inner border " t/border-default)}
                     [editor/monaco-editor
                      {:value preview
-                      :language (case fmt
-                                  :json "json"
-                                  :edn "clojure"
-                                  :markdown "markdown"
-                                  :yaml "yaml"
-                                  (:csv :tsv) "csv"
-                                  "plaintext")
-                      :readOnly true}]]]}]))))
+                      :language (formats/monaco-language fmt)
+                      :options {:readOnly true}}]]]}]))))
 
 (defn dataset-view
   "Renders the main view for a single dataset (table or portal).

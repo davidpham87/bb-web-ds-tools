@@ -2,6 +2,9 @@
   (:require [clojure.core.async :as a]
             [cognitect.transit :as t]))
 
+(def ^:private shared-reader (t/reader :json))
+(def ^:private shared-writer (t/writer :json))
+
 (defn- handle-message [reader on-message out-chan e]
   (let [data (t/read reader (.-data e))]
     (if on-message
@@ -23,26 +26,24 @@
    (create-worker url nil))
   ([url on-message]
    (let [worker (js/Worker. url)
-         out-chan (when-not on-message (a/chan))
-         reader (t/reader :json)]
-     (set! (.-onmessage worker) #(handle-message reader on-message out-chan %))
+         out-chan (when-not on-message (a/chan))]
+     (set! (.-onmessage worker) #(handle-message shared-reader on-message out-chan %))
      (set! (.-onerror worker) #(handle-error on-message out-chan %))
      (cond-> {:worker worker}
        out-chan (assoc :out-chan out-chan)))))
 
 (defn set-handler
   "Updates the message handler for an existing worker."
-  [{:keys [worker]} on-message]
-  (let [reader (t/reader :json)]
-    (set! (.-onmessage worker) #(handle-message reader on-message nil %))
-    (set! (.-onerror worker) #(handle-error on-message nil %))))
+  [{:keys [worker out-chan]} on-message]
+  (when out-chan
+    (a/close! out-chan))
+  (set! (.-onmessage worker) #(handle-message shared-reader on-message nil %))
+  (set! (.-onerror worker) #(handle-error on-message nil %)))
 
 (defn post-message
   "Sends a message to the worker."
   [{:keys [worker]} message]
-  (let [w (t/writer :json)
-        payload (t/write w message)]
-    (.postMessage worker payload)))
+  (.postMessage worker (t/write shared-writer message)))
 
 (defn terminate
   "Terminates the worker."

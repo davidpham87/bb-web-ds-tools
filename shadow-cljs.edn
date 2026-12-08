@@ -16,7 +16,6 @@
   {:target :browser
    :output-dir "docs/js/compiled"
    :asset-path "/js/compiled"
-   :init-fn bb-web-ds-tools.core/init
    :js-options {:js-provider :external
                 :external-index "target/index.js"
                 :keep-as-import #{"pyodide" "@sqlite.org/sqlite-wasm"}}

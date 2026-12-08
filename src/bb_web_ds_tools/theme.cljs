@@ -1,5 +1,4 @@
-(ns bb-web-ds-tools.theme
-  (:require [bb-web-ds-tools.utils.themes :as themes]))
+(ns bb-web-ds-tools.theme)
 
 (def colors
   {:bg-page "var(--bg-page)"
@@ -134,13 +133,18 @@
 (def ring-focus (str "focus:ring-[" (:ring-focus colors) "]"))
 (def outline-none "focus:outline-none")
 
+(defn css-var-name
+  "Returns the CSS custom property name for a semantic key (e.g. `:bg-page` -> `\"--bg-page\"`)."
+  [k]
+  (str "--" (name k)))
+
 (defn resolve-theme-colors
   "Given a theme map (from portal.colors), returns a map of CSS variable names (without var()) to values."
   [theme]
   (reduce-kv
    (fn [acc app-key portal-key]
      (if-let [val (get theme portal-key)]
-       (assoc acc (subs (get colors app-key) 4 (dec (count (get colors app-key)))) val) ;; Extract --var-name from var(--var-name)
+       (assoc acc (css-var-name app-key) val)
        acc))
    {}
    mapping))

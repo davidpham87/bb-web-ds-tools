@@ -9,20 +9,21 @@
 
 (defonce sci-worker (atom nil))
 
-(defn- default-on-message
-  "Default handler for messages from the SCI worker.
+(defn- handle-system-message
+  "Handles system-level SCI worker messages (:dispatch, :patch-datasets).
+   Returns true if handled."
+  [{:keys [type event patch removed]}]
+  (case (keyword type)
+    :dispatch       (do (rf/dispatch event) true)
+    :patch-datasets (do (rf/dispatch [::datasets/patch-datasets patch removed]) true)
+    false))
 
-  Args:
-    msg (map): The message map containing :type, :event, :value, or :text.
-
-  Returns:
-    nil: Performs side-effects (dispatch or console log)."
-  [msg]
-  (let [{:keys [type event value text patch]} msg]
-    (case (keyword type)
-      :dispatch (rf/dispatch event)
-      :patch-datasets (rf/dispatch [::datasets/patch-datasets patch])
-      (js/console.warn "Unknown worker msg:" msg))))
+(defn- compose-handler [on-message]
+  (fn [msg]
+    (when-not (handle-system-message msg)
+      (if on-message
+        (on-message msg)
+        (js/console.warn "Unknown worker msg:" msg)))))
 
 (defn sync-datasets!
   "Subscribes to datasets changes and sends them to the worker."
@@ -37,17 +38,22 @@
       (worker/post-message @sci-worker {:type "update-datasets" :datasets @datasets-sub}))))
 
 (defn init!
-  "Initializes the SCI worker if it hasn't been initialized yet.
+  "Initializes the SCI worker if it hasn't been initialized yet, or updates its
+   composed message handler without dropping system messages.
 
   Args:
-    on-message (fn, optional): Custom message handler. Defaults to `default-on-message`.
+    on-message (fn, optional): Custom message handler for view-level messages.
 
   Returns:
     nil: Sets the global sci-worker atom."
   [& [on-message]]
-  (when-not @sci-worker
-    (reset! sci-worker (worker/create-worker "js/compiled/sci-worker.js" (or on-message default-on-message)))
-    (sync-datasets!)))
+  (let [handler (compose-handler on-message)]
+    (if-not @sci-worker
+      (do
+        (reset! sci-worker (worker/create-worker "js/compiled/sci-worker.js" handler))
+        (sync-datasets!))
+      (when on-message
+        (worker/set-handler @sci-worker handler)))))
 
 (defn eval-in-worker
   "Evaluates Clojure code in the SCI worker.

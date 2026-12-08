@@ -1,4 +1,11 @@
-(ns bb-web-ds-tools.impl.datasets)
+(ns bb-web-ds-tools.impl.datasets
+  "Pure cross-platform tabular dataset structure detection and transformation.")
+
+(defn all-columns
+  "Returns an ordered vector of all distinct column keys across all row maps,
+   preserving first-seen order without dropping sparse/accreted keys."
+  [rows]
+  (into [] (comp (mapcat keys) (distinct)) rows))
 
 (defn detect-structure
   "Detects the structure of the input data.
@@ -16,7 +23,7 @@
     :else :unknown))
 
 (defmulti transform
-  "Transforms data between different structures (row-maps, columnar, rows).
+  "Transforms data between different structures (:row-maps, :columnar, :rows).
 
   Args:
     data: The input data.
@@ -26,87 +33,83 @@
   Returns:
     The transformed data."
   (fn [data input-struct output-struct]
-    [(or (keyword input-struct) (detect-structure data) :row-maps)
+    [(or (keyword input-struct) (detect-structure data))
      (keyword output-struct)]))
 
+;; Handles identity transforms ([:x :x]) and unknown structures cleanly
 (defmethod transform :default
   [data _ _]
-  "Default identity transform."
   data)
 
-;; Identity transforms
-(defmethod transform [:row-maps :row-maps] [data _ _]
-  "Identity transform for row-maps."
-  data)
-
-(defmethod transform [:columnar :columnar] [data _ _]
-  "Identity transform for columnar data."
-  data)
-
-(defmethod transform [:rows :rows] [data _ _]
-  "Identity transform for rows."
-  data)
-
-;; Row Maps -> Columnar
+;; Row Maps -> Columnar (single pass over data using transient column builders)
 (defmethod transform [:row-maps :columnar]
   [data _ _]
-  "Transforms a sequence of row maps to a columnar map."
   (if (empty? data)
     {}
-    (let [cols (keys (first data))]
-      (reduce (fn [acc col]
-                (assoc acc col (mapv #(get % col) data)))
-              {}
-              cols))))
+    (let [cols (all-columns data)
+          init (reduce (fn [m col] (assoc m col (transient []))) {} cols)
+          filled (reduce (fn [acc row]
+                           (reduce (fn [a col]
+                                     (assoc a col (conj! (get a col) (get row col))))
+                                   acc
+                                   cols))
+                         init
+                         data)]
+      (persistent!
+       (reduce-kv (fn [m k v] (assoc! m k (persistent! v)))
+                  (transient {})
+                  filled)))))
 
-;; Row Maps -> Rows
+;; Row Maps -> Rows (header + value rows)
 (defmethod transform [:row-maps :rows]
   [data _ _]
-  "Transforms a sequence of row maps to a sequence of rows (header + values)."
   (if (empty? data)
     []
-    (let [header (keys (first data))]
-      (cons header (mapv (fn [row] (mapv #(get row %) header)) data)))))
+    (let [header (all-columns data)]
+      (into [header]
+            (map (fn [row] (mapv #(get row %) header)))
+            data))))
 
-;; Columnar -> Row Maps
+;; Columnar -> Row Maps (coerces columns to vectors once + transduce max)
 (defmethod transform [:columnar :row-maps]
   [data _ _]
-  "Transforms a columnar map to a sequence of row maps."
-  (let [cols (keys data)
-        col-vecs (mapv data cols)
-        cnt (if (seq col-vecs) (reduce max 0 (map count col-vecs)) 0)]
-    (mapv (fn [i] (zipmap cols (map #(nth % i nil) col-vecs))) (range cnt))))
+  (let [cols     (vec (keys data))
+        col-vecs (mapv vec (vals data))
+        cnt      (transduce (map count) max 0 col-vecs)]
+    (mapv (fn [i]
+            (reduce-kv (fn [m idx col]
+                         (assoc m col (nth (nth col-vecs idx) i nil)))
+                       {}
+                       cols))
+          (range cnt))))
 
-;; Columnar -> Rows
+;; Columnar -> Rows (coerces columns to vectors once + transduce max)
 (defmethod transform [:columnar :rows]
   [data _ _]
-  "Transforms a columnar map to a sequence of rows (header + values)."
   (if (empty? data)
     []
-    (let [header (keys data)
-          col-vecs (mapv data header)
-          cnt (if (seq col-vecs) (reduce max 0 (map count col-vecs)) 0)
-          rows (mapv (fn [i] (mapv #(nth % i nil) col-vecs)) (range cnt))]
-      (cons header rows))))
+    (let [header   (vec (keys data))
+          col-vecs (mapv vec (vals data))
+          cnt      (transduce (map count) max 0 col-vecs)]
+      (into [header]
+            (map (fn [i] (mapv #(nth % i nil) col-vecs)))
+            (range cnt)))))
 
 ;; Rows -> Row Maps
 (defmethod transform [:rows :row-maps]
   [data _ _]
-  "Transforms a sequence of rows (header + values) to a sequence of row maps."
-  (let [header (first data)
-        rows (rest data)]
+  (let [header (vec (first data))
+        rows   (rest data)]
     (mapv #(zipmap header %) rows)))
 
-;; Rows -> Columnar
+;; Rows -> Columnar (coerces each row to vector once to avoid O(R * C^2) nth on seqs)
 (defmethod transform [:rows :columnar]
   [data _ _]
-  "Transforms a sequence of rows (header + values) to a columnar map."
-  (let [header (first data)
-        rows (rest data)]
-    (if (empty? rows)
+  (let [header   (vec (first data))
+        row-vecs (mapv vec (rest data))]
+    (if (empty? row-vecs)
       (zipmap header (repeat []))
-      (reduce (fn [acc i]
-                (let [col-name (nth header i)]
-                  (assoc acc col-name (mapv #(nth % i) rows))))
-              {}
-              (range (count header))))))
+      (reduce-kv (fn [acc i col-name]
+                   (assoc acc col-name (mapv #(nth % i nil) row-vecs)))
+                 {}
+                 header))))
