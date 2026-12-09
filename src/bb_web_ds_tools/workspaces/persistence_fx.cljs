@@ -14,37 +14,23 @@
 
 ;; --- Transit Helpers ---
 
+(def ^:private shared-writer (t/writer :json))
+(def ^:private shared-reader (t/reader :json))
+
 (defn transit-encode
-  "Encodes a Clojure data structure to a Transit JSON string.
-
-  Args:
-    x (any): The data to encode.
-
-  Returns:
-    string: The encoded JSON string."
+  "Encodes a Clojure data structure to a Transit JSON string."
   [x]
-  (let [w (t/writer :json)]
-    (t/write w x)))
+  (t/write shared-writer x))
 
 (defn transit-decode
-  "Decodes a Transit JSON string to a Clojure data structure.
-
-  Args:
-    x (string): The Transit JSON string.
-
-  Returns:
-    any: The decoded data."
+  "Decodes a Transit JSON string to a Clojure data structure."
   [x]
-  (let [r (t/reader :json)]
-    (t/read r x)))
+  (t/read shared-reader x))
 
 ;; --- Persistence Logic --
 
 (defn create-tables!
-  "Creates the necessary tables in the SQLite database.
-
-  Args:
-    db (object): The SQLite database instance."
+  "Creates the necessary tables in the SQLite database."
   [db]
   (let [sql (str/join "\n"
                       ["CREATE TABLE IF NOT EXISTS workspaces (id TEXT PRIMARY KEY, name TEXT, created_at INTEGER, updated_at INTEGER);"
@@ -53,108 +39,68 @@
     (.exec db sql)))
 
 (defn persist-all!
-  "Dumps the current DataScript state to the SQLite database.
-
-  Args:
-    db (object): The SQLite database instance.
-
-  Returns:
-    nil: Side effect."
+  "Dumps the current DataScript state to the SQLite database using pull queries
+   (partiality-safe) and parameterized SQL statements."
   [db]
   (create-tables! db)
-  (let [workspaces (d/q '[:find ?id ?name ?created ?updated
-                          :where
-                          [?e :workspace/id ?id]
-                          [?e :workspace/name ?name]
-                          [?e :workspace/created-at ?created]
-                          [?e :workspace/updated-at ?updated]]
-                        @ws/conn)
-        inputs (d/q '[:find ?id ?ws-id ?type ?name ?content ?meta ?updated
-                      :where
-                      [?e :input/id ?id]
-                      [?e :input/workspace ?ws-ref]
-                      [?ws-ref :workspace/id ?ws-id]
-                      [?e :input/type ?type]
-                      [?e :input/name ?name]
-                      [?e :input/content ?content]
-                      [?e :input/metadata ?meta]
-                      [?e :input/updated-at ?updated]]
-                    @ws/conn)
-
-        ;; Prepare SQL statements
-        ws-inserts (map (fn [[id name ^js created ^js updated]]
-                          (str "INSERT INTO workspaces VALUES ("
-                               "'" id "', "
-                               "'" (str/replace name "'" "''") "', "
-                               (.getTime created) ", "
-                               (.getTime updated) ");"))
-                        workspaces)
-        input-inserts (map (fn [[id ws-id type name content meta ^js updated]]
-                             (str "INSERT INTO inputs VALUES ("
-                                  "'" id "', "
-                                  "'" ws-id "', "
-                                  "'" (name type) "', "
-                                  "'" (str/replace name "'" "''") "', "
-                                  "'" (str/replace content "'" "''") "', "
-                                  "'" (str/replace (pr-str meta) "'" "''") "', "
-                                  (.getTime updated) ");"))
-                           inputs)
-
-        all-sql (str/join "\n"
-                          (concat ["BEGIN TRANSACTION;"
-                                   "DELETE FROM workspaces;"
-                                   "DELETE FROM inputs;"]
-                                  ws-inserts
-                                  input-inserts
-                                  ["COMMIT;"]))]
-    (.exec db all-sql)
-    (println "Persisted to in-memory SQL DB.")))
+  (let [snapshot   @ws/conn
+        workspaces (d/q '[:find [(pull ?e [:workspace/id :workspace/name
+                                           :workspace/created-at :workspace/updated-at]) ...]
+                          :where [?e :workspace/id]]
+                        snapshot)
+        inputs     (d/q '[:find [(pull ?e [:input/id :input/type :input/name
+                                           :input/content :input/metadata :input/updated-at
+                                           {:input/workspace [:workspace/id]}]) ...]
+                          :where [?e :input/id]]
+                        snapshot)]
+    (.exec db "BEGIN TRANSACTION;")
+    (try
+      (.exec db "DELETE FROM workspaces; DELETE FROM inputs;")
+      (doseq [{:workspace/keys [id name created-at updated-at]} workspaces]
+        (.exec db #js {:sql "INSERT INTO workspaces (id, name, created_at, updated_at) VALUES (?, ?, ?, ?)"
+                       :bind #js [(str id)
+                                  (or name "")
+                                  (if created-at (.getTime ^js created-at) 0)
+                                  (if updated-at (.getTime ^js updated-at) 0)]}))
+      (doseq [{:input/keys [id workspace type name content metadata updated-at]} inputs]
+        (.exec db #js {:sql "INSERT INTO inputs (id, workspace_id, type, name, content, metadata, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)"
+                       :bind #js [(str id)
+                                  (str (:workspace/id workspace))
+                                  (if (keyword? type) (subs (str type) 1) (str type))
+                                  (or name "")
+                                  (or content "")
+                                  (pr-str (or metadata {}))
+                                  (if updated-at (.getTime ^js updated-at) 0)]}))
+      (.exec db "COMMIT;")
+      (catch :default e
+        (.exec db "ROLLBACK;")
+        (throw e)))))
 
 (defn persist-datasets!
-  "Persists user datasets to the SQLite DB using Transit encoding.
-
-  Args:
-    db (object): The SQLite database instance.
-    datasets-map (map): The datasets map to persist.
-
-  Returns:
-    nil: Side effect."
+  "Persists user datasets to the SQLite DB using parameterized bindings and Transit encoding."
   [db datasets-map]
   (create-tables! db)
-  (let [ds-inserts (map (fn [[id dataset]]
-                          (let [encoded (transit-encode dataset)
-                                created-at (js/Date.now)]
-                            (str "INSERT INTO datasets VALUES ("
-                                 "'" id "', "
-                                 "'" (str/replace (:name dataset) "'" "''") "', "
-                                 "'" (str/replace encoded "'" "''") "', "
-                                 created-at ");")))
-                        datasets-map)
-        all-sql (str/join "\n"
-                          (concat ["BEGIN TRANSACTION;"
-                                   "DELETE FROM datasets;"]
-                                  ds-inserts
-                                  ["COMMIT;"]))]
-    (.exec db all-sql)
-    (println "Datasets persisted to DB.")))
+  (.exec db "BEGIN TRANSACTION;")
+  (try
+    (.exec db "DELETE FROM datasets;")
+    (doseq [[id dataset] datasets-map]
+      (.exec db #js {:sql "INSERT INTO datasets (id, name, content, created_at) VALUES (?, ?, ?, ?)"
+                     :bind #js [(str id)
+                                (or (:name dataset) "")
+                                (transit-encode dataset)
+                                (or (:created-at dataset) (js/Date.now))]}))
+    (.exec db "COMMIT;")
+    (catch :default e
+      (.exec db "ROLLBACK;")
+      (throw e))))
 
 (defn load-datasets-from-db
-  "Loads datasets from the SQLite DB.
-
-  Args:
-    db (object): The SQLite database instance.
-
-  Returns:
-    map: The loaded datasets map."
+  "Loads datasets from the SQLite DB as a pure map."
   [db]
-  (let [res (atom {})
-        rows (.exec db (clj->js {:sql "SELECT id, content FROM datasets"
-                                 :rowMode "array"
-                                 :returnValue "resultRows"}))]
-    (doseq [[id content] rows]
-      (let [dataset (transit-decode content)]
-        (swap! res assoc id dataset)))
-    @res))
+  (let [rows (.exec db #js {:sql "SELECT id, content FROM datasets"
+                            :rowMode "array"
+                            :returnValue "resultRows"})]
+    (into {} (map (fn [[id content]] [id (transit-decode content)])) rows)))
 
 (defn export-db
   "Exports the SQLite database as a binary blob.
@@ -192,18 +138,32 @@
  (fn [_]
    (init-db!)))
 
+(def ^:private datasets-storage-key "bb-web-ds-tools/datasets-v1")
+
 (rf/reg-fx
  :persistence/save-datasets
  (fn [datasets]
-   (when-let [^js db @sql-db]
-     (persist-datasets! db datasets))))
+   (if-let [^js db @sql-db]
+     (persist-datasets! db datasets)
+     (when (exists? js/localStorage)
+       (try
+         (.setItem js/localStorage datasets-storage-key (transit-encode (or datasets {})))
+         (catch :default e
+           (js/console.error "Failed to save datasets to localStorage:" e)))))))
 
 (rf/reg-fx
  :persistence/load-datasets
  (fn [_]
-   (when-let [^js db @sql-db]
+   (if-let [^js db @sql-db]
      (let [datasets (load-datasets-from-db db)]
-       (rf/dispatch [:bb-web-ds-tools.workspaces.persistence/datasets-loaded datasets])))))
+       (rf/dispatch [:bb-web-ds-tools.workspaces.persistence/datasets-loaded datasets]))
+     (when (exists? js/localStorage)
+       (try
+         (when-let [raw (.getItem js/localStorage datasets-storage-key)]
+           (let [datasets (transit-decode raw)]
+             (rf/dispatch [:bb-web-ds-tools.workspaces.persistence/datasets-loaded datasets])))
+         (catch :default e
+           (js/console.error "Failed to load datasets from localStorage:" e)))))))
 
 (rf/reg-fx
  :persistence/export
@@ -215,5 +175,7 @@
              a (.createElement js/document "a")]
          (set! (.-href a) url)
          (set! (.-download a) "bb-web-ds-tools.sqlite")
+         (.appendChild js/document.body a)
          (.click a)
+         (.removeChild js/document.body a)
          (js/URL.revokeObjectURL url))))))

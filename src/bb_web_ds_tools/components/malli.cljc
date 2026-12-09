@@ -1,6 +1,5 @@
 (ns bb-web-ds-tools.components.malli
-  (:require [clojure.walk :as walk]
-            [malli.provider :as mp]
+  (:require [malli.provider :as mp]
             [malli.generator :as mg]
             [malli.core :as m]
             [malli.json-schema :as json-schema]
@@ -9,8 +8,7 @@
                :clj [clojure.pprint :as pprint])
             [clojure.edn :as reader]
             #?(:clj [cheshire.core :as json])
-            #?(:cljs [bb-web-ds-tools.components.common :as c])
-            #?(:cljs ["@js-joda/core" :as js-joda])))
+            #?(:cljs [bb-web-ds-tools.components.common :as c])))
 
 ;; Utils
 
@@ -24,20 +22,23 @@
   Returns:
     int: Negative if a < b, positive if a > b, 0 if equal."
   [a b]
-  #?(:cljs (.compareTo ^js a b)
+  #?(:cljs (if (and a (.-compareTo ^js a))
+             (.compareTo ^js a b)
+             (compare a b))
      :clj (compare a b)))
 
 (defn parse-int
-  "Parses a string to an integer. Cross-platform.
+  "Parses a string or number to an integer. Cross-platform.
 
   Args:
-    s (string): The string to parse.
+    s (string|int): The value to parse.
 
   Returns:
     integer: The parsed integer."
   [s]
-  #?(:cljs (js/parseInt s)
-     :clj (Integer/parseInt s)))
+  (if (int? s)
+    s
+    (parse-long (str/trim (str s)))))
 
 (defn read-edn
   "Reads EDN from a string. Cross-platform.
@@ -145,6 +146,23 @@
         {:success false :error (str "Generation failed: " (ex-message e))}))
     {:success false :error "Invalid schema or samples."}))
 
+(def ^:private default-provider-sample-size 500)
+
+(defn- sample-for-provider
+  "Deterministically samples up to `max-n` evenly-spaced items (including index 0
+   and `(dec n)`) when `data` is a sequential collection exceeding `max-n`."
+  [data max-n]
+  (if (and (sequential? data) (number? max-n) (pos? max-n))
+    (let [v     (if (vector? data) data (vec data))
+          n     (count v)
+          limit (int max-n)]
+      (if (and (pos? limit) (> n limit))
+        (if (= 1 limit)
+          [(nth v 0)]
+          (mapv #(nth v (quot (* % (dec n)) (dec limit))) (range limit)))
+        data))
+    data))
+
 (declare annotate-schema)
 
 (defn- annotate-map-entry [entry maps]
@@ -154,11 +172,11 @@
           [p v-schema] (if has-props?
                          [(second entry) (nth entry 2)]
                          [nil (second entry)])
-          vals (map #(get % k) maps)]
+          col-vals (mapv #(get % k) maps)]
       {:type :entry
        :key k
        :props p
-       :child (annotate-schema v-schema vals)})
+       :child (annotate-schema v-schema col-vals)})
     {:type :entry-raw :original entry}))
 
 (defn- annotate-schema
@@ -171,7 +189,10 @@
           [props entries] (if (map? (first tail))
                             [(first tail) (rest tail)]
                             [nil tail])
-          maps (if (map? data) [data] (filter map? data))]
+          maps (cond
+                 (map? data) [data]
+                 (and (vector? data) (every? map? data)) data
+                 :else (into [] (filter map?) data))]
       {:type :map
        :schema-type type
        :props props
@@ -180,7 +201,7 @@
     ;; Collection
     (and (vector? schema) (#{:vector :sequential :set} (first schema)))
     (let [[type child-schema] schema
-          child-data (if (every? coll? data) (mapcat identity data) data)]
+          child-data (if (every? coll? data) (into [] cat data) data)]
       {:type :collection
        :collection-type type
        :child (annotate-schema child-schema child-data)})
@@ -188,7 +209,7 @@
     ;; Wrapper (Maybe)
     (and (vector? schema) (= :maybe (first schema)))
     (let [[type child-schema] schema
-          child-data (remove nil? data)]
+          child-data (into [] (remove nil?) data)]
       {:type :wrapper
        :wrapper-type type
        :child (annotate-schema child-schema child-data)})
@@ -199,39 +220,43 @@
      :schema schema
      :data data}))
 
-(defn- deannotate-schema
-  "Reconstructs schema from annotated tree using postwalk."
-  [tree]
-  (walk/postwalk
-   (fn [node]
-     (if (map? node)
-       (case (:type node)
-         :map (into (if (:props node) [(:schema-type node) (:props node)] [(:schema-type node)])
-                    (:children node))
-         :entry (if (:props node)
-                  [(:key node) (:props node) (:child node)]
-                  [(:key node) (:child node)])
-         :entry-raw (:original node)
-         :collection [(:collection-type node) (:child node)]
-         :wrapper [(:wrapper-type node) (:child node)]
-         :leaf (:schema node)
-         node)
-       node))
-   tree))
+(defn- min-max-by
+  "Single-pass O(N) [min max] using comparator `cmp` over values matching `pred`."
+  [pred cmp xs]
+  (transduce
+   (filter pred)
+   (completing
+    (fn [acc x]
+      (if (nil? acc)
+        [x x]
+        (let [[lo hi] acc]
+          [(if (neg? (cmp x lo)) x lo)
+           (if (pos? (cmp x hi)) x hi)]))))
+   nil
+   xs))
 
 (defn- refine-enum [node max-values]
   (let [d (:data node)
-        strings (filter string? d)
-        distinct-vals (distinct strings)
-        unique-count (count distinct-vals)
-        total-count (count d)
-        longest-string-len (reduce max 0 (map count distinct-vals))]
-    (if (and (pos? unique-count)
-             (<= unique-count max-values)
-             (or (< unique-count (* 0.1 total-count))
-                 (< longest-string-len 60)))
-      (assoc node :schema (into [:enum] (sort distinct-vals)))
-      node)))
+        res (reduce (fn [[seen max-len :as acc] x]
+                      (if (and (string? x) (not (contains? seen x)))
+                        (let [seen' (conj seen x)]
+                          (if (> (count seen') max-values)
+                            (reduced :exceeded)
+                            [seen' (max max-len (count x))]))
+                        acc))
+                    [#{} 0]
+                    d)]
+    (if (= :exceeded res)
+      node
+      (let [[seen max-len] res
+            unique-count (count seen)
+            total (count d)]
+        (if (and (pos? unique-count)
+                 (<= unique-count max-values)
+                 (or (< unique-count (* 0.1 total))
+                     (< max-len 60)))
+          (assoc node :schema (into [:enum] (sort seen)))
+          node)))))
 
 (defn- add-min-max [node min-val max-val]
   (let [s (:schema node)
@@ -244,49 +269,84 @@
                      [s new-props])]
     (assoc node :schema new-schema)))
 
-(defn- refine-leaf [node max-values]
-  (let [s (:schema node)
-        d (:data node)
-        s-type (if (vector? s) (first s) s)]
-    (cond
-      ;; Enum Inference
-      (or (= s-type 'string?) (= s-type :string))
-      (refine-enum node max-values)
+(defn- refine-leaf
+  ([node max-values] (refine-leaf node max-values false))
+  ([node max-values sampled?]
+   (let [s (:schema node)
+         d (:data node)
+         s-type (if (vector? s) (first s) s)
+         refined-node
+         (cond
+           ;; Enum Inference
+           (or (= s-type 'string?) (= s-type :string))
+           (refine-enum node max-values)
 
-      ;; Min/Max Inference (Numbers)
-      (#{:int :double :number 'int? 'double? 'number?} s-type)
-      (let [nums (filter number? d)]
-        (if (seq nums)
-          (add-min-max node (apply min nums) (apply max nums))
-          node))
+           ;; Min/Max Inference (Numbers) - single pass O(N)
+           (#{:int :double :number 'int? 'double? 'number?} s-type)
+           (if-let [[lo hi] (min-max-by number? compare d)]
+             (add-min-max node lo hi)
+             node)
 
-      ;; Min/Max Inference (Dates)
-      (or (= s-type 'inst?) (= s-type :inst))
-      (let [dates (sort (filter inst? d))]
-        (if (seq dates)
-          (add-min-max node (first dates) (last dates))
-          node))
+           ;; Min/Max Inference (Dates) - single pass O(N)
+           (or (= s-type 'inst?) (= s-type :inst))
+           (if-let [[lo hi] (min-max-by inst? compare d)]
+             (add-min-max node lo hi)
+             node)
 
-      ;; Min/Max Inference (Time Types)
-      (#{:time/instant :time/local-date :time/local-date-time} s-type)
-      (let [times (sort compare-time (filter #(not (nil? %)) d))]
-        (if (seq times)
-          (add-min-max node (first times) (last times))
-          node))
+           ;; Min/Max Inference (Time Types) - single pass O(N)
+           (#{:time/instant :time/local-date :time/local-date-time} s-type)
+           (if-let [[lo hi] (min-max-by some? compare-time d)]
+             (add-min-max node lo hi)
+             node)
 
-      :else node)))
+           :else node)
+         refined-s (:schema refined-node)
+         refined-s-type (if (vector? refined-s) (first refined-s) refined-s)]
+     (if (and sampled?
+              (not (#{:maybe :nil :any 'nil? 'any?} refined-s-type))
+              (some nil? d))
+       (assoc refined-node :schema [:maybe refined-s])
+       refined-node))))
+
+(defn- refine-annotated-tree [node max-values sampled?]
+  (if (map? node)
+    (case (:type node)
+      :map
+      (into (if (:props node)
+              [(:schema-type node) (:props node)]
+              [(:schema-type node)])
+            (map #(refine-annotated-tree % max-values sampled?))
+            (:children node))
+
+      :entry
+      (let [child-schema (refine-annotated-tree (:child node) max-values sampled?)]
+        (if (:props node)
+          [(:key node) (:props node) child-schema]
+          [(:key node) child-schema]))
+
+      :entry-raw
+      (:original node)
+
+      :collection
+      [(:collection-type node)
+       (refine-annotated-tree (:child node) max-values sampled?)]
+
+      :wrapper
+      [(:wrapper-type node)
+       (refine-annotated-tree (:child node) max-values sampled?)]
+
+      :leaf
+      (:schema (refine-leaf node max-values sampled?))
+
+      node)
+    node))
 
 (defn- refine-schema-with-data
   "Refines schema by replacing string types with enums and adding min/max to numbers and dates."
-  [schema data max-values]
-  (let [annotated (annotate-schema schema data)
-        refined (walk/postwalk
-                 (fn [node]
-                   (if (and (map? node) (= :leaf (:type node)))
-                     (refine-leaf node max-values)
-                     node))
-                 annotated)]
-    (deannotate-schema refined)))
+  ([schema data max-values] (refine-schema-with-data schema data max-values false))
+  ([schema data max-values sampled?]
+   (-> (annotate-schema schema data)
+       (refine-annotated-tree max-values sampled?))))
 
 (defn infer-schema
   "Infers a Malli schema from data.
@@ -294,16 +354,22 @@
   Args:
     input-data (coll): The input data sample.
     max-enum-values (int, optional): Max values to infer enum. Default 200.
+    opts (map, optional): Options map supporting `:sample-size` (default 500).
 
   Returns:
     map: {:success true :schema any} or error."
-  ([input-data] (infer-schema input-data 200))
-  ([input-data max-enum-values]
+  ([input-data] (infer-schema input-data 200 {}))
+  ([input-data max-enum-values] (infer-schema input-data max-enum-values {}))
+  ([input-data max-enum-values {:keys [sample-size]
+                                :or   {sample-size default-provider-sample-size}}]
    (if (and (coll? input-data) (seq input-data))
-     (let [schema (mp/provide input-data)
-           refined-schema (refine-schema-with-data schema input-data max-enum-values)]
+     (let [max-enum       (or max-enum-values 200)
+           provider-data  (sample-for-provider input-data sample-size)
+           sampled?       (not (identical? provider-data input-data))
+           schema         (mp/provide provider-data)
+           refined-schema (refine-schema-with-data schema input-data max-enum sampled?)]
        {:success true
-        :schema refined-schema})
+        :schema  refined-schema})
      {:success false
       :error "Invalid input data or empty sequence."})))
 
@@ -335,7 +401,7 @@
   Returns:
     map: {:success true :result string} or error."
   [schema data]
-  (if (and schema data)
+  (if (some? schema)
     (try
       (if (m/validate schema data)
         {:success true :result "✅ Data is valid."}

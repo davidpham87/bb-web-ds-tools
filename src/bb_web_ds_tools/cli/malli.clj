@@ -49,7 +49,7 @@
         ;; might expect valid EDN or JSON if we implement JSON parsing here
         ;; or reuse component logic.
         data (m/detect-and-parse input-str)]
-    (if data
+    (if (some? data)
       (let [res (m/infer-schema data (or (:max-enum opts) 10))]
         (if (:success res)
           (println (m/pretty-print-str (:schema res)))
@@ -87,7 +87,7 @@
       (if (:success res)
         (println (:result res))
         (binding [*out* *err*]
-          (println "Validation Failed:\n" (:result res)))))))
+          (println "Validation Failed:\n" (or (:result res) (:error res))))))))
 
 (defn show-help
   [_]

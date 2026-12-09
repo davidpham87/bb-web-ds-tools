@@ -41,8 +41,8 @@
 (defn- get-r [^js env name]
   (.get env name))
 
-(def input-buffer (a/chan 1000))
-(def flush!
+(defonce input-buffer (a/chan 1000))
+(defonce flush!
   (ab/create
    {:input-chan input-buffer
     :flush-interval-ms 50
@@ -70,15 +70,21 @@
       text (a/go (a/>! input-buffer text))
 
       :else
-      (rf/dispatch [::portal/submit (:value value) viewer]))))
+      (do
+        (flush!)
+        (rf/dispatch [::portal/submit (:value value) viewer])))))
 
 (defn- image-bitmap->data-url [^js image-bitmap]
-  (let [canvas (.createElement js/document "canvas")
-        ctx (.getContext canvas "2d")]
-    (set! (.-width canvas) (.-width image-bitmap))
-    (set! (.-height canvas) (.-height image-bitmap))
-    (.drawImage ctx image-bitmap 0 0)
-    (.toDataURL canvas)))
+  (try
+    (let [canvas (.createElement js/document "canvas")
+          ctx (.getContext canvas "2d")]
+      (set! (.-width canvas) (.-width image-bitmap))
+      (set! (.-height canvas) (.-height image-bitmap))
+      (.drawImage ctx image-bitmap 0 0)
+      (.toDataURL canvas))
+    (finally
+      (when (and image-bitmap (.-close image-bitmap))
+        (.close image-bitmap)))))
 
 (defn- process-output-msg [msg]
   (go
@@ -101,7 +107,7 @@
 
 (defn- process-capture-msgs [output]
   (go
-    (let [output-chans (map process-output-msg (array-seq output))]
+    (let [output-chans (mapv process-output-msg (array-seq output))]
       (if (seq output-chans)
         (loop [[ch & more] output-chans
                acc []]
@@ -113,14 +119,15 @@
         []))))
 
 (defn load-runtime-main
-  "Loads the WebR runtime in the main thread.
+  "Loads the WebR runtime in the main thread. Assigns `webr-instance` only after
+   initialization resolves cleanly so failed boots never poison retries.
 
   Args:
     on-ready (fn): Callback invoked when WebR is ready.
     on-error (fn): Callback invoked on load failure.
 
   Returns:
-    nil: Initiates the loading process."
+    channel: Core.async channel."
   [on-ready on-error]
   (go
     (if @webr-instance
@@ -128,15 +135,21 @@
       (if (exists? js/WebR)
         (try
           (let [options {:channelType 3 ;; PostMessage
-                         :baseUrl "https://webr.r-wasm.org/v0.5.7/"}
+                         :baseUrl "https://webr.r-wasm.org/v0.6.1/"}
                 webr (new js/WebR (clj->js options))]
-            (reset! webr-instance webr)
             (<p! (init-obj webr))
+            (reset! webr-instance webr)
             (on-ready))
           (catch :default e
+            (reset! webr-instance nil)
             (js/console.error "WebR Init Error:" e)
             (on-error (str "WebR Init failed: " e))))
         (on-error "WebR script not loaded")))))
+
+(defn- strip-internal-keys [data]
+  (if (and (sequential? data) (map? (first data)))
+    (mapv #(dissoc % :_uuid) data)
+    data))
 
 (defn- datasets->js
   "Converts CLJS datasets (map of UUID -> map) to a JS object
@@ -152,12 +165,12 @@
   (let [filter-fn (if (seq keys-to-bind)
                     (set keys-to-bind)
                     (constantly true))
-        ds-map (reduce (fn [acc [_ {:keys [name data]}]]
-                         (if (filter-fn name)
-                           (assoc acc name data)
-                           acc))
-                       {}
-                       datasets)]
+        ds-map (reduce-kv (fn [acc _ {:keys [name data]}]
+                            (if (filter-fn name)
+                              (assoc acc name (strip-internal-keys data))
+                              acc))
+                          {}
+                          datasets)]
     (clj->js ds-map)))
 
 (defn bind-datasets
@@ -172,33 +185,32 @@
       (try
         (let [webr @webr-instance
               js-datasets (datasets->js datasets keys-to-bind)]
-          ;; .bind typically returns a Promise
           (<p! (bind-r (get-global-env webr) "datasets" js-datasets)))
         (catch :default e
           (js/console.error "Failed to bind datasets to R:" e))))
     (go (js/console.warn "WebR not loaded, cannot bind datasets"))))
 
+(defn- destroy-r-obj! [^js obj]
+  (when (and obj (.-destroy obj))
+    (.destroy obj)))
+
 (defn sync-datasets
   "Retrieves the 'datasets' variable from R, converts it back to CLJS,
-   and dispatches an update event if found."
+   destroys the temporary WASM handle, and dispatches an update event if found."
   []
-  (if @webr-instance
+  (if-let [webr @webr-instance]
     (go
-      (try
-        (let [webr @webr-instance
-              ;; .get returns a Promise
-              r-datasets (try (<p! (get-r (get-global-env webr) "datasets"))
-                              (catch :default _ nil))]
-          (when r-datasets
+      (let [r-datasets (try (<p! (get-r (get-global-env webr) "datasets"))
+                            (catch :default _ nil))]
+        (when r-datasets
+          (try
             (let [js-val (<p! (to-js r-datasets))
                   clj-datasets (js->clj js-val :keywordize-keys true)]
-              ;; We assume the R user might have returned a named list of data frames (or lists).
-              ;; We need to sync this back to app-db.
-              ;; Dispatching an event to patch datasets.
-              ;; We wrap it in a map for the event handler.
-              (rf/dispatch [:bb-web-ds-tools.views.datasets/patch-datasets-from-r clj-datasets]))))
-        (catch :default e
-          (js/console.error "Failed to sync datasets from R:" e))))
+              (rf/dispatch [:bb-web-ds-tools.views.datasets/patch-datasets-from-r clj-datasets]))
+            (catch :default e
+              (js/console.error "Failed to sync datasets from R:" e))
+            (finally
+              (destroy-r-obj! r-datasets))))))
     (go (js/console.warn "WebR not loaded, cannot sync datasets"))))
 
 (defn- get-error-details [e]
@@ -250,13 +262,20 @@
         h (:container-height webr-settings)
         s (:canvas-scale webr-settings)]
     (doseq [img (array-seq images)]
-      (let [data-url (image-bitmap->data-url img)
-            canvas-hiccup [:div {:style {:width w :height h}}
+      (let [img-w (get-width img)
+            img-h (get-height img)
+            scaled-w (int (* img-w s))
+            scaled-h (int (* img-h s))
+            data-url (image-bitmap->data-url img)
+            canvas-hiccup [:div {:style {:max-width w :max-height h}}
                            [:canvas
-                            {:width (int (* (get-width img) s))
-                             :height (int (* (get-height img) s))
-                             :style {:background-image (str "url(" data-url ")")
-                                     :background-size "cover"}}]]]
+                            {:width scaled-w
+                             :height scaled-h
+                             :style {:display "block"
+                                     :max-width "100%"
+                                     :background-image (str "url(" data-url ")")
+                                     :background-size "contain"
+                                     :background-repeat "no-repeat"}}]]]
         (rf/dispatch [::portal/submit canvas-hiccup :portal.viewer/hiccup])))))
 
 (defn- is-dataframe? [^js shelter ^js obj]

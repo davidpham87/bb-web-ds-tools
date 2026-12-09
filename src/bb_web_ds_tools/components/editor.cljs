@@ -1,7 +1,6 @@
 (ns bb-web-ds-tools.components.editor
   (:require [reagent.core :as r]
             [re-frame.core :as rf]
-            ["react-dom" :as react-dom]
             ["monaco-editor/esm/vs/editor/editor.api.js" :as monaco :refer [KeyMod KeyCode]]
             ["monaco-editor/esm/vs/basic-languages/clojure/clojure.contribution.js"]
             ["monaco-editor/esm/vs/basic-languages/python/python.contribution.js"]
@@ -17,8 +16,59 @@
   [s]
   (str/replace (or s "") #"\r\n" "\n"))
 
+(defn resolve-language
+  "Pure helper resolving Monaco language ID from explicit `:language` or legacy `:mode`."
+  [language mode]
+  (or language
+      (case mode
+        "application/json" "json"
+        "markdown" "markdown"
+        "clojure")))
+
+(defn reconcile-prop-update
+  "Pure state transition deciding whether an incoming React `:value` prop
+   represents a genuine external update or a stale echo of in-flight editor edits."
+  [{:keys [last-prop pending]} norm-prop norm-curr]
+  (let [pending   (or pending [])
+        match-idx (first (keep-indexed (fn [idx v] (when (= v norm-prop) idx)) pending))]
+    (cond
+      (some? match-idx)
+      {:apply?    false
+       :last-prop norm-prop
+       :pending   (subvec pending (inc match-idx))}
+
+      (= norm-prop last-prop)
+      {:apply?    false
+       :last-prop norm-prop
+       :pending   pending}
+
+      (= norm-prop norm-curr)
+      {:apply?    false
+       :last-prop norm-prop
+       :pending   []}
+
+      :else
+      {:apply?    true
+       :last-prop norm-prop
+       :pending   []})))
+
+(defn- build-editor-options [value lang theme settings options]
+  (merge
+   {:value (or value "")
+    :language lang
+    :lineNumbers "off"
+    :theme (or (:theme options) (when theme (name theme)) "zenburn")
+    :automaticLayout true
+    :minimap {:enabled false}
+    :scrollBeyondLastLine false
+    :fontFamily "'Source Code Pro', monospace"
+    :fontSize (:font-size settings 14)
+    :wordWrap (:word-wrap settings "off")}
+   options))
+
 (defn monaco-editor
-  "Renders a Monaco Editor component.
+  "Renders a Monaco Editor component with proper ref, options diffing, and
+   complete disposable cleanup on unmount.
 
   Args:
     props (map): Props for the editor. Keys:
@@ -31,12 +81,15 @@
   Returns:
     vector: A hiccup vector."
   [_]
-  (let [editor-instance (r/atom nil)
-        subscription (r/atom nil)
-        on-change-ref (atom nil)
-        ignore-change? (atom false)
-        current-theme (rf/subscribe [::theme-events/current-theme])
-        global-settings (rf/subscribe [::settings-events/editor-settings])]
+  (let [container-ref      (atom nil)
+        editor-instance    (atom nil)
+        disposables        (atom [])
+        on-change-ref      (atom nil)
+        sync-state         (atom {:last-prop nil :pending []})
+        applying-external? (atom false)
+        last-options       (atom nil)
+        current-theme      (rf/subscribe [::theme-events/current-theme])
+        global-settings    (rf/subscribe [::settings-events/editor-settings])]
     (r/create-class
      {:displayName "monaco-editor"
       :component-did-mount
@@ -44,99 +97,107 @@
         (try
           (let [{:keys [value mode language options on-focus
                         on-blur on-mount on-change]} (r/props this)
-                node (react-dom/findDOMNode this)
-                lang (or language
-                         (case mode
-                           "application/json" "json"
-                           "markdown" "markdown"
-                           "clojure"))
-                editor (monaco/editor.create
-                        node
-                        (clj->js
-                         (merge
-                          {:value (or value "")
-                           :language lang
-                           :linenumber "off"
-                           :theme (or (:theme options) (name @current-theme))
-                           :automaticLayout true
-                           :minimap {:enabled false}
-                           :scrollBeyondLastLine false
-                           :fontFamily "'Source Code Pro', monospace"
-                           :fontSize (:font-size @global-settings 14)
-                           :wordWrap (:word-wrap @global-settings "off")}
-                          options)))]
+                node @container-ref
+                lang (resolve-language language mode)
+                settings @global-settings
+                init-opts (build-editor-options value lang @current-theme settings options)
+                editor (when node (monaco/editor.create node (clj->js init-opts)))]
+            (when editor
+              (reset! editor-instance editor)
+              (reset! on-change-ref on-change)
+              (reset! sync-state {:last-prop (normalize-value value) :pending []})
+              (reset! last-options (merge options
+                                          {:fontSize (:font-size settings)
+                                           :wordWrap (:word-wrap settings)}))
 
-            (reset! editor-instance editor)
-            (reset! on-change-ref on-change)
+              (when on-mount
+                (on-mount editor))
 
-            (when on-mount
-              (on-mount editor))
-
-            (let [sub (.onDidChangeModelContent
-                       editor
-                       (fn []
-                         (reset! ignore-change? true)
-                         (let [new-val (.getValue editor)]
-                           (when-let [handler @on-change-ref]
-                             (if (vector? handler)
-                               (rf/dispatch (conj handler new-val))
-                               (handler new-val))))
-                         (reset! ignore-change? false)))]
-              (reset! subscription sub))
-
-            (when on-focus
-              (.onDidFocusEditorText editor on-focus))
-            (when on-blur
-              (.onDidBlurEditorText editor on-blur)))
+              (let [content-sub (.onDidChangeModelContent
+                                 editor
+                                 (fn []
+                                   (when-not @applying-external?
+                                     (let [new-val  (.getValue editor)
+                                           norm-val (normalize-value new-val)]
+                                       (swap! sync-state
+                                              (fn [st]
+                                                (let [next-p (conj (or (:pending st) []) norm-val)
+                                                      capped (if (> (count next-p) 32)
+                                                               (subvec next-p (- (count next-p) 32))
+                                                               next-p)]
+                                                  (assoc st :pending capped))))
+                                       (when-let [handler @on-change-ref]
+                                         (if (vector? handler)
+                                           (rf/dispatch (conj handler new-val))
+                                           (handler new-val)))))))
+                    focus-sub   (when on-focus (.onDidFocusEditorText editor on-focus))
+                    blur-sub    (when on-blur (.onDidBlurEditorText editor on-blur))]
+                (reset! disposables (into [] (keep identity) [content-sub focus-sub blur-sub])))))
           (catch js/Error e
             (js/console.error "Monaco initialization failed:" e))))
 
       :component-did-update
-      (fn [this [_ old-props]]
+      (fn [this _]
         (let [{:keys [value language mode options on-change]} (r/props this)
               editor ^js @editor-instance
               settings @global-settings]
           (reset! on-change-ref on-change)
           (when editor
-            ;; Logic to prevent cursor jumping
-            (when (and (not @ignore-change?)
-                       (not= (normalize-value (.getValue editor)) (normalize-value value)))
-              (let [model (.getModel editor)
-                    full-range (.getFullModelRange model)]
-                (.executeEdits editor "update-value"
-                               (clj->js [{:range full-range
-                                          :text (or value "")
-                                          :forceMoveMarkers true}]))
-                (.pushUndoStop editor)))
+            ;; Only push external value edits when prop genuinely differs from in-flight edits
+            (let [norm-prop (normalize-value value)
+                  norm-curr (normalize-value (.getValue editor))
+                  {:keys [apply? last-prop pending]}
+                  (reconcile-prop-update @sync-state norm-prop norm-curr)]
+              (reset! sync-state {:last-prop last-prop :pending pending})
+              (when apply?
+                (let [model (.getModel editor)]
+                  (reset! applying-external? true)
+                  (try
+                    (if (:readOnly options)
+                      (.setValue model (or value ""))
+                      (let [full-range (.getFullModelRange model)]
+                        (.executeEdits editor "update-value"
+                                       (clj->js [{:range full-range
+                                                  :text (or value "")
+                                                  :forceMoveMarkers true}]))
+                        (.pushUndoStop editor)))
+                    (finally
+                      (reset! applying-external? false))))))
 
-            (let [lang (or language
-                           (case mode
-                             "application/json" "json"
-                             "markdown" "markdown"
-                             "clojure"))
+            (let [lang (resolve-language language mode)
                   model (.getModel editor)
                   current-lang (when model (.getLanguageId model))]
               (when (and model lang (not= current-lang lang))
                 (monaco/editor.setModelLanguage model lang)))
 
-            ;; Update options from props AND global settings
+            ;; Only update Monaco options when they actually changed
             (let [new-options (merge options
                                      {:fontSize (:font-size settings)
                                       :wordWrap (:word-wrap settings)})]
-              (.updateOptions editor (clj->js new-options))))))
+              (when (not= new-options @last-options)
+                (reset! last-options new-options)
+                (.updateOptions editor (clj->js new-options)))))))
 
       :component-will-unmount
-      (fn [this]
-        (when-let [sub @subscription]
-          (.dispose sub))
-        (when-let [editor @editor-instance]
-          (.dispose editor)))
+      (fn [_]
+        (doseq [^js d @disposables]
+          (when (and d (.-dispose d))
+            (.dispose d)))
+        (reset! disposables [])
+        (when-let [^js editor @editor-instance]
+          (.dispose editor))
+        (reset! editor-instance nil)
+        (reset! container-ref nil))
 
       :reagent-render
       (fn [props]
         (let [{:keys [style class]} props]
+          ;; Subscribe derefs inside render ensure theme/settings updates trigger component-did-update
+          @current-theme
+          @global-settings
           [:div.editor-wrapper
-           {:class class
+           {:ref #(reset! container-ref %)
+            :class class
             :style (merge {:width "100%" :height "100%"} style)}]))})))
 
 ;; Shared Editor Utilities
@@ -165,7 +226,6 @@
   Returns:
     number: The KeyMod constant."
   [mac-os?]
-  "Use Ctrl on all platforms for consistent keyboard shortcuts."
   (if mac-os?
     (.-WinCtrl KeyMod)
     (.-CtrlCmd KeyMod)))
@@ -179,7 +239,7 @@
     eval-action (fn): Callback(code) to execute.
 
   Returns:
-    nil."
+    IDisposable: The Monaco disposable handle."
   [^js editor mac-os? eval-action]
   (let [ctrl-key (get-ctrl-key mac-os?)]
     (.addAction editor (clj->js {:id "eval-buffer"
@@ -188,7 +248,7 @@
                                  :run (fn [^js ed] (eval-action (get-code-to-eval ed)))}))))
 
 (defn render-output
-  "Renders a list of output messages.
+  "Renders a list of output messages with stable keys.
 
   Args:
     output (seq): List of message maps {:type :text}.
@@ -197,11 +257,14 @@
     vector: A hiccup vector."
   [output]
   (into [:div]
-        (for [{:keys [type text]} output]
-          ^{:key (random-uuid)}
-          [:pre {:class (case type
-                          :result t/text-primary
-                          :stdout t/text-primary
-                          :stderr t/text-danger
-                          :error t/text-danger)}
-           text])))
+        (map-indexed
+         (fn [idx {:keys [type text]}]
+           ^{:key idx}
+           [:pre {:class (case type
+                           :result t/text-primary
+                           :stdout t/text-primary
+                           :stderr t/text-danger
+                           :error t/text-danger
+                           t/text-primary)}
+            text]))
+        output))

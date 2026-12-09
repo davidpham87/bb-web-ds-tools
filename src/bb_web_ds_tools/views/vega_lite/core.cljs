@@ -1,6 +1,5 @@
 (ns bb-web-ds-tools.views.vega-lite.core
   (:require
-   ["react-dom" :as ReactDOM]
    [bb-web-ds-tools.components.common :as c]
    [bb-web-ds-tools.components.editor :as editor]
    [bb-web-ds-tools.components.layout :as l]
@@ -8,7 +7,6 @@
    [bb-web-ds-tools.components.tabs :as tabs]
    [bb-web-ds-tools.portal :as portal :refer [portal-panel]]
    [bb-web-ds-tools.theme :as t]
-   [bb-web-ds-tools.utils.dataset-processing :as dp]
    [bb-web-ds-tools.views.datasets :as datasets]
    [bb-web-ds-tools.views.vega-lite.common :as common]
    [bb-web-ds-tools.views.vega-lite.events :as events]
@@ -18,36 +16,53 @@
    [reagent.core :as r]))
 
 (defn load-example
-  "Loads a Vega-Lite example into the state."
+  "Atomically loads a Vega-Lite example into the state."
   [fmt structure]
-  (rf/dispatch [::events/set-format fmt])
-  (rf/dispatch [::events/set-structure structure])
-  (rf/dispatch [::events/set-data-input (dp/example-data fmt structure)])
-  (rf/dispatch [::events/parse-data]))
+  (rf/dispatch [::events/load-example fmt structure]))
+
+(defn- finalize-vega! [embed-handle-atom]
+  (when-let [^js res @embed-handle-atom]
+    (reset! embed-handle-atom nil)
+    (when (.-finalize res)
+      (try (.finalize res) (catch :default _ nil)))))
 
 (defn render-vega
-  "Renders the Vega-Lite visualization into the DOM."
-  [component spec-obj data]
-  (when (and spec-obj data)
-    (try
-      (let [spec-with-data (js/Object.assign #js{} spec-obj)]
-        (set! (.-data spec-with-data) #js{:values (clj->js data)})
-        (js/vegaEmbed (ReactDOM/findDOMNode component) spec-with-data))
-      (catch js/Error e (js/console.warn "Vega render error" e)))))
+  "Renders the pure EDN Vega-Lite spec + data into `el`, converting to JS once at the boundary."
+  [el spec-edn data embed-handle-atom]
+  (when (and el spec-edn data (exists? js/vegaEmbed))
+    (let [spec-js (clj->js (assoc spec-edn :data {:values data}))]
+      (-> (js/Promise.resolve (js/vegaEmbed el spec-js))
+          (.then (fn [res]
+                   (finalize-vega! embed-handle-atom)
+                   (reset! embed-handle-atom res)))
+          (.catch (fn [e]
+                    (js/console.warn "Vega render error" e)))))))
 
 (defn vega-viz
-  "Wrapper component for Vega-Lite visualization."
-  [{:keys [spec-obj data]}]
-  (r/create-class
-   {:display-name "vega-viz"
-    :component-did-mount
-    (fn [this]
-      (render-vega this (:spec-obj (r/props this)) (:data (r/props this))))
-    :component-did-update
-    (fn [this]
-      (render-vega this (:spec-obj (r/props this)) (:data (r/props this))))
-    :render
-    (fn [] [:div {:style {:width "100%" :height "100%"}}])}))
+  "Wrapper component for Vega-Lite visualization with clean ref & unmount finalization."
+  [_]
+  (let [el-ref       (atom nil)
+        embed-handle (atom nil)]
+    (r/create-class
+     {:display-name "vega-viz"
+      :component-did-mount
+      (fn [this]
+        (let [{:keys [spec-edn data]} (r/props this)]
+          (render-vega @el-ref spec-edn data embed-handle)))
+      :component-did-update
+      (fn [this [_ old-props]]
+        (let [{:keys [spec-edn data] :as new-props} (r/props this)]
+          (when (or (not= (:spec-edn old-props) spec-edn)
+                    (not= (:data old-props) data))
+            (render-vega @el-ref spec-edn data embed-handle))))
+      :component-will-unmount
+      (fn [_]
+        (finalize-vega! embed-handle)
+        (reset! el-ref nil))
+      :reagent-render
+      (fn [_]
+        [:div {:ref #(reset! el-ref %)
+               :style {:width "100%" :height "100%"}}])})))
 
 (defn save-config-modal []
   (let [open? (r/atom false)
@@ -78,7 +93,7 @@
         format @(rf/subscribe [::subs/format])
         datasets @(rf/subscribe [::datasets/items])]
     [l/flex-col {:class "h-full"}
-     [l/flex-row {:class "p-2 gap-2 flex-wrap border-b border-[#3f3f3f] bg-[#1c2128] items-center"}
+     [l/flex-row {:class (str "p-2 gap-2 flex-wrap border-b " t/border-main " " t/bg-toolbar " items-center")}
       [c/button {:size :sm :on-click #(load-example :csv :columnar)} "CSV"]
       [c/button {:size :sm :on-click #(load-example :tsv :columnar)} "TSV"]
       [c/button {:size :sm :on-click #(load-example :markdown :columnar)} "MD"]
@@ -92,8 +107,8 @@
        [:div {:class (str "absolute hidden group-hover:block right-0 " t/bg-input " border " t/border-default " p-1 rounded shadow-lg z-10 w-48 max-h-60 overflow-y-auto")}
         (if (seq datasets)
           (for [[id ds] datasets]
-            [:div {:key id
-                   :class (str "cursor-pointer px-2 py-1 text-xs " t/bg-item-hover " truncate")
+            ^{:key id}
+            [:div {:class (str "cursor-pointer px-2 py-1 text-xs " t/bg-item-hover " truncate")
                    :on-click #(rf/dispatch [::events/import-dataset id])}
              (:name ds)])
           [:div {:class "text-xs text-gray-500 p-2"} "No datasets created."])]]]
@@ -102,9 +117,7 @@
        {:value data-input
         :language (if (= format :json) "json" "clojure")
         :options {:rulers [80] :minimap {:enabled false}}
-        :on-change (fn [val]
-                     (rf/dispatch [::events/set-data-input val])
-                     (rf/dispatch [::events/parse-data]))}]]]))
+        :on-change #(rf/dispatch [::events/update-data-input %])}]]]))
 
 (defn config-tab-content []
   (let [config-input @(rf/subscribe [::subs/config-input])
@@ -112,7 +125,7 @@
         saved-configs @(rf/subscribe [::subs/saved-configs])
         active-config-name @(rf/subscribe [::subs/active-config-name])]
     [l/flex-col {:class "h-full"}
-     [l/flex-row {:class "p-2 gap-2 border-b border-[#3f3f3f] bg-[#1c2128] items-center justify-between"}
+     [l/flex-row {:class (str "p-2 gap-2 border-b " t/border-main " " t/bg-toolbar " items-center justify-between")}
       [l/flex-row {:class "space-x-2 items-center text-xs text-gray-400"}
        [:span "Mode:"]
        [:label {:class "flex items-center space-x-1 cursor-pointer"}
@@ -130,14 +143,14 @@
                   :on-click #(rf/dispatch [::events/format-config])}
         "Format"]
        (when (seq saved-configs)
-         [:select {:class (str "text-xs py-1 px-2 rounded " t/bg-input " " t/border-default)
-                   :value (or active-config-name "")
-                   :on-change #(rf/dispatch [::events/load-config (.. % -target -value)])}
-          [:option {:value ""} "Select Config..."]
-          (for [name (keys saved-configs)]
-            [:option {:key name :value name} name])])
+         (into [:select {:class (str "text-xs py-1 px-2 rounded " t/bg-input " " t/border-default)
+                         :value (or active-config-name "")
+                         :on-change #(rf/dispatch [::events/load-config (.. % -target -value)])}
+                [:option {:value ""} "Select Config..."]]
+               (map (fn [name] [:option {:key name :value name} name]))
+               (keys saved-configs)))
        [save-config-modal]
-       (when active-config-name
+       (when (seq active-config-name)
          [c/button {:size :sm
                     :class "text-red-400 !px-2"
                     :on-click #(rf/dispatch [::events/delete-config active-config-name])}
@@ -152,7 +165,7 @@
 
 (defn left-panel []
   (let [active-left-tab (or @(rf/subscribe [::subs/active-left-tab]) :data)]
-    [:div {:class "h-1/2 md:h-full overflow-auto border-b md:border-b-0 md:border-r border-[#3f3f3f] w-full md:max-w-3xl flex-shrink-0"}
+    [:div {:class (str "h-1/2 md:h-full overflow-auto border-b md:border-b-0 md:border-r " t/border-main " w-full md:max-w-3xl flex-shrink-0")}
      [l/flex-col {:class "h-full"}
       [:div {:class "flex-grow overflow-hidden relative"}
        [l/flex-row {:class "items-center gap-1"}
@@ -174,21 +187,23 @@
   (let [logs @(rf/subscribe [::subs/logs])]
     [:div {:class (str "h-full w-full p-2 overflow-auto " t/bg-page)}
      (if (seq logs)
-       [:div {:class "space-y-1"}
-        (for [{:keys [type text timestamp]} logs]
-          ^{:key (str timestamp (hash text))}
-          [:div {:class "text-xs font-mono border-b border-[#3f3f3f] pb-1"}
-           [:span {:class "text-gray-500 mr-2"}
-            (.toLocaleTimeString timestamp)]
-           [:span {:class (if (= type :error) "text-red-400" "text-green-400")}
-            text]])]
+       (into [:div {:class "space-y-1"}]
+             (map-indexed
+              (fn [idx {:keys [type text timestamp]}]
+                ^{:key idx}
+                [:div {:class (str "text-xs font-mono border-b " t/border-subtle " pb-1")}
+                 [:span {:class "text-gray-500 mr-2"}
+                  (.toLocaleTimeString timestamp)]
+                 [:span {:class (if (= type :error) "text-red-400" "text-green-400")}
+                  text]]))
+             logs)
        [:div {:class "text-xs text-gray-500"} "No logs available."])]))
 
 (defn right-panel []
   (let [active-right-tab (or @(rf/subscribe [::subs/active-right-tab]) :plot)
         parsed-data @(rf/subscribe [::subs/parsed-data])
         inferred-schema @(rf/subscribe [::subs/inferred-schema])
-        parsed-config-obj @(rf/subscribe [::subs/parsed-config-obj])
+        parsed-config @(rf/subscribe [::subs/parsed-config])
         error-msg @(rf/subscribe [::subs/error])]
     [:div {:class "h-1/2 md:h-full overflow-auto flex-grow"}
      [l/flex-col {:class "h-full"}
@@ -207,14 +222,13 @@
          [:div {:class "h-full w-full overflow-auto p-2"}
           [:div {:class "mb-2 flex items-center space-x-2"}
            [c/button {:size :sm
-                      :on-click #(let [config-edn (js->clj parsed-config-obj :keywordize-keys true)
-                                       final-edn (assoc config-edn :data {:values parsed-data})]
-                                   (rf/dispatch [::portal/submit final-edn]))}
+                      :on-click #(when parsed-config
+                                   (rf/dispatch [::portal/submit (assoc parsed-config :data {:values parsed-data})]))}
             "Send to Portal"]
            (when error-msg
              [:div {:class "text-xs text-red-500 bg-red-100 border border-red-300 px-2 py-1 rounded"}
               error-msg])]
-          [vega-viz {:spec-obj parsed-config-obj :data parsed-data}]]
+          [vega-viz {:spec-edn parsed-config :data parsed-data}]]
 
          :parsed
          [:div {:class (str "h-full w-full " t/bg-page)}
@@ -238,8 +252,7 @@
          :portal
          [:div {:class "w-full h-full flex-grow overflow-hidden"}
           ^{:key active-right-tab}
-          (let [config-edn (js->clj parsed-config-obj :keywordize-keys true)
-                final-edn (assoc config-edn :data {:values parsed-data})]
+          (let [final-edn (when parsed-config (assoc parsed-config :data {:values parsed-data}))]
             [portal-panel final-edn :portal.viewer/vega-lite])]
 
          :log [log-tab-content]

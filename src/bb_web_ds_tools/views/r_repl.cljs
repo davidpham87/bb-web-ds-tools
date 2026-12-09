@@ -90,14 +90,20 @@
  (fn [db [_ v]]
    (assoc-in db [:user-input :r-repl :default ::code] v)))
 
+(rf/reg-event-fx
+ ::on-ready
+ (fn [{:keys [db]} _]
+   (let [datasets (get-in db [:user-input :datasets :items])]
+     {:db (update-in db [:user-input :r-repl :default] assoc ::ready? true ::loading? false)
+      :fx [(when (seq datasets) [::bind-datasets {:datasets datasets}])]})))
+
 ;; WebR Loader
 (rf/reg-fx
  ::load-runtime
  (fn [_]
    (webr/load-runtime-main
     (fn []
-      (rf/dispatch [::set-ready true])
-      (rf/dispatch [::set-loading false]))
+      (rf/dispatch [::on-ready]))
     (fn [err]
       (rf/dispatch [::set-error err])))))
 
@@ -149,12 +155,10 @@
 
   Returns:
     vector: A hiccup vector."
-  [& [{:keys [header-content]}]]
+  [& [_]]
   (let [loading? @(rf/subscribe [::loading?])
-        ready? @(rf/subscribe [::ready?])
-        error @(rf/subscribe [::error])
-        code @(rf/subscribe [::code])
-        mac-os? @(rf/subscribe [::mac-os?])]
+        code     @(rf/subscribe [::code])
+        mac-os?  @(rf/subscribe [::mac-os?])]
     [tool-view
      {:title "R Code"
       :wiki-key :code
@@ -169,7 +173,7 @@
                 [c/button {:on-click #(rf/dispatch [::run-code code])} "Eval"]]}]))
 
 (defn panel
-  "Main component for the R REPL view. Initializes state on mount.
+  "Main component for the R REPL view. Initializes state on mount and syncs R datasets on unmount.
 
   Returns:
     vector: A hiccup vector."
@@ -177,4 +181,5 @@
   (r/create-class
    {:display-name "r-repl-panel"
     :component-did-mount (fn [] (rf/dispatch [::on-mount]))
+    :component-will-unmount (fn [] (rf/dispatch [::on-unmount]))
     :reagent-render (fn [& [props]] [panel-render props])}))

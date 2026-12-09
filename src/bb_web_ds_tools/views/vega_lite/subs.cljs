@@ -82,14 +82,16 @@
    (:active-right-tab root)))
 
 (rf/reg-sub
- ::parsed-config-obj
+ ::parsed-config
  :<- [::config-input]
  :<- [::config-mode]
  (fn [[input mode]]
    (try
-     (case mode
-       :json (js/JSON.parse input)
-       :edn (clj->js (edn/read-string input)))
+     (let [parsed (case mode
+                    :json (js->clj (js/JSON.parse input) :keywordize-keys true)
+                    :edn  (edn/read-string input)
+                    nil)]
+       (when (map? parsed) parsed))
      (catch js/Error _ nil))))
 
 (rf/reg-sub

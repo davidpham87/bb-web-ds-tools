@@ -7,8 +7,14 @@
             [cljs.pprint :as pprint]
             [camel-snake-kebab.core :as csk]))
 
+(defn all-columns
+  "Returns an ordered vector of all distinct column keys across all row maps."
+  [rows]
+  (into [] (comp (mapcat keys) (distinct)) rows))
+
 (defn normalize-column-name
-  "Normalizes a column name based on the provided configuration.
+  "Normalizes a column name based on the provided configuration, preserving
+   namespaces when outputting keywords or symbols.
 
   Args:
     col-name (keyword/string/symbol): The original column name.
@@ -17,15 +23,16 @@
   Returns:
     keyword/string/symbol: The normalized column name."
   [col-name {:keys [case output]}]
-  (let [s (name col-name)
+  (let [ns-part (when (ident? col-name) (namespace col-name))
+        s (name col-name)
         s-case (clojure.core/case case
                  :snake_case (csk/->snake_case s)
                  :CamelCase (csk/->PascalCase s)
                  :kebab-case (csk/->kebab-case s)
                  s)]
     (clojure.core/case output
-      :keyword (keyword s-case)
-      :symbol (symbol s-case)
+      :keyword (if ns-part (keyword ns-part s-case) (keyword s-case))
+      :symbol (if ns-part (symbol ns-part s-case) (symbol s-case))
       s-case)))
 
 (def config
@@ -48,11 +55,14 @@
   Returns:
     vector: A vector of maps e.g. [{:col1 v1 :col2 v3} ...]."
   [data]
-  (let [cols (keys data)
-        col-vecs (vals data)
+  (let [cols (vec (keys data))
+        col-vecs (mapv vec (vals data))
         cnt (transduce (map count) max 0 col-vecs)]
     (mapv (fn [i]
-            (zipmap cols (map #(nth % i nil) col-vecs)))
+            (reduce-kv (fn [m idx col]
+                         (assoc m col (nth (nth col-vecs idx) i nil)))
+                       {}
+                       cols))
           (range cnt))))
 
 (defn normalize-row-arrays
@@ -64,7 +74,7 @@
   Returns:
     vector: A vector of maps."
   [data]
-  (let [header (map keyword (first data))]
+  (let [header (mapv keyword (first data))]
     (into []
           (comp (drop 1)
                 (map #(zipmap header %)))
@@ -161,7 +171,7 @@
 (defmethod parse-dataset [:markdown :columnar] [_ _ text]
   (let [lines (into [] (comp (map str/trim) (remove empty?)) (str/split-lines text))
         [header-line _ & data-lines] lines
-        header (map keyword (parse-markdown-row header-line))]
+        header (mapv keyword (parse-markdown-row header-line))]
     (mapv (fn [line] (zipmap header (parse-markdown-row line))) data-lines)))
 
 ;; Structured parsing (dispatch by format only)
@@ -201,27 +211,36 @@
                :children [{:name "grandchild1" :value 3}]}]})
 
 (defn- to-columnar
-  "Converts a sequence of row maps to columnar format."
+  "Converts a sequence of row maps to columnar format in a single pass."
   [rows]
-  (let [ks (keys (first rows))]
-    (reduce (fn [acc k]
-              (assoc acc k (mapv #(get % k) rows)))
-            {}
-            ks)))
+  (if (empty? rows)
+    {}
+    (let [ks     (all-columns rows)
+          init   (reduce (fn [m k] (assoc m k (transient []))) {} ks)
+          filled (reduce (fn [acc row]
+                           (reduce (fn [a k]
+                                     (assoc a k (conj! (get a k) (get row k))))
+                                   acc
+                                   ks))
+                         init
+                         rows)]
+      (persistent!
+       (reduce-kv (fn [m k v] (assoc! m k (persistent! v)))
+                  (transient {})
+                  filled)))))
 
 (defn- to-row-arrays
   "Converts a sequence of row maps to row-array format (with header)."
   [rows]
-  (let [ks (keys (first rows))]
-    (vec (cons (vec ks)
-               (mapv (fn [row] (mapv #(get row %) ks)) rows)))))
+  (let [ks (all-columns rows)]
+    (into [ks] (map (fn [row] (mapv #(get row %) ks))) rows)))
 
 (defn- to-markdown-table
   "Formats data as a Markdown table."
   ([rows] (to-markdown-table rows (:markdown config)))
   ([rows conf]
    (let [{:keys [cell-separator row-start row-end header-dash]} (or conf (:markdown config))
-         ks (keys (first rows))
+         ks (all-columns rows)
          row-fmt (fn [vals] (str row-start (str/join cell-separator vals) row-end))]
      (str/join "\n"
                (cons (row-fmt (map name ks))
@@ -316,22 +335,44 @@ Line 3: 123-456-7890")
     (into [] (map #(dissoc % :_uuid)) data)
     data))
 
-(defn- format-data
-  [clean-data structured-data format structure]
-  (case format
-    :csv (if (= structure :columnar)
-           (.unparse Papa (clj->js clean-data) #js {:header true})
-           "CSV only supports columnar structure.")
-    :tsv (if (= structure :columnar)
-           (.unparse Papa (clj->js clean-data) #js {:delimiter "\t" :header true})
-           "TSV only supports columnar structure.")
-    :markdown (if (= structure :columnar)
-                (to-markdown-table clean-data)
-                "Markdown only supports columnar structure.")
-    :json (stringify-json structured-data)
-    :edn (with-out-str (pprint/pprint structured-data))
-    :yaml (stringify-yaml structured-data)
-    "Unsupported format"))
+(defn sanitize-value
+  "Sanitizes a value for CSV/TSV export to prevent formula injection.
+   Prepends a single quote if the string starts with =, +, -, or @."
+  [v]
+  (if (and (string? v) (re-find #"^[=\+\-@]" v))
+    (str "'" v)
+    v))
+
+(defn sanitize-row
+  "Sanitizes all values in a row map."
+  [row]
+  (reduce-kv (fn [m k v] (assoc m k (sanitize-value v))) {} row))
+
+(defn sanitize-dataset
+  "Sanitizes a sequence of row maps for CSV/TSV export."
+  [data]
+  (mapv sanitize-row data))
+
+(def ^:private csv-export-xf
+  (comp (map #(dissoc % :_uuid))
+        (map sanitize-row)))
+
+(def ^:private edn-pprint-max-items 200)
+
+(defn- small-for-pprint?
+  "Returns true when `x` is small enough to pretty-print without stalling the UI thread."
+  [x]
+  (cond
+    (map? x)
+    (and (<= (count x) 50)
+         (every? #(or (not (counted? %))
+                      (<= (count %) edn-pprint-max-items))
+                 (vals x)))
+
+    (counted? x)
+    (<= (count x) edn-pprint-max-items)
+
+    :else false))
 
 (defn convert-data
   "Converts the dataset to the specified format and structure.
@@ -344,12 +385,35 @@ Line 3: 123-456-7890")
   Returns:
     string: The converted data string."
   [data format structure]
-  (let [clean-data (remove-internal-keys data)
-        structured-data (case structure
-                          :columnar (to-columnar clean-data)
-                          :row-arrays (to-row-arrays clean-data)
-                          clean-data)]
-    (format-data clean-data structured-data format structure)))
+  (case format
+    (:csv :tsv)
+    (if (= structure :columnar)
+      (let [rows (if (and (sequential? data) (map? (first data)))
+                   (into [] csv-export-xf data)
+                   data)
+            opts (if (= format :tsv) #js {:delimiter "\t" :header true} #js {:header true})]
+        (.unparse Papa (clj->js rows) opts))
+      (str (str/upper-case (name format)) " only supports columnar structure."))
+
+    :markdown
+    (if (= structure :columnar)
+      (to-markdown-table (remove-internal-keys data))
+      "Markdown only supports columnar structure.")
+
+    (:json :edn :yaml)
+    (let [clean-data (remove-internal-keys data)
+          structured-data (case structure
+                            :columnar (to-columnar clean-data)
+                            :row-arrays (to-row-arrays clean-data)
+                            clean-data)]
+      (case format
+        :json (stringify-json structured-data)
+        :edn  (if (small-for-pprint? structured-data)
+                (with-out-str (pprint/pprint structured-data))
+                (pr-str structured-data))
+        :yaml (stringify-yaml structured-data)))
+
+    "Unsupported format"))
 
 ;; --- Table Processing ---
 
@@ -420,19 +484,22 @@ Line 3: 123-456-7890")
   "Sorts the data based on sort column and direction."
   [data sort-col sort-dir]
   (if sort-col
-    (sort-by sort-col (if (= sort-dir :asc) compare #(compare %2 %1)) data)
+    (sort-by #(get % sort-col) (if (= sort-dir :asc) compare #(compare %2 %1)) data)
     data))
 
 (defn get-pagination-info
-  "Calculates pagination indices and slices the data."
+  "Calculates pagination indices and slices the data without unnecessary full copies."
   [data page rows-per-page]
   (let [total-rows (count data)
-        start-idx (min (* page rows-per-page) total-rows)
-        end-idx (min (+ start-idx rows-per-page) total-rows)]
+        start-idx  (min (* page rows-per-page) total-rows)
+        end-idx    (min (+ start-idx rows-per-page) total-rows)
+        page-data  (if (vector? data)
+                     (subvec data start-idx end-idx)
+                     (into [] (comp (drop start-idx) (take rows-per-page)) data))]
     {:total-rows total-rows
-     :start-idx start-idx
-     :end-idx end-idx
-     :page-data (subvec (vec data) start-idx end-idx)}))
+     :start-idx  start-idx
+     :end-idx    end-idx
+     :page-data  page-data}))
 
 (defn process-table-data
   "Processes dataset data for display in a table: filtering, sorting, and pagination.
@@ -443,14 +510,15 @@ Line 3: 123-456-7890")
     - :total-rows (int): Total count after filtering.
     - :start-idx (int): Start index of display.
     - :end-idx (int): End index of display.
-    - :visible-columns (seq): List of visible column keys."
+    - :visible-columns (vector): Eager vector of visible column keys."
   [data {:keys [page rows-per-page filters hidden-columns sort-col sort-dir columns]}]
-  (let [all-columns (or columns (keys (first data)))
+  (let [all-cols        (or columns (into [] (remove #{:_uuid}) (all-columns data)))
+        hidden-set      (if (set? hidden-columns) hidden-columns (set (keys hidden-columns)))
         compiled-filters (when (seq filters) (compile-filters filters))
-        filtered-data (apply-filters data compiled-filters)
-        sorted-data (apply-sorting filtered-data sort-col sort-dir)
-        pagination (get-pagination-info sorted-data page rows-per-page)
-        visible-columns (remove hidden-columns all-columns)]
-    (merge {:filtered-data filtered-data
+        filtered-data   (apply-filters data compiled-filters)
+        sorted-data     (apply-sorting filtered-data sort-col sort-dir)
+        pagination      (get-pagination-info sorted-data page rows-per-page)
+        visible-columns (into [] (remove hidden-set) all-cols)]
+    (merge {:filtered-data   filtered-data
             :visible-columns visible-columns}
            pagination)))

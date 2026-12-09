@@ -16,7 +16,6 @@
   {:target :browser
    :output-dir "docs/js/compiled"
    :asset-path "/js/compiled"
-   :init-fn bb-web-ds-tools.core/init
    :js-options {:js-provider :external
                 :external-index "target/index.js"
                 :keep-as-import #{"pyodide" "@sqlite.org/sqlite-wasm"}}
@@ -64,14 +63,11 @@
                 :external-index "target/index.js"}}
 
   :test
-  {:target :browser-test
+  {:target :karma
    :ns-regexp "bb-web-ds-tools.*-test$"
-   :runner-ns shadow.test.karma
    :output-to "target/test/core.js"
-   :test-dir "target/test"
    :js-options {:js-provider :external
                 :external-index "target/test/npm-index.js"}
-   :module-loader true
    :compiler-options {:pretty-print true}
    :devtools {:autotest true}}
 
@@ -87,4 +83,9 @@
   {:target :node-script
    :output-to "target/e2e.js"
    :main verification.dataset-e2e/main
-   :devtools {:autorun true}}}}
+   :devtools {:autorun true}}
+
+  :bench
+  {:target :node-script
+   :output-to "target/bench.js"
+   :main bb-web-ds-tools.bench.frontend-bench/main}}}
