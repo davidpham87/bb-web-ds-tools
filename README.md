@@ -180,10 +180,15 @@ _Example:_
 
 **A Mini IDE Inside Your Browser Tab**
 
+- **Unified VS Code-Style VFS Shell:** Open multiple files in persistent
+  workspace tabs with a hideable file explorer across Workspaces, Code,
+  Datasets, and Malli views.
 - **Isolated Workspaces:** Spin up named workspaces with separate file trees,
   search across files, and export or import `.workspace.edn` snapshots.
-- **Monaco File Editing:** Create folders and edit CSV, JSON, EDN, or code
-  files directly in a live Monaco editor with automatic syntax highlighting.
+- **Monaco File Editing & Language-Driven Runtimes:** Create folders and edit
+  CSV, JSON, EDN, Clojure, Python, or R files in Monaco with automatic syntax
+  highlighting and language-driven runtime dispatch (SCI JIT, Pyodide ESM,
+  WebR).
 - **One-Click Tool Bridges:** Ship any file straight into other tools like
   `→ Datasets`, `→ Vega-Lite`, or `→ Malli` without copy-paste gymnastics.
 
@@ -236,6 +241,17 @@ npm test
 ```
 
 (Requires Chrome/Chromium installed)
+
+### Updating Documentation GIFs
+
+To regenerate the feature showcase GIFs in `docs/assets/gifs/`:
+
+```bash
+npm run update-docs-gifs -- --build
+```
+
+You can also regenerate specific GIFs with `--only` (e.g.
+`npm run update-docs-gifs -- --only overview,workspaces`).
 
 ---
 

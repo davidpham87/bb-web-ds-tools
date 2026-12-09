@@ -45,6 +45,7 @@
         "storybook": "storybook dev -p 6006",
         "build-storybook": "storybook build",
         "dev-stories": "npx shadow-cljs watch stories",
+        "update-docs-gifs": "node scripts/generate_doc_gifs.mjs",
         "postinstall": "mkdir -p docs/js/libs/vs docs/css docs/js/libs/monaco-esm && cp -r node_modules/monaco-editor/min/vs/* docs/js/libs/vs/ && cp -r node_modules/monaco-editor/esm/* docs/js/libs/monaco-esm/ && cp node_modules/@sqlite.org/sqlite-wasm/dist/index.mjs docs/js/libs/sqlite3.js && cp node_modules/@sqlite.org/sqlite-wasm/dist/sqlite3.wasm docs/js/libs/ && cp node_modules/@bokuweb/zstd-wasm/dist/web/zstd.wasm docs/js/libs/zstd.wasm"
     }
 }
