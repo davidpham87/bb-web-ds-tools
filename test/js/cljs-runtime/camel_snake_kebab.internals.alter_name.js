@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
 goog.provide('camel_snake_kebab.internals.alter_name');
 
 /**
@@ -5,15 +7,15 @@ goog.provide('camel_snake_kebab.internals.alter_name');
  */
 camel_snake_kebab.internals.alter_name.AlterName = function(){};
 
-var camel_snake_kebab$internals$alter_name$AlterName$alter_name$dyn_43375 = (function (this$,f){
-var x__5373__auto__ = (((this$ == null))?null:this$);
-var m__5374__auto__ = (camel_snake_kebab.internals.alter_name.alter_name[goog.typeOf(x__5373__auto__)]);
-if((!((m__5374__auto__ == null)))){
-return (m__5374__auto__.cljs$core$IFn$_invoke$arity$2 ? m__5374__auto__.cljs$core$IFn$_invoke$arity$2(this$,f) : m__5374__auto__.call(null,this$,f));
+var camel_snake_kebab$internals$alter_name$AlterName$alter_name$dyn_42795 = (function (this$,f){
+var x__5519__auto__ = (((this$ == null))?null:this$);
+var m__5520__auto__ = (camel_snake_kebab.internals.alter_name.alter_name[goog.typeOf(x__5519__auto__)]);
+if((!((m__5520__auto__ == null)))){
+return (m__5520__auto__.cljs$core$IFn$_invoke$arity$2 ? m__5520__auto__.cljs$core$IFn$_invoke$arity$2(this$,f) : m__5520__auto__.call(null,this$,f));
 } else {
-var m__5372__auto__ = (camel_snake_kebab.internals.alter_name.alter_name["_"]);
-if((!((m__5372__auto__ == null)))){
-return (m__5372__auto__.cljs$core$IFn$_invoke$arity$2 ? m__5372__auto__.cljs$core$IFn$_invoke$arity$2(this$,f) : m__5372__auto__.call(null,this$,f));
+var m__5518__auto__ = (camel_snake_kebab.internals.alter_name.alter_name["_"]);
+if((!((m__5518__auto__ == null)))){
+return (m__5518__auto__.cljs$core$IFn$_invoke$arity$2 ? m__5518__auto__.cljs$core$IFn$_invoke$arity$2(this$,f) : m__5518__auto__.call(null,this$,f));
 } else {
 throw cljs.core.missing_protocol("AlterName.alter-name",this$);
 }
@@ -26,7 +28,7 @@ camel_snake_kebab.internals.alter_name.alter_name = (function camel_snake_kebab$
 if((((!((this$ == null)))) && ((!((this$.camel_snake_kebab$internals$alter_name$AlterName$alter_name$arity$2 == null)))))){
 return this$.camel_snake_kebab$internals$alter_name$AlterName$alter_name$arity$2(this$,f);
 } else {
-return camel_snake_kebab$internals$alter_name$AlterName$alter_name$dyn_43375(this$,f);
+return camel_snake_kebab$internals$alter_name$AlterName$alter_name$dyn_42795(this$,f);
 }
 });
 
@@ -43,8 +45,8 @@ var this$__$1 = this;
 if(cljs.core.truth_(cljs.core.namespace(this$__$1))){
 throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2("Namespaced keywords are not supported",new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"input","input",556931961),this$__$1], null));
 } else {
-return cljs.core.keyword.cljs$core$IFn$_invoke$arity$1((function (){var G__43371 = cljs.core.name(this$__$1);
-return (f.cljs$core$IFn$_invoke$arity$1 ? f.cljs$core$IFn$_invoke$arity$1(G__43371) : f.call(null,G__43371));
+return cljs.core.keyword.cljs$core$IFn$_invoke$arity$1((function (){var G__42787 = cljs.core.name(this$__$1);
+return (f.cljs$core$IFn$_invoke$arity$1 ? f.cljs$core$IFn$_invoke$arity$1(G__42787) : f.call(null,G__42787));
 })());
 }
 }));
@@ -56,8 +58,8 @@ var this$__$1 = this;
 if(cljs.core.truth_(cljs.core.namespace(this$__$1))){
 throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2("Namespaced symbols are not supported",new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"input","input",556931961),this$__$1], null));
 } else {
-return cljs.core.symbol.cljs$core$IFn$_invoke$arity$1((function (){var G__43372 = cljs.core.name(this$__$1);
-return (f.cljs$core$IFn$_invoke$arity$1 ? f.cljs$core$IFn$_invoke$arity$1(G__43372) : f.call(null,G__43372));
+return cljs.core.symbol.cljs$core$IFn$_invoke$arity$1((function (){var G__42788 = cljs.core.name(this$__$1);
+return (f.cljs$core$IFn$_invoke$arity$1 ? f.cljs$core$IFn$_invoke$arity$1(G__42788) : f.call(null,G__42788));
 })());
 }
 }));

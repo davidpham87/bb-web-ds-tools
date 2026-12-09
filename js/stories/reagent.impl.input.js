@@ -21,18 +21,22 @@ var module$shadow_js_shim_module$react_dom=$CLJS.module$shadow_js_shim_module$re
 var meta_merge=$CLJS.meta_merge || ($CLJS.meta_merge = {});
 var goog=$CLJS.goog || ($CLJS.goog = {});
 var reagent=$CLJS.reagent || ($CLJS.reagent = {});
-var module$shadow_js_shim_module$$js_joda$core=$CLJS.module$shadow_js_shim_module$$js_joda$core || ($CLJS.module$shadow_js_shim_module$$js_joda$core = {});
 var camel_snake_kebab=$CLJS.camel_snake_kebab || ($CLJS.camel_snake_kebab = {});
 var module$shadow_js_shim_module$js_yaml=$CLJS.module$shadow_js_shim_module$js_yaml || ($CLJS.module$shadow_js_shim_module$js_yaml = {});
+var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution = {});
+var module$shadow_js_shim_module$lz_string=$CLJS.module$shadow_js_shim_module$lz_string || ($CLJS.module$shadow_js_shim_module$lz_string = {});
 var portal=$CLJS.portal || ($CLJS.portal = {});
 var edamame=$CLJS.edamame || ($CLJS.edamame = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution = {});
 var datascript=$CLJS.datascript || ($CLJS.datascript = {});
+var module$shadow_js_shim_module$$bokuweb$zstd_wasm=$CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm || ($CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm = {});
 var malli=$CLJS.malli || ($CLJS.malli = {});
+var module$shadow_js_shim_module$$duckdb$duckdb_wasm=$CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm || ($CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm = {});
 var me=$CLJS.me || ($CLJS.me = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api = {});
+var extend_clj=$CLJS.extend_clj || ($CLJS.extend_clj = {});
 var com=$CLJS.com || ($CLJS.com = {});
 
 $CLJS.SHADOW_ENV.setLoaded("reagent.impl.input.js");
@@ -49,8 +53,8 @@ while(true){
 var temp__5823__auto__ = active_element.shadowRoot;
 if(cljs.core.truth_(temp__5823__auto__)){
 var shadow_root = temp__5823__auto__;
-var G__22565 = shadow_root.activeElement;
-active_element = G__22565;
+var G__22561 = shadow_root.activeElement;
+active_element = G__22561;
 continue;
 } else {
 return active_element;
@@ -58,13 +62,13 @@ return active_element;
 break;
 }
 });
-reagent.impl.input.input_node_set_value = (function reagent$impl$input$input_node_set_value(node,rendered_value,dom_value,component,p__22542){
-var map__22543 = p__22542;
-var map__22543__$1 = cljs.core.__destructure_map(map__22543);
-var on_write = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__22543__$1,new cljs.core.Keyword(null,"on-write","on-write",31519475));
-if(cljs.core.truth_((function (){var or__5025__auto__ = (!((((node === reagent.impl.input.get_true_active_element())) && (((reagent.impl.input.has_selection_api_QMARK_(node.type)) && (((typeof rendered_value === 'string') && (typeof dom_value === 'string'))))))));
-if(or__5025__auto__){
-return or__5025__auto__;
+reagent.impl.input.input_node_set_value = (function reagent$impl$input$input_node_set_value(node,rendered_value,dom_value,component,p__22543){
+var map__22544 = p__22543;
+var map__22544__$1 = cljs.core.__destructure_map(map__22544);
+var on_write = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__22544__$1,new cljs.core.Keyword(null,"on-write","on-write",31519475));
+if(cljs.core.truth_((function (){var or__5162__auto__ = (!((((node === reagent.impl.input.get_true_active_element())) && (((reagent.impl.input.has_selection_api_QMARK_(node.type)) && (((typeof rendered_value === 'string') && (typeof dom_value === 'string'))))))));
+if(or__5162__auto__){
+return or__5162__auto__;
 } else {
 return reagent.impl.input._STAR_force_set_dom_value_STAR_;
 }
@@ -82,12 +86,12 @@ return null;
 var node_value = node.value;
 if(cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(node_value,dom_value)){
 return reagent.impl.batching.do_after_render((function (){
-var _STAR_force_set_dom_value_STAR__orig_val__22546 = reagent.impl.input._STAR_force_set_dom_value_STAR_;
-var _STAR_force_set_dom_value_STAR__temp_val__22547 = true;
-(reagent.impl.input._STAR_force_set_dom_value_STAR_ = _STAR_force_set_dom_value_STAR__temp_val__22547);
+var _STAR_force_set_dom_value_STAR__orig_val__22551 = reagent.impl.input._STAR_force_set_dom_value_STAR_;
+var _STAR_force_set_dom_value_STAR__temp_val__22552 = true;
+(reagent.impl.input._STAR_force_set_dom_value_STAR_ = _STAR_force_set_dom_value_STAR__temp_val__22552);
 
 try{return (reagent.impl.input.input_component_set_value.cljs$core$IFn$_invoke$arity$1 ? reagent.impl.input.input_component_set_value.cljs$core$IFn$_invoke$arity$1(component) : reagent.impl.input.input_component_set_value.call(null,component));
-}finally {(reagent.impl.input._STAR_force_set_dom_value_STAR_ = _STAR_force_set_dom_value_STAR__orig_val__22546);
+}finally {(reagent.impl.input._STAR_force_set_dom_value_STAR_ = _STAR_force_set_dom_value_STAR__orig_val__22551);
 }}));
 } else {
 var existing_offset_from_end = (cljs.core.count(node_value) - node.selectionStart);
@@ -138,16 +142,16 @@ return reagent.impl.input.input_component_set_value(this$);
 return (on_change.cljs$core$IFn$_invoke$arity$1 ? on_change.cljs$core$IFn$_invoke$arity$1(e) : on_change.call(null,e));
 });
 reagent.impl.input.input_render_setup = (function reagent$impl$input$input_render_setup(this$,jsprops){
-if(cljs.core.truth_((function (){var and__5023__auto__ = (!((jsprops == null)));
-if(and__5023__auto__){
-var and__5023__auto____$1 = jsprops.hasOwnProperty("onChange");
-if(cljs.core.truth_(and__5023__auto____$1)){
+if(cljs.core.truth_((function (){var and__5160__auto__ = (!((jsprops == null)));
+if(and__5160__auto__){
+var and__5160__auto____$1 = jsprops.hasOwnProperty("onChange");
+if(cljs.core.truth_(and__5160__auto____$1)){
 return jsprops.hasOwnProperty("value");
 } else {
-return and__5023__auto____$1;
+return and__5160__auto____$1;
 }
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 })())){
 var v = jsprops.value;
@@ -167,11 +171,11 @@ if(cljs.core.truth_(this$.reagentRefFn)){
 (this$.inputEl = el);
 
 return (original_ref_fn.cljs$core$IFn$_invoke$arity$1 ? original_ref_fn.cljs$core$IFn$_invoke$arity$1(el) : original_ref_fn.call(null,el));
-}):(cljs.core.truth_((function (){var and__5023__auto__ = original_ref_fn;
-if(cljs.core.truth_(and__5023__auto__)){
+}):(cljs.core.truth_((function (){var and__5160__auto__ = original_ref_fn;
+if(cljs.core.truth_(and__5160__auto__)){
 return original_ref_fn.hasOwnProperty("current");
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 })())?(function (el){
 (this$.inputEl = el);
@@ -189,8 +193,8 @@ delete jsprops["value"];
 
 (jsprops.defaultValue = value);
 
-(jsprops.onChange = (function (p1__22551_SHARP_){
-return reagent.impl.input.input_handle_change(this$,on_change,p1__22551_SHARP_);
+(jsprops.onChange = (function (p1__22556_SHARP_){
+return reagent.impl.input.input_handle_change(this$,on_change,p1__22556_SHARP_);
 }));
 
 return (jsprops.ref = this$.reagentRefFn);
@@ -202,8 +206,8 @@ reagent.impl.input.input_unmount = (function reagent$impl$input$input_unmount(th
 return (this$.cljsInputLive = null);
 });
 reagent.impl.input.input_component_QMARK_ = (function reagent$impl$input$input_component_QMARK_(x){
-var G__22560 = x;
-switch (G__22560) {
+var G__22559 = x;
+switch (G__22559) {
 case "input":
 case "textarea":
 return true;

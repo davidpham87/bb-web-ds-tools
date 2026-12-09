@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
 goog.provide('cljs.analyzer.impl');
 cljs.analyzer.impl.ANY_SYM = new cljs.core.Symbol(null,"any","any",-948528346,null);
 cljs.analyzer.impl.BOOLEAN_OR_SEQ = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Symbol(null,"seq","seq",-177272256,null),"null",new cljs.core.Symbol(null,"boolean","boolean",-278886877,null),"null"], null), null);

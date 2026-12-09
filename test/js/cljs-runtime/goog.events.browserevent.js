@@ -1,3 +1,9 @@
+import "./cljs_env.js";
+import "./goog.debug.debug.js";
+import "./goog.events.event.js";
+import "./goog.events.eventtype.js";
+import "./goog.reflect.reflect.js";
+import "./goog.useragent.useragent.js";
 goog.provide("goog.events.BrowserEvent");
 goog.provide("goog.events.BrowserEvent.MouseButton");
 goog.provide("goog.events.BrowserEvent.PointerType");

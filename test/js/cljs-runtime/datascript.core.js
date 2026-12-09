@@ -1,3 +1,15 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./cljs.reader.js";
+import "./datascript.conn.js";
+import "./datascript.db.js";
+import "./datascript.pull_api.js";
+import "./datascript.serialize.js";
+import "./datascript.storage.js";
+import "./datascript.query.js";
+import "./datascript.impl.entity.js";
+import "./datascript.util.js";
+import "./me.tonsky.persistent_sorted_set.js";
 goog.provide('datascript.core');
 datascript.core.tx0 = (536870912);
 /**
@@ -118,9 +130,6 @@ datascript.core.pull_many = datascript.pull_api.pull_many;
  *        ```
  */
 datascript.core.q = datascript.query.q;
-datascript.core.maybe_adapt_storage = (function datascript$core$maybe_adapt_storage(opts){
-return opts;
-});
 /**
  * Creates an empty database with an optional schema.
  * 
@@ -143,8 +152,8 @@ return opts;
  * :storage          <IStorage>. Will be used to store this db later with `(d/store db)`
  */
 datascript.core.empty_db = (function datascript$core$empty_db(var_args){
-var G__49025 = arguments.length;
-switch (G__49025) {
+var G__58991 = arguments.length;
+switch (G__58991) {
 case 0:
 return datascript.core.empty_db.cljs$core$IFn$_invoke$arity$0();
 
@@ -158,7 +167,7 @@ return datascript.core.empty_db.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -172,7 +181,7 @@ return datascript.db.empty_db(schema,cljs.core.PersistentArrayMap.EMPTY);
 }));
 
 (datascript.core.empty_db.cljs$core$IFn$_invoke$arity$2 = (function (schema,opts){
-return datascript.db.empty_db(schema,datascript.core.maybe_adapt_storage(opts));
+return datascript.db.empty_db(schema,datascript.storage.maybe_adapt_storage(opts));
 }));
 
 (datascript.core.empty_db.cljs$lang$maxFixedArity = 2);
@@ -200,8 +209,8 @@ datascript.core.datom_QMARK_ = datascript.db.datom_QMARK_;
  * For options, see [[empty-db]]
  */
 datascript.core.init_db = (function datascript$core$init_db(var_args){
-var G__49040 = arguments.length;
-switch (G__49040) {
+var G__58995 = arguments.length;
+switch (G__58995) {
 case 1:
 return datascript.core.init_db.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -215,7 +224,7 @@ return datascript.core.init_db.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(a
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -229,7 +238,7 @@ return datascript.db.init_db(datoms,schema,cljs.core.PersistentArrayMap.EMPTY);
 }));
 
 (datascript.core.init_db.cljs$core$IFn$_invoke$arity$3 = (function (datoms,schema,opts){
-return datascript.db.init_db(datoms,schema,datascript.core.maybe_adapt_storage(opts));
+return datascript.db.init_db(datoms,schema,datascript.storage.maybe_adapt_storage(opts));
 }));
 
 (datascript.core.init_db.cljs$lang$maxFixedArity = 3);
@@ -288,70 +297,28 @@ if(datascript.core.is_filtered(db)){
 var fdb = db;
 var orig_pred = fdb.pred;
 var orig_db = fdb.unfiltered_db;
-return (new datascript.db.FilteredDB(orig_db,(function (p1__49048_SHARP_){
-var and__5023__auto__ = (orig_pred.cljs$core$IFn$_invoke$arity$1 ? orig_pred.cljs$core$IFn$_invoke$arity$1(p1__49048_SHARP_) : orig_pred.call(null,p1__49048_SHARP_));
-if(cljs.core.truth_(and__5023__auto__)){
-return (pred.cljs$core$IFn$_invoke$arity$2 ? pred.cljs$core$IFn$_invoke$arity$2(orig_db,p1__49048_SHARP_) : pred.call(null,orig_db,p1__49048_SHARP_));
+return (new datascript.db.FilteredDB(orig_db,(function (p1__59010_SHARP_){
+var and__5160__auto__ = (orig_pred.cljs$core$IFn$_invoke$arity$1 ? orig_pred.cljs$core$IFn$_invoke$arity$1(p1__59010_SHARP_) : orig_pred.call(null,p1__59010_SHARP_));
+if(cljs.core.truth_(and__5160__auto__)){
+return (pred.cljs$core$IFn$_invoke$arity$2 ? pred.cljs$core$IFn$_invoke$arity$2(orig_db,p1__59010_SHARP_) : pred.call(null,orig_db,p1__59010_SHARP_));
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 }),cljs.core.atom.cljs$core$IFn$_invoke$arity$1((0)),null,null,null));
 } else {
-return (new datascript.db.FilteredDB(db,(function (p1__49049_SHARP_){
-return (pred.cljs$core$IFn$_invoke$arity$2 ? pred.cljs$core$IFn$_invoke$arity$2(db,p1__49049_SHARP_) : pred.call(null,db,p1__49049_SHARP_));
+return (new datascript.db.FilteredDB(db,(function (p1__59013_SHARP_){
+return (pred.cljs$core$IFn$_invoke$arity$2 ? pred.cljs$core$IFn$_invoke$arity$2(db,p1__59013_SHARP_) : pred.call(null,db,p1__59013_SHARP_));
 }),cljs.core.atom.cljs$core$IFn$_invoke$arity$1((0)),null,null,null));
 }
 });
 /**
  * Same as [[transact!]], but applies to an immutable database value. Returns transaction report (see [[transact!]]).
  */
-datascript.core.with$ = (function datascript$core$with(var_args){
-var G__49051 = arguments.length;
-switch (G__49051) {
-case 2:
-return datascript.core.with$.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
-
-break;
-case 3:
-return datascript.core.with$.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(arguments[(1)]),(arguments[(2)]));
-
-break;
-default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
-
-}
-});
-
-(datascript.core.with$.cljs$core$IFn$_invoke$arity$2 = (function (db,tx_data){
-return datascript.core.with$.cljs$core$IFn$_invoke$arity$3(db,tx_data,null);
-}));
-
-(datascript.core.with$.cljs$core$IFn$_invoke$arity$3 = (function (db,tx_data,tx_meta){
-if(datascript.db.db_QMARK_(db)){
-} else {
-throw (new Error("Assert failed: (db/db? db)"));
-}
-
-if(datascript.core.is_filtered(db)){
-throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2("Filtered DB cannot be modified",new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"error","error",-978969032),new cljs.core.Keyword("transaction","filtered","transaction/filtered",1699706605)], null));
-} else {
-return datascript.db.transact_tx_data(datascript.db.__GT_TxReport(db,db,cljs.core.PersistentVector.EMPTY,cljs.core.PersistentArrayMap.EMPTY,tx_meta),tx_data);
-}
-}));
-
-(datascript.core.with$.cljs$lang$maxFixedArity = 3);
-
+datascript.core.with$ = datascript.conn.with$;
 /**
  * Applies transaction to an immutable db value, returning new immutable db value. Same as `(:db-after (with db tx-data))`.
  */
-datascript.core.db_with = (function datascript$core$db_with(db,tx_data){
-if(datascript.db.db_QMARK_(db)){
-} else {
-throw (new Error("Assert failed: (db/db? db)"));
-}
-
-return new cljs.core.Keyword(null,"db-after","db-after",-571884666).cljs$core$IFn$_invoke$arity$1(datascript.core.with$.cljs$core$IFn$_invoke$arity$2(db,tx_data));
-});
+datascript.core.db_with = datascript.conn.db_with;
 /**
  * Warning! No validation or conversion. Only change schema in a compatible way
  */
@@ -431,8 +398,8 @@ return datascript.db.with_schema(db,schema);
  *   - `:avet` only contains datoms for references, `:db/unique` and `:db/index` attributes.
  */
 datascript.core.datoms = (function datascript$core$datoms(var_args){
-var G__49086 = arguments.length;
-switch (G__49086) {
+var G__59035 = arguments.length;
+switch (G__59035) {
 case 2:
 return datascript.core.datoms.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -454,7 +421,7 @@ return datascript.core.datoms.cljs$core$IFn$_invoke$arity$6((arguments[(0)]),(ar
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -510,8 +477,8 @@ return datascript.db._datoms(db,index,c0,c1,c2,c3);
  * Same as [[datoms]], but only returns single datom. Faster than `(first (datoms ...))`
  */
 datascript.core.find_datom = (function datascript$core$find_datom(var_args){
-var G__49090 = arguments.length;
-switch (G__49090) {
+var G__59039 = arguments.length;
+switch (G__59039) {
 case 2:
 return datascript.core.find_datom.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -533,7 +500,7 @@ return datascript.core.find_datom.cljs$core$IFn$_invoke$arity$6((arguments[(0)])
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -618,8 +585,8 @@ return datascript.db.find_datom(db,index,c0,c1,c2,c3);
  *     ;     #datascript/Datom [2 :likes "pizza"])
  */
 datascript.core.seek_datoms = (function datascript$core$seek_datoms(var_args){
-var G__49117 = arguments.length;
-switch (G__49117) {
+var G__59042 = arguments.length;
+switch (G__59042) {
 case 2:
 return datascript.core.seek_datoms.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -641,7 +608,7 @@ return datascript.core.seek_datoms.cljs$core$IFn$_invoke$arity$6((arguments[(0)]
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -697,8 +664,8 @@ return datascript.db._seek_datoms(db,index,c0,c1,c2,c3);
  * Same as [[seek-datoms]], but goes backwards until the beginning of the index.
  */
 datascript.core.rseek_datoms = (function datascript$core$rseek_datoms(var_args){
-var G__49123 = arguments.length;
-switch (G__49123) {
+var G__59044 = arguments.length;
+switch (G__59044) {
 case 2:
 return datascript.core.rseek_datoms.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -720,7 +687,7 @@ return datascript.core.rseek_datoms.cljs$core$IFn$_invoke$arity$6((arguments[(0)
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -808,71 +775,15 @@ return datascript.db._index_range(db,attr,start,end);
 /**
  * Returns `true` if this is a connection to a DataScript db, `false` otherwise.
  */
-datascript.core.conn_QMARK_ = (function datascript$core$conn_QMARK_(conn){
-var and__5023__auto__ = (((!((conn == null))))?(((((conn.cljs$lang$protocol_mask$partition0$ & (32768))) || ((cljs.core.PROTOCOL_SENTINEL === conn.cljs$core$IDeref$))))?true:(((!conn.cljs$lang$protocol_mask$partition0$))?cljs.core.native_satisfies_QMARK_(cljs.core.IDeref,conn):false)):cljs.core.native_satisfies_QMARK_(cljs.core.IDeref,conn));
-if(and__5023__auto__){
-return datascript.db.db_QMARK_(cljs.core.deref(conn));
-} else {
-return and__5023__auto__;
-}
-});
+datascript.core.conn_QMARK_ = datascript.conn.conn_QMARK_;
 /**
  * Creates a mutable reference to a given immutable database. See [[create-conn]].
  */
-datascript.core.conn_from_db = (function datascript$core$conn_from_db(db){
-if(datascript.db.db_QMARK_(db)){
-} else {
-throw (new Error("Assert failed: (db/db? db)"));
-}
-
-var temp__5827__auto__ = datascript.storage.storage(db);
-if((temp__5827__auto__ == null)){
-return cljs.core.atom.cljs$core$IFn$_invoke$arity$variadic(db,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"meta","meta",1499536964),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"listeners","listeners",394544445),cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY)], null)], 0));
-} else {
-var storage = temp__5827__auto__;
-datascript.storage.store.cljs$core$IFn$_invoke$arity$1(db);
-
-return cljs.core.atom.cljs$core$IFn$_invoke$arity$variadic(db,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"meta","meta",1499536964),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"listeners","listeners",394544445),cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY),new cljs.core.Keyword(null,"tx-tail","tx-tail",1116487556),cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentVector.EMPTY),new cljs.core.Keyword(null,"db-last-stored","db-last-stored",-2068760702),cljs.core.atom.cljs$core$IFn$_invoke$arity$1(db)], null)], 0));
-}
-});
+datascript.core.conn_from_db = datascript.conn.conn_from_db;
 /**
  * Creates an empty DB and a mutable reference to it. See [[create-conn]].
  */
-datascript.core.conn_from_datoms = (function datascript$core$conn_from_datoms(var_args){
-var G__49128 = arguments.length;
-switch (G__49128) {
-case 1:
-return datascript.core.conn_from_datoms.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
-
-break;
-case 2:
-return datascript.core.conn_from_datoms.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
-
-break;
-case 3:
-return datascript.core.conn_from_datoms.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(arguments[(1)]),(arguments[(2)]));
-
-break;
-default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
-
-}
-});
-
-(datascript.core.conn_from_datoms.cljs$core$IFn$_invoke$arity$1 = (function (datoms){
-return datascript.core.conn_from_db(datascript.core.init_db.cljs$core$IFn$_invoke$arity$1(datoms));
-}));
-
-(datascript.core.conn_from_datoms.cljs$core$IFn$_invoke$arity$2 = (function (datoms,schema){
-return datascript.core.conn_from_db(datascript.core.init_db.cljs$core$IFn$_invoke$arity$2(datoms,schema));
-}));
-
-(datascript.core.conn_from_datoms.cljs$core$IFn$_invoke$arity$3 = (function (datoms,schema,opts){
-return datascript.core.conn_from_db(datascript.core.init_db.cljs$core$IFn$_invoke$arity$3(datoms,schema,opts));
-}));
-
-(datascript.core.conn_from_datoms.cljs$lang$maxFixedArity = 3);
-
+datascript.core.conn_from_datoms = datascript.conn.conn_from_datoms;
 /**
  * Creates a mutable reference (a “connection”) to an empty immutable database.
  * 
@@ -884,67 +795,17 @@ return datascript.core.conn_from_db(datascript.core.init_db.cljs$core$IFn$_invok
  * 
  * If you specify `:storage` option, conn will be stored automatically after each transaction
  */
-datascript.core.create_conn = (function datascript$core$create_conn(var_args){
-var G__49138 = arguments.length;
-switch (G__49138) {
-case 0:
-return datascript.core.create_conn.cljs$core$IFn$_invoke$arity$0();
-
-break;
-case 1:
-return datascript.core.create_conn.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
-
-break;
-case 2:
-return datascript.core.create_conn.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
-
-break;
-default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
-
-}
-});
-
-(datascript.core.create_conn.cljs$core$IFn$_invoke$arity$0 = (function (){
-return datascript.core.conn_from_db(datascript.core.empty_db.cljs$core$IFn$_invoke$arity$0());
-}));
-
-(datascript.core.create_conn.cljs$core$IFn$_invoke$arity$1 = (function (schema){
-return datascript.core.conn_from_db(datascript.core.empty_db.cljs$core$IFn$_invoke$arity$1(schema));
-}));
-
-(datascript.core.create_conn.cljs$core$IFn$_invoke$arity$2 = (function (schema,opts){
-return datascript.core.conn_from_db(datascript.core.empty_db.cljs$core$IFn$_invoke$arity$2(schema,opts));
-}));
-
-(datascript.core.create_conn.cljs$lang$maxFixedArity = 2);
-
-datascript.core._transact_BANG_ = (function datascript$core$_transact_BANG_(conn,tx_data,tx_meta){
-if(datascript.core.conn_QMARK_(conn)){
-} else {
-throw (new Error("Assert failed: (conn? conn)"));
-}
-
-var _STAR_report = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null);
-cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$2(conn,(function (db){
-var r = datascript.core.with$.cljs$core$IFn$_invoke$arity$3(db,tx_data,tx_meta);
-cljs.core.reset_BANG_(_STAR_report,r);
-
-return new cljs.core.Keyword(null,"db-after","db-after",-571884666).cljs$core$IFn$_invoke$arity$1(r);
-}));
-
-return cljs.core.deref(_STAR_report);
-});
+datascript.core.create_conn = datascript.conn.create_conn;
 /**
  * Applies transaction the underlying database value and atomically updates connection reference to point to the result of that transaction, new db value.
  *   
  * Returns transaction report, a map:
  * 
- *     { :db-before ...       ; db value before transaction
- *       :db-after  ...       ; db value after transaction
- *       :tx-data   [...]     ; plain datoms that were added/retracted from db-before
- *       :tempids   {...}     ; map of tempid from tx-data => assigned entid in db-after
- *       :tx-meta   tx-meta } ; the exact value you passed as `tx-meta`
+ *     {:db-before ...      ; db value before transaction
+ *      :db-after  ...      ; db value after transaction
+ *      :tx-data   [...]    ; plain datoms that were added/retracted from db-before
+ *      :tempids   {...}    ; map of tempid from tx-data => assigned entid in db-after
+ *      :tx-meta   tx-meta} ; the exact value you passed as `tx-meta`
  * 
  *   Note! `conn` will be updated in-place and is not returned from [[transact!]].
  *   
@@ -1021,225 +882,12 @@ return cljs.core.deref(_STAR_report);
  *    (transact! conn [[:db/add  -1 :name   "Oleg"]
  *                     [:db/add 296 :friend -1]])
  */
-datascript.core.transact_BANG_ = (function datascript$core$transact_BANG_(var_args){
-var G__49141 = arguments.length;
-switch (G__49141) {
-case 2:
-return datascript.core.transact_BANG_.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
-
-break;
-case 3:
-return datascript.core.transact_BANG_.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(arguments[(1)]),(arguments[(2)]));
-
-break;
-default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
-
-}
-});
-
-(datascript.core.transact_BANG_.cljs$core$IFn$_invoke$arity$2 = (function (conn,tx_data){
-return datascript.core.transact_BANG_.cljs$core$IFn$_invoke$arity$3(conn,tx_data,null);
-}));
-
-(datascript.core.transact_BANG_.cljs$core$IFn$_invoke$arity$3 = (function (conn,tx_data,tx_meta){
-if(datascript.core.conn_QMARK_(conn)){
-} else {
-throw (new Error("Assert failed: (conn? conn)"));
-}
-
-var report = datascript.core._transact_BANG_(conn,tx_data,tx_meta);
-var seq__49142_49285 = cljs.core.seq((function (){var G__49169 = new cljs.core.Keyword(null,"listeners","listeners",394544445).cljs$core$IFn$_invoke$arity$1(cljs.core.meta(conn));
-if((G__49169 == null)){
-return null;
-} else {
-return cljs.core.deref(G__49169);
-}
-})());
-var chunk__49143_49286 = null;
-var count__49144_49287 = (0);
-var i__49145_49288 = (0);
-while(true){
-if((i__49145_49288 < count__49144_49287)){
-var vec__49171_49289 = chunk__49143_49286.cljs$core$IIndexed$_nth$arity$2(null,i__49145_49288);
-var __49290 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__49171_49289,(0),null);
-var callback_49291 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__49171_49289,(1),null);
-(callback_49291.cljs$core$IFn$_invoke$arity$1 ? callback_49291.cljs$core$IFn$_invoke$arity$1(report) : callback_49291.call(null,report));
-
-
-var G__49295 = seq__49142_49285;
-var G__49296 = chunk__49143_49286;
-var G__49297 = count__49144_49287;
-var G__49298 = (i__49145_49288 + (1));
-seq__49142_49285 = G__49295;
-chunk__49143_49286 = G__49296;
-count__49144_49287 = G__49297;
-i__49145_49288 = G__49298;
-continue;
-} else {
-var temp__5825__auto___49299 = cljs.core.seq(seq__49142_49285);
-if(temp__5825__auto___49299){
-var seq__49142_49300__$1 = temp__5825__auto___49299;
-if(cljs.core.chunked_seq_QMARK_(seq__49142_49300__$1)){
-var c__5548__auto___49301 = cljs.core.chunk_first(seq__49142_49300__$1);
-var G__49302 = cljs.core.chunk_rest(seq__49142_49300__$1);
-var G__49303 = c__5548__auto___49301;
-var G__49304 = cljs.core.count(c__5548__auto___49301);
-var G__49305 = (0);
-seq__49142_49285 = G__49302;
-chunk__49143_49286 = G__49303;
-count__49144_49287 = G__49304;
-i__49145_49288 = G__49305;
-continue;
-} else {
-var vec__49174_49311 = cljs.core.first(seq__49142_49300__$1);
-var __49312 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__49174_49311,(0),null);
-var callback_49313 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__49174_49311,(1),null);
-(callback_49313.cljs$core$IFn$_invoke$arity$1 ? callback_49313.cljs$core$IFn$_invoke$arity$1(report) : callback_49313.call(null,report));
-
-
-var G__49314 = cljs.core.next(seq__49142_49300__$1);
-var G__49315 = null;
-var G__49316 = (0);
-var G__49317 = (0);
-seq__49142_49285 = G__49314;
-chunk__49143_49286 = G__49315;
-count__49144_49287 = G__49316;
-i__49145_49288 = G__49317;
-continue;
-}
-} else {
-}
-}
-break;
-}
-
-return report;
-}));
-
-(datascript.core.transact_BANG_.cljs$lang$maxFixedArity = 3);
-
+datascript.core.transact_BANG_ = datascript.conn.transact_BANG_;
 /**
  * Forces underlying `conn` value to become `db`. Will generate a tx-report that will remove everything from old value and insert everything from the new one.
  */
-datascript.core.reset_conn_BANG_ = (function datascript$core$reset_conn_BANG_(var_args){
-var G__49179 = arguments.length;
-switch (G__49179) {
-case 2:
-return datascript.core.reset_conn_BANG_.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
-
-break;
-case 3:
-return datascript.core.reset_conn_BANG_.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(arguments[(1)]),(arguments[(2)]));
-
-break;
-default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
-
-}
-});
-
-(datascript.core.reset_conn_BANG_.cljs$core$IFn$_invoke$arity$2 = (function (conn,db){
-return datascript.core.reset_conn_BANG_.cljs$core$IFn$_invoke$arity$3(conn,db,null);
-}));
-
-(datascript.core.reset_conn_BANG_.cljs$core$IFn$_invoke$arity$3 = (function (conn,db,tx_meta){
-if(datascript.core.conn_QMARK_(conn)){
-} else {
-throw (new Error("Assert failed: (conn? conn)"));
-}
-
-if(datascript.db.db_QMARK_(db)){
-} else {
-throw (new Error("Assert failed: (db/db? db)"));
-}
-
-var db_before = cljs.core.deref(conn);
-var report = datascript.db.map__GT_TxReport(new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"db-before","db-before",-553691536),db_before,new cljs.core.Keyword(null,"db-after","db-after",-571884666),db,new cljs.core.Keyword(null,"tx-data","tx-data",934159761),cljs.core.concat.cljs$core$IFn$_invoke$arity$2(cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p1__49177_SHARP_){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(p1__49177_SHARP_,new cljs.core.Keyword(null,"added","added",2057651688),false);
-}),datascript.core.datoms.cljs$core$IFn$_invoke$arity$2(db_before,new cljs.core.Keyword(null,"eavt","eavt",-666437073))),datascript.core.datoms.cljs$core$IFn$_invoke$arity$2(db,new cljs.core.Keyword(null,"eavt","eavt",-666437073))),new cljs.core.Keyword(null,"tx-meta","tx-meta",1159283194),tx_meta], null));
-cljs.core.reset_BANG_(conn,db);
-
-var seq__49183_49319 = cljs.core.seq((function (){var G__49194 = new cljs.core.Keyword(null,"listeners","listeners",394544445).cljs$core$IFn$_invoke$arity$1(cljs.core.meta(conn));
-if((G__49194 == null)){
-return null;
-} else {
-return cljs.core.deref(G__49194);
-}
-})());
-var chunk__49184_49320 = null;
-var count__49185_49321 = (0);
-var i__49186_49322 = (0);
-while(true){
-if((i__49186_49322 < count__49185_49321)){
-var vec__49195_49323 = chunk__49184_49320.cljs$core$IIndexed$_nth$arity$2(null,i__49186_49322);
-var __49324 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__49195_49323,(0),null);
-var callback_49325 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__49195_49323,(1),null);
-(callback_49325.cljs$core$IFn$_invoke$arity$1 ? callback_49325.cljs$core$IFn$_invoke$arity$1(report) : callback_49325.call(null,report));
-
-
-var G__49326 = seq__49183_49319;
-var G__49327 = chunk__49184_49320;
-var G__49328 = count__49185_49321;
-var G__49329 = (i__49186_49322 + (1));
-seq__49183_49319 = G__49326;
-chunk__49184_49320 = G__49327;
-count__49185_49321 = G__49328;
-i__49186_49322 = G__49329;
-continue;
-} else {
-var temp__5825__auto___49330 = cljs.core.seq(seq__49183_49319);
-if(temp__5825__auto___49330){
-var seq__49183_49331__$1 = temp__5825__auto___49330;
-if(cljs.core.chunked_seq_QMARK_(seq__49183_49331__$1)){
-var c__5548__auto___49332 = cljs.core.chunk_first(seq__49183_49331__$1);
-var G__49333 = cljs.core.chunk_rest(seq__49183_49331__$1);
-var G__49334 = c__5548__auto___49332;
-var G__49335 = cljs.core.count(c__5548__auto___49332);
-var G__49336 = (0);
-seq__49183_49319 = G__49333;
-chunk__49184_49320 = G__49334;
-count__49185_49321 = G__49335;
-i__49186_49322 = G__49336;
-continue;
-} else {
-var vec__49198_49337 = cljs.core.first(seq__49183_49331__$1);
-var __49338 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__49198_49337,(0),null);
-var callback_49339 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__49198_49337,(1),null);
-(callback_49339.cljs$core$IFn$_invoke$arity$1 ? callback_49339.cljs$core$IFn$_invoke$arity$1(report) : callback_49339.call(null,report));
-
-
-var G__49340 = cljs.core.next(seq__49183_49331__$1);
-var G__49341 = null;
-var G__49342 = (0);
-var G__49343 = (0);
-seq__49183_49319 = G__49340;
-chunk__49184_49320 = G__49341;
-count__49185_49321 = G__49342;
-i__49186_49322 = G__49343;
-continue;
-}
-} else {
-}
-}
-break;
-}
-
-return db;
-}));
-
-(datascript.core.reset_conn_BANG_.cljs$lang$maxFixedArity = 3);
-
-datascript.core.reset_schema_BANG_ = (function datascript$core$reset_schema_BANG_(conn,schema){
-
-new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"pre","pre",2118456869),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [datascript.core.conn_QMARK_(conn)], null)], null);
-
-var db = cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$3(conn,datascript.db.with_schema,schema);
-return db;
-});
-datascript.core.atom_QMARK_ = (function datascript$core$atom_QMARK_(a){
-return (a instanceof cljs.core.Atom);
-});
+datascript.core.reset_conn_BANG_ = datascript.conn.reset_conn_BANG_;
+datascript.core.reset_schema_BANG_ = datascript.conn.reset_schema_BANG_;
 /**
  * Listen for changes on the given connection. Whenever a transaction is applied to the database via [[transact!]], the callback is called
  * with the transaction report. `key` is any opaque unique value.
@@ -1248,61 +896,11 @@ return (a instanceof cljs.core.Atom);
  * 
  * Returns the key under which this listener is registered. See also [[unlisten!]].
  */
-datascript.core.listen_BANG_ = (function datascript$core$listen_BANG_(var_args){
-var G__49215 = arguments.length;
-switch (G__49215) {
-case 2:
-return datascript.core.listen_BANG_.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
-
-break;
-case 3:
-return datascript.core.listen_BANG_.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(arguments[(1)]),(arguments[(2)]));
-
-break;
-default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
-
-}
-});
-
-(datascript.core.listen_BANG_.cljs$core$IFn$_invoke$arity$2 = (function (conn,callback){
-return datascript.core.listen_BANG_.cljs$core$IFn$_invoke$arity$3(conn,cljs.core.rand.cljs$core$IFn$_invoke$arity$0(),callback);
-}));
-
-(datascript.core.listen_BANG_.cljs$core$IFn$_invoke$arity$3 = (function (conn,key,callback){
-if(datascript.core.conn_QMARK_(conn)){
-} else {
-throw (new Error("Assert failed: (conn? conn)"));
-}
-
-if(datascript.core.atom_QMARK_(new cljs.core.Keyword(null,"listeners","listeners",394544445).cljs$core$IFn$_invoke$arity$1(cljs.core.meta(conn)))){
-} else {
-throw (new Error("Assert failed: (atom? (:listeners (meta conn)))"));
-}
-
-cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$4(new cljs.core.Keyword(null,"listeners","listeners",394544445).cljs$core$IFn$_invoke$arity$1(cljs.core.meta(conn)),cljs.core.assoc,key,callback);
-
-return key;
-}));
-
-(datascript.core.listen_BANG_.cljs$lang$maxFixedArity = 3);
-
+datascript.core.listen_BANG_ = datascript.conn.listen_BANG_;
 /**
  * Removes registered listener from connection. See also [[listen!]].
  */
-datascript.core.unlisten_BANG_ = (function datascript$core$unlisten_BANG_(conn,key){
-if(datascript.core.conn_QMARK_(conn)){
-} else {
-throw (new Error("Assert failed: (conn? conn)"));
-}
-
-if(datascript.core.atom_QMARK_(new cljs.core.Keyword(null,"listeners","listeners",394544445).cljs$core$IFn$_invoke$arity$1(cljs.core.meta(conn)))){
-} else {
-throw (new Error("Assert failed: (atom? (:listeners (meta conn)))"));
-}
-
-return cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$3(new cljs.core.Keyword(null,"listeners","listeners",394544445).cljs$core$IFn$_invoke$arity$1(cljs.core.meta(conn)),cljs.core.dissoc,key);
-});
+datascript.core.unlisten_BANG_ = datascript.conn.unlisten_BANG_;
 /**
  * Data readers for EDN readers. In CLJS they’re registered automatically. In CLJ, if `data_readers.clj` do not work, you can always do
  * 
@@ -1311,57 +909,57 @@ return cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$3(new cljs.core.Keyword(
  *           ```
  */
 datascript.core.data_readers = new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Symbol("datascript","Datom","datascript/Datom",-901340080,null),datascript.db.datom_from_reader,new cljs.core.Symbol("datascript","DB","datascript/DB",-487332776,null),datascript.db.db_from_reader], null);
-var seq__49218_49352 = cljs.core.seq(datascript.core.data_readers);
-var chunk__49219_49353 = null;
-var count__49220_49354 = (0);
-var i__49221_49355 = (0);
+var seq__59062_59245 = cljs.core.seq(datascript.core.data_readers);
+var chunk__59063_59246 = null;
+var count__59064_59247 = (0);
+var i__59065_59248 = (0);
 while(true){
-if((i__49221_49355 < count__49220_49354)){
-var vec__49228_49356 = chunk__49219_49353.cljs$core$IIndexed$_nth$arity$2(null,i__49221_49355);
-var tag_49357 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__49228_49356,(0),null);
-var cb_49358 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__49228_49356,(1),null);
-cljs.reader.register_tag_parser_BANG_(tag_49357,cb_49358);
+if((i__59065_59248 < count__59064_59247)){
+var vec__59072_59249 = chunk__59063_59246.cljs$core$IIndexed$_nth$arity$2(null,i__59065_59248);
+var tag_59250 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59072_59249,(0),null);
+var cb_59251 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59072_59249,(1),null);
+cljs.reader.register_tag_parser_BANG_(tag_59250,cb_59251);
 
 
-var G__49359 = seq__49218_49352;
-var G__49360 = chunk__49219_49353;
-var G__49361 = count__49220_49354;
-var G__49362 = (i__49221_49355 + (1));
-seq__49218_49352 = G__49359;
-chunk__49219_49353 = G__49360;
-count__49220_49354 = G__49361;
-i__49221_49355 = G__49362;
+var G__59252 = seq__59062_59245;
+var G__59253 = chunk__59063_59246;
+var G__59254 = count__59064_59247;
+var G__59255 = (i__59065_59248 + (1));
+seq__59062_59245 = G__59252;
+chunk__59063_59246 = G__59253;
+count__59064_59247 = G__59254;
+i__59065_59248 = G__59255;
 continue;
 } else {
-var temp__5825__auto___49363 = cljs.core.seq(seq__49218_49352);
-if(temp__5825__auto___49363){
-var seq__49218_49364__$1 = temp__5825__auto___49363;
-if(cljs.core.chunked_seq_QMARK_(seq__49218_49364__$1)){
-var c__5548__auto___49365 = cljs.core.chunk_first(seq__49218_49364__$1);
-var G__49366 = cljs.core.chunk_rest(seq__49218_49364__$1);
-var G__49367 = c__5548__auto___49365;
-var G__49368 = cljs.core.count(c__5548__auto___49365);
-var G__49369 = (0);
-seq__49218_49352 = G__49366;
-chunk__49219_49353 = G__49367;
-count__49220_49354 = G__49368;
-i__49221_49355 = G__49369;
+var temp__5825__auto___59256 = cljs.core.seq(seq__59062_59245);
+if(temp__5825__auto___59256){
+var seq__59062_59257__$1 = temp__5825__auto___59256;
+if(cljs.core.chunked_seq_QMARK_(seq__59062_59257__$1)){
+var c__5694__auto___59258 = cljs.core.chunk_first(seq__59062_59257__$1);
+var G__59259 = cljs.core.chunk_rest(seq__59062_59257__$1);
+var G__59260 = c__5694__auto___59258;
+var G__59261 = cljs.core.count(c__5694__auto___59258);
+var G__59262 = (0);
+seq__59062_59245 = G__59259;
+chunk__59063_59246 = G__59260;
+count__59064_59247 = G__59261;
+i__59065_59248 = G__59262;
 continue;
 } else {
-var vec__49232_49370 = cljs.core.first(seq__49218_49364__$1);
-var tag_49371 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__49232_49370,(0),null);
-var cb_49372 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__49232_49370,(1),null);
-cljs.reader.register_tag_parser_BANG_(tag_49371,cb_49372);
+var vec__59077_59264 = cljs.core.first(seq__59062_59257__$1);
+var tag_59265 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59077_59264,(0),null);
+var cb_59266 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59077_59264,(1),null);
+cljs.reader.register_tag_parser_BANG_(tag_59265,cb_59266);
 
 
-var G__49373 = cljs.core.next(seq__49218_49364__$1);
-var G__49374 = null;
-var G__49375 = (0);
-var G__49376 = (0);
-seq__49218_49352 = G__49373;
-chunk__49219_49353 = G__49374;
-count__49220_49354 = G__49375;
-i__49221_49355 = G__49376;
+var G__59267 = cljs.core.next(seq__59062_59257__$1);
+var G__59268 = null;
+var G__59269 = (0);
+var G__59270 = (0);
+seq__59062_59245 = G__59267;
+chunk__59063_59246 = G__59268;
+count__59064_59247 = G__59269;
+i__59065_59248 = G__59270;
 continue;
 }
 } else {
@@ -1376,8 +974,8 @@ datascript.core.last_tempid = cljs.core.atom.cljs$core$IFn$_invoke$arity$1((-100
  * Exists for Datomic API compatibility. Prefer using negative integers directly if possible.
  */
 datascript.core.tempid = (function datascript$core$tempid(var_args){
-var G__49237 = arguments.length;
-switch (G__49237) {
+var G__59088 = arguments.length;
+switch (G__59088) {
 case 1:
 return datascript.core.tempid.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -1387,7 +985,7 @@ return datascript.core.tempid.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(ar
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -1424,7 +1022,7 @@ return cljs.core.get.cljs$core$IFn$_invoke$arity$2(tempids,tempid);
  * Exists for Datomic API compatibility. Prefer using `@conn` directly if possible.
  */
 datascript.core.db = (function datascript$core$db(conn){
-if(datascript.core.conn_QMARK_(conn)){
+if(cljs.core.truth_((datascript.core.conn_QMARK_.cljs$core$IFn$_invoke$arity$1 ? datascript.core.conn_QMARK_.cljs$core$IFn$_invoke$arity$1(conn) : datascript.core.conn_QMARK_.call(null,conn)))){
 } else {
 throw (new Error("Assert failed: (conn? conn)"));
 }
@@ -1440,62 +1038,62 @@ return cljs.core.deref(conn);
  * @implements {cljs.core.IDeref}
  * @implements {cljs.core.IWithMeta}
 */
-datascript.core.t_datascript$core49243 = (function (conn,tx_data,tx_meta,res,meta49244){
+datascript.core.t_datascript$core59115 = (function (conn,tx_data,tx_meta,res,meta59116){
 this.conn = conn;
 this.tx_data = tx_data;
 this.tx_meta = tx_meta;
 this.res = res;
-this.meta49244 = meta49244;
+this.meta59116 = meta59116;
 this.cljs$lang$protocol_mask$partition0$ = 491520;
 this.cljs$lang$protocol_mask$partition1$ = 1;
 });
-(datascript.core.t_datascript$core49243.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_49245,meta49244__$1){
+(datascript.core.t_datascript$core59115.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_59117,meta59116__$1){
 var self__ = this;
-var _49245__$1 = this;
-return (new datascript.core.t_datascript$core49243(self__.conn,self__.tx_data,self__.tx_meta,self__.res,meta49244__$1));
+var _59117__$1 = this;
+return (new datascript.core.t_datascript$core59115(self__.conn,self__.tx_data,self__.tx_meta,self__.res,meta59116__$1));
 }));
 
-(datascript.core.t_datascript$core49243.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_49245){
+(datascript.core.t_datascript$core59115.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_59117){
 var self__ = this;
-var _49245__$1 = this;
-return self__.meta49244;
+var _59117__$1 = this;
+return self__.meta59116;
 }));
 
-(datascript.core.t_datascript$core49243.prototype.cljs$core$IDeref$_deref$arity$1 = (function (_){
+(datascript.core.t_datascript$core59115.prototype.cljs$core$IDeref$_deref$arity$1 = (function (_){
 var self__ = this;
 var ___$1 = this;
 return self__.res;
 }));
 
-(datascript.core.t_datascript$core49243.prototype.cljs$core$IDerefWithTimeout$_deref_with_timeout$arity$3 = (function (_,___$1,___$2){
+(datascript.core.t_datascript$core59115.prototype.cljs$core$IDerefWithTimeout$_deref_with_timeout$arity$3 = (function (_,___$1,___$2){
 var self__ = this;
 var ___$3 = this;
 return self__.res;
 }));
 
-(datascript.core.t_datascript$core49243.prototype.cljs$core$IPending$_realized_QMARK_$arity$1 = (function (_){
+(datascript.core.t_datascript$core59115.prototype.cljs$core$IPending$_realized_QMARK_$arity$1 = (function (_){
 var self__ = this;
 var ___$1 = this;
 return true;
 }));
 
-(datascript.core.t_datascript$core49243.getBasis = (function (){
-return new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"conn","conn",1918841190,null),new cljs.core.Symbol(null,"tx-data","tx-data",-1720276008,null),new cljs.core.Symbol(null,"tx-meta","tx-meta",-1495152575,null),new cljs.core.Symbol(null,"res","res",245523648,null),new cljs.core.Symbol(null,"meta49244","meta49244",100333787,null)], null);
+(datascript.core.t_datascript$core59115.getBasis = (function (){
+return new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"conn","conn",1918841190,null),new cljs.core.Symbol(null,"tx-data","tx-data",-1720276008,null),new cljs.core.Symbol(null,"tx-meta","tx-meta",-1495152575,null),new cljs.core.Symbol(null,"res","res",245523648,null),new cljs.core.Symbol(null,"meta59116","meta59116",234971935,null)], null);
 }));
 
-(datascript.core.t_datascript$core49243.cljs$lang$type = true);
+(datascript.core.t_datascript$core59115.cljs$lang$type = true);
 
-(datascript.core.t_datascript$core49243.cljs$lang$ctorStr = "datascript.core/t_datascript$core49243");
+(datascript.core.t_datascript$core59115.cljs$lang$ctorStr = "datascript.core/t_datascript$core59115");
 
-(datascript.core.t_datascript$core49243.cljs$lang$ctorPrWriter = (function (this__5310__auto__,writer__5311__auto__,opt__5312__auto__){
-return cljs.core._write(writer__5311__auto__,"datascript.core/t_datascript$core49243");
+(datascript.core.t_datascript$core59115.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
+return cljs.core._write(writer__5456__auto__,"datascript.core/t_datascript$core59115");
 }));
 
 /**
- * Positional factory function for datascript.core/t_datascript$core49243.
+ * Positional factory function for datascript.core/t_datascript$core59115.
  */
-datascript.core.__GT_t_datascript$core49243 = (function datascript$core$__GT_t_datascript$core49243(conn,tx_data,tx_meta,res,meta49244){
-return (new datascript.core.t_datascript$core49243(conn,tx_data,tx_meta,res,meta49244));
+datascript.core.__GT_t_datascript$core59115 = (function datascript$core$__GT_t_datascript$core59115(conn,tx_data,tx_meta,res,meta59116){
+return (new datascript.core.t_datascript$core59115(conn,tx_data,tx_meta,res,meta59116));
 });
 
 
@@ -1505,8 +1103,8 @@ return (new datascript.core.t_datascript$core49243(conn,tx_data,tx_meta,res,meta
  * Exists for Datomic API compatibility. Prefer using [[transact!]] if possible.
  */
 datascript.core.transact = (function datascript$core$transact(var_args){
-var G__49242 = arguments.length;
-switch (G__49242) {
+var G__59102 = arguments.length;
+switch (G__59102) {
 case 2:
 return datascript.core.transact.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -1516,7 +1114,7 @@ return datascript.core.transact.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -1526,13 +1124,13 @@ return datascript.core.transact.cljs$core$IFn$_invoke$arity$3(conn,tx_data,null)
 }));
 
 (datascript.core.transact.cljs$core$IFn$_invoke$arity$3 = (function (conn,tx_data,tx_meta){
-if(datascript.core.conn_QMARK_(conn)){
+if(cljs.core.truth_((datascript.core.conn_QMARK_.cljs$core$IFn$_invoke$arity$1 ? datascript.core.conn_QMARK_.cljs$core$IFn$_invoke$arity$1(conn) : datascript.core.conn_QMARK_.call(null,conn)))){
 } else {
 throw (new Error("Assert failed: (conn? conn)"));
 }
 
-var res = datascript.core.transact_BANG_.cljs$core$IFn$_invoke$arity$3(conn,tx_data,tx_meta);
-return (new datascript.core.t_datascript$core49243(conn,tx_data,tx_meta,res,cljs.core.PersistentArrayMap.EMPTY));
+var res = (datascript.core.transact_BANG_.cljs$core$IFn$_invoke$arity$3 ? datascript.core.transact_BANG_.cljs$core$IFn$_invoke$arity$3(conn,tx_data,tx_meta) : datascript.core.transact_BANG_.call(null,conn,tx_data,tx_meta));
+return (new datascript.core.t_datascript$core59115(conn,tx_data,tx_meta,res,cljs.core.PersistentArrayMap.EMPTY));
 }));
 
 (datascript.core.transact.cljs$lang$maxFixedArity = 3);
@@ -1546,33 +1144,33 @@ return (new datascript.core.t_datascript$core49243(conn,tx_data,tx_meta,res,cljs
  * @implements {cljs.core.IDeref}
  * @implements {cljs.core.IWithMeta}
 */
-datascript.core.t_datascript$core49246 = (function (f,res,realized,meta49247){
+datascript.core.t_datascript$core59132 = (function (f,res,realized,meta59133){
 this.f = f;
 this.res = res;
 this.realized = realized;
-this.meta49247 = meta49247;
+this.meta59133 = meta59133;
 this.cljs$lang$protocol_mask$partition0$ = 491520;
 this.cljs$lang$protocol_mask$partition1$ = 1;
 });
-(datascript.core.t_datascript$core49246.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_49248,meta49247__$1){
+(datascript.core.t_datascript$core59132.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_59134,meta59133__$1){
 var self__ = this;
-var _49248__$1 = this;
-return (new datascript.core.t_datascript$core49246(self__.f,self__.res,self__.realized,meta49247__$1));
+var _59134__$1 = this;
+return (new datascript.core.t_datascript$core59132(self__.f,self__.res,self__.realized,meta59133__$1));
 }));
 
-(datascript.core.t_datascript$core49246.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_49248){
+(datascript.core.t_datascript$core59132.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_59134){
 var self__ = this;
-var _49248__$1 = this;
-return self__.meta49247;
+var _59134__$1 = this;
+return self__.meta59133;
 }));
 
-(datascript.core.t_datascript$core49246.prototype.cljs$core$IDeref$_deref$arity$1 = (function (_){
+(datascript.core.t_datascript$core59132.prototype.cljs$core$IDeref$_deref$arity$1 = (function (_){
 var self__ = this;
 var ___$1 = this;
 return cljs.core.deref(self__.res);
 }));
 
-(datascript.core.t_datascript$core49246.prototype.cljs$core$IDerefWithTimeout$_deref_with_timeout$arity$3 = (function (_,___$1,timeout_val){
+(datascript.core.t_datascript$core59132.prototype.cljs$core$IDerefWithTimeout$_deref_with_timeout$arity$3 = (function (_,___$1,timeout_val){
 var self__ = this;
 var ___$2 = this;
 if(cljs.core.truth_(cljs.core.deref(self__.realized))){
@@ -1582,29 +1180,29 @@ return timeout_val;
 }
 }));
 
-(datascript.core.t_datascript$core49246.prototype.cljs$core$IPending$_realized_QMARK_$arity$1 = (function (_){
+(datascript.core.t_datascript$core59132.prototype.cljs$core$IPending$_realized_QMARK_$arity$1 = (function (_){
 var self__ = this;
 var ___$1 = this;
 return cljs.core.deref(self__.realized);
 }));
 
-(datascript.core.t_datascript$core49246.getBasis = (function (){
-return new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"f","f",43394975,null),new cljs.core.Symbol(null,"res","res",245523648,null),new cljs.core.Symbol(null,"realized","realized",1487343404,null),new cljs.core.Symbol(null,"meta49247","meta49247",1875939812,null)], null);
+(datascript.core.t_datascript$core59132.getBasis = (function (){
+return new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"f","f",43394975,null),new cljs.core.Symbol(null,"res","res",245523648,null),new cljs.core.Symbol(null,"realized","realized",1487343404,null),new cljs.core.Symbol(null,"meta59133","meta59133",428676793,null)], null);
 }));
 
-(datascript.core.t_datascript$core49246.cljs$lang$type = true);
+(datascript.core.t_datascript$core59132.cljs$lang$type = true);
 
-(datascript.core.t_datascript$core49246.cljs$lang$ctorStr = "datascript.core/t_datascript$core49246");
+(datascript.core.t_datascript$core59132.cljs$lang$ctorStr = "datascript.core/t_datascript$core59132");
 
-(datascript.core.t_datascript$core49246.cljs$lang$ctorPrWriter = (function (this__5310__auto__,writer__5311__auto__,opt__5312__auto__){
-return cljs.core._write(writer__5311__auto__,"datascript.core/t_datascript$core49246");
+(datascript.core.t_datascript$core59132.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
+return cljs.core._write(writer__5456__auto__,"datascript.core/t_datascript$core59132");
 }));
 
 /**
- * Positional factory function for datascript.core/t_datascript$core49246.
+ * Positional factory function for datascript.core/t_datascript$core59132.
  */
-datascript.core.__GT_t_datascript$core49246 = (function datascript$core$__GT_t_datascript$core49246(f,res,realized,meta49247){
-return (new datascript.core.t_datascript$core49246(f,res,realized,meta49247));
+datascript.core.__GT_t_datascript$core59132 = (function datascript$core$__GT_t_datascript$core59132(f,res,realized,meta59133){
+return (new datascript.core.t_datascript$core59132(f,res,realized,meta59133));
 });
 
 
@@ -1617,7 +1215,7 @@ cljs.core.reset_BANG_(res,(f.cljs$core$IFn$_invoke$arity$0 ? f.cljs$core$IFn$_in
 return cljs.core.reset_BANG_(realized,true);
 }),(0));
 
-return (new datascript.core.t_datascript$core49246(f,res,realized,cljs.core.PersistentArrayMap.EMPTY));
+return (new datascript.core.t_datascript$core59132(f,res,realized,cljs.core.PersistentArrayMap.EMPTY));
 });
 /**
  * In CLJ, calls [[transact!]] on a future thread pool, returning immediately.
@@ -1625,8 +1223,8 @@ return (new datascript.core.t_datascript$core49246(f,res,realized,cljs.core.Pers
  * In CLJS, just calls [[transact!]] and returns a realized future.
  */
 datascript.core.transact_async = (function datascript$core$transact_async(var_args){
-var G__49250 = arguments.length;
-switch (G__49250) {
+var G__59145 = arguments.length;
+switch (G__59145) {
 case 2:
 return datascript.core.transact_async.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -1636,7 +1234,7 @@ return datascript.core.transact_async.cljs$core$IFn$_invoke$arity$3((arguments[(
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -1646,13 +1244,13 @@ return datascript.core.transact_async.cljs$core$IFn$_invoke$arity$3(conn,tx_data
 }));
 
 (datascript.core.transact_async.cljs$core$IFn$_invoke$arity$3 = (function (conn,tx_data,tx_meta){
-if(datascript.core.conn_QMARK_(conn)){
+if(cljs.core.truth_((datascript.core.conn_QMARK_.cljs$core$IFn$_invoke$arity$1 ? datascript.core.conn_QMARK_.cljs$core$IFn$_invoke$arity$1(conn) : datascript.core.conn_QMARK_.call(null,conn)))){
 } else {
 throw (new Error("Assert failed: (conn? conn)"));
 }
 
 return datascript.core.future_call((function (){
-return datascript.core.transact_BANG_.cljs$core$IFn$_invoke$arity$3(conn,tx_data,tx_meta);
+return (datascript.core.transact_BANG_.cljs$core$IFn$_invoke$arity$3 ? datascript.core.transact_BANG_.cljs$core$IFn$_invoke$arity$3(conn,tx_data,tx_meta) : datascript.core.transact_BANG_.call(null,conn,tx_data,tx_meta));
 }));
 }));
 

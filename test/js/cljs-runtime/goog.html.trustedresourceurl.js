@@ -1,3 +1,11 @@
+import "./cljs_env.js";
+import "./goog.asserts.asserts.js";
+import "./goog.fs.blob.js";
+import "./goog.fs.url.js";
+import "./goog.html.safescript.js";
+import "./goog.html.trustedtypes.js";
+import "./goog.string.const.js";
+import "./goog.string.typedstring.js";
 goog.provide("goog.html.TrustedResourceUrl");
 goog.require("goog.asserts");
 goog.require("goog.fs.blob");

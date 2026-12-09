@@ -1,3 +1,6 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./reitit.frontend.history.js";
 goog.provide('reitit.frontend.easy');
 if((typeof reitit !== 'undefined') && (typeof reitit.frontend !== 'undefined') && (typeof reitit.frontend.easy !== 'undefined') && (typeof reitit.frontend.easy.history !== 'undefined')){
 } else {
@@ -40,13 +43,14 @@ return (on_navigate.cljs$core$IFn$_invoke$arity$2 ? on_navigate.cljs$core$IFn$_i
  *   The URL is formatted using Reitit frontend history handler, so using it with
  *   anchor element href will correctly trigger route change event.
  * 
- *   Note: currently collections in query-parameters are encoded as field-value
- *   pairs separated by &, i.e. "?a=1&a=2", if you want to encode them
- *   differently, convert the collections to strings first.
+ *   By default currently collections in query parameters are encoded as field-value
+ *   pairs separated by &, i.e. "?a=1&a=2". To encode them differently, you can
+ *   either use Malli coercion to encode values, or just turn the values to strings
+ *   before calling the function.
  */
 reitit.frontend.easy.href = (function reitit$frontend$easy$href(var_args){
-var G__28688 = arguments.length;
-switch (G__28688) {
+var G__29798 = arguments.length;
+switch (G__29798) {
 case 1:
 return reitit.frontend.easy.href.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -64,7 +68,7 @@ return reitit.frontend.easy.href.cljs$core$IFn$_invoke$arity$4((arguments[(0)]),
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -94,16 +98,17 @@ return reitit.frontend.history.href.cljs$core$IFn$_invoke$arity$5(cljs.core.dere
  * 
  *   Will also trigger on-navigate callback on Reitit frontend History handler.
  * 
- *   Note: currently collections in query parameters are encoded as field-value
- *   pairs separated by &, i.e. "?a=1&a=2", if you want to encode them
- *   differently, convert the collections to strings first.
+ *   By default currently collections in query parameters are encoded as field-value
+ *   pairs separated by &, i.e. "?a=1&a=2". To encode them differently, you can
+ *   either use Malli coercion to encode values, or just turn the values to strings
+ *   before calling the function.
  * 
  *   See also:
  *   https://developer.mozilla.org/en-US/docs/Web/API/History/pushState
  */
 reitit.frontend.easy.push_state = (function reitit$frontend$easy$push_state(var_args){
-var G__28729 = arguments.length;
-switch (G__28729) {
+var G__29800 = arguments.length;
+switch (G__29800) {
 case 1:
 return reitit.frontend.easy.push_state.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -121,7 +126,7 @@ return reitit.frontend.easy.push_state.cljs$core$IFn$_invoke$arity$4((arguments[
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -151,16 +156,17 @@ return reitit.frontend.history.push_state.cljs$core$IFn$_invoke$arity$5(cljs.cor
  * 
  *   Will also trigger on-navigate callback on Reitit frontend History handler.
  * 
- *   Note: currently collections in query-parameters are encoded as field-value
- *   pairs separated by &, i.e. "?a=1&a=2", if you want to encode them
- *   differently, convert the collections to strings first.
+ *   By default currently collections in query parameters are encoded as field-value
+ *   pairs separated by &, i.e. "?a=1&a=2". To encode them differently, you can
+ *   either use Malli coercion to encode values, or just turn the values to strings
+ *   before calling the function.
  * 
  *   See also:
  *   https://developer.mozilla.org/en-US/docs/Web/API/History/replaceState
  */
 reitit.frontend.easy.replace_state = (function reitit$frontend$easy$replace_state(var_args){
-var G__28732 = arguments.length;
-switch (G__28732) {
+var G__29803 = arguments.length;
+switch (G__29803) {
 case 1:
 return reitit.frontend.easy.replace_state.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -178,7 +184,7 @@ return reitit.frontend.easy.replace_state.cljs$core$IFn$_invoke$arity$4((argumen
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -209,17 +215,18 @@ return reitit.frontend.history.replace_state.cljs$core$IFn$_invoke$arity$5(cljs.
  * 
  *   Will also trigger on-navigate callback on Reitit frontend History handler.
  * 
- *   Note: currently collections in query-parameters are encoded as field-value
- *   pairs separated by &, i.e. "?a=1&a=2", if you want to encode them
- *   differently, convert the collections to strings first.
+ *   By default currently collections in query parameters are encoded as field-value
+ *   pairs separated by &, i.e. "?a=1&a=2". To encode them differently, you can
+ *   either use Malli coercion to encode values, or just turn the values to strings
+ *   before calling the function.
  * 
  *   See also:
  *   https://developer.mozilla.org/en-US/docs/Web/API/History/pushState
  *   https://developer.mozilla.org/en-US/docs/Web/API/History/replaceState
  */
 reitit.frontend.easy.navigate = (function reitit$frontend$easy$navigate(var_args){
-var G__28739 = arguments.length;
-switch (G__28739) {
+var G__29805 = arguments.length;
+switch (G__29805) {
 case 1:
 return reitit.frontend.easy.navigate.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -229,7 +236,7 @@ return reitit.frontend.easy.navigate.cljs$core$IFn$_invoke$arity$2((arguments[(0
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -238,14 +245,14 @@ throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(
 return reitit.frontend.history.navigate.cljs$core$IFn$_invoke$arity$2(cljs.core.deref(reitit.frontend.easy.history),name);
 }));
 
-(reitit.frontend.easy.navigate.cljs$core$IFn$_invoke$arity$2 = (function (name,p__28741){
-var map__28742 = p__28741;
-var map__28742__$1 = cljs.core.__destructure_map(map__28742);
-var opts = map__28742__$1;
-var path_params = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__28742__$1,new cljs.core.Keyword(null,"path-params","path-params",-48130597));
-var query_params = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__28742__$1,new cljs.core.Keyword(null,"query-params","query-params",900640534));
-var replace = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__28742__$1,new cljs.core.Keyword(null,"replace","replace",-786587770));
-var fragment = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__28742__$1,new cljs.core.Keyword(null,"fragment","fragment",826775688));
+(reitit.frontend.easy.navigate.cljs$core$IFn$_invoke$arity$2 = (function (name,p__29806){
+var map__29809 = p__29806;
+var map__29809__$1 = cljs.core.__destructure_map(map__29809);
+var opts = map__29809__$1;
+var path_params = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29809__$1,new cljs.core.Keyword(null,"path-params","path-params",-48130597));
+var query_params = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29809__$1,new cljs.core.Keyword(null,"query-params","query-params",900640534));
+var replace = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29809__$1,new cljs.core.Keyword(null,"replace","replace",-786587770));
+var fragment = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29809__$1,new cljs.core.Keyword(null,"fragment","fragment",826775688));
 return reitit.frontend.history.navigate.cljs$core$IFn$_invoke$arity$3(cljs.core.deref(reitit.frontend.easy.history),name,opts);
 }));
 
@@ -257,12 +264,15 @@ return reitit.frontend.history.navigate.cljs$core$IFn$_invoke$arity$3(cljs.core.
  *   New query params can be given as a map, or a function taking
  *   the old params and returning the new modified params.
  * 
- *   Note: The query parameter values aren't coereced, so the
- *   update fn will see string values for all query params.
+ *   The current path is matched against the routing tree, and the match data
+ *   (schema, coercion) is used to encode the query parameters.
+ *   If the current path doesn't match any route, the query parameters
+ *   are parsed from the path without coercion and new values
+ *   are also stored without coercion encoding.
  */
 reitit.frontend.easy.set_query = (function reitit$frontend$easy$set_query(var_args){
-var G__28745 = arguments.length;
-switch (G__28745) {
+var G__29811 = arguments.length;
+switch (G__29811) {
 case 1:
 return reitit.frontend.easy.set_query.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -272,7 +282,7 @@ return reitit.frontend.easy.set_query.cljs$core$IFn$_invoke$arity$2((arguments[(
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -281,11 +291,11 @@ throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(
 return reitit.frontend.history.set_query.cljs$core$IFn$_invoke$arity$2(cljs.core.deref(reitit.frontend.easy.history),new_query_or_update_fn);
 }));
 
-(reitit.frontend.easy.set_query.cljs$core$IFn$_invoke$arity$2 = (function (new_query_or_update_fn,p__28746){
-var map__28747 = p__28746;
-var map__28747__$1 = cljs.core.__destructure_map(map__28747);
-var opts = map__28747__$1;
-var replace = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__28747__$1,new cljs.core.Keyword(null,"replace","replace",-786587770));
+(reitit.frontend.easy.set_query.cljs$core$IFn$_invoke$arity$2 = (function (new_query_or_update_fn,p__29812){
+var map__29813 = p__29812;
+var map__29813__$1 = cljs.core.__destructure_map(map__29813);
+var opts = map__29813__$1;
+var replace = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29813__$1,new cljs.core.Keyword(null,"replace","replace",-786587770));
 return reitit.frontend.history.set_query.cljs$core$IFn$_invoke$arity$3(cljs.core.deref(reitit.frontend.easy.history),new_query_or_update_fn,opts);
 }));
 

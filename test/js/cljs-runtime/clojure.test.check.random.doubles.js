@@ -1,3 +1,6 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./clojure.test.check.random.longs.js";
 goog.provide('clojure.test.check.random.doubles');
 clojure.test.check.random.doubles.double_unit = (function (){var i = (53);
 var x = (1);
@@ -5,10 +8,10 @@ while(true){
 if((i === (0))){
 return x;
 } else {
-var G__57761 = (i - (1));
-var G__57762 = (x / (2));
-i = G__57761;
-x = G__57762;
+var G__63521 = (i - (1));
+var G__63522 = (x / (2));
+i = G__63521;
+x = G__63522;
 continue;
 }
 break;

@@ -20,18 +20,22 @@ var module$shadow_js_shim_module$react_dom=$CLJS.module$shadow_js_shim_module$re
 var meta_merge=$CLJS.meta_merge || ($CLJS.meta_merge = {});
 var goog=$CLJS.goog || ($CLJS.goog = {});
 var reagent=$CLJS.reagent || ($CLJS.reagent = {});
-var module$shadow_js_shim_module$$js_joda$core=$CLJS.module$shadow_js_shim_module$$js_joda$core || ($CLJS.module$shadow_js_shim_module$$js_joda$core = {});
 var camel_snake_kebab=$CLJS.camel_snake_kebab || ($CLJS.camel_snake_kebab = {});
 var module$shadow_js_shim_module$js_yaml=$CLJS.module$shadow_js_shim_module$js_yaml || ($CLJS.module$shadow_js_shim_module$js_yaml = {});
+var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution = {});
+var module$shadow_js_shim_module$lz_string=$CLJS.module$shadow_js_shim_module$lz_string || ($CLJS.module$shadow_js_shim_module$lz_string = {});
 var portal=$CLJS.portal || ($CLJS.portal = {});
 var edamame=$CLJS.edamame || ($CLJS.edamame = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution = {});
 var datascript=$CLJS.datascript || ($CLJS.datascript = {});
+var module$shadow_js_shim_module$$bokuweb$zstd_wasm=$CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm || ($CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm = {});
 var malli=$CLJS.malli || ($CLJS.malli = {});
+var module$shadow_js_shim_module$$duckdb$duckdb_wasm=$CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm || ($CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm = {});
 var me=$CLJS.me || ($CLJS.me = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api = {});
+var extend_clj=$CLJS.extend_clj || ($CLJS.extend_clj = {});
 var com=$CLJS.com || ($CLJS.com = {});
 
 $CLJS.SHADOW_ENV.setLoaded("cljs.reader.js");
@@ -50,8 +54,8 @@ return cljs.core.subs.cljs$core$IFn$_invoke$arity$3(s,(0),width);
 var b = (new goog.string.StringBuffer(s));
 while(true){
 if((b.getLength() < width)){
-var G__36008 = b.append("0");
-b = G__36008;
+var G__36655 = b.append("0");
+b = G__36655;
 continue;
 } else {
 return b.toString();
@@ -89,82 +93,82 @@ return null;
 cljs.reader.check = (function cljs$reader$check(low,n,high,msg){
 if((((low <= n)) && ((n <= high)))){
 } else {
-throw (new Error([cljs.core.str.cljs$core$IFn$_invoke$arity$1(msg)," Failed:  ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(low),"<=",cljs.core.str.cljs$core$IFn$_invoke$arity$1(n),"<=",cljs.core.str.cljs$core$IFn$_invoke$arity$1(high)].join('')));
+throw (new Error((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(msg)+" Failed:  "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(low)+"<="+cljs.core.str.cljs$core$IFn$_invoke$arity$1(n)+"<="+cljs.core.str.cljs$core$IFn$_invoke$arity$1(high))));
 }
 
 return n;
 });
 cljs.reader.parse_and_validate_timestamp = (function cljs$reader$parse_and_validate_timestamp(s){
-var vec__35950 = cljs.core.re_matches(cljs.reader.timestamp_regex,s);
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35950,(0),null);
-var years = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35950,(1),null);
-var months = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35950,(2),null);
-var days = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35950,(3),null);
-var hours = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35950,(4),null);
-var minutes = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35950,(5),null);
-var seconds = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35950,(6),null);
-var fraction = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35950,(7),null);
-var offset_sign = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35950,(8),null);
-var offset_hours = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35950,(9),null);
-var offset_minutes = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35950,(10),null);
-var v = vec__35950;
+var vec__36605 = cljs.core.re_matches(cljs.reader.timestamp_regex,s);
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__36605,(0),null);
+var years = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__36605,(1),null);
+var months = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__36605,(2),null);
+var days = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__36605,(3),null);
+var hours = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__36605,(4),null);
+var minutes = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__36605,(5),null);
+var seconds = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__36605,(6),null);
+var fraction = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__36605,(7),null);
+var offset_sign = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__36605,(8),null);
+var offset_hours = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__36605,(9),null);
+var offset_minutes = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__36605,(10),null);
+var v = vec__36605;
 if(cljs.core.not(v)){
-throw (new Error(["Unrecognized date/time syntax: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(s)].join('')));
+throw (new Error((""+"Unrecognized date/time syntax: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(s))));
 } else {
 var years__$1 = cljs.reader.parse_int(years);
-var months__$1 = (function (){var or__5025__auto__ = cljs.reader.parse_int(months);
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var months__$1 = (function (){var or__5162__auto__ = cljs.reader.parse_int(months);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return (1);
 }
 })();
-var days__$1 = (function (){var or__5025__auto__ = cljs.reader.parse_int(days);
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var days__$1 = (function (){var or__5162__auto__ = cljs.reader.parse_int(days);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return (1);
 }
 })();
-var hours__$1 = (function (){var or__5025__auto__ = cljs.reader.parse_int(hours);
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var hours__$1 = (function (){var or__5162__auto__ = cljs.reader.parse_int(hours);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return (0);
 }
 })();
-var minutes__$1 = (function (){var or__5025__auto__ = cljs.reader.parse_int(minutes);
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var minutes__$1 = (function (){var or__5162__auto__ = cljs.reader.parse_int(minutes);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return (0);
 }
 })();
-var seconds__$1 = (function (){var or__5025__auto__ = cljs.reader.parse_int(seconds);
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var seconds__$1 = (function (){var or__5162__auto__ = cljs.reader.parse_int(seconds);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return (0);
 }
 })();
-var fraction__$1 = (function (){var or__5025__auto__ = cljs.reader.parse_int(cljs.reader.zero_fill_right_and_truncate(fraction,(3)));
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var fraction__$1 = (function (){var or__5162__auto__ = cljs.reader.parse_int(cljs.reader.zero_fill_right_and_truncate(fraction,(3)));
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return (0);
 }
 })();
 var offset_sign__$1 = ((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(offset_sign,"-"))?(-1):(1));
-var offset_hours__$1 = (function (){var or__5025__auto__ = cljs.reader.parse_int(offset_hours);
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var offset_hours__$1 = (function (){var or__5162__auto__ = cljs.reader.parse_int(offset_hours);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return (0);
 }
 })();
-var offset_minutes__$1 = (function (){var or__5025__auto__ = cljs.reader.parse_int(offset_minutes);
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var offset_minutes__$1 = (function (){var or__5162__auto__ = cljs.reader.parse_int(offset_minutes);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return (0);
 }
@@ -176,18 +180,18 @@ return new cljs.core.PersistentVector(null, 8, 5, cljs.core.PersistentVector.EMP
 cljs.reader.parse_timestamp = (function cljs$reader$parse_timestamp(ts){
 var temp__5823__auto__ = cljs.reader.parse_and_validate_timestamp(ts);
 if(cljs.core.truth_(temp__5823__auto__)){
-var vec__35953 = temp__5823__auto__;
-var years = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35953,(0),null);
-var months = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35953,(1),null);
-var days = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35953,(2),null);
-var hours = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35953,(3),null);
-var minutes = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35953,(4),null);
-var seconds = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35953,(5),null);
-var ms = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35953,(6),null);
-var offset = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35953,(7),null);
+var vec__36618 = temp__5823__auto__;
+var years = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__36618,(0),null);
+var months = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__36618,(1),null);
+var days = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__36618,(2),null);
+var hours = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__36618,(3),null);
+var minutes = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__36618,(4),null);
+var seconds = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__36618,(5),null);
+var ms = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__36618,(6),null);
+var offset = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__36618,(7),null);
 return (new Date((Date.UTC(years,(months - (1)),days,hours,minutes,seconds,ms) - ((offset * (60)) * (1000)))));
 } else {
-throw (new Error(["Unrecognized date/time syntax: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(ts)].join('')));
+throw (new Error((""+"Unrecognized date/time syntax: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(ts))));
 }
 });
 cljs.reader.read_date = (function cljs$reader$read_date(s){
@@ -207,53 +211,53 @@ throw (new Error("Queue literal expects a vector for its elements."));
 cljs.reader.read_js = (function cljs$reader$read_js(form){
 if(cljs.core.vector_QMARK_(form)){
 var arr = [];
-var seq__35965_36013 = cljs.core.seq(form);
-var chunk__35966_36014 = null;
-var count__35967_36015 = (0);
-var i__35968_36016 = (0);
+var seq__36623_36662 = cljs.core.seq(form);
+var chunk__36624_36663 = null;
+var count__36625_36664 = (0);
+var i__36626_36665 = (0);
 while(true){
-if((i__35968_36016 < count__35967_36015)){
-var x_36018 = chunk__35966_36014.cljs$core$IIndexed$_nth$arity$2(null,i__35968_36016);
-arr.push(x_36018);
+if((i__36626_36665 < count__36625_36664)){
+var x_36666 = chunk__36624_36663.cljs$core$IIndexed$_nth$arity$2(null,i__36626_36665);
+arr.push(x_36666);
 
 
-var G__36019 = seq__35965_36013;
-var G__36020 = chunk__35966_36014;
-var G__36021 = count__35967_36015;
-var G__36022 = (i__35968_36016 + (1));
-seq__35965_36013 = G__36019;
-chunk__35966_36014 = G__36020;
-count__35967_36015 = G__36021;
-i__35968_36016 = G__36022;
+var G__36667 = seq__36623_36662;
+var G__36668 = chunk__36624_36663;
+var G__36669 = count__36625_36664;
+var G__36670 = (i__36626_36665 + (1));
+seq__36623_36662 = G__36667;
+chunk__36624_36663 = G__36668;
+count__36625_36664 = G__36669;
+i__36626_36665 = G__36670;
 continue;
 } else {
-var temp__5825__auto___36023 = cljs.core.seq(seq__35965_36013);
-if(temp__5825__auto___36023){
-var seq__35965_36024__$1 = temp__5825__auto___36023;
-if(cljs.core.chunked_seq_QMARK_(seq__35965_36024__$1)){
-var c__5548__auto___36025 = cljs.core.chunk_first(seq__35965_36024__$1);
-var G__36026 = cljs.core.chunk_rest(seq__35965_36024__$1);
-var G__36027 = c__5548__auto___36025;
-var G__36028 = cljs.core.count(c__5548__auto___36025);
-var G__36029 = (0);
-seq__35965_36013 = G__36026;
-chunk__35966_36014 = G__36027;
-count__35967_36015 = G__36028;
-i__35968_36016 = G__36029;
+var temp__5825__auto___36671 = cljs.core.seq(seq__36623_36662);
+if(temp__5825__auto___36671){
+var seq__36623_36672__$1 = temp__5825__auto___36671;
+if(cljs.core.chunked_seq_QMARK_(seq__36623_36672__$1)){
+var c__5694__auto___36673 = cljs.core.chunk_first(seq__36623_36672__$1);
+var G__36674 = cljs.core.chunk_rest(seq__36623_36672__$1);
+var G__36675 = c__5694__auto___36673;
+var G__36676 = cljs.core.count(c__5694__auto___36673);
+var G__36677 = (0);
+seq__36623_36662 = G__36674;
+chunk__36624_36663 = G__36675;
+count__36625_36664 = G__36676;
+i__36626_36665 = G__36677;
 continue;
 } else {
-var x_36030 = cljs.core.first(seq__35965_36024__$1);
-arr.push(x_36030);
+var x_36678 = cljs.core.first(seq__36623_36672__$1);
+arr.push(x_36678);
 
 
-var G__36031 = cljs.core.next(seq__35965_36024__$1);
-var G__36032 = null;
-var G__36033 = (0);
-var G__36034 = (0);
-seq__35965_36013 = G__36031;
-chunk__35966_36014 = G__36032;
-count__35967_36015 = G__36033;
-i__35968_36016 = G__36034;
+var G__36679 = cljs.core.next(seq__36623_36672__$1);
+var G__36680 = null;
+var G__36681 = (0);
+var G__36682 = (0);
+seq__36623_36662 = G__36679;
+chunk__36624_36663 = G__36680;
+count__36625_36664 = G__36681;
+i__36626_36665 = G__36682;
 continue;
 }
 } else {
@@ -266,57 +270,57 @@ return arr;
 } else {
 if(cljs.core.map_QMARK_(form)){
 var obj = ({});
-var seq__35971_36035 = cljs.core.seq(form);
-var chunk__35972_36036 = null;
-var count__35973_36037 = (0);
-var i__35974_36038 = (0);
+var seq__36629_36683 = cljs.core.seq(form);
+var chunk__36630_36684 = null;
+var count__36631_36685 = (0);
+var i__36632_36686 = (0);
 while(true){
-if((i__35974_36038 < count__35973_36037)){
-var vec__35981_36039 = chunk__35972_36036.cljs$core$IIndexed$_nth$arity$2(null,i__35974_36038);
-var k_36040 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35981_36039,(0),null);
-var v_36041 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35981_36039,(1),null);
-cljs.reader.goog$module$goog$object.set(obj,cljs.core.name(k_36040),v_36041);
+if((i__36632_36686 < count__36631_36685)){
+var vec__36639_36688 = chunk__36630_36684.cljs$core$IIndexed$_nth$arity$2(null,i__36632_36686);
+var k_36689 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__36639_36688,(0),null);
+var v_36690 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__36639_36688,(1),null);
+cljs.reader.goog$module$goog$object.set(obj,cljs.core.name(k_36689),v_36690);
 
 
-var G__36042 = seq__35971_36035;
-var G__36043 = chunk__35972_36036;
-var G__36044 = count__35973_36037;
-var G__36045 = (i__35974_36038 + (1));
-seq__35971_36035 = G__36042;
-chunk__35972_36036 = G__36043;
-count__35973_36037 = G__36044;
-i__35974_36038 = G__36045;
+var G__36691 = seq__36629_36683;
+var G__36692 = chunk__36630_36684;
+var G__36693 = count__36631_36685;
+var G__36694 = (i__36632_36686 + (1));
+seq__36629_36683 = G__36691;
+chunk__36630_36684 = G__36692;
+count__36631_36685 = G__36693;
+i__36632_36686 = G__36694;
 continue;
 } else {
-var temp__5825__auto___36046 = cljs.core.seq(seq__35971_36035);
-if(temp__5825__auto___36046){
-var seq__35971_36047__$1 = temp__5825__auto___36046;
-if(cljs.core.chunked_seq_QMARK_(seq__35971_36047__$1)){
-var c__5548__auto___36048 = cljs.core.chunk_first(seq__35971_36047__$1);
-var G__36049 = cljs.core.chunk_rest(seq__35971_36047__$1);
-var G__36050 = c__5548__auto___36048;
-var G__36051 = cljs.core.count(c__5548__auto___36048);
-var G__36052 = (0);
-seq__35971_36035 = G__36049;
-chunk__35972_36036 = G__36050;
-count__35973_36037 = G__36051;
-i__35974_36038 = G__36052;
+var temp__5825__auto___36695 = cljs.core.seq(seq__36629_36683);
+if(temp__5825__auto___36695){
+var seq__36629_36696__$1 = temp__5825__auto___36695;
+if(cljs.core.chunked_seq_QMARK_(seq__36629_36696__$1)){
+var c__5694__auto___36697 = cljs.core.chunk_first(seq__36629_36696__$1);
+var G__36699 = cljs.core.chunk_rest(seq__36629_36696__$1);
+var G__36700 = c__5694__auto___36697;
+var G__36701 = cljs.core.count(c__5694__auto___36697);
+var G__36702 = (0);
+seq__36629_36683 = G__36699;
+chunk__36630_36684 = G__36700;
+count__36631_36685 = G__36701;
+i__36632_36686 = G__36702;
 continue;
 } else {
-var vec__35984_36053 = cljs.core.first(seq__35971_36047__$1);
-var k_36054 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35984_36053,(0),null);
-var v_36055 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35984_36053,(1),null);
-cljs.reader.goog$module$goog$object.set(obj,cljs.core.name(k_36054),v_36055);
+var vec__36643_36703 = cljs.core.first(seq__36629_36696__$1);
+var k_36704 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__36643_36703,(0),null);
+var v_36705 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__36643_36703,(1),null);
+cljs.reader.goog$module$goog$object.set(obj,cljs.core.name(k_36704),v_36705);
 
 
-var G__36056 = cljs.core.next(seq__35971_36047__$1);
-var G__36057 = null;
-var G__36058 = (0);
-var G__36059 = (0);
-seq__35971_36035 = G__36056;
-chunk__35972_36036 = G__36057;
-count__35973_36037 = G__36058;
-i__35974_36038 = G__36059;
+var G__36706 = cljs.core.next(seq__36629_36696__$1);
+var G__36707 = null;
+var G__36708 = (0);
+var G__36709 = (0);
+seq__36629_36683 = G__36706;
+chunk__36630_36684 = G__36707;
+count__36631_36685 = G__36708;
+i__36632_36686 = G__36709;
 continue;
 }
 } else {
@@ -327,7 +331,7 @@ break;
 
 return obj;
 } else {
-throw (new Error(["JS literal expects a vector or map containing ","only string or unqualified keyword keys"].join('')));
+throw (new Error((""+"JS literal expects a vector or map containing "+"only string or unqualified keyword keys")));
 
 }
 }
@@ -360,8 +364,8 @@ cljs.reader._STAR_tag_table_STAR_ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1
  *            be called with the tag and the value.
  */
 cljs.reader.read = (function cljs$reader$read(var_args){
-var G__35994 = arguments.length;
-switch (G__35994) {
+var G__36647 = arguments.length;
+switch (G__36647) {
 case 1:
 return cljs.reader.read.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -375,7 +379,7 @@ return cljs.reader.read.cljs$core$IFn$_invoke$arity$4((arguments[(0)]),(argument
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -384,11 +388,11 @@ throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(
 return cljs.tools.reader.edn.read.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"readers","readers",-2118263030),cljs.core.deref(cljs.reader._STAR_tag_table_STAR_),new cljs.core.Keyword(null,"default","default",-1987822328),cljs.core.deref(cljs.reader._STAR_default_data_reader_fn_STAR_),new cljs.core.Keyword(null,"eof","eof",-489063237),null], null),reader);
 }));
 
-(cljs.reader.read.cljs$core$IFn$_invoke$arity$2 = (function (p__35995,reader){
-var map__35996 = p__35995;
-var map__35996__$1 = cljs.core.__destructure_map(map__35996);
-var opts = map__35996__$1;
-var eof = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35996__$1,new cljs.core.Keyword(null,"eof","eof",-489063237));
+(cljs.reader.read.cljs$core$IFn$_invoke$arity$2 = (function (p__36649,reader){
+var map__36650 = p__36649;
+var map__36650__$1 = cljs.core.__destructure_map(map__36650);
+var opts = map__36650__$1;
+var eof = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36650__$1,new cljs.core.Keyword(null,"eof","eof",-489063237));
 return cljs.tools.reader.edn.read.cljs$core$IFn$_invoke$arity$2(cljs.core.update.cljs$core$IFn$_invoke$arity$3(cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([opts,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"default","default",-1987822328),cljs.core.deref(cljs.reader._STAR_default_data_reader_fn_STAR_)], null)], 0)),new cljs.core.Keyword(null,"readers","readers",-2118263030),(function (m){
 return cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([cljs.core.deref(cljs.reader._STAR_tag_table_STAR_),m], 0));
 })),reader);
@@ -412,8 +416,8 @@ return cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.c
  * opts is a map as per cljs.tools.reader.edn/read
  */
 cljs.reader.read_string = (function cljs$reader$read_string(var_args){
-var G__35999 = arguments.length;
-switch (G__35999) {
+var G__36652 = arguments.length;
+switch (G__36652) {
 case 1:
 return cljs.reader.read_string.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -423,7 +427,7 @@ return cljs.reader.read_string.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(a
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });

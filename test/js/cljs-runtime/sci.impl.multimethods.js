@@ -1,32 +1,36 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./sci.ctx_store.js";
+import "./sci.impl.hierarchies.js";
 goog.provide('sci.impl.multimethods');
 /**
  * Throws an exception if the given option map contains keys not listed
  *   as valid, else returns nil.
  */
 sci.impl.multimethods.check_valid_options = (function sci$impl$multimethods$check_valid_options(var_args){
-var args__5755__auto__ = [];
-var len__5749__auto___36328 = arguments.length;
-var i__5750__auto___36329 = (0);
+var args__5903__auto__ = [];
+var len__5897__auto___35069 = arguments.length;
+var i__5898__auto___35070 = (0);
 while(true){
-if((i__5750__auto___36329 < len__5749__auto___36328)){
-args__5755__auto__.push((arguments[i__5750__auto___36329]));
+if((i__5898__auto___35070 < len__5897__auto___35069)){
+args__5903__auto__.push((arguments[i__5898__auto___35070]));
 
-var G__36330 = (i__5750__auto___36329 + (1));
-i__5750__auto___36329 = G__36330;
+var G__35071 = (i__5898__auto___35070 + (1));
+i__5898__auto___35070 = G__35071;
 continue;
 } else {
 }
 break;
 }
 
-var argseq__5756__auto__ = ((((1) < args__5755__auto__.length))?(new cljs.core.IndexedSeq(args__5755__auto__.slice((1)),(0),null)):null);
-return sci.impl.multimethods.check_valid_options.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5756__auto__);
+var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.IndexedSeq(args__5903__auto__.slice((1)),(0),null)):null);
+return sci.impl.multimethods.check_valid_options.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
 (sci.impl.multimethods.check_valid_options.cljs$core$IFn$_invoke$arity$variadic = (function (options,valid_keys){
 if(cljs.core.seq(cljs.core.apply.cljs$core$IFn$_invoke$arity$3(cljs.core.disj,cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.hash_set,cljs.core.keys(options)),valid_keys))){
-var message = cljs.core.apply.cljs$core$IFn$_invoke$arity$4(cljs.core.str,"Only these options are valid: ",cljs.core.first(valid_keys),cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p1__36278_SHARP_){
-return [", ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(p1__36278_SHARP_)].join('');
+var message = cljs.core.apply.cljs$core$IFn$_invoke$arity$4(cljs.core.str,"Only these options are valid: ",cljs.core.first(valid_keys),cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p1__35031_SHARP_){
+return (""+", "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(p1__35031_SHARP_));
 }),cljs.core.rest(valid_keys)));
 throw (new Error(message));
 } else {
@@ -37,11 +41,11 @@ return null;
 (sci.impl.multimethods.check_valid_options.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(sci.impl.multimethods.check_valid_options.cljs$lang$applyTo = (function (seq36279){
-var G__36280 = cljs.core.first(seq36279);
-var seq36279__$1 = cljs.core.next(seq36279);
-var self__5734__auto__ = this;
-return self__5734__auto__.cljs$core$IFn$_invoke$arity$variadic(G__36280,seq36279__$1);
+(sci.impl.multimethods.check_valid_options.cljs$lang$applyTo = (function (seq35032){
+var G__35033 = cljs.core.first(seq35032);
+var seq35032__$1 = cljs.core.next(seq35032);
+var self__5882__auto__ = this;
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__35033,seq35032__$1);
 }));
 
 /**
@@ -69,26 +73,26 @@ return self__5734__auto__.cljs$core$IFn$_invoke$arity$variadic(G__36280,seq36279
  *   or the var special form).
  */
 sci.impl.multimethods.defmulti = (function sci$impl$multimethods$defmulti(var_args){
-var args__5755__auto__ = [];
-var len__5749__auto___36333 = arguments.length;
-var i__5750__auto___36334 = (0);
+var args__5903__auto__ = [];
+var len__5897__auto___35073 = arguments.length;
+var i__5898__auto___35074 = (0);
 while(true){
-if((i__5750__auto___36334 < len__5749__auto___36333)){
-args__5755__auto__.push((arguments[i__5750__auto___36334]));
+if((i__5898__auto___35074 < len__5897__auto___35073)){
+args__5903__auto__.push((arguments[i__5898__auto___35074]));
 
-var G__36335 = (i__5750__auto___36334 + (1));
-i__5750__auto___36334 = G__36335;
+var G__35075 = (i__5898__auto___35074 + (1));
+i__5898__auto___35074 = G__35075;
 continue;
 } else {
 }
 break;
 }
 
-var argseq__5756__auto__ = ((((4) < args__5755__auto__.length))?(new cljs.core.IndexedSeq(args__5755__auto__.slice((4)),(0),null)):null);
-return sci.impl.multimethods.defmulti.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),(arguments[(1)]),(arguments[(2)]),(arguments[(3)]),argseq__5756__auto__);
+var argseq__5904__auto__ = ((((3) < args__5903__auto__.length))?(new cljs.core.IndexedSeq(args__5903__auto__.slice((3)),(0),null)):null);
+return sci.impl.multimethods.defmulti.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),(arguments[(1)]),(arguments[(2)]),argseq__5904__auto__);
 });
 
-(sci.impl.multimethods.defmulti.cljs$core$IFn$_invoke$arity$variadic = (function (_,___$1,ctx,mm_name,options){
+(sci.impl.multimethods.defmulti.cljs$core$IFn$_invoke$arity$variadic = (function (_,___$1,mm_name,options){
 var docstring = ((typeof cljs.core.first(options) === 'string')?cljs.core.first(options):null);
 var options__$1 = ((typeof cljs.core.first(options) === 'string')?cljs.core.next(options):options);
 var m = ((cljs.core.map_QMARK_(cljs.core.first(options__$1)))?cljs.core.first(options__$1):cljs.core.PersistentArrayMap.EMPTY);
@@ -105,26 +109,24 @@ throw (new Error("The syntax for defmulti has changed. Example: (defmulti name d
 
 var options__$4 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.hash_map,options__$3);
 var default$ = cljs.core.get.cljs$core$IFn$_invoke$arity$3(options__$4,new cljs.core.Keyword(null,"default","default",-1987822328),new cljs.core.Keyword(null,"default","default",-1987822328));
-var hierarchy = cljs.core.get.cljs$core$IFn$_invoke$arity$3(options__$4,new cljs.core.Keyword(null,"hierarchy","hierarchy",-1053470341),sci.impl.hierarchies.global_hierarchy(ctx));
+var hierarchy = cljs.core.get.cljs$core$IFn$_invoke$arity$3(options__$4,new cljs.core.Keyword(null,"hierarchy","hierarchy",-1053470341),sci.impl.hierarchies.global_hierarchy());
 sci.impl.multimethods.check_valid_options.cljs$core$IFn$_invoke$arity$variadic(options__$4,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"default","default",-1987822328),new cljs.core.Keyword(null,"hierarchy","hierarchy",-1053470341)], 0));
 
-return cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$variadic((new cljs.core.List(null,new cljs.core.Symbol("cljs.core","defonce","cljs.core/defonce",-1291833100,null),null,(1),null)),(new cljs.core.List(null,cljs.core.with_meta(mm_name__$1,m__$2),null,(1),null)),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([(new cljs.core.List(null,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$variadic((new cljs.core.List(null,new cljs.core.Symbol("cljs.core","let","cljs.core/let",-308701135,null),null,(1),null)),(new cljs.core.List(null,cljs.core.vec(cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$variadic((new cljs.core.List(null,new cljs.core.Symbol(null,"method-table__36286__auto__","method-table__36286__auto__",-1593145201,null),null,(1),null)),(new cljs.core.List(null,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$2((new cljs.core.List(null,new cljs.core.Symbol("cljs.core","atom","cljs.core/atom",1943839529,null),null,(1),null)),(new cljs.core.List(null,cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.array_map,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$0()))),null,(1),null))))),null,(1),null)),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([(new cljs.core.List(null,new cljs.core.Symbol(null,"prefer-table__36287__auto__","prefer-table__36287__auto__",-1338650864,null),null,(1),null)),(new cljs.core.List(null,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$2((new cljs.core.List(null,new cljs.core.Symbol("cljs.core","atom","cljs.core/atom",1943839529,null),null,(1),null)),(new cljs.core.List(null,cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.array_map,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$0()))),null,(1),null))))),null,(1),null)),(new cljs.core.List(null,new cljs.core.Symbol(null,"method-cache__36288__auto__","method-cache__36288__auto__",1709005934,null),null,(1),null)),(new cljs.core.List(null,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$2((new cljs.core.List(null,new cljs.core.Symbol("cljs.core","atom","cljs.core/atom",1943839529,null),null,(1),null)),(new cljs.core.List(null,cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.array_map,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$0()))),null,(1),null))))),null,(1),null)),(new cljs.core.List(null,new cljs.core.Symbol(null,"cached-hierarchy__36289__auto__","cached-hierarchy__36289__auto__",-723688798,null),null,(1),null)),(new cljs.core.List(null,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$2((new cljs.core.List(null,new cljs.core.Symbol("cljs.core","atom","cljs.core/atom",1943839529,null),null,(1),null)),(new cljs.core.List(null,cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.array_map,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$0()))),null,(1),null))))),null,(1),null))], 0))))),null,(1),null)),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([(new cljs.core.List(null,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$variadic((new cljs.core.List(null,new cljs.core.Symbol("cljs.core","multi-fn-impl","cljs.core/multi-fn-impl",1399453884,null),null,(1),null)),(new cljs.core.List(null,cljs.core.symbol.cljs$core$IFn$_invoke$arity$1(cljs.core.name(mm_name__$1)),null,(1),null)),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([(new cljs.core.List(null,dispatch_fn,null,(1),null)),(new cljs.core.List(null,default$,null,(1),null)),(new cljs.core.List(null,hierarchy,null,(1),null)),(new cljs.core.List(null,new cljs.core.Symbol(null,"method-table__36286__auto__","method-table__36286__auto__",-1593145201,null),null,(1),null)),(new cljs.core.List(null,new cljs.core.Symbol(null,"prefer-table__36287__auto__","prefer-table__36287__auto__",-1338650864,null),null,(1),null)),(new cljs.core.List(null,new cljs.core.Symbol(null,"method-cache__36288__auto__","method-cache__36288__auto__",1709005934,null),null,(1),null)),(new cljs.core.List(null,new cljs.core.Symbol(null,"cached-hierarchy__36289__auto__","cached-hierarchy__36289__auto__",-723688798,null),null,(1),null))], 0)))),null,(1),null))], 0)))),null,(1),null))], 0))));
+return cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$variadic((new cljs.core.List(null,new cljs.core.Symbol("cljs.core","defonce","cljs.core/defonce",-1291833100,null),null,(1),null)),(new cljs.core.List(null,cljs.core.with_meta(mm_name__$1,m__$2),null,(1),null)),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([(new cljs.core.List(null,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$variadic((new cljs.core.List(null,new cljs.core.Symbol("cljs.core","let","cljs.core/let",-308701135,null),null,(1),null)),(new cljs.core.List(null,cljs.core.vec(cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$variadic((new cljs.core.List(null,new cljs.core.Symbol(null,"method-table__35036__auto__","method-table__35036__auto__",124454459,null),null,(1),null)),(new cljs.core.List(null,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$2((new cljs.core.List(null,new cljs.core.Symbol("cljs.core","atom","cljs.core/atom",1943839529,null),null,(1),null)),(new cljs.core.List(null,cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.array_map,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$0()))),null,(1),null))))),null,(1),null)),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([(new cljs.core.List(null,new cljs.core.Symbol(null,"prefer-table__35037__auto__","prefer-table__35037__auto__",-457902759,null),null,(1),null)),(new cljs.core.List(null,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$2((new cljs.core.List(null,new cljs.core.Symbol("cljs.core","atom","cljs.core/atom",1943839529,null),null,(1),null)),(new cljs.core.List(null,cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.array_map,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$0()))),null,(1),null))))),null,(1),null)),(new cljs.core.List(null,new cljs.core.Symbol(null,"method-cache__35038__auto__","method-cache__35038__auto__",-44937381,null),null,(1),null)),(new cljs.core.List(null,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$2((new cljs.core.List(null,new cljs.core.Symbol("cljs.core","atom","cljs.core/atom",1943839529,null),null,(1),null)),(new cljs.core.List(null,cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.array_map,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$0()))),null,(1),null))))),null,(1),null)),(new cljs.core.List(null,new cljs.core.Symbol(null,"cached-hierarchy__35039__auto__","cached-hierarchy__35039__auto__",-2136877271,null),null,(1),null)),(new cljs.core.List(null,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$2((new cljs.core.List(null,new cljs.core.Symbol("cljs.core","atom","cljs.core/atom",1943839529,null),null,(1),null)),(new cljs.core.List(null,cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.array_map,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$0()))),null,(1),null))))),null,(1),null))], 0))))),null,(1),null)),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([(new cljs.core.List(null,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$variadic((new cljs.core.List(null,new cljs.core.Symbol("cljs.core","multi-fn-impl","cljs.core/multi-fn-impl",1399453884,null),null,(1),null)),(new cljs.core.List(null,cljs.core.symbol.cljs$core$IFn$_invoke$arity$1(cljs.core.name(mm_name__$1)),null,(1),null)),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([(new cljs.core.List(null,dispatch_fn,null,(1),null)),(new cljs.core.List(null,default$,null,(1),null)),(new cljs.core.List(null,hierarchy,null,(1),null)),(new cljs.core.List(null,new cljs.core.Symbol(null,"method-table__35036__auto__","method-table__35036__auto__",124454459,null),null,(1),null)),(new cljs.core.List(null,new cljs.core.Symbol(null,"prefer-table__35037__auto__","prefer-table__35037__auto__",-457902759,null),null,(1),null)),(new cljs.core.List(null,new cljs.core.Symbol(null,"method-cache__35038__auto__","method-cache__35038__auto__",-44937381,null),null,(1),null)),(new cljs.core.List(null,new cljs.core.Symbol(null,"cached-hierarchy__35039__auto__","cached-hierarchy__35039__auto__",-2136877271,null),null,(1),null))], 0)))),null,(1),null))], 0)))),null,(1),null))], 0))));
 }));
 
-(sci.impl.multimethods.defmulti.cljs$lang$maxFixedArity = (4));
+(sci.impl.multimethods.defmulti.cljs$lang$maxFixedArity = (3));
 
 /** @this {Function} */
-(sci.impl.multimethods.defmulti.cljs$lang$applyTo = (function (seq36290){
-var G__36291 = cljs.core.first(seq36290);
-var seq36290__$1 = cljs.core.next(seq36290);
-var G__36292 = cljs.core.first(seq36290__$1);
-var seq36290__$2 = cljs.core.next(seq36290__$1);
-var G__36293 = cljs.core.first(seq36290__$2);
-var seq36290__$3 = cljs.core.next(seq36290__$2);
-var G__36294 = cljs.core.first(seq36290__$3);
-var seq36290__$4 = cljs.core.next(seq36290__$3);
-var self__5734__auto__ = this;
-return self__5734__auto__.cljs$core$IFn$_invoke$arity$variadic(G__36291,G__36292,G__36293,G__36294,seq36290__$4);
+(sci.impl.multimethods.defmulti.cljs$lang$applyTo = (function (seq35040){
+var G__35041 = cljs.core.first(seq35040);
+var seq35040__$1 = cljs.core.next(seq35040);
+var G__35042 = cljs.core.first(seq35040__$1);
+var seq35040__$2 = cljs.core.next(seq35040__$1);
+var G__35043 = cljs.core.first(seq35040__$2);
+var seq35040__$3 = cljs.core.next(seq35040__$2);
+var self__5882__auto__ = this;
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__35041,G__35042,G__35043,seq35040__$3);
 }));
 
 sci.impl.multimethods.multi_fn_QMARK__impl = (function sci$impl$multimethods$multi_fn_QMARK__impl(x){
@@ -140,23 +142,23 @@ return cljs.core._add_method(multifn,dispatch_val,f);
  * Creates and installs a new method of multimethod associated with dispatch-value. 
  */
 sci.impl.multimethods.defmethod = (function sci$impl$multimethods$defmethod(var_args){
-var args__5755__auto__ = [];
-var len__5749__auto___36347 = arguments.length;
-var i__5750__auto___36348 = (0);
+var args__5903__auto__ = [];
+var len__5897__auto___35077 = arguments.length;
+var i__5898__auto___35078 = (0);
 while(true){
-if((i__5750__auto___36348 < len__5749__auto___36347)){
-args__5755__auto__.push((arguments[i__5750__auto___36348]));
+if((i__5898__auto___35078 < len__5897__auto___35077)){
+args__5903__auto__.push((arguments[i__5898__auto___35078]));
 
-var G__36360 = (i__5750__auto___36348 + (1));
-i__5750__auto___36348 = G__36360;
+var G__35079 = (i__5898__auto___35078 + (1));
+i__5898__auto___35078 = G__35079;
 continue;
 } else {
 }
 break;
 }
 
-var argseq__5756__auto__ = ((((4) < args__5755__auto__.length))?(new cljs.core.IndexedSeq(args__5755__auto__.slice((4)),(0),null)):null);
-return sci.impl.multimethods.defmethod.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),(arguments[(1)]),(arguments[(2)]),(arguments[(3)]),argseq__5756__auto__);
+var argseq__5904__auto__ = ((((4) < args__5903__auto__.length))?(new cljs.core.IndexedSeq(args__5903__auto__.slice((4)),(0),null)):null);
+return sci.impl.multimethods.defmethod.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),(arguments[(1)]),(arguments[(2)]),(arguments[(3)]),argseq__5904__auto__);
 });
 
 (sci.impl.multimethods.defmethod.cljs$core$IFn$_invoke$arity$variadic = (function (_x,_y,multifn,dispatch_val,fn_tail){
@@ -166,17 +168,17 @@ return (new cljs.core.List(null,new cljs.core.Symbol("clojure.core","multi-fn-ad
 (sci.impl.multimethods.defmethod.cljs$lang$maxFixedArity = (4));
 
 /** @this {Function} */
-(sci.impl.multimethods.defmethod.cljs$lang$applyTo = (function (seq36319){
-var G__36320 = cljs.core.first(seq36319);
-var seq36319__$1 = cljs.core.next(seq36319);
-var G__36321 = cljs.core.first(seq36319__$1);
-var seq36319__$2 = cljs.core.next(seq36319__$1);
-var G__36322 = cljs.core.first(seq36319__$2);
-var seq36319__$3 = cljs.core.next(seq36319__$2);
-var G__36323 = cljs.core.first(seq36319__$3);
-var seq36319__$4 = cljs.core.next(seq36319__$3);
-var self__5734__auto__ = this;
-return self__5734__auto__.cljs$core$IFn$_invoke$arity$variadic(G__36320,G__36321,G__36322,G__36323,seq36319__$4);
+(sci.impl.multimethods.defmethod.cljs$lang$applyTo = (function (seq35052){
+var G__35053 = cljs.core.first(seq35052);
+var seq35052__$1 = cljs.core.next(seq35052);
+var G__35054 = cljs.core.first(seq35052__$1);
+var seq35052__$2 = cljs.core.next(seq35052__$1);
+var G__35055 = cljs.core.first(seq35052__$2);
+var seq35052__$3 = cljs.core.next(seq35052__$2);
+var G__35056 = cljs.core.first(seq35052__$3);
+var seq35052__$4 = cljs.core.next(seq35052__$3);
+var self__5882__auto__ = this;
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__35053,G__35054,G__35055,G__35056,seq35052__$4);
 }));
 
 

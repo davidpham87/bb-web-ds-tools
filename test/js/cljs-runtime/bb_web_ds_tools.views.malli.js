@@ -1,4 +1,272 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./reagent.core.js";
+import "./re_frame.core.js";
+import "./clojure.string.js";
+import "./bb_web_ds_tools.components.common.js";
+import "./bb_web_ds_tools.components.editor.js";
+import "./bb_web_ds_tools.components.layout.js";
+import "./bb_web_ds_tools.components.layout.tool_view.js";
+import "./bb_web_ds_tools.components.malli.js";
+import "./bb_web_ds_tools.components.navigation.js";
+import "./bb_web_ds_tools.components.workspace_shell.js";
+import "./bb_web_ds_tools.domain.formats.js";
+import "./bb_web_ds_tools.portal.js";
+import "./bb_web_ds_tools.theme.js";
+import "./bb_web_ds_tools.vfs.core.js";
+import "./bb_web_ds_tools.vfs.state.js";
+import "./bb_web_ds_tools.views.datasets.js";
+import "./bb_web_ds_tools.utils.dataset_processing.js";
 goog.provide('bb_web_ds_tools.views.malli');
+/**
+ * Input formats supported directly by Malli Inference and Validation.
+ */
+bb_web_ds_tools.views.malli.malli_supported_input_formats = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"csv","csv",-1164440893),null,new cljs.core.Keyword(null,"tsv","tsv",-1254214356),null,new cljs.core.Keyword(null,"yaml","yaml",2065170959),null,new cljs.core.Keyword(null,"edn","edn",1317840885),null,new cljs.core.Keyword(null,"json","json",1279968570),null], null), null);
+/**
+ * Determines the default VFS bind target (`:schema` or `:data`) from `path`.
+ * `.edn`, `.clj`, `.cljs`, `.cljc`, and `.bb` default to `:schema`; data files
+ * (`.json`, `.yaml`, `.yml`, `.csv`, `.tsv`, etc.) default to `:data`.
+ */
+bb_web_ds_tools.views.malli.default_bind_target = (function bb_web_ds_tools$views$malli$default_bind_target(path){
+var fmt = ((((typeof path === 'string') && ((!(clojure.string.blank_QMARK_(path))))))?bb_web_ds_tools.domain.formats.format_from_filename.cljs$core$IFn$_invoke$arity$2(path,new cljs.core.Keyword(null,"text","text",-1790561697)):null);
+if(cljs.core.truth_((function (){var or__5162__auto__ = (fmt == null);
+if(or__5162__auto__){
+return or__5162__auto__;
+} else {
+var fexpr__66216 = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"clojure","clojure",438975815),null,new cljs.core.Keyword(null,"edn","edn",1317840885),null], null), null);
+return (fexpr__66216.cljs$core$IFn$_invoke$arity$1 ? fexpr__66216.cljs$core$IFn$_invoke$arity$1(fmt) : fexpr__66216.call(null,fmt));
+}
+})())){
+return new cljs.core.Keyword(null,"schema","schema",-1582001791);
+} else {
+return new cljs.core.Keyword(null,"data","data",-232669377);
+}
+});
+/**
+ * Returns the Malli input format keyword inferred from `path`/`fmt`, or nil.
+ */
+bb_web_ds_tools.views.malli.inferred_input_format = (function bb_web_ds_tools$views$malli$inferred_input_format(path,fmt){
+var resolved = (function (){var or__5162__auto__ = fmt;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+if(cljs.core.truth_(path)){
+return bb_web_ds_tools.domain.formats.format_from_filename.cljs$core$IFn$_invoke$arity$2(path,new cljs.core.Keyword(null,"text","text",-1790561697));
+} else {
+return null;
+}
+}
+})();
+if(cljs.core.contains_QMARK_(bb_web_ds_tools.views.malli.malli_supported_input_formats,resolved)){
+return resolved;
+} else {
+return null;
+}
+});
+/**
+ * Maps a Malli input format keyword to its Monaco editor language ID.
+ */
+bb_web_ds_tools.views.malli.monaco_lang_for_input_format = (function bb_web_ds_tools$views$malli$monaco_lang_for_input_format(input_format){
+var G__66217 = input_format;
+var G__66217__$1 = (((G__66217 instanceof cljs.core.Keyword))?G__66217.fqn:null);
+switch (G__66217__$1) {
+case "edn":
+return "clojure";
+
+break;
+case "json":
+return "json";
+
+break;
+case "yaml":
+return "yaml";
+
+break;
+default:
+return "plaintext";
+
+}
+});
+/**
+ * Returns the VFS `:file` entry for `path` in the active workspace, or nil.
+ */
+bb_web_ds_tools.views.malli.vfs_file_entry = (function bb_web_ds_tools$views$malli$vfs_file_entry(db,path){
+if(cljs.core.truth_((function (){var and__5160__auto__ = db;
+if(cljs.core.truth_(and__5160__auto__)){
+return path;
+} else {
+return and__5160__auto__;
+}
+})())){
+var temp__5825__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(db,bb_web_ds_tools.vfs.state.vfs_db_key);
+if(cljs.core.truth_(temp__5825__auto__)){
+var v = temp__5825__auto__;
+var temp__5825__auto____$1 = bb_web_ds_tools.vfs.core.active_workspace_id(v);
+if(cljs.core.truth_(temp__5825__auto____$1)){
+var ws_id = temp__5825__auto____$1;
+var entry = cljs.core.get.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.vfs.core.workspace_files.cljs$core$IFn$_invoke$arity$2(v,ws_id),path);
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword("file","kind","file/kind",-720413207).cljs$core$IFn$_invoke$arity$1(entry))){
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(entry,new cljs.core.Keyword(null,"path","path",-188191168),path);
+} else {
+return null;
+}
+} else {
+return null;
+}
+} else {
+return null;
+}
+} else {
+return null;
+}
+});
+/**
+ * Returns the active VFS tab path for `:malli` if it exists as a file, else nil.
+ */
+bb_web_ds_tools.views.malli.current_malli_tab_path = (function bb_web_ds_tools$views$malli$current_malli_tab_path(db){
+var temp__5825__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(db,bb_web_ds_tools.vfs.state.vfs_db_key);
+if(cljs.core.truth_(temp__5825__auto__)){
+var v = temp__5825__auto__;
+var temp__5825__auto____$1 = bb_web_ds_tools.vfs.core.active_workspace_id(v);
+if(cljs.core.truth_(temp__5825__auto____$1)){
+var ws_id = temp__5825__auto____$1;
+var p = cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(db,new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.vfs.state.ui_db_key,new cljs.core.Keyword(null,"tabs-by-workspace","tabs-by-workspace",742528572),ws_id,new cljs.core.Keyword(null,"view-active","view-active",-244514017),new cljs.core.Keyword(null,"malli","malli",814072082)], null));
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"file","file",-1269645878),cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.vfs.core.workspace_files.cljs$core$IFn$_invoke$arity$2(v,ws_id),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [p,new cljs.core.Keyword("file","kind","file/kind",-720413207)], null)))){
+return p;
+} else {
+return null;
+}
+} else {
+return null;
+}
+} else {
+return null;
+}
+});
+/**
+ * Resolves the effective VFS bind target (`:schema` or `:data`) for `active-path`.
+ */
+bb_web_ds_tools.views.malli.effective_bind_target_in_db = (function bb_web_ds_tools$views$malli$effective_bind_target_in_db(db,active_path){
+var root = new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964).cljs$core$IFn$_invoke$arity$1(db);
+var override_path = new cljs.core.Keyword(null,"vfs-bind-path","vfs-bind-path",-1570920701).cljs$core$IFn$_invoke$arity$1(root);
+var override_target = new cljs.core.Keyword(null,"vfs-bind-target","vfs-bind-target",-1681717698).cljs$core$IFn$_invoke$arity$1(root);
+if(cljs.core.truth_((function (){var and__5160__auto__ = override_target;
+if(cljs.core.truth_(and__5160__auto__)){
+return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(override_path,active_path);
+} else {
+return and__5160__auto__;
+}
+})())){
+return override_target;
+} else {
+return bb_web_ds_tools.views.malli.default_bind_target(active_path);
+}
+});
+/**
+ * Syncs a VFS file `entry` into the corresponding `:malli/*` app-db state for
+ * `tab` and `bind-target`.
+ */
+bb_web_ds_tools.views.malli.sync_entry_into_db = (function bb_web_ds_tools$views$malli$sync_entry_into_db(db,entry,tab,bind_target){
+var path = (function (){var or__5162__auto__ = new cljs.core.Keyword(null,"path","path",-188191168).cljs$core$IFn$_invoke$arity$1(entry);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return new cljs.core.Keyword("file","path","file/path",-191335748).cljs$core$IFn$_invoke$arity$1(entry);
+}
+})();
+var content = (function (){var or__5162__auto__ = new cljs.core.Keyword("file","content","file/content",12680964).cljs$core$IFn$_invoke$arity$1(entry);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return "";
+}
+})();
+var in_fmt = bb_web_ds_tools.views.malli.inferred_input_format(path,new cljs.core.Keyword("file","format","file/format",-1320554930).cljs$core$IFn$_invoke$arity$1(entry));
+var G__66218 = (function (){var or__5162__auto__ = tab;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return new cljs.core.Keyword(null,"inference","inference",1425333267);
+}
+})();
+var G__66218__$1 = (((G__66218 instanceof cljs.core.Keyword))?G__66218.fqn:null);
+switch (G__66218__$1) {
+case "inference":
+var G__66219 = cljs.core.assoc_in(db,new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"user-input","user-input",-504242422),new cljs.core.Keyword(null,"malli","malli",814072082),new cljs.core.Keyword(null,"default","default",-1987822328),new cljs.core.Keyword(null,"inference-input","inference-input",1942128493)], null),content);
+if(cljs.core.truth_(in_fmt)){
+return cljs.core.assoc_in(G__66219,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"input-format","input-format",-422703481)], null),in_fmt);
+} else {
+return G__66219;
+}
+
+break;
+case "generation":
+case "json-schema":
+return cljs.core.assoc_in(db,new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"user-input","user-input",-504242422),new cljs.core.Keyword(null,"malli","malli",814072082),new cljs.core.Keyword(null,"default","default",-1987822328),new cljs.core.Keyword(null,"schema-text","schema-text",-90970505)], null),content);
+
+break;
+case "validation":
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"data","data",-232669377),bind_target)){
+var G__66220 = cljs.core.assoc_in(db,new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"user-input","user-input",-504242422),new cljs.core.Keyword(null,"malli","malli",814072082),new cljs.core.Keyword(null,"default","default",-1987822328),new cljs.core.Keyword(null,"inference-input","inference-input",1942128493)], null),content);
+if(cljs.core.truth_(in_fmt)){
+return cljs.core.assoc_in(G__66220,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"input-format","input-format",-422703481)], null),in_fmt);
+} else {
+return G__66220;
+}
+} else {
+return cljs.core.assoc_in(db,new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"user-input","user-input",-504242422),new cljs.core.Keyword(null,"malli","malli",814072082),new cljs.core.Keyword(null,"default","default",-1987822328),new cljs.core.Keyword(null,"schema-text","schema-text",-90970505)], null),content);
+}
+
+break;
+default:
+return db;
+
+}
+});
+/**
+ * Computes the default `+ Save File` path for Malli from the active tab,
+ * active VFS path, input format, and bind target.
+ */
+bb_web_ds_tools.views.malli.default_save_path_for_view = (function bb_web_ds_tools$views$malli$default_save_path_for_view(active_tab,active_path,input_format,bind_target){
+if(cljs.core.truth_(active_path)){
+return active_path;
+} else {
+var fmt_ext = cljs.core.name((function (){var or__5162__auto__ = input_format;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return new cljs.core.Keyword(null,"edn","edn",1317840885);
+}
+})());
+var G__66221 = active_tab;
+var G__66221__$1 = (((G__66221 instanceof cljs.core.Keyword))?G__66221.fqn:null);
+switch (G__66221__$1) {
+case "inference":
+return (""+"/data/sample."+cljs.core.str.cljs$core$IFn$_invoke$arity$1(fmt_ext));
+
+break;
+case "generation":
+return "/schemas/schema.edn";
+
+break;
+case "json-schema":
+return "/schemas/schema.edn";
+
+break;
+case "validation":
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(bind_target,new cljs.core.Keyword(null,"data","data",-232669377))){
+return (""+"/data/sample."+cljs.core.str.cljs$core$IFn$_invoke$arity$1(fmt_ext));
+} else {
+return "/schemas/schema.edn";
+}
+
+break;
+default:
+return "/schemas/schema.edn";
+
+}
+}
+});
 /**
  * Extracts the malli view state from the application database.
  * 
@@ -11,68 +279,188 @@ goog.provide('bb_web_ds_tools.views.malli');
 bb_web_ds_tools.views.malli.get_malli_state = (function bb_web_ds_tools$views$malli$get_malli_state(db){
 var user_input = cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(db,new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"user-input","user-input",-504242422),new cljs.core.Keyword(null,"malli","malli",814072082),new cljs.core.Keyword(null,"default","default",-1987822328)], null));
 var component_state = new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964).cljs$core$IFn$_invoke$arity$1(db);
-return cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"generation-fmt","generation-fmt",239967584),new cljs.core.Keyword(null,"samples","samples",635504833),new cljs.core.Keyword(null,"json-schema-result","json-schema-result",-177590013),new cljs.core.Keyword(null,"generated-data","generated-data",-924406973),new cljs.core.Keyword(null,"input-fmt","input-fmt",-995230963),new cljs.core.Keyword(null,"inference-input","inference-input",1942128493),new cljs.core.Keyword(null,"validation-result","validation-result",2129171031),new cljs.core.Keyword(null,"schema-text","schema-text",-90970505),new cljs.core.Keyword(null,"active-tab","active-tab",1102432568),new cljs.core.Keyword(null,"inferred-schema","inferred-schema",1558411545),new cljs.core.Keyword(null,"max-enum-values","max-enum-values",1635637276)],[cljs.core.get.cljs$core$IFn$_invoke$arity$3(component_state,new cljs.core.Keyword(null,"generation-format","generation-format",-1898583165),new cljs.core.Keyword(null,"edn","edn",1317840885)),cljs.core.get.cljs$core$IFn$_invoke$arity$3(component_state,new cljs.core.Keyword(null,"generation-samples","generation-samples",396584195),(1)),new cljs.core.Keyword(null,"json-schema-result","json-schema-result",-177590013).cljs$core$IFn$_invoke$arity$1(component_state),new cljs.core.Keyword(null,"generated-data","generated-data",-924406973).cljs$core$IFn$_invoke$arity$1(component_state),new cljs.core.Keyword(null,"input-format","input-format",-422703481).cljs$core$IFn$_invoke$arity$1(component_state),new cljs.core.Keyword(null,"inference-input","inference-input",1942128493).cljs$core$IFn$_invoke$arity$1(user_input),new cljs.core.Keyword(null,"validation-result","validation-result",2129171031).cljs$core$IFn$_invoke$arity$1(component_state),new cljs.core.Keyword(null,"schema-text","schema-text",-90970505).cljs$core$IFn$_invoke$arity$1(user_input),new cljs.core.Keyword(null,"active-tab","active-tab",1102432568).cljs$core$IFn$_invoke$arity$1(component_state),new cljs.core.Keyword(null,"inferred-schema","inferred-schema",1558411545).cljs$core$IFn$_invoke$arity$1(component_state),cljs.core.get.cljs$core$IFn$_invoke$arity$3(user_input,new cljs.core.Keyword(null,"max-enum-values","max-enum-values",1635637276),(10))]);
+return cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"generation-fmt","generation-fmt",239967584),new cljs.core.Keyword(null,"samples","samples",635504833),new cljs.core.Keyword(null,"json-schema-result","json-schema-result",-177590013),new cljs.core.Keyword(null,"generated-data","generated-data",-924406973),new cljs.core.Keyword(null,"input-fmt","input-fmt",-995230963),new cljs.core.Keyword(null,"inference-input","inference-input",1942128493),new cljs.core.Keyword(null,"validation-result","validation-result",2129171031),new cljs.core.Keyword(null,"schema-text","schema-text",-90970505),new cljs.core.Keyword(null,"active-tab","active-tab",1102432568),new cljs.core.Keyword(null,"inferred-schema","inferred-schema",1558411545),new cljs.core.Keyword(null,"max-enum-values","max-enum-values",1635637276),new cljs.core.Keyword(null,"vfs-bind-target","vfs-bind-target",-1681717698)],[cljs.core.get.cljs$core$IFn$_invoke$arity$3(component_state,new cljs.core.Keyword(null,"generation-format","generation-format",-1898583165),new cljs.core.Keyword(null,"edn","edn",1317840885)),cljs.core.get.cljs$core$IFn$_invoke$arity$3(component_state,new cljs.core.Keyword(null,"generation-samples","generation-samples",396584195),(1)),new cljs.core.Keyword(null,"json-schema-result","json-schema-result",-177590013).cljs$core$IFn$_invoke$arity$1(component_state),new cljs.core.Keyword(null,"generated-data","generated-data",-924406973).cljs$core$IFn$_invoke$arity$1(component_state),cljs.core.get.cljs$core$IFn$_invoke$arity$3(component_state,new cljs.core.Keyword(null,"input-format","input-format",-422703481),new cljs.core.Keyword(null,"edn","edn",1317840885)),new cljs.core.Keyword(null,"inference-input","inference-input",1942128493).cljs$core$IFn$_invoke$arity$1(user_input),new cljs.core.Keyword(null,"validation-result","validation-result",2129171031).cljs$core$IFn$_invoke$arity$1(component_state),new cljs.core.Keyword(null,"schema-text","schema-text",-90970505).cljs$core$IFn$_invoke$arity$1(user_input),new cljs.core.Keyword(null,"active-tab","active-tab",1102432568).cljs$core$IFn$_invoke$arity$1(component_state),new cljs.core.Keyword(null,"inferred-schema","inferred-schema",1558411545).cljs$core$IFn$_invoke$arity$1(component_state),cljs.core.get.cljs$core$IFn$_invoke$arity$3(user_input,new cljs.core.Keyword(null,"max-enum-values","max-enum-values",1635637276),(10)),bb_web_ds_tools.views.malli.effective_bind_target_in_db(db,bb_web_ds_tools.views.malli.current_malli_tab_path(db))]);
 });
 re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","initialize","malli/initialize",521496988),(function (db,_){
 var user_input_exists_QMARK_ = cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(db,new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"user-input","user-input",-504242422),new cljs.core.Keyword(null,"malli","malli",814072082),new cljs.core.Keyword(null,"default","default",-1987822328)], null));
-var component_state_exists_QMARK_ = new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964).cljs$core$IFn$_invoke$arity$1(db);
-var G__39848 = db;
-var G__39848__$1 = ((cljs.core.not(user_input_exists_QMARK_))?cljs.core.assoc_in(G__39848,new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"user-input","user-input",-504242422),new cljs.core.Keyword(null,"malli","malli",814072082),new cljs.core.Keyword(null,"default","default",-1987822328)], null),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"schema-text","schema-text",-90970505),"[:map\n [:name string?]\n [:age int?]\n [:tags [:set keyword?]]]",new cljs.core.Keyword(null,"inference-input","inference-input",1942128493),"{:user/id 1\n :user/name \"Alice\"\n :user/email \"alice@example.com\"\n :user/active? true\n :user/roles #{:admin :editor}}",new cljs.core.Keyword(null,"max-enum-values","max-enum-values",1635637276),(10)], null)):G__39848);
-if(cljs.core.not(component_state_exists_QMARK_)){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__39848__$1,new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"generated-data","generated-data",-924406973),"",new cljs.core.Keyword(null,"input-format","input-format",-422703481),new cljs.core.Keyword(null,"edn","edn",1317840885),new cljs.core.Keyword(null,"inferred-schema","inferred-schema",1558411545),"",new cljs.core.Keyword(null,"active-tab","active-tab",1102432568),new cljs.core.Keyword(null,"inference","inference",1425333267),new cljs.core.Keyword(null,"generation-samples","generation-samples",396584195),(1),new cljs.core.Keyword(null,"generation-format","generation-format",-1898583165),new cljs.core.Keyword(null,"edn","edn",1317840885)], null));
+var defaults = new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"generated-data","generated-data",-924406973),"",new cljs.core.Keyword(null,"input-format","input-format",-422703481),new cljs.core.Keyword(null,"edn","edn",1317840885),new cljs.core.Keyword(null,"inferred-schema","inferred-schema",1558411545),"",new cljs.core.Keyword(null,"active-tab","active-tab",1102432568),new cljs.core.Keyword(null,"inference","inference",1425333267),new cljs.core.Keyword(null,"generation-samples","generation-samples",396584195),(1),new cljs.core.Keyword(null,"generation-format","generation-format",-1898583165),new cljs.core.Keyword(null,"edn","edn",1317840885)], null);
+return cljs.core.update.cljs$core$IFn$_invoke$arity$3((function (){var G__66234 = db;
+if(cljs.core.not(user_input_exists_QMARK_)){
+return cljs.core.assoc_in(G__66234,new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"user-input","user-input",-504242422),new cljs.core.Keyword(null,"malli","malli",814072082),new cljs.core.Keyword(null,"default","default",-1987822328)], null),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"schema-text","schema-text",-90970505),"[:map\n [:name string?]\n [:age int?]\n [:tags [:set keyword?]]]",new cljs.core.Keyword(null,"inference-input","inference-input",1942128493),"{:user/id 1\n :user/name \"Alice\"\n :user/email \"alice@example.com\"\n :user/active? true\n :user/roles #{:admin :editor}}",new cljs.core.Keyword(null,"max-enum-values","max-enum-values",1635637276),(10)], null));
 } else {
-return G__39848__$1;
+return G__66234;
 }
+})(),new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),(function (p1__66233_SHARP_){
+return cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([defaults,p1__66233_SHARP_], 0));
 }));
-re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","update-schema-text","malli/update-schema-text",1159069507),(function (db,p__39849){
-var vec__39850 = p__39849;
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39850,(0),null);
-var text = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39850,(1),null);
+}));
+re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","update-schema-text","malli/update-schema-text",1159069507),(function (db,p__66235){
+var vec__66236 = p__66235;
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66236,(0),null);
+var text = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66236,(1),null);
 return cljs.core.assoc_in(db,new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"user-input","user-input",-504242422),new cljs.core.Keyword(null,"malli","malli",814072082),new cljs.core.Keyword(null,"default","default",-1987822328),new cljs.core.Keyword(null,"schema-text","schema-text",-90970505)], null),text);
 }));
-re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","update-inference-input","malli/update-inference-input",-2041829946),(function (db,p__39853){
-var vec__39854 = p__39853;
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39854,(0),null);
-var text = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39854,(1),null);
+re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","update-inference-input","malli/update-inference-input",-2041829946),(function (db,p__66239){
+var vec__66240 = p__66239;
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66240,(0),null);
+var text = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66240,(1),null);
 return cljs.core.assoc_in(db,new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"user-input","user-input",-504242422),new cljs.core.Keyword(null,"malli","malli",814072082),new cljs.core.Keyword(null,"default","default",-1987822328),new cljs.core.Keyword(null,"inference-input","inference-input",1942128493)], null),text);
 }));
-re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","set-max-enum-values","malli/set-max-enum-values",-2140449014),(function (db,p__39857){
-var vec__39858 = p__39857;
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39858,(0),null);
-var n = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39858,(1),null);
+re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","set-max-enum-values","malli/set-max-enum-values",-2140449014),(function (db,p__66243){
+var vec__66244 = p__66243;
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66244,(0),null);
+var n = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66244,(1),null);
 return cljs.core.assoc_in(db,new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"user-input","user-input",-504242422),new cljs.core.Keyword(null,"malli","malli",814072082),new cljs.core.Keyword(null,"default","default",-1987822328),new cljs.core.Keyword(null,"max-enum-values","max-enum-values",1635637276)], null),bb_web_ds_tools.components.malli.parse_int(n));
 }));
-re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","set-active-tab","malli/set-active-tab",227854602),(function (db,p__39861){
-var vec__39862 = p__39861;
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39862,(0),null);
-var tab = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39862,(1),null);
-return cljs.core.assoc_in(db,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"active-tab","active-tab",1102432568)], null),tab);
+re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","set-active-tab","malli/set-active-tab",227854602),(function (db,p__66247){
+var vec__66248 = p__66247;
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66248,(0),null);
+var tab = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66248,(1),null);
+var db_SINGLEQUOTE_ = cljs.core.assoc_in(db,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"active-tab","active-tab",1102432568)], null),tab);
+var temp__5823__auto__ = bb_web_ds_tools.views.malli.current_malli_tab_path(db_SINGLEQUOTE_);
+if(cljs.core.truth_(temp__5823__auto__)){
+var active_path = temp__5823__auto__;
+var temp__5823__auto____$1 = bb_web_ds_tools.views.malli.vfs_file_entry(db_SINGLEQUOTE_,active_path);
+if(cljs.core.truth_(temp__5823__auto____$1)){
+var entry = temp__5823__auto____$1;
+return bb_web_ds_tools.views.malli.sync_entry_into_db(db_SINGLEQUOTE_,entry,tab,bb_web_ds_tools.views.malli.effective_bind_target_in_db(db_SINGLEQUOTE_,active_path));
+} else {
+return db_SINGLEQUOTE_;
+}
+} else {
+return db_SINGLEQUOTE_;
+}
 }));
-re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","set-input-format","malli/set-input-format",1977658647),(function (db,p__39866){
-var vec__39867 = p__39866;
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39867,(0),null);
-var fmt = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39867,(1),null);
+re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","set-input-format","malli/set-input-format",1977658647),(function (db,p__66251){
+var vec__66252 = p__66251;
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66252,(0),null);
+var fmt = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66252,(1),null);
 return cljs.core.assoc_in(db,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"input-format","input-format",-422703481)], null),fmt);
 }));
-re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","set-generation-samples","malli/set-generation-samples",-986788539),(function (db,p__39870){
-var vec__39871 = p__39870;
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39871,(0),null);
-var n = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39871,(1),null);
+re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","set-generation-samples","malli/set-generation-samples",-986788539),(function (db,p__66255){
+var vec__66256 = p__66255;
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66256,(0),null);
+var n = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66256,(1),null);
 return cljs.core.assoc_in(db,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"generation-samples","generation-samples",396584195)], null),bb_web_ds_tools.components.malli.parse_int(n));
 }));
-re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","set-generation-format","malli/set-generation-format",-404570060),(function (db,p__39874){
-var vec__39875 = p__39874;
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39875,(0),null);
-var fmt = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39875,(1),null);
+re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","set-generation-format","malli/set-generation-format",-404570060),(function (db,p__66259){
+var vec__66260 = p__66259;
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66260,(0),null);
+var fmt = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66260,(1),null);
 return cljs.core.assoc_in(db,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"generation-format","generation-format",-1898583165)], null),fmt);
 }));
-re_frame.core.reg_event_fx.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","parse-schema-and-generate","malli/parse-schema-and-generate",-173808732),(function (p__39878,_){
-var map__39879 = p__39878;
-var map__39879__$1 = cljs.core.__destructure_map(map__39879);
-var db = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39879__$1,new cljs.core.Keyword(null,"db","db",993250759));
-var map__39880 = bb_web_ds_tools.views.malli.get_malli_state(db);
-var map__39880__$1 = cljs.core.__destructure_map(map__39880);
-var schema_text = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39880__$1,new cljs.core.Keyword(null,"schema-text","schema-text",-90970505));
+re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("bb-web-ds-tools.views.malli","set-vfs-bind-target","bb-web-ds-tools.views.malli/set-vfs-bind-target",237042663),(function (db,p__66263){
+var vec__66264 = p__66263;
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66264,(0),null);
+var target = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66264,(1),null);
+var path = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66264,(2),null);
+var active_path = (function (){var or__5162__auto__ = path;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return bb_web_ds_tools.views.malli.current_malli_tab_path(db);
+}
+})();
+var target_kw = (cljs.core.truth_((function (){var fexpr__66284 = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"schema","schema",-1582001791),null,new cljs.core.Keyword(null,"data","data",-232669377),null], null), null);
+return (fexpr__66284.cljs$core$IFn$_invoke$arity$1 ? fexpr__66284.cljs$core$IFn$_invoke$arity$1(target) : fexpr__66284.call(null,target));
+})())?target:new cljs.core.Keyword(null,"schema","schema",-1582001791));
+var db_SINGLEQUOTE_ = cljs.core.assoc_in(cljs.core.assoc_in(db,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"vfs-bind-target","vfs-bind-target",-1681717698)], null),target_kw),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"vfs-bind-path","vfs-bind-path",-1570920701)], null),active_path);
+var temp__5823__auto__ = bb_web_ds_tools.views.malli.vfs_file_entry(db_SINGLEQUOTE_,active_path);
+if(cljs.core.truth_(temp__5823__auto__)){
+var entry = temp__5823__auto__;
+return bb_web_ds_tools.views.malli.sync_entry_into_db(db_SINGLEQUOTE_,entry,(function (){var or__5162__auto__ = cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(db_SINGLEQUOTE_,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"active-tab","active-tab",1102432568)], null));
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return new cljs.core.Keyword(null,"inference","inference",1425333267);
+}
+})(),target_kw);
+} else {
+return db_SINGLEQUOTE_;
+}
+}));
+re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("bb-web-ds-tools.views.malli","clear-vfs-bind","bb-web-ds-tools.views.malli/clear-vfs-bind",1938215102),(function (db,_){
+return cljs.core.update.cljs$core$IFn$_invoke$arity$5(db,new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),cljs.core.dissoc,new cljs.core.Keyword(null,"vfs-bind-target","vfs-bind-target",-1681717698),new cljs.core.Keyword(null,"vfs-bind-path","vfs-bind-path",-1570920701));
+}));
+re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("bb-web-ds-tools.views.malli","sync-vfs-file","bb-web-ds-tools.views.malli/sync-vfs-file",-897366078),(function (db,p__66289){
+var vec__66290 = p__66289;
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66290,(0),null);
+var map__66293 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66290,(1),null);
+var map__66293__$1 = cljs.core.__destructure_map(map__66293);
+var path = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66293__$1,new cljs.core.Keyword(null,"path","path",-188191168));
+var content = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66293__$1,new cljs.core.Keyword(null,"content","content",15833224));
+var format = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66293__$1,new cljs.core.Keyword(null,"format","format",-1306924766));
+var tab = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66293__$1,new cljs.core.Keyword(null,"tab","tab",-559583621));
+var reset_bind_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66293__$1,new cljs.core.Keyword(null,"reset-bind?","reset-bind?",2125970690));
+if(cljs.core.truth_(path)){
+var cur_bind_path = cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(db,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"vfs-bind-path","vfs-bind-path",-1570920701)], null));
+var same_path_QMARK_ = cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(cur_bind_path,path);
+var bind_target = (cljs.core.truth_((function (){var and__5160__auto__ = reset_bind_QMARK_;
+if(cljs.core.truth_(and__5160__auto__)){
+return (!(same_path_QMARK_));
+} else {
+return and__5160__auto__;
+}
+})())?bb_web_ds_tools.views.malli.default_bind_target(path):(function (){var or__5162__auto__ = ((same_path_QMARK_)?cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(db,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"vfs-bind-target","vfs-bind-target",-1681717698)], null)):null);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return bb_web_ds_tools.views.malli.default_bind_target(path);
+}
+})());
+var entry = new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"path","path",-188191168),path,new cljs.core.Keyword("file","path","file/path",-191335748),path,new cljs.core.Keyword("file","content","file/content",12680964),content,new cljs.core.Keyword("file","format","file/format",-1320554930),format], null);
+var active_tab = (function (){var or__5162__auto__ = tab;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+var or__5162__auto____$1 = cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(db,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"active-tab","active-tab",1102432568)], null));
+if(cljs.core.truth_(or__5162__auto____$1)){
+return or__5162__auto____$1;
+} else {
+return new cljs.core.Keyword(null,"inference","inference",1425333267);
+}
+}
+})();
+return bb_web_ds_tools.views.malli.sync_entry_into_db(cljs.core.assoc_in(cljs.core.assoc_in(db,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"vfs-bind-path","vfs-bind-path",-1570920701)], null),path),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"vfs-bind-target","vfs-bind-target",-1681717698)], null),bind_target),entry,active_tab,bind_target);
+} else {
+return db;
+}
+}));
+re_frame.core.reg_event_fx.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("bb-web-ds-tools.views.malli","open-vfs-file","bb-web-ds-tools.views.malli/open-vfs-file",1991904980),(function (p__66298,p__66299){
+var map__66300 = p__66298;
+var map__66300__$1 = cljs.core.__destructure_map(map__66300);
+var db = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66300__$1,new cljs.core.Keyword(null,"db","db",993250759));
+var vec__66301 = p__66299;
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66301,(0),null);
+var path = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66301,(1),null);
+var norm_res = bb_web_ds_tools.vfs.core.normalize_path(path);
+var norm_path = ((bb_web_ds_tools.vfs.core.ok_QMARK_(norm_res))?new cljs.core.Keyword(null,"ok","ok",967785236).cljs$core$IFn$_invoke$arity$1(norm_res):null);
+var temp__5823__auto__ = bb_web_ds_tools.views.malli.vfs_file_entry(db,norm_path);
+if(cljs.core.truth_(temp__5823__auto__)){
+var entry = temp__5823__auto__;
+var tab = (function (){var or__5162__auto__ = cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(db,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"active-tab","active-tab",1102432568)], null));
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return new cljs.core.Keyword(null,"inference","inference",1425333267);
+}
+})();
+var cur_bind_path = cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(db,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"vfs-bind-path","vfs-bind-path",-1570920701)], null));
+var same_path_QMARK_ = cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(cur_bind_path,new cljs.core.Keyword(null,"path","path",-188191168).cljs$core$IFn$_invoke$arity$1(entry));
+var bind_target = ((same_path_QMARK_)?bb_web_ds_tools.views.malli.effective_bind_target_in_db(db,new cljs.core.Keyword(null,"path","path",-188191168).cljs$core$IFn$_invoke$arity$1(entry)):bb_web_ds_tools.views.malli.default_bind_target(new cljs.core.Keyword(null,"path","path",-188191168).cljs$core$IFn$_invoke$arity$1(entry)));
+var db_SINGLEQUOTE_ = bb_web_ds_tools.views.malli.sync_entry_into_db(cljs.core.assoc_in(cljs.core.assoc_in(db,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"vfs-bind-path","vfs-bind-path",-1570920701)], null),new cljs.core.Keyword(null,"path","path",-188191168).cljs$core$IFn$_invoke$arity$1(entry)),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"vfs-bind-target","vfs-bind-target",-1681717698)], null),bind_target),entry,tab,bind_target);
+return new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"db","db",993250759),db_SINGLEQUOTE_,new cljs.core.Keyword(null,"fx","fx",-1237829572),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"dispatch","dispatch",1319337009),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.vfs.state","open-tab","bb-web-ds-tools.vfs.state/open-tab",1402858965),new cljs.core.Keyword(null,"malli","malli",814072082),new cljs.core.Keyword(null,"path","path",-188191168).cljs$core$IFn$_invoke$arity$1(entry)], null)], null)], null)], null);
+} else {
+return cljs.core.PersistentArrayMap.EMPTY;
+}
+}));
+re_frame.core.reg_event_fx.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","parse-schema-and-generate","malli/parse-schema-and-generate",-173808732),(function (p__66315,_){
+var map__66316 = p__66315;
+var map__66316__$1 = cljs.core.__destructure_map(map__66316);
+var db = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66316__$1,new cljs.core.Keyword(null,"db","db",993250759));
+var map__66317 = bb_web_ds_tools.views.malli.get_malli_state(db);
+var map__66317__$1 = cljs.core.__destructure_map(map__66317);
+var schema_text = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66317__$1,new cljs.core.Keyword(null,"schema-text","schema-text",-90970505));
 var result = bb_web_ds_tools.components.malli.parse_schema_and_generate(schema_text);
 if(cljs.core.truth_(new cljs.core.Keyword(null,"success","success",1890645906).cljs$core$IFn$_invoke$arity$1(result))){
 return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"dispatch","dispatch",1319337009),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","generate-data","malli/generate-data",-1669696744),new cljs.core.Keyword(null,"schema","schema",-1582001791).cljs$core$IFn$_invoke$arity$1(result)], null)], null);
@@ -80,113 +468,103 @@ return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"di
 return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"db","db",993250759),cljs.core.assoc_in(db,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"generated-data","generated-data",-924406973)], null),new cljs.core.Keyword(null,"error","error",-978969032).cljs$core$IFn$_invoke$arity$1(result))], null);
 }
 }));
-re_frame.core.reg_event_fx.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","generate-data","malli/generate-data",-1669696744),(function (p__39881,p__39882){
-var map__39883 = p__39881;
-var map__39883__$1 = cljs.core.__destructure_map(map__39883);
-var db = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39883__$1,new cljs.core.Keyword(null,"db","db",993250759));
-var vec__39884 = p__39882;
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39884,(0),null);
-var schema = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39884,(1),null);
-var map__39887 = bb_web_ds_tools.views.malli.get_malli_state(db);
-var map__39887__$1 = cljs.core.__destructure_map(map__39887);
-var samples = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39887__$1,new cljs.core.Keyword(null,"samples","samples",635504833));
-var generation_fmt = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39887__$1,new cljs.core.Keyword(null,"generation-fmt","generation-fmt",239967584));
+re_frame.core.reg_event_fx.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","generate-data","malli/generate-data",-1669696744),(function (p__66318,p__66319){
+var map__66320 = p__66318;
+var map__66320__$1 = cljs.core.__destructure_map(map__66320);
+var db = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66320__$1,new cljs.core.Keyword(null,"db","db",993250759));
+var vec__66321 = p__66319;
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66321,(0),null);
+var schema = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66321,(1),null);
+var map__66324 = bb_web_ds_tools.views.malli.get_malli_state(db);
+var map__66324__$1 = cljs.core.__destructure_map(map__66324);
+var samples = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66324__$1,new cljs.core.Keyword(null,"samples","samples",635504833));
+var generation_fmt = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66324__$1,new cljs.core.Keyword(null,"generation-fmt","generation-fmt",239967584));
 var result = bb_web_ds_tools.components.malli.generate_data(schema,samples,generation_fmt);
 var output = (cljs.core.truth_(new cljs.core.Keyword(null,"success","success",1890645906).cljs$core$IFn$_invoke$arity$1(result))?new cljs.core.Keyword(null,"output","output",-1105869043).cljs$core$IFn$_invoke$arity$1(result):new cljs.core.Keyword(null,"error","error",-978969032).cljs$core$IFn$_invoke$arity$1(result));
 return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"db","db",993250759),cljs.core.assoc_in(db,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"generated-data","generated-data",-924406973)], null),output)], null);
 }));
-re_frame.core.reg_event_fx.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","infer-schema","malli/infer-schema",-2069021170),(function (p__39893,_){
-var map__39894 = p__39893;
-var map__39894__$1 = cljs.core.__destructure_map(map__39894);
-var db = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39894__$1,new cljs.core.Keyword(null,"db","db",993250759));
-var map__39895 = bb_web_ds_tools.views.malli.get_malli_state(db);
-var map__39895__$1 = cljs.core.__destructure_map(map__39895);
-var inference_input = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39895__$1,new cljs.core.Keyword(null,"inference-input","inference-input",1942128493));
-var input_fmt = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39895__$1,new cljs.core.Keyword(null,"input-fmt","input-fmt",-995230963));
-var max_enum_values = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39895__$1,new cljs.core.Keyword(null,"max-enum-values","max-enum-values",1635637276));
-var input_data = (function (){var G__39896 = input_fmt;
-var G__39896__$1 = (((G__39896 instanceof cljs.core.Keyword))?G__39896.fqn:null);
-switch (G__39896__$1) {
-case "edn":
-return bb_web_ds_tools.components.malli.detect_and_parse(inference_input);
-
-break;
-case "json":
-return bb_web_ds_tools.utils.dataset_processing.parse_dataset.cljs$core$IFn$_invoke$arity$3(new cljs.core.Keyword(null,"json","json",1279968570),new cljs.core.Keyword(null,"row-maps","row-maps",-2115135284),inference_input);
-
-break;
-default:
-return bb_web_ds_tools.utils.dataset_processing.parse_dataset.cljs$core$IFn$_invoke$arity$3(input_fmt,new cljs.core.Keyword(null,"columnar","columnar",-1122999701),inference_input);
-
+bb_web_ds_tools.views.malli.parse_malli_input = (function bb_web_ds_tools$views$malli$parse_malli_input(input_fmt,text){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(input_fmt,new cljs.core.Keyword(null,"edn","edn",1317840885))){
+return bb_web_ds_tools.components.malli.detect_and_parse(text);
+} else {
+return bb_web_ds_tools.utils.dataset_processing.parse_dataset.cljs$core$IFn$_invoke$arity$3(input_fmt,bb_web_ds_tools.domain.formats.default_structure(input_fmt),text);
 }
-})();
+});
+re_frame.core.reg_event_fx.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","infer-schema","malli/infer-schema",-2069021170),(function (p__66325,_){
+var map__66326 = p__66325;
+var map__66326__$1 = cljs.core.__destructure_map(map__66326);
+var db = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66326__$1,new cljs.core.Keyword(null,"db","db",993250759));
+var map__66327 = bb_web_ds_tools.views.malli.get_malli_state(db);
+var map__66327__$1 = cljs.core.__destructure_map(map__66327);
+var inference_input = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66327__$1,new cljs.core.Keyword(null,"inference-input","inference-input",1942128493));
+var input_fmt = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66327__$1,new cljs.core.Keyword(null,"input-fmt","input-fmt",-995230963));
+var max_enum_values = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66327__$1,new cljs.core.Keyword(null,"max-enum-values","max-enum-values",1635637276));
+var input_data = bb_web_ds_tools.views.malli.parse_malli_input(input_fmt,inference_input);
 var result = bb_web_ds_tools.components.malli.infer_schema.cljs$core$IFn$_invoke$arity$2(input_data,max_enum_values);
-var output = (cljs.core.truth_(new cljs.core.Keyword(null,"success","success",1890645906).cljs$core$IFn$_invoke$arity$1(result))?bb_web_ds_tools.components.malli.pretty_print_str(new cljs.core.Keyword(null,"schema","schema",-1582001791).cljs$core$IFn$_invoke$arity$1(result)):["Invalid input data for format ",cljs.core.name(input_fmt),"."].join(''));
+var output = (cljs.core.truth_(new cljs.core.Keyword(null,"success","success",1890645906).cljs$core$IFn$_invoke$arity$1(result))?bb_web_ds_tools.components.malli.pretty_print_str(new cljs.core.Keyword(null,"schema","schema",-1582001791).cljs$core$IFn$_invoke$arity$1(result)):(""+"Invalid input data for format "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.name(input_fmt))+"."));
 return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"db","db",993250759),cljs.core.assoc_in(db,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"inferred-schema","inferred-schema",1558411545)], null),output)], null);
 }));
-re_frame.core.reg_event_fx.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","save-dataset","malli/save-dataset",1216700074),(function (p__39897,_){
-var map__39898 = p__39897;
-var map__39898__$1 = cljs.core.__destructure_map(map__39898);
-var db = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39898__$1,new cljs.core.Keyword(null,"db","db",993250759));
-var map__39899 = bb_web_ds_tools.views.malli.get_malli_state(db);
-var map__39899__$1 = cljs.core.__destructure_map(map__39899);
-var generated_data = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39899__$1,new cljs.core.Keyword(null,"generated-data","generated-data",-924406973));
-var generation_fmt = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39899__$1,new cljs.core.Keyword(null,"generation-fmt","generation-fmt",239967584));
+re_frame.core.reg_event_fx.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","save-dataset","malli/save-dataset",1216700074),(function (p__66329,_){
+var map__66330 = p__66329;
+var map__66330__$1 = cljs.core.__destructure_map(map__66330);
+var db = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66330__$1,new cljs.core.Keyword(null,"db","db",993250759));
+var map__66331 = bb_web_ds_tools.views.malli.get_malli_state(db);
+var map__66331__$1 = cljs.core.__destructure_map(map__66331);
+var generated_data = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66331__$1,new cljs.core.Keyword(null,"generated-data","generated-data",-924406973));
+var generation_fmt = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66331__$1,new cljs.core.Keyword(null,"generation-fmt","generation-fmt",239967584));
 var parsed_data = bb_web_ds_tools.components.malli.save_dataset_data(generated_data,generation_fmt);
 if(cljs.core.truth_(parsed_data)){
-return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"dispatch","dispatch",1319337009),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.datasets","add-dataset","bb-web-ds-tools.views.datasets/add-dataset",1462625692),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"name","name",1843675177),["Malli Generated ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.rand_int((1000)))].join(''),new cljs.core.Keyword(null,"data","data",-232669377),parsed_data], null)], null)], null);
+return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"dispatch","dispatch",1319337009),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.datasets","add-dataset","bb-web-ds-tools.views.datasets/add-dataset",1462625692),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"name","name",1843675177),(""+"Malli Generated "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.rand_int((1000)))),new cljs.core.Keyword(null,"data","data",-232669377),parsed_data], null)], null)], null);
 } else {
 return cljs.core.PersistentArrayMap.EMPTY;
 }
 }));
-re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","load-dataset","malli/load-dataset",1165029264),(function (db,p__39900){
-var vec__39901 = p__39900;
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39901,(0),null);
-var dataset_id = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39901,(1),null);
+re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","load-dataset","malli/load-dataset",1165029264),(function (db,p__66333){
+var vec__66334 = p__66333;
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66334,(0),null);
+var dataset_id = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66334,(1),null);
 var dataset = cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(db,new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"user-input","user-input",-504242422),new cljs.core.Keyword(null,"datasets","datasets",1896364419),new cljs.core.Keyword(null,"items","items",1031954938),dataset_id], null));
 var data = new cljs.core.Keyword(null,"data","data",-232669377).cljs$core$IFn$_invoke$arity$1(dataset);
 if(cljs.core.truth_(data)){
-return cljs.core.assoc_in(cljs.core.assoc_in(db,new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"user-input","user-input",-504242422),new cljs.core.Keyword(null,"malli","malli",814072082),new cljs.core.Keyword(null,"default","default",-1987822328),new cljs.core.Keyword(null,"inference-input","inference-input",1942128493)], null),bb_web_ds_tools.components.malli.pretty_print_str(data)),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"input-format","input-format",-422703481)], null),new cljs.core.Keyword(null,"edn","edn",1317840885));
+var clean_data = ((((cljs.core.sequential_QMARK_(data)) && (cljs.core.map_QMARK_(cljs.core.first(data)))))?cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__66332_SHARP_){
+return cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(p1__66332_SHARP_,new cljs.core.Keyword(null,"_uuid","_uuid",797900280));
+}),data):data);
+return cljs.core.assoc_in(cljs.core.assoc_in(db,new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"user-input","user-input",-504242422),new cljs.core.Keyword(null,"malli","malli",814072082),new cljs.core.Keyword(null,"default","default",-1987822328),new cljs.core.Keyword(null,"inference-input","inference-input",1942128493)], null),bb_web_ds_tools.components.malli.pretty_print_str(clean_data)),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"input-format","input-format",-422703481)], null),new cljs.core.Keyword(null,"edn","edn",1317840885));
 } else {
 return db;
 }
 }));
-re_frame.core.reg_event_fx.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","validate","malli/validate",-313382926),(function (p__39904,_){
-var map__39905 = p__39904;
-var map__39905__$1 = cljs.core.__destructure_map(map__39905);
-var db = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39905__$1,new cljs.core.Keyword(null,"db","db",993250759));
-var map__39906 = bb_web_ds_tools.views.malli.get_malli_state(db);
-var map__39906__$1 = cljs.core.__destructure_map(map__39906);
-var schema_text = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39906__$1,new cljs.core.Keyword(null,"schema-text","schema-text",-90970505));
-var inference_input = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39906__$1,new cljs.core.Keyword(null,"inference-input","inference-input",1942128493));
-var input_fmt = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39906__$1,new cljs.core.Keyword(null,"input-fmt","input-fmt",-995230963));
+re_frame.core.reg_event_fx.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","validate","malli/validate",-313382926),(function (p__66342,_){
+var map__66343 = p__66342;
+var map__66343__$1 = cljs.core.__destructure_map(map__66343);
+var db = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66343__$1,new cljs.core.Keyword(null,"db","db",993250759));
+var map__66344 = bb_web_ds_tools.views.malli.get_malli_state(db);
+var map__66344__$1 = cljs.core.__destructure_map(map__66344);
+var schema_text = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66344__$1,new cljs.core.Keyword(null,"schema-text","schema-text",-90970505));
+var inference_input = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66344__$1,new cljs.core.Keyword(null,"inference-input","inference-input",1942128493));
+var input_fmt = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66344__$1,new cljs.core.Keyword(null,"input-fmt","input-fmt",-995230963));
 var schema_result = bb_web_ds_tools.components.malli.parse_schema_and_generate(schema_text);
-var input_data = (function (){var G__39907 = input_fmt;
-var G__39907__$1 = (((G__39907 instanceof cljs.core.Keyword))?G__39907.fqn:null);
-switch (G__39907__$1) {
-case "edn":
-return bb_web_ds_tools.components.malli.detect_and_parse(inference_input);
-
-break;
-default:
-return bb_web_ds_tools.utils.dataset_processing.parse_dataset.cljs$core$IFn$_invoke$arity$2(input_fmt,inference_input);
-
-}
-})();
+var input_data = bb_web_ds_tools.views.malli.parse_malli_input(input_fmt,inference_input);
 if(cljs.core.truth_(new cljs.core.Keyword(null,"success","success",1890645906).cljs$core$IFn$_invoke$arity$1(schema_result))){
 var result = bb_web_ds_tools.components.malli.validate_data(new cljs.core.Keyword(null,"schema","schema",-1582001791).cljs$core$IFn$_invoke$arity$1(schema_result),input_data);
-return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"db","db",993250759),cljs.core.assoc_in(db,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"validation-result","validation-result",2129171031)], null),new cljs.core.Keyword(null,"result","result",1415092211).cljs$core$IFn$_invoke$arity$1(result))], null);
+return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"db","db",993250759),cljs.core.assoc_in(db,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"validation-result","validation-result",2129171031)], null),(function (){var or__5162__auto__ = new cljs.core.Keyword(null,"result","result",1415092211).cljs$core$IFn$_invoke$arity$1(result);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return new cljs.core.Keyword(null,"error","error",-978969032).cljs$core$IFn$_invoke$arity$1(result);
+}
+})())], null);
 } else {
 return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"db","db",993250759),cljs.core.assoc_in(db,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","malli","bb-web-ds-tools.views.malli/malli",-838390964),new cljs.core.Keyword(null,"validation-result","validation-result",2129171031)], null),new cljs.core.Keyword(null,"error","error",-978969032).cljs$core$IFn$_invoke$arity$1(schema_result))], null);
 }
 }));
-re_frame.core.reg_event_fx.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","transform-json","malli/transform-json",-1883425606),(function (p__39908,_){
-var map__39909 = p__39908;
-var map__39909__$1 = cljs.core.__destructure_map(map__39909);
-var db = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39909__$1,new cljs.core.Keyword(null,"db","db",993250759));
-var map__39910 = bb_web_ds_tools.views.malli.get_malli_state(db);
-var map__39910__$1 = cljs.core.__destructure_map(map__39910);
-var schema_text = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39910__$1,new cljs.core.Keyword(null,"schema-text","schema-text",-90970505));
+re_frame.core.reg_event_fx.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","transform-json","malli/transform-json",-1883425606),(function (p__66345,_){
+var map__66346 = p__66345;
+var map__66346__$1 = cljs.core.__destructure_map(map__66346);
+var db = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66346__$1,new cljs.core.Keyword(null,"db","db",993250759));
+var map__66347 = bb_web_ds_tools.views.malli.get_malli_state(db);
+var map__66347__$1 = cljs.core.__destructure_map(map__66347);
+var schema_text = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66347__$1,new cljs.core.Keyword(null,"schema-text","schema-text",-90970505));
 var schema_result = bb_web_ds_tools.components.malli.parse_schema_and_generate(schema_text);
 if(cljs.core.truth_(new cljs.core.Keyword(null,"success","success",1890645906).cljs$core$IFn$_invoke$arity$1(schema_result))){
 var result = bb_web_ds_tools.components.malli.transform_to_json_schema(new cljs.core.Keyword(null,"schema","schema",-1582001791).cljs$core$IFn$_invoke$arity$1(schema_result));
@@ -235,10 +613,28 @@ return new cljs.core.Keyword(null,"validation-result","validation-result",212917
 re_frame.core.reg_sub.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword("malli","json-schema-result","malli/json-schema-result",-281547296),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","component-root","malli/component-root",-523952967)], null),(function (root,_){
 return new cljs.core.Keyword(null,"json-schema-result","json-schema-result",-177590013).cljs$core$IFn$_invoke$arity$1(root);
 })], 0));
-re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","set-mobile-view-mode","malli/set-mobile-view-mode",-106520217),(function (db,p__39917){
-var vec__39919 = p__39917;
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39919,(0),null);
-var mode = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39919,(1),null);
+re_frame.core.reg_sub.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword("bb-web-ds-tools.views.malli","vfs-bind-target","bb-web-ds-tools.views.malli/vfs-bind-target",1430460716),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","component-root","malli/component-root",-523952967)], null),new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.vfs.state","active-tab-path","bb-web-ds-tools.vfs.state/active-tab-path",999099528),new cljs.core.Keyword(null,"malli","malli",814072082)], null),(function (p__66366,_){
+var vec__66367 = p__66366;
+var root = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66367,(0),null);
+var active_path = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66367,(1),null);
+var override_path = new cljs.core.Keyword(null,"vfs-bind-path","vfs-bind-path",-1570920701).cljs$core$IFn$_invoke$arity$1(root);
+var override_target = new cljs.core.Keyword(null,"vfs-bind-target","vfs-bind-target",-1681717698).cljs$core$IFn$_invoke$arity$1(root);
+if(cljs.core.truth_((function (){var and__5160__auto__ = override_target;
+if(cljs.core.truth_(and__5160__auto__)){
+return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(override_path,active_path);
+} else {
+return and__5160__auto__;
+}
+})())){
+return override_target;
+} else {
+return bb_web_ds_tools.views.malli.default_bind_target(active_path);
+}
+})], 0));
+re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli","set-mobile-view-mode","malli/set-mobile-view-mode",-106520217),(function (db,p__66370){
+var vec__66371 = p__66370;
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66371,(0),null);
+var mode = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66371,(1),null);
 return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(db,new cljs.core.Keyword("bb-web-ds-tools.views.malli","mobile-view-mode","bb-web-ds-tools.views.malli/mobile-view-mode",-797281576),mode);
 }));
 re_frame.core.reg_sub.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword("bb-web-ds-tools.views.malli","mobile-view-mode","bb-web-ds-tools.views.malli/mobile-view-mode",-797281576),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([(function (db,_){
@@ -251,79 +647,227 @@ return (set_mode_fn.cljs$core$IFn$_invoke$arity$1 ? set_mode_fn.cljs$core$IFn$_i
 return (set_mode_fn.cljs$core$IFn$_invoke$arity$1 ? set_mode_fn.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"portal","portal",2002989957)) : set_mode_fn.call(null,new cljs.core.Keyword(null,"portal","portal",2002989957)));
 }),new cljs.core.Keyword(null,"class","class",-2030961996),"form-radio text-blue-600"], null)], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),"Portal"], null)], null)], null);
 });
-re_frame.core.reg_sub.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword("malli","inference-view-state","malli/inference-view-state",-864156552),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","inference-input","malli/inference-input",2111715866)], null),new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","inferred-schema","malli/inferred-schema",1451039750)], null),new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.datasets","items","bb-web-ds-tools.views.datasets/items",-2099094664)], null),new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","input-format","malli/input-format",-455291986)], null),new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","max-enum-values","malli/max-enum-values",1733036801)], null),(function (p__39922,_){
-var vec__39923 = p__39922;
-var inference_input = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39923,(0),null);
-var inferred_schema = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39923,(1),null);
-var datasets = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39923,(2),null);
-var input_format = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39923,(3),null);
-var max_enum_values = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39923,(4),null);
+re_frame.core.reg_sub.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword("malli","inference-view-state","malli/inference-view-state",-864156552),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","inference-input","malli/inference-input",2111715866)], null),new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","inferred-schema","malli/inferred-schema",1451039750)], null),new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.datasets","items","bb-web-ds-tools.views.datasets/items",-2099094664)], null),new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","input-format","malli/input-format",-455291986)], null),new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","max-enum-values","malli/max-enum-values",1733036801)], null),(function (p__66374,_){
+var vec__66375 = p__66374;
+var inference_input = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66375,(0),null);
+var inferred_schema = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66375,(1),null);
+var datasets = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66375,(2),null);
+var input_format = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66375,(3),null);
+var max_enum_values = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66375,(4),null);
 return new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"inference-input","inference-input",1942128493),inference_input,new cljs.core.Keyword(null,"inferred-schema","inferred-schema",1558411545),inferred_schema,new cljs.core.Keyword(null,"datasets","datasets",1896364419),datasets,new cljs.core.Keyword(null,"input-format","input-format",-422703481),input_format,new cljs.core.Keyword(null,"max-enum-values","max-enum-values",1635637276),max_enum_values], null);
 })], 0));
-re_frame.core.reg_sub.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword("malli","generation-view-state","malli/generation-view-state",474874594),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","schema-text","malli/schema-text",-196762812)], null),new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","generated-data","malli/generated-data",-777359584)], null),new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","generation-samples","malli/generation-samples",292630870)], null),new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","generation-format","malli/generation-format",-1660729782)], null),(function (p__39926,_){
-var vec__39927 = p__39926;
-var schema_text = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39927,(0),null);
-var generated_data = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39927,(1),null);
-var samples = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39927,(2),null);
-var fmt = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39927,(3),null);
+re_frame.core.reg_sub.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword("malli","generation-view-state","malli/generation-view-state",474874594),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","schema-text","malli/schema-text",-196762812)], null),new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","generated-data","malli/generated-data",-777359584)], null),new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","generation-samples","malli/generation-samples",292630870)], null),new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","generation-format","malli/generation-format",-1660729782)], null),(function (p__66378,_){
+var vec__66379 = p__66378;
+var schema_text = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66379,(0),null);
+var generated_data = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66379,(1),null);
+var samples = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66379,(2),null);
+var fmt = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66379,(3),null);
 return new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"schema-text","schema-text",-90970505),schema_text,new cljs.core.Keyword(null,"generated-data","generated-data",-924406973),generated_data,new cljs.core.Keyword(null,"samples","samples",635504833),samples,new cljs.core.Keyword(null,"gen-fmt","gen-fmt",1574891958),fmt], null);
 })], 0));
-re_frame.core.reg_sub.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword("malli","validation-view-state","malli/validation-view-state",1493956709),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","schema-text","malli/schema-text",-196762812)], null),new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","inference-input","malli/inference-input",2111715866)], null),new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","input-format","malli/input-format",-455291986)], null),new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","validation-result","malli/validation-result",-1935991260)], null),(function (p__39930,_){
-var vec__39931 = p__39930;
-var schema_text = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39931,(0),null);
-var inference_input = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39931,(1),null);
-var input_format = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39931,(2),null);
-var validation_result = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39931,(3),null);
+re_frame.core.reg_sub.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword("malli","validation-view-state","malli/validation-view-state",1493956709),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","schema-text","malli/schema-text",-196762812)], null),new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","inference-input","malli/inference-input",2111715866)], null),new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","input-format","malli/input-format",-455291986)], null),new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","validation-result","malli/validation-result",-1935991260)], null),(function (p__66382,_){
+var vec__66383 = p__66382;
+var schema_text = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66383,(0),null);
+var inference_input = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66383,(1),null);
+var input_format = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66383,(2),null);
+var validation_result = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66383,(3),null);
 return new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"schema-text","schema-text",-90970505),schema_text,new cljs.core.Keyword(null,"inference-input","inference-input",1942128493),inference_input,new cljs.core.Keyword(null,"input-format","input-format",-422703481),input_format,new cljs.core.Keyword(null,"validation-result","validation-result",2129171031),validation_result], null);
 })], 0));
-re_frame.core.reg_sub.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword("malli","json-schema-view-state","malli/json-schema-view-state",660889389),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","schema-text","malli/schema-text",-196762812)], null),new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","json-schema-result","malli/json-schema-result",-281547296)], null),(function (p__39934,_){
-var vec__39935 = p__39934;
-var schema_text = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39935,(0),null);
-var json_schema_result = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39935,(1),null);
+re_frame.core.reg_sub.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword("malli","json-schema-view-state","malli/json-schema-view-state",660889389),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","schema-text","malli/schema-text",-196762812)], null),new cljs.core.Keyword(null,"<-","<-",760412998),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","json-schema-result","malli/json-schema-result",-281547296)], null),(function (p__66386,_){
+var vec__66387 = p__66386;
+var schema_text = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66387,(0),null);
+var json_schema_result = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66387,(1),null);
 return new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"schema-text","schema-text",-90970505),schema_text,new cljs.core.Keyword(null,"json-schema-result","json-schema-result",-177590013),json_schema_result], null);
 })], 0));
 /**
+ * Renders a Malli output Portal panel with an inline VFS path input and
+ * 'Save Output -> VFS' button.
+ * 
+ *   Args:
+ *  opts (map):
+ *    - :title (string): Output section label.
+ *    - :output (any): Value submitted to Portal.
+ *    - :default-path (string): Default VFS path for saving output.
+ * 
+ *   Returns:
+ *  vector: A hiccup vector.
+ */
+bb_web_ds_tools.views.malli.malli_output_panel = (function bb_web_ds_tools$views$malli$malli_output_panel(_){
+var with_let66391 = reagent.ratom.with_let_values(new cljs.core.Keyword(null,"with-let66391","with-let66391",-1261184053));
+var temp__5829__auto___66719 = reagent.ratom._STAR_ratom_context_STAR_;
+if((temp__5829__auto___66719 == null)){
+} else {
+var c__24995__auto___66721 = temp__5829__auto___66719;
+if((with_let66391.generation === c__24995__auto___66721.ratomGeneration)){
+if(reagent.debug.has_console){
+((reagent.debug.tracking)?reagent.debug.track_console:console).error((""+"Warning: The same with-let is being used more "+"than once in the same reactive context."));
+} else {
+}
+} else {
+}
+
+(with_let66391.generation = c__24995__auto___66721.ratomGeneration);
+}
+
+var init66392 = (with_let66391.length === (0));
+var path_input = ((((init66392) || (cljs.core.not(with_let66391.hasOwnProperty((0))))))?(with_let66391[(0)] = reagent.core.atom.cljs$core$IFn$_invoke$arity$1(null)):(with_let66391[(0)]));
+var last_default = ((((init66392) || (cljs.core.not(with_let66391.hasOwnProperty((1))))))?(with_let66391[(1)] = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null)):(with_let66391[(1)]));
+var res66404 = (function (p__66405){
+var map__66406 = p__66405;
+var map__66406__$1 = cljs.core.__destructure_map(map__66406);
+var title = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66406__$1,new cljs.core.Keyword(null,"title","title",636505583));
+var output = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66406__$1,new cljs.core.Keyword(null,"output","output",-1105869043));
+var default_path = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66406__$1,new cljs.core.Keyword(null,"default-path","default-path",-1046856029));
+if(cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(cljs.core.deref(last_default),default_path)){
+cljs.core.reset_BANG_(last_default,default_path);
+
+cljs.core.reset_BANG_(path_input,(function (){var or__5162__auto__ = default_path;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return "";
+}
+})());
+} else {
+}
+
+var save_path = clojure.string.trim((function (){var or__5162__auto__ = cljs.core.deref(path_input);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+var or__5162__auto____$1 = default_path;
+if(cljs.core.truth_(or__5162__auto____$1)){
+return or__5162__auto____$1;
+} else {
+return "";
+}
+}
+})());
+var out_str = (((output == null))?"":((typeof output === 'string')?output:bb_web_ds_tools.components.malli.pretty_print_str(output)
+));
+var disabled_QMARK_ = ((clojure.string.blank_QMARK_(out_str)) || (clojure.string.blank_QMARK_(save_path)));
+return new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex-1 min-w-0 w-full h-full flex flex-col overflow-hidden"], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 border-b shrink-0 "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_main)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_toolbar))], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"text-xs font-semibold "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_accent))], null),(function (){var or__5162__auto__ = title;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return "Output";
+}
+})()], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex items-center gap-1.5"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"input","input",556931961),new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"type","type",1174270348),"text",new cljs.core.Keyword(null,"aria-label","aria-label",455891514),(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1((function (){var or__5162__auto__ = title;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return "Output";
+}
+})())+" VFS path"),new cljs.core.Keyword(null,"class","class",-2030961996),(""+"w-44 text-xs py-0.5 px-2 min-h-[24px] font-mono rounded border "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_input)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_primary)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_default)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_focus)+" focus-visible:outline focus-visible:outline-2"),new cljs.core.Keyword(null,"value","value",305978217),(function (){var or__5162__auto__ = cljs.core.deref(path_input);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+var or__5162__auto____$1 = default_path;
+if(cljs.core.truth_(or__5162__auto____$1)){
+return or__5162__auto____$1;
+} else {
+return "";
+}
+}
+})(),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__66390_SHARP_){
+return cljs.core.reset_BANG_(path_input,p1__66390_SHARP_.target.value);
+})], null)], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"xs","xs",649443341),new cljs.core.Keyword(null,"disabled","disabled",-1529784218),disabled_QMARK_,new cljs.core.Keyword(null,"title","title",636505583),(""+"Save "+cljs.core.str.cljs$core$IFn$_invoke$arity$1((function (){var or__5162__auto__ = title;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return "output";
+}
+})())+" to Workspace VFS"),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.vfs.state","create-file-from-buffer","bb-web-ds-tools.vfs.state/create-file-from-buffer",-1740371394),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"path","path",-188191168),save_path,new cljs.core.Keyword(null,"content","content",15833224),out_str], null)], null));
+})], null),"Save Output \u2192 VFS"], null)], null)], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex-1 min-h-0 relative w-full overflow-hidden"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"absolute inset-0"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.portal.portal_panel,output], null)], null)], null)], null);
+});
+return res66404;
+});
+/**
  * Generates props for the unified view in Inference mode.
  */
-bb_web_ds_tools.views.malli.get_inference_props = (function bb_web_ds_tools$views$malli$get_inference_props(p__39941){
-var map__39942 = p__39941;
-var map__39942__$1 = cljs.core.__destructure_map(map__39942);
-var inference_input = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39942__$1,new cljs.core.Keyword(null,"inference-input","inference-input",1942128493));
-var inferred_schema = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39942__$1,new cljs.core.Keyword(null,"inferred-schema","inferred-schema",1558411545));
-var datasets = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39942__$1,new cljs.core.Keyword(null,"datasets","datasets",1896364419));
-var input_format = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39942__$1,new cljs.core.Keyword(null,"input-format","input-format",-422703481));
-var max_enum_values = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39942__$1,new cljs.core.Keyword(null,"max-enum-values","max-enum-values",1635637276));
-return new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"actions","actions",-812656882),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"<>","<>",1280186386),new cljs.core.PersistentVector(null, 10, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.layout.flex_row,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"space-x-2 items-center flex-wrap gap-y-2"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"sm","sm",-1402575065),new cljs.core.Keyword(null,"variant","variant",-424354234),((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(input_format,new cljs.core.Keyword(null,"edn","edn",1317840885)))?new cljs.core.Keyword(null,"primary","primary",817773892):null),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
+bb_web_ds_tools.views.malli.get_inference_props = (function bb_web_ds_tools$views$malli$get_inference_props(p__66426){
+var map__66427 = p__66426;
+var map__66427__$1 = cljs.core.__destructure_map(map__66427);
+var inference_input = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66427__$1,new cljs.core.Keyword(null,"inference-input","inference-input",1942128493));
+var inferred_schema = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66427__$1,new cljs.core.Keyword(null,"inferred-schema","inferred-schema",1558411545));
+var datasets = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66427__$1,new cljs.core.Keyword(null,"datasets","datasets",1896364419));
+var input_format = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66427__$1,new cljs.core.Keyword(null,"input-format","input-format",-422703481));
+var max_enum_values = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66427__$1,new cljs.core.Keyword(null,"max-enum-values","max-enum-values",1635637276));
+var vfs_file = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66427__$1,new cljs.core.Keyword(null,"vfs-file","vfs-file",-953978715));
+var active_path = (function (){var or__5162__auto__ = new cljs.core.Keyword(null,"path","path",-188191168).cljs$core$IFn$_invoke$arity$1(vfs_file);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return new cljs.core.Keyword("file","path","file/path",-191335748).cljs$core$IFn$_invoke$arity$1(vfs_file);
+}
+})();
+var vfs_fmt = (cljs.core.truth_(active_path)?(function (){var or__5162__auto__ = new cljs.core.Keyword("file","format","file/format",-1320554930).cljs$core$IFn$_invoke$arity$1(vfs_file);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return bb_web_ds_tools.domain.formats.format_from_filename.cljs$core$IFn$_invoke$arity$2(active_path,new cljs.core.Keyword(null,"text","text",-1790561697));
+}
+})():null);
+var editor_val = (cljs.core.truth_(active_path)?(function (){var or__5162__auto__ = new cljs.core.Keyword("file","content","file/content",12680964).cljs$core$IFn$_invoke$arity$1(vfs_file);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return "";
+}
+})():(function (){var or__5162__auto__ = inference_input;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return "";
+}
+})());
+var editor_key = (cljs.core.truth_(active_path)?(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(active_path)+":"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.name((function (){var or__5162__auto__ = vfs_fmt;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return new cljs.core.Keyword(null,"text","text",-1790561697);
+}
+})()))):"scratch:inference");
+var fmt = (function (){var or__5162__auto__ = input_format;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return new cljs.core.Keyword(null,"edn","edn",1317840885);
+}
+})();
+return new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"actions","actions",-812656882),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"<>","<>",1280186386),new cljs.core.PersistentVector(null, 11, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.layout.flex_row,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"space-x-2 items-center flex-wrap gap-y-2"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"sm","sm",-1402575065),new cljs.core.Keyword(null,"variant","variant",-424354234),((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(fmt,new cljs.core.Keyword(null,"edn","edn",1317840885)))?new cljs.core.Keyword(null,"primary","primary",817773892):null),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
 return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","set-input-format","malli/set-input-format",1977658647),new cljs.core.Keyword(null,"edn","edn",1317840885)], null));
-})], null),"EDN"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"sm","sm",-1402575065),new cljs.core.Keyword(null,"variant","variant",-424354234),((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(input_format,new cljs.core.Keyword(null,"csv","csv",-1164440893)))?new cljs.core.Keyword(null,"primary","primary",817773892):null),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
+})], null),"EDN"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"sm","sm",-1402575065),new cljs.core.Keyword(null,"variant","variant",-424354234),((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(fmt,new cljs.core.Keyword(null,"csv","csv",-1164440893)))?new cljs.core.Keyword(null,"primary","primary",817773892):null),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
 return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","set-input-format","malli/set-input-format",1977658647),new cljs.core.Keyword(null,"csv","csv",-1164440893)], null));
-})], null),"CSV"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"sm","sm",-1402575065),new cljs.core.Keyword(null,"variant","variant",-424354234),((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(input_format,new cljs.core.Keyword(null,"tsv","tsv",-1254214356)))?new cljs.core.Keyword(null,"primary","primary",817773892):null),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
+})], null),"CSV"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"sm","sm",-1402575065),new cljs.core.Keyword(null,"variant","variant",-424354234),((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(fmt,new cljs.core.Keyword(null,"tsv","tsv",-1254214356)))?new cljs.core.Keyword(null,"primary","primary",817773892):null),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
 return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","set-input-format","malli/set-input-format",1977658647),new cljs.core.Keyword(null,"tsv","tsv",-1254214356)], null));
-})], null),"TSV"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"sm","sm",-1402575065),new cljs.core.Keyword(null,"variant","variant",-424354234),((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(input_format,new cljs.core.Keyword(null,"json","json",1279968570)))?new cljs.core.Keyword(null,"primary","primary",817773892):null),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
+})], null),"TSV"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"sm","sm",-1402575065),new cljs.core.Keyword(null,"variant","variant",-424354234),((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(fmt,new cljs.core.Keyword(null,"json","json",1279968570)))?new cljs.core.Keyword(null,"primary","primary",817773892):null),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
 return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","set-input-format","malli/set-input-format",1977658647),new cljs.core.Keyword(null,"json","json",1279968570)], null));
-})], null),"JSON"], null),((cljs.core.seq(datasets))?new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex items-center space-x-2"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),["text-xs ",bb_web_ds_tools.theme.text_secondary].join('')], null),"Load:"], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.select,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"class","class",-2030961996),"py-1 px-2 text-sm",new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__39938_SHARP_){
-return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","load-dataset","malli/load-dataset",1165029264),p1__39938_SHARP_.target.value], null));
-}),new cljs.core.Keyword(null,"value","value",305978217),""], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"option","option",65132272),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"value","value",305978217),""], null),"Select Dataset..."], null),(function (){var iter__5503__auto__ = (function bb_web_ds_tools$views$malli$get_inference_props_$_iter__39943(s__39944){
+})], null),"JSON"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"sm","sm",-1402575065),new cljs.core.Keyword(null,"variant","variant",-424354234),((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(fmt,new cljs.core.Keyword(null,"yaml","yaml",2065170959)))?new cljs.core.Keyword(null,"primary","primary",817773892):null),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","set-input-format","malli/set-input-format",1977658647),new cljs.core.Keyword(null,"yaml","yaml",2065170959)], null));
+})], null),"YAML"], null),((cljs.core.seq(datasets))?new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex items-center space-x-2"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"text-xs "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_secondary))], null),"Load:"], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.select,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"class","class",-2030961996),"py-1 px-2 text-sm",new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__66407_SHARP_){
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","load-dataset","malli/load-dataset",1165029264),p1__66407_SHARP_.target.value], null));
+}),new cljs.core.Keyword(null,"value","value",305978217),""], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"option","option",65132272),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"value","value",305978217),""], null),"Select Dataset..."], null),(function (){var iter__5649__auto__ = (function bb_web_ds_tools$views$malli$get_inference_props_$_iter__66434(s__66435){
 return (new cljs.core.LazySeq(null,(function (){
-var s__39944__$1 = s__39944;
+var s__66435__$1 = s__66435;
 while(true){
-var temp__5825__auto__ = cljs.core.seq(s__39944__$1);
+var temp__5825__auto__ = cljs.core.seq(s__66435__$1);
 if(temp__5825__auto__){
-var s__39944__$2 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(s__39944__$2)){
-var c__5501__auto__ = cljs.core.chunk_first(s__39944__$2);
-var size__5502__auto__ = cljs.core.count(c__5501__auto__);
-var b__39946 = cljs.core.chunk_buffer(size__5502__auto__);
-if((function (){var i__39945 = (0);
+var s__66435__$2 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(s__66435__$2)){
+var c__5647__auto__ = cljs.core.chunk_first(s__66435__$2);
+var size__5648__auto__ = cljs.core.count(c__5647__auto__);
+var b__66437 = cljs.core.chunk_buffer(size__5648__auto__);
+if((function (){var i__66436 = (0);
 while(true){
-if((i__39945 < size__5502__auto__)){
-var vec__39947 = cljs.core._nth(c__5501__auto__,i__39945);
-var id = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39947,(0),null);
-var ds = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39947,(1),null);
-cljs.core.chunk_append(b__39946,new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"option","option",65132272),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"key","key",-1516042587),id,new cljs.core.Keyword(null,"value","value",305978217),id], null),new cljs.core.Keyword(null,"name","name",1843675177).cljs$core$IFn$_invoke$arity$1(ds)], null));
+if((i__66436 < size__5648__auto__)){
+var vec__66438 = cljs.core._nth(c__5647__auto__,i__66436);
+var id = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66438,(0),null);
+var ds = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66438,(1),null);
+cljs.core.chunk_append(b__66437,new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"option","option",65132272),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"key","key",-1516042587),id,new cljs.core.Keyword(null,"value","value",305978217),id], null),new cljs.core.Keyword(null,"name","name",1843675177).cljs$core$IFn$_invoke$arity$1(ds)], null));
 
-var G__39971 = (i__39945 + (1));
-i__39945 = G__39971;
+var G__66739 = (i__66436 + (1));
+i__66436 = G__66739;
 continue;
 } else {
 return true;
@@ -331,15 +875,15 @@ return true;
 break;
 }
 })()){
-return cljs.core.chunk_cons(cljs.core.chunk(b__39946),bb_web_ds_tools$views$malli$get_inference_props_$_iter__39943(cljs.core.chunk_rest(s__39944__$2)));
+return cljs.core.chunk_cons(cljs.core.chunk(b__66437),bb_web_ds_tools$views$malli$get_inference_props_$_iter__66434(cljs.core.chunk_rest(s__66435__$2)));
 } else {
-return cljs.core.chunk_cons(cljs.core.chunk(b__39946),null);
+return cljs.core.chunk_cons(cljs.core.chunk(b__66437),null);
 }
 } else {
-var vec__39950 = cljs.core.first(s__39944__$2);
-var id = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39950,(0),null);
-var ds = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39950,(1),null);
-return cljs.core.cons(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"option","option",65132272),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"key","key",-1516042587),id,new cljs.core.Keyword(null,"value","value",305978217),id], null),new cljs.core.Keyword(null,"name","name",1843675177).cljs$core$IFn$_invoke$arity$1(ds)], null),bb_web_ds_tools$views$malli$get_inference_props_$_iter__39943(cljs.core.rest(s__39944__$2)));
+var vec__66443 = cljs.core.first(s__66435__$2);
+var id = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66443,(0),null);
+var ds = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66443,(1),null);
+return cljs.core.cons(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"option","option",65132272),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"key","key",-1516042587),id,new cljs.core.Keyword(null,"value","value",305978217),id], null),new cljs.core.Keyword(null,"name","name",1843675177).cljs$core$IFn$_invoke$arity$1(ds)], null),bb_web_ds_tools$views$malli$get_inference_props_$_iter__66434(cljs.core.rest(s__66435__$2)));
 }
 } else {
 return null;
@@ -348,141 +892,547 @@ break;
 }
 }),null,null));
 });
-return iter__5503__auto__(datasets);
-})()], null)], null):null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex items-center gap-1 ml-2"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"text-xs"], null),"Max Enum:"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.input,new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"type","type",1174270348),"number",new cljs.core.Keyword(null,"class","class",-2030961996),"w-16 py-1 px-2 text-sm",new cljs.core.Keyword(null,"min","min",444991522),"1",new cljs.core.Keyword(null,"max","max",61366548),"100",new cljs.core.Keyword(null,"value","value",305978217),max_enum_values,new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__39939_SHARP_){
-return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","set-max-enum-values","malli/set-max-enum-values",-2140449014),p1__39939_SHARP_.target.value], null));
+return iter__5649__auto__(datasets);
+})()], null)], null):null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex items-center gap-1 ml-2"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"text-xs"], null),"Max Enum:"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.input,new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"type","type",1174270348),"number",new cljs.core.Keyword(null,"class","class",-2030961996),"w-16 py-1 px-2 text-sm",new cljs.core.Keyword(null,"min","min",444991522),"1",new cljs.core.Keyword(null,"max","max",61366548),"100",new cljs.core.Keyword(null,"value","value",305978217),(function (){var or__5162__auto__ = max_enum_values;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return (10);
+}
+})(),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__66408_SHARP_){
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","set-max-enum-values","malli/set-max-enum-values",-2140449014),p1__66408_SHARP_.target.value], null));
 })], null)], null)], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"sm","sm",-1402575065),new cljs.core.Keyword(null,"variant","variant",-424354234),new cljs.core.Keyword(null,"primary","primary",817773892),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
 return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","infer-schema","malli/infer-schema",-2069021170)], null));
-})], null),"Infer Schema"], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),["ml-4 text-xs ",bb_web_ds_tools.theme.text_secondary," hidden md:block"].join('')], null),"CLI: ",new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"code","code",1586293142),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"bg-black/20 p-1 rounded"], null),"bb -x bb-web-ds-tools.cli.malli/infer"], null)], null)], null)], null),new cljs.core.Keyword(null,"title","title",636505583),"Input Data",new cljs.core.Keyword(null,"wiki-key","wiki-key",-1495409073),new cljs.core.Keyword(null,"malli","malli",814072082),new cljs.core.Keyword(null,"editor","editor",-989377770),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.editor.monaco_editor,new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"value","value",305978217),inference_input,new cljs.core.Keyword(null,"language","language",-1591107564),(function (){var G__39953 = input_format;
-var G__39953__$1 = (((G__39953 instanceof cljs.core.Keyword))?G__39953.fqn:null);
-switch (G__39953__$1) {
-case "edn":
-return "clojure";
-
-break;
-case "json":
-return "json";
-
-break;
-default:
-return "plaintext";
-
+})], null),"Infer Schema"], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"ml-4 text-xs "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_secondary)+" hidden md:block")], null),"CLI: ",new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"code","code",1586293142),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"bg-black/20 p-1 rounded"], null),"bb -x bb-web-ds-tools.cli.malli/infer"], null)], null)], null)], null),new cljs.core.Keyword(null,"title","title",636505583),"Input Data",new cljs.core.Keyword(null,"wiki-key","wiki-key",-1495409073),new cljs.core.Keyword(null,"malli","malli",814072082),new cljs.core.Keyword(null,"editor","editor",-989377770),cljs.core.with_meta(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.editor.monaco_editor,new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"value","value",305978217),editor_val,new cljs.core.Keyword(null,"language","language",-1591107564),bb_web_ds_tools.views.malli.monaco_lang_for_input_format(fmt),new cljs.core.Keyword(null,"options","options",99638489),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"rulers","rulers",756731282),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [(80)], null),new cljs.core.Keyword(null,"lineNumbers","lineNumbers",1374890941),"off"], null),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (val){
+if(cljs.core.truth_(active_path)){
+re_frame.core.dispatch(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.vfs.state","write-file","bb-web-ds-tools.vfs.state/write-file",78632367),active_path,val], null));
+} else {
 }
-})(),new cljs.core.Keyword(null,"options","options",99638489),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"rulers","rulers",756731282),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [(80)], null),new cljs.core.Keyword(null,"lineNumbers","lineNumbers",1374890941),"off"], null),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__39940_SHARP_){
-return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","update-inference-input","malli/update-inference-input",-2041829946),p1__39940_SHARP_], null));
-})], null)], null),new cljs.core.Keyword(null,"output","output",-1105869043),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.portal.portal_panel,inferred_schema], null)], null);
+
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","update-inference-input","malli/update-inference-input",-2041829946),val], null));
+})], null)], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"key","key",-1516042587),editor_key], null)),new cljs.core.Keyword(null,"output","output",-1105869043),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.views.malli.malli_output_panel,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"title","title",636505583),"Inferred Schema",new cljs.core.Keyword(null,"output","output",-1105869043),inferred_schema,new cljs.core.Keyword(null,"default-path","default-path",-1046856029),"/schemas/inferred.edn"], null)], null)], null);
 });
 /**
  * Generates props for the unified view in Generation mode.
  */
-bb_web_ds_tools.views.malli.get_generation_props = (function bb_web_ds_tools$views$malli$get_generation_props(p__39957){
-var map__39958 = p__39957;
-var map__39958__$1 = cljs.core.__destructure_map(map__39958);
-var schema_text = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39958__$1,new cljs.core.Keyword(null,"schema-text","schema-text",-90970505));
-var generated_data = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39958__$1,new cljs.core.Keyword(null,"generated-data","generated-data",-924406973));
-var samples = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39958__$1,new cljs.core.Keyword(null,"samples","samples",635504833));
-var gen_fmt = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39958__$1,new cljs.core.Keyword(null,"gen-fmt","gen-fmt",1574891958));
-return new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"actions","actions",-812656882),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"<>","<>",1280186386),new cljs.core.PersistentVector(null, 7, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.layout.flex_row,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"items-center gap-2 flex-wrap"], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex items-center gap-1"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"text-xs"], null),"Samples:"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.input,new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"type","type",1174270348),"number",new cljs.core.Keyword(null,"class","class",-2030961996),"w-16 py-1 px-2 text-sm",new cljs.core.Keyword(null,"min","min",444991522),"1",new cljs.core.Keyword(null,"max","max",61366548),"100",new cljs.core.Keyword(null,"value","value",305978217),samples,new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__39954_SHARP_){
-return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","set-generation-samples","malli/set-generation-samples",-986788539),p1__39954_SHARP_.target.value], null));
-})], null)], null)], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex items-center gap-1"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"text-xs"], null),"Format:"], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.select,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"class","class",-2030961996),"py-1 px-2 text-sm",new cljs.core.Keyword(null,"value","value",305978217),gen_fmt,new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__39955_SHARP_){
-return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","set-generation-format","malli/set-generation-format",-404570060),cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(p1__39955_SHARP_.target.value)], null));
+bb_web_ds_tools.views.malli.get_generation_props = (function bb_web_ds_tools$views$malli$get_generation_props(p__66456){
+var map__66457 = p__66456;
+var map__66457__$1 = cljs.core.__destructure_map(map__66457);
+var schema_text = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66457__$1,new cljs.core.Keyword(null,"schema-text","schema-text",-90970505));
+var generated_data = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66457__$1,new cljs.core.Keyword(null,"generated-data","generated-data",-924406973));
+var samples = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66457__$1,new cljs.core.Keyword(null,"samples","samples",635504833));
+var gen_fmt = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66457__$1,new cljs.core.Keyword(null,"gen-fmt","gen-fmt",1574891958));
+var vfs_file = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66457__$1,new cljs.core.Keyword(null,"vfs-file","vfs-file",-953978715));
+var active_path = (function (){var or__5162__auto__ = new cljs.core.Keyword(null,"path","path",-188191168).cljs$core$IFn$_invoke$arity$1(vfs_file);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return new cljs.core.Keyword("file","path","file/path",-191335748).cljs$core$IFn$_invoke$arity$1(vfs_file);
+}
+})();
+var editor_val = (cljs.core.truth_(active_path)?(function (){var or__5162__auto__ = new cljs.core.Keyword("file","content","file/content",12680964).cljs$core$IFn$_invoke$arity$1(vfs_file);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return "";
+}
+})():(function (){var or__5162__auto__ = schema_text;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return "";
+}
+})());
+var editor_key = (cljs.core.truth_(active_path)?(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(active_path)+":gen"):"scratch:gen");
+var fmt = (function (){var or__5162__auto__ = gen_fmt;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return new cljs.core.Keyword(null,"edn","edn",1317840885);
+}
+})();
+return new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"actions","actions",-812656882),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"<>","<>",1280186386),new cljs.core.PersistentVector(null, 7, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.layout.flex_row,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"items-center gap-2 flex-wrap"], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex items-center gap-1"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"text-xs"], null),"Samples:"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.input,new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"type","type",1174270348),"number",new cljs.core.Keyword(null,"class","class",-2030961996),"w-16 py-1 px-2 text-sm",new cljs.core.Keyword(null,"min","min",444991522),"1",new cljs.core.Keyword(null,"max","max",61366548),"100",new cljs.core.Keyword(null,"value","value",305978217),(function (){var or__5162__auto__ = samples;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return (1);
+}
+})(),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__66454_SHARP_){
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","set-generation-samples","malli/set-generation-samples",-986788539),p1__66454_SHARP_.target.value], null));
+})], null)], null)], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex items-center gap-1"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"text-xs"], null),"Format:"], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.select,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"class","class",-2030961996),"py-1 px-2 text-sm",new cljs.core.Keyword(null,"value","value",305978217),fmt,new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__66455_SHARP_){
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","set-generation-format","malli/set-generation-format",-404570060),cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(p1__66455_SHARP_.target.value)], null));
 })], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"option","option",65132272),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"value","value",305978217),"edn"], null),"EDN"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"option","option",65132272),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"value","value",305978217),"json"], null),"JSON"], null)], null)], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"sm","sm",-1402575065),new cljs.core.Keyword(null,"variant","variant",-424354234),new cljs.core.Keyword(null,"primary","primary",817773892),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
 return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","parse-schema-and-generate","malli/parse-schema-and-generate",-173808732)], null));
 })], null),"Generate"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"sm","sm",-1402575065),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
 return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","save-dataset","malli/save-dataset",1216700074)], null));
-})], null),"Save to Datasets"], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),["ml-4 text-xs ",bb_web_ds_tools.theme.text_secondary," hidden md:block"].join('')], null),"CLI: ",new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"code","code",1586293142),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"bg-black/20 p-1 rounded"], null),"bb -x bb-web-ds-tools.cli.malli/generate"], null)], null)], null)], null),new cljs.core.Keyword(null,"title","title",636505583),"Schema (EDN)",new cljs.core.Keyword(null,"wiki-key","wiki-key",-1495409073),new cljs.core.Keyword(null,"malli","malli",814072082),new cljs.core.Keyword(null,"editor","editor",-989377770),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.editor.monaco_editor,new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"value","value",305978217),schema_text,new cljs.core.Keyword(null,"language","language",-1591107564),"clojure",new cljs.core.Keyword(null,"options","options",99638489),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"rulers","rulers",756731282),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [(80)], null)], null),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__39956_SHARP_){
-return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","update-schema-text","malli/update-schema-text",1159069507),p1__39956_SHARP_], null));
-})], null)], null),new cljs.core.Keyword(null,"output","output",-1105869043),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.portal.portal_panel,generated_data], null)], null);
+})], null),"Save to Datasets"], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"ml-4 text-xs "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_secondary)+" hidden md:block")], null),"CLI: ",new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"code","code",1586293142),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"bg-black/20 p-1 rounded"], null),"bb -x bb-web-ds-tools.cli.malli/generate"], null)], null)], null)], null),new cljs.core.Keyword(null,"title","title",636505583),"Schema (EDN)",new cljs.core.Keyword(null,"wiki-key","wiki-key",-1495409073),new cljs.core.Keyword(null,"malli","malli",814072082),new cljs.core.Keyword(null,"editor","editor",-989377770),cljs.core.with_meta(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.editor.monaco_editor,new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"value","value",305978217),editor_val,new cljs.core.Keyword(null,"language","language",-1591107564),"clojure",new cljs.core.Keyword(null,"options","options",99638489),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"rulers","rulers",756731282),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [(80)], null)], null),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (val){
+if(cljs.core.truth_(active_path)){
+re_frame.core.dispatch(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.vfs.state","write-file","bb-web-ds-tools.vfs.state/write-file",78632367),active_path,val], null));
+} else {
+}
+
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","update-schema-text","malli/update-schema-text",1159069507),val], null));
+})], null)], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"key","key",-1516042587),editor_key], null)),new cljs.core.Keyword(null,"output","output",-1105869043),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.views.malli.malli_output_panel,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"title","title",636505583),"Generated Data",new cljs.core.Keyword(null,"output","output",-1105869043),generated_data,new cljs.core.Keyword(null,"default-path","default-path",-1046856029),((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(fmt,new cljs.core.Keyword(null,"edn","edn",1317840885)))?"/data/generated.edn":"/data/generated.json")], null)], null)], null);
 });
 /**
  * Generates props for the unified view in Validation mode.
  */
-bb_web_ds_tools.views.malli.get_validation_props = (function bb_web_ds_tools$views$malli$get_validation_props(p__39961){
-var map__39962 = p__39961;
-var map__39962__$1 = cljs.core.__destructure_map(map__39962);
-var schema_text = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39962__$1,new cljs.core.Keyword(null,"schema-text","schema-text",-90970505));
-var inference_input = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39962__$1,new cljs.core.Keyword(null,"inference-input","inference-input",1942128493));
-var input_format = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39962__$1,new cljs.core.Keyword(null,"input-format","input-format",-422703481));
-var validation_result = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39962__$1,new cljs.core.Keyword(null,"validation-result","validation-result",2129171031));
-return new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"actions","actions",-812656882),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"<>","<>",1280186386),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"sm","sm",-1402575065),new cljs.core.Keyword(null,"variant","variant",-424354234),new cljs.core.Keyword(null,"primary","primary",817773892),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
-return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","validate","malli/validate",-313382926)], null));
-})], null),"Validate"], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),["ml-4 text-xs ",bb_web_ds_tools.theme.text_secondary," hidden md:block"].join('')], null),"CLI: ",new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"code","code",1586293142),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"bg-black/20 p-1 rounded"], null),"bb -x bb-web-ds-tools.cli.malli/validate"], null)], null)], null),new cljs.core.Keyword(null,"title","title",636505583),"Schema (EDN)",new cljs.core.Keyword(null,"wiki-key","wiki-key",-1495409073),new cljs.core.Keyword(null,"malli","malli",814072082),new cljs.core.Keyword(null,"editor","editor",-989377770),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex flex-col h-full"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex-grow flex flex-col h-1/2 border-b border-[#3f3f3f]"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.editor.monaco_editor,new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"value","value",305978217),schema_text,new cljs.core.Keyword(null,"language","language",-1591107564),"clojure",new cljs.core.Keyword(null,"options","options",99638489),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"rulers","rulers",756731282),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [(80)], null)], null),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__39959_SHARP_){
-return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","update-schema-text","malli/update-schema-text",1159069507),p1__39959_SHARP_], null));
-})], null)], null)], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex-grow flex flex-col h-1/2"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.label,"Data to Validate"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex-grow rounded overflow-hidden"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.editor.monaco_editor,new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"value","value",305978217),inference_input,new cljs.core.Keyword(null,"language","language",-1591107564),(function (){var G__39963 = input_format;
-var G__39963__$1 = (((G__39963 instanceof cljs.core.Keyword))?G__39963.fqn:null);
-switch (G__39963__$1) {
-case "edn":
-return "clojure";
-
-break;
-case "json":
-return "json";
-
-break;
-default:
-return "plaintext";
-
+bb_web_ds_tools.views.malli.get_validation_props = (function bb_web_ds_tools$views$malli$get_validation_props(p__66459){
+var map__66461 = p__66459;
+var map__66461__$1 = cljs.core.__destructure_map(map__66461);
+var schema_text = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66461__$1,new cljs.core.Keyword(null,"schema-text","schema-text",-90970505));
+var inference_input = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66461__$1,new cljs.core.Keyword(null,"inference-input","inference-input",1942128493));
+var input_format = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66461__$1,new cljs.core.Keyword(null,"input-format","input-format",-422703481));
+var validation_result = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66461__$1,new cljs.core.Keyword(null,"validation-result","validation-result",2129171031));
+var vfs_file = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66461__$1,new cljs.core.Keyword(null,"vfs-file","vfs-file",-953978715));
+var bind_target = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66461__$1,new cljs.core.Keyword(null,"bind-target","bind-target",-1993523533));
+var active_path = (function (){var or__5162__auto__ = new cljs.core.Keyword(null,"path","path",-188191168).cljs$core$IFn$_invoke$arity$1(vfs_file);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return new cljs.core.Keyword("file","path","file/path",-191335748).cljs$core$IFn$_invoke$arity$1(vfs_file);
 }
-})(),new cljs.core.Keyword(null,"options","options",99638489),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"rulers","rulers",756731282),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [(80)], null)], null),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__39960_SHARP_){
-return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","update-inference-input","malli/update-inference-input",-2041829946),p1__39960_SHARP_], null));
-})], null)], null)], null)], null)], null),new cljs.core.Keyword(null,"output","output",-1105869043),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.portal.portal_panel,validation_result], null)], null);
+})();
+var bind = (function (){var or__5162__auto__ = bind_target;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return bb_web_ds_tools.views.malli.default_bind_target(active_path);
+}
+})();
+var schema_vfs_QMARK_ = cljs.core.boolean$((function (){var and__5160__auto__ = active_path;
+if(cljs.core.truth_(and__5160__auto__)){
+return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(bind,new cljs.core.Keyword(null,"schema","schema",-1582001791));
+} else {
+return and__5160__auto__;
+}
+})());
+var data_vfs_QMARK_ = cljs.core.boolean$((function (){var and__5160__auto__ = active_path;
+if(cljs.core.truth_(and__5160__auto__)){
+return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(bind,new cljs.core.Keyword(null,"data","data",-232669377));
+} else {
+return and__5160__auto__;
+}
+})());
+var vfs_fmt = (cljs.core.truth_(active_path)?(function (){var or__5162__auto__ = new cljs.core.Keyword("file","format","file/format",-1320554930).cljs$core$IFn$_invoke$arity$1(vfs_file);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return bb_web_ds_tools.domain.formats.format_from_filename.cljs$core$IFn$_invoke$arity$2(active_path,new cljs.core.Keyword(null,"text","text",-1790561697));
+}
+})():null);
+var fmt = (function (){var or__5162__auto__ = input_format;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return new cljs.core.Keyword(null,"edn","edn",1317840885);
+}
+})();
+var schema_val = ((schema_vfs_QMARK_)?(function (){var or__5162__auto__ = new cljs.core.Keyword("file","content","file/content",12680964).cljs$core$IFn$_invoke$arity$1(vfs_file);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return "";
+}
+})():(function (){var or__5162__auto__ = schema_text;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return "";
+}
+})());
+var data_val = ((data_vfs_QMARK_)?(function (){var or__5162__auto__ = new cljs.core.Keyword("file","content","file/content",12680964).cljs$core$IFn$_invoke$arity$1(vfs_file);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return "";
+}
+})():(function (){var or__5162__auto__ = inference_input;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return "";
+}
+})());
+var schema_key = ((schema_vfs_QMARK_)?(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(active_path)+":val-schema"):"scratch:val-schema");
+var data_key = ((data_vfs_QMARK_)?(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(active_path)+":val-data:"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.name((function (){var or__5162__auto__ = vfs_fmt;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return new cljs.core.Keyword(null,"text","text",-1790561697);
+}
+})()))):"scratch:val-data");
+return new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"actions","actions",-812656882),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"<>","<>",1280186386),new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.layout.flex_row,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"items-center gap-2 flex-wrap"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"sm","sm",-1402575065),new cljs.core.Keyword(null,"variant","variant",-424354234),new cljs.core.Keyword(null,"primary","primary",817773892),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","validate","malli/validate",-313382926)], null));
+})], null),"Validate"], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex items-center gap-1"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"text-xs"], null),"Data Format:"], null),new cljs.core.PersistentVector(null, 7, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.select,new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"class","class",-2030961996),"py-1 px-2 text-sm",new cljs.core.Keyword(null,"aria-label","aria-label",455891514),"Validation data format",new cljs.core.Keyword(null,"value","value",305978217),cljs.core.name(fmt),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__66458_SHARP_){
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","set-input-format","malli/set-input-format",1977658647),cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(p1__66458_SHARP_.target.value)], null));
+})], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"option","option",65132272),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"value","value",305978217),"edn"], null),"EDN"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"option","option",65132272),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"value","value",305978217),"json"], null),"JSON"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"option","option",65132272),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"value","value",305978217),"yaml"], null),"YAML"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"option","option",65132272),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"value","value",305978217),"csv"], null),"CSV"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"option","option",65132272),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"value","value",305978217),"tsv"], null),"TSV"], null)], null)], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"ml-4 text-xs "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_secondary)+" hidden md:block")], null),"CLI: ",new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"code","code",1586293142),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"bg-black/20 p-1 rounded"], null),"bb -x bb-web-ds-tools.cli.malli/validate"], null)], null)], null)], null),new cljs.core.Keyword(null,"title","title",636505583),((schema_vfs_QMARK_)?"Schema (EDN \u00B7 VFS)":"Schema (EDN)"),new cljs.core.Keyword(null,"wiki-key","wiki-key",-1495409073),new cljs.core.Keyword(null,"malli","malli",814072082),new cljs.core.Keyword(null,"editor","editor",-989377770),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex flex-col h-full"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex-grow flex flex-col h-1/2 border-b border-[#3f3f3f]"], null),cljs.core.with_meta(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.editor.monaco_editor,new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"value","value",305978217),schema_val,new cljs.core.Keyword(null,"language","language",-1591107564),"clojure",new cljs.core.Keyword(null,"options","options",99638489),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"rulers","rulers",756731282),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [(80)], null)], null),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (val){
+if(schema_vfs_QMARK_){
+re_frame.core.dispatch(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.vfs.state","write-file","bb-web-ds-tools.vfs.state/write-file",78632367),active_path,val], null));
+} else {
+}
+
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","update-schema-text","malli/update-schema-text",1159069507),val], null));
+})], null)], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"key","key",-1516042587),schema_key], null))], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex-grow flex flex-col h-1/2"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.label,(""+"Data to Validate ("+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.domain.formats.label(fmt))+")"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(((data_vfs_QMARK_)?" \u00B7 VFS":null)))], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex-grow rounded overflow-hidden"], null),cljs.core.with_meta(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.editor.monaco_editor,new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"value","value",305978217),data_val,new cljs.core.Keyword(null,"language","language",-1591107564),bb_web_ds_tools.views.malli.monaco_lang_for_input_format(fmt),new cljs.core.Keyword(null,"options","options",99638489),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"rulers","rulers",756731282),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [(80)], null)], null),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (val){
+if(data_vfs_QMARK_){
+re_frame.core.dispatch(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.vfs.state","write-file","bb-web-ds-tools.vfs.state/write-file",78632367),active_path,val], null));
+} else {
+}
+
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","update-inference-input","malli/update-inference-input",-2041829946),val], null));
+})], null)], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"key","key",-1516042587),data_key], null))], null)], null)], null),new cljs.core.Keyword(null,"output","output",-1105869043),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.portal.portal_panel,validation_result], null)], null);
 });
 /**
  * Generates props for the unified view in JSON Schema mode.
  */
-bb_web_ds_tools.views.malli.get_json_schema_props = (function bb_web_ds_tools$views$malli$get_json_schema_props(p__39965){
-var map__39966 = p__39965;
-var map__39966__$1 = cljs.core.__destructure_map(map__39966);
-var schema_text = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39966__$1,new cljs.core.Keyword(null,"schema-text","schema-text",-90970505));
-var json_schema_result = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39966__$1,new cljs.core.Keyword(null,"json-schema-result","json-schema-result",-177590013));
+bb_web_ds_tools.views.malli.get_json_schema_props = (function bb_web_ds_tools$views$malli$get_json_schema_props(p__66462){
+var map__66463 = p__66462;
+var map__66463__$1 = cljs.core.__destructure_map(map__66463);
+var schema_text = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66463__$1,new cljs.core.Keyword(null,"schema-text","schema-text",-90970505));
+var json_schema_result = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66463__$1,new cljs.core.Keyword(null,"json-schema-result","json-schema-result",-177590013));
+var vfs_file = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66463__$1,new cljs.core.Keyword(null,"vfs-file","vfs-file",-953978715));
+var active_path = (function (){var or__5162__auto__ = new cljs.core.Keyword(null,"path","path",-188191168).cljs$core$IFn$_invoke$arity$1(vfs_file);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return new cljs.core.Keyword("file","path","file/path",-191335748).cljs$core$IFn$_invoke$arity$1(vfs_file);
+}
+})();
+var editor_val = (cljs.core.truth_(active_path)?(function (){var or__5162__auto__ = new cljs.core.Keyword("file","content","file/content",12680964).cljs$core$IFn$_invoke$arity$1(vfs_file);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return "";
+}
+})():(function (){var or__5162__auto__ = schema_text;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return "";
+}
+})());
+var editor_key = (cljs.core.truth_(active_path)?(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(active_path)+":json-schema"):"scratch:json-schema");
 return new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"actions","actions",-812656882),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"<>","<>",1280186386),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"sm","sm",-1402575065),new cljs.core.Keyword(null,"variant","variant",-424354234),new cljs.core.Keyword(null,"primary","primary",817773892),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
 return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","transform-json","malli/transform-json",-1883425606)], null));
-})], null),"Transform to JSON Schema"], null)], null),new cljs.core.Keyword(null,"title","title",636505583),"Schema (EDN)",new cljs.core.Keyword(null,"wiki-key","wiki-key",-1495409073),new cljs.core.Keyword(null,"malli","malli",814072082),new cljs.core.Keyword(null,"editor","editor",-989377770),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.editor.monaco_editor,new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"value","value",305978217),schema_text,new cljs.core.Keyword(null,"language","language",-1591107564),"clojure",new cljs.core.Keyword(null,"options","options",99638489),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"rulers","rulers",756731282),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [(80)], null)], null),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__39964_SHARP_){
-return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","update-schema-text","malli/update-schema-text",1159069507),p1__39964_SHARP_], null));
-})], null)], null),new cljs.core.Keyword(null,"output","output",-1105869043),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.portal.portal_panel,json_schema_result], null)], null);
+})], null),"Transform to JSON Schema"], null)], null),new cljs.core.Keyword(null,"title","title",636505583),"Schema (EDN)",new cljs.core.Keyword(null,"wiki-key","wiki-key",-1495409073),new cljs.core.Keyword(null,"malli","malli",814072082),new cljs.core.Keyword(null,"editor","editor",-989377770),cljs.core.with_meta(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.editor.monaco_editor,new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"value","value",305978217),editor_val,new cljs.core.Keyword(null,"language","language",-1591107564),"clojure",new cljs.core.Keyword(null,"options","options",99638489),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"rulers","rulers",756731282),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [(80)], null)], null),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (val){
+if(cljs.core.truth_(active_path)){
+re_frame.core.dispatch(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.vfs.state","write-file","bb-web-ds-tools.vfs.state/write-file",78632367),active_path,val], null));
+} else {
+}
+
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","update-schema-text","malli/update-schema-text",1159069507),val], null));
+})], null)], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"key","key",-1516042587),editor_key], null)),new cljs.core.Keyword(null,"output","output",-1105869043),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.views.malli.malli_output_panel,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"title","title",636505583),"JSON Schema",new cljs.core.Keyword(null,"output","output",-1105869043),json_schema_result,new cljs.core.Keyword(null,"default-path","default-path",-1046856029),"/data/transformed.json"], null)], null)], null);
 });
 /**
- * Renders the main malli panel content including tabs.
+ * Renders the compact VFS filename, format, and Validation Bind toggle badge.
+ */
+bb_web_ds_tools.views.malli.runtime_badge_view = (function bb_web_ds_tools$views$malli$runtime_badge_view(p__66465){
+var map__66466 = p__66465;
+var map__66466__$1 = cljs.core.__destructure_map(map__66466);
+var active_path = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66466__$1,new cljs.core.Keyword(null,"active-path","active-path",-899675889));
+var active_file = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66466__$1,new cljs.core.Keyword(null,"active-file","active-file",1544777749));
+var active_tab = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66466__$1,new cljs.core.Keyword(null,"active-tab","active-tab",1102432568));
+var input_format = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66466__$1,new cljs.core.Keyword(null,"input-format","input-format",-422703481));
+var bind_target = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66466__$1,new cljs.core.Keyword(null,"bind-target","bind-target",-1993523533));
+if(cljs.core.truth_(active_file)){
+var fname = (function (){var or__5162__auto__ = new cljs.core.Keyword("file","name","file/name",1848919477).cljs$core$IFn$_invoke$arity$1(active_file);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return bb_web_ds_tools.vfs.core.file_name(active_path);
+}
+})();
+var fmt = (function (){var or__5162__auto__ = new cljs.core.Keyword("file","format","file/format",-1320554930).cljs$core$IFn$_invoke$arity$1(active_file);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return bb_web_ds_tools.domain.formats.format_from_filename.cljs$core$IFn$_invoke$arity$2(active_path,new cljs.core.Keyword(null,"text","text",-1790561697));
+}
+})();
+var fmt_label = bb_web_ds_tools.domain.formats.label(fmt);
+return new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex items-center gap-1.5 shrink-0"], null),new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono border "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_input)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_default)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_secondary)),new cljs.core.Keyword(null,"title","title",636505583),active_path], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),bb_web_ds_tools.theme.text_accent], null),fname], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),"\u00B7"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),fmt_label], null)], null),((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(active_tab,new cljs.core.Keyword(null,"validation","validation",-2141396518)))?new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"role","role",-736691072),"group",new cljs.core.Keyword(null,"aria-label","aria-label",455891514),"VFS bind target",new cljs.core.Keyword(null,"class","class",-2030961996),(""+"inline-flex items-center rounded border overflow-hidden "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_default))], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"px-1.5 py-0.5 text-[11px] "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_toolbar)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_muted))], null),"Bind:"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"button","button",1456579943),new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"aria-pressed","aria-pressed",-1749058631),cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(bind_target,new cljs.core.Keyword(null,"schema","schema",-1582001791)),new cljs.core.Keyword(null,"class","class",-2030961996),(""+"px-2 py-0.5 text-[11px] font-medium transition-colors "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(bind_target,new cljs.core.Keyword(null,"schema","schema",-1582001791)))?(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_button_primary)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_button_primary)):(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_input)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_secondary)+" hover:bg-white/5")))),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","set-vfs-bind-target","bb-web-ds-tools.views.malli/set-vfs-bind-target",237042663),new cljs.core.Keyword(null,"schema","schema",-1582001791)], null));
+})], null),"Schema"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"button","button",1456579943),new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"aria-pressed","aria-pressed",-1749058631),cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(bind_target,new cljs.core.Keyword(null,"data","data",-232669377)),new cljs.core.Keyword(null,"class","class",-2030961996),(""+"px-2 py-0.5 text-[11px] font-medium border-l transition-colors "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_default)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(bind_target,new cljs.core.Keyword(null,"data","data",-232669377)))?(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_button_primary)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_button_primary)):(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_input)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_secondary)+" hover:bg-white/5")))),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","set-vfs-bind-target","bb-web-ds-tools.views.malli/set-vfs-bind-target",237042663),new cljs.core.Keyword(null,"data","data",-232669377)], null));
+})], null),"Data"], null)], null):null)], null);
+} else {
+return new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono border "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_input)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_default)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_secondary))], null),(""+"Scratch \u00B7 "+cljs.core.str.cljs$core$IFn$_invoke$arity$1((function (){var G__66470 = active_tab;
+var G__66470__$1 = (((G__66470 instanceof cljs.core.Keyword))?G__66470.fqn:null);
+switch (G__66470__$1) {
+case "inference":
+return bb_web_ds_tools.domain.formats.label(input_format);
+
+break;
+case "generation":
+return "EDN";
+
+break;
+case "validation":
+return (""+"EDN + "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.domain.formats.label(input_format)));
+
+break;
+case "json-schema":
+return "EDN";
+
+break;
+default:
+return "EDN";
+
+}
+})()))], null);
+}
+});
+/**
+ * Lifecycle watcher syncing active VFS file content and format into Malli
+ * app-db state on tab switches, Malli tab changes, or external VFS updates.
+ */
+bb_web_ds_tools.views.malli.vfs_sync_bridge = (function bb_web_ds_tools$views$malli$vfs_sync_bridge(_){
+var last_path = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword("bb-web-ds-tools.views.malli","uninitialized","bb-web-ds-tools.views.malli/uninitialized",-662002615));
+var last_tab = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null);
+var last_bind = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null);
+var sync_if_needed_BANG_ = (function bb_web_ds_tools$views$malli$vfs_sync_bridge_$_sync_if_needed_BANG_(props){
+var map__66482 = props;
+var map__66482__$1 = cljs.core.__destructure_map(map__66482);
+var active_file = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66482__$1,new cljs.core.Keyword(null,"active-file","active-file",1544777749));
+var active_tab = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66482__$1,new cljs.core.Keyword(null,"active-tab","active-tab",1102432568));
+var bind_target = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66482__$1,new cljs.core.Keyword(null,"bind-target","bind-target",-1993523533));
+var bind_path = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66482__$1,new cljs.core.Keyword(null,"bind-path","bind-path",-2121211875));
+var schema_text = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66482__$1,new cljs.core.Keyword(null,"schema-text","schema-text",-90970505));
+var inference_input = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66482__$1,new cljs.core.Keyword(null,"inference-input","inference-input",1942128493));
+var cur_path = (function (){var or__5162__auto__ = new cljs.core.Keyword(null,"path","path",-188191168).cljs$core$IFn$_invoke$arity$1(active_file);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return new cljs.core.Keyword("file","path","file/path",-191335748).cljs$core$IFn$_invoke$arity$1(active_file);
+}
+})();
+var cur_content = new cljs.core.Keyword("file","content","file/content",12680964).cljs$core$IFn$_invoke$arity$1(active_file);
+var cur_fmt = (cljs.core.truth_(cur_path)?(function (){var or__5162__auto__ = new cljs.core.Keyword("file","format","file/format",-1320554930).cljs$core$IFn$_invoke$arity$1(active_file);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return bb_web_ds_tools.domain.formats.format_from_filename.cljs$core$IFn$_invoke$arity$2(cur_path,new cljs.core.Keyword(null,"text","text",-1790561697));
+}
+})():null);
+var path_changed_QMARK_ = cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(cljs.core.deref(last_path),cur_path);
+var tab_changed_QMARK_ = cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(cljs.core.deref(last_tab),active_tab);
+var bind_changed_QMARK_ = cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(cljs.core.deref(last_bind),bind_target);
+var expected_buf = (function (){var G__66483 = active_tab;
+var G__66483__$1 = (((G__66483 instanceof cljs.core.Keyword))?G__66483.fqn:null);
+switch (G__66483__$1) {
+case "inference":
+return inference_input;
+
+break;
+case "generation":
+return schema_text;
+
+break;
+case "json-schema":
+return schema_text;
+
+break;
+case "validation":
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(bind_target,new cljs.core.Keyword(null,"data","data",-232669377))){
+return inference_input;
+} else {
+return schema_text;
+}
+
+break;
+default:
+return null;
+
+}
+})();
+var needs_sync_QMARK_ = (function (){var and__5160__auto__ = cur_path;
+if(cljs.core.truth_(and__5160__auto__)){
+return ((cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(bind_path,cur_path)) || (((path_changed_QMARK_) || (((tab_changed_QMARK_) || (((bind_changed_QMARK_) || (cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(cur_content,expected_buf)))))))));
+} else {
+return and__5160__auto__;
+}
+})();
+var cleared_tab_QMARK_ = ((cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(cljs.core.deref(last_path),new cljs.core.Keyword("bb-web-ds-tools.views.malli","uninitialized","bb-web-ds-tools.views.malli/uninitialized",-662002615))) && ((((!((cljs.core.deref(last_path) == null)))) && ((cur_path == null)))));
+cljs.core.reset_BANG_(last_path,cur_path);
+
+cljs.core.reset_BANG_(last_tab,active_tab);
+
+cljs.core.reset_BANG_(last_bind,bind_target);
+
+if(cljs.core.truth_(needs_sync_QMARK_)){
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","sync-vfs-file","bb-web-ds-tools.views.malli/sync-vfs-file",-897366078),new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"path","path",-188191168),cur_path,new cljs.core.Keyword(null,"content","content",15833224),cur_content,new cljs.core.Keyword(null,"format","format",-1306924766),cur_fmt,new cljs.core.Keyword(null,"tab","tab",-559583621),active_tab,new cljs.core.Keyword(null,"reset-bind?","reset-bind?",2125970690),path_changed_QMARK_], null)], null));
+} else {
+if(cleared_tab_QMARK_){
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","clear-vfs-bind","bb-web-ds-tools.views.malli/clear-vfs-bind",1938215102)], null));
+} else {
+return null;
+}
+}
+});
+return reagent.core.create_class.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"display-name","display-name",694513143),"malli-vfs-sync-bridge",new cljs.core.Keyword(null,"component-did-mount","component-did-mount",-1126910518),(function (this$){
+return sync_if_needed_BANG_(reagent.core.props(this$));
+}),new cljs.core.Keyword(null,"component-did-update","component-did-update",-1468549173),(function (this$,___$1){
+return sync_if_needed_BANG_(reagent.core.props(this$));
+}),new cljs.core.Keyword(null,"reagent-render","reagent-render",-985383853),(function (___$1){
+return null;
+})], null));
+});
+/**
+ * Renders the main malli panel content including tabs and workspace shell.
  * 
  *   Returns:
  *  vector: A hiccup vector.
  */
 bb_web_ds_tools.views.malli.panel_render = (function bb_web_ds_tools$views$malli$panel_render(){
-var active_tab = (function (){var or__5025__auto__ = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","active-tab","malli/active-tab",998734819)], null)));
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var active_tab = (function (){var or__5162__auto__ = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","active-tab","malli/active-tab",998734819)], null)));
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return new cljs.core.Keyword(null,"inference","inference",1425333267);
 }
 })();
+var active_path = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.vfs.state","active-tab-path","bb-web-ds-tools.vfs.state/active-tab-path",999099528),new cljs.core.Keyword(null,"malli","malli",814072082)], null)));
+var active_file = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.vfs.state","active-tab-file","bb-web-ds-tools.vfs.state/active-tab-file",1313895981),new cljs.core.Keyword(null,"malli","malli",814072082)], null)));
+var bind_target = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","vfs-bind-target","bb-web-ds-tools.views.malli/vfs-bind-target",1430460716)], null)));
+var comp_root = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","component-root","malli/component-root",-523952967)], null)));
+var bind_path = new cljs.core.Keyword(null,"vfs-bind-path","vfs-bind-path",-1570920701).cljs$core$IFn$_invoke$arity$1(comp_root);
 var tabs = new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"id","id",-1388402092),new cljs.core.Keyword(null,"inference","inference",1425333267),new cljs.core.Keyword(null,"label","label",1718410804),"Inference"], null),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"id","id",-1388402092),new cljs.core.Keyword(null,"generation","generation",-2132542044),new cljs.core.Keyword(null,"label","label",1718410804),"Generation"], null),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"id","id",-1388402092),new cljs.core.Keyword(null,"validation","validation",-2141396518),new cljs.core.Keyword(null,"label","label",1718410804),"Validation"], null),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"id","id",-1388402092),new cljs.core.Keyword(null,"json-schema","json-schema",389191695),new cljs.core.Keyword(null,"label","label",1718410804),"JSON Schema"], null)], null);
-var view_props = (function (){var G__39968 = active_tab;
-var G__39968__$1 = (((G__39968 instanceof cljs.core.Keyword))?G__39968.fqn:null);
-switch (G__39968__$1) {
+var view_state = (function (){var G__66490 = active_tab;
+var G__66490__$1 = (((G__66490 instanceof cljs.core.Keyword))?G__66490.fqn:null);
+switch (G__66490__$1) {
 case "inference":
-return bb_web_ds_tools.views.malli.get_inference_props(cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","inference-view-state","malli/inference-view-state",-864156552)], null))));
+return cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","inference-view-state","malli/inference-view-state",-864156552)], null)));
 
 break;
 case "generation":
-return bb_web_ds_tools.views.malli.get_generation_props(cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","generation-view-state","malli/generation-view-state",474874594)], null))));
+return cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","generation-view-state","malli/generation-view-state",474874594)], null)));
 
 break;
 case "validation":
-return bb_web_ds_tools.views.malli.get_validation_props(cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","validation-view-state","malli/validation-view-state",1493956709)], null))));
+return cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","validation-view-state","malli/validation-view-state",1493956709)], null)));
 
 break;
 case "json-schema":
-return bb_web_ds_tools.views.malli.get_json_schema_props(cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","json-schema-view-state","malli/json-schema-view-state",660889389)], null))));
+return cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","json-schema-view-state","malli/json-schema-view-state",660889389)], null)));
 
 break;
 default:
-throw (new Error(["No matching clause: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(G__39968__$1)].join('')));
+return cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("malli","inference-view-state","malli/inference-view-state",-864156552)], null)));
 
 }
 })();
-return new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.layout.flex_col,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"h-full w-full"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.navigation.portal_to_top_bar,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.nav_tabs,new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"tabs","tabs",-779855354),tabs,new cljs.core.Keyword(null,"active-tab-id","active-tab-id",1961631694),active_tab,new cljs.core.Keyword(null,"class","class",-2030961996),"border-b-0 bg-transparent px-0 text-xs",new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__39967_SHARP_){
-return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.core","navigate","bb-web-ds-tools.core/navigate",-787989557),new cljs.core.Keyword(null,"malli-tab","malli-tab",1001902861),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"tab","tab",-559583621),cljs.core.name(p1__39967_SHARP_)], null),null], null));
-})], null)], null)], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex-grow overflow-hidden"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.layout.tool_view.tool_view,view_props], null)], null)], null);
+var input_format = (function (){var or__5162__auto__ = new cljs.core.Keyword(null,"input-format","input-format",-422703481).cljs$core$IFn$_invoke$arity$1(view_state);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return new cljs.core.Keyword(null,"edn","edn",1317840885);
+}
+})();
+var schema_text = new cljs.core.Keyword(null,"schema-text","schema-text",-90970505).cljs$core$IFn$_invoke$arity$1(view_state);
+var inf_input = new cljs.core.Keyword(null,"inference-input","inference-input",1942128493).cljs$core$IFn$_invoke$arity$1(view_state);
+var active_buf = (cljs.core.truth_(active_file)?(function (){var or__5162__auto__ = new cljs.core.Keyword("file","content","file/content",12680964).cljs$core$IFn$_invoke$arity$1(active_file);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return "";
+}
+})():(function (){var G__66491 = active_tab;
+var G__66491__$1 = (((G__66491 instanceof cljs.core.Keyword))?G__66491.fqn:null);
+switch (G__66491__$1) {
+case "inference":
+var or__5162__auto__ = inf_input;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return "";
+}
+
+break;
+case "generation":
+var or__5162__auto__ = schema_text;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return "";
+}
+
+break;
+case "json-schema":
+var or__5162__auto__ = schema_text;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return "";
+}
+
+break;
+case "validation":
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(bind_target,new cljs.core.Keyword(null,"data","data",-232669377))){
+var or__5162__auto__ = inf_input;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return "";
+}
+} else {
+var or__5162__auto__ = schema_text;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return "";
+}
+}
+
+break;
+default:
+return "";
+
+}
+})());
+var save_path = bb_web_ds_tools.views.malli.default_save_path_for_view(active_tab,active_path,input_format,bind_target);
+var view_props = (function (){var G__66493 = active_tab;
+var G__66493__$1 = (((G__66493 instanceof cljs.core.Keyword))?G__66493.fqn:null);
+switch (G__66493__$1) {
+case "inference":
+return bb_web_ds_tools.views.malli.get_inference_props(cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(view_state,new cljs.core.Keyword(null,"vfs-file","vfs-file",-953978715),active_file));
+
+break;
+case "generation":
+return bb_web_ds_tools.views.malli.get_generation_props(cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(view_state,new cljs.core.Keyword(null,"vfs-file","vfs-file",-953978715),active_file));
+
+break;
+case "validation":
+return bb_web_ds_tools.views.malli.get_validation_props(cljs.core.assoc.cljs$core$IFn$_invoke$arity$variadic(view_state,new cljs.core.Keyword(null,"vfs-file","vfs-file",-953978715),active_file,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"bind-target","bind-target",-1993523533),bind_target], 0)));
+
+break;
+case "json-schema":
+return bb_web_ds_tools.views.malli.get_json_schema_props(cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(view_state,new cljs.core.Keyword(null,"vfs-file","vfs-file",-953978715),active_file));
+
+break;
+default:
+return bb_web_ds_tools.views.malli.get_inference_props(cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(view_state,new cljs.core.Keyword(null,"vfs-file","vfs-file",-953978715),active_file));
+
+}
+})();
+return new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.layout.flex_col,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"h-full w-full overflow-hidden"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.views.malli.vfs_sync_bridge,new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"active-file","active-file",1544777749),active_file,new cljs.core.Keyword(null,"active-tab","active-tab",1102432568),active_tab,new cljs.core.Keyword(null,"bind-target","bind-target",-1993523533),bind_target,new cljs.core.Keyword(null,"bind-path","bind-path",-2121211875),bind_path,new cljs.core.Keyword(null,"schema-text","schema-text",-90970505),schema_text,new cljs.core.Keyword(null,"inference-input","inference-input",1942128493),inf_input], null)], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.navigation.portal_to_top_bar,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.nav_tabs,new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"tabs","tabs",-779855354),tabs,new cljs.core.Keyword(null,"active-tab-id","active-tab-id",1961631694),active_tab,new cljs.core.Keyword(null,"class","class",-2030961996),"border-b-0 bg-transparent px-0 text-xs",new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__66489_SHARP_){
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.core","navigate","bb-web-ds-tools.core/navigate",-787989557),new cljs.core.Keyword(null,"malli-tab","malli-tab",1001902861),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"tab","tab",-559583621),cljs.core.name(p1__66489_SHARP_)], null),null], null));
+})], null)], null)], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.workspace_shell.workspace_shell,new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"view-key","view-key",1465449844),new cljs.core.Keyword(null,"malli","malli",814072082),new cljs.core.Keyword(null,"scratch-label","scratch-label",-1440786141),"Scratch",new cljs.core.Keyword(null,"runtime-badge","runtime-badge",1735257900),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.views.malli.runtime_badge_view,new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"active-path","active-path",-899675889),active_path,new cljs.core.Keyword(null,"active-file","active-file",1544777749),active_file,new cljs.core.Keyword(null,"active-tab","active-tab",1102432568),active_tab,new cljs.core.Keyword(null,"input-format","input-format",-422703481),input_format,new cljs.core.Keyword(null,"bind-target","bind-target",-1993523533),bind_target], null)], null),new cljs.core.Keyword(null,"on-select-file","on-select-file",-1862682351),(function (entry){
+var temp__5825__auto__ = (function (){var or__5162__auto__ = new cljs.core.Keyword("file","path","file/path",-191335748).cljs$core$IFn$_invoke$arity$1(entry);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return new cljs.core.Keyword(null,"path","path",-188191168).cljs$core$IFn$_invoke$arity$1(entry);
+}
+})();
+if(cljs.core.truth_(temp__5825__auto__)){
+var p = temp__5825__auto__;
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.malli","open-vfs-file","bb-web-ds-tools.views.malli/open-vfs-file",1991904980),p], null));
+} else {
+return null;
+}
+}),new cljs.core.Keyword(null,"default-save-path","default-save-path",1065152302),save_path,new cljs.core.Keyword(null,"on-save-as-file","on-save-as-file",-986079829),(function (path){
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.vfs.state","create-file-from-buffer","bb-web-ds-tools.vfs.state/create-file-from-buffer",-1740371394),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"path","path",-188191168),path,new cljs.core.Keyword(null,"content","content",15833224),active_buf,new cljs.core.Keyword(null,"view-key","view-key",1465449844),new cljs.core.Keyword(null,"malli","malli",814072082)], null)], null));
+})], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex-1 min-h-0 overflow-hidden"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.layout.tool_view.tool_view,view_props], null)], null)], null)], null);
 });
 /**
  * Main component for the Malli Tools view. Initializes state on mount.

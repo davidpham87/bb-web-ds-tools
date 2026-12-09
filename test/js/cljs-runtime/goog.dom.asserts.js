@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+import "./goog.asserts.asserts.js";
 goog.provide("goog.dom.asserts");
 goog.require("goog.asserts");
 goog.dom.asserts.assertIsLocation = function(o) {

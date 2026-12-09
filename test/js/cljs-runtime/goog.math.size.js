@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+
 goog.provide("goog.math.Size");
 goog.math.Size = function(width, height) {
   this.width = width;

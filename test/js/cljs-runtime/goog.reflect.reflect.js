@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+
 goog.provide("goog.reflect");
 goog.reflect.object = function(type, object) {
   return object;

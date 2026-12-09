@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
 goog.provide('bb_web_ds_tools.utils.io');
 /**
  * Triggers a file download in the browser.

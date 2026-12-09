@@ -1,3 +1,10 @@
+import "./cljs_env.js";
+import "./goog.array.array.js";
+import "./goog.asserts.asserts.js";
+import "./goog.collections.maps.js";
+import "./goog.string.string.js";
+import "./goog.structs.structs.js";
+import "./goog.uri.utils.js";
 goog.provide("goog.Uri");
 goog.provide("goog.Uri.QueryData");
 goog.require("goog.array");

@@ -1,3 +1,6 @@
+import "./cljs_env.js";
+import "./goog.dom.nodetype.js";
+import "./goog.dom.tagname.js";
 goog.loadModule(function(exports) {
   "use strict";
   goog.module("goog.dom.element");

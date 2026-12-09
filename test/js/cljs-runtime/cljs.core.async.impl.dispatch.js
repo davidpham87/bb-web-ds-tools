@@ -1,3 +1,7 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./cljs.core.async.impl.buffers.js";
+import "./goog.async.nexttick.js";
 goog.provide('cljs.core.async.impl.dispatch');
 cljs.core.async.impl.dispatch.tasks = cljs.core.async.impl.buffers.ring_buffer((32));
 cljs.core.async.impl.dispatch.running_QMARK_ = false;
@@ -8,16 +12,16 @@ cljs.core.async.impl.dispatch.process_messages = (function cljs$core$async$impl$
 
 (cljs.core.async.impl.dispatch.queued_QMARK_ = false);
 
-var count_31076 = (0);
+var count_49673 = (0);
 while(true){
-var m_31077 = cljs.core.async.impl.dispatch.tasks.pop();
-if((m_31077 == null)){
+var m_49674 = cljs.core.async.impl.dispatch.tasks.pop();
+if((m_49674 == null)){
 } else {
-(m_31077.cljs$core$IFn$_invoke$arity$0 ? m_31077.cljs$core$IFn$_invoke$arity$0() : m_31077.call(null));
+(m_49674.cljs$core$IFn$_invoke$arity$0 ? m_49674.cljs$core$IFn$_invoke$arity$0() : m_49674.call(null));
 
-if((count_31076 < cljs.core.async.impl.dispatch.TASK_BATCH_SIZE)){
-var G__31078 = (count_31076 + (1));
-count_31076 = G__31078;
+if((count_49673 < cljs.core.async.impl.dispatch.TASK_BATCH_SIZE)){
+var G__49675 = (count_49673 + (1));
+count_49673 = G__49675;
 continue;
 } else {
 }

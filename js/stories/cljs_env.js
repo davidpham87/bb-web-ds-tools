@@ -4055,7 +4055,7 @@ goog.loadModule(function(exports) {
     }
     static createRule(selector, style) {
       if (contains(selector, "\x3c")) {
-        throw new Error(`Selector does not allow '<', got: ${selector}`);
+        throw new Error(`Selector does not allow '\x3c', got: ${selector}`);
       }
       const selectorToCheck = selector.replace(/('|")((?!\1)[^\r\n\f\\]|\\[\s\S])*\1/g, "");
       if (!/^[-_a-zA-Z0-9#.:* ,>+~[\]()=\\^$|]+$/.test(selectorToCheck)) {
@@ -4102,7 +4102,7 @@ goog.loadModule(function(exports) {
       if (styleSheetString.length === 0) {
         return SafeStyleSheet.EMPTY;
       }
-      assert(!contains(styleSheetString, "\x3c"), `Forbidden '<' character in style sheet string: ${styleSheetString}`);
+      assert(!contains(styleSheetString, "\x3c"), `Forbidden '\x3c' character in style sheet string: ${styleSheetString}`);
       return SafeStyleSheet.createSafeStyleSheetSecurityPrivateDoNotAccessOrElse(styleSheetString);
     }
     getTypedStringValue() {
@@ -5414,10 +5414,10 @@ goog.loadModule(function(exports) {
     }
     static verifyTagName(tagName) {
       if (!VALID_NAMES_IN_TAG.test(tagName)) {
-        throw new Error(SafeHtml.ENABLE_ERROR_MESSAGES ? `Invalid tag name <${tagName}>.` : "");
+        throw new Error(SafeHtml.ENABLE_ERROR_MESSAGES ? `Invalid tag name \x3c${tagName}\x3e.` : "");
       }
       if (tagName.toUpperCase() in NOT_ALLOWED_TAG_NAMES) {
-        throw new Error(SafeHtml.ENABLE_ERROR_MESSAGES ? `Tag name <${tagName}> is not allowed for SafeHtml.` : "");
+        throw new Error(SafeHtml.ENABLE_ERROR_MESSAGES ? `Tag name \x3c${tagName}\x3e is not allowed for SafeHtml.` : "");
       }
     }
     static createIframe(src = undefined, srcdoc = undefined, attributes = undefined, content = undefined) {
@@ -5519,7 +5519,7 @@ goog.loadModule(function(exports) {
       return new SafeHtml(trustedHtml, CONSTRUCTOR_TOKEN_PRIVATE);
     }
     static createSafeHtmlTagSecurityPrivateDoNotAccessOrElse(tagName, attributes = undefined, content = undefined) {
-      let result = `<${tagName}`;
+      let result = `\x3c${tagName}`;
       result += SafeHtml.stringifyAttributes(tagName, attributes);
       if (content == null) {
         content = [];
@@ -5527,7 +5527,7 @@ goog.loadModule(function(exports) {
         content = [content];
       }
       if (tags.isVoidTag(tagName.toLowerCase())) {
-        asserts.assert(!content.length, `Void tag <${tagName}> does not allow content.`);
+        asserts.assert(!content.length, `Void tag \x3c${tagName}\x3e does not allow content.`);
         result += "\x3e";
       } else {
         const html = SafeHtml.concat(content);
@@ -5618,7 +5618,7 @@ goog.loadModule(function(exports) {
       value = value.getTypedStringValue();
     }
     asserts.assert(typeof value === "string" || typeof value === "number", "String or number value expected, got " + typeof value + " with value: " + value);
-    return `${name}="` + internal.htmlEscape(String(value)) + '"';
+    return `${name}\x3d"` + internal.htmlEscape(String(value)) + '"';
   }
   function getStyleValue(value) {
     if (!goog.isObject(value)) {

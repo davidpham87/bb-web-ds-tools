@@ -1,3 +1,7 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./clojure.string.js";
+import "./goog.string.string.js";
 goog.provide('cljs.tools.reader.impl.utils');
 cljs.tools.reader.impl.utils.char$ = (function cljs$tools$reader$impl$utils$char(x){
 if((x == null)){
@@ -37,18 +41,18 @@ this.__hash = __hash;
 this.cljs$lang$protocol_mask$partition0$ = 2230716170;
 this.cljs$lang$protocol_mask$partition1$ = 139264;
 });
-(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$ILookup$_lookup$arity$2 = (function (this__5323__auto__,k__5324__auto__){
+(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$ILookup$_lookup$arity$2 = (function (this__5469__auto__,k__5470__auto__){
 var self__ = this;
-var this__5323__auto____$1 = this;
-return this__5323__auto____$1.cljs$core$ILookup$_lookup$arity$3(null,k__5324__auto__,null);
+var this__5469__auto____$1 = this;
+return this__5469__auto____$1.cljs$core$ILookup$_lookup$arity$3(null,k__5470__auto__,null);
 }));
 
-(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$ILookup$_lookup$arity$3 = (function (this__5325__auto__,k30370,else__5326__auto__){
+(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$ILookup$_lookup$arity$3 = (function (this__5471__auto__,k30645,else__5472__auto__){
 var self__ = this;
-var this__5325__auto____$1 = this;
-var G__30380 = k30370;
-var G__30380__$1 = (((G__30380 instanceof cljs.core.Keyword))?G__30380.fqn:null);
-switch (G__30380__$1) {
+var this__5471__auto____$1 = this;
+var G__30649 = k30645;
+var G__30649__$1 = (((G__30649 instanceof cljs.core.Keyword))?G__30649.fqn:null);
+switch (G__30649__$1) {
 case "splicing?":
 return self__.splicing_QMARK_;
 
@@ -58,139 +62,139 @@ return self__.form;
 
 break;
 default:
-return cljs.core.get.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k30370,else__5326__auto__);
+return cljs.core.get.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k30645,else__5472__auto__);
 
 }
 }));
 
-(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$IKVReduce$_kv_reduce$arity$3 = (function (this__5343__auto__,f__5344__auto__,init__5345__auto__){
+(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$IKVReduce$_kv_reduce$arity$3 = (function (this__5489__auto__,f__5490__auto__,init__5491__auto__){
 var self__ = this;
-var this__5343__auto____$1 = this;
-return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (ret__5346__auto__,p__30385){
-var vec__30386 = p__30385;
-var k__5347__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__30386,(0),null);
-var v__5348__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__30386,(1),null);
-return (f__5344__auto__.cljs$core$IFn$_invoke$arity$3 ? f__5344__auto__.cljs$core$IFn$_invoke$arity$3(ret__5346__auto__,k__5347__auto__,v__5348__auto__) : f__5344__auto__.call(null,ret__5346__auto__,k__5347__auto__,v__5348__auto__));
-}),init__5345__auto__,this__5343__auto____$1);
+var this__5489__auto____$1 = this;
+return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (ret__5492__auto__,p__30650){
+var vec__30651 = p__30650;
+var k__5493__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__30651,(0),null);
+var v__5494__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__30651,(1),null);
+return (f__5490__auto__.cljs$core$IFn$_invoke$arity$3 ? f__5490__auto__.cljs$core$IFn$_invoke$arity$3(ret__5492__auto__,k__5493__auto__,v__5494__auto__) : f__5490__auto__.call(null,ret__5492__auto__,k__5493__auto__,v__5494__auto__));
+}),init__5491__auto__,this__5489__auto____$1);
 }));
 
-(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$IPrintWithWriter$_pr_writer$arity$3 = (function (this__5338__auto__,writer__5339__auto__,opts__5340__auto__){
+(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$IPrintWithWriter$_pr_writer$arity$3 = (function (this__5484__auto__,writer__5485__auto__,opts__5486__auto__){
 var self__ = this;
-var this__5338__auto____$1 = this;
-var pr_pair__5341__auto__ = (function (keyval__5342__auto__){
-return cljs.core.pr_sequential_writer(writer__5339__auto__,cljs.core.pr_writer,""," ","",opts__5340__auto__,keyval__5342__auto__);
+var this__5484__auto____$1 = this;
+var pr_pair__5487__auto__ = (function (keyval__5488__auto__){
+return cljs.core.pr_sequential_writer(writer__5485__auto__,cljs.core.pr_writer,""," ","",opts__5486__auto__,keyval__5488__auto__);
 });
-return cljs.core.pr_sequential_writer(writer__5339__auto__,pr_pair__5341__auto__,"#cljs.tools.reader.impl.utils.ReaderConditional{",", ","}",opts__5340__auto__,cljs.core.concat.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"splicing?","splicing?",-428596366),self__.splicing_QMARK_],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"form","form",-1624062471),self__.form],null))], null),self__.__extmap));
+return cljs.core.pr_sequential_writer(writer__5485__auto__,pr_pair__5487__auto__,"#cljs.tools.reader.impl.utils.ReaderConditional{",", ","}",opts__5486__auto__,cljs.core.concat.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"splicing?","splicing?",-428596366),self__.splicing_QMARK_],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"form","form",-1624062471),self__.form],null))], null),self__.__extmap));
 }));
 
-(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$IIterable$_iterator$arity$1 = (function (G__30369){
+(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$IIterable$_iterator$arity$1 = (function (G__30644){
 var self__ = this;
-var G__30369__$1 = this;
-return (new cljs.core.RecordIter((0),G__30369__$1,2,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"splicing?","splicing?",-428596366),new cljs.core.Keyword(null,"form","form",-1624062471)], null),(cljs.core.truth_(self__.__extmap)?cljs.core._iterator(self__.__extmap):cljs.core.nil_iter())));
+var G__30644__$1 = this;
+return (new cljs.core.RecordIter((0),G__30644__$1,2,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"splicing?","splicing?",-428596366),new cljs.core.Keyword(null,"form","form",-1624062471)], null),(cljs.core.truth_(self__.__extmap)?cljs.core._iterator(self__.__extmap):cljs.core.nil_iter())));
 }));
 
-(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$IMeta$_meta$arity$1 = (function (this__5321__auto__){
+(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$IMeta$_meta$arity$1 = (function (this__5467__auto__){
 var self__ = this;
-var this__5321__auto____$1 = this;
+var this__5467__auto____$1 = this;
 return self__.__meta;
 }));
 
-(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$ICloneable$_clone$arity$1 = (function (this__5318__auto__){
+(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$ICloneable$_clone$arity$1 = (function (this__5464__auto__){
 var self__ = this;
-var this__5318__auto____$1 = this;
+var this__5464__auto____$1 = this;
 return (new cljs.tools.reader.impl.utils.ReaderConditional(self__.splicing_QMARK_,self__.form,self__.__meta,self__.__extmap,self__.__hash));
 }));
 
-(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$ICounted$_count$arity$1 = (function (this__5327__auto__){
+(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$ICounted$_count$arity$1 = (function (this__5473__auto__){
 var self__ = this;
-var this__5327__auto____$1 = this;
+var this__5473__auto____$1 = this;
 return (2 + cljs.core.count(self__.__extmap));
 }));
 
-(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$IHash$_hash$arity$1 = (function (this__5319__auto__){
+(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$IHash$_hash$arity$1 = (function (this__5465__auto__){
 var self__ = this;
-var this__5319__auto____$1 = this;
-var h__5134__auto__ = self__.__hash;
-if((!((h__5134__auto__ == null)))){
-return h__5134__auto__;
+var this__5465__auto____$1 = this;
+var h__5272__auto__ = self__.__hash;
+if((!((h__5272__auto__ == null)))){
+return h__5272__auto__;
 } else {
-var h__5134__auto____$1 = (function (coll__5320__auto__){
-return (-209062840 ^ cljs.core.hash_unordered_coll(coll__5320__auto__));
-})(this__5319__auto____$1);
-(self__.__hash = h__5134__auto____$1);
+var h__5272__auto____$1 = (function (coll__5466__auto__){
+return (-209062840 ^ cljs.core.hash_unordered_coll(coll__5466__auto__));
+})(this__5465__auto____$1);
+(self__.__hash = h__5272__auto____$1);
 
-return h__5134__auto____$1;
+return h__5272__auto____$1;
 }
 }));
 
-(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$IEquiv$_equiv$arity$2 = (function (this30371,other30372){
+(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$IEquiv$_equiv$arity$2 = (function (this30646,other30647){
 var self__ = this;
-var this30371__$1 = this;
-return (((!((other30372 == null)))) && ((((this30371__$1.constructor === other30372.constructor)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this30371__$1.splicing_QMARK_,other30372.splicing_QMARK_)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this30371__$1.form,other30372.form)) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this30371__$1.__extmap,other30372.__extmap)))))))));
+var this30646__$1 = this;
+return (((!((other30647 == null)))) && ((((this30646__$1.constructor === other30647.constructor)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this30646__$1.splicing_QMARK_,other30647.splicing_QMARK_)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this30646__$1.form,other30647.form)) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this30646__$1.__extmap,other30647.__extmap)))))))));
 }));
 
-(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$IMap$_dissoc$arity$2 = (function (this__5333__auto__,k__5334__auto__){
+(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$IMap$_dissoc$arity$2 = (function (this__5479__auto__,k__5480__auto__){
 var self__ = this;
-var this__5333__auto____$1 = this;
-if(cljs.core.contains_QMARK_(new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"splicing?","splicing?",-428596366),null,new cljs.core.Keyword(null,"form","form",-1624062471),null], null), null),k__5334__auto__)){
-return cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(cljs.core._with_meta(cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,this__5333__auto____$1),self__.__meta),k__5334__auto__);
+var this__5479__auto____$1 = this;
+if(cljs.core.contains_QMARK_(new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"splicing?","splicing?",-428596366),null,new cljs.core.Keyword(null,"form","form",-1624062471),null], null), null),k__5480__auto__)){
+return cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(cljs.core._with_meta(cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,this__5479__auto____$1),self__.__meta),k__5480__auto__);
 } else {
-return (new cljs.tools.reader.impl.utils.ReaderConditional(self__.splicing_QMARK_,self__.form,self__.__meta,cljs.core.not_empty(cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(self__.__extmap,k__5334__auto__)),null));
+return (new cljs.tools.reader.impl.utils.ReaderConditional(self__.splicing_QMARK_,self__.form,self__.__meta,cljs.core.not_empty(cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(self__.__extmap,k__5480__auto__)),null));
 }
 }));
 
-(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$IAssociative$_contains_key_QMARK_$arity$2 = (function (this__5330__auto__,k30370){
+(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$IAssociative$_contains_key_QMARK_$arity$2 = (function (this__5476__auto__,k30645){
 var self__ = this;
-var this__5330__auto____$1 = this;
-var G__30390 = k30370;
-var G__30390__$1 = (((G__30390 instanceof cljs.core.Keyword))?G__30390.fqn:null);
-switch (G__30390__$1) {
+var this__5476__auto____$1 = this;
+var G__30665 = k30645;
+var G__30665__$1 = (((G__30665 instanceof cljs.core.Keyword))?G__30665.fqn:null);
+switch (G__30665__$1) {
 case "splicing?":
 case "form":
 return true;
 
 break;
 default:
-return cljs.core.contains_QMARK_(self__.__extmap,k30370);
+return cljs.core.contains_QMARK_(self__.__extmap,k30645);
 
 }
 }));
 
-(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$IAssociative$_assoc$arity$3 = (function (this__5331__auto__,k__5332__auto__,G__30369){
+(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$IAssociative$_assoc$arity$3 = (function (this__5477__auto__,k__5478__auto__,G__30644){
 var self__ = this;
-var this__5331__auto____$1 = this;
-var pred__30391 = cljs.core.keyword_identical_QMARK_;
-var expr__30392 = k__5332__auto__;
-if(cljs.core.truth_((pred__30391.cljs$core$IFn$_invoke$arity$2 ? pred__30391.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"splicing?","splicing?",-428596366),expr__30392) : pred__30391.call(null,new cljs.core.Keyword(null,"splicing?","splicing?",-428596366),expr__30392)))){
-return (new cljs.tools.reader.impl.utils.ReaderConditional(G__30369,self__.form,self__.__meta,self__.__extmap,null));
+var this__5477__auto____$1 = this;
+var pred__30666 = cljs.core.keyword_identical_QMARK_;
+var expr__30667 = k__5478__auto__;
+if(cljs.core.truth_((pred__30666.cljs$core$IFn$_invoke$arity$2 ? pred__30666.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"splicing?","splicing?",-428596366),expr__30667) : pred__30666.call(null,new cljs.core.Keyword(null,"splicing?","splicing?",-428596366),expr__30667)))){
+return (new cljs.tools.reader.impl.utils.ReaderConditional(G__30644,self__.form,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__30391.cljs$core$IFn$_invoke$arity$2 ? pred__30391.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"form","form",-1624062471),expr__30392) : pred__30391.call(null,new cljs.core.Keyword(null,"form","form",-1624062471),expr__30392)))){
-return (new cljs.tools.reader.impl.utils.ReaderConditional(self__.splicing_QMARK_,G__30369,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__30666.cljs$core$IFn$_invoke$arity$2 ? pred__30666.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"form","form",-1624062471),expr__30667) : pred__30666.call(null,new cljs.core.Keyword(null,"form","form",-1624062471),expr__30667)))){
+return (new cljs.tools.reader.impl.utils.ReaderConditional(self__.splicing_QMARK_,G__30644,self__.__meta,self__.__extmap,null));
 } else {
-return (new cljs.tools.reader.impl.utils.ReaderConditional(self__.splicing_QMARK_,self__.form,self__.__meta,cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k__5332__auto__,G__30369),null));
+return (new cljs.tools.reader.impl.utils.ReaderConditional(self__.splicing_QMARK_,self__.form,self__.__meta,cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k__5478__auto__,G__30644),null));
 }
 }
 }));
 
-(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$ISeqable$_seq$arity$1 = (function (this__5336__auto__){
+(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$ISeqable$_seq$arity$1 = (function (this__5482__auto__){
 var self__ = this;
-var this__5336__auto____$1 = this;
+var this__5482__auto____$1 = this;
 return cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [(new cljs.core.MapEntry(new cljs.core.Keyword(null,"splicing?","splicing?",-428596366),self__.splicing_QMARK_,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"form","form",-1624062471),self__.form,null))], null),self__.__extmap));
 }));
 
-(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (this__5322__auto__,G__30369){
+(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (this__5468__auto__,G__30644){
 var self__ = this;
-var this__5322__auto____$1 = this;
-return (new cljs.tools.reader.impl.utils.ReaderConditional(self__.splicing_QMARK_,self__.form,G__30369,self__.__extmap,self__.__hash));
+var this__5468__auto____$1 = this;
+return (new cljs.tools.reader.impl.utils.ReaderConditional(self__.splicing_QMARK_,self__.form,G__30644,self__.__extmap,self__.__hash));
 }));
 
-(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$ICollection$_conj$arity$2 = (function (this__5328__auto__,entry__5329__auto__){
+(cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$ICollection$_conj$arity$2 = (function (this__5474__auto__,entry__5475__auto__){
 var self__ = this;
-var this__5328__auto____$1 = this;
-if(cljs.core.vector_QMARK_(entry__5329__auto__)){
-return this__5328__auto____$1.cljs$core$IAssociative$_assoc$arity$3(null,cljs.core._nth(entry__5329__auto__,(0)),cljs.core._nth(entry__5329__auto__,(1)));
+var this__5474__auto____$1 = this;
+if(cljs.core.vector_QMARK_(entry__5475__auto__)){
+return this__5474__auto____$1.cljs$core$IAssociative$_assoc$arity$3(null,cljs.core._nth(entry__5475__auto__,(0)),cljs.core._nth(entry__5475__auto__,(1)));
 } else {
-return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3(cljs.core._conj,this__5328__auto____$1,entry__5329__auto__);
+return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3(cljs.core._conj,this__5474__auto____$1,entry__5475__auto__);
 }
 }));
 
@@ -200,12 +204,12 @@ return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMP
 
 (cljs.tools.reader.impl.utils.ReaderConditional.cljs$lang$type = true);
 
-(cljs.tools.reader.impl.utils.ReaderConditional.cljs$lang$ctorPrSeq = (function (this__5369__auto__){
+(cljs.tools.reader.impl.utils.ReaderConditional.cljs$lang$ctorPrSeq = (function (this__5515__auto__){
 return (new cljs.core.List(null,"cljs.tools.reader.impl.utils/ReaderConditional",null,(1),null));
 }));
 
-(cljs.tools.reader.impl.utils.ReaderConditional.cljs$lang$ctorPrWriter = (function (this__5369__auto__,writer__5370__auto__){
-return cljs.core._write(writer__5370__auto__,"cljs.tools.reader.impl.utils/ReaderConditional");
+(cljs.tools.reader.impl.utils.ReaderConditional.cljs$lang$ctorPrWriter = (function (this__5515__auto__,writer__5516__auto__){
+return cljs.core._write(writer__5516__auto__,"cljs.tools.reader.impl.utils/ReaderConditional");
 }));
 
 /**
@@ -218,15 +222,15 @@ return (new cljs.tools.reader.impl.utils.ReaderConditional(splicing_QMARK_,form,
 /**
  * Factory function for cljs.tools.reader.impl.utils/ReaderConditional, taking a map of keywords to field values.
  */
-cljs.tools.reader.impl.utils.map__GT_ReaderConditional = (function cljs$tools$reader$impl$utils$map__GT_ReaderConditional(G__30376){
-var extmap__5365__auto__ = (function (){var G__30402 = cljs.core.dissoc.cljs$core$IFn$_invoke$arity$variadic(G__30376,new cljs.core.Keyword(null,"splicing?","splicing?",-428596366),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"form","form",-1624062471)], 0));
-if(cljs.core.record_QMARK_(G__30376)){
-return cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,G__30402);
+cljs.tools.reader.impl.utils.map__GT_ReaderConditional = (function cljs$tools$reader$impl$utils$map__GT_ReaderConditional(G__30648){
+var extmap__5511__auto__ = (function (){var G__30669 = cljs.core.dissoc.cljs$core$IFn$_invoke$arity$variadic(G__30648,new cljs.core.Keyword(null,"splicing?","splicing?",-428596366),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"form","form",-1624062471)], 0));
+if(cljs.core.record_QMARK_(G__30648)){
+return cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,G__30669);
 } else {
-return G__30402;
+return G__30669;
 }
 })();
-return (new cljs.tools.reader.impl.utils.ReaderConditional(new cljs.core.Keyword(null,"splicing?","splicing?",-428596366).cljs$core$IFn$_invoke$arity$1(G__30376),new cljs.core.Keyword(null,"form","form",-1624062471).cljs$core$IFn$_invoke$arity$1(G__30376),null,cljs.core.not_empty(extmap__5365__auto__),null));
+return (new cljs.tools.reader.impl.utils.ReaderConditional(new cljs.core.Keyword(null,"splicing?","splicing?",-428596366).cljs$core$IFn$_invoke$arity$1(G__30648),new cljs.core.Keyword(null,"form","form",-1624062471).cljs$core$IFn$_invoke$arity$1(G__30648),null,cljs.core.not_empty(extmap__5511__auto__),null));
 });
 
 /**
@@ -246,7 +250,7 @@ return (new cljs.tools.reader.impl.utils.ReaderConditional(splicing_QMARK_,form,
 
 (cljs.tools.reader.impl.utils.ReaderConditional.prototype.cljs$core$IPrintWithWriter$_pr_writer$arity$3 = (function (coll,writer,opts){
 var coll__$1 = this;
-cljs.core._write(writer,["#?",(cljs.core.truth_(coll__$1.splicing_QMARK_)?"@":null)].join(''));
+cljs.core._write(writer,(""+"#?"+cljs.core.str.cljs$core$IFn$_invoke$arity$1((cljs.core.truth_(coll__$1.splicing_QMARK_)?"@":null))));
 
 return cljs.core.pr_writer(coll__$1.form,writer,opts);
 }));
@@ -294,8 +298,12 @@ return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"ta
 if(typeof f === 'string'){
 return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"tag","tag",-1290361223),f], null);
 } else {
+if(cljs.core.vector_QMARK_(f)){
+return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"param-tags","param-tags",250134169),f], null);
+} else {
 return f;
 
+}
 }
 }
 }
@@ -305,24 +313,24 @@ cljs.tools.reader.impl.utils.next_id = (function cljs$tools$reader$impl$utils$ne
 return cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$2(cljs.tools.reader.impl.utils.last_id,cljs.core.inc);
 });
 cljs.tools.reader.impl.utils.namespace_keys = (function cljs$tools$reader$impl$utils$namespace_keys(ns,keys){
-var iter__5503__auto__ = (function cljs$tools$reader$impl$utils$namespace_keys_$_iter__30486(s__30487){
+var iter__5649__auto__ = (function cljs$tools$reader$impl$utils$namespace_keys_$_iter__30712(s__30713){
 return (new cljs.core.LazySeq(null,(function (){
-var s__30487__$1 = s__30487;
+var s__30713__$1 = s__30713;
 while(true){
-var temp__5825__auto__ = cljs.core.seq(s__30487__$1);
+var temp__5825__auto__ = cljs.core.seq(s__30713__$1);
 if(temp__5825__auto__){
-var s__30487__$2 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(s__30487__$2)){
-var c__5501__auto__ = cljs.core.chunk_first(s__30487__$2);
-var size__5502__auto__ = cljs.core.count(c__5501__auto__);
-var b__30489 = cljs.core.chunk_buffer(size__5502__auto__);
-if((function (){var i__30488 = (0);
+var s__30713__$2 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(s__30713__$2)){
+var c__5647__auto__ = cljs.core.chunk_first(s__30713__$2);
+var size__5648__auto__ = cljs.core.count(c__5647__auto__);
+var b__30715 = cljs.core.chunk_buffer(size__5648__auto__);
+if((function (){var i__30714 = (0);
 while(true){
-if((i__30488 < size__5502__auto__)){
-var key = cljs.core._nth(c__5501__auto__,i__30488);
-cljs.core.chunk_append(b__30489,(((((key instanceof cljs.core.Symbol)) || ((key instanceof cljs.core.Keyword))))?(function (){var vec__30503 = cljs.core.juxt.cljs$core$IFn$_invoke$arity$2(cljs.core.namespace,cljs.core.name)(key);
-var key_ns = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__30503,(0),null);
-var key_name = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__30503,(1),null);
+if((i__30714 < size__5648__auto__)){
+var key = cljs.core._nth(c__5647__auto__,i__30714);
+cljs.core.chunk_append(b__30715,(((((key instanceof cljs.core.Symbol)) || ((key instanceof cljs.core.Keyword))))?(function (){var vec__30716 = cljs.core.juxt.cljs$core$IFn$_invoke$arity$2(cljs.core.namespace,cljs.core.name)(key);
+var key_ns = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__30716,(0),null);
+var key_name = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__30716,(1),null);
 var __GT_key = (((key instanceof cljs.core.Symbol))?cljs.core.symbol:cljs.core.keyword);
 if((key_ns == null)){
 return (__GT_key.cljs$core$IFn$_invoke$arity$2 ? __GT_key.cljs$core$IFn$_invoke$arity$2(ns,key_name) : __GT_key.call(null,ns,key_name));
@@ -336,8 +344,8 @@ return key;
 }
 })():key));
 
-var G__30516 = (i__30488 + (1));
-i__30488 = G__30516;
+var G__30753 = (i__30714 + (1));
+i__30714 = G__30753;
 continue;
 } else {
 return true;
@@ -345,15 +353,15 @@ return true;
 break;
 }
 })()){
-return cljs.core.chunk_cons(cljs.core.chunk(b__30489),cljs$tools$reader$impl$utils$namespace_keys_$_iter__30486(cljs.core.chunk_rest(s__30487__$2)));
+return cljs.core.chunk_cons(cljs.core.chunk(b__30715),cljs$tools$reader$impl$utils$namespace_keys_$_iter__30712(cljs.core.chunk_rest(s__30713__$2)));
 } else {
-return cljs.core.chunk_cons(cljs.core.chunk(b__30489),null);
+return cljs.core.chunk_cons(cljs.core.chunk(b__30715),null);
 }
 } else {
-var key = cljs.core.first(s__30487__$2);
-return cljs.core.cons((((((key instanceof cljs.core.Symbol)) || ((key instanceof cljs.core.Keyword))))?(function (){var vec__30507 = cljs.core.juxt.cljs$core$IFn$_invoke$arity$2(cljs.core.namespace,cljs.core.name)(key);
-var key_ns = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__30507,(0),null);
-var key_name = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__30507,(1),null);
+var key = cljs.core.first(s__30713__$2);
+return cljs.core.cons((((((key instanceof cljs.core.Symbol)) || ((key instanceof cljs.core.Keyword))))?(function (){var vec__30721 = cljs.core.juxt.cljs$core$IFn$_invoke$arity$2(cljs.core.namespace,cljs.core.name)(key);
+var key_ns = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__30721,(0),null);
+var key_name = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__30721,(1),null);
 var __GT_key = (((key instanceof cljs.core.Symbol))?cljs.core.symbol:cljs.core.keyword);
 if((key_ns == null)){
 return (__GT_key.cljs$core$IFn$_invoke$arity$2 ? __GT_key.cljs$core$IFn$_invoke$arity$2(ns,key_name) : __GT_key.call(null,ns,key_name));
@@ -365,7 +373,7 @@ return key;
 
 }
 }
-})():key),cljs$tools$reader$impl$utils$namespace_keys_$_iter__30486(cljs.core.rest(s__30487__$2)));
+})():key),cljs$tools$reader$impl$utils$namespace_keys_$_iter__30712(cljs.core.rest(s__30713__$2)));
 }
 } else {
 return null;
@@ -374,12 +382,12 @@ break;
 }
 }),null,null));
 });
-return iter__5503__auto__(keys);
+return iter__5649__auto__(keys);
 });
-cljs.tools.reader.impl.utils.second_SINGLEQUOTE_ = (function cljs$tools$reader$impl$utils$second_SINGLEQUOTE_(p__30510){
-var vec__30511 = p__30510;
-var a = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__30511,(0),null);
-var b = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__30511,(1),null);
+cljs.tools.reader.impl.utils.second_SINGLEQUOTE_ = (function cljs$tools$reader$impl$utils$second_SINGLEQUOTE_(p__30734){
+var vec__30735 = p__30734;
+var a = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__30735,(0),null);
+var b = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__30735,(1),null);
 if(cljs.core.truth_(a)){
 return null;
 } else {

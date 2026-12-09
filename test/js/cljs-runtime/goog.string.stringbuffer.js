@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+
 goog.provide("goog.string.StringBuffer");
 goog.string.StringBuffer = function(opt_a1, var_args) {
   if (opt_a1 != null) {

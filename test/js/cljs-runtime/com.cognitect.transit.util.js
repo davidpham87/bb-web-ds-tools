@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+import "./goog.object.object.js";
 goog.provide("com.cognitect.transit.util");
 goog.require("goog.object");
 goog.scope(function() {

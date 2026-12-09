@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+import "./com.cognitect.transit.delimiters.js";
 goog.provide("com.cognitect.transit.caching");
 goog.require("com.cognitect.transit.delimiters");
 goog.scope(function() {

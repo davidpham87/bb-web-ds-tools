@@ -2,7 +2,6 @@ var $CLJS = require("./cljs_env");
 var $jscomp = $CLJS.$jscomp;
 var COMPILED = false;
 require("./cljs.core.js");
-require("./bb_web_ds_tools.utils.themes.js");
 var cognitect=$CLJS.cognitect || ($CLJS.cognitect = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$language$json$monaco_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$language$json$monaco_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$language$json$monaco_contribution = {});
 var borkdude=$CLJS.borkdude || ($CLJS.borkdude = {});
@@ -19,18 +18,22 @@ var module$shadow_js_shim_module$react_dom=$CLJS.module$shadow_js_shim_module$re
 var meta_merge=$CLJS.meta_merge || ($CLJS.meta_merge = {});
 var goog=$CLJS.goog || ($CLJS.goog = {});
 var reagent=$CLJS.reagent || ($CLJS.reagent = {});
-var module$shadow_js_shim_module$$js_joda$core=$CLJS.module$shadow_js_shim_module$$js_joda$core || ($CLJS.module$shadow_js_shim_module$$js_joda$core = {});
 var camel_snake_kebab=$CLJS.camel_snake_kebab || ($CLJS.camel_snake_kebab = {});
 var module$shadow_js_shim_module$js_yaml=$CLJS.module$shadow_js_shim_module$js_yaml || ($CLJS.module$shadow_js_shim_module$js_yaml = {});
+var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution = {});
+var module$shadow_js_shim_module$lz_string=$CLJS.module$shadow_js_shim_module$lz_string || ($CLJS.module$shadow_js_shim_module$lz_string = {});
 var portal=$CLJS.portal || ($CLJS.portal = {});
 var edamame=$CLJS.edamame || ($CLJS.edamame = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution = {});
 var datascript=$CLJS.datascript || ($CLJS.datascript = {});
+var module$shadow_js_shim_module$$bokuweb$zstd_wasm=$CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm || ($CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm = {});
 var malli=$CLJS.malli || ($CLJS.malli = {});
+var module$shadow_js_shim_module$$duckdb$duckdb_wasm=$CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm || ($CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm = {});
 var me=$CLJS.me || ($CLJS.me = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api = {});
+var extend_clj=$CLJS.extend_clj || ($CLJS.extend_clj = {});
 var com=$CLJS.com || ($CLJS.com = {});
 
 $CLJS.SHADOW_ENV.setLoaded("bb_web_ds_tools.theme.js");
@@ -47,42 +50,48 @@ bb_web_ds_tools.theme.mapping = cljs.core.PersistentHashMap.fromArrays([new cljs
 bb_web_ds_tools.theme.color = (function bb_web_ds_tools$theme$color(k){
 return cljs.core.get.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.theme.colors,k);
 });
-bb_web_ds_tools.theme.bg_page = ["bg-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-page","bg-page",-494934192).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.bg_sidebar = ["bg-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-sidebar","bg-sidebar",-1016595894).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.bg_card = ["bg-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-card","bg-card",-1712632517).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.bg_input = ["bg-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-input","bg-input",837541845).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.bg_toolbar = ["bg-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-toolbar","bg-toolbar",1215731038).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.bg_table_head = ["bg-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-table-head","bg-table-head",514051466).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.bg_table_body = ["bg-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-table-body","bg-table-body",-1917742255).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.bg_table_row_hover = ["hover:bg-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-table-row-hover","bg-table-row-hover",1014470607).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.bg_item_hover = ["hover:bg-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-item-hover","bg-item-hover",-285946042).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.bg_button = ["bg-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-button","bg-button",40627543).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.bg_button_hover = ["hover:bg-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-button-hover","bg-button-hover",2139463251).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.bg_button_primary = ["bg-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-button-primary","bg-button-primary",1669795755).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.bg_button_primary_hover = ["hover:bg-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-button-primary-hover","bg-button-primary-hover",572669687).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.bg_button_danger = ["bg-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-button-danger","bg-button-danger",-991803447).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.bg_button_danger_hover = ["hover:bg-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-button-danger-hover","bg-button-danger-hover",-29136274).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.bg_button_xs = ["bg-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-button-xs","bg-button-xs",1049435818).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.bg_button_xs_hover = ["hover:bg-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-button-xs-hover","bg-button-xs-hover",-1231631787).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.bg_button_disabled = ["disabled:bg-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-button-disabled","bg-button-disabled",2101311672).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.text_primary = ["text-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"text-primary","text-primary",803135474).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.text_secondary = ["text-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"text-secondary","text-secondary",1760912760).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.text_accent = ["text-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"text-accent","text-accent",-1336076432).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.text_code = ["text-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"text-code","text-code",1208523231).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.text_muted = ["text-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"text-muted","text-muted",1792287758).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.text_danger = ["text-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"text-danger","text-danger",-14489483).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.text_disabled = ["disabled:text-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"text-disabled","text-disabled",183511149).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.text_button = ["text-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"text-button","text-button",-739025456).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.text_button_primary = ["!text-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"text-button-primary","text-button-primary",-479213996).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.border_main = ["border-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"border-main","border-main",1910799029).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.border_subtle = ["border-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"border-subtle","border-subtle",846351063).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.border_default = ["border-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"border-default","border-default",1449646666).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.border_hover = ["hover:border-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"border-hover","border-hover",1005165343).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.border_focus = ["focus:border-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"border-focus","border-focus",1574882299).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.border_focus_accent = ["focus:border-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"border-focus-accent","border-focus-accent",-1331849997).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.border_accent = ["border-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"border-accent","border-accent",-1161332213).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
-bb_web_ds_tools.theme.ring_focus = ["focus:ring-[",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"ring-focus","ring-focus",863449502).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors)),"]"].join('');
+bb_web_ds_tools.theme.bg_page = (""+"bg-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-page","bg-page",-494934192).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.bg_sidebar = (""+"bg-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-sidebar","bg-sidebar",-1016595894).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.bg_card = (""+"bg-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-card","bg-card",-1712632517).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.bg_input = (""+"bg-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-input","bg-input",837541845).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.bg_toolbar = (""+"bg-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-toolbar","bg-toolbar",1215731038).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.bg_table_head = (""+"bg-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-table-head","bg-table-head",514051466).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.bg_table_body = (""+"bg-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-table-body","bg-table-body",-1917742255).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.bg_table_row_hover = (""+"hover:bg-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-table-row-hover","bg-table-row-hover",1014470607).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.bg_item_hover = (""+"hover:bg-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-item-hover","bg-item-hover",-285946042).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.bg_button = (""+"bg-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-button","bg-button",40627543).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.bg_button_hover = (""+"hover:bg-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-button-hover","bg-button-hover",2139463251).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.bg_button_primary = (""+"bg-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-button-primary","bg-button-primary",1669795755).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.bg_button_primary_hover = (""+"hover:bg-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-button-primary-hover","bg-button-primary-hover",572669687).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.bg_button_danger = (""+"bg-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-button-danger","bg-button-danger",-991803447).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.bg_button_danger_hover = (""+"hover:bg-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-button-danger-hover","bg-button-danger-hover",-29136274).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.bg_button_xs = (""+"bg-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-button-xs","bg-button-xs",1049435818).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.bg_button_xs_hover = (""+"hover:bg-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-button-xs-hover","bg-button-xs-hover",-1231631787).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.bg_button_disabled = (""+"disabled:bg-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"bg-button-disabled","bg-button-disabled",2101311672).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.text_primary = (""+"text-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"text-primary","text-primary",803135474).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.text_secondary = (""+"text-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"text-secondary","text-secondary",1760912760).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.text_accent = (""+"text-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"text-accent","text-accent",-1336076432).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.text_code = (""+"text-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"text-code","text-code",1208523231).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.text_muted = (""+"text-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"text-muted","text-muted",1792287758).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.text_danger = (""+"text-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"text-danger","text-danger",-14489483).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.text_disabled = (""+"disabled:text-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"text-disabled","text-disabled",183511149).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.text_button = (""+"text-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"text-button","text-button",-739025456).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.text_button_primary = (""+"!text-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"text-button-primary","text-button-primary",-479213996).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.border_main = (""+"border-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"border-main","border-main",1910799029).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.border_subtle = (""+"border-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"border-subtle","border-subtle",846351063).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.border_default = (""+"border-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"border-default","border-default",1449646666).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.border_hover = (""+"hover:border-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"border-hover","border-hover",1005165343).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.border_focus = (""+"focus:border-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"border-focus","border-focus",1574882299).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.border_focus_accent = (""+"focus:border-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"border-focus-accent","border-focus-accent",-1331849997).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.border_accent = (""+"border-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"border-accent","border-accent",-1161332213).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
+bb_web_ds_tools.theme.ring_focus = (""+"focus:ring-["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"ring-focus","ring-focus",863449502).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.colors))+"]");
 bb_web_ds_tools.theme.outline_none = "focus:outline-none";
+/**
+ * Returns the CSS custom property name for a semantic key (e.g. `:bg-page` -> `"--bg-page"`).
+ */
+bb_web_ds_tools.theme.css_var_name = (function bb_web_ds_tools$theme$css_var_name(k){
+return (""+"--"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.name(k)));
+});
 /**
  * Given a theme map (from portal.colors), returns a map of CSS variable names (without var()) to values.
  */
@@ -91,7 +100,7 @@ return cljs.core.reduce_kv((function (acc,app_key,portal_key){
 var temp__5823__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(theme,portal_key);
 if(cljs.core.truth_(temp__5823__auto__)){
 var val = temp__5823__auto__;
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(acc,cljs.core.subs.cljs$core$IFn$_invoke$arity$3(cljs.core.get.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.theme.colors,app_key),(4),(cljs.core.count(cljs.core.get.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.theme.colors,app_key)) - (1))),val);
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(acc,bb_web_ds_tools.theme.css_var_name(app_key),val);
 } else {
 return acc;
 }

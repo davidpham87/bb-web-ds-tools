@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+import "./goog.asserts.asserts.js";
 goog.provide("goog.debug.EntryPointMonitor");
 goog.provide("goog.debug.entryPointRegistry");
 goog.require("goog.asserts");

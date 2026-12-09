@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+import "./goog.date.date.js";
 goog.provide("goog.date.UtcDateTime");
 goog.require("goog.date");
 goog.require("goog.date.Date");

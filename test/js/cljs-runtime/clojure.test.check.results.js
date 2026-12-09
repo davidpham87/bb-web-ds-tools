@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
 goog.provide('clojure.test.check.results');
 
 /**
@@ -5,15 +7,15 @@ goog.provide('clojure.test.check.results');
  */
 clojure.test.check.results.Result = function(){};
 
-var clojure$test$check$results$Result$pass_QMARK_$dyn_58798 = (function (result){
-var x__5373__auto__ = (((result == null))?null:result);
-var m__5374__auto__ = (clojure.test.check.results.pass_QMARK_[goog.typeOf(x__5373__auto__)]);
-if((!((m__5374__auto__ == null)))){
-return (m__5374__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5374__auto__.cljs$core$IFn$_invoke$arity$1(result) : m__5374__auto__.call(null,result));
+var clojure$test$check$results$Result$pass_QMARK_$dyn_64738 = (function (result){
+var x__5519__auto__ = (((result == null))?null:result);
+var m__5520__auto__ = (clojure.test.check.results.pass_QMARK_[goog.typeOf(x__5519__auto__)]);
+if((!((m__5520__auto__ == null)))){
+return (m__5520__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5520__auto__.cljs$core$IFn$_invoke$arity$1(result) : m__5520__auto__.call(null,result));
 } else {
-var m__5372__auto__ = (clojure.test.check.results.pass_QMARK_["_"]);
-if((!((m__5372__auto__ == null)))){
-return (m__5372__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5372__auto__.cljs$core$IFn$_invoke$arity$1(result) : m__5372__auto__.call(null,result));
+var m__5518__auto__ = (clojure.test.check.results.pass_QMARK_["_"]);
+if((!((m__5518__auto__ == null)))){
+return (m__5518__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5518__auto__.cljs$core$IFn$_invoke$arity$1(result) : m__5518__auto__.call(null,result));
 } else {
 throw cljs.core.missing_protocol("Result.pass?",result);
 }
@@ -26,19 +28,19 @@ clojure.test.check.results.pass_QMARK_ = (function clojure$test$check$results$pa
 if((((!((result == null)))) && ((!((result.clojure$test$check$results$Result$pass_QMARK_$arity$1 == null)))))){
 return result.clojure$test$check$results$Result$pass_QMARK_$arity$1(result);
 } else {
-return clojure$test$check$results$Result$pass_QMARK_$dyn_58798(result);
+return clojure$test$check$results$Result$pass_QMARK_$dyn_64738(result);
 }
 });
 
-var clojure$test$check$results$Result$result_data$dyn_58800 = (function (result){
-var x__5373__auto__ = (((result == null))?null:result);
-var m__5374__auto__ = (clojure.test.check.results.result_data[goog.typeOf(x__5373__auto__)]);
-if((!((m__5374__auto__ == null)))){
-return (m__5374__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5374__auto__.cljs$core$IFn$_invoke$arity$1(result) : m__5374__auto__.call(null,result));
+var clojure$test$check$results$Result$result_data$dyn_64739 = (function (result){
+var x__5519__auto__ = (((result == null))?null:result);
+var m__5520__auto__ = (clojure.test.check.results.result_data[goog.typeOf(x__5519__auto__)]);
+if((!((m__5520__auto__ == null)))){
+return (m__5520__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5520__auto__.cljs$core$IFn$_invoke$arity$1(result) : m__5520__auto__.call(null,result));
 } else {
-var m__5372__auto__ = (clojure.test.check.results.result_data["_"]);
-if((!((m__5372__auto__ == null)))){
-return (m__5372__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5372__auto__.cljs$core$IFn$_invoke$arity$1(result) : m__5372__auto__.call(null,result));
+var m__5518__auto__ = (clojure.test.check.results.result_data["_"]);
+if((!((m__5518__auto__ == null)))){
+return (m__5518__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5518__auto__.cljs$core$IFn$_invoke$arity$1(result) : m__5518__auto__.call(null,result));
 } else {
 throw cljs.core.missing_protocol("Result.result-data",result);
 }
@@ -51,7 +53,7 @@ clojure.test.check.results.result_data = (function clojure$test$check$results$re
 if((((!((result == null)))) && ((!((result.clojure$test$check$results$Result$result_data$arity$1 == null)))))){
 return result.clojure$test$check$results$Result$result_data$arity$1(result);
 } else {
-return clojure$test$check$results$Result$result_data$dyn_58800(result);
+return clojure$test$check$results$Result$result_data$dyn_64739(result);
 }
 });
 

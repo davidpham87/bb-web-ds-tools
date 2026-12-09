@@ -1,3 +1,6 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./clojure.string.js";
 goog.provide('me.tonsky.persistent_sorted_set.arrays');
 me.tonsky.persistent_sorted_set.arrays.if_cljs = (function me$tonsky$persistent_sorted_set$arrays$if_cljs(env,then,else$){
 if(cljs.core.truth_(new cljs.core.Keyword(null,"ns","ns",441598760).cljs$core$IFn$_invoke$arity$1(env))){

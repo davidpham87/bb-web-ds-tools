@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+
 goog.provide("shadow.js");
 shadow.js.files = {};
 shadow.js.nativeProvides = {};

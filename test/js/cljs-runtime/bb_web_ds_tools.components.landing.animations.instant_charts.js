@@ -1,3 +1,6 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./bb_web_ds_tools.components.landing.animations.common.js";
 goog.provide('bb_web_ds_tools.components.landing.animations.instant_charts');
 bb_web_ds_tools.components.landing.animations.instant_charts.col_names = new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, ["Country","Value 1","Value 2"], null);
 bb_web_ds_tools.components.landing.animations.instant_charts.data_rows = new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, ["USA",123.45,67.89], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, ["CAN",98.76,54.32], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, ["MEX",23.45,87.65], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, ["BRA",76.54,21.09], null)], null);
@@ -9,54 +12,54 @@ bb_web_ds_tools.components.landing.animations.instant_charts.grid_w = (bb_web_ds
 bb_web_ds_tools.components.landing.animations.instant_charts.plot_w = (60);
 bb_web_ds_tools.components.landing.animations.instant_charts.plot_h = (40);
 bb_web_ds_tools.components.landing.animations.instant_charts.draw_data = (function bb_web_ds_tools$components$landing$animations$instant_charts$draw_data(ctx,start_data_x,start_data_y){
-(ctx.font = [cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.instant_charts.font_size),"px monospace"].join(''));
+(ctx.font = (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.instant_charts.font_size)+"px monospace"));
 
 (ctx.textAlign = "left");
 
-var n__5616__auto___52808 = bb_web_ds_tools.components.landing.animations.instant_charts.total_cols;
-var i_52809 = (0);
+var n__5762__auto___66070 = bb_web_ds_tools.components.landing.animations.instant_charts.total_cols;
+var i_66071 = (0);
 while(true){
-if((i_52809 < n__5616__auto___52808)){
-var x_52810 = (start_data_x + (i_52809 * bb_web_ds_tools.components.landing.animations.instant_charts.col_w));
-var y_52811 = start_data_y;
+if((i_66071 < n__5762__auto___66070)){
+var x_66072 = (start_data_x + (i_66071 * bb_web_ds_tools.components.landing.animations.instant_charts.col_w));
+var y_66073 = start_data_y;
 (ctx.fillStyle = new cljs.core.Keyword("portal.colors","tag","portal.colors/tag",-1829243477).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn));
 
-ctx.fillText(cljs.core.nth.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.components.landing.animations.instant_charts.col_names,i_52809),x_52810,y_52811);
+ctx.fillText(cljs.core.nth.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.components.landing.animations.instant_charts.col_names,i_66071),x_66072,y_66073);
 
-var G__52812 = (i_52809 + (1));
-i_52809 = G__52812;
+var G__66074 = (i_66071 + (1));
+i_66071 = G__66074;
 continue;
 } else {
 }
 break;
 }
 
-var n__5616__auto__ = cljs.core.count(bb_web_ds_tools.components.landing.animations.instant_charts.data_rows);
+var n__5762__auto__ = cljs.core.count(bb_web_ds_tools.components.landing.animations.instant_charts.data_rows);
 var j = (0);
 while(true){
-if((j < n__5616__auto__)){
-var row_52813 = cljs.core.nth.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.components.landing.animations.instant_charts.data_rows,j);
-var n__5616__auto___52814__$1 = bb_web_ds_tools.components.landing.animations.instant_charts.total_cols;
-var i_52815 = (0);
+if((j < n__5762__auto__)){
+var row_66075 = cljs.core.nth.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.components.landing.animations.instant_charts.data_rows,j);
+var n__5762__auto___66076__$1 = bb_web_ds_tools.components.landing.animations.instant_charts.total_cols;
+var i_66077 = (0);
 while(true){
-if((i_52815 < n__5616__auto___52814__$1)){
-var val_52816 = cljs.core.nth.cljs$core$IFn$_invoke$arity$2(row_52813,i_52815);
-var x_52817 = (start_data_x + (i_52815 * bb_web_ds_tools.components.landing.animations.instant_charts.col_w));
-var y_52818 = (start_data_y + (((j + (1)) * bb_web_ds_tools.components.landing.animations.instant_charts.row_h) * 1.2));
+if((i_66077 < n__5762__auto___66076__$1)){
+var val_66078 = cljs.core.nth.cljs$core$IFn$_invoke$arity$2(row_66075,i_66077);
+var x_66079 = (start_data_x + (i_66077 * bb_web_ds_tools.components.landing.animations.instant_charts.col_w));
+var y_66080 = (start_data_y + (((j + (1)) * bb_web_ds_tools.components.landing.animations.instant_charts.row_h) * 1.2));
 (ctx.fillStyle = new cljs.core.Keyword("portal.colors","text","portal.colors/text",1967472969).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn));
 
-ctx.fillText(cljs.core.str.cljs$core$IFn$_invoke$arity$1(val_52816),x_52817,y_52818);
+ctx.fillText((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(val_66078)),x_66079,y_66080);
 
-var G__52819 = (i_52815 + (1));
-i_52815 = G__52819;
+var G__66081 = (i_66077 + (1));
+i_66077 = G__66081;
 continue;
 } else {
 }
 break;
 }
 
-var G__52820 = (j + (1));
-j = G__52820;
+var G__66082 = (j + (1));
+j = G__66082;
 continue;
 } else {
 return null;
@@ -71,17 +74,17 @@ ctx.beginPath();
 
 ctx.moveTo((bx - (bb_web_ds_tools.components.landing.animations.instant_charts.plot_w / (2))),(by + (bb_web_ds_tools.components.landing.animations.instant_charts.plot_h / (2))));
 
-var n__5616__auto___52821 = bb_web_ds_tools.components.landing.animations.instant_charts.plot_w;
-var i_52822 = (0);
+var n__5762__auto___66083 = bb_web_ds_tools.components.landing.animations.instant_charts.plot_w;
+var i_66084 = (0);
 while(true){
-if((i_52822 < n__5616__auto___52821)){
-var x_52823 = ((bx - (bb_web_ds_tools.components.landing.animations.instant_charts.plot_w / (2))) + i_52822);
-var norm_x_52824 = ((i_52822 - (bb_web_ds_tools.components.landing.animations.instant_charts.plot_w / (2))) / (10));
-var y_52825 = ((by + (bb_web_ds_tools.components.landing.animations.instant_charts.plot_h / (2))) - ((35) * Math.exp(((-0.5 * norm_x_52824) * norm_x_52824))));
-ctx.lineTo(x_52823,y_52825);
+if((i_66084 < n__5762__auto___66083)){
+var x_66085 = ((bx - (bb_web_ds_tools.components.landing.animations.instant_charts.plot_w / (2))) + i_66084);
+var norm_x_66086 = ((i_66084 - (bb_web_ds_tools.components.landing.animations.instant_charts.plot_w / (2))) / (10));
+var y_66087 = ((by + (bb_web_ds_tools.components.landing.animations.instant_charts.plot_h / (2))) - ((35) * Math.exp(((-0.5 * norm_x_66086) * norm_x_66086))));
+ctx.lineTo(x_66085,y_66087);
 
-var G__52826 = (i_52822 + (1));
-i_52822 = G__52826;
+var G__66089 = (i_66084 + (1));
+i_66084 = G__66089;
 continue;
 } else {
 }
@@ -118,23 +121,23 @@ return ctx.fillRect((bx - (box_w / (2))),by,box_w,(2));
 bb_web_ds_tools.components.landing.animations.instant_charts.draw_scatter_plot = (function bb_web_ds_tools$components$landing$animations$instant_charts$draw_scatter_plot(ctx,bx,by,t){
 (ctx.fillStyle = new cljs.core.Keyword("portal.colors","string","portal.colors/string",-1452455936).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn));
 
-var n__5616__auto__ = (15);
+var n__5762__auto__ = (15);
 var i = (0);
 while(true){
-if((i < n__5616__auto__)){
-var offset_52827 = cljs.core.mod(((i * (73)) + t),(1000));
-var angle_52828 = (i * 2.4);
-var dist_52829 = ((10) + ((15) * Math.sin((angle_52828 + (t * 0.002)))));
-var x_52830 = (bx + (dist_52829 * Math.cos(angle_52828)));
-var y_52831 = (by + (dist_52829 * Math.sin(angle_52828)));
+if((i < n__5762__auto__)){
+var offset_66091 = cljs.core.mod(((i * (73)) + t),(1000));
+var angle_66092 = (i * 2.4);
+var dist_66093 = ((10) + ((15) * Math.sin((angle_66092 + (t * 0.002)))));
+var x_66094 = (bx + (dist_66093 * Math.cos(angle_66092)));
+var y_66095 = (by + (dist_66093 * Math.sin(angle_66092)));
 ctx.beginPath();
 
-ctx.arc(x_52830,y_52831,(2),(0),(Math.PI * (2)));
+ctx.arc(x_66094,y_66095,(2),(0),(Math.PI * (2)));
 
 ctx.fill();
 
-var G__52832 = (i + (1));
-i = G__52832;
+var G__66096 = (i + (1));
+i = G__66096;
 continue;
 } else {
 return null;

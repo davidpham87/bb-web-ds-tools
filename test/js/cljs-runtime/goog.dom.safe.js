@@ -1,3 +1,16 @@
+import "./cljs_env.js";
+import "./goog.asserts.asserts.js";
+import "./goog.asserts.dom.js";
+import "./goog.dom.asserts.js";
+import "./goog.functions.functions.js";
+import "./goog.html.safehtml.js";
+import "./goog.html.safescript.js";
+import "./goog.html.safestyle.js";
+import "./goog.html.safeurl.js";
+import "./goog.html.trustedresourceurl.js";
+import "./goog.html.uncheckedconversions.js";
+import "./goog.string.const.js";
+import "./goog.string.internal.js";
 goog.provide("goog.dom.safe");
 goog.provide("goog.dom.safe.InsertAdjacentHtmlPosition");
 goog.require("goog.asserts");

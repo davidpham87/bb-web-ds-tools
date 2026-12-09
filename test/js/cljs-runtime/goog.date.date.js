@@ -1,3 +1,7 @@
+import "./cljs_env.js";
+import "./goog.asserts.asserts.js";
+import "./goog.i18n.datetimesymbols.js";
+import "./goog.string.string.js";
 goog.provide("goog.date");
 goog.provide("goog.date.Date");
 goog.provide("goog.date.DateLike");

@@ -1,3 +1,6 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./bb_web_ds_tools.components.landing.animations.common.js";
 goog.provide('bb_web_ds_tools.components.landing.animations.workspaces');
 bb_web_ds_tools.components.landing.animations.workspaces.calculate_angle = (function bb_web_ds_tools$components$landing$animations$workspaces$calculate_angle(t,open_phase){
 if(cljs.core.truth_(open_phase)){

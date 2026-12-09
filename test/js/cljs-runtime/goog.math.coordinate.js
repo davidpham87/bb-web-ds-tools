@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+import "./goog.math.math.js";
 goog.provide("goog.math.Coordinate");
 goog.require("goog.math");
 goog.math.Coordinate = function(opt_x, opt_y) {

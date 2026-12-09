@@ -1,3 +1,6 @@
+import "./cljs_env.js";
+import "./goog.labs.useragent.util.js";
+import "./goog.string.internal.js";
 goog.loadModule(function(exports) {
   "use strict";
   goog.module("goog.labs.userAgent.highEntropy.highEntropyValue");

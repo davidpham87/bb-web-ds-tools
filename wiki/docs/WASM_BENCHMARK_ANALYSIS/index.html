@@ -1,0 +1,2956 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Frontend Performance Benchmarks & WebAssembly Adoption Analysis - BB Web DS Tools Wiki</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#frontend-performance-benchmarks-webassembly-adoption-analysis" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="BB Web DS Tools Wiki" class="md-header__button md-logo" aria-label="BB Web DS Tools Wiki" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BB Web DS Tools Wiki
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Frontend Performance Benchmarks &amp; WebAssembly Adoption Analysis
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/davidpham87/bb-web-ds-tools" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../app_db/" class="md-tabs__link">
+          
+  
+  
+  Features
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../CLI_DATA_STRUCTURES/" class="md-tabs__link">
+          
+  
+  
+  Design & Documentation
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="BB Web DS Tools Wiki" class="md-nav__button md-logo" aria-label="BB Web DS Tools Wiki" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    BB Web DS Tools Wiki
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/davidpham87/bb-web-ds-tools" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Features
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Features
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../app_db/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    App DB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli_tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code_environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code Environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gemma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gemma
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../honeysql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HoneySQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../malli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Malli
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vega_lite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vega Lite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design & Documentation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Design & Documentation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CLI_DATA_STRUCTURES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Data Structures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client_side_filesystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client Side Filesystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dataset_sync_design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dataset Sync Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design Workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fsm_logic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FSM Logic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../persistence_design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Persistence Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../POST_MORTEM_APP_DISPLAY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post Mortem App Display
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../r-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    R Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../VISUAL_BUG_REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visual Bug Report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../visual_report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visual Report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#executive-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Executive Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-test-environment-methodology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Test Environment &amp; Methodology
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Test Environment &amp; Methodology">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hardware-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hardware &amp; Runtime
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#timing-memory-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timing &amp; Memory Protocol
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nodejs-vs-browser-caveats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Node.js vs. Browser Caveats
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-measured-benchmark-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Measured Benchmark Results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Measured Benchmark Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#suite-1-csv-parsing-tabular-conversions-1k-10k-50k-rows-8-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Suite 1: CSV Parsing &amp; Tabular Conversions (1k, 10k, 50k rows × 8 columns)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#suite-2-format-serialization-parsing-round-trips-1k-10k-rows-8-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Suite 2: Format Serialization, Parsing &amp; Round-Trips (1k, 10k rows × 8 columns)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#suite-3-compression-lz-string-uri-encoding-utilsshare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Suite 3: Compression (lz-string URI Encoding &amp; utils/share)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#suite-4-malli-schema-inference-componentsmalliinfer-schema-8-mixed-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Suite 4: Malli Schema Inference (components/malli/infer-schema, 8 mixed columns)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#suite-5-workspace-vfs-operations-vfscore-50-500-2000-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Suite 5: Workspace VFS Operations (vfs/core, 50, 500, 2,000 files)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#suite-6-columnar-numerical-aggregation-baseline-sum-mean-min-max-over-50k-250k-floats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Suite 6: Columnar Numerical Aggregation Baseline (sum + mean + min + max over 50k, 250k floats)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-root-cause-bottleneck-breakdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Root-Cause Bottleneck Breakdown
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Root-Cause Bottleneck Breakdown">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-gc-pressure-from-persistent-mapvector-boxing-row-oriented-materialization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A. GC Pressure from Persistent Map/Vector Boxing &amp; Row-Oriented Materialization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-utf-16-string-copying-jscljswasm-boundary-tax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B. UTF-16 String Copying &amp; JS↔CLJS↔WASM Boundary Tax
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-single-threaded-lz-string-bit-packing-srcbb_web_ds_toolsutilssharecljs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C. Single-Threaded lz-string Bit-Packing (src/bb_web_ds_tools/utils/share.cljs)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d-malli-recursive-structural-walking-srcbb_web_ds_toolscomponentsmallicljc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D. Malli Recursive Structural Walking (src/bb_web_ds_tools/components/malli.cljc)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e-non-wasm-software-regressions-uncovered-by-benchmarks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E. Non-WASM Software Regressions Uncovered by Benchmarks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-3-tier-prioritized-webassembly-adoption-roadmap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 3-Tier Prioritized WebAssembly Adoption Roadmap
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-immediate-actionable-recommendations-ordered-by-impacteffort" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Immediate Actionable Recommendations (Ordered by Impact/Effort)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-post-optimization-tier-1-wasm-verification-before-vs-after" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Post-Optimization &amp; Tier-1 WASM Verification (Before vs. After)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Post-Optimization &amp; Tier-1 WASM Verification (Before vs. After)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#live-production-integrations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Live Production Integrations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-pure-cljs-optimizations-before-vs-after" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A. Pure-CLJS Optimizations (Before vs. After)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-tier-1-wasm-1-zstd-wasm-vs-lz-string-suite-3-side-by-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B. Tier-1 WASM #1: Zstd-WASM vs. lz-string (Suite 3 Side-by-Side)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-tier-1-wasm-2-duckdb-wasm-worker-vs-cljsjs-baselines-suite-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C. Tier-1 WASM #2: DuckDB-WASM (Worker) vs. CLJS/JS Baselines (Suite 7)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-verification-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Verification Log
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Verification Log">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#baseline-verification-pre-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Baseline Verification (Pre-Optimization)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-optimization-tier-1-wasm-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Post-Optimization &amp; Tier-1 WASM Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="frontend-performance-benchmarks-webassembly-adoption-analysis">Frontend Performance Benchmarks &amp; WebAssembly Adoption Analysis</h1>
+<h2 id="executive-summary">Executive Summary</h2>
+<p>This analysis benchmarks the CPU- and allocation-intensive data-science execution paths in <code>bb-web-ds-tools</code> using a compiled Closure <code>:advanced</code> Node.js release bundle (<code>shadow-cljs release bench</code> -&gt; <code>target/bench.js</code>, 0 compiler warnings) to quantify where WebAssembly (DuckDB-WASM, Rust/Polars-WASM with <code>wasm32-simd128</code>, <code>zstd</code>/<code>lz4</code>-WASM, tree-sitter) delivers high ROI versus where ClojureScript/V8 JS should remain untouched—or be fixed directly in pure CLJS.</p>
+<p><strong>Key Empirical Takeaways:</strong>
+1. <strong>Tabular Ingestion &amp; <code>js-&gt;clj</code> Boxing (<code>dataset_processing</code> + <code>impl.datasets</code>)</strong>: Parsing 50,000 CSV rows (8 columns, 3,038 KB) takes <strong>265.702 ms</strong> in <code>Papa.parse</code> JS, jumps to <strong>616.258 ms</strong> in <code>dp/parse-dataset</code> (+350.6 ms / <strong>56.9%</strong> pure <code>js-&gt;clj :keywordize-keys true</code> persistent-map allocation overhead, <strong>+79.1 MB</strong> heap delta), and requires another <strong>273.348 ms</strong> in <code>ds/transform :row-maps -&gt; :columnar</code> (<strong>~890 ms</strong> end-to-end before table filtering/sorting).
+2. <strong>Columnar Numerical Compute Gap (<code>Float64Array</code> vs CLJS)</strong>: Aggregating <code>sum + mean + min + max</code> over 250k floats takes <strong>59.975 ms</strong> with idiomatic CLJS persistent-map <code>reduce</code> and <strong>23.581 ms</strong> with 4-pass <code>reduce +/min/max</code> over a persistent vector, versus <strong>0.972 ms</strong> (<strong>257.07M floats/s, 1,961.30 MB/s, 0.5 KB heap</strong>) in a tight linear-memory <code>js/Float64Array</code> loop—a <strong>61.7×</strong> speedup over persistent-map reduction and <strong>24.3×</strong> speedup over 4-pass CLJS reduction.
+3. <strong>Compression Bottleneck (<code>lz-string</code>)</strong>: <code>lz/compressToEncodedURIComponent</code> sustains only <strong>2.85–4.07 MB/s</strong> across 10 KB–250 KB payloads (<strong>72.025 ms</strong> for ~250 KB JSON, <strong>86.919 ms</strong> for ~250 KB EDN), exceeding a 60 fps frame budget (16.6 ms) by <strong>4.3–5.2×</strong> even at 250 KB.
+4. <strong>Malli Inference Scaling (<code>components/malli/infer-schema</code>)</strong>: Linear $O(N)$ throughput at <strong>~3.5k rows/s</strong> (<strong>278.643 ms</strong> at 1k rows, <strong>1,413.125 ms</strong> at 5k rows, <strong>5,701.241 ms</strong> at 20k rows). <strong>93.1%</strong> of runtime (<code>5,309.364 ms</code> at 20k rows) is inside <code>malli.provider/provide</code> structural traversal rather than <code>refine-schema-with-data</code> (<code>~392 ms</code>).
+5. <strong>Hidden Pure-CLJS Quadratic/Formatter Traps (Fix in CLJS, Not WASM)</strong>:
+   - <code>convert-data -&gt; EDN</code> uses <code>cljs.pprint/pprint</code> (<code>src/bb_web_ds_tools/utils/dataset_processing.cljs:394</code>), taking <strong>1,069.509 ms</strong> at 1k rows and <strong>10,149.640 ms</strong> (<strong>10.15 s</strong>, 0.14 MB/s) at 10k rows—<strong>138.2× slower</strong> than <code>JSON.stringify</code> (<code>73.433 ms</code> on 10k rows).
+   - <code>vfs/tree</code> (<code>src/bb_web_ds_tools/vfs/core.cljc:644-654</code>) performs an $O(D \times F)$ full-map scan with path regex splitting per directory, degrading from <strong>3.155 ms</strong> (50 files / 5 dirs) to <strong>999.511 ms</strong> (2,000 files / 80 dirs), whereas <code>vfs/search-files (:content? true)</code> scans 2,000 files / 1,539 KB in <strong>8.926 ms</strong> (<strong>168.46 MB/s</strong>).</p>
+<hr />
+<h2 id="1-test-environment-methodology">1. Test Environment &amp; Methodology</h2>
+<h3 id="hardware-runtime">Hardware &amp; Runtime</h3>
+<ul>
+<li><strong>Benchmark Harness</strong>: <a href="../../test/bb_web_ds_tools/bench/frontend_bench.cljs"><code>test/bb_web_ds_tools/bench/frontend_bench.cljs</code></a> (compiled via <code>PATH="$HOME/.local/bin:$PATH" npx shadow-cljs release bench</code> to <code>target/bench.js</code>, size <code>1,237,863</code> bytes, 201 files, <strong>0 compiler warnings</strong>).</li>
+<li><strong>Execution Command</strong>: <code>node target/bench.js</code> (default V8 flags, Closure Compiler <code>:advanced</code> optimizations, native Node module resolution for <code>papaparse</code> <code>^5.5.3</code>, <code>js-yaml</code> <code>^4.1.1</code>, <code>lz-string</code> <code>^1.5.0</code>).</li>
+<li><strong>Node.js / V8</strong>: <code>v22.23.5</code> / V8 <code>12.4.254.21-node.57</code></li>
+<li><strong>Host Hardware</strong>: Linux <code>x64</code>, <code>2x Intel(R) Xeon(R) CPU @ 2.30GHz</code> (KVM virtualized, AVX2/FMA/SSE4.2), <code>7.77 GB</code> RAM (<code>8,345,567,232</code> bytes).</li>
+<li><strong>Timestamp</strong>: <code>2026-12-08T08:37:22.402Z</code> (total suite wall time: <code>240.51 s</code>, DCE sink checksum: <code>19274871048</code>).</li>
+</ul>
+<h3 id="timing-memory-protocol">Timing &amp; Memory Protocol</h3>
+<ul>
+<li><strong>Timer</strong>: High-resolution monotonic <code>performance.now()</code>.</li>
+<li><strong>Warmup &amp; Adaptive Iteration Policy</strong>: Each benchmark runs a verified dry-run (<code>verify-fn</code> asserts exact output cardinality/round-trip equality), followed by JIT warmup iterations (<code>1–5</code> warmups depending on scale and dry-run duration) and <code>3–50</code> timed iterations (<code>iters</code>). Operations exceeding <code>4,000 ms</code> on dry-run reuse the dry-run as 1 warmup and run <code>3</code> timed iterations.</li>
+<li><strong>Statistics</strong>: Reported <code>min</code>, <code>median</code>, <code>mean</code>, and linear-interpolated <code>p95</code> latencies in milliseconds; throughput computed from median latency (<code>rows/s</code>, <code>files/s</code>, <code>floats/s</code>, <code>ops/s</code>, and <code>MB/s</code> using <code>1 MiB = 1,048,576 B</code>).</li>
+<li><strong>Heap Delta (<code>process.memoryUsage().heapUsed</code>)</strong>: Measured while holding a fresh output reference live across the <code>heapUsed</code> read (<code>--expose-gc</code> disabled). Positive values approximate retained structure + intermediate nursery footprint for that call; <strong>large negative deltas</strong> (e.g., <code>-117,218.0 KB</code> on 10k JSON round-trip) indicate V8 triggered a major/minor GC sweep mid-call that reclaimed garbage accumulated during prior iterations.</li>
+<li><strong>Dead-Code Elimination (DCE) Prevention</strong>: Every dry-run, warmup, and timed iteration folds an $O(1)$ observable property of the returned value into a <code>volatile!</code> sink printed at process exit.</li>
+</ul>
+<h3 id="nodejs-vs-browser-caveats">Node.js vs. Browser Caveats</h3>
+<ul>
+<li><strong>Single-Core Node vs. Browser Main Thread &amp; Web Workers</strong>: Node v22 runs the exact same V8 TurboFan JIT and Closure <code>:advanced</code> code as Chrome/Chromium, so JS/CLJS CPU and GC timings translate closely to a browser tab. However, in the browser app (<code>shadow-cljs.edn</code>), <code>sci-worker</code>, <code>pyodide-worker</code>, and <code>persistence-worker</code> (<code>@sqlite.org/sqlite-wasm</code>) run in dedicated Web Workers, whereas <code>datasets</code>, <code>malli</code>, <code>vfs/core</code>, and <code>share</code> currently execute on the <strong>UI main thread</strong>—meaning any operation above <strong>16.6 ms</strong> (or <strong>50 ms</strong> INP threshold) directly causes frame drops and input lag.</li>
+<li><strong>WebGPU / SIMD / Threads</strong>: Node CPU benchmarks do not exercise browser WebGPU compute shaders (used by <code>@mediapipe/tasks-genai</code> for Gemma inference in <code>src/bb_web_ds_tools/views/gemma.cljs</code>) or OPFS synchronous access handles (<code>FileSystemSyncAccessHandle</code> in <code>src/bb_web_ds_tools/workers/persistence.cljs</code>), nor cross-origin <code>COOP</code>/<code>COEP</code> <code>SharedArrayBuffer</code> worker pools required by multi-threaded WASM builds.</li>
+<li><strong>Note on <code>views/datasets.cljs</code> Extra Pass</strong>: Beyond <code>dp/parse-dataset</code>, <a href="../../src/bb_web_ds_tools/views/datasets.cljs#L36-L56"><code>prepare-dataset-rows</code></a> stamps a <code>:_uuid</code> (<code>str (random-uuid)</code>) on every row map and runs <code>dp/all-columns</code> before storing rows in <code>re-frame</code> <code>app-db</code>, adding further per-row allocation in live UI imports.</li>
+</ul>
+<hr />
+<h2 id="2-measured-benchmark-results">2. Measured Benchmark Results</h2>
+<p>All numbers below are exact outputs captured from <code>node target/bench.js</code>.</p>
+<h3 id="suite-1-csv-parsing-tabular-conversions-1k-10k-50k-rows-8-columns">Suite 1: CSV Parsing &amp; Tabular Conversions (<code>1k</code>, <code>10k</code>, <code>50k</code> rows × 8 columns)</h3>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Scale</th>
+<th style="text-align: right;">Warmup/Iter</th>
+<th style="text-align: right;">Min (ms)</th>
+<th style="text-align: right;">Median (ms)</th>
+<th style="text-align: right;">Mean (ms)</th>
+<th style="text-align: right;">P95 (ms)</th>
+<th style="text-align: right;">Throughput</th>
+<th style="text-align: right;">MB/s</th>
+<th style="text-align: right;">Heap Delta (KB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Papa.parse (JS)</td>
+<td>1k rows (57 KB)</td>
+<td style="text-align: right;">5/30</td>
+<td style="text-align: right;">3.738</td>
+<td style="text-align: right;">4.190</td>
+<td style="text-align: right;">4.826</td>
+<td style="text-align: right;">8.427</td>
+<td style="text-align: right;">238.7k/s</td>
+<td style="text-align: right;">13.31</td>
+<td style="text-align: right;">948.3</td>
+</tr>
+<tr>
+<td>dp/parse-dataset (:csv :columnar)</td>
+<td>1k rows (57 KB)</td>
+<td style="text-align: right;">5/30</td>
+<td style="text-align: right;">9.199</td>
+<td style="text-align: right;">10.744</td>
+<td style="text-align: right;">11.987</td>
+<td style="text-align: right;">17.410</td>
+<td style="text-align: right;">93.1k/s</td>
+<td style="text-align: right;">5.19</td>
+<td style="text-align: right;">2955.3</td>
+</tr>
+<tr>
+<td>ds/transform (:row-maps -&gt; :columnar)</td>
+<td>1k rows (57 KB)</td>
+<td style="text-align: right;">5/30</td>
+<td style="text-align: right;">4.568</td>
+<td style="text-align: right;">4.667</td>
+<td style="text-align: right;">4.791</td>
+<td style="text-align: right;">5.548</td>
+<td style="text-align: right;">214.3k/s</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">2140.1</td>
+</tr>
+<tr>
+<td>ds/transform (:columnar -&gt; :row-maps)</td>
+<td>1k rows (57 KB)</td>
+<td style="text-align: right;">5/30</td>
+<td style="text-align: right;">1.633</td>
+<td style="text-align: right;">1.729</td>
+<td style="text-align: right;">1.892</td>
+<td style="text-align: right;">2.669</td>
+<td style="text-align: right;">578.3k/s</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">1620.1</td>
+</tr>
+<tr>
+<td>ds/transform (:row-maps -&gt; :rows)</td>
+<td>1k rows (57 KB)</td>
+<td style="text-align: right;">5/30</td>
+<td style="text-align: right;">3.667</td>
+<td style="text-align: right;">3.845</td>
+<td style="text-align: right;">4.041</td>
+<td style="text-align: right;">4.927</td>
+<td style="text-align: right;">260.0k/s</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">3115.1</td>
+</tr>
+<tr>
+<td>Papa.parse (JS)</td>
+<td>10k rows (590 KB)</td>
+<td style="text-align: right;">3/15</td>
+<td style="text-align: right;">36.899</td>
+<td style="text-align: right;">46.481</td>
+<td style="text-align: right;">47.774</td>
+<td style="text-align: right;">62.239</td>
+<td style="text-align: right;">215.1k/s</td>
+<td style="text-align: right;">12.40</td>
+<td style="text-align: right;">1718.4</td>
+</tr>
+<tr>
+<td>dp/parse-dataset (:csv :columnar)</td>
+<td>10k rows (590 KB)</td>
+<td style="text-align: right;">3/15</td>
+<td style="text-align: right;">111.926</td>
+<td style="text-align: right;">121.809</td>
+<td style="text-align: right;">128.055</td>
+<td style="text-align: right;">155.218</td>
+<td style="text-align: right;">82.1k/s</td>
+<td style="text-align: right;">4.73</td>
+<td style="text-align: right;">15606.2</td>
+</tr>
+<tr>
+<td>ds/transform (:row-maps -&gt; :columnar)</td>
+<td>10k rows (590 KB)</td>
+<td style="text-align: right;">3/15</td>
+<td style="text-align: right;">50.291</td>
+<td style="text-align: right;">51.126</td>
+<td style="text-align: right;">51.821</td>
+<td style="text-align: right;">54.025</td>
+<td style="text-align: right;">195.6k/s</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-9152.4</td>
+</tr>
+<tr>
+<td>ds/transform (:columnar -&gt; :row-maps)</td>
+<td>10k rows (590 KB)</td>
+<td style="text-align: right;">3/15</td>
+<td style="text-align: right;">21.438</td>
+<td style="text-align: right;">22.458</td>
+<td style="text-align: right;">25.219</td>
+<td style="text-align: right;">34.652</td>
+<td style="text-align: right;">445.3k/s</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-7265.7</td>
+</tr>
+<tr>
+<td>ds/transform (:row-maps -&gt; :rows)</td>
+<td>10k rows (590 KB)</td>
+<td style="text-align: right;">3/15</td>
+<td style="text-align: right;">41.049</td>
+<td style="text-align: right;">49.073</td>
+<td style="text-align: right;">51.476</td>
+<td style="text-align: right;">63.416</td>
+<td style="text-align: right;">203.8k/s</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">7766.7</td>
+</tr>
+<tr>
+<td>Papa.parse (JS)</td>
+<td>50k rows (3038 KB)</td>
+<td style="text-align: right;">2/7</td>
+<td style="text-align: right;">247.020</td>
+<td style="text-align: right;">265.702</td>
+<td style="text-align: right;">278.682</td>
+<td style="text-align: right;">350.013</td>
+<td style="text-align: right;">188.2k/s</td>
+<td style="text-align: right;">11.17</td>
+<td style="text-align: right;">28475.7</td>
+</tr>
+<tr>
+<td>dp/parse-dataset (:csv :columnar)</td>
+<td>50k rows (3038 KB)</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">605.177</td>
+<td style="text-align: right;">616.258</td>
+<td style="text-align: right;">681.926</td>
+<td style="text-align: right;">794.190</td>
+<td style="text-align: right;">81.1k/s</td>
+<td style="text-align: right;">4.82</td>
+<td style="text-align: right;">79126.9</td>
+</tr>
+<tr>
+<td>ds/transform (:row-maps -&gt; :columnar)</td>
+<td>50k rows (3038 KB)</td>
+<td style="text-align: right;">2/7</td>
+<td style="text-align: right;">265.100</td>
+<td style="text-align: right;">273.348</td>
+<td style="text-align: right;">273.192</td>
+<td style="text-align: right;">278.633</td>
+<td style="text-align: right;">182.9k/s</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">3104.7</td>
+</tr>
+<tr>
+<td>ds/transform (:columnar -&gt; :row-maps)</td>
+<td>50k rows (3038 KB)</td>
+<td style="text-align: right;">2/7</td>
+<td style="text-align: right;">179.967</td>
+<td style="text-align: right;">200.993</td>
+<td style="text-align: right;">200.535</td>
+<td style="text-align: right;">216.515</td>
+<td style="text-align: right;">248.8k/s</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">10317.0</td>
+</tr>
+<tr>
+<td>ds/transform (:row-maps -&gt; :rows)</td>
+<td>50k rows (3038 KB)</td>
+<td style="text-align: right;">2/7</td>
+<td style="text-align: right;">246.889</td>
+<td style="text-align: right;">273.986</td>
+<td style="text-align: right;">270.297</td>
+<td style="text-align: right;">294.931</td>
+<td style="text-align: right;">182.5k/s</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">29188.3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="suite-2-format-serialization-parsing-round-trips-1k-10k-rows-8-columns">Suite 2: Format Serialization, Parsing &amp; Round-Trips (<code>1k</code>, <code>10k</code> rows × 8 columns)</h3>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Scale</th>
+<th style="text-align: right;">Warmup/Iter</th>
+<th style="text-align: right;">Min (ms)</th>
+<th style="text-align: right;">Median (ms)</th>
+<th style="text-align: right;">Mean (ms)</th>
+<th style="text-align: right;">P95 (ms)</th>
+<th style="text-align: right;">Throughput</th>
+<th style="text-align: right;">MB/s</th>
+<th style="text-align: right;">Heap Delta (KB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>convert-data -&gt; JSON</td>
+<td>1k rows (184 KB out)</td>
+<td style="text-align: right;">3/15</td>
+<td style="text-align: right;">6.543</td>
+<td style="text-align: right;">8.153</td>
+<td style="text-align: right;">8.540</td>
+<td style="text-align: right;">12.655</td>
+<td style="text-align: right;">122.7k/s</td>
+<td style="text-align: right;">22.04</td>
+<td style="text-align: right;">1683.3</td>
+</tr>
+<tr>
+<td>parse-dataset &lt;- JSON</td>
+<td>1k rows (184 KB in)</td>
+<td style="text-align: right;">3/15</td>
+<td style="text-align: right;">6.170</td>
+<td style="text-align: right;">6.394</td>
+<td style="text-align: right;">6.995</td>
+<td style="text-align: right;">9.388</td>
+<td style="text-align: right;">156.4k/s</td>
+<td style="text-align: right;">28.11</td>
+<td style="text-align: right;">2205.8</td>
+</tr>
+<tr>
+<td>round-trip JSON (ser+parse)</td>
+<td>1k rows (184 KB)</td>
+<td style="text-align: right;">3/15</td>
+<td style="text-align: right;">12.962</td>
+<td style="text-align: right;">13.307</td>
+<td style="text-align: right;">14.225</td>
+<td style="text-align: right;">16.966</td>
+<td style="text-align: right;">75.1k/s</td>
+<td style="text-align: right;">13.51</td>
+<td style="text-align: right;">3888.9</td>
+</tr>
+<tr>
+<td>convert-data -&gt; CSV</td>
+<td>1k rows (58 KB out)</td>
+<td style="text-align: right;">3/15</td>
+<td style="text-align: right;">9.744</td>
+<td style="text-align: right;">10.442</td>
+<td style="text-align: right;">11.114</td>
+<td style="text-align: right;">14.123</td>
+<td style="text-align: right;">95.8k/s</td>
+<td style="text-align: right;">5.43</td>
+<td style="text-align: right;">3930.3</td>
+</tr>
+<tr>
+<td>parse-dataset &lt;- CSV</td>
+<td>1k rows (58 KB in)</td>
+<td style="text-align: right;">3/15</td>
+<td style="text-align: right;">9.271</td>
+<td style="text-align: right;">9.504</td>
+<td style="text-align: right;">10.515</td>
+<td style="text-align: right;">14.857</td>
+<td style="text-align: right;">105.2k/s</td>
+<td style="text-align: right;">5.97</td>
+<td style="text-align: right;">2994.3</td>
+</tr>
+<tr>
+<td>round-trip CSV (ser+parse)</td>
+<td>1k rows (58 KB)</td>
+<td style="text-align: right;">3/15</td>
+<td style="text-align: right;">19.257</td>
+<td style="text-align: right;">22.837</td>
+<td style="text-align: right;">22.351</td>
+<td style="text-align: right;">25.116</td>
+<td style="text-align: right;">43.8k/s</td>
+<td style="text-align: right;">2.48</td>
+<td style="text-align: right;">6989.3</td>
+</tr>
+<tr>
+<td>convert-data -&gt; YAML</td>
+<td>1k rows (131 KB out)</td>
+<td style="text-align: right;">3/15</td>
+<td style="text-align: right;">19.400</td>
+<td style="text-align: right;">21.118</td>
+<td style="text-align: right;">21.365</td>
+<td style="text-align: right;">23.503</td>
+<td style="text-align: right;">47.4k/s</td>
+<td style="text-align: right;">6.07</td>
+<td style="text-align: right;">-9716.8</td>
+</tr>
+<tr>
+<td>parse-dataset &lt;- YAML</td>
+<td>1k rows (131 KB in)</td>
+<td style="text-align: right;">3/15</td>
+<td style="text-align: right;">19.315</td>
+<td style="text-align: right;">21.910</td>
+<td style="text-align: right;">22.666</td>
+<td style="text-align: right;">28.452</td>
+<td style="text-align: right;">45.6k/s</td>
+<td style="text-align: right;">5.85</td>
+<td style="text-align: right;">-9078.3</td>
+</tr>
+<tr>
+<td>round-trip YAML (ser+parse)</td>
+<td>1k rows (131 KB)</td>
+<td style="text-align: right;">3/15</td>
+<td style="text-align: right;">39.582</td>
+<td style="text-align: right;">43.506</td>
+<td style="text-align: right;">43.404</td>
+<td style="text-align: right;">46.738</td>
+<td style="text-align: right;">23.0k/s</td>
+<td style="text-align: right;">2.95</td>
+<td style="text-align: right;">-2525.2</td>
+</tr>
+<tr>
+<td>convert-data -&gt; EDN</td>
+<td>1k rows (144 KB out)</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">1032.444</td>
+<td style="text-align: right;">1069.509</td>
+<td style="text-align: right;">1085.690</td>
+<td style="text-align: right;">1141.087</td>
+<td style="text-align: right;">935.0/s</td>
+<td style="text-align: right;">0.13</td>
+<td style="text-align: right;">6132.8</td>
+</tr>
+<tr>
+<td>parse-dataset &lt;- EDN</td>
+<td>1k rows (144 KB in)</td>
+<td style="text-align: right;">3/15</td>
+<td style="text-align: right;">38.235</td>
+<td style="text-align: right;">39.733</td>
+<td style="text-align: right;">41.232</td>
+<td style="text-align: right;">46.230</td>
+<td style="text-align: right;">25.2k/s</td>
+<td style="text-align: right;">3.56</td>
+<td style="text-align: right;">6587.5</td>
+</tr>
+<tr>
+<td>round-trip EDN (ser+parse)</td>
+<td>1k rows (144 KB)</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">1045.834</td>
+<td style="text-align: right;">1074.948</td>
+<td style="text-align: right;">1065.411</td>
+<td style="text-align: right;">1082.535</td>
+<td style="text-align: right;">930.3/s</td>
+<td style="text-align: right;">0.13</td>
+<td style="text-align: right;">-2026.7</td>
+</tr>
+<tr>
+<td>convert-data -&gt; JSON</td>
+<td>10k rows (1859 KB out)</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">68.471</td>
+<td style="text-align: right;">73.433</td>
+<td style="text-align: right;">73.835</td>
+<td style="text-align: right;">82.293</td>
+<td style="text-align: right;">136.2k/s</td>
+<td style="text-align: right;">24.73</td>
+<td style="text-align: right;">1353.2</td>
+</tr>
+<tr>
+<td>parse-dataset &lt;- JSON</td>
+<td>10k rows (1859 KB in)</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">84.200</td>
+<td style="text-align: right;">92.187</td>
+<td style="text-align: right;">97.078</td>
+<td style="text-align: right;">120.857</td>
+<td style="text-align: right;">108.5k/s</td>
+<td style="text-align: right;">19.70</td>
+<td style="text-align: right;">12231.4</td>
+</tr>
+<tr>
+<td>round-trip JSON (ser+parse)</td>
+<td>10k rows (1859 KB)</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">140.615</td>
+<td style="text-align: right;">157.592</td>
+<td style="text-align: right;">159.775</td>
+<td style="text-align: right;">177.376</td>
+<td style="text-align: right;">63.5k/s</td>
+<td style="text-align: right;">11.53</td>
+<td style="text-align: right;">-117218.0</td>
+</tr>
+<tr>
+<td>convert-data -&gt; CSV</td>
+<td>10k rows (600 KB out)</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">114.226</td>
+<td style="text-align: right;">119.647</td>
+<td style="text-align: right;">119.121</td>
+<td style="text-align: right;">121.932</td>
+<td style="text-align: right;">83.6k/s</td>
+<td style="text-align: right;">4.90</td>
+<td style="text-align: right;">9419.6</td>
+</tr>
+<tr>
+<td>parse-dataset &lt;- CSV</td>
+<td>10k rows (600 KB in)</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">110.802</td>
+<td style="text-align: right;">120.324</td>
+<td style="text-align: right;">126.688</td>
+<td style="text-align: right;">157.477</td>
+<td style="text-align: right;">83.1k/s</td>
+<td style="text-align: right;">4.87</td>
+<td style="text-align: right;">10422.2</td>
+</tr>
+<tr>
+<td>round-trip CSV (ser+parse)</td>
+<td>10k rows (600 KB)</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">229.402</td>
+<td style="text-align: right;">241.954</td>
+<td style="text-align: right;">248.390</td>
+<td style="text-align: right;">276.378</td>
+<td style="text-align: right;">41.3k/s</td>
+<td style="text-align: right;">2.42</td>
+<td style="text-align: right;">12533.3</td>
+</tr>
+<tr>
+<td>convert-data -&gt; YAML</td>
+<td>10k rows (1332 KB out)</td>
+<td style="text-align: right;">1/3</td>
+<td style="text-align: right;">228.216</td>
+<td style="text-align: right;">228.486</td>
+<td style="text-align: right;">229.197</td>
+<td style="text-align: right;">230.649</td>
+<td style="text-align: right;">43.8k/s</td>
+<td style="text-align: right;">5.70</td>
+<td style="text-align: right;">4171.6</td>
+</tr>
+<tr>
+<td>parse-dataset &lt;- YAML</td>
+<td>10k rows (1332 KB in)</td>
+<td style="text-align: right;">1/3</td>
+<td style="text-align: right;">197.284</td>
+<td style="text-align: right;">207.668</td>
+<td style="text-align: right;">207.927</td>
+<td style="text-align: right;">217.713</td>
+<td style="text-align: right;">48.2k/s</td>
+<td style="text-align: right;">6.27</td>
+<td style="text-align: right;">9752.2</td>
+</tr>
+<tr>
+<td>round-trip YAML (ser+parse)</td>
+<td>10k rows (1332 KB)</td>
+<td style="text-align: right;">1/3</td>
+<td style="text-align: right;">443.016</td>
+<td style="text-align: right;">444.637</td>
+<td style="text-align: right;">457.773</td>
+<td style="text-align: right;">481.562</td>
+<td style="text-align: right;">22.5k/s</td>
+<td style="text-align: right;">2.93</td>
+<td style="text-align: right;">21325.4</td>
+</tr>
+<tr>
+<td>convert-data -&gt; EDN</td>
+<td>10k rows (1469 KB out)</td>
+<td style="text-align: right;">1/3</td>
+<td style="text-align: right;">10047.288</td>
+<td style="text-align: right;">10149.640</td>
+<td style="text-align: right;">10144.204</td>
+<td style="text-align: right;">10227.079</td>
+<td style="text-align: right;">985.3/s</td>
+<td style="text-align: right;">0.14</td>
+<td style="text-align: right;">-56489.7</td>
+</tr>
+<tr>
+<td>parse-dataset &lt;- EDN</td>
+<td>10k rows (1469 KB in)</td>
+<td style="text-align: right;">1/3</td>
+<td style="text-align: right;">412.221</td>
+<td style="text-align: right;">414.853</td>
+<td style="text-align: right;">427.289</td>
+<td style="text-align: right;">450.799</td>
+<td style="text-align: right;">24.1k/s</td>
+<td style="text-align: right;">3.46</td>
+<td style="text-align: right;">12593.5</td>
+</tr>
+<tr>
+<td>round-trip EDN (ser+parse)</td>
+<td>10k rows (1469 KB)</td>
+<td style="text-align: right;">1/3</td>
+<td style="text-align: right;">10564.497</td>
+<td style="text-align: right;">10683.072</td>
+<td style="text-align: right;">10648.562</td>
+<td style="text-align: right;">10696.614</td>
+<td style="text-align: right;">936.1/s</td>
+<td style="text-align: right;">0.13</td>
+<td style="text-align: right;">37722.3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="suite-3-compression-lz-string-uri-encoding-utilsshare">Suite 3: Compression (<code>lz-string</code> URI Encoding &amp; <code>utils/share</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Scale</th>
+<th style="text-align: right;">Warmup/Iter</th>
+<th style="text-align: right;">Min (ms)</th>
+<th style="text-align: right;">Median (ms)</th>
+<th style="text-align: right;">Mean (ms)</th>
+<th style="text-align: right;">P95 (ms)</th>
+<th style="text-align: right;">Throughput</th>
+<th style="text-align: right;">MB/s</th>
+<th style="text-align: right;">Heap Delta (KB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lz/compressToEncodedURIComponent</td>
+<td>~10 KB JSON (10.6 KB -&gt; 3.7 KB, 35.4%)</td>
+<td style="text-align: right;">5/25</td>
+<td style="text-align: right;">2.536</td>
+<td style="text-align: right;">2.666</td>
+<td style="text-align: right;">3.142</td>
+<td style="text-align: right;">4.768</td>
+<td style="text-align: right;">375.0 ops/s</td>
+<td style="text-align: right;">3.88</td>
+<td style="text-align: right;">714.8</td>
+</tr>
+<tr>
+<td>lz/decompressFromEncodedURIComponent</td>
+<td>~10 KB JSON (10.6 KB -&gt; 3.7 KB, 35.4%)</td>
+<td style="text-align: right;">5/25</td>
+<td style="text-align: right;">0.765</td>
+<td style="text-align: right;">0.854</td>
+<td style="text-align: right;">1.167</td>
+<td style="text-align: right;">3.167</td>
+<td style="text-align: right;">1171.2 ops/s</td>
+<td style="text-align: right;">12.11</td>
+<td style="text-align: right;">220.1</td>
+</tr>
+<tr>
+<td>lz/compressToEncodedURIComponent</td>
+<td>~10 KB EDN (10.6 KB -&gt; 3.8 KB, 35.6%)</td>
+<td style="text-align: right;">5/25</td>
+<td style="text-align: right;">2.635</td>
+<td style="text-align: right;">2.756</td>
+<td style="text-align: right;">2.944</td>
+<td style="text-align: right;">3.624</td>
+<td style="text-align: right;">362.8 ops/s</td>
+<td style="text-align: right;">3.77</td>
+<td style="text-align: right;">613.6</td>
+</tr>
+<tr>
+<td>lz/decompressFromEncodedURIComponent</td>
+<td>~10 KB EDN (10.6 KB -&gt; 3.8 KB, 35.6%)</td>
+<td style="text-align: right;">5/25</td>
+<td style="text-align: right;">0.775</td>
+<td style="text-align: right;">0.831</td>
+<td style="text-align: right;">0.969</td>
+<td style="text-align: right;">1.776</td>
+<td style="text-align: right;">1203.0 ops/s</td>
+<td style="text-align: right;">12.50</td>
+<td style="text-align: right;">240.5</td>
+</tr>
+<tr>
+<td>lz/compressToEncodedURIComponent</td>
+<td>~50 KB JSON (50.3 KB -&gt; 12.9 KB, 25.6%)</td>
+<td style="text-align: right;">3/15</td>
+<td style="text-align: right;">11.788</td>
+<td style="text-align: right;">12.055</td>
+<td style="text-align: right;">13.230</td>
+<td style="text-align: right;">17.400</td>
+<td style="text-align: right;">83.0 ops/s</td>
+<td style="text-align: right;">4.07</td>
+<td style="text-align: right;">2723.2</td>
+</tr>
+<tr>
+<td>lz/decompressFromEncodedURIComponent</td>
+<td>~50 KB JSON (50.3 KB -&gt; 12.9 KB, 25.6%)</td>
+<td style="text-align: right;">3/15</td>
+<td style="text-align: right;">2.633</td>
+<td style="text-align: right;">2.798</td>
+<td style="text-align: right;">3.422</td>
+<td style="text-align: right;">6.004</td>
+<td style="text-align: right;">357.4 ops/s</td>
+<td style="text-align: right;">17.55</td>
+<td style="text-align: right;">702.3</td>
+</tr>
+<tr>
+<td>lz/compressToEncodedURIComponent</td>
+<td>~50 KB EDN (50.3 KB -&gt; 13.0 KB, 25.9%)</td>
+<td style="text-align: right;">3/15</td>
+<td style="text-align: right;">11.921</td>
+<td style="text-align: right;">12.710</td>
+<td style="text-align: right;">13.530</td>
+<td style="text-align: right;">18.648</td>
+<td style="text-align: right;">78.7 ops/s</td>
+<td style="text-align: right;">3.86</td>
+<td style="text-align: right;">-17306.4</td>
+</tr>
+<tr>
+<td>lz/decompressFromEncodedURIComponent</td>
+<td>~50 KB EDN (50.3 KB -&gt; 13.0 KB, 25.9%)</td>
+<td style="text-align: right;">3/15</td>
+<td style="text-align: right;">2.533</td>
+<td style="text-align: right;">2.785</td>
+<td style="text-align: right;">3.222</td>
+<td style="text-align: right;">4.736</td>
+<td style="text-align: right;">359.1 ops/s</td>
+<td style="text-align: right;">17.64</td>
+<td style="text-align: right;">866.3</td>
+</tr>
+<tr>
+<td>lz/compressToEncodedURIComponent</td>
+<td>~250 KB JSON (253.8 KB -&gt; 52.5 KB, 20.7%)</td>
+<td style="text-align: right;">2/7</td>
+<td style="text-align: right;">64.315</td>
+<td style="text-align: right;">72.025</td>
+<td style="text-align: right;">73.649</td>
+<td style="text-align: right;">89.301</td>
+<td style="text-align: right;">13.9 ops/s</td>
+<td style="text-align: right;">3.44</td>
+<td style="text-align: right;">-10216.0</td>
+</tr>
+<tr>
+<td>lz/decompressFromEncodedURIComponent</td>
+<td>~250 KB JSON (253.8 KB -&gt; 52.5 KB, 20.7%)</td>
+<td style="text-align: right;">2/7</td>
+<td style="text-align: right;">11.711</td>
+<td style="text-align: right;">13.002</td>
+<td style="text-align: right;">15.337</td>
+<td style="text-align: right;">23.068</td>
+<td style="text-align: right;">76.9 ops/s</td>
+<td style="text-align: right;">19.06</td>
+<td style="text-align: right;">3337.0</td>
+</tr>
+<tr>
+<td>lz/compressToEncodedURIComponent</td>
+<td>~250 KB EDN (254.1 KB -&gt; 52.8 KB, 20.8%)</td>
+<td style="text-align: right;">2/7</td>
+<td style="text-align: right;">69.148</td>
+<td style="text-align: right;">86.919</td>
+<td style="text-align: right;">86.505</td>
+<td style="text-align: right;">108.791</td>
+<td style="text-align: right;">11.5 ops/s</td>
+<td style="text-align: right;">2.85</td>
+<td style="text-align: right;">13209.7</td>
+</tr>
+<tr>
+<td>lz/decompressFromEncodedURIComponent</td>
+<td>~250 KB EDN (254.1 KB -&gt; 52.8 KB, 20.8%)</td>
+<td style="text-align: right;">2/7</td>
+<td style="text-align: right;">11.712</td>
+<td style="text-align: right;">12.002</td>
+<td style="text-align: right;">15.237</td>
+<td style="text-align: right;">27.020</td>
+<td style="text-align: right;">83.3 ops/s</td>
+<td style="text-align: right;">20.67</td>
+<td style="text-align: right;">3337.3</td>
+</tr>
+<tr>
+<td>share/encode-state (Transit+lz)</td>
+<td>Transit+lz ~10 KB (2.8 KB URI)</td>
+<td style="text-align: right;">3/15</td>
+<td style="text-align: right;">2.402</td>
+<td style="text-align: right;">2.629</td>
+<td style="text-align: right;">2.882</td>
+<td style="text-align: right;">4.048</td>
+<td style="text-align: right;">380.4 ops/s</td>
+<td style="text-align: right;">3.09</td>
+<td style="text-align: right;">564.7</td>
+</tr>
+<tr>
+<td>share/decode-state (lz+Transit)</td>
+<td>Transit+lz ~10 KB (2.8 KB URI)</td>
+<td style="text-align: right;">3/15</td>
+<td style="text-align: right;">1.034</td>
+<td style="text-align: right;">1.342</td>
+<td style="text-align: right;">1.572</td>
+<td style="text-align: right;">2.468</td>
+<td style="text-align: right;">745.4 ops/s</td>
+<td style="text-align: right;">6.05</td>
+<td style="text-align: right;">204.3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="suite-4-malli-schema-inference-componentsmalliinfer-schema-8-mixed-columns">Suite 4: Malli Schema Inference (<code>components/malli/infer-schema</code>, 8 mixed columns)</h3>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Scale</th>
+<th style="text-align: right;">Warmup/Iter</th>
+<th style="text-align: right;">Min (ms)</th>
+<th style="text-align: right;">Median (ms)</th>
+<th style="text-align: right;">Mean (ms)</th>
+<th style="text-align: right;">P95 (ms)</th>
+<th style="text-align: right;">Throughput</th>
+<th style="text-align: right;">Heap Delta (KB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mp/provide (base)</td>
+<td>1k rows (8 cols)</td>
+<td style="text-align: right;">3/15</td>
+<td style="text-align: right;">256.276</td>
+<td style="text-align: right;">268.875</td>
+<td style="text-align: right;">272.648</td>
+<td style="text-align: right;">296.797</td>
+<td style="text-align: right;">3.7k/s</td>
+<td style="text-align: right;">2392.2</td>
+</tr>
+<tr>
+<td>malli/infer-schema (provide+refine)</td>
+<td>1k rows (8 cols)</td>
+<td style="text-align: right;">3/15</td>
+<td style="text-align: right;">269.994</td>
+<td style="text-align: right;">278.643</td>
+<td style="text-align: right;">281.715</td>
+<td style="text-align: right;">296.252</td>
+<td style="text-align: right;">3.6k/s</td>
+<td style="text-align: right;">-2552.9</td>
+</tr>
+<tr>
+<td>mp/provide (base)</td>
+<td>5k rows (8 cols)</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">1280.050</td>
+<td style="text-align: right;">1288.850</td>
+<td style="text-align: right;">1295.193</td>
+<td style="text-align: right;">1314.271</td>
+<td style="text-align: right;">3.9k/s</td>
+<td style="text-align: right;">10898.7</td>
+</tr>
+<tr>
+<td>malli/infer-schema (provide+refine)</td>
+<td>5k rows (8 cols)</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">1355.916</td>
+<td style="text-align: right;">1413.125</td>
+<td style="text-align: right;">1404.848</td>
+<td style="text-align: right;">1453.500</td>
+<td style="text-align: right;">3.5k/s</td>
+<td style="text-align: right;">3187.6</td>
+</tr>
+<tr>
+<td>mp/provide (base)</td>
+<td>20k rows (8 cols)</td>
+<td style="text-align: right;">1/3</td>
+<td style="text-align: right;">5272.734</td>
+<td style="text-align: right;">5309.364</td>
+<td style="text-align: right;">5347.894</td>
+<td style="text-align: right;">5446.362</td>
+<td style="text-align: right;">3.8k/s</td>
+<td style="text-align: right;">33038.3</td>
+</tr>
+<tr>
+<td>malli/infer-schema (provide+refine)</td>
+<td>20k rows (8 cols)</td>
+<td style="text-align: right;">1/3</td>
+<td style="text-align: right;">5689.088</td>
+<td style="text-align: right;">5701.241</td>
+<td style="text-align: right;">5736.200</td>
+<td style="text-align: right;">5806.567</td>
+<td style="text-align: right;">3.5k/s</td>
+<td style="text-align: right;">40033.4</td>
+</tr>
+</tbody>
+</table>
+<h3 id="suite-5-workspace-vfs-operations-vfscore-50-500-2000-files">Suite 5: Workspace VFS Operations (<code>vfs/core</code>, <code>50</code>, <code>500</code>, <code>2,000</code> files)</h3>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Scale</th>
+<th style="text-align: right;">Warmup/Iter</th>
+<th style="text-align: right;">Min (ms)</th>
+<th style="text-align: right;">Median (ms)</th>
+<th style="text-align: right;">Mean (ms)</th>
+<th style="text-align: right;">P95 (ms)</th>
+<th style="text-align: right;">Throughput</th>
+<th style="text-align: right;">MB/s</th>
+<th style="text-align: right;">Heap Delta (KB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bulk vfs/write-file</td>
+<td>50 files (38 KB)</td>
+<td style="text-align: right;">3/20</td>
+<td style="text-align: right;">2.161</td>
+<td style="text-align: right;">2.696</td>
+<td style="text-align: right;">3.745</td>
+<td style="text-align: right;">8.993</td>
+<td style="text-align: right;">18.5k/s</td>
+<td style="text-align: right;">13.92</td>
+<td style="text-align: right;">1293.5</td>
+</tr>
+<tr>
+<td>vfs/tree</td>
+<td>50 files (38 KB)</td>
+<td style="text-align: right;">3/20</td>
+<td style="text-align: right;">2.928</td>
+<td style="text-align: right;">3.155</td>
+<td style="text-align: right;">3.694</td>
+<td style="text-align: right;">6.938</td>
+<td style="text-align: right;">15.8k/s</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">2944.2</td>
+</tr>
+<tr>
+<td>vfs/search-files (:content? true)</td>
+<td>50 files (38 KB)</td>
+<td style="text-align: right;">3/20</td>
+<td style="text-align: right;">0.109</td>
+<td style="text-align: right;">0.132</td>
+<td style="text-align: right;">0.142</td>
+<td style="text-align: right;">0.230</td>
+<td style="text-align: right;">380.1k/s</td>
+<td style="text-align: right;">285.15</td>
+<td style="text-align: right;">90.9</td>
+</tr>
+<tr>
+<td>vfs/search-files (path only)</td>
+<td>50 files (38 KB)</td>
+<td style="text-align: right;">3/20</td>
+<td style="text-align: right;">0.072</td>
+<td style="text-align: right;">0.086</td>
+<td style="text-align: right;">0.093</td>
+<td style="text-align: right;">0.137</td>
+<td style="text-align: right;">581.5k/s</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">54.1</td>
+</tr>
+<tr>
+<td>bulk vfs/write-file</td>
+<td>500 files (384 KB)</td>
+<td style="text-align: right;">2/10</td>
+<td style="text-align: right;">19.238</td>
+<td style="text-align: right;">21.001</td>
+<td style="text-align: right;">22.851</td>
+<td style="text-align: right;">31.913</td>
+<td style="text-align: right;">23.8k/s</td>
+<td style="text-align: right;">17.89</td>
+<td style="text-align: right;">-2727.5</td>
+</tr>
+<tr>
+<td>vfs/tree</td>
+<td>500 files (384 KB)</td>
+<td style="text-align: right;">2/10</td>
+<td style="text-align: right;">80.850</td>
+<td style="text-align: right;">83.121</td>
+<td style="text-align: right;">83.309</td>
+<td style="text-align: right;">85.999</td>
+<td style="text-align: right;">6.0k/s</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-6908.4</td>
+</tr>
+<tr>
+<td>vfs/search-files (:content? true)</td>
+<td>500 files (384 KB)</td>
+<td style="text-align: right;">2/10</td>
+<td style="text-align: right;">1.406</td>
+<td style="text-align: right;">1.929</td>
+<td style="text-align: right;">2.549</td>
+<td style="text-align: right;">5.656</td>
+<td style="text-align: right;">259.1k/s</td>
+<td style="text-align: right;">194.67</td>
+<td style="text-align: right;">869.2</td>
+</tr>
+<tr>
+<td>vfs/search-files (path only)</td>
+<td>500 files (384 KB)</td>
+<td style="text-align: right;">2/10</td>
+<td style="text-align: right;">0.929</td>
+<td style="text-align: right;">0.952</td>
+<td style="text-align: right;">0.999</td>
+<td style="text-align: right;">1.180</td>
+<td style="text-align: right;">525.2k/s</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">516.6</td>
+</tr>
+<tr>
+<td>bulk vfs/write-file</td>
+<td>2000 files (1539 KB)</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">83.127</td>
+<td style="text-align: right;">84.441</td>
+<td style="text-align: right;">84.771</td>
+<td style="text-align: right;">87.387</td>
+<td style="text-align: right;">23.7k/s</td>
+<td style="text-align: right;">17.81</td>
+<td style="text-align: right;">5727.5</td>
+</tr>
+<tr>
+<td>vfs/tree</td>
+<td>2000 files (1539 KB)</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">991.682</td>
+<td style="text-align: right;">999.511</td>
+<td style="text-align: right;">1020.670</td>
+<td style="text-align: right;">1063.234</td>
+<td style="text-align: right;">2.0k/s</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">1045.9</td>
+</tr>
+<tr>
+<td>vfs/search-files (:content? true)</td>
+<td>2000 files (1539 KB)</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">6.649</td>
+<td style="text-align: right;">8.926</td>
+<td style="text-align: right;">8.819</td>
+<td style="text-align: right;">10.475</td>
+<td style="text-align: right;">224.1k/s</td>
+<td style="text-align: right;">168.46</td>
+<td style="text-align: right;">3551.0</td>
+</tr>
+<tr>
+<td>vfs/search-files (path only)</td>
+<td>2000 files (1539 KB)</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">3.112</td>
+<td style="text-align: right;">3.247</td>
+<td style="text-align: right;">3.489</td>
+<td style="text-align: right;">4.403</td>
+<td style="text-align: right;">615.9k/s</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">1950.6</td>
+</tr>
+</tbody>
+</table>
+<h3 id="suite-6-columnar-numerical-aggregation-baseline-sum-mean-min-max-over-50k-250k-floats">Suite 6: Columnar Numerical Aggregation Baseline (<code>sum + mean + min + max</code> over <code>50k</code>, <code>250k</code> floats)</h3>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Scale</th>
+<th style="text-align: right;">Warmup/Iter</th>
+<th style="text-align: right;">Min (ms)</th>
+<th style="text-align: right;">Median (ms)</th>
+<th style="text-align: right;">Mean (ms)</th>
+<th style="text-align: right;">P95 (ms)</th>
+<th style="text-align: right;">Throughput</th>
+<th style="text-align: right;">MB/s</th>
+<th style="text-align: right;">Heap Delta (KB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cljs-vec reduce (persistent map acc)</td>
+<td>50k floats (390 KB f64)</td>
+<td style="text-align: right;">5/25</td>
+<td style="text-align: right;">11.929</td>
+<td style="text-align: right;">13.031</td>
+<td style="text-align: right;">13.011</td>
+<td style="text-align: right;">14.012</td>
+<td style="text-align: right;">3.84M/s</td>
+<td style="text-align: right;">29.27</td>
+<td style="text-align: right;">8989.4</td>
+</tr>
+<tr>
+<td>cljs-vec 4-pass (reduce +/min/max)</td>
+<td>50k floats (390 KB f64)</td>
+<td style="text-align: right;">5/25</td>
+<td style="text-align: right;">3.916</td>
+<td style="text-align: right;">4.015</td>
+<td style="text-align: right;">4.089</td>
+<td style="text-align: right;">4.497</td>
+<td style="text-align: right;">12.45M/s</td>
+<td style="text-align: right;">95.02</td>
+<td style="text-align: right;">781.4</td>
+</tr>
+<tr>
+<td>cljs-seq loop (first/next)</td>
+<td>50k floats (390 KB f64)</td>
+<td style="text-align: right;">5/25</td>
+<td style="text-align: right;">3.707</td>
+<td style="text-align: right;">3.783</td>
+<td style="text-align: right;">3.905</td>
+<td style="text-align: right;">4.338</td>
+<td style="text-align: right;">13.22M/s</td>
+<td style="text-align: right;">100.84</td>
+<td style="text-align: right;">-11809.0</td>
+</tr>
+<tr>
+<td>js/Float64Array tight loop</td>
+<td>50k floats (390 KB f64)</td>
+<td style="text-align: right;">5/50</td>
+<td style="text-align: right;">0.167</td>
+<td style="text-align: right;">0.168</td>
+<td style="text-align: right;">0.180</td>
+<td style="text-align: right;">0.222</td>
+<td style="text-align: right;">297.81M/s</td>
+<td style="text-align: right;">2272.10</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+<tr>
+<td>cljs-vec reduce (persistent map acc)</td>
+<td>250k floats (1953 KB f64)</td>
+<td style="text-align: right;">3/12</td>
+<td style="text-align: right;">58.893</td>
+<td style="text-align: right;">59.975</td>
+<td style="text-align: right;">61.205</td>
+<td style="text-align: right;">67.299</td>
+<td style="text-align: right;">4.17M/s</td>
+<td style="text-align: right;">31.80</td>
+<td style="text-align: right;">-3377.7</td>
+</tr>
+<tr>
+<td>cljs-vec 4-pass (reduce +/min/max)</td>
+<td>250k floats (1953 KB f64)</td>
+<td style="text-align: right;">3/12</td>
+<td style="text-align: right;">20.530</td>
+<td style="text-align: right;">23.581</td>
+<td style="text-align: right;">23.294</td>
+<td style="text-align: right;">24.760</td>
+<td style="text-align: right;">10.60M/s</td>
+<td style="text-align: right;">80.89</td>
+<td style="text-align: right;">3904.9</td>
+</tr>
+<tr>
+<td>cljs-seq loop (first/next)</td>
+<td>250k floats (1953 KB f64)</td>
+<td style="text-align: right;">3/12</td>
+<td style="text-align: right;">22.258</td>
+<td style="text-align: right;">23.105</td>
+<td style="text-align: right;">23.907</td>
+<td style="text-align: right;">28.130</td>
+<td style="text-align: right;">10.82M/s</td>
+<td style="text-align: right;">82.55</td>
+<td style="text-align: right;">-10724.6</td>
+</tr>
+<tr>
+<td>js/Float64Array tight loop</td>
+<td>250k floats (1953 KB f64)</td>
+<td style="text-align: right;">3/24</td>
+<td style="text-align: right;">0.954</td>
+<td style="text-align: right;">0.972</td>
+<td style="text-align: right;">0.981</td>
+<td style="text-align: right;">1.024</td>
+<td style="text-align: right;">257.07M/s</td>
+<td style="text-align: right;">1961.30</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-root-cause-bottleneck-breakdown">3. Root-Cause Bottleneck Breakdown</h2>
+<h3 id="a-gc-pressure-from-persistent-mapvector-boxing-row-oriented-materialization">A. GC Pressure from Persistent Map/Vector Boxing &amp; Row-Oriented Materialization</h3>
+<ul>
+<li>Look at <code>dp/parse-dataset [:csv :columnar]</code> (<code>src/bb_web_ds_tools/utils/dataset_processing.cljs:152-154</code>):</li>
+<li><code>Papa.parse</code> parses 50k rows (3.04 MB) in <strong>265.702 ms</strong> (+28.5 MB JS objects).</li>
+<li>Immediately afterwards, <code>(js-&gt;clj (.-data res) :keywordize-keys true)</code> spends <strong>350.556 ms</strong> allocating 50,000 <code>PersistentArrayMap</code> instances (400,000 boxed cell values + 400,000 keyword lookups), inflating heap delta to <strong>+79.1 MB</strong> (<code>79,126.9 KB</code>)—over <strong>26×</strong> the raw CSV byte size!</li>
+<li>Despite its <code>:columnar</code> dispatch key, it returns <code>:row-maps</code>, forcing callers needing columnar layout to pay another <strong>273.348 ms</strong> in <code>ds/transform :row-maps -&gt; :columnar</code>.</li>
+<li>In numerical loops (<code>Suite 6</code>), boxing <code>Number</code> values inside 32-way HAMT/radix-tree <code>PersistentVector</code> nodes plus polymorphic <code>cljs.core/+</code>/<code>min</code>/<code>max</code> dispatch caps throughput at <strong>10.6–12.5M floats/s</strong> (<code>4-pass</code>), dropping to <strong>3.8–4.2M floats/s</strong> when updating a persistent map accumulator (<code>+8.99 MB</code> garbage for 50k iterations). Moving to contiguous <code>Float64Array</code> linear memory eliminates per-element heap allocation (<code>0.5 KB</code> delta) and reaches <strong>257–298M floats/s</strong> (<strong>24×–78× speedup</strong>).</li>
+</ul>
+<h3 id="b-utf-16-string-copying-jscljswasm-boundary-tax">B. UTF-16 String Copying &amp; JS↔CLJS↔WASM Boundary Tax</h3>
+<ul>
+<li>V8 stores JS strings internally as Latin-1 or UTF-16, while WASM linear memory consumes UTF-8 bytes (<code>TextEncoder</code> / <code>TextDecoder</code>).</li>
+<li>Passing a 10k-row array (<code>~1.86 MB</code> JSON / <code>~1.33 MB</code> YAML) across <code>clj-&gt;js</code> (<code>convert-data</code>) or <code>js-&gt;clj</code> (<code>parse-dataset</code>) requires walking every node and copying/interning strings:</li>
+<li><code>convert-data -&gt; CSV</code> (10k rows, 600 KB) takes <strong>119.647 ms</strong>, slower than <code>convert-data -&gt; JSON</code> (1,859 KB, <strong>73.433 ms</strong>), because <code>csv-export-xf</code> (<code>dataset_processing.cljs:356-358</code>) allocates a sanitized copy of every row map (<code>sanitize-row</code> regex check per string cell) before <code>clj-&gt;js</code> + <code>Papa.unparse</code>.</li>
+<li><strong>Architectural Rule</strong>: Any WASM adoption for tabular analytics MUST keep the dataset <strong>resident inside WASM linear memory</strong> (e.g., DuckDB tables or Apache Arrow IPC buffers in WASM/OPFS) and return only <strong>paginated slices (<code>page-data</code>, 10–50 rows)</strong> or <strong>compact aggregated summary rows</strong> across the boundary. Moving 50k row-maps back and forth across JS↔WASM on every keystroke would erase all WASM compute gains.</li>
+</ul>
+<h3 id="c-single-threaded-lz-string-bit-packing-srcbb_web_ds_toolsutilssharecljs">C. Single-Threaded <code>lz-string</code> Bit-Packing (<code>src/bb_web_ds_tools/utils/share.cljs</code>)</h3>
+<ul>
+<li><code>lz-string</code> (<code>compressToEncodedURIComponent</code>) operates on JS UTF-16 strings using a JS object dictionary (<code>context_dictionary</code>) and character-by-character bit accumulation.</li>
+<li>Measured compression speed stays flat at <strong>2.85–4.07 MB/s</strong> (<strong>72.025 ms</strong> at 253.8 KB JSON; <strong>86.919 ms</strong> at 254.1 KB EDN), with URI-safe output still at <strong>20.7%–20.8%</strong> of input size (~52.5 KB, already well past typical browser URL length limits).</li>
+<li>Replacing <code>lz-string</code> with <code>zstd</code>-WASM or <code>lz4</code>-WASM (plus Base64URL) directly eliminates main-thread stutter for large share links and workspace/OPFS snapshot compression.</li>
+</ul>
+<h3 id="d-malli-recursive-structural-walking-srcbb_web_ds_toolscomponentsmallicljc">D. Malli Recursive Structural Walking (<code>src/bb_web_ds_tools/components/malli.cljc</code>)</h3>
+<ul>
+<li><code>infer-schema</code> (<code>malli.cljc:309-326</code>) runs <strong>278.643 ms</strong> (1k rows), <strong>1,413.125 ms</strong> (5k rows), and <strong>5,701.241 ms</strong> (20k rows, <strong>+40.0 MB</strong> heap).</li>
+<li>Profiling <code>mp/provide</code> separately reveals <strong>93.1%</strong> (<code>5,309.364 ms</code> at 20k rows) is spent in <code>malli.provider/provide</code> constructing and merging per-row map schemas (<code>-provide</code>), while <code>refine-schema-with-data</code> adds <strong>~392 ms</strong> (allocating lazy <code>map</code> / <code>remove nil?</code> column seqs per <code>:leaf</code> in <code>annotate-schema</code> and building persistent <code>#{}</code> string sets in <code>refine-enum</code>).</li>
+<li>At 50k+ rows, running un-sampled <code>infer-schema</code> on the UI thread freezes the browser tab for &gt;14 seconds.</li>
+</ul>
+<h3 id="e-non-wasm-software-regressions-uncovered-by-benchmarks">E. Non-WASM Software Regressions Uncovered by Benchmarks</h3>
+<p>Two severe bottlenecks measured in Suites 2 and 5 are pure-CLJS implementation choices—not JS/CLJS VM limits—and <strong>should be fixed directly in ClojureScript before considering WASM</strong>:
+1. <strong><code>cljs.pprint/pprint</code> in <code>convert-data</code> (<code>dataset_processing.cljs:394</code>)</strong>: Takes <strong>1,069.509 ms</strong> for 1k rows (144 KB) and <strong>10,149.640 ms</strong> for 10k rows (1,469 KB) because <code>pprint</code> buffers logical blocks and computes column-width backtracking across the entire vector. Replacing <code>pprint/pprint</code> with <code>pr-str</code> (or compact streaming EDN output when <code>&gt; 200</code> rows) drops 10k serialization from ~10.1 s to tens of milliseconds.
+2. <strong><code>vfs/tree</code> $O(D \times F)$ Scan (<code>vfs/core.cljc:644-654</code>)</strong>: <code>build-tree-node</code> scans all <code>(vals files)</code> and invokes <code>direct-child?</code> (<code>str/split #"/"</code> regex) inside every directory node, taking <strong>999.511 ms</strong> for 2,000 files / 80 dirs despite <code>bulk write-file</code> taking only <strong>84.441 ms</strong>. Pre-grouping <code>(group-by #(parent-path (:file/path %)) (vals files))</code> once at the root of <code>tree</code> reduces complexity from $O(D \times F)$ to $O(F)$.</p>
+<hr />
+<h2 id="4-3-tier-prioritized-webassembly-adoption-roadmap">4. 3-Tier Prioritized WebAssembly Adoption Roadmap</h2>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Target Workload &amp; Module</th>
+<th>Measured Baseline (CLJS/JS)</th>
+<th>Recommended WASM Stack</th>
+<th>Expected Impact &amp; Boundary Strategy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tier 1 (High ROI)</strong></td>
+<td><strong>Large Tabular Ingestion, Filtering, Sorting &amp; Aggregations</strong> (<code>dataset_processing.cljs</code>, <code>impl/datasets.cljc</code>, <code>views/datasets.cljs</code>)</td>
+<td><strong>616.3 ms</strong> CSV parse + <strong>273.3 ms</strong> transpose (50k rows); <strong>23.6–60.0 ms</strong> agg (250k floats)</td>
+<td><strong>DuckDB-WASM</strong> (or <strong>Rust/Polars-WASM</strong> w/ <code>wasm32-simd128</code>) in a Web Worker</td>
+<td>Stream CSV/Parquet/Arrow straight into WASM columnar tables; push <code>process-table-data</code> filter/sort/group-by to SQL/SIMD; cross boundary only with <code>page-data</code> (10–50 rows). Enables 100k–1M+ row datasets with sub-10 ms queries.</td>
+</tr>
+<tr>
+<td><strong>Tier 1 (High ROI)</strong></td>
+<td><strong>State/Snapshot Compression</strong> (<code>utils/share.cljs</code>, <code>vfs/persistence.cljs</code>)</td>
+<td><strong>72.0–86.9 ms</strong> compress at ~250 KB (<strong>2.85–3.44 MB/s</strong>)</td>
+<td><strong><code>zstd</code>-WASM</strong> or <strong><code>lz4</code>-WASM</strong> + Base64URL</td>
+<td><strong>10×–40× faster</strong> compression (<code>~30–300 MB/s</code>) + tighter payloads for share links &amp; OPFS/SQLite snapshot blobs; keep Transit/EDN serialization in CLJS, pass raw UTF-8 <code>Uint8Array</code> into WASM.</td>
+</tr>
+<tr>
+<td><strong>Tier 1 (Existing)</strong></td>
+<td><strong>On-Device LLM Inference</strong> (<code>views/gemma.cljs</code>)</td>
+<td>Main-thread WASM+WebGPU already integrated via <code>@mediapipe/tasks-genai</code></td>
+<td>Keep <strong>MediaPipe GenAI WASM + WebGPU</strong></td>
+<td>Already leverages GPU shaders + WASM memory for Gemma 2B/4 E2B/E4B inference (<code>llm/core.cljc</code>). Only ensure prompt construction (<code>build-prompt</code>) avoids copying multi-MB files synchronously.</td>
+</tr>
+<tr>
+<td><strong>Tier 2 (Medium ROI)</strong></td>
+<td><strong>Large-Corpus Full-Text Search &amp; Streaming YAML/TOML</strong> (<code>vfs/core.cljc</code>, <code>dataset_processing.cljs</code>)</td>
+<td><code>vfs/search-files</code> <strong>8.93 ms</strong> (2k files / 1.5 MB); YAML round-trip <strong>444.6 ms</strong> (10k rows)</td>
+<td><strong>Rust WASM trigram/inverted index</strong> + <strong><code>serde_yaml</code> / <code>toml</code></strong></td>
+<td>Worth adding only when VFS workspaces scale past <strong>&gt;1k–5k files / &gt;5–10 MB</strong> or need regex/fuzzy ranking without per-file <code>str/lower-case</code> allocations; or for large (&gt;5 MB) YAML/JSON streaming into Arrow.</td>
+</tr>
+<tr>
+<td><strong>Tier 2 (Medium ROI)</strong></td>
+<td><strong>Editor Syntax Parsing / Linting</strong> (<code>components/editor.cljs</code>)</td>
+<td>Deferred to Monaco workers</td>
+<td><strong><code>web-tree-sitter</code> (WASM)</strong></td>
+<td>Useful for structural Clojure/SQL/Python AST validation &amp; LLM tool-call linting without spinning up full SCI/Pyodide runtimes.</td>
+</tr>
+<tr>
+<td><strong>Tier 3 (Anti-WASM)</strong></td>
+<td><strong>Re-frame <code>app-db</code> Transitions, Small Malli Validation, Vega-Lite Specs, UI Rendering</strong></td>
+<td><code>share</code> 10 KB <strong>2.6 ms</strong>; <code>vfs/write-file</code> 50 files <strong>2.7 ms</strong>; Vega spec <code>clj-&gt;js</code> <strong>&lt;1 ms</strong></td>
+<td><strong>Keep in CLJS / JS</strong> (plus sample <code>mp/provide</code> to <code>&lt;=500</code> rows or compute col stats in Tier 1)</td>
+<td>Crossing JS↔WASM requires serializing persistent maps/vectors (<code>clj-&gt;js</code> / JSON / Transit), costing more than the computation itself. Fix <code>pprint</code> (<code>10.15 s</code> -&gt; <code>pr-str</code>) and <code>vfs/tree</code> (<code>1.00 s</code> -&gt; <code>group-by</code>) directly in CLJS.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-immediate-actionable-recommendations-ordered-by-impacteffort">5. Immediate Actionable Recommendations (Ordered by Impact/Effort)</h2>
+<ol>
+<li><strong>Quick Pure-CLJS Wins (Zero New Dependencies)</strong>:</li>
+<li>Replace <code>pprint/pprint</code> with <code>pr-str</code> (or row-count-gated pretty printing) in <a href="../../src/bb_web_ds_tools/utils/dataset_processing.cljs#L394"><code>dataset_processing/convert-data</code></a> -&gt; eliminates the <strong>10.15 s</strong> 10k-row EDN export stall.</li>
+<li>Refactor <a href="../../src/bb_web_ds_tools/vfs/core.cljc#L644-L654"><code>vfs/tree</code></a> to index children once via <code>(group-by #(parent-path (:file/path %)) (vals files))</code> -&gt; eliminates the <strong>1.00 s</strong> 2,000-file $O(D \times F)$ tree stall.</li>
+<li>Sample <code>input-data</code> (e.g., first 500 rows for <code>mp/provide</code>, streaming <code>min-max-by</code> / <code>refine-enum</code> directly over columns) in <a href="../../src/bb_web_ds_tools/components/malli.cljc#L309-L326"><code>malli/infer-schema</code></a> -&gt; cuts 20k-row schema inference from <strong>5.70 s</strong> to <strong>&lt;200 ms</strong>.</li>
+<li><strong>Tier 1 WASM Integration</strong>:</li>
+<li>Move large dataset storage &amp; query execution (<code>&gt;5k rows</code> or Parquet/CSV files) into a dedicated <strong>DuckDB-WASM Web Worker</strong> (alongside the existing <code>persistence-worker</code> SQLite-WASM pattern), exposing Arrow/paginated row slices to <code>views/datasets.cljs</code> and <code>views/vega_lite/core.cljs</code>, and routing <code>honeysql</code> SQL directly to DuckDB-WASM.</li>
+<li>Replace <code>lz-string</code> in <code>utils/share.cljs</code> with a compact <strong><code>zstd</code>-WASM / <code>lz4</code>-WASM</strong> codec (with a backward-compatible decoder fallback prefix for existing <code>lz-string</code> URLs).</li>
+</ol>
+<hr />
+<h2 id="6-post-optimization-tier-1-wasm-verification-before-vs-after">6. Post-Optimization &amp; Tier-1 WASM Verification (Before vs. After)</h2>
+<p>All three pure-CLJS performance bottlenecks and both Tier-1 WASM integrations recommended in Sections 4–5 have now been implemented in production code and verified end-to-end on the updated release benchmark bundle (<code>shadow-cljs release bench</code>, <code>node target/bench.js</code>, Suites 1–7, timestamp <code>2026-12-08T12:42:13.965Z</code>, total wall time <strong><code>104.44 s</code></strong>, DCE sink checksum <code>22763775734</code> — down from <strong><code>240.51 s</code></strong> for Suites 1–6 alone).</p>
+<h3 id="live-production-integrations">Live Production Integrations</h3>
+<ul>
+<li><strong>Zstd-WASM (<code>@bokuweb/zstd-wasm</code> v0.0.28)</strong>:</li>
+<li><a href="../../src/bb_web_ds_tools/utils/compression.cljs"><code>src/bb_web_ds_tools/utils/compression.cljs</code></a>: Idempotent <code>init!</code> (0-arg in Node, <code>js/libs/zstd.wasm</code> in browser), <code>z1:</code> Base64URL-encoded Zstd framing (level 3) with chunked encoding, and seamless synchronous fallback to <code>lz-string</code> before WASM readiness or on legacy URLs.</li>
+<li><a href="../../src/bb_web_ds_tools/utils/share.cljs"><code>src/bb_web_ds_tools/utils/share.cljs</code></a>: <code>encode-state</code> and <code>decode-state</code> delegate to <code>compression/compress-uri</code> / <code>compression/decompress-uri</code> while preserving backward compatibility for legacy <code>lz-string</code> URLs.</li>
+<li><a href="../../src/bb_web_ds_tools/vfs/persistence.cljs"><code>src/bb_web_ds_tools/vfs/persistence.cljs</code></a>: Compresses persisted VFS Transit JSON snapshots exceeding <code>4096</code> chars via <code>z1:</code> Zstd-WASM.</li>
+<li><a href="../../src/bb_web_ds_tools/core.cljs"><code>src/bb_web_ds_tools/core.cljs</code></a>: Triggers non-blocking <code>(compression/init!)</code> during app initialization.</li>
+<li><strong>DuckDB-WASM (<code>@duckdb/duckdb-wasm</code> v1.30.0)</strong>:</li>
+<li><a href="../../src/bb_web_ds_tools/runtime/duckdb.cljs"><code>src/bb_web_ds_tools/runtime/duckdb.cljs</code></a>: Worker lifecycle (<code>init!</code>, <code>terminate!</code>), <code>register-csv!</code>, <code>register-json!</code>, <code>register-rows!</code>, <code>query!</code>, <code>query-page!</code>, <code>summarize-table!</code>, <code>sync-datasets!</code>, and <code>:advanced</code>-safe Arrow Proxy (<code>StructRow</code>/<code>MapRow</code>) -&gt; CLJS conversion.</li>
+<li><a href="../../src/bb_web_ds_tools/views/datasets.cljs"><code>src/bb_web_ds_tools/views/datasets.cljs</code></a>: <code>"SQL (WASM)"</code> mode (<code>duckdb-sql-view</code>) enabling streaming local CSV ingest directly into DuckDB-WASM without storing full row maps in <code>app-db</code>, <code>SUMMARIZE (WASM)</code>, Monaco SQL execution, Portal export, and saving query outputs as datasets.</li>
+<li><a href="../../src/bb_web_ds_tools/views/honeysql.cljs"><code>src/bb_web_ds_tools/views/honeysql.cljs</code></a>: <code>"Run on DuckDB-WASM"</code> compiles HoneySQL, syncs active datasets into DuckDB-WASM, and renders tabular SQL results with elapsed timing.</li>
+</ul>
+<hr />
+<h3 id="a-pure-cljs-optimizations-before-vs-after">A. Pure-CLJS Optimizations (Before vs. After)</h3>
+<table>
+<thead>
+<tr>
+<th>Optimization &amp; Operation</th>
+<th>Scale</th>
+<th style="text-align: right;">Before Median (ms)</th>
+<th style="text-align: right;">After Median (ms)</th>
+<th style="text-align: right;">Speedup</th>
+<th>Before -&gt; After Throughput / Footprint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>convert-data -&gt; EDN</code></strong> (<code>pprint</code> -&gt; <code>pr-str</code> &gt;200 items, <a href="../../src/bb_web_ds_tools/utils/dataset_processing.cljs#L360-L413"><code>dataset_processing.cljs</code></a>)</td>
+<td>1k rows (<code>144</code> -&gt; <code>130 KB</code>)</td>
+<td style="text-align: right;">1,069.509</td>
+<td style="text-align: right;"><strong>12.807</strong></td>
+<td style="text-align: right;"><strong>83.5×</strong></td>
+<td><code>935.0/s</code> (<code>0.13 MB/s</code>) -&gt; <strong><code>78.1k/s</code></strong> (<code>9.94 MB/s</code>); <code>-9.7%</code> bytes</td>
+</tr>
+<tr>
+<td><code>round-trip EDN (ser+parse)</code></td>
+<td>1k rows (<code>144</code> -&gt; <code>130 KB</code>)</td>
+<td style="text-align: right;">1,074.948</td>
+<td style="text-align: right;"><strong>53.932</strong></td>
+<td style="text-align: right;"><strong>19.9×</strong></td>
+<td><code>930.3/s</code> -&gt; <strong><code>18.5k/s</code></strong> (<code>2.36 MB/s</code>)</td>
+</tr>
+<tr>
+<td><strong><code>convert-data -&gt; EDN</code></strong></td>
+<td>10k rows (<code>1,469</code> -&gt; <code>1,322 KB</code>)</td>
+<td style="text-align: right;">10,149.640</td>
+<td style="text-align: right;"><strong>178.099</strong></td>
+<td style="text-align: right;"><strong>57.0×</strong></td>
+<td><code>985.3/s</code> (<code>0.14 MB/s</code>) -&gt; <strong><code>56.1k/s</code></strong> (<code>7.25 MB/s</code>); <code>-10.0%</code> bytes</td>
+</tr>
+<tr>
+<td><code>round-trip EDN (ser+parse)</code></td>
+<td>10k rows (<code>1,469</code> -&gt; <code>1,322 KB</code>)</td>
+<td style="text-align: right;">10,683.072</td>
+<td style="text-align: right;"><strong>576.147</strong></td>
+<td style="text-align: right;"><strong>18.5×</strong></td>
+<td><code>936.1/s</code> -&gt; <strong><code>17.4k/s</code></strong> (<code>2.24 MB/s</code>)</td>
+</tr>
+<tr>
+<td><strong><code>vfs/tree</code></strong> ($O(D \times F)$ scan -&gt; $O(F)$ <code>index-children-by-parent</code> + $O(1)$ <code>parent-path</code>, <a href="../../src/bb_web_ds_tools/vfs/core.cljc#L652-L686"><code>vfs/core.cljc</code></a>)</td>
+<td>50 files (<code>5</code> dirs, <code>38 KB</code>)</td>
+<td style="text-align: right;">3.155</td>
+<td style="text-align: right;"><strong>0.411</strong></td>
+<td style="text-align: right;"><strong>7.7×</strong></td>
+<td><code>15.8k/s</code> -&gt; <strong><code>121.8k/s</code></strong>; heap <code>2,944.2</code> -&gt; <strong><code>121.6 KB</code></strong> (<code>-95.9%</code>)</td>
+</tr>
+<tr>
+<td><strong><code>vfs/tree</code></strong></td>
+<td>500 files (<code>25</code> dirs, <code>384 KB</code>)</td>
+<td style="text-align: right;">83.121</td>
+<td style="text-align: right;"><strong>2.354</strong></td>
+<td style="text-align: right;"><strong>35.3×</strong></td>
+<td><code>6.0k/s</code> -&gt; <strong><code>212.4k/s</code></strong></td>
+</tr>
+<tr>
+<td><strong><code>vfs/tree</code></strong></td>
+<td>2,000 files (<code>80</code> dirs, <code>1,539 KB</code>)</td>
+<td style="text-align: right;">999.511</td>
+<td style="text-align: right;"><strong>11.836</strong></td>
+<td style="text-align: right;"><strong>84.4×</strong></td>
+<td><code>2.0k/s</code> -&gt; <strong><code>169.0k/s</code></strong> (now <code>&lt;16.6 ms</code> frame budget)</td>
+</tr>
+<tr>
+<td><strong><code>malli/infer-schema</code></strong> (500-row stride sampling + eager <code>annotate-schema</code> + <code>refine-enum</code> early-exit, <a href="../../src/bb_web_ds_tools/components/malli.cljc#L149-L374"><code>malli.cljc</code></a>)</td>
+<td>1k rows (8 cols)</td>
+<td style="text-align: right;">278.643</td>
+<td style="text-align: right;"><strong>133.065</strong></td>
+<td style="text-align: right;"><strong>2.1×</strong></td>
+<td><code>3.6k/s</code> -&gt; <strong><code>7.5k/s</code></strong> (un-sampled <code>mp/provide</code>: <code>245.068 ms</code>)</td>
+</tr>
+<tr>
+<td><strong><code>malli/infer-schema</code></strong></td>
+<td>5k rows (8 cols)</td>
+<td style="text-align: right;">1,413.125</td>
+<td style="text-align: right;"><strong>139.794</strong></td>
+<td style="text-align: right;"><strong>10.1×</strong></td>
+<td><code>3.5k/s</code> -&gt; <strong><code>35.8k/s</code></strong> (un-sampled <code>mp/provide</code>: <code>1,302.100 ms</code>)</td>
+</tr>
+<tr>
+<td><strong><code>malli/infer-schema</code></strong></td>
+<td>20k rows (8 cols)</td>
+<td style="text-align: right;">5,701.241</td>
+<td style="text-align: right;"><strong>198.679</strong></td>
+<td style="text-align: right;"><strong>28.7×</strong></td>
+<td><code>3.5k/s</code> (<code>+40.0 MB</code> heap) -&gt; <strong><code>100.7k/s</code></strong> (<code>+3.0 MB</code> heap, <code>-92.4%</code>)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="b-tier-1-wasm-1-zstd-wasm-vs-lz-string-suite-3-side-by-side">B. Tier-1 WASM #1: Zstd-WASM vs. <code>lz-string</code> (Suite 3 Side-by-Side)</h3>
+<p>Zstd-WASM initialization (<code>compression/init!</code>): <strong><code>10.23 ms</code></strong> (one-time async startup).</p>
+<table>
+<thead>
+<tr>
+<th>Workload &amp; Payload</th>
+<th style="text-align: right;">Legacy <code>lz-string</code> Median (ms)</th>
+<th style="text-align: right;">Zstd-WASM Median (ms)</th>
+<th style="text-align: right;">Speedup</th>
+<th style="text-align: right;"><code>lz-string</code> Throughput (MB/s)</th>
+<th style="text-align: right;">Zstd-WASM Throughput (MB/s)</th>
+<th>URI Size (<code>lz</code> -&gt; <code>z1:</code> Zstd)</th>
+<th style="text-align: right;">URI Size Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Compress</strong> ~10 KB JSON (<code>10,843 B</code>)</td>
+<td style="text-align: right;">2.851</td>
+<td style="text-align: right;"><strong>0.286</strong></td>
+<td style="text-align: right;"><strong>10.0×</strong></td>
+<td style="text-align: right;">3.63</td>
+<td style="text-align: right;"><strong>36.19</strong></td>
+<td><code>3,839 B</code> (<code>35.4%</code>) -&gt; <strong><code>2,105 B</code></strong> (<code>19.4%</code>)</td>
+<td style="text-align: right;"><strong>-45.2%</strong></td>
+</tr>
+<tr>
+<td><strong>Decompress</strong> ~10 KB JSON (<code>10,843 B</code>)</td>
+<td style="text-align: right;">0.920</td>
+<td style="text-align: right;"><strong>0.098</strong></td>
+<td style="text-align: right;"><strong>9.4×</strong></td>
+<td style="text-align: right;">11.24</td>
+<td style="text-align: right;"><strong>106.03</strong></td>
+<td><code>3,839 B</code> -&gt; <strong><code>2,105 B</code></strong></td>
+<td style="text-align: right;"><strong>-45.2%</strong></td>
+</tr>
+<tr>
+<td><strong>Compress</strong> ~10 KB EDN (<code>10,893 B</code>)</td>
+<td style="text-align: right;">2.624</td>
+<td style="text-align: right;"><strong>0.123</strong></td>
+<td style="text-align: right;"><strong>21.3×</strong></td>
+<td style="text-align: right;">3.96</td>
+<td style="text-align: right;"><strong>84.61</strong></td>
+<td><code>3,873 B</code> (<code>35.6%</code>) -&gt; <strong><code>2,130 B</code></strong> (<code>19.6%</code>)</td>
+<td style="text-align: right;"><strong>-45.0%</strong></td>
+</tr>
+<tr>
+<td><strong>Decompress</strong> ~10 KB EDN (<code>10,893 B</code>)</td>
+<td style="text-align: right;">0.846</td>
+<td style="text-align: right;"><strong>0.064</strong></td>
+<td style="text-align: right;"><strong>13.2×</strong></td>
+<td style="text-align: right;">12.27</td>
+<td style="text-align: right;"><strong>161.10</strong></td>
+<td><code>3,873 B</code> -&gt; <strong><code>2,130 B</code></strong></td>
+<td style="text-align: right;"><strong>-45.0%</strong></td>
+</tr>
+<tr>
+<td><strong>Compress</strong> ~50 KB JSON (<code>51,483 B</code>)</td>
+<td style="text-align: right;">12.351</td>
+<td style="text-align: right;"><strong>0.427</strong></td>
+<td style="text-align: right;"><strong>28.9×</strong></td>
+<td style="text-align: right;">3.98</td>
+<td style="text-align: right;"><strong>114.86</strong></td>
+<td><code>13,185 B</code> (<code>25.6%</code>) -&gt; <strong><code>8,658 B</code></strong> (<code>16.8%</code>)</td>
+<td style="text-align: right;"><strong>-34.3%</strong></td>
+</tr>
+<tr>
+<td><strong>Decompress</strong> ~50 KB JSON (<code>51,483 B</code>)</td>
+<td style="text-align: right;">2.679</td>
+<td style="text-align: right;"><strong>0.246</strong></td>
+<td style="text-align: right;"><strong>10.9×</strong></td>
+<td style="text-align: right;">18.33</td>
+<td style="text-align: right;"><strong>199.85</strong></td>
+<td><code>13,185 B</code> -&gt; <strong><code>8,658 B</code></strong></td>
+<td style="text-align: right;"><strong>-34.3%</strong></td>
+</tr>
+<tr>
+<td><strong>Compress</strong> ~50 KB EDN (<code>51,504 B</code>)</td>
+<td style="text-align: right;">13.839</td>
+<td style="text-align: right;"><strong>0.411</strong></td>
+<td style="text-align: right;"><strong>33.7×</strong></td>
+<td style="text-align: right;">3.55</td>
+<td style="text-align: right;"><strong>119.48</strong></td>
+<td><code>13,317 B</code> (<code>25.9%</code>) -&gt; <strong><code>8,826 B</code></strong> (<code>17.1%</code>)</td>
+<td style="text-align: right;"><strong>-33.7%</strong></td>
+</tr>
+<tr>
+<td><strong>Decompress</strong> ~50 KB EDN (<code>51,504 B</code>)</td>
+<td style="text-align: right;">2.687</td>
+<td style="text-align: right;"><strong>0.234</strong></td>
+<td style="text-align: right;"><strong>11.5×</strong></td>
+<td style="text-align: right;">18.28</td>
+<td style="text-align: right;"><strong>209.50</strong></td>
+<td><code>13,317 B</code> -&gt; <strong><code>8,826 B</code></strong></td>
+<td style="text-align: right;"><strong>-33.7%</strong></td>
+</tr>
+<tr>
+<td><strong>Compress</strong> ~250 KB JSON (<code>259,923 B</code>)</td>
+<td style="text-align: right;">69.859</td>
+<td style="text-align: right;"><strong>2.027</strong></td>
+<td style="text-align: right;"><strong>34.5×</strong> <em>(35.5× vs Sec. 2)</em></td>
+<td style="text-align: right;">3.55</td>
+<td style="text-align: right;"><strong>122.31</strong></td>
+<td><code>53,733 B</code> (<code>20.7%</code>) -&gt; <strong><code>44,607 B</code></strong> (<code>17.2%</code>)</td>
+<td style="text-align: right;"><strong>-17.0%</strong></td>
+</tr>
+<tr>
+<td><strong>Decompress</strong> ~250 KB JSON (<code>259,923 B</code>)</td>
+<td style="text-align: right;">12.018</td>
+<td style="text-align: right;"><strong>1.119</strong></td>
+<td style="text-align: right;"><strong>10.7×</strong> <em>(11.6× vs Sec. 2)</em></td>
+<td style="text-align: right;">20.63</td>
+<td style="text-align: right;"><strong>221.47</strong></td>
+<td><code>53,733 B</code> -&gt; <strong><code>44,607 B</code></strong></td>
+<td style="text-align: right;"><strong>-17.0%</strong></td>
+</tr>
+<tr>
+<td><strong>Compress</strong> ~250 KB EDN (<code>260,188 B</code>)</td>
+<td style="text-align: right;">70.984</td>
+<td style="text-align: right;"><strong>2.021</strong></td>
+<td style="text-align: right;"><strong>35.1×</strong> <em>(43.0× vs Sec. 2)</em></td>
+<td style="text-align: right;">3.50</td>
+<td style="text-align: right;"><strong>122.81</strong></td>
+<td><code>54,018 B</code> (<code>20.8%</code>) -&gt; <strong><code>45,107 B</code></strong> (<code>17.3%</code>)</td>
+<td style="text-align: right;"><strong>-16.5%</strong></td>
+</tr>
+<tr>
+<td><strong>Decompress</strong> ~250 KB EDN (<code>260,188 B</code>)</td>
+<td style="text-align: right;">11.850</td>
+<td style="text-align: right;"><strong>1.083</strong></td>
+<td style="text-align: right;"><strong>10.9×</strong> <em>(11.1× vs Sec. 2)</em></td>
+<td style="text-align: right;">20.94</td>
+<td style="text-align: right;"><strong>229.03</strong></td>
+<td><code>54,018 B</code> -&gt; <strong><code>45,107 B</code></strong></td>
+<td style="text-align: right;"><strong>-16.5%</strong></td>
+</tr>
+<tr>
+<td><strong><code>share/encode-state</code></strong> (~10 KB Transit, 65 rows)</td>
+<td style="text-align: right;">2.442</td>
+<td style="text-align: right;"><strong>0.522</strong></td>
+<td style="text-align: right;"><strong>4.7×</strong> <em>(5.0× vs Sec. 2)</em></td>
+<td style="text-align: right;">3.32</td>
+<td style="text-align: right;"><strong>15.55</strong></td>
+<td><code>2,895 B</code> -&gt; <strong><code>1,867 B</code></strong> (<code>1.8 KB URI</code>)</td>
+<td style="text-align: right;"><strong>-35.5%</strong></td>
+</tr>
+<tr>
+<td><strong><code>share/decode-state</code></strong> (~10 KB Transit, 65 rows)</td>
+<td style="text-align: right;">0.968</td>
+<td style="text-align: right;"><strong>0.249</strong></td>
+<td style="text-align: right;"><strong>3.9×</strong> <em>(5.4× vs Sec. 2)</em></td>
+<td style="text-align: right;">8.39</td>
+<td style="text-align: right;"><strong>32.61</strong></td>
+<td><code>2,895 B</code> -&gt; <strong><code>1,867 B</code></strong> (<code>1.8 KB URI</code>)</td>
+<td style="text-align: right;"><strong>-35.5%</strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>Key Result</em>: At ~250 KB, compression drops from <strong><code>69.9–86.9 ms</code></strong> (<strong>4.2×–5.2× over</strong> a 16.6 ms 60 fps frame budget, <code>+13.2 MB</code> heap) down to <strong><code>2.02 ms</code></strong> (<code>+113–115 KB</code> heap, <strong>-99.1% heap delta</strong>), while shrinking URI payloads by <strong>16.5%–45.2%</strong>.</p>
+<hr />
+<h3 id="c-tier-1-wasm-2-duckdb-wasm-worker-vs-cljsjs-baselines-suite-7">C. Tier-1 WASM #2: DuckDB-WASM (Worker) vs. CLJS/JS Baselines (Suite 7)</h3>
+<p>DuckDB-WASM worker initialization (<code>duckdb/selectBundle</code> -&gt; <code>worker_threads.Worker</code> -&gt; <code>duckdb-node-eh.worker.cjs</code> + <code>duckdb-eh.wasm</code>): <strong><code>1,649.97 ms</code></strong> (one-time background worker startup).</p>
+<table>
+<thead>
+<tr>
+<th>Workload &amp; Operation</th>
+<th>Scale</th>
+<th>Baseline (CLJS / JS)</th>
+<th>DuckDB-WASM (Worker)</th>
+<th>Comparison / Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>50k CSV Ingest</strong> (<code>duckdb/register-csv!</code>)</td>
+<td>50k rows × 8 cols (<code>3,038 KB</code> / <code>3,111,570 B</code>)</td>
+<td><code>dp/parse-dataset</code>: <strong>616.258 ms</strong> <em>(Sec. 2)</em> / <strong>671.313 ms</strong> <em>(current)</em> (<code>+79.1–81.1 MB</code> heap); <code>dp</code> + <code>ds/transform -&gt; :columnar</code>: <strong>889.6–922.2 ms</strong>; <code>Papa.parse</code> (JS): <strong>260.6–265.7 ms</strong></td>
+<td><strong>163.782 ms</strong> (<code>min 161.890</code>, <code>p95 166.092</code>, <strong><code>305.3k rows/s</code></strong>, <code>18.12 MB/s</code>, <strong><code>+139.9 KB</code></strong> heap)</td>
+<td><strong>3.8×–4.1× faster</strong> than <code>dp/parse-dataset</code>, <strong>5.4×–5.6× faster</strong> than parse + columnar transpose, <strong>1.6× faster</strong> than raw <code>Papa.parse</code>, and <strong>99.8% less JS heap allocation</strong></td>
+</tr>
+<tr>
+<td><strong>Filtered + Sorted Page Query</strong> (<code>duckdb/query!</code> <code>WHERE "score" &gt; 50.0 ORDER BY "revenue" DESC LIMIT 25</code>)</td>
+<td>50k rows -&gt; 25 rows</td>
+<td>N/A in-memory without full-table CLJS <code>filter</code>/<code>sort</code> over 50k maps</td>
+<td><strong>15.694 ms</strong> (<code>min 10.213</code>, <code>p95 24.849</code>, <strong><code>63.7 ops/s</code></strong>, <code>+175.4 KB</code> heap)</td>
+<td>Sub-frame (<code>&lt;16.6 ms</code>) interactive filtering &amp; sorting over worker-resident columnar data</td>
+</tr>
+<tr>
+<td><strong>Paginated UI Query</strong> (<code>duckdb/query-page!</code> <code>COUNT(*)</code> + <code>ILIKE '%North%' ORDER BY "revenue" DESC LIMIT 25</code>)</td>
+<td>50k rows -&gt; 25 rows (<code>12,500</code> matching)</td>
+<td>Requires main-thread full scan + count</td>
+<td><strong>18.310 ms</strong> (<code>min 16.193</code>, <code>p95 22.263</code>, <strong><code>54.6 ops/s</code></strong>, <code>+211.4 KB</code> heap)</td>
+<td>Two sequential SQL round-trips (<code>COUNT</code> + <code>LIMIT 25</code> slice) off the UI main thread</td>
+</tr>
+<tr>
+<td><strong>Full-Table Summary</strong> (<code>duckdb/summarize-table!</code>)</td>
+<td>50k rows × 8 cols (<code>3,038 KB</code>)</td>
+<td>No single-pass 8-column statistical profiler</td>
+<td><strong>95.064 ms</strong> (<code>min 90.447</code>, <code>p95 108.115</code>, <strong><code>526.0k rows/s</code></strong>, <code>31.21 MB/s</code>, <code>+185.8 KB</code> heap)</td>
+<td>Exact <code>count</code>/<code>min</code>/<code>max</code>/<code>approx_unique</code>/<code>avg</code>/<code>std</code>/<code>q25</code>/<code>q50</code>/<code>q75</code>/<code>null%</code> across all 8 columns</td>
+</tr>
+<tr>
+<td><strong>250k Float Aggregate</strong> (<code>duckdb/query!</code> <code>SUM/AVG/MIN/MAX</code>)</td>
+<td>250k floats (<code>1,953 KB</code> f64)</td>
+<td><code>cljs-vec reduce (map acc)</code>: <strong>59.975 ms</strong> <em>(Sec. 2)</em> / <strong>58.630 ms</strong> <em>(current)</em>; <code>cljs-vec 4-pass</code>: <strong>23.581 ms</strong> <em>(Sec. 2)</em> / <strong>19.036 ms</strong> <em>(current)</em>; <code>js/Float64Array</code>: <strong>0.879–0.972 ms</strong></td>
+<td><strong>8.170 ms</strong> (<code>min 7.838</code>, <code>p95 8.592</code>, <strong><code>30.60M/s</code></strong>, <code>233.45 MB/s</code>, <code>+44.7 KB</code> heap)</td>
+<td><strong>7.2×–7.3× faster</strong> than CLJS persistent-map <code>reduce</code>, <strong>2.3×–2.9× faster</strong> than 4-pass CLJS <code>reduce</code> (including worker IPC + Arrow decode); <code>Float64Array</code> remains <code>~9.3×</code> faster when data is already a local typed array</td>
+</tr>
+</tbody>
+</table>
+<p><em>Post-Verification Engineering Note</em>: Running Suite 7 against real <code>@duckdb/duckdb-wasm</code> in Closure <code>:advanced</code> mode also caught and resolved a production bug in <code>runtime/duckdb.cljs</code> where <code>goog.object/get</code> (<code>key in obj</code>) returned <code>undefined</code> on Apache Arrow v17 <code>StructRow</code> / <code>MapRow</code> <code>Proxy</code> objects (<code>"toJSON" in row === false</code>), replacing those lookups with <code>unchecked-get</code> (<code>obj["toJSON"]</code>).</p>
+<hr />
+<h2 id="7-verification-log">7. Verification Log</h2>
+<h3 id="baseline-verification-pre-optimization">Baseline Verification (Pre-Optimization)</h3>
+<ul>
+<li><strong>Release Benchmark Build</strong>: <code>PATH="$HOME/.local/bin:$PATH" npx shadow-cljs release bench</code> -&gt; exit <code>0</code> (<code>201</code> files, <code>0</code> warnings, output <code>target/bench.js</code> = <code>1,237,863</code> B).</li>
+<li><strong>Benchmark Run</strong>: <code>node target/bench.js</code> -&gt; exit <code>0</code> (<code>240.51 s</code>, all assertion checks passed).</li>
+<li><strong>Unit Test Suite Isolation (<code>npm test</code>)</strong>: <code>PATH="$HOME/.local/bin:$PATH" npm test</code> -&gt; exit <code>0</code>, Karma ChromeHeadless <strong>Executed 82 of 82 SUCCESS</strong> (<code>26.17 secs</code>), confirming <code>test/bb_web_ds_tools/bench/frontend_bench.cljs</code> is excluded from <code>:test</code> (<code>:ns-regexp "bb-web-ds-tools.*-test$"</code>).</li>
+</ul>
+<h3 id="post-optimization-tier-1-wasm-verification">Post-Optimization &amp; Tier-1 WASM Verification</h3>
+<ul>
+<li><strong>Release Benchmark Build</strong>: <code>PATH="$HOME/.local/bin:$PATH" npx shadow-cljs release bench</code> -&gt; exit <code>0</code> (<code>207</code> files, <code>0</code> warnings, output <code>target/bench.js</code> = <code>1,258,991</code> B).</li>
+<li><strong>Benchmark Run (Suites 1–7)</strong>: <code>node target/bench.js</code> -&gt; exit <code>0</code> (<code>104.44 s</code>, sink checksum <code>22763775734</code>, all Zstd-WASM, DuckDB-WASM Worker, and CLJS assertions passed).</li>
+<li><strong>Unit &amp; Integration Test Suite (<code>npm test</code>)</strong>: <code>PATH="$HOME/.local/bin:$PATH" npm test</code> -&gt; exit <code>0</code>, Karma ChromeHeadless <strong>Executed 102 of 102 SUCCESS</strong> (<code>18.886 secs</code>), confirming all Zstd-WASM, DuckDB-WASM, pure-CLJS perf regression, and existing UI tests pass and <code>frontend_bench.cljs</code> produces <code>0</code> matches in <code>target/test/</code> (<code>:ns-regexp "bb-web-ds-tools.*-test$"</code>).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

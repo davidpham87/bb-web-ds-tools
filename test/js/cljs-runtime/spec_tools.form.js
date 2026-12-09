@@ -1,20 +1,23 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./cljs.spec.alpha.js";
 goog.provide('spec_tools.form');
 if((typeof spec_tools !== 'undefined') && (typeof spec_tools.form !== 'undefined') && (typeof spec_tools.form.resolve_form !== 'undefined')){
 } else {
-spec_tools.form.resolve_form = (function (){var method_table__5622__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
-var prefer_table__5623__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
-var method_cache__5624__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
-var cached_hierarchy__5625__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
-var hierarchy__5626__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$3(new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"default","default",-1987822328),new cljs.core.Keyword("spec-tools.form","default","spec-tools.form/default",501647025)], null),new cljs.core.Keyword(null,"hierarchy","hierarchy",-1053470341),(function (){var fexpr__61095 = cljs.core.get_global_hierarchy;
-return (fexpr__61095.cljs$core$IFn$_invoke$arity$0 ? fexpr__61095.cljs$core$IFn$_invoke$arity$0() : fexpr__61095.call(null));
+spec_tools.form.resolve_form = (function (){var method_table__5768__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
+var prefer_table__5769__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
+var method_cache__5770__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
+var cached_hierarchy__5771__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
+var hierarchy__5772__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$3(new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"default","default",-1987822328),new cljs.core.Keyword("spec-tools.form","default","spec-tools.form/default",501647025)], null),new cljs.core.Keyword(null,"hierarchy","hierarchy",-1053470341),(function (){var fexpr__67182 = cljs.core.get_global_hierarchy;
+return (fexpr__67182.cljs$core$IFn$_invoke$arity$0 ? fexpr__67182.cljs$core$IFn$_invoke$arity$0() : fexpr__67182.call(null));
 })());
 return (new cljs.core.MultiFn(cljs.core.symbol.cljs$core$IFn$_invoke$arity$2("spec-tools.form","resolve-form"),(function (x){
 if(((cljs.core.qualified_keyword_QMARK_(x)) || (((cljs.core.seq_QMARK_(x)) || (cljs.core.set_QMARK_(x)))))){
 return new cljs.core.Keyword("spec-tools.form","identity","spec-tools.form/identity",-179136630);
 } else {
-if(cljs.core.truth_((function (){var or__5025__auto__ = cljs.spec.alpha.spec_QMARK_(x);
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+if(cljs.core.truth_((function (){var or__5162__auto__ = cljs.spec.alpha.spec_QMARK_(x);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return cljs.spec.alpha.regex_QMARK_(x);
 }
@@ -25,7 +28,7 @@ return x;
 
 }
 }
-}),new cljs.core.Keyword("spec-tools.form","default","spec-tools.form/default",501647025),hierarchy__5626__auto__,method_table__5622__auto__,prefer_table__5623__auto__,method_cache__5624__auto__,cached_hierarchy__5625__auto__));
+}),new cljs.core.Keyword("spec-tools.form","default","spec-tools.form/default",501647025),hierarchy__5772__auto__,method_table__5768__auto__,prefer_table__5769__auto__,method_cache__5770__auto__,cached_hierarchy__5771__auto__));
 })();
 }
 spec_tools.form.resolve_form.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Keyword("spec-tools.form","spec","spec-tools.form/spec",-2137946288),(function (x){

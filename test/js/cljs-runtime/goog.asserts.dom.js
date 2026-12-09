@@ -1,3 +1,7 @@
+import "./cljs_env.js";
+import "./goog.dom.tagname.js";
+import "./goog.asserts.asserts.js";
+import "./goog.dom.element.js";
 goog.loadModule(function(exports) {
   "use strict";
   goog.module("goog.asserts.dom");

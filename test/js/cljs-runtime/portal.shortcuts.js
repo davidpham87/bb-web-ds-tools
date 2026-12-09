@@ -1,13 +1,16 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./clojure.string.js";
 goog.provide('portal.shortcuts');
 portal.shortcuts.get_platform = (function portal$shortcuts$get_platform(){
 var platform = window.navigator.platform;
-if(cljs.core.truth_((function (){var fexpr__29147 = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 4, ["Mac68K",null,"Macintosh",null,"MacPPC",null,"MacIntel",null], null), null);
-return (fexpr__29147.cljs$core$IFn$_invoke$arity$1 ? fexpr__29147.cljs$core$IFn$_invoke$arity$1(platform) : fexpr__29147.call(null,platform));
+if(cljs.core.truth_((function (){var fexpr__30230 = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 4, ["Mac68K",null,"Macintosh",null,"MacPPC",null,"MacIntel",null], null), null);
+return (fexpr__30230.cljs$core$IFn$_invoke$arity$1 ? fexpr__30230.cljs$core$IFn$_invoke$arity$1(platform) : fexpr__30230.call(null,platform));
 })())){
 return new cljs.core.Keyword("portal.shortcuts","osx","portal.shortcuts/osx",300522451);
 } else {
-if(cljs.core.truth_((function (){var fexpr__29148 = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 4, ["WinCE",null,"Windows",null,"Win32",null,"Win64",null], null), null);
-return (fexpr__29148.cljs$core$IFn$_invoke$arity$1 ? fexpr__29148.cljs$core$IFn$_invoke$arity$1(platform) : fexpr__29148.call(null,platform));
+if(cljs.core.truth_((function (){var fexpr__30231 = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 4, ["WinCE",null,"Windows",null,"Win32",null,"Win64",null], null), null);
+return (fexpr__30231.cljs$core$IFn$_invoke$arity$1 ? fexpr__30231.cljs$core$IFn$_invoke$arity$1(platform) : fexpr__30231.call(null,platform));
 })())){
 return new cljs.core.Keyword("portal.shortcuts","windows","portal.shortcuts/windows",-450991854);
 } else {
@@ -41,9 +44,9 @@ if(typeof definition === 'string'){
 return cljs.core.PersistentHashSet.createAsIfByAssoc([definition]);
 } else {
 if(cljs.core.map_QMARK_(definition)){
-var or__5025__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(definition,portal.shortcuts.get_platform());
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var or__5162__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(definition,portal.shortcuts.get_platform());
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return cljs.core.get.cljs$core$IFn$_invoke$arity$2(definition,new cljs.core.Keyword("portal.shortcuts","default","portal.shortcuts/default",71461651));
 }
@@ -57,7 +60,7 @@ portal.shortcuts.event__GT_key = (function portal$shortcuts$event__GT_key(e){
 var temp__5825__auto__ = e.key;
 if(cljs.core.truth_(temp__5825__auto__)){
 var k = temp__5825__auto__;
-return k.toLowerCase();
+return clojure.string.lower_case(k);
 } else {
 return null;
 }
@@ -67,25 +70,25 @@ return null;
  */
 portal.shortcuts.log__GT_seq = (function portal$shortcuts$log__GT_seq(log){
 var log__$1 = cljs.core.map.cljs$core$IFn$_invoke$arity$2(portal.shortcuts.event__GT_key,log);
-var iter__5503__auto__ = (function portal$shortcuts$log__GT_seq_$_iter__29152(s__29153){
+var iter__5649__auto__ = (function portal$shortcuts$log__GT_seq_$_iter__30234(s__30235){
 return (new cljs.core.LazySeq(null,(function (){
-var s__29153__$1 = s__29153;
+var s__30235__$1 = s__30235;
 while(true){
-var temp__5825__auto__ = cljs.core.seq(s__29153__$1);
+var temp__5825__auto__ = cljs.core.seq(s__30235__$1);
 if(temp__5825__auto__){
-var s__29153__$2 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(s__29153__$2)){
-var c__5501__auto__ = cljs.core.chunk_first(s__29153__$2);
-var size__5502__auto__ = cljs.core.count(c__5501__auto__);
-var b__29155 = cljs.core.chunk_buffer(size__5502__auto__);
-if((function (){var i__29154 = (0);
+var s__30235__$2 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(s__30235__$2)){
+var c__5647__auto__ = cljs.core.chunk_first(s__30235__$2);
+var size__5648__auto__ = cljs.core.count(c__5647__auto__);
+var b__30237 = cljs.core.chunk_buffer(size__5648__auto__);
+if((function (){var i__30236 = (0);
 while(true){
-if((i__29154 < size__5502__auto__)){
-var n = cljs.core._nth(c__5501__auto__,i__29154);
-cljs.core.chunk_append(b__29155,cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentVector.EMPTY,cljs.core.reverse(cljs.core.take.cljs$core$IFn$_invoke$arity$2(n,log__$1))));
+if((i__30236 < size__5648__auto__)){
+var n = cljs.core._nth(c__5647__auto__,i__30236);
+cljs.core.chunk_append(b__30237,cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentVector.EMPTY,cljs.core.reverse(cljs.core.take.cljs$core$IFn$_invoke$arity$2(n,log__$1))));
 
-var G__29177 = (i__29154 + (1));
-i__29154 = G__29177;
+var G__30268 = (i__30236 + (1));
+i__30236 = G__30268;
 continue;
 } else {
 return true;
@@ -93,13 +96,13 @@ return true;
 break;
 }
 })()){
-return cljs.core.chunk_cons(cljs.core.chunk(b__29155),portal$shortcuts$log__GT_seq_$_iter__29152(cljs.core.chunk_rest(s__29153__$2)));
+return cljs.core.chunk_cons(cljs.core.chunk(b__30237),portal$shortcuts$log__GT_seq_$_iter__30234(cljs.core.chunk_rest(s__30235__$2)));
 } else {
-return cljs.core.chunk_cons(cljs.core.chunk(b__29155),null);
+return cljs.core.chunk_cons(cljs.core.chunk(b__30237),null);
 }
 } else {
-var n = cljs.core.first(s__29153__$2);
-return cljs.core.cons(cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentVector.EMPTY,cljs.core.reverse(cljs.core.take.cljs$core$IFn$_invoke$arity$2(n,log__$1))),portal$shortcuts$log__GT_seq_$_iter__29152(cljs.core.rest(s__29153__$2)));
+var n = cljs.core.first(s__30235__$2);
+return cljs.core.cons(cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentVector.EMPTY,cljs.core.reverse(cljs.core.take.cljs$core$IFn$_invoke$arity$2(n,log__$1))),portal$shortcuts$log__GT_seq_$_iter__30234(cljs.core.rest(s__30235__$2)));
 }
 } else {
 return null;
@@ -108,7 +111,7 @@ break;
 }
 }),null,null));
 });
-return iter__5503__auto__(cljs.core.reverse(cljs.core.map.cljs$core$IFn$_invoke$arity$2(cljs.core.inc,cljs.core.range.cljs$core$IFn$_invoke$arity$1(cljs.core.count(log__$1)))));
+return iter__5649__auto__(cljs.core.reverse(cljs.core.map.cljs$core$IFn$_invoke$arity$2(cljs.core.inc,cljs.core.range.cljs$core$IFn$_invoke$arity$1(cljs.core.count(log__$1)))));
 });
 /**
  * Return the last key combo from the event log.
@@ -117,14 +120,14 @@ portal.shortcuts.log__GT_combo = (function portal$shortcuts$log__GT_combo(log){
 var temp__5825__auto__ = cljs.core.first(log);
 if(cljs.core.truth_(temp__5825__auto__)){
 var e = temp__5825__auto__;
-var G__29158 = cljs.core.PersistentHashSet.createAsIfByAssoc([portal.shortcuts.event__GT_key(e)]);
-var G__29158__$1 = (cljs.core.truth_(e.ctrlKey)?cljs.core.conj.cljs$core$IFn$_invoke$arity$2(G__29158,"control"):G__29158);
-var G__29158__$2 = (cljs.core.truth_(e.metaKey)?cljs.core.conj.cljs$core$IFn$_invoke$arity$2(G__29158__$1,"meta"):G__29158__$1);
-var G__29158__$3 = (cljs.core.truth_(e.shiftKey)?cljs.core.conj.cljs$core$IFn$_invoke$arity$2(G__29158__$2,"shift"):G__29158__$2);
+var G__30239 = cljs.core.PersistentHashSet.createAsIfByAssoc([portal.shortcuts.event__GT_key(e)]);
+var G__30239__$1 = (cljs.core.truth_(e.ctrlKey)?cljs.core.conj.cljs$core$IFn$_invoke$arity$2(G__30239,"control"):G__30239);
+var G__30239__$2 = (cljs.core.truth_(e.metaKey)?cljs.core.conj.cljs$core$IFn$_invoke$arity$2(G__30239__$1,"meta"):G__30239__$1);
+var G__30239__$3 = (cljs.core.truth_(e.shiftKey)?cljs.core.conj.cljs$core$IFn$_invoke$arity$2(G__30239__$2,"shift"):G__30239__$2);
 if(cljs.core.truth_(e.altKey)){
-return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(G__29158__$3,"alt");
+return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(G__30239__$3,"alt");
 } else {
-return G__29158__$3;
+return G__30239__$3;
 }
 } else {
 return null;
@@ -134,8 +137,15 @@ if((typeof portal !== 'undefined') && (typeof portal.shortcuts !== 'undefined') 
 } else {
 portal.shortcuts.log = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null);
 }
+portal.shortcuts._STAR_log_STAR_ = null;
 portal.shortcuts.clear_BANG_ = (function portal$shortcuts$clear_BANG_(){
-return cljs.core.reset_BANG_(portal.shortcuts.log,cljs.core.List.EMPTY);
+return cljs.core.reset_BANG_((function (){var or__5162__auto__ = portal.shortcuts._STAR_log_STAR_;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return portal.shortcuts.log;
+}
+})(),cljs.core.List.EMPTY);
 });
 portal.shortcuts.match_QMARK_ = (function portal$shortcuts$match_QMARK_(definition,log){
 return cljs.core.some((function (combo){
@@ -143,12 +153,12 @@ return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(combo,portal.shortcuts.get_s
 }),cljs.core.concat.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [portal.shortcuts.log__GT_combo(log)], null),portal.shortcuts.log__GT_seq(log)));
 });
 portal.shortcuts.match = (function portal$shortcuts$match(mapping,log){
-var or__5025__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(mapping,portal.shortcuts.log__GT_combo(log));
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var or__5162__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(mapping,portal.shortcuts.log__GT_combo(log));
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
-return cljs.core.some((function (p1__29161_SHARP_){
-return cljs.core.get.cljs$core$IFn$_invoke$arity$2(mapping,p1__29161_SHARP_);
+return cljs.core.some((function (p1__30243_SHARP_){
+return cljs.core.get.cljs$core$IFn$_invoke$arity$2(mapping,p1__30243_SHARP_);
 }),portal.shortcuts.log__GT_seq(log));
 }
 });
@@ -156,39 +166,51 @@ portal.shortcuts.input_QMARK_ = (function portal$shortcuts$input_QMARK_(log){
 var temp__5825__auto__ = cljs.core.first(log);
 if(cljs.core.truth_(temp__5825__auto__)){
 var e = temp__5825__auto__;
-var G__29165 = e.target.tagName;
-var fexpr__29164 = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 4, ["SELECT",null,"INPUT",null,"BUTTON",null,"TEXTAREA",null], null), null);
-return (fexpr__29164.cljs$core$IFn$_invoke$arity$1 ? fexpr__29164.cljs$core$IFn$_invoke$arity$1(G__29165) : fexpr__29164.call(null,G__29165));
+var G__30246 = e.target.tagName;
+var fexpr__30245 = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 4, ["SELECT",null,"INPUT",null,"BUTTON",null,"TEXTAREA",null], null), null);
+return (fexpr__30245.cljs$core$IFn$_invoke$arity$1 ? fexpr__30245.cljs$core$IFn$_invoke$arity$1(G__30246) : fexpr__30245.call(null,G__30246));
 } else {
 return null;
 }
 });
 portal.shortcuts.keydown = (function portal$shortcuts$keydown(e){
-cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$2(portal.shortcuts.log,(function (p1__29166_SHARP_){
-return cljs.core.take.cljs$core$IFn$_invoke$arity$2((5),cljs.core.conj.cljs$core$IFn$_invoke$arity$2(p1__29166_SHARP_,e));
+cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$2((function (){var or__5162__auto__ = portal.shortcuts._STAR_log_STAR_;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return portal.shortcuts.log;
+}
+})(),(function (p1__30247_SHARP_){
+return cljs.core.take.cljs$core$IFn$_invoke$arity$2((5),cljs.core.conj.cljs$core$IFn$_invoke$arity$2(p1__30247_SHARP_,e));
 }));
 
 return null;
 });
 portal.shortcuts.init = (function portal$shortcuts$init(){
-if((cljs.core.deref(portal.shortcuts.log) == null)){
+if((cljs.core.deref((function (){var or__5162__auto__ = portal.shortcuts._STAR_log_STAR_;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return portal.shortcuts.log;
+}
+})()) == null)){
 portal.shortcuts.clear_BANG_();
 
 window.addEventListener("blur",(function (){
 return portal.shortcuts.clear_BANG_();
 }));
 
-return window.addEventListener("keydown",(function (p1__29168_SHARP_){
-return portal.shortcuts.keydown(p1__29168_SHARP_);
+return window.addEventListener("keydown",(function (p1__30249_SHARP_){
+return portal.shortcuts.keydown(p1__30249_SHARP_);
 }));
 } else {
 return null;
 }
 });
-portal.shortcuts.matched_BANG_ = (function portal$shortcuts$matched_BANG_(log){
+portal.shortcuts.matched_BANG_ = (function portal$shortcuts$matched_BANG_(_log){
 portal.shortcuts.clear_BANG_();
 
-var temp__5825__auto__ = cljs.core.first(log);
+var temp__5825__auto__ = cljs.core.first(_log);
 if(cljs.core.truth_(temp__5825__auto__)){
 var e = temp__5825__auto__;
 return e.preventDefault();
@@ -199,7 +221,13 @@ return null;
 portal.shortcuts.add_BANG_ = (function portal$shortcuts$add_BANG_(k,f){
 portal.shortcuts.init();
 
-return cljs.core.add_watch(portal.shortcuts.log,k,(function (_,___$1,___$2,log){
+return cljs.core.add_watch((function (){var or__5162__auto__ = portal.shortcuts._STAR_log_STAR_;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return portal.shortcuts.log;
+}
+})(),k,(function (_,___$1,___$2,log){
 if(cljs.core.empty_QMARK_(log)){
 return null;
 } else {
@@ -208,7 +236,13 @@ return (f.cljs$core$IFn$_invoke$arity$1 ? f.cljs$core$IFn$_invoke$arity$1(log) :
 }));
 });
 portal.shortcuts.remove_BANG_ = (function portal$shortcuts$remove_BANG_(k){
-return cljs.core.remove_watch(portal.shortcuts.log,k);
+return cljs.core.remove_watch((function (){var or__5162__auto__ = portal.shortcuts._STAR_log_STAR_;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return portal.shortcuts.log;
+}
+})(),k);
 });
 
 //# sourceMappingURL=portal.shortcuts.js.map

@@ -20,18 +20,22 @@ var module$shadow_js_shim_module$react_dom=$CLJS.module$shadow_js_shim_module$re
 var meta_merge=$CLJS.meta_merge || ($CLJS.meta_merge = {});
 var goog=$CLJS.goog || ($CLJS.goog = {});
 var reagent=$CLJS.reagent || ($CLJS.reagent = {});
-var module$shadow_js_shim_module$$js_joda$core=$CLJS.module$shadow_js_shim_module$$js_joda$core || ($CLJS.module$shadow_js_shim_module$$js_joda$core = {});
 var camel_snake_kebab=$CLJS.camel_snake_kebab || ($CLJS.camel_snake_kebab = {});
 var module$shadow_js_shim_module$js_yaml=$CLJS.module$shadow_js_shim_module$js_yaml || ($CLJS.module$shadow_js_shim_module$js_yaml = {});
+var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution = {});
+var module$shadow_js_shim_module$lz_string=$CLJS.module$shadow_js_shim_module$lz_string || ($CLJS.module$shadow_js_shim_module$lz_string = {});
 var portal=$CLJS.portal || ($CLJS.portal = {});
 var edamame=$CLJS.edamame || ($CLJS.edamame = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution = {});
 var datascript=$CLJS.datascript || ($CLJS.datascript = {});
+var module$shadow_js_shim_module$$bokuweb$zstd_wasm=$CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm || ($CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm = {});
 var malli=$CLJS.malli || ($CLJS.malli = {});
+var module$shadow_js_shim_module$$duckdb$duckdb_wasm=$CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm || ($CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm = {});
 var me=$CLJS.me || ($CLJS.me = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api = {});
+var extend_clj=$CLJS.extend_clj || ($CLJS.extend_clj = {});
 var com=$CLJS.com || ($CLJS.com = {});
 
 $CLJS.SHADOW_ENV.setLoaded("re_frame.interop.js");
@@ -39,7 +43,7 @@ $CLJS.SHADOW_ENV.setLoaded("re_frame.interop.js");
 goog.provide('re_frame.interop');
 re_frame.interop.on_load = (function re_frame$interop$on_load(listener){
 try{return goog.events.listen(self,"load",listener);
-}catch (e23017){var _ = e23017;
+}catch (e22972){var _ = e22972;
 return null;
 }});
 re_frame.interop.next_tick = goog.async.nextTick;
@@ -49,6 +53,9 @@ re_frame.interop.after_render = reagent.core.after_render;
  * @define {boolean}
  */
 re_frame.interop.debug_enabled_QMARK_ = goog.DEBUG;
+re_frame.interop.new_uuid = (function re_frame$interop$new_uuid(){
+return cljs.core.random_uuid();
+});
 re_frame.interop.ratom = (function re_frame$interop$ratom(x){
 return reagent.core.atom.cljs$core$IFn$_invoke$arity$1(x);
 });
@@ -91,8 +98,24 @@ return reagent.ratom.add_on_dispose_BANG_(a_ratom,f);
 re_frame.interop.dispose_BANG_ = (function re_frame$interop$dispose_BANG_(a_ratom){
 return reagent.ratom.dispose_BANG_(a_ratom);
 });
+/**
+ * Schedule `f` to run after `ms` milliseconds. Returns a handle that
+ *   can be passed to `clear-timeout!` to cancel before it fires.
+ */
 re_frame.interop.set_timeout_BANG_ = (function re_frame$interop$set_timeout_BANG_(f,ms){
 return setTimeout(f,ms);
+});
+/**
+ * Cancel a pending timeout previously scheduled with `set-timeout!`.
+ *   No-op if `handle` is nil or the timeout has already fired.
+ */
+re_frame.interop.clear_timeout_BANG_ = (function re_frame$interop$clear_timeout_BANG_(handle){
+if((!((handle == null)))){
+clearTimeout(handle);
+} else {
+}
+
+return null;
 });
 re_frame.interop.now = (function re_frame$interop$now(){
 if((((typeof performance !== 'undefined')) && ((typeof performance !== 'undefined') && (typeof performance.now !== 'undefined')))){
@@ -107,18 +130,18 @@ return Date.now();
  */
 re_frame.interop.reagent_id = (function re_frame$interop$reagent_id(reactive_val){
 if((((!((reactive_val == null))))?((((false) || ((cljs.core.PROTOCOL_SENTINEL === reactive_val.reagent$ratom$IReactiveAtom$))))?true:false):false)){
-return [(function (){var pred__23049 = cljs.core.instance_QMARK_;
-var expr__23050 = reactive_val;
-if(cljs.core.truth_((pred__23049.cljs$core$IFn$_invoke$arity$2 ? pred__23049.cljs$core$IFn$_invoke$arity$2(reagent.ratom.RAtom,expr__23050) : pred__23049.call(null,reagent.ratom.RAtom,expr__23050)))){
+return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1((function (){var pred__23024 = cljs.core.instance_QMARK_;
+var expr__23025 = reactive_val;
+if(cljs.core.truth_((pred__23024.cljs$core$IFn$_invoke$arity$2 ? pred__23024.cljs$core$IFn$_invoke$arity$2(reagent.ratom.RAtom,expr__23025) : pred__23024.call(null,reagent.ratom.RAtom,expr__23025)))){
 return "ra";
 } else {
-if(cljs.core.truth_((pred__23049.cljs$core$IFn$_invoke$arity$2 ? pred__23049.cljs$core$IFn$_invoke$arity$2(reagent.ratom.RCursor,expr__23050) : pred__23049.call(null,reagent.ratom.RCursor,expr__23050)))){
+if(cljs.core.truth_((pred__23024.cljs$core$IFn$_invoke$arity$2 ? pred__23024.cljs$core$IFn$_invoke$arity$2(reagent.ratom.RCursor,expr__23025) : pred__23024.call(null,reagent.ratom.RCursor,expr__23025)))){
 return "rc";
 } else {
-if(cljs.core.truth_((pred__23049.cljs$core$IFn$_invoke$arity$2 ? pred__23049.cljs$core$IFn$_invoke$arity$2(reagent.ratom.Reaction,expr__23050) : pred__23049.call(null,reagent.ratom.Reaction,expr__23050)))){
+if(cljs.core.truth_((pred__23024.cljs$core$IFn$_invoke$arity$2 ? pred__23024.cljs$core$IFn$_invoke$arity$2(reagent.ratom.Reaction,expr__23025) : pred__23024.call(null,reagent.ratom.Reaction,expr__23025)))){
 return "rx";
 } else {
-if(cljs.core.truth_((pred__23049.cljs$core$IFn$_invoke$arity$2 ? pred__23049.cljs$core$IFn$_invoke$arity$2(reagent.ratom.Track,expr__23050) : pred__23049.call(null,reagent.ratom.Track,expr__23050)))){
+if(cljs.core.truth_((pred__23024.cljs$core$IFn$_invoke$arity$2 ? pred__23024.cljs$core$IFn$_invoke$arity$2(reagent.ratom.Track,expr__23025) : pred__23024.call(null,reagent.ratom.Track,expr__23025)))){
 return "tr";
 } else {
 return "other";
@@ -126,7 +149,7 @@ return "other";
 }
 }
 }
-})(),cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.hash(reactive_val))].join('');
+})())+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.hash(reactive_val)));
 } else {
 return null;
 }

@@ -1,10 +1,19 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./shadow.js.shim.module$react.js";
+import "./shadow.js.shim.module$react_dom$client.js";
+import "./shadow.js.shim.module$react_dom.js";
+import "./reagent.impl.batching.js";
+import "./reagent.impl.protocols.js";
+import "./reagent.impl.template.js";
+import "./reagent.impl.util.js";
 goog.provide('reagent.dom.client');
 /**
  * Create a React Root connected to given container DOM element.
  */
 reagent.dom.client.create_root = (function reagent$dom$client$create_root(var_args){
-var G__60987 = arguments.length;
-switch (G__60987) {
+var G__66425 = arguments.length;
+switch (G__66425) {
 case 1:
 return reagent.dom.client.create_root.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -14,7 +23,7 @@ return reagent.dom.client.create_root.cljs$core$IFn$_invoke$arity$2((arguments[(
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -37,30 +46,30 @@ return root.unmount();
 });
 reagent.dom.client.reagent_root = (function reagent$dom$client$reagent_root(js_props){
 shadow.js.shim.module$react.useEffect((function (){
-var _STAR_always_update_STAR__orig_val__60988 = reagent.impl.util._STAR_always_update_STAR_;
-var _STAR_always_update_STAR__temp_val__60989 = false;
-(reagent.impl.util._STAR_always_update_STAR_ = _STAR_always_update_STAR__temp_val__60989);
+var _STAR_always_update_STAR__orig_val__66428 = reagent.impl.util._STAR_always_update_STAR_;
+var _STAR_always_update_STAR__temp_val__66429 = false;
+(reagent.impl.util._STAR_always_update_STAR_ = _STAR_always_update_STAR__temp_val__66429);
 
 try{reagent.impl.batching.flush_after_render();
 
 return undefined;
-}finally {(reagent.impl.util._STAR_always_update_STAR_ = _STAR_always_update_STAR__orig_val__60988);
+}finally {(reagent.impl.util._STAR_always_update_STAR_ = _STAR_always_update_STAR__orig_val__66428);
 }}));
 
-var _STAR_always_update_STAR__orig_val__60991 = reagent.impl.util._STAR_always_update_STAR_;
-var _STAR_always_update_STAR__temp_val__60992 = true;
-(reagent.impl.util._STAR_always_update_STAR_ = _STAR_always_update_STAR__temp_val__60992);
+var _STAR_always_update_STAR__orig_val__66430 = reagent.impl.util._STAR_always_update_STAR_;
+var _STAR_always_update_STAR__temp_val__66431 = true;
+(reagent.impl.util._STAR_always_update_STAR_ = _STAR_always_update_STAR__temp_val__66431);
 
 try{return shadow.js.shim.module$react.createElement(js_props.comp);
-}finally {(reagent.impl.util._STAR_always_update_STAR_ = _STAR_always_update_STAR__orig_val__60991);
+}finally {(reagent.impl.util._STAR_always_update_STAR_ = _STAR_always_update_STAR__orig_val__66430);
 }});
 /**
  * Render the given Reagent element (i.e. Hiccup data)
  *   into a given React root.
  */
 reagent.dom.client.render = (function reagent$dom$client$render(var_args){
-var G__60996 = arguments.length;
-switch (G__60996) {
+var G__66433 = arguments.length;
+switch (G__66433) {
 case 2:
 return reagent.dom.client.render.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -74,7 +83,7 @@ return reagent.dom.client.render.cljs$core$IFn$_invoke$arity$4((arguments[(0)]),
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -90,9 +99,9 @@ return reagent.dom.client.render.cljs$core$IFn$_invoke$arity$4(root,el,compiler,
 (reagent.dom.client.render.cljs$core$IFn$_invoke$arity$4 = (function (root,el,compiler,strict_mode_QMARK_){
 (reagent.impl.batching.react_flush = shadow.js.shim.module$react_dom.flushSync);
 
-var eff_compiler = (function (){var or__5025__auto__ = compiler;
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var eff_compiler = (function (){var or__5162__auto__ = compiler;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return reagent.impl.template._STAR_current_default_compiler_STAR_;
 }
@@ -109,8 +118,8 @@ return root.render(((cljs.core.not(strict_mode_QMARK_))?rg_root_el:shadow.js.shi
 (reagent.dom.client.render.cljs$lang$maxFixedArity = 4);
 
 reagent.dom.client.hydrate_root = (function reagent$dom$client$hydrate_root(var_args){
-var G__61000 = arguments.length;
-switch (G__61000) {
+var G__66442 = arguments.length;
+switch (G__66442) {
 case 2:
 return reagent.dom.client.hydrate_root.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -120,7 +129,7 @@ return reagent.dom.client.hydrate_root.cljs$core$IFn$_invoke$arity$3((arguments[
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -129,12 +138,12 @@ throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(
 return reagent.dom.client.hydrate_root.cljs$core$IFn$_invoke$arity$3(container,el,null);
 }));
 
-(reagent.dom.client.hydrate_root.cljs$core$IFn$_invoke$arity$3 = (function (container,el,p__61002){
-var map__61003 = p__61002;
-var map__61003__$1 = cljs.core.__destructure_map(map__61003);
-var compiler = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__61003__$1,new cljs.core.Keyword(null,"compiler","compiler",-267926731),reagent.impl.template._STAR_current_default_compiler_STAR_);
-var on_recoverable_error = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__61003__$1,new cljs.core.Keyword(null,"on-recoverable-error","on-recoverable-error",1651056576));
-var identifier_prefix = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__61003__$1,new cljs.core.Keyword(null,"identifier-prefix","identifier-prefix",1929840008));
+(reagent.dom.client.hydrate_root.cljs$core$IFn$_invoke$arity$3 = (function (container,el,p__66446){
+var map__66447 = p__66446;
+var map__66447__$1 = cljs.core.__destructure_map(map__66447);
+var compiler = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__66447__$1,new cljs.core.Keyword(null,"compiler","compiler",-267926731),reagent.impl.template._STAR_current_default_compiler_STAR_);
+var on_recoverable_error = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66447__$1,new cljs.core.Keyword(null,"on-recoverable-error","on-recoverable-error",1651056576));
+var identifier_prefix = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__66447__$1,new cljs.core.Keyword(null,"identifier-prefix","identifier-prefix",1929840008));
 (reagent.impl.batching.react_flush = shadow.js.shim.module$react_dom.flushSync);
 
 var js_props = ({});

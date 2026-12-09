@@ -1,3 +1,7 @@
+import "./cljs_env.js";
+import "./com.cognitect.transit.util.js";
+import "./com.cognitect.transit.types.js";
+import "./goog.math.long.js";
 goog.provide("com.cognitect.transit.handlers");
 goog.require("com.cognitect.transit.util");
 goog.require("com.cognitect.transit.types");

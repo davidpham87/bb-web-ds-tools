@@ -1,3 +1,6 @@
+import "./cljs_env.js";
+import "./goog.asserts.asserts.js";
+import "./goog.string.string.js";
 goog.provide("goog.uri.utils");
 goog.provide("goog.uri.utils.ComponentIndex");
 goog.provide("goog.uri.utils.QueryArray");

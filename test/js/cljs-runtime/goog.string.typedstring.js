@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+
 goog.provide("goog.string.TypedString");
 goog.string.TypedString = function() {
 };

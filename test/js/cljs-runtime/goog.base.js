@@ -1,6 +1,8 @@
+import "./cljs_env.js";
+
 var COMPILED = false;
 var goog = goog || {};
-goog.global = this || self;
+goog.global = globalThis;
 goog.global.CLOSURE_UNCOMPILED_DEFINES;
 goog.global.CLOSURE_DEFINES;
 goog.isDef = function(val) {

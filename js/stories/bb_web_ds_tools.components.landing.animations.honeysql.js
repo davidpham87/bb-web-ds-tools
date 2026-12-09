@@ -19,18 +19,22 @@ var module$shadow_js_shim_module$react_dom=$CLJS.module$shadow_js_shim_module$re
 var meta_merge=$CLJS.meta_merge || ($CLJS.meta_merge = {});
 var goog=$CLJS.goog || ($CLJS.goog = {});
 var reagent=$CLJS.reagent || ($CLJS.reagent = {});
-var module$shadow_js_shim_module$$js_joda$core=$CLJS.module$shadow_js_shim_module$$js_joda$core || ($CLJS.module$shadow_js_shim_module$$js_joda$core = {});
 var camel_snake_kebab=$CLJS.camel_snake_kebab || ($CLJS.camel_snake_kebab = {});
 var module$shadow_js_shim_module$js_yaml=$CLJS.module$shadow_js_shim_module$js_yaml || ($CLJS.module$shadow_js_shim_module$js_yaml = {});
+var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution = {});
+var module$shadow_js_shim_module$lz_string=$CLJS.module$shadow_js_shim_module$lz_string || ($CLJS.module$shadow_js_shim_module$lz_string = {});
 var portal=$CLJS.portal || ($CLJS.portal = {});
 var edamame=$CLJS.edamame || ($CLJS.edamame = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution = {});
 var datascript=$CLJS.datascript || ($CLJS.datascript = {});
+var module$shadow_js_shim_module$$bokuweb$zstd_wasm=$CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm || ($CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm = {});
 var malli=$CLJS.malli || ($CLJS.malli = {});
+var module$shadow_js_shim_module$$duckdb$duckdb_wasm=$CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm || ($CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm = {});
 var me=$CLJS.me || ($CLJS.me = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api = {});
+var extend_clj=$CLJS.extend_clj || ($CLJS.extend_clj = {});
 var com=$CLJS.com || ($CLJS.com = {});
 
 $CLJS.SHADOW_ENV.setLoaded("bb_web_ds_tools.components.landing.animations.honeysql.js");
@@ -39,7 +43,7 @@ goog.provide('bb_web_ds_tools.components.landing.animations.honeysql');
 bb_web_ds_tools.components.landing.animations.honeysql.orbit_r = (60);
 bb_web_ds_tools.components.landing.animations.honeysql.font_size = (24);
 bb_web_ds_tools.components.landing.animations.honeysql.setup_font = (function bb_web_ds_tools$components$landing$animations$honeysql$setup_font(ctx){
-(ctx.font = ["bold ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.honeysql.font_size),"px sans-serif"].join(''));
+(ctx.font = (""+"bold "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.honeysql.font_size)+"px sans-serif"));
 
 (ctx.textAlign = "center");
 
@@ -54,73 +58,73 @@ var angle = (t * 0.001);
 
 ctx.fillText("{}",cx,cy);
 
-var seq__25168_25201 = cljs.core.seq(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [(0),"SELECT",new cljs.core.Keyword("portal.colors","keyword","portal.colors/keyword",-1873282591).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn)], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [(1),"FROM",new cljs.core.Keyword("portal.colors","string","portal.colors/string",-1452455936).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn)], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [(2),"WHERE",new cljs.core.Keyword("portal.colors","number","portal.colors/number",2107558552).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn)], null)], null));
-var chunk__25169_25202 = null;
-var count__25170_25203 = (0);
-var i__25171_25204 = (0);
+var seq__25554_25577 = cljs.core.seq(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [(0),"SELECT",new cljs.core.Keyword("portal.colors","keyword","portal.colors/keyword",-1873282591).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn)], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [(1),"FROM",new cljs.core.Keyword("portal.colors","string","portal.colors/string",-1452455936).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn)], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [(2),"WHERE",new cljs.core.Keyword("portal.colors","number","portal.colors/number",2107558552).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn)], null)], null));
+var chunk__25555_25578 = null;
+var count__25556_25579 = (0);
+var i__25557_25580 = (0);
 while(true){
-if((i__25171_25204 < count__25170_25203)){
-var vec__25195_25205 = chunk__25169_25202.cljs$core$IIndexed$_nth$arity$2(null,i__25171_25204);
-var i_25206 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25195_25205,(0),null);
-var text_25207 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25195_25205,(1),null);
-var color_25208 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25195_25205,(2),null);
-var theta_25209 = (angle + (i_25206 * ((Math.PI * (2)) / (3))));
-var x_25210 = (cx + (bb_web_ds_tools.components.landing.animations.honeysql.orbit_r * Math.cos(theta_25209)));
-var y_25211 = (cy + (bb_web_ds_tools.components.landing.animations.honeysql.orbit_r * Math.sin(theta_25209)));
-(ctx.fillStyle = color_25208);
+if((i__25557_25580 < count__25556_25579)){
+var vec__25571_25581 = chunk__25555_25578.cljs$core$IIndexed$_nth$arity$2(null,i__25557_25580);
+var i_25582 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25571_25581,(0),null);
+var text_25583 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25571_25581,(1),null);
+var color_25584 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25571_25581,(2),null);
+var theta_25585 = (angle + (i_25582 * ((Math.PI * (2)) / (3))));
+var x_25586 = (cx + (bb_web_ds_tools.components.landing.animations.honeysql.orbit_r * Math.cos(theta_25585)));
+var y_25587 = (cy + (bb_web_ds_tools.components.landing.animations.honeysql.orbit_r * Math.sin(theta_25585)));
+(ctx.fillStyle = color_25584);
 
 (ctx.font = "14px sans-serif");
 
-ctx.fillText(text_25207,x_25210,y_25211);
+ctx.fillText(text_25583,x_25586,y_25587);
 
 
-var G__25212 = seq__25168_25201;
-var G__25213 = chunk__25169_25202;
-var G__25214 = count__25170_25203;
-var G__25215 = (i__25171_25204 + (1));
-seq__25168_25201 = G__25212;
-chunk__25169_25202 = G__25213;
-count__25170_25203 = G__25214;
-i__25171_25204 = G__25215;
+var G__25588 = seq__25554_25577;
+var G__25589 = chunk__25555_25578;
+var G__25590 = count__25556_25579;
+var G__25591 = (i__25557_25580 + (1));
+seq__25554_25577 = G__25588;
+chunk__25555_25578 = G__25589;
+count__25556_25579 = G__25590;
+i__25557_25580 = G__25591;
 continue;
 } else {
-var temp__5825__auto___25216 = cljs.core.seq(seq__25168_25201);
-if(temp__5825__auto___25216){
-var seq__25168_25217__$1 = temp__5825__auto___25216;
-if(cljs.core.chunked_seq_QMARK_(seq__25168_25217__$1)){
-var c__5548__auto___25218 = cljs.core.chunk_first(seq__25168_25217__$1);
-var G__25219 = cljs.core.chunk_rest(seq__25168_25217__$1);
-var G__25220 = c__5548__auto___25218;
-var G__25221 = cljs.core.count(c__5548__auto___25218);
-var G__25222 = (0);
-seq__25168_25201 = G__25219;
-chunk__25169_25202 = G__25220;
-count__25170_25203 = G__25221;
-i__25171_25204 = G__25222;
+var temp__5825__auto___25592 = cljs.core.seq(seq__25554_25577);
+if(temp__5825__auto___25592){
+var seq__25554_25593__$1 = temp__5825__auto___25592;
+if(cljs.core.chunked_seq_QMARK_(seq__25554_25593__$1)){
+var c__5694__auto___25594 = cljs.core.chunk_first(seq__25554_25593__$1);
+var G__25595 = cljs.core.chunk_rest(seq__25554_25593__$1);
+var G__25596 = c__5694__auto___25594;
+var G__25597 = cljs.core.count(c__5694__auto___25594);
+var G__25598 = (0);
+seq__25554_25577 = G__25595;
+chunk__25555_25578 = G__25596;
+count__25556_25579 = G__25597;
+i__25557_25580 = G__25598;
 continue;
 } else {
-var vec__25198_25223 = cljs.core.first(seq__25168_25217__$1);
-var i_25224 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25198_25223,(0),null);
-var text_25225 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25198_25223,(1),null);
-var color_25226 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25198_25223,(2),null);
-var theta_25227 = (angle + (i_25224 * ((Math.PI * (2)) / (3))));
-var x_25228 = (cx + (bb_web_ds_tools.components.landing.animations.honeysql.orbit_r * Math.cos(theta_25227)));
-var y_25229 = (cy + (bb_web_ds_tools.components.landing.animations.honeysql.orbit_r * Math.sin(theta_25227)));
-(ctx.fillStyle = color_25226);
+var vec__25574_25599 = cljs.core.first(seq__25554_25593__$1);
+var i_25600 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25574_25599,(0),null);
+var text_25601 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25574_25599,(1),null);
+var color_25602 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25574_25599,(2),null);
+var theta_25603 = (angle + (i_25600 * ((Math.PI * (2)) / (3))));
+var x_25604 = (cx + (bb_web_ds_tools.components.landing.animations.honeysql.orbit_r * Math.cos(theta_25603)));
+var y_25605 = (cy + (bb_web_ds_tools.components.landing.animations.honeysql.orbit_r * Math.sin(theta_25603)));
+(ctx.fillStyle = color_25602);
 
 (ctx.font = "14px sans-serif");
 
-ctx.fillText(text_25225,x_25228,y_25229);
+ctx.fillText(text_25601,x_25604,y_25605);
 
 
-var G__25230 = cljs.core.next(seq__25168_25217__$1);
-var G__25231 = null;
-var G__25232 = (0);
-var G__25233 = (0);
-seq__25168_25201 = G__25230;
-chunk__25169_25202 = G__25231;
-count__25170_25203 = G__25232;
-i__25171_25204 = G__25233;
+var G__25606 = cljs.core.next(seq__25554_25593__$1);
+var G__25607 = null;
+var G__25608 = (0);
+var G__25609 = (0);
+seq__25554_25577 = G__25606;
+chunk__25555_25578 = G__25607;
+count__25556_25579 = G__25608;
+i__25557_25580 = G__25609;
 continue;
 }
 } else {
@@ -134,10 +138,7 @@ return (ctx.globalAlpha = 1.0);
 bb_web_ds_tools.components.landing.animations.honeysql.draw_sql_query = (function bb_web_ds_tools$components$landing$animations$honeysql$draw_sql_query(ctx,_w,_h,_t,phase,cx,cy){
 var sql_lines = new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, ["SELECT *","FROM users","WHERE id > 10"], null);
 var progress = ((phase - (3000)) / (1000));
-var alpha = (function (){var x__5113__auto__ = 1.0;
-var y__5114__auto__ = progress;
-return ((x__5113__auto__ < y__5114__auto__) ? x__5113__auto__ : y__5114__auto__);
-})();
+var alpha = cljs.core.min.cljs$core$IFn$_invoke$arity$2(1.0,progress);
 var start_x = (cx - (80));
 var start_y = (cy - (20));
 var line_h = (24);
@@ -149,14 +150,14 @@ var line_h = (24);
 
 (ctx.fillStyle = new cljs.core.Keyword("portal.colors","text","portal.colors/text",1967472969).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn));
 
-var n__5616__auto___25234 = cljs.core.count(sql_lines);
-var i_25235 = (0);
+var n__5762__auto___25610 = cljs.core.count(sql_lines);
+var i_25611 = (0);
 while(true){
-if((i_25235 < n__5616__auto___25234)){
-ctx.fillText(cljs.core.nth.cljs$core$IFn$_invoke$arity$2(sql_lines,i_25235),start_x,(start_y + (i_25235 * line_h)));
+if((i_25611 < n__5762__auto___25610)){
+ctx.fillText(cljs.core.nth.cljs$core$IFn$_invoke$arity$2(sql_lines,i_25611),start_x,(start_y + (i_25611 * line_h)));
 
-var G__25236 = (i_25235 + (1));
-i_25235 = G__25236;
+var G__25612 = (i_25611 + (1));
+i_25611 = G__25612;
 continue;
 } else {
 }

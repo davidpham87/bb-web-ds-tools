@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+
 goog.provide("com.cognitect.transit.delimiters");
 goog.scope(function() {
   var delimiters = com.cognitect.transit.delimiters;

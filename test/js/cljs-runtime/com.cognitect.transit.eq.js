@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+import "./com.cognitect.transit.util.js";
 goog.provide("com.cognitect.transit.eq");
 goog.require("com.cognitect.transit.util");
 goog.scope(function() {

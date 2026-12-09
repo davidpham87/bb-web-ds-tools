@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
 goog.provide('clojure.test.check.rose_tree');
 
 /**
@@ -48,8 +50,8 @@ return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMP
 
 (clojure.test.check.rose_tree.RoseTree.cljs$lang$ctorStr = "clojure.test.check.rose-tree/RoseTree");
 
-(clojure.test.check.rose_tree.RoseTree.cljs$lang$ctorPrWriter = (function (this__5310__auto__,writer__5311__auto__,opt__5312__auto__){
-return cljs.core._write(writer__5311__auto__,"clojure.test.check.rose-tree/RoseTree");
+(clojure.test.check.rose_tree.RoseTree.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
+return cljs.core._write(writer__5456__auto__,"clojure.test.check.rose-tree/RoseTree");
 }));
 
 /**
@@ -85,9 +87,9 @@ var s = temp__5825__auto__;
 if((n === (0))){
 return cljs.core.rest(coll);
 } else {
-return cljs.core.cons(cljs.core.first(s),(function (){var G__57763 = (n - (1));
-var G__57764 = cljs.core.rest(s);
-return (clojure.test.check.rose_tree.exclude_nth.cljs$core$IFn$_invoke$arity$2 ? clojure.test.check.rose_tree.exclude_nth.cljs$core$IFn$_invoke$arity$2(G__57763,G__57764) : clojure.test.check.rose_tree.exclude_nth.call(null,G__57763,G__57764));
+return cljs.core.cons(cljs.core.first(s),(function (){var G__63876 = (n - (1));
+var G__63877 = cljs.core.rest(s);
+return (clojure.test.check.rose_tree.exclude_nth.cljs$core$IFn$_invoke$arity$2 ? clojure.test.check.rose_tree.exclude_nth.cljs$core$IFn$_invoke$arity$2(G__63876,G__63877) : clojure.test.check.rose_tree.exclude_nth.call(null,G__63876,G__63877));
 })());
 }
 } else {
@@ -116,10 +118,10 @@ return clojure.test.check.rose_tree.make_rose(x,cljs.core.PersistentVector.EMPTY
  * Applies functions `f` to all values in the tree.
  */
 clojure.test.check.rose_tree.fmap = (function clojure$test$check$rose_tree$fmap(f,rose){
-return clojure.test.check.rose_tree.make_rose((function (){var G__57766 = clojure.test.check.rose_tree.root(rose);
-return (f.cljs$core$IFn$_invoke$arity$1 ? f.cljs$core$IFn$_invoke$arity$1(G__57766) : f.call(null,G__57766));
-})(),cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p1__57765_SHARP_){
-return (clojure.test.check.rose_tree.fmap.cljs$core$IFn$_invoke$arity$2 ? clojure.test.check.rose_tree.fmap.cljs$core$IFn$_invoke$arity$2(f,p1__57765_SHARP_) : clojure.test.check.rose_tree.fmap.call(null,f,p1__57765_SHARP_));
+return clojure.test.check.rose_tree.make_rose((function (){var G__63882 = clojure.test.check.rose_tree.root(rose);
+return (f.cljs$core$IFn$_invoke$arity$1 ? f.cljs$core$IFn$_invoke$arity$1(G__63882) : f.call(null,G__63882));
+})(),cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p1__63881_SHARP_){
+return (clojure.test.check.rose_tree.fmap.cljs$core$IFn$_invoke$arity$2 ? clojure.test.check.rose_tree.fmap.cljs$core$IFn$_invoke$arity$2(f,p1__63881_SHARP_) : clojure.test.check.rose_tree.fmap.call(null,f,p1__63881_SHARP_));
 }),clojure.test.check.rose_tree.children(rose)));
 });
 /**
@@ -135,11 +137,11 @@ return clojure.test.check.rose_tree.join(clojure.test.check.rose_tree.fmap(k,m))
  *   do not pass `pred` have their children cut out as well.
  */
 clojure.test.check.rose_tree.filter = (function clojure$test$check$rose_tree$filter(pred,rose){
-return clojure.test.check.rose_tree.make_rose(clojure.test.check.rose_tree.root(rose),cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p1__57767_SHARP_){
-return (clojure.test.check.rose_tree.filter.cljs$core$IFn$_invoke$arity$2 ? clojure.test.check.rose_tree.filter.cljs$core$IFn$_invoke$arity$2(pred,p1__57767_SHARP_) : clojure.test.check.rose_tree.filter.call(null,pred,p1__57767_SHARP_));
-}),cljs.core.filter.cljs$core$IFn$_invoke$arity$2((function (p1__57768_SHARP_){
-var G__57769 = clojure.test.check.rose_tree.root(p1__57768_SHARP_);
-return (pred.cljs$core$IFn$_invoke$arity$1 ? pred.cljs$core$IFn$_invoke$arity$1(G__57769) : pred.call(null,G__57769));
+return clojure.test.check.rose_tree.make_rose(clojure.test.check.rose_tree.root(rose),cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p1__63883_SHARP_){
+return (clojure.test.check.rose_tree.filter.cljs$core$IFn$_invoke$arity$2 ? clojure.test.check.rose_tree.filter.cljs$core$IFn$_invoke$arity$2(pred,p1__63883_SHARP_) : clojure.test.check.rose_tree.filter.call(null,pred,p1__63883_SHARP_));
+}),cljs.core.filter.cljs$core$IFn$_invoke$arity$2((function (p1__63884_SHARP_){
+var G__63885 = clojure.test.check.rose_tree.root(p1__63884_SHARP_);
+return (pred.cljs$core$IFn$_invoke$arity$1 ? pred.cljs$core$IFn$_invoke$arity$1(G__63885) : pred.call(null,G__63885));
 }),clojure.test.check.rose_tree.children(rose))));
 });
 /**
@@ -147,37 +149,37 @@ return (pred.cljs$core$IFn$_invoke$arity$1 ? pred.cljs$core$IFn$_invoke$arity$1(
  *   by its children.
  */
 clojure.test.check.rose_tree.permutations = (function clojure$test$check$rose_tree$permutations(roses){
-var iter__5503__auto__ = (function clojure$test$check$rose_tree$permutations_$_iter__57770(s__57771){
+var iter__5649__auto__ = (function clojure$test$check$rose_tree$permutations_$_iter__63886(s__63887){
 return (new cljs.core.LazySeq(null,(function (){
-var s__57771__$1 = s__57771;
+var s__63887__$1 = s__63887;
 while(true){
-var temp__5825__auto__ = cljs.core.seq(s__57771__$1);
+var temp__5825__auto__ = cljs.core.seq(s__63887__$1);
 if(temp__5825__auto__){
 var xs__6385__auto__ = temp__5825__auto__;
-var vec__57776 = cljs.core.first(xs__6385__auto__);
-var rose = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__57776,(0),null);
-var index = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__57776,(1),null);
-var iterys__5499__auto__ = ((function (s__57771__$1,vec__57776,rose,index,xs__6385__auto__,temp__5825__auto__){
-return (function clojure$test$check$rose_tree$permutations_$_iter__57770_$_iter__57772(s__57773){
-return (new cljs.core.LazySeq(null,((function (s__57771__$1,vec__57776,rose,index,xs__6385__auto__,temp__5825__auto__){
+var vec__63892 = cljs.core.first(xs__6385__auto__);
+var rose = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__63892,(0),null);
+var index = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__63892,(1),null);
+var iterys__5645__auto__ = ((function (s__63887__$1,vec__63892,rose,index,xs__6385__auto__,temp__5825__auto__){
+return (function clojure$test$check$rose_tree$permutations_$_iter__63886_$_iter__63888(s__63889){
+return (new cljs.core.LazySeq(null,((function (s__63887__$1,vec__63892,rose,index,xs__6385__auto__,temp__5825__auto__){
 return (function (){
-var s__57773__$1 = s__57773;
+var s__63889__$1 = s__63889;
 while(true){
-var temp__5825__auto____$1 = cljs.core.seq(s__57773__$1);
+var temp__5825__auto____$1 = cljs.core.seq(s__63889__$1);
 if(temp__5825__auto____$1){
-var s__57773__$2 = temp__5825__auto____$1;
-if(cljs.core.chunked_seq_QMARK_(s__57773__$2)){
-var c__5501__auto__ = cljs.core.chunk_first(s__57773__$2);
-var size__5502__auto__ = cljs.core.count(c__5501__auto__);
-var b__57775 = cljs.core.chunk_buffer(size__5502__auto__);
-if((function (){var i__57774 = (0);
+var s__63889__$2 = temp__5825__auto____$1;
+if(cljs.core.chunked_seq_QMARK_(s__63889__$2)){
+var c__5647__auto__ = cljs.core.chunk_first(s__63889__$2);
+var size__5648__auto__ = cljs.core.count(c__5647__auto__);
+var b__63891 = cljs.core.chunk_buffer(size__5648__auto__);
+if((function (){var i__63890 = (0);
 while(true){
-if((i__57774 < size__5502__auto__)){
-var child = cljs.core._nth(c__5501__auto__,i__57774);
-cljs.core.chunk_append(b__57775,cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(roses,index,child));
+if((i__63890 < size__5648__auto__)){
+var child = cljs.core._nth(c__5647__auto__,i__63890);
+cljs.core.chunk_append(b__63891,cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(roses,index,child));
 
-var G__57797 = (i__57774 + (1));
-i__57774 = G__57797;
+var G__63908 = (i__63890 + (1));
+i__63890 = G__63908;
 continue;
 } else {
 return true;
@@ -185,29 +187,29 @@ return true;
 break;
 }
 })()){
-return cljs.core.chunk_cons(cljs.core.chunk(b__57775),clojure$test$check$rose_tree$permutations_$_iter__57770_$_iter__57772(cljs.core.chunk_rest(s__57773__$2)));
+return cljs.core.chunk_cons(cljs.core.chunk(b__63891),clojure$test$check$rose_tree$permutations_$_iter__63886_$_iter__63888(cljs.core.chunk_rest(s__63889__$2)));
 } else {
-return cljs.core.chunk_cons(cljs.core.chunk(b__57775),null);
+return cljs.core.chunk_cons(cljs.core.chunk(b__63891),null);
 }
 } else {
-var child = cljs.core.first(s__57773__$2);
-return cljs.core.cons(cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(roses,index,child),clojure$test$check$rose_tree$permutations_$_iter__57770_$_iter__57772(cljs.core.rest(s__57773__$2)));
+var child = cljs.core.first(s__63889__$2);
+return cljs.core.cons(cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(roses,index,child),clojure$test$check$rose_tree$permutations_$_iter__63886_$_iter__63888(cljs.core.rest(s__63889__$2)));
 }
 } else {
 return null;
 }
 break;
 }
-});})(s__57771__$1,vec__57776,rose,index,xs__6385__auto__,temp__5825__auto__))
+});})(s__63887__$1,vec__63892,rose,index,xs__6385__auto__,temp__5825__auto__))
 ,null,null));
-});})(s__57771__$1,vec__57776,rose,index,xs__6385__auto__,temp__5825__auto__))
+});})(s__63887__$1,vec__63892,rose,index,xs__6385__auto__,temp__5825__auto__))
 ;
-var fs__5500__auto__ = cljs.core.seq(iterys__5499__auto__(clojure.test.check.rose_tree.children(rose)));
-if(fs__5500__auto__){
-return cljs.core.concat.cljs$core$IFn$_invoke$arity$2(fs__5500__auto__,clojure$test$check$rose_tree$permutations_$_iter__57770(cljs.core.rest(s__57771__$1)));
+var fs__5646__auto__ = cljs.core.seq(iterys__5645__auto__(clojure.test.check.rose_tree.children(rose)));
+if(fs__5646__auto__){
+return cljs.core.concat.cljs$core$IFn$_invoke$arity$2(fs__5646__auto__,clojure$test$check$rose_tree$permutations_$_iter__63886(cljs.core.rest(s__63887__$1)));
 } else {
-var G__57799 = cljs.core.rest(s__57771__$1);
-s__57771__$1 = G__57799;
+var G__63909 = cljs.core.rest(s__63887__$1);
+s__63887__$1 = G__63909;
 continue;
 }
 } else {
@@ -217,14 +219,14 @@ break;
 }
 }),null,null));
 });
-return iter__5503__auto__(cljs.core.map.cljs$core$IFn$_invoke$arity$3(cljs.core.vector,roses,cljs.core.range.cljs$core$IFn$_invoke$arity$0()));
+return iter__5649__auto__(cljs.core.map.cljs$core$IFn$_invoke$arity$3(cljs.core.vector,roses,cljs.core.range.cljs$core$IFn$_invoke$arity$0()));
 });
 /**
  * Apply `f` to the sequence of Rose trees `roses`.
  */
 clojure.test.check.rose_tree.zip = (function clojure$test$check$rose_tree$zip(f,roses){
-return clojure.test.check.rose_tree.make_rose(cljs.core.apply.cljs$core$IFn$_invoke$arity$2(f,cljs.core.map.cljs$core$IFn$_invoke$arity$2(clojure.test.check.rose_tree.root,roses)),cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p1__57779_SHARP_){
-return (clojure.test.check.rose_tree.zip.cljs$core$IFn$_invoke$arity$2 ? clojure.test.check.rose_tree.zip.cljs$core$IFn$_invoke$arity$2(f,p1__57779_SHARP_) : clojure.test.check.rose_tree.zip.call(null,f,p1__57779_SHARP_));
+return clojure.test.check.rose_tree.make_rose(cljs.core.apply.cljs$core$IFn$_invoke$arity$2(f,cljs.core.map.cljs$core$IFn$_invoke$arity$2(clojure.test.check.rose_tree.root,roses)),cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p1__63897_SHARP_){
+return (clojure.test.check.rose_tree.zip.cljs$core$IFn$_invoke$arity$2 ? clojure.test.check.rose_tree.zip.cljs$core$IFn$_invoke$arity$2(f,p1__63897_SHARP_) : clojure.test.check.rose_tree.zip.call(null,f,p1__63897_SHARP_));
 }),clojure.test.check.rose_tree.permutations(roses)));
 });
 clojure.test.check.rose_tree.remove = (function clojure$test$check$rose_tree$remove(roses){
@@ -240,8 +242,8 @@ return cljs.core.take.cljs$core$IFn$_invoke$arity$2(Infinity,a_lazy_seq);
 });
 clojure.test.check.rose_tree.shrink = (function clojure$test$check$rose_tree$shrink(f,roses){
 if(cljs.core.seq(roses)){
-return clojure.test.check.rose_tree.make_rose(cljs.core.apply.cljs$core$IFn$_invoke$arity$2(f,cljs.core.map.cljs$core$IFn$_invoke$arity$2(clojure.test.check.rose_tree.root,roses)),cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p1__57780_SHARP_){
-return (clojure.test.check.rose_tree.shrink.cljs$core$IFn$_invoke$arity$2 ? clojure.test.check.rose_tree.shrink.cljs$core$IFn$_invoke$arity$2(f,p1__57780_SHARP_) : clojure.test.check.rose_tree.shrink.call(null,f,p1__57780_SHARP_));
+return clojure.test.check.rose_tree.make_rose(cljs.core.apply.cljs$core$IFn$_invoke$arity$2(f,cljs.core.map.cljs$core$IFn$_invoke$arity$2(clojure.test.check.rose_tree.root,roses)),cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p1__63898_SHARP_){
+return (clojure.test.check.rose_tree.shrink.cljs$core$IFn$_invoke$arity$2 ? clojure.test.check.rose_tree.shrink.cljs$core$IFn$_invoke$arity$2(f,p1__63898_SHARP_) : clojure.test.check.rose_tree.shrink.call(null,f,p1__63898_SHARP_));
 }),clojure.test.check.rose_tree.remove(clojure.test.check.rose_tree.unchunk(roses))));
 } else {
 return clojure.test.check.rose_tree.make_rose((f.cljs$core$IFn$_invoke$arity$0 ? f.cljs$core$IFn$_invoke$arity$0() : f.call(null)),cljs.core.PersistentVector.EMPTY);
@@ -255,13 +257,13 @@ clojure.test.check.rose_tree.bifurcate = (function clojure$test$check$rose_tree$
 if(((4) <= cljs.core.count(roses))){
 var left_count = cljs.core.quot(cljs.core.count(roses),(2));
 return (new cljs.core.LazySeq(null,(function (){
-return cljs.core.cons((function (){var G__57783 = f;
-var G__57784 = cljs.core.subvec.cljs$core$IFn$_invoke$arity$3(roses,(0),left_count);
-return (clojure.test.check.rose_tree.shrink_vector_STAR_.cljs$core$IFn$_invoke$arity$2 ? clojure.test.check.rose_tree.shrink_vector_STAR_.cljs$core$IFn$_invoke$arity$2(G__57783,G__57784) : clojure.test.check.rose_tree.shrink_vector_STAR_.call(null,G__57783,G__57784));
+return cljs.core.cons((function (){var G__63899 = f;
+var G__63900 = cljs.core.subvec.cljs$core$IFn$_invoke$arity$3(roses,(0),left_count);
+return (clojure.test.check.rose_tree.shrink_vector_STAR_.cljs$core$IFn$_invoke$arity$2 ? clojure.test.check.rose_tree.shrink_vector_STAR_.cljs$core$IFn$_invoke$arity$2(G__63899,G__63900) : clojure.test.check.rose_tree.shrink_vector_STAR_.call(null,G__63899,G__63900));
 })(),(new cljs.core.LazySeq(null,(function (){
-return (new cljs.core.List(null,(function (){var G__57785 = f;
-var G__57786 = cljs.core.subvec.cljs$core$IFn$_invoke$arity$2(roses,left_count);
-return (clojure.test.check.rose_tree.shrink_vector_STAR_.cljs$core$IFn$_invoke$arity$2 ? clojure.test.check.rose_tree.shrink_vector_STAR_.cljs$core$IFn$_invoke$arity$2(G__57785,G__57786) : clojure.test.check.rose_tree.shrink_vector_STAR_.call(null,G__57785,G__57786));
+return (new cljs.core.List(null,(function (){var G__63901 = f;
+var G__63902 = cljs.core.subvec.cljs$core$IFn$_invoke$arity$2(roses,left_count);
+return (clojure.test.check.rose_tree.shrink_vector_STAR_.cljs$core$IFn$_invoke$arity$2 ? clojure.test.check.rose_tree.shrink_vector_STAR_.cljs$core$IFn$_invoke$arity$2(G__63901,G__63902) : clojure.test.check.rose_tree.shrink_vector_STAR_.call(null,G__63901,G__63902));
 })(),null,(1),null));
 }),null,null)));
 }),null,null));

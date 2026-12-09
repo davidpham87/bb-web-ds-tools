@@ -1,3 +1,10 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./clojure.set.js";
+import "./reitit.coercion.js";
+import "./reitit.core.js";
+import "./reitit.impl.js";
+import "./goog.uri.uri.js";
 goog.provide('reitit.frontend');
 reitit.frontend.query_param = (function reitit$frontend$query_param(q,k){
 var vs = q.getValues(k);
@@ -12,8 +19,8 @@ return cljs.core.vec(vs);
  */
 reitit.frontend.query_params = (function reitit$frontend$query_params(uri){
 var q = uri.getQueryData();
-return cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,cljs.core.map.cljs$core$IFn$_invoke$arity$2(cljs.core.juxt.cljs$core$IFn$_invoke$arity$2(cljs.core.keyword,(function (p1__28546_SHARP_){
-return reitit.frontend.query_param(q,p1__28546_SHARP_);
+return cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,cljs.core.map.cljs$core$IFn$_invoke$arity$2(cljs.core.juxt.cljs$core$IFn$_invoke$arity$2(cljs.core.keyword,(function (p1__29661_SHARP_){
+return reitit.frontend.query_param(q,p1__29661_SHARP_);
 })),q.getKeys()));
 });
 /**
@@ -24,20 +31,22 @@ return reitit.frontend.query_param(q,p1__28546_SHARP_);
  */
 reitit.frontend.set_query_params = (function reitit$frontend$set_query_params(path,new_query_or_update_fn){
 var uri = goog.Uri.parse(path);
-var new_query = ((cljs.core.fn_QMARK_(new_query_or_update_fn))?(function (){var G__28548 = reitit.frontend.query_params(uri);
-return (new_query_or_update_fn.cljs$core$IFn$_invoke$arity$1 ? new_query_or_update_fn.cljs$core$IFn$_invoke$arity$1(G__28548) : new_query_or_update_fn.call(null,G__28548));
+var new_query = ((cljs.core.fn_QMARK_(new_query_or_update_fn))?(function (){var G__29668 = reitit.frontend.query_params(uri);
+return (new_query_or_update_fn.cljs$core$IFn$_invoke$arity$1 ? new_query_or_update_fn.cljs$core$IFn$_invoke$arity$1(G__29668) : new_query_or_update_fn.call(null,G__29668));
 })():new_query_or_update_fn);
 uri.setQueryData(goog.Uri.QueryData.createFromMap(cljs.core.clj__GT_js(new_query)));
 
 return uri.toString();
 });
 /**
- * Create routing path from given match and optional query-string map and
+ * Create routing path from given match and optional query-parameters map and
  *   optional fragment string.
+ * 
+ *   Query-parameters are encoded using the input schema and coercion implementation.
  */
 reitit.frontend.match__GT_path = (function reitit$frontend$match__GT_path(var_args){
-var G__28551 = arguments.length;
-switch (G__28551) {
+var G__29670 = arguments.length;
+switch (G__29670) {
 case 1:
 return reitit.frontend.match__GT_path.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -51,7 +60,7 @@ return reitit.frontend.match__GT_path.cljs$core$IFn$_invoke$arity$3((arguments[(
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -65,20 +74,20 @@ return reitit.frontend.match__GT_path.cljs$core$IFn$_invoke$arity$3(match,query_
 }));
 
 (reitit.frontend.match__GT_path.cljs$core$IFn$_invoke$arity$3 = (function (match,query_params,fragment){
-var temp__5825__auto__ = reitit.core.match__GT_path.cljs$core$IFn$_invoke$arity$2(match,query_params);
+var temp__5825__auto__ = reitit.coercion.match__GT_path.cljs$core$IFn$_invoke$arity$2(match,query_params);
 if(cljs.core.truth_(temp__5825__auto__)){
 var path = temp__5825__auto__;
-var G__28552 = path;
-if(cljs.core.truth_((function (){var and__5023__auto__ = fragment;
-if(cljs.core.truth_(and__5023__auto__)){
+var G__29671 = path;
+if(cljs.core.truth_((function (){var and__5160__auto__ = fragment;
+if(cljs.core.truth_(and__5160__auto__)){
 return cljs.core.seq(fragment);
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 })())){
-return [cljs.core.str.cljs$core$IFn$_invoke$arity$1(G__28552),"#",reitit.impl.form_encode(fragment)].join('');
+return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(G__29671)+"#"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(reitit.impl.form_encode(fragment)));
 } else {
-return G__28552;
+return G__29671;
 }
 } else {
 return null;
@@ -94,8 +103,8 @@ return null;
  *   :on-coercion-error - a sideeffecting fn of `match exception -> nil`
  */
 reitit.frontend.match_by_path = (function reitit$frontend$match_by_path(var_args){
-var G__28555 = arguments.length;
-switch (G__28555) {
+var G__29675 = arguments.length;
+switch (G__29675) {
 case 2:
 return reitit.frontend.match_by_path.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -105,7 +114,7 @@ return reitit.frontend.match_by_path.cljs$core$IFn$_invoke$arity$3((arguments[(0
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -114,20 +123,20 @@ throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(
 return reitit.frontend.match_by_path.cljs$core$IFn$_invoke$arity$3(router,path,null);
 }));
 
-(reitit.frontend.match_by_path.cljs$core$IFn$_invoke$arity$3 = (function (router,path,p__28556){
-var map__28557 = p__28556;
-var map__28557__$1 = cljs.core.__destructure_map(map__28557);
-var on_coercion_error = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__28557__$1,new cljs.core.Keyword(null,"on-coercion-error","on-coercion-error",-970787));
+(reitit.frontend.match_by_path.cljs$core$IFn$_invoke$arity$3 = (function (router,path,p__29678){
+var map__29679 = p__29678;
+var map__29679__$1 = cljs.core.__destructure_map(map__29679);
+var on_coercion_error = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29679__$1,new cljs.core.Keyword(null,"on-coercion-error","on-coercion-error",-970787));
 var uri = goog.Uri.parse(path);
 var coerce_BANG_ = (cljs.core.truth_(on_coercion_error)?(function (match){
 try{return reitit.coercion.coerce_BANG_(match);
-}catch (e28558){if((e28558 instanceof Error)){
-var e = e28558;
+}catch (e29680){if((e29680 instanceof Error)){
+var e = e29680;
 (on_coercion_error.cljs$core$IFn$_invoke$arity$2 ? on_coercion_error.cljs$core$IFn$_invoke$arity$2(match,e) : on_coercion_error.call(null,match,e));
 
 throw e;
 } else {
-throw e28558;
+throw e29680;
 
 }
 }}):reitit.coercion.coerce_BANG_);
@@ -137,9 +146,9 @@ var match = temp__5823__auto__;
 var q = reitit.frontend.query_params(uri);
 var fragment = (cljs.core.truth_(uri.hasFragment())?uri.getFragment():null);
 var match__$1 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$variadic(match,new cljs.core.Keyword(null,"query-params","query-params",900640534),q,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"fragment","fragment",826775688),fragment], 0));
-var parameters = (function (){var or__5025__auto__ = (coerce_BANG_.cljs$core$IFn$_invoke$arity$1 ? coerce_BANG_.cljs$core$IFn$_invoke$arity$1(match__$1) : coerce_BANG_.call(null,match__$1));
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var parameters = (function (){var or__5162__auto__ = (coerce_BANG_.cljs$core$IFn$_invoke$arity$1 ? coerce_BANG_.cljs$core$IFn$_invoke$arity$1(match__$1) : coerce_BANG_.call(null,match__$1));
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"path","path",-188191168),new cljs.core.Keyword(null,"path-params","path-params",-48130597).cljs$core$IFn$_invoke$arity$1(match__$1),new cljs.core.Keyword(null,"query","query",-1288509510),q,new cljs.core.Keyword(null,"fragment","fragment",826775688),fragment], null);
 }
@@ -158,8 +167,8 @@ return null;
  *   or `nil` (no match).
  */
 reitit.frontend.match_by_name = (function reitit$frontend$match_by_name(var_args){
-var G__28561 = arguments.length;
-switch (G__28561) {
+var G__29685 = arguments.length;
+switch (G__29685) {
 case 2:
 return reitit.frontend.match_by_name.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -169,7 +178,7 @@ return reitit.frontend.match_by_name.cljs$core$IFn$_invoke$arity$3((arguments[(0
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -189,8 +198,8 @@ return reitit.core.match_by_name(router,name,path_params);
  *   Enables request coercion. See [[reitit.core/router]] for details on options.
  */
 reitit.frontend.router = (function reitit$frontend$router(var_args){
-var G__28563 = arguments.length;
-switch (G__28563) {
+var G__29687 = arguments.length;
+switch (G__29687) {
 case 1:
 return reitit.frontend.router.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -200,7 +209,7 @@ return reitit.frontend.router.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(ar
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -219,8 +228,8 @@ return reitit.core.router.cljs$core$IFn$_invoke$arity$2(raw_routes,cljs.core.mer
  * Logs problems using console.warn
  */
 reitit.frontend.match_by_name_BANG_ = (function reitit$frontend$match_by_name_BANG_(var_args){
-var G__28567 = arguments.length;
-switch (G__28567) {
+var G__29692 = arguments.length;
+switch (G__29692) {
 case 2:
 return reitit.frontend.match_by_name_BANG_.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -230,7 +239,7 @@ return reitit.frontend.match_by_name_BANG_.cljs$core$IFn$_invoke$arity$3((argume
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -244,8 +253,8 @@ var temp__5823__auto__ = reitit.frontend.match_by_name.cljs$core$IFn$_invoke$ari
 if(cljs.core.truth_(temp__5823__auto__)){
 var match = temp__5823__auto__;
 if(reitit.core.partial_match_QMARK_(match)){
-if(cljs.core.every_QMARK_((function (p1__28565_SHARP_){
-return cljs.core.contains_QMARK_(path_params,p1__28565_SHARP_);
+if(cljs.core.every_QMARK_((function (p1__29688_SHARP_){
+return cljs.core.contains_QMARK_(path_params,p1__29688_SHARP_);
 }),new cljs.core.Keyword(null,"required","required",1807647006).cljs$core$IFn$_invoke$arity$1(match))){
 return match;
 } else {

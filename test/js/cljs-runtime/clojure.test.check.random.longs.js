@@ -1,3 +1,7 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./clojure.test.check.random.longs.bit_count_impl.js";
+import "./goog.math.long.js";
 goog.provide('clojure.test.check.random.longs');
 goog.scope(function(){
   clojure.test.check.random.longs.goog$module$goog$math$Long = goog.module.get('goog.math.Long');

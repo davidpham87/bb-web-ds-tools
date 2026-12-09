@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+
 goog.provide("goog.html.trustedtypes");
 goog.html.trustedtypes.POLICY_NAME = goog.define("goog.html.trustedtypes.POLICY_NAME", goog.TRUSTED_TYPES_POLICY_NAME ? goog.TRUSTED_TYPES_POLICY_NAME + "#html" : "");
 goog.html.trustedtypes.cachedPolicy_;

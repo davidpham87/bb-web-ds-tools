@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+
 goog.provide("goog.events.ListenableKey");
 goog.requireType("goog.events.Listenable");
 goog.events.ListenableKey = function() {

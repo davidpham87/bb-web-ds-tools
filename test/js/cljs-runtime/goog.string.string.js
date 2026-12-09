@@ -1,3 +1,8 @@
+import "./cljs_env.js";
+import "./goog.dom.safe.js";
+import "./goog.html.uncheckedconversions.js";
+import "./goog.string.const.js";
+import "./goog.string.internal.js";
 goog.provide("goog.string");
 goog.provide("goog.string.Unicode");
 goog.require("goog.dom.safe");

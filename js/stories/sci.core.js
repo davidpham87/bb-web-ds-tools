@@ -6,16 +6,15 @@ require("./clojure.string.js");
 require("./cljs.tools.reader.reader_types.js");
 require("./edamame.core.js");
 require("./edamame.impl.parser.js");
+require("./sci.ctx_store.js");
 require("./sci.impl.callstack.js");
 require("./sci.impl.interpreter.js");
 require("./sci.impl.io.js");
-require("./sci.impl.load.js");
 require("./sci.impl.macros.js");
 require("./sci.impl.namespaces.js");
 require("./sci.impl.opts.js");
 require("./sci.impl.parser.js");
 require("./sci.impl.types.js");
-require("./sci.impl.unrestrict.js");
 require("./sci.impl.utils.js");
 require("./sci.impl.vars.js");
 require("./sci.lang.js");
@@ -35,29 +34,42 @@ var module$shadow_js_shim_module$react_dom=$CLJS.module$shadow_js_shim_module$re
 var meta_merge=$CLJS.meta_merge || ($CLJS.meta_merge = {});
 var goog=$CLJS.goog || ($CLJS.goog = {});
 var reagent=$CLJS.reagent || ($CLJS.reagent = {});
-var module$shadow_js_shim_module$$js_joda$core=$CLJS.module$shadow_js_shim_module$$js_joda$core || ($CLJS.module$shadow_js_shim_module$$js_joda$core = {});
 var camel_snake_kebab=$CLJS.camel_snake_kebab || ($CLJS.camel_snake_kebab = {});
 var module$shadow_js_shim_module$js_yaml=$CLJS.module$shadow_js_shim_module$js_yaml || ($CLJS.module$shadow_js_shim_module$js_yaml = {});
+var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution = {});
+var module$shadow_js_shim_module$lz_string=$CLJS.module$shadow_js_shim_module$lz_string || ($CLJS.module$shadow_js_shim_module$lz_string = {});
 var portal=$CLJS.portal || ($CLJS.portal = {});
 var edamame=$CLJS.edamame || ($CLJS.edamame = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution = {});
 var datascript=$CLJS.datascript || ($CLJS.datascript = {});
+var module$shadow_js_shim_module$$bokuweb$zstd_wasm=$CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm || ($CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm = {});
 var malli=$CLJS.malli || ($CLJS.malli = {});
+var module$shadow_js_shim_module$$duckdb$duckdb_wasm=$CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm || ($CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm = {});
 var me=$CLJS.me || ($CLJS.me = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api = {});
+var extend_clj=$CLJS.extend_clj || ($CLJS.extend_clj = {});
 var com=$CLJS.com || ($CLJS.com = {});
 
 $CLJS.SHADOW_ENV.setLoaded("sci.core.js");
 
 goog.provide('sci.core');
 /**
+ * @define {boolean}
+ * @type {boolean}
+ */
+sci.core.disable_jit = goog.define("sci.core.disable_jit",false);
+if(sci.core.disable_jit){
+cljs.core.vreset_BANG_(sci.impl.types.jit_enabled,false);
+} else {
+}
+/**
  * Returns a new sci var.
  */
 sci.core.new_var = (function sci$core$new_var(var_args){
-var G__46897 = arguments.length;
-switch (G__46897) {
+var G__48811 = arguments.length;
+switch (G__48811) {
 case 1:
 return sci.core.new_var.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -71,16 +83,16 @@ return sci.core.new_var.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(argument
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
 
 (sci.core.new_var.cljs$core$IFn$_invoke$arity$1 = (function (name){
-var G__46898 = sci.core.new_var.cljs$core$IFn$_invoke$arity$3(name,null,null);
-sci.impl.vars.unbind(G__46898);
+var G__48812 = sci.core.new_var.cljs$core$IFn$_invoke$arity$3(name,null,null);
+sci.impl.vars.unbind(G__48812);
 
-return G__46898;
+return G__48812;
 }));
 
 (sci.core.new_var.cljs$core$IFn$_invoke$arity$2 = (function (name,init_val){
@@ -88,7 +100,8 @@ return sci.core.new_var.cljs$core$IFn$_invoke$arity$3(name,init_val,cljs.core.me
 }));
 
 (sci.core.new_var.cljs$core$IFn$_invoke$arity$3 = (function (name,init_val,meta){
-return (new sci.lang.Var(init_val,name,cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(meta,new cljs.core.Keyword(null,"name","name",1843675177),(sci.impl.utils.unqualify_symbol.cljs$core$IFn$_invoke$arity$1 ? sci.impl.utils.unqualify_symbol.cljs$core$IFn$_invoke$arity$1(name) : sci.impl.utils.unqualify_symbol.call(null,name))),false,false,null));
+var meta__$1 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(meta,new cljs.core.Keyword(null,"name","name",1843675177),(sci.impl.utils.unqualify_symbol.cljs$core$IFn$_invoke$arity$1 ? sci.impl.utils.unqualify_symbol.cljs$core$IFn$_invoke$arity$1(name) : sci.impl.utils.unqualify_symbol.call(null,name)));
+return sci.lang.__GT_Var(init_val,name,meta__$1,false,false,null,new cljs.core.Keyword(null,"ns","ns",441598760).cljs$core$IFn$_invoke$arity$1(meta__$1));
 }));
 
 (sci.core.new_var.cljs$lang$maxFixedArity = 3);
@@ -97,8 +110,8 @@ return (new sci.lang.Var(init_val,name,cljs.core.assoc.cljs$core$IFn$_invoke$ari
  * Same as new-var but adds :dynamic true to meta.
  */
 sci.core.new_dynamic_var = (function sci$core$new_dynamic_var(var_args){
-var G__46902 = arguments.length;
-switch (G__46902) {
+var G__48814 = arguments.length;
+switch (G__48814) {
 case 1:
 return sci.core.new_dynamic_var.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -112,16 +125,16 @@ return sci.core.new_dynamic_var.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
 
 (sci.core.new_dynamic_var.cljs$core$IFn$_invoke$arity$1 = (function (name){
-var G__46905 = sci.core.new_dynamic_var.cljs$core$IFn$_invoke$arity$3(name,null,null);
-sci.impl.vars.unbind(G__46905);
+var G__48815 = sci.core.new_dynamic_var.cljs$core$IFn$_invoke$arity$3(name,null,null);
+sci.impl.vars.unbind(G__48815);
 
-return G__46905;
+return G__48815;
 }));
 
 (sci.core.new_dynamic_var.cljs$core$IFn$_invoke$arity$2 = (function (name,init_val){
@@ -129,7 +142,8 @@ return sci.core.new_dynamic_var.cljs$core$IFn$_invoke$arity$3(name,init_val,cljs
 }));
 
 (sci.core.new_dynamic_var.cljs$core$IFn$_invoke$arity$3 = (function (name,init_val,meta){
-return (new sci.lang.Var(init_val,name,cljs.core.assoc.cljs$core$IFn$_invoke$arity$variadic(meta,new cljs.core.Keyword(null,"dynamic","dynamic",704819571),true,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"name","name",1843675177),(sci.impl.utils.unqualify_symbol.cljs$core$IFn$_invoke$arity$1 ? sci.impl.utils.unqualify_symbol.cljs$core$IFn$_invoke$arity$1(name) : sci.impl.utils.unqualify_symbol.call(null,name))], 0)),false,false,null));
+var meta__$1 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$variadic(meta,new cljs.core.Keyword(null,"dynamic","dynamic",704819571),true,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"name","name",1843675177),(sci.impl.utils.unqualify_symbol.cljs$core$IFn$_invoke$arity$1 ? sci.impl.utils.unqualify_symbol.cljs$core$IFn$_invoke$arity$1(name) : sci.impl.utils.unqualify_symbol.call(null,name))], 0));
+return sci.lang.__GT_Var(init_val,name,meta__$1,false,false,null,new cljs.core.Keyword(null,"ns","ns",441598760).cljs$core$IFn$_invoke$arity$1(meta__$1));
 }));
 
 (sci.core.new_dynamic_var.cljs$lang$maxFixedArity = 3);
@@ -145,8 +159,8 @@ return sci.impl.types.setVal(dynamic_var,v);
  *   as :sci/macro true to meta of the fn itself.
  */
 sci.core.new_macro_var = (function sci$core$new_macro_var(var_args){
-var G__46910 = arguments.length;
-switch (G__46910) {
+var G__48818 = arguments.length;
+switch (G__48818) {
 case 2:
 return sci.core.new_macro_var.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -156,7 +170,7 @@ return sci.core.new_macro_var.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(ar
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -166,7 +180,8 @@ return sci.core.new_macro_var.cljs$core$IFn$_invoke$arity$3(name,init_val,cljs.c
 }));
 
 (sci.core.new_macro_var.cljs$core$IFn$_invoke$arity$3 = (function (name,init_val,meta){
-return (new sci.lang.Var(cljs.core.vary_meta.cljs$core$IFn$_invoke$arity$4(init_val,cljs.core.assoc,new cljs.core.Keyword("sci","macro","sci/macro",-868536151),true),name,cljs.core.assoc.cljs$core$IFn$_invoke$arity$variadic(meta,new cljs.core.Keyword(null,"macro","macro",-867863404),true,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"name","name",1843675177),(sci.impl.utils.unqualify_symbol.cljs$core$IFn$_invoke$arity$1 ? sci.impl.utils.unqualify_symbol.cljs$core$IFn$_invoke$arity$1(name) : sci.impl.utils.unqualify_symbol.call(null,name))], 0)),false,false,null));
+var meta__$1 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$variadic(meta,new cljs.core.Keyword(null,"macro","macro",-867863404),true,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"name","name",1843675177),(sci.impl.utils.unqualify_symbol.cljs$core$IFn$_invoke$arity$1 ? sci.impl.utils.unqualify_symbol.cljs$core$IFn$_invoke$arity$1(name) : sci.impl.utils.unqualify_symbol.call(null,name))], 0));
+return sci.lang.__GT_Var(cljs.core.vary_meta.cljs$core$IFn$_invoke$arity$4(init_val,cljs.core.assoc,new cljs.core.Keyword("sci","macro","sci/macro",-868536151),true),name,meta__$1,false,false,null,new cljs.core.Keyword(null,"ns","ns",441598760).cljs$core$IFn$_invoke$arity$1(meta__$1));
 }));
 
 (sci.core.new_macro_var.cljs$lang$maxFixedArity = 3);
@@ -181,14 +196,24 @@ var doc = new cljs.core.Keyword(null,"doc","doc",1913296891).cljs$core$IFn$_invo
 var arglists = new cljs.core.Keyword(null,"arglists","arglists",1661989754).cljs$core$IFn$_invoke$arity$1(m);
 var dynamic = new cljs.core.Keyword(null,"dynamic","dynamic",704819571).cljs$core$IFn$_invoke$arity$1(m);
 var macro = new cljs.core.Keyword(null,"macro","macro",-867863404).cljs$core$IFn$_invoke$arity$1(m);
-var new_m = (function (){var G__46920 = new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"ns","ns",441598760),sci_ns,new cljs.core.Keyword(null,"name","name",1843675177),nm], null);
-var G__46920__$1 = (cljs.core.truth_(macro)?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__46920,new cljs.core.Keyword(null,"macro","macro",-867863404),true):G__46920);
-var G__46920__$2 = (cljs.core.truth_(doc)?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__46920__$1,new cljs.core.Keyword(null,"doc","doc",1913296891),doc):G__46920__$1);
-var G__46920__$3 = (cljs.core.truth_(arglists)?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__46920__$2,new cljs.core.Keyword(null,"arglists","arglists",1661989754),arglists):G__46920__$2);
-if(cljs.core.truth_(dynamic)){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__46920__$3,new cljs.core.Keyword(null,"dynamic","dynamic",704819571),dynamic);
+var private$ = new cljs.core.Keyword(null,"private","private",-558947994).cljs$core$IFn$_invoke$arity$1(m);
+var tag = new cljs.core.Keyword(null,"tag","tag",-1290361223).cljs$core$IFn$_invoke$arity$1(m);
+var file = new cljs.core.Keyword(null,"file","file",-1269645878).cljs$core$IFn$_invoke$arity$1(m);
+var line = new cljs.core.Keyword(null,"line","line",212345235).cljs$core$IFn$_invoke$arity$1(m);
+var column = new cljs.core.Keyword(null,"column","column",2078222095).cljs$core$IFn$_invoke$arity$1(m);
+var new_m = (function (){var G__48819 = new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"ns","ns",441598760),sci_ns,new cljs.core.Keyword(null,"name","name",1843675177),nm], null);
+var G__48819__$1 = (cljs.core.truth_(macro)?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__48819,new cljs.core.Keyword(null,"macro","macro",-867863404),true):G__48819);
+var G__48819__$2 = (cljs.core.truth_(doc)?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__48819__$1,new cljs.core.Keyword(null,"doc","doc",1913296891),doc):G__48819__$1);
+var G__48819__$3 = (cljs.core.truth_(arglists)?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__48819__$2,new cljs.core.Keyword(null,"arglists","arglists",1661989754),arglists):G__48819__$2);
+var G__48819__$4 = (cljs.core.truth_(dynamic)?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__48819__$3,new cljs.core.Keyword(null,"dynamic","dynamic",704819571),dynamic):G__48819__$3);
+var G__48819__$5 = (cljs.core.truth_(private$)?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__48819__$4,new cljs.core.Keyword(null,"private","private",-558947994),private$):G__48819__$4);
+var G__48819__$6 = (cljs.core.truth_(tag)?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__48819__$5,new cljs.core.Keyword(null,"tag","tag",-1290361223),tag):G__48819__$5);
+var G__48819__$7 = (cljs.core.truth_(file)?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__48819__$6,new cljs.core.Keyword(null,"file","file",-1269645878),file):G__48819__$6);
+var G__48819__$8 = (cljs.core.truth_(line)?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__48819__$7,new cljs.core.Keyword(null,"line","line",212345235),line):G__48819__$7);
+if(cljs.core.truth_(column)){
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__48819__$8,new cljs.core.Keyword(null,"column","column",2078222095),column);
 } else {
-return G__46920__$3;
+return G__48819__$8;
 }
 })();
 return sci.core.new_var.cljs$core$IFn$_invoke$arity$3(nm,cljs.core.deref(clojure_var),new_m);
@@ -266,60 +291,60 @@ sci.core._STAR_e = sci.impl.namespaces._STAR_e;
  *   current value plus any args.
  */
 sci.core.alter_var_root = (function sci$core$alter_var_root(var_args){
-var G__46938 = arguments.length;
-switch (G__46938) {
+var G__48839 = arguments.length;
+switch (G__48839) {
 case 2:
 return sci.core.alter_var_root.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
 break;
 default:
-var args_arr__5774__auto__ = [];
-var len__5749__auto___47132 = arguments.length;
-var i__5750__auto___47133 = (0);
+var args_arr__5922__auto__ = [];
+var len__5897__auto___48914 = arguments.length;
+var i__5898__auto___48915 = (0);
 while(true){
-if((i__5750__auto___47133 < len__5749__auto___47132)){
-args_arr__5774__auto__.push((arguments[i__5750__auto___47133]));
+if((i__5898__auto___48915 < len__5897__auto___48914)){
+args_arr__5922__auto__.push((arguments[i__5898__auto___48915]));
 
-var G__47134 = (i__5750__auto___47133 + (1));
-i__5750__auto___47133 = G__47134;
+var G__48916 = (i__5898__auto___48915 + (1));
+i__5898__auto___48915 = G__48916;
 continue;
 } else {
 }
 break;
 }
 
-var argseq__5775__auto__ = ((((2) < args_arr__5774__auto__.length))?(new cljs.core.IndexedSeq(args_arr__5774__auto__.slice((2)),(0),null)):null);
-return sci.core.alter_var_root.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),(arguments[(1)]),argseq__5775__auto__);
+var argseq__5923__auto__ = ((((2) < args_arr__5922__auto__.length))?(new cljs.core.IndexedSeq(args_arr__5922__auto__.slice((2)),(0),null)):null);
+return sci.core.alter_var_root.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),(arguments[(1)]),argseq__5923__auto__);
 
 }
 });
 
 (sci.core.alter_var_root.cljs$core$IFn$_invoke$arity$2 = (function (v,f){
-var _STAR_unrestricted_STAR__orig_val__46948 = sci.impl.unrestrict._STAR_unrestricted_STAR_;
-var _STAR_unrestricted_STAR__temp_val__46949 = true;
-(sci.impl.unrestrict._STAR_unrestricted_STAR_ = _STAR_unrestricted_STAR__temp_val__46949);
+var _STAR_ctx_STAR__orig_val__48840 = sci.ctx_store._STAR_ctx_STAR_;
+var _STAR_ctx_STAR__temp_val__48841 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(sci.ctx_store._STAR_ctx_STAR_,new cljs.core.Keyword(null,"unrestricted","unrestricted",556818995),true);
+(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__temp_val__48841);
 
 try{return sci.impl.vars.alter_var_root.cljs$core$IFn$_invoke$arity$2(v,f);
-}finally {(sci.impl.unrestrict._STAR_unrestricted_STAR_ = _STAR_unrestricted_STAR__orig_val__46948);
+}finally {(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__orig_val__48840);
 }}));
 
 (sci.core.alter_var_root.cljs$core$IFn$_invoke$arity$variadic = (function (v,f,args){
-var _STAR_unrestricted_STAR__orig_val__46950 = sci.impl.unrestrict._STAR_unrestricted_STAR_;
-var _STAR_unrestricted_STAR__temp_val__46951 = true;
-(sci.impl.unrestrict._STAR_unrestricted_STAR_ = _STAR_unrestricted_STAR__temp_val__46951);
+var _STAR_ctx_STAR__orig_val__48845 = sci.ctx_store._STAR_ctx_STAR_;
+var _STAR_ctx_STAR__temp_val__48846 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(sci.ctx_store._STAR_ctx_STAR_,new cljs.core.Keyword(null,"unrestricted","unrestricted",556818995),true);
+(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__temp_val__48846);
 
 try{return cljs.core.apply.cljs$core$IFn$_invoke$arity$4(sci.impl.vars.alter_var_root,v,f,args);
-}finally {(sci.impl.unrestrict._STAR_unrestricted_STAR_ = _STAR_unrestricted_STAR__orig_val__46950);
+}finally {(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__orig_val__48845);
 }}));
 
 /** @this {Function} */
-(sci.core.alter_var_root.cljs$lang$applyTo = (function (seq46935){
-var G__46936 = cljs.core.first(seq46935);
-var seq46935__$1 = cljs.core.next(seq46935);
-var G__46937 = cljs.core.first(seq46935__$1);
-var seq46935__$2 = cljs.core.next(seq46935__$1);
-var self__5734__auto__ = this;
-return self__5734__auto__.cljs$core$IFn$_invoke$arity$variadic(G__46936,G__46937,seq46935__$2);
+(sci.core.alter_var_root.cljs$lang$applyTo = (function (seq48836){
+var G__48837 = cljs.core.first(seq48836);
+var seq48836__$1 = cljs.core.next(seq48836);
+var G__48838 = cljs.core.first(seq48836__$1);
+var seq48836__$2 = cljs.core.next(seq48836__$1);
+var self__5882__auto__ = this;
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__48837,G__48838,seq48836__$2);
 }));
 
 (sci.core.alter_var_root.cljs$lang$maxFixedArity = (2));
@@ -332,8 +357,8 @@ return self__5734__auto__.cljs$core$IFn$_invoke$arity$variadic(G__46936,G__46937
  *   sci var.
  */
 sci.core.intern = (function sci$core$intern(var_args){
-var G__46958 = arguments.length;
-switch (G__46958) {
+var G__48851 = arguments.length;
+switch (G__48851) {
 case 3:
 return sci.core.intern.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(arguments[(1)]),(arguments[(2)]));
 
@@ -343,18 +368,28 @@ return sci.core.intern.cljs$core$IFn$_invoke$arity$4((arguments[(0)]),(arguments
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
 
 (sci.core.intern.cljs$core$IFn$_invoke$arity$3 = (function (ctx,sci_ns,name){
-return sci.impl.namespaces.sci_intern.cljs$core$IFn$_invoke$arity$3(ctx,sci_ns,name);
-}));
+var _STAR_ctx_STAR__orig_val__48852 = sci.ctx_store._STAR_ctx_STAR_;
+var _STAR_ctx_STAR__temp_val__48853 = ctx;
+(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__temp_val__48853);
+
+try{return sci.impl.namespaces.sci_intern.cljs$core$IFn$_invoke$arity$2(sci_ns,name);
+}finally {(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__orig_val__48852);
+}}));
 
 (sci.core.intern.cljs$core$IFn$_invoke$arity$4 = (function (ctx,sci_ns,name,val){
-return sci.impl.namespaces.sci_intern.cljs$core$IFn$_invoke$arity$4(ctx,sci_ns,name,val);
-}));
+var _STAR_ctx_STAR__orig_val__48854 = sci.ctx_store._STAR_ctx_STAR_;
+var _STAR_ctx_STAR__temp_val__48855 = ctx;
+(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__temp_val__48855);
+
+try{return sci.impl.namespaces.sci_intern.cljs$core$IFn$_invoke$arity$3(sci_ns,name,val);
+}finally {(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__orig_val__48854);
+}}));
 
 (sci.core.intern.cljs$lang$maxFixedArity = 4);
 
@@ -367,10 +402,8 @@ return sci.impl.namespaces.sci_intern.cljs$core$IFn$_invoke$arity$4(ctx,sci_ns,n
  *   is a map with symbols to values, e.g.: `{'foo.bar {'x 1}}`. These
  *   namespaces can be used with `require`.
  * 
- *   - `:bindings`: `:bindings x` is the same as `:namespaces {'user x}`.
- * 
  *   - `:allow`: a seqable of allowed symbols. All symbols, even those
- *   brought in via `:bindings` or `:namespaces` have to be explicitly
+ *   brought in via `:namespaces` have to be explicitly
  *   enumerated.
  * 
  *   - `:deny`: a seqable of disallowed symbols, e.g.: `[loop quote
@@ -379,10 +412,19 @@ return sci.impl.namespaces.sci_intern.cljs$core$IFn$_invoke$arity$4(ctx,sci_ns,n
  *   - `:features`: when provided a non-empty set of keywords, sci will process reader conditionals using these features (e.g. #{:bb}).
  * 
  *   - `:ns-aliases`: a map of aliases to namespaces that are globally valid, e.g. `{'clojure.test 'cljs.test}`
+ * 
+ *   - `:interrupt-fn`: a zero-arg fn called on every interpreted `fn` entry / `loop` entry
+ * 
+ *   - `:unrestricted`: when `true`, evaluated code may mutate built-in vars
+ *   and CLJS instance interop skips `:classes` checks. Off by default.
+ *   Applies only to this context: a context created during an unrestricted
+ *   evaluation is sandboxed unless it also gets this option.
+ * 
+ *   - `:bindings`: DEPRECATED - `:bindings x` is the same as `:namespaces {'user x}`.
  */
 sci.core.eval_string = (function sci$core$eval_string(var_args){
-var G__46965 = arguments.length;
-switch (G__46965) {
+var G__48857 = arguments.length;
+switch (G__48857) {
 case 1:
 return sci.core.eval_string.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -392,7 +434,7 @@ return sci.core.eval_string.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(argu
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -451,8 +493,8 @@ return sci.impl.interpreter.eval_string_STAR_.cljs$core$IFn$_invoke$arity$2(ctx,
  *   * `:ns` - the namespace object
  */
 sci.core.eval_string_PLUS_ = (function sci$core$eval_string_PLUS_(var_args){
-var G__46987 = arguments.length;
-switch (G__46987) {
+var G__48859 = arguments.length;
+switch (G__48859) {
 case 2:
 return sci.core.eval_string_PLUS_.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -462,7 +504,7 @@ return sci.core.eval_string_PLUS_.cljs$core$IFn$_invoke$arity$3((arguments[(0)])
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -481,8 +523,8 @@ return sci.impl.interpreter.eval_string_STAR_.cljs$core$IFn$_invoke$arity$3(ctx,
  * Creates namespace object. Can be used in var metadata.
  */
 sci.core.create_ns = (function sci$core$create_ns(var_args){
-var G__46997 = arguments.length;
-switch (G__46997) {
+var G__48861 = arguments.length;
+switch (G__48861) {
 case 1:
 return sci.core.create_ns.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -492,7 +534,7 @@ return sci.core.create_ns.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(argume
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -534,8 +576,8 @@ return sci.impl.parser.get_column_number(reader);
  * Parses next form from reader
  */
 sci.core.parse_next = (function sci$core$parse_next(var_args){
-var G__47021 = arguments.length;
-switch (G__47021) {
+var G__48865 = arguments.length;
+switch (G__48865) {
 case 2:
 return sci.core.parse_next.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -545,7 +587,7 @@ return sci.core.parse_next.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(argum
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -557,9 +599,9 @@ return sci.core.parse_next.cljs$core$IFn$_invoke$arity$3(ctx,reader,cljs.core.Pe
 (sci.core.parse_next.cljs$core$IFn$_invoke$arity$3 = (function (ctx,reader,opts){
 var v = sci.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$3(ctx,reader,opts);
 if(cljs.core.keyword_identical_QMARK_(new cljs.core.Keyword("sci.impl.parser.edamame","eof","sci.impl.parser.edamame/eof",-917261517),v)){
-var or__5025__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(opts,new cljs.core.Keyword(null,"eof","eof",-489063237));
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var or__5162__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(opts,new cljs.core.Keyword(null,"eof","eof",-489063237));
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return new cljs.core.Keyword("sci.core","eof","sci.core/eof",-808584945);
 }
@@ -574,8 +616,8 @@ return v;
  * Parses next form from reader
  */
 sci.core.parse_next_PLUS_string = (function sci$core$parse_next_PLUS_string(var_args){
-var G__47036 = arguments.length;
-switch (G__47036) {
+var G__48867 = arguments.length;
+switch (G__48867) {
 case 2:
 return sci.core.parse_next_PLUS_string.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -585,7 +627,7 @@ return sci.core.parse_next_PLUS_string.cljs$core$IFn$_invoke$arity$3((arguments[
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -597,7 +639,7 @@ return sci.core.parse_next_PLUS_string.cljs$core$IFn$_invoke$arity$3(ctx,reader,
 (sci.core.parse_next_PLUS_string.cljs$core$IFn$_invoke$arity$3 = (function (ctx,reader,opts){
 if(cljs.tools.reader.reader_types.source_logging_reader_QMARK_(reader)){
 var v = sci.core.parse_next.cljs$core$IFn$_invoke$arity$3(ctx,reader,opts);
-var s = clojure.string.trim(cljs.core.str.cljs$core$IFn$_invoke$arity$1(edamame.impl.parser.buf(reader)));
+var s = clojure.string.trim((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(edamame.impl.parser.buf(reader))));
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [v,s], null);
 } else {
 throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2("parse-next+string must be called with source-reader",cljs.core.PersistentArrayMap.EMPTY);
@@ -613,9 +655,9 @@ throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2("parse-next+string must be
  *   `sci/with-bindings.`
  */
 sci.core.eval_form = (function sci$core$eval_form(ctx,form){
-var ctx__$1 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(ctx,new cljs.core.Keyword(null,"id","id",-1388402092),(function (){var or__5025__auto__ = new cljs.core.Keyword(null,"id","id",-1388402092).cljs$core$IFn$_invoke$arity$1(ctx);
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var ctx__$1 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(ctx,new cljs.core.Keyword(null,"id","id",-1388402092),(function (){var or__5162__auto__ = new cljs.core.Keyword(null,"id","id",-1388402092).cljs$core$IFn$_invoke$arity$1(ctx);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return cljs.core.gensym.cljs$core$IFn$_invoke$arity$0();
 }
@@ -626,13 +668,12 @@ return sci.impl.interpreter.eval_form(ctx__$1,form);
  * Returns list of stacktrace element maps from exception, if available.
  */
 sci.core.stacktrace = (function sci$core$stacktrace(ex){
-var G__47042 = ex;
-var G__47042__$1 = (((G__47042 == null))?null:cljs.core.ex_data(G__47042));
-var G__47042__$2 = (((G__47042__$1 == null))?null:new cljs.core.Keyword("sci.impl","callstack","sci.impl/callstack",-1621010557).cljs$core$IFn$_invoke$arity$1(G__47042__$1));
-if((G__47042__$2 == null)){
+var G__48868 = ex;
+var G__48868__$1 = (((G__48868 == null))?null:sci.impl.utils.callstack_of(G__48868));
+if((G__48868__$1 == null)){
 return null;
 } else {
-return sci.impl.callstack.stacktrace(G__47042__$2);
+return sci.impl.callstack.stacktrace(G__48868__$1);
 }
 });
 /**
@@ -645,13 +686,13 @@ return sci.impl.callstack.format_stacktrace(stacktrace);
  * Returns name of SCI ns as symbol.
  */
 sci.core.ns_name = (function sci$core$ns_name(sci_ns){
-return sci.impl.namespaces.sci_ns_name(sci_ns);
+return sci.impl.types.getName(sci_ns);
 });
 sci.core._copy_ns = (function sci$core$_copy_ns(ns_publics_map,sci_ns){
-return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (ns_map,p__47047){
-var vec__47048 = p__47047;
-var var_name = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__47048,(0),null);
-var var$ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__47048,(1),null);
+return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (ns_map,p__48869){
+var vec__48870 = p__48869;
+var var_name = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__48870,(0),null);
+var var$ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__48870,(1),null);
 var m = new cljs.core.Keyword(null,"meta","meta",1499536964).cljs$core$IFn$_invoke$arity$1(var$);
 return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(ns_map,var_name,sci.core.new_var.cljs$core$IFn$_invoke$arity$3(var_name,(function (){var temp__5823__auto__ = new cljs.core.Keyword(null,"var","var",-769682797).cljs$core$IFn$_invoke$arity$1(var$);
 if(cljs.core.truth_(temp__5823__auto__)){
@@ -663,18 +704,18 @@ return new cljs.core.Keyword(null,"val","val",128701612).cljs$core$IFn$_invoke$a
 })(),cljs.core.assoc.cljs$core$IFn$_invoke$arity$variadic(m,new cljs.core.Keyword(null,"ns","ns",441598760),sci_ns,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"name","name",1843675177),var_name], 0))));
 }),cljs.core.PersistentArrayMap.EMPTY,ns_publics_map);
 });
-sci.core.process_publics = (function sci$core$process_publics(publics,p__47051){
-var map__47054 = p__47051;
-var map__47054__$1 = cljs.core.__destructure_map(map__47054);
-var exclude = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47054__$1,new cljs.core.Keyword(null,"exclude","exclude",-1230250334));
+sci.core.process_publics = (function sci$core$process_publics(publics,p__48878){
+var map__48879 = p__48878;
+var map__48879__$1 = cljs.core.__destructure_map(map__48879);
+var exclude = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__48879__$1,new cljs.core.Keyword(null,"exclude","exclude",-1230250334));
 var publics__$1 = (cljs.core.truth_(exclude)?cljs.core.apply.cljs$core$IFn$_invoke$arity$3(cljs.core.dissoc,publics,exclude):publics);
 return publics__$1;
 });
 sci.core.exclude_when_meta = (function sci$core$exclude_when_meta(publics_map,meta_fn,key_fn,val_fn,skip_keys){
-return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (ns_map,p__47059){
-var vec__47060 = p__47059;
-var var_name = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__47060,(0),null);
-var var$ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__47060,(1),null);
+return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (ns_map,p__48882){
+var vec__48883 = p__48882;
+var var_name = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__48883,(0),null);
+var var$ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__48883,(1),null);
 var temp__5823__auto__ = (meta_fn.cljs$core$IFn$_invoke$arity$1 ? meta_fn.cljs$core$IFn$_invoke$arity$1(var$) : meta_fn.call(null,var$));
 if(cljs.core.truth_(temp__5823__auto__)){
 var m = temp__5823__auto__;
@@ -702,12 +743,12 @@ if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"all"
 return sci.core.normalize_meta;
 } else {
 if(cljs.core.truth_(opts)){
-return (function (p1__47065_SHARP_){
-return sci.core.normalize_meta(cljs.core.select_keys(p1__47065_SHARP_,opts));
+return (function (p1__48889_SHARP_){
+return sci.core.normalize_meta(cljs.core.select_keys(p1__48889_SHARP_,opts));
 });
 } else {
-return (function (p1__47066_SHARP_){
-return sci.core.normalize_meta(cljs.core.select_keys(p1__47066_SHARP_,new cljs.core.PersistentVector(null, 6, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"no-doc","no-doc",1559921891),new cljs.core.Keyword(null,"macro","macro",-867863404),new cljs.core.Keyword("sci","macro","sci/macro",-868536151),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"dynamic","dynamic",704819571)], null)));
+return (function (p1__48890_SHARP_){
+return sci.core.normalize_meta(cljs.core.select_keys(p1__48890_SHARP_,new cljs.core.PersistentVector(null, 9, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"no-doc","no-doc",1559921891),new cljs.core.Keyword(null,"macro","macro",-867863404),new cljs.core.Keyword("sci","macro","sci/macro",-868536151),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"dynamic","dynamic",704819571),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"column","column",2078222095)], null)));
 });
 
 }
@@ -717,7 +758,9 @@ return sci.core.normalize_meta(cljs.core.select_keys(p1__47066_SHARP_,new cljs.c
  * Adds import of class named by `class-name` (a symbol) to namespace named by `ns-name` (a symbol) under alias `alias` (a symbol). Returns mutated context.
  */
 sci.core.add_import_BANG_ = (function sci$core$add_import_BANG_(ctx,ns_name,class_name,alias){
-cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$4(new cljs.core.Keyword(null,"env","env",-1815813235).cljs$core$IFn$_invoke$arity$1(ctx),cljs.core.assoc_in,new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"namespaces","namespaces",-1444157469),ns_name,new cljs.core.Keyword(null,"imports","imports",-1249933394),alias], null),class_name);
+cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"env","env",-1815813235).cljs$core$IFn$_invoke$arity$1(ctx),(function (env){
+return cljs.core.update_in.cljs$core$IFn$_invoke$arity$4(cljs.core.assoc_in(env,new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"namespaces","namespaces",-1444157469),ns_name,new cljs.core.Keyword(null,"imports","imports",-1249933394),alias], null),class_name),new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"namespaces","namespaces",-1444157469),ns_name,new cljs.core.Keyword(null,"refer","refer",-964295553),new cljs.core.Symbol(null,"clojure.core","clojure.core",-189332625,null),new cljs.core.Keyword(null,"exclude","exclude",-1230250334)], null),cljs.core.fnil.cljs$core$IFn$_invoke$arity$2(cljs.core.conj,cljs.core.PersistentHashSet.EMPTY),alias);
+}));
 
 return ctx;
 });
@@ -746,24 +789,25 @@ return ctx;
  * Returns SCI ns object as created with `sci/create-ns` from `ctx` found by `ns-sym`.
  */
 sci.core.find_ns = (function sci$core$find_ns(ctx,ns_sym){
-return sci.impl.namespaces.sci_find_ns(ctx,ns_sym);
+return sci.impl.namespaces.sci_find_ns_STAR_(ctx,ns_sym);
 });
 /**
  * Returns all SCI ns objects in the `ctx`
  */
 sci.core.all_ns = (function sci$core$all_ns(ctx){
-return sci.impl.namespaces.sci_all_ns(ctx);
-});
+var _STAR_ctx_STAR__orig_val__48892 = sci.ctx_store._STAR_ctx_STAR_;
+var _STAR_ctx_STAR__temp_val__48893 = ctx;
+(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__temp_val__48893);
+
+try{return sci.impl.namespaces.sci_all_ns();
+}finally {(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__orig_val__48892);
+}});
 /**
- * Calling this will enable
- *   - Altering core vars using `alter-var-root`
- *   - In CLJS: `set!` is able to set the value of any var.
- *   - In CLJS: instance method calls are not restricted to only `:classes`
- * 
- *   In the future, more unrestricted access may be added, so only use this when you're not using SCI as a sandbox.
+ * Removed. Use the `:unrestricted` option of `init` or `eval-string`
+ *   instead. Throws when called.
  */
 sci.core.enable_unrestricted_access_BANG_ = (function sci$core$enable_unrestricted_access_BANG_(){
-return (sci.impl.unrestrict._STAR_unrestricted_STAR_ = true);
+throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2("enable-unrestricted-access! has been removed. Use the :unrestricted option of sci.core/init or eval-string instead. See https://github.com/babashka/sci#unrestricted-mode",new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword("sci","error","sci/error",-979082803)], null));
 });
 /**
  * Returns a fully qualified symbol from a `sci.lang.Var`
@@ -772,14 +816,14 @@ sci.core.var__GT_symbol = (function sci$core$var__GT_symbol(sci_var){
 var m = cljs.core.meta(sci_var);
 var sci_ns = new cljs.core.Keyword(null,"ns","ns",441598760).cljs$core$IFn$_invoke$arity$1(m);
 var n = new cljs.core.Keyword(null,"name","name",1843675177).cljs$core$IFn$_invoke$arity$1(m);
-return cljs.core.symbol.cljs$core$IFn$_invoke$arity$2(cljs.core.str.cljs$core$IFn$_invoke$arity$1(sci_ns),cljs.core.str.cljs$core$IFn$_invoke$arity$1(n));
+return cljs.core.symbol.cljs$core$IFn$_invoke$arity$2((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sci_ns)),(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(n)));
 });
 sci.core.resolve = (function sci$core$resolve(ctx,sym){
-var G__47105 = ctx;
-var G__47106 = cljs.core.PersistentArrayMap.EMPTY;
-var G__47107 = sym;
-var fexpr__47104 = cljs.core.deref(sci.impl.utils.eval_resolve_state);
-return (fexpr__47104.cljs$core$IFn$_invoke$arity$3 ? fexpr__47104.cljs$core$IFn$_invoke$arity$3(G__47105,G__47106,G__47107) : fexpr__47104.call(null,G__47105,G__47106,G__47107));
+var G__48895 = ctx;
+var G__48896 = cljs.core.PersistentArrayMap.EMPTY;
+var G__48897 = sym;
+var fexpr__48894 = cljs.core.deref(sci.impl.utils.eval_resolve_state);
+return (fexpr__48894.cljs$core$IFn$_invoke$arity$3 ? fexpr__48894.cljs$core$IFn$_invoke$arity$3(G__48895,G__48896,G__48897) : fexpr__48894.call(null,G__48895,G__48896,G__48897));
 });
 /**
  * Add js library to context, so it can be used with `require`.

@@ -1,3 +1,6 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./bb_web_ds_tools.components.landing.animations.common.js";
 goog.provide('bb_web_ds_tools.components.landing.animations.gemma');
 bb_web_ds_tools.components.landing.animations.gemma.draw_robot_head = (function bb_web_ds_tools$components$landing$animations$gemma$draw_robot_head(ctx){
 (ctx.fillStyle = new cljs.core.Keyword("portal.colors","diff-add","portal.colors/diff-add",1253946866).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn));

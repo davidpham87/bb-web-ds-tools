@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+
 goog.provide("goog.fs.url");
 goog.fs.url.createObjectUrl = function(obj) {
   return goog.fs.url.getUrlObject_().createObjectURL(obj);

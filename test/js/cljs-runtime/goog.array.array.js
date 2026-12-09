@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+import "./goog.asserts.asserts.js";
 goog.loadModule(function(exports) {
   "use strict";
   goog.module("goog.array");

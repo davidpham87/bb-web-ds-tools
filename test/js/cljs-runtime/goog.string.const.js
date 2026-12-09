@@ -1,3 +1,6 @@
+import "./cljs_env.js";
+import "./goog.asserts.asserts.js";
+import "./goog.string.typedstring.js";
 goog.provide("goog.string.Const");
 goog.require("goog.asserts");
 goog.require("goog.string.TypedString");

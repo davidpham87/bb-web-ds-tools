@@ -1,3 +1,6 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./cljs.core.async.js";
 goog.provide('cljs.core.async.interop');
 /**
  * EXPERIMENTAL: Puts the promise resolution into a promise-chan and returns it.

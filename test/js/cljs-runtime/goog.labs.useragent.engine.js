@@ -1,3 +1,7 @@
+import "./cljs_env.js";
+import "./goog.array.array.js";
+import "./goog.string.internal.js";
+import "./goog.labs.useragent.util.js";
 goog.loadModule(function(exports) {
   "use strict";
   goog.module("goog.labs.userAgent.engine");

@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+import "./goog.dom.htmlelement.js";
 goog.provide("goog.dom.TagName");
 goog.require("goog.dom.HtmlElement");
 goog.dom.TagName = class {

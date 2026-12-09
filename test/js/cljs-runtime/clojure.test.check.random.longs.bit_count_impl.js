@@ -1,15 +1,17 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
 goog.provide('clojure.test.check.random.longs.bit_count_impl');
 clojure.test.check.random.longs.bit_count_impl.lookup = (function (){var arr = [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null];
 (arr[(0)] = (0));
 
-var n__5616__auto___53363 = (256);
-var i_53364 = (0);
+var n__5762__auto___63184 = (256);
+var i_63188 = (0);
 while(true){
-if((i_53364 < n__5616__auto___53363)){
-(arr[i_53364] = ((arr[(i_53364 >> (1))]) + (i_53364 & (1))));
+if((i_63188 < n__5762__auto___63184)){
+(arr[i_63188] = ((arr[(i_63188 >> (1))]) + (i_63188 & (1))));
 
-var G__53365 = (i_53364 + (1));
-i_53364 = G__53365;
+var G__63189 = (i_63188 + (1));
+i_63188 = G__63189;
 continue;
 } else {
 }

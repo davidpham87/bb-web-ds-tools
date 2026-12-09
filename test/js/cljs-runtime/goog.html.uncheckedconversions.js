@@ -1,3 +1,13 @@
+import "./cljs_env.js";
+import "./goog.asserts.asserts.js";
+import "./goog.html.safehtml.js";
+import "./goog.html.safescript.js";
+import "./goog.html.safestyle.js";
+import "./goog.html.safestylesheet.js";
+import "./goog.html.safeurl.js";
+import "./goog.html.trustedresourceurl.js";
+import "./goog.string.const.js";
+import "./goog.string.internal.js";
 goog.provide("goog.html.uncheckedconversions");
 goog.require("goog.asserts");
 goog.require("goog.html.SafeHtml");

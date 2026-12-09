@@ -1,3 +1,10 @@
+import "./cljs_env.js";
+import "./goog.asserts.asserts.js";
+import "./goog.debug.entrypointregistry.js";
+import "./goog.events.browserevent.js";
+import "./goog.events.browserfeature.js";
+import "./goog.events.listenable.js";
+import "./goog.events.listenermap.js";
 goog.provide("goog.events");
 goog.provide("goog.events.CaptureSimulationMode");
 goog.provide("goog.events.Key");

@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+import "./goog.reflect.reflect.js";
 goog.provide("goog.math.Integer");
 goog.require("goog.reflect");
 goog.math.Integer = function(bits, sign) {

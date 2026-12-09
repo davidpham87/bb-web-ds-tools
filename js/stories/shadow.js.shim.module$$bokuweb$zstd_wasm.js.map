@@ -1,0 +1,9 @@
+{
+"version":3,
+"file":"shadow.js.shim.module$$bokuweb$zstd_wasm.js",
+"lineCount":5,
+"mappings":"AAAAA,IAAKC,CAAAA,OAAL,CAAa,0CAAb,CAAA;AACAD,IAAKC,CAAAA,OAAL,CAAa,iDAAb,CAAA;AACAC,MAAOC,CAAAA,EAAGC,CAAAA,IAAKC,CAAAA,yBAAf,GAA2CH,MAAOC,CAAAA,EAAGG,CAAAA,cAAV,CAAyB,oBAAzB,CAA3C,GAA4FC,OAAA,CAAQ,oBAAR,CAA5F;AACAC,+CAAgDC,CAAAA,OAAhD,GAA0DP,MAAOC,CAAAA,EAAGC,CAAAA,IAAKC,CAAAA,yBAAzE;;",
+"sources":["shadow.js.shim.module$$bokuweb$zstd_wasm.js"],
+"sourcesContent":["goog.provide(\"shadow.js.shim.module$$bokuweb$zstd_wasm\");\ngoog.provide(\"module$shadow_js_shim_module$$bokuweb$zstd_wasm\");\nshadow.js.shim.module$$bokuweb$zstd_wasm = shadow.js.nativeProvides[\"@bokuweb/zstd-wasm\"] = require(\"@bokuweb/zstd-wasm\");\nmodule$shadow_js_shim_module$$bokuweb$zstd_wasm.default = shadow.js.shim.module$$bokuweb$zstd_wasm;\n"],
+"names":["goog","provide","shadow","js","shim","module$$bokuweb$zstd_wasm","nativeProvides","require","module$shadow_js_shim_module$$bokuweb$zstd_wasm","default"]
+}

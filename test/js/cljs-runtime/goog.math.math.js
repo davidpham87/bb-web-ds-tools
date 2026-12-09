@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+import "./goog.asserts.asserts.js";
 goog.provide("goog.math");
 goog.require("goog.asserts");
 goog.math.randomInt = function(a) {

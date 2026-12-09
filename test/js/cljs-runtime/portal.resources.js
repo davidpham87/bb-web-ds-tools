@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
 goog.provide('portal.resources');
 portal.resources.resource = (function portal$resources$resource(_resource_name){
 return null;

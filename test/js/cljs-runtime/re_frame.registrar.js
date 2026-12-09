@@ -1,9 +1,17 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./re_frame.interop.js";
+import "./re_frame.loggers.js";
+import "./re_frame.settings.js";
 goog.provide('re_frame.registrar');
 re_frame.registrar.kinds = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"sub","sub",-2093760025),null,new cljs.core.Keyword(null,"event","event",301435442),null,new cljs.core.Keyword(null,"error","error",-978969032),null,new cljs.core.Keyword(null,"cofx","cofx",2013202907),null,new cljs.core.Keyword(null,"fx","fx",-1237829572),null], null), null);
+if((typeof re_frame !== 'undefined') && (typeof re_frame.registrar !== 'undefined') && (typeof re_frame.registrar.kind__GT_id__GT_handler !== 'undefined')){
+} else {
 re_frame.registrar.kind__GT_id__GT_handler = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
+}
 re_frame.registrar.get_handler = (function re_frame$registrar$get_handler(var_args){
-var G__25679 = arguments.length;
-switch (G__25679) {
+var G__26538 = arguments.length;
+switch (G__26538) {
 case 1:
 return re_frame.registrar.get_handler.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -17,7 +25,7 @@ return re_frame.registrar.get_handler.cljs$core$IFn$_invoke$arity$3((arguments[(
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -33,14 +41,14 @@ return cljs.core.get.cljs$core$IFn$_invoke$arity$2(cljs.core.get.cljs$core$IFn$_
 (re_frame.registrar.get_handler.cljs$core$IFn$_invoke$arity$3 = (function (kind,id,required_QMARK_){
 var handler = re_frame.registrar.get_handler.cljs$core$IFn$_invoke$arity$2(kind,id);
 if(re_frame.interop.debug_enabled_QMARK_){
-if(cljs.core.truth_((function (){var and__5023__auto__ = required_QMARK_;
-if(cljs.core.truth_(and__5023__auto__)){
+if(cljs.core.truth_((function (){var and__5160__auto__ = required_QMARK_;
+if(cljs.core.truth_(and__5160__auto__)){
 return (handler == null);
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 })())){
-re_frame.loggers.console.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword(null,"error","error",-978969032),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2(["re-frame: no",cljs.core.str.cljs$core$IFn$_invoke$arity$1(kind),"handler registered for:",id], 0));
+re_frame.loggers.console.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword(null,"error","error",-978969032),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2(["re-frame: no",(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(kind)),"handler registered for:",id], 0));
 } else {
 }
 } else {
@@ -52,17 +60,14 @@ return handler;
 (re_frame.registrar.get_handler.cljs$lang$maxFixedArity = 3);
 
 re_frame.registrar.register_handler = (function re_frame$registrar$register_handler(kind,id,handler_fn){
-if(re_frame.interop.debug_enabled_QMARK_){
-if(cljs.core.truth_((function (){var and__5023__auto__ = cljs.core.not(re_frame.settings.loaded_QMARK_());
-if(and__5023__auto__){
-return re_frame.registrar.get_handler.cljs$core$IFn$_invoke$arity$3(kind,id,false);
+if(cljs.core.truth_((function (){var and__5160__auto__ = re_frame.registrar.get_handler.cljs$core$IFn$_invoke$arity$3(kind,id,false);
+if(cljs.core.truth_(and__5160__auto__)){
+return (((!(re_frame.interop.debug_enabled_QMARK_))) || (cljs.core.not(re_frame.settings.loaded_QMARK_())));
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 })())){
-re_frame.loggers.console.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword(null,"warn","warn",-436710552),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2(["re-frame: overwriting",cljs.core.str.cljs$core$IFn$_invoke$arity$1(kind),"handler for:",id], 0));
-} else {
-}
+re_frame.loggers.console.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword(null,"warn","warn",-436710552),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2(["re-frame: overwriting",(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(kind)),"handler for:",id], 0));
 } else {
 }
 
@@ -70,9 +75,34 @@ cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$4(re_frame.registrar.kind__GT_i
 
 return handler_fn;
 });
+/**
+ * Re-register the handler at [kind id] with `src-meta` attached as
+ * metadata. Used by the reg-event-db / reg-event-fx / reg-event-ctx /
+ * reg-sub / reg-fx macros to bake the call-site {:file :line} onto
+ * the registered value so `(meta (get-handler kind id))` returns it.
+ * 
+ * No-op when the handler isn't registered. If the registered value
+ * doesn't implement IObj (some opaque IFn shapes), the with-meta call
+ * throws and we silently skip — the macro contract is best-effort.
+ * 
+ * The leading dash signals 'internal, but reachable' — users opt in
+ * via the macros, not by calling this directly.
+ */
+re_frame.registrar._decorate_handler_meta_BANG_ = (function re_frame$registrar$_decorate_handler_meta_BANG_(kind,id,src_meta){
+var temp__5825__auto___26551 = re_frame.registrar.get_handler.cljs$core$IFn$_invoke$arity$2(kind,id);
+if(cljs.core.truth_(temp__5825__auto___26551)){
+var handler_26552 = temp__5825__auto___26551;
+try{var chain_or_fn_26553 = ((((cljs.core.seq_QMARK_(handler_26552)) && ((!(cljs.core.vector_QMARK_(handler_26552))))))?cljs.core.vec(handler_26552):handler_26552);
+cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$4(re_frame.registrar.kind__GT_id__GT_handler,cljs.core.assoc_in,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [kind,id], null),cljs.core.with_meta(chain_or_fn_26553,src_meta));
+}catch (e26539){var __26554 = e26539;
+}} else {
+}
+
+return null;
+});
 re_frame.registrar.clear_handlers = (function re_frame$registrar$clear_handlers(var_args){
-var G__25681 = arguments.length;
-switch (G__25681) {
+var G__26543 = arguments.length;
+switch (G__26543) {
 case 0:
 return re_frame.registrar.clear_handlers.cljs$core$IFn$_invoke$arity$0();
 
@@ -86,7 +116,7 @@ return re_frame.registrar.clear_handlers.cljs$core$IFn$_invoke$arity$2((argument
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -113,7 +143,7 @@ throw (new Error("Assert failed: (kinds kind)"));
 if(cljs.core.truth_(re_frame.registrar.get_handler.cljs$core$IFn$_invoke$arity$2(kind,id))){
 return cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$variadic(re_frame.registrar.kind__GT_id__GT_handler,cljs.core.update_in,new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [kind], null),cljs.core.dissoc,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([id], 0));
 } else {
-return re_frame.loggers.console.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword(null,"warn","warn",-436710552),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2(["re-frame: can't clear",cljs.core.str.cljs$core$IFn$_invoke$arity$1(kind),"handler for",[cljs.core.str.cljs$core$IFn$_invoke$arity$1(id),". Handler not found."].join('')], 0));
+return re_frame.loggers.console.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword(null,"warn","warn",-436710552),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2(["re-frame: can't clear",(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(kind)),"handler for",(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(id)+". Handler not found.")], 0));
 }
 }));
 

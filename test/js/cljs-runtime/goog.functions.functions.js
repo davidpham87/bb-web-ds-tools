@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+
 goog.provide("goog.functions");
 goog.functions.constant = function(retValue) {
   return function() {

@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+import "./goog.disposable.dispose.js";
 goog.loadModule(function(exports) {
   "use strict";
   goog.module("goog.disposeAll");

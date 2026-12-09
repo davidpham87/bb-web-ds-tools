@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+
 goog.provide("goog.events.EventId");
 goog.events.EventId = function(eventId) {
   this.id = eventId;

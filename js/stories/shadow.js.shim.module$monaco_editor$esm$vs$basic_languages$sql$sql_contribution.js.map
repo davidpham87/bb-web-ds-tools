@@ -1,0 +1,9 @@
+{
+"version":3,
+"file":"shadow.js.shim.module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution.js",
+"lineCount":5,
+"mappings":"AAAAA,IAAKC,CAAAA,OAAL,CAAa,iFAAb,CAAA;AACAD,IAAKC,CAAAA,OAAL,CAAa,wFAAb,CAAA;AACAC,MAAOC,CAAAA,EAAGC,CAAAA,IAAKC,CAAAA,gEAAf,GAAkFH,MAAOC,CAAAA,EAAGG,CAAAA,cAAV,CAAyB,8DAAzB,CAAlF,GAA6KC,OAAA,CAAQ,8DAAR,CAA7K;AACAC,sFAAuFC,CAAAA,OAAvF,GAAiGP,MAAOC,CAAAA,EAAGC,CAAAA,IAAKC,CAAAA,gEAAhH;;",
+"sources":["shadow.js.shim.module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution.js"],
+"sourcesContent":["goog.provide(\"shadow.js.shim.module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution\");\ngoog.provide(\"module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution\");\nshadow.js.shim.module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution = shadow.js.nativeProvides[\"monaco-editor/esm/vs/basic-languages/sql/sql.contribution.js\"] = require(\"monaco-editor/esm/vs/basic-languages/sql/sql.contribution.js\");\nmodule$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution.default = shadow.js.shim.module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution;\n"],
+"names":["goog","provide","shadow","js","shim","module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution","nativeProvides","require","module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution","default"]
+}

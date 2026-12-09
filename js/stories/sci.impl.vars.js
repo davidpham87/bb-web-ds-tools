@@ -2,9 +2,9 @@ var $CLJS = require("./cljs_env");
 var $jscomp = $CLJS.$jscomp;
 var COMPILED = false;
 require("./cljs.core.js");
+require("./sci.ctx_store.js");
 require("./sci.impl.macros.js");
 require("./sci.impl.types.js");
-require("./sci.impl.unrestrict.js");
 var cognitect=$CLJS.cognitect || ($CLJS.cognitect = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$language$json$monaco_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$language$json$monaco_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$language$json$monaco_contribution = {});
 var borkdude=$CLJS.borkdude || ($CLJS.borkdude = {});
@@ -21,18 +21,22 @@ var module$shadow_js_shim_module$react_dom=$CLJS.module$shadow_js_shim_module$re
 var meta_merge=$CLJS.meta_merge || ($CLJS.meta_merge = {});
 var goog=$CLJS.goog || ($CLJS.goog = {});
 var reagent=$CLJS.reagent || ($CLJS.reagent = {});
-var module$shadow_js_shim_module$$js_joda$core=$CLJS.module$shadow_js_shim_module$$js_joda$core || ($CLJS.module$shadow_js_shim_module$$js_joda$core = {});
 var camel_snake_kebab=$CLJS.camel_snake_kebab || ($CLJS.camel_snake_kebab = {});
 var module$shadow_js_shim_module$js_yaml=$CLJS.module$shadow_js_shim_module$js_yaml || ($CLJS.module$shadow_js_shim_module$js_yaml = {});
+var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution = {});
+var module$shadow_js_shim_module$lz_string=$CLJS.module$shadow_js_shim_module$lz_string || ($CLJS.module$shadow_js_shim_module$lz_string = {});
 var portal=$CLJS.portal || ($CLJS.portal = {});
 var edamame=$CLJS.edamame || ($CLJS.edamame = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution = {});
 var datascript=$CLJS.datascript || ($CLJS.datascript = {});
+var module$shadow_js_shim_module$$bokuweb$zstd_wasm=$CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm || ($CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm = {});
 var malli=$CLJS.malli || ($CLJS.malli = {});
+var module$shadow_js_shim_module$$duckdb$duckdb_wasm=$CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm || ($CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm = {});
 var me=$CLJS.me || ($CLJS.me = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api = {});
+var extend_clj=$CLJS.extend_clj || ($CLJS.extend_clj = {});
 var com=$CLJS.com || ($CLJS.com = {});
 
 $CLJS.SHADOW_ENV.setLoaded("sci.impl.vars.js");
@@ -55,8 +59,8 @@ return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMP
 
 (sci.impl.vars.Frame.cljs$lang$ctorStr = "sci.impl.vars/Frame");
 
-(sci.impl.vars.Frame.cljs$lang$ctorPrWriter = (function (this__5310__auto__,writer__5311__auto__,opt__5312__auto__){
-return cljs.core._write(writer__5311__auto__,"sci.impl.vars/Frame");
+(sci.impl.vars.Frame.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
+return cljs.core._write(writer__5456__auto__,"sci.impl.vars/Frame");
 }));
 
 /**
@@ -68,6 +72,15 @@ return (new sci.impl.vars.Frame(bindings,prev));
 
 sci.impl.vars.top_frame = (new sci.impl.vars.Frame(cljs.core.PersistentArrayMap.EMPTY,null));
 sci.impl.vars.dvals = cljs.core.volatile_BANG_(sci.impl.vars.top_frame);
+/**
+ * Bumped on EVERY var mutation (root bind, unbind, set!, thread-binding
+ *   push/pop). Jitted call sites cache var derefs keyed on this; a missed
+ *   bump means a stale callee, so any new mutation path must bump.
+ */
+sci.impl.vars.var_epoch = [(0)];
+sci.impl.vars.bump_var_epoch_BANG_ = (function sci$impl$vars$bump_var_epoch_BANG_(){
+return (sci.impl.vars.var_epoch[(0)] = ((sci.impl.vars.var_epoch[(0)]) + (1)));
+});
 sci.impl.vars.get_thread_binding_frame = (function sci$impl$vars$get_thread_binding_frame(){
 return cljs.core.deref(sci.impl.vars.dvals);
 });
@@ -82,15 +95,20 @@ this.val = val;
 });
 (sci.impl.vars.TBox.prototype.sci$impl$types$IBox$ = cljs.core.PROTOCOL_SENTINEL);
 
-(sci.impl.vars.TBox.prototype.sci$impl$types$IBox$setVal$arity$2 = (function (this$,v){
+(sci.impl.vars.TBox.prototype.sci$impl$types$IBox$setVal$arity$2 = (function (_this,v){
 var self__ = this;
-var this$__$1 = this;
-return (self__.val = v);
+var _this__$1 = this;
+var v__38541__auto__ = v;
+(self__.val = v__38541__auto__);
+
+sci.impl.vars.bump_var_epoch_BANG_();
+
+return v__38541__auto__;
 }));
 
-(sci.impl.vars.TBox.prototype.sci$impl$types$IBox$getVal$arity$1 = (function (this$){
+(sci.impl.vars.TBox.prototype.sci$impl$types$IBox$getVal$arity$1 = (function (_this){
 var self__ = this;
-var this$__$1 = this;
+var _this__$1 = this;
 return self__.val;
 }));
 
@@ -102,8 +120,8 @@ return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMP
 
 (sci.impl.vars.TBox.cljs$lang$ctorStr = "sci.impl.vars/TBox");
 
-(sci.impl.vars.TBox.cljs$lang$ctorPrWriter = (function (this__5310__auto__,writer__5311__auto__,opt__5312__auto__){
-return cljs.core._write(writer__5311__auto__,"sci.impl.vars/TBox");
+(sci.impl.vars.TBox.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
+return cljs.core._write(writer__5456__auto__,"sci.impl.vars/TBox");
 }));
 
 /**
@@ -126,15 +144,15 @@ return cljs.core.vreset_BANG_(sci.impl.vars.dvals,frame);
  */
 sci.impl.vars.IVar = function(){};
 
-var sci$impl$vars$IVar$bindRoot$dyn_39484 = (function (this$,v){
-var x__5373__auto__ = (((this$ == null))?null:this$);
-var m__5374__auto__ = (sci.impl.vars.bindRoot[goog.typeOf(x__5373__auto__)]);
-if((!((m__5374__auto__ == null)))){
-return (m__5374__auto__.cljs$core$IFn$_invoke$arity$2 ? m__5374__auto__.cljs$core$IFn$_invoke$arity$2(this$,v) : m__5374__auto__.call(null,this$,v));
+var sci$impl$vars$IVar$bindRoot$dyn_38830 = (function (this$,v){
+var x__5519__auto__ = (((this$ == null))?null:this$);
+var m__5520__auto__ = (sci.impl.vars.bindRoot[goog.typeOf(x__5519__auto__)]);
+if((!((m__5520__auto__ == null)))){
+return (m__5520__auto__.cljs$core$IFn$_invoke$arity$2 ? m__5520__auto__.cljs$core$IFn$_invoke$arity$2(this$,v) : m__5520__auto__.call(null,this$,v));
 } else {
-var m__5372__auto__ = (sci.impl.vars.bindRoot["_"]);
-if((!((m__5372__auto__ == null)))){
-return (m__5372__auto__.cljs$core$IFn$_invoke$arity$2 ? m__5372__auto__.cljs$core$IFn$_invoke$arity$2(this$,v) : m__5372__auto__.call(null,this$,v));
+var m__5518__auto__ = (sci.impl.vars.bindRoot["_"]);
+if((!((m__5518__auto__ == null)))){
+return (m__5518__auto__.cljs$core$IFn$_invoke$arity$2 ? m__5518__auto__.cljs$core$IFn$_invoke$arity$2(this$,v) : m__5518__auto__.call(null,this$,v));
 } else {
 throw cljs.core.missing_protocol("IVar.bindRoot",this$);
 }
@@ -144,19 +162,19 @@ sci.impl.vars.bindRoot = (function sci$impl$vars$bindRoot(this$,v){
 if((((!((this$ == null)))) && ((!((this$.sci$impl$vars$IVar$bindRoot$arity$2 == null)))))){
 return this$.sci$impl$vars$IVar$bindRoot$arity$2(this$,v);
 } else {
-return sci$impl$vars$IVar$bindRoot$dyn_39484(this$,v);
+return sci$impl$vars$IVar$bindRoot$dyn_38830(this$,v);
 }
 });
 
-var sci$impl$vars$IVar$getRawRoot$dyn_39485 = (function (this$){
-var x__5373__auto__ = (((this$ == null))?null:this$);
-var m__5374__auto__ = (sci.impl.vars.getRawRoot[goog.typeOf(x__5373__auto__)]);
-if((!((m__5374__auto__ == null)))){
-return (m__5374__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5374__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5374__auto__.call(null,this$));
+var sci$impl$vars$IVar$getRawRoot$dyn_38831 = (function (this$){
+var x__5519__auto__ = (((this$ == null))?null:this$);
+var m__5520__auto__ = (sci.impl.vars.getRawRoot[goog.typeOf(x__5519__auto__)]);
+if((!((m__5520__auto__ == null)))){
+return (m__5520__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5520__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5520__auto__.call(null,this$));
 } else {
-var m__5372__auto__ = (sci.impl.vars.getRawRoot["_"]);
-if((!((m__5372__auto__ == null)))){
-return (m__5372__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5372__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5372__auto__.call(null,this$));
+var m__5518__auto__ = (sci.impl.vars.getRawRoot["_"]);
+if((!((m__5518__auto__ == null)))){
+return (m__5518__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5518__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5518__auto__.call(null,this$));
 } else {
 throw cljs.core.missing_protocol("IVar.getRawRoot",this$);
 }
@@ -166,19 +184,19 @@ sci.impl.vars.getRawRoot = (function sci$impl$vars$getRawRoot(this$){
 if((((!((this$ == null)))) && ((!((this$.sci$impl$vars$IVar$getRawRoot$arity$1 == null)))))){
 return this$.sci$impl$vars$IVar$getRawRoot$arity$1(this$);
 } else {
-return sci$impl$vars$IVar$getRawRoot$dyn_39485(this$);
+return sci$impl$vars$IVar$getRawRoot$dyn_38831(this$);
 }
 });
 
-var sci$impl$vars$IVar$toSymbol$dyn_39486 = (function (this$){
-var x__5373__auto__ = (((this$ == null))?null:this$);
-var m__5374__auto__ = (sci.impl.vars.toSymbol[goog.typeOf(x__5373__auto__)]);
-if((!((m__5374__auto__ == null)))){
-return (m__5374__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5374__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5374__auto__.call(null,this$));
+var sci$impl$vars$IVar$toSymbol$dyn_38832 = (function (this$){
+var x__5519__auto__ = (((this$ == null))?null:this$);
+var m__5520__auto__ = (sci.impl.vars.toSymbol[goog.typeOf(x__5519__auto__)]);
+if((!((m__5520__auto__ == null)))){
+return (m__5520__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5520__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5520__auto__.call(null,this$));
 } else {
-var m__5372__auto__ = (sci.impl.vars.toSymbol["_"]);
-if((!((m__5372__auto__ == null)))){
-return (m__5372__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5372__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5372__auto__.call(null,this$));
+var m__5518__auto__ = (sci.impl.vars.toSymbol["_"]);
+if((!((m__5518__auto__ == null)))){
+return (m__5518__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5518__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5518__auto__.call(null,this$));
 } else {
 throw cljs.core.missing_protocol("IVar.toSymbol",this$);
 }
@@ -188,19 +206,19 @@ sci.impl.vars.toSymbol = (function sci$impl$vars$toSymbol(this$){
 if((((!((this$ == null)))) && ((!((this$.sci$impl$vars$IVar$toSymbol$arity$1 == null)))))){
 return this$.sci$impl$vars$IVar$toSymbol$arity$1(this$);
 } else {
-return sci$impl$vars$IVar$toSymbol$dyn_39486(this$);
+return sci$impl$vars$IVar$toSymbol$dyn_38832(this$);
 }
 });
 
-var sci$impl$vars$IVar$isMacro$dyn_39487 = (function (this$){
-var x__5373__auto__ = (((this$ == null))?null:this$);
-var m__5374__auto__ = (sci.impl.vars.isMacro[goog.typeOf(x__5373__auto__)]);
-if((!((m__5374__auto__ == null)))){
-return (m__5374__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5374__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5374__auto__.call(null,this$));
+var sci$impl$vars$IVar$isMacro$dyn_38833 = (function (this$){
+var x__5519__auto__ = (((this$ == null))?null:this$);
+var m__5520__auto__ = (sci.impl.vars.isMacro[goog.typeOf(x__5519__auto__)]);
+if((!((m__5520__auto__ == null)))){
+return (m__5520__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5520__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5520__auto__.call(null,this$));
 } else {
-var m__5372__auto__ = (sci.impl.vars.isMacro["_"]);
-if((!((m__5372__auto__ == null)))){
-return (m__5372__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5372__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5372__auto__.call(null,this$));
+var m__5518__auto__ = (sci.impl.vars.isMacro["_"]);
+if((!((m__5518__auto__ == null)))){
+return (m__5518__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5518__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5518__auto__.call(null,this$));
 } else {
 throw cljs.core.missing_protocol("IVar.isMacro",this$);
 }
@@ -210,19 +228,19 @@ sci.impl.vars.isMacro = (function sci$impl$vars$isMacro(this$){
 if((((!((this$ == null)))) && ((!((this$.sci$impl$vars$IVar$isMacro$arity$1 == null)))))){
 return this$.sci$impl$vars$IVar$isMacro$arity$1(this$);
 } else {
-return sci$impl$vars$IVar$isMacro$dyn_39487(this$);
+return sci$impl$vars$IVar$isMacro$dyn_38833(this$);
 }
 });
 
-var sci$impl$vars$IVar$hasRoot$dyn_39488 = (function (this$){
-var x__5373__auto__ = (((this$ == null))?null:this$);
-var m__5374__auto__ = (sci.impl.vars.hasRoot[goog.typeOf(x__5373__auto__)]);
-if((!((m__5374__auto__ == null)))){
-return (m__5374__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5374__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5374__auto__.call(null,this$));
+var sci$impl$vars$IVar$hasRoot$dyn_38834 = (function (this$){
+var x__5519__auto__ = (((this$ == null))?null:this$);
+var m__5520__auto__ = (sci.impl.vars.hasRoot[goog.typeOf(x__5519__auto__)]);
+if((!((m__5520__auto__ == null)))){
+return (m__5520__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5520__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5520__auto__.call(null,this$));
 } else {
-var m__5372__auto__ = (sci.impl.vars.hasRoot["_"]);
-if((!((m__5372__auto__ == null)))){
-return (m__5372__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5372__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5372__auto__.call(null,this$));
+var m__5518__auto__ = (sci.impl.vars.hasRoot["_"]);
+if((!((m__5518__auto__ == null)))){
+return (m__5518__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5518__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5518__auto__.call(null,this$));
 } else {
 throw cljs.core.missing_protocol("IVar.hasRoot",this$);
 }
@@ -232,19 +250,19 @@ sci.impl.vars.hasRoot = (function sci$impl$vars$hasRoot(this$){
 if((((!((this$ == null)))) && ((!((this$.sci$impl$vars$IVar$hasRoot$arity$1 == null)))))){
 return this$.sci$impl$vars$IVar$hasRoot$arity$1(this$);
 } else {
-return sci$impl$vars$IVar$hasRoot$dyn_39488(this$);
+return sci$impl$vars$IVar$hasRoot$dyn_38834(this$);
 }
 });
 
-var sci$impl$vars$IVar$setThreadBound$dyn_39489 = (function (this$,v){
-var x__5373__auto__ = (((this$ == null))?null:this$);
-var m__5374__auto__ = (sci.impl.vars.setThreadBound[goog.typeOf(x__5373__auto__)]);
-if((!((m__5374__auto__ == null)))){
-return (m__5374__auto__.cljs$core$IFn$_invoke$arity$2 ? m__5374__auto__.cljs$core$IFn$_invoke$arity$2(this$,v) : m__5374__auto__.call(null,this$,v));
+var sci$impl$vars$IVar$setThreadBound$dyn_38835 = (function (this$,v){
+var x__5519__auto__ = (((this$ == null))?null:this$);
+var m__5520__auto__ = (sci.impl.vars.setThreadBound[goog.typeOf(x__5519__auto__)]);
+if((!((m__5520__auto__ == null)))){
+return (m__5520__auto__.cljs$core$IFn$_invoke$arity$2 ? m__5520__auto__.cljs$core$IFn$_invoke$arity$2(this$,v) : m__5520__auto__.call(null,this$,v));
 } else {
-var m__5372__auto__ = (sci.impl.vars.setThreadBound["_"]);
-if((!((m__5372__auto__ == null)))){
-return (m__5372__auto__.cljs$core$IFn$_invoke$arity$2 ? m__5372__auto__.cljs$core$IFn$_invoke$arity$2(this$,v) : m__5372__auto__.call(null,this$,v));
+var m__5518__auto__ = (sci.impl.vars.setThreadBound["_"]);
+if((!((m__5518__auto__ == null)))){
+return (m__5518__auto__.cljs$core$IFn$_invoke$arity$2 ? m__5518__auto__.cljs$core$IFn$_invoke$arity$2(this$,v) : m__5518__auto__.call(null,this$,v));
 } else {
 throw cljs.core.missing_protocol("IVar.setThreadBound",this$);
 }
@@ -254,19 +272,19 @@ sci.impl.vars.setThreadBound = (function sci$impl$vars$setThreadBound(this$,v){
 if((((!((this$ == null)))) && ((!((this$.sci$impl$vars$IVar$setThreadBound$arity$2 == null)))))){
 return this$.sci$impl$vars$IVar$setThreadBound$arity$2(this$,v);
 } else {
-return sci$impl$vars$IVar$setThreadBound$dyn_39489(this$,v);
+return sci$impl$vars$IVar$setThreadBound$dyn_38835(this$,v);
 }
 });
 
-var sci$impl$vars$IVar$unbind$dyn_39490 = (function (this$){
-var x__5373__auto__ = (((this$ == null))?null:this$);
-var m__5374__auto__ = (sci.impl.vars.unbind[goog.typeOf(x__5373__auto__)]);
-if((!((m__5374__auto__ == null)))){
-return (m__5374__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5374__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5374__auto__.call(null,this$));
+var sci$impl$vars$IVar$unbind$dyn_38836 = (function (this$){
+var x__5519__auto__ = (((this$ == null))?null:this$);
+var m__5520__auto__ = (sci.impl.vars.unbind[goog.typeOf(x__5519__auto__)]);
+if((!((m__5520__auto__ == null)))){
+return (m__5520__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5520__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5520__auto__.call(null,this$));
 } else {
-var m__5372__auto__ = (sci.impl.vars.unbind["_"]);
-if((!((m__5372__auto__ == null)))){
-return (m__5372__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5372__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5372__auto__.call(null,this$));
+var m__5518__auto__ = (sci.impl.vars.unbind["_"]);
+if((!((m__5518__auto__ == null)))){
+return (m__5518__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5518__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5518__auto__.call(null,this$));
 } else {
 throw cljs.core.missing_protocol("IVar.unbind",this$);
 }
@@ -276,7 +294,7 @@ sci.impl.vars.unbind = (function sci$impl$vars$unbind(this$){
 if((((!((this$ == null)))) && ((!((this$.sci$impl$vars$IVar$unbind$arity$1 == null)))))){
 return this$.sci$impl$vars$IVar$unbind$arity$1(this$);
 } else {
-return sci$impl$vars$IVar$unbind$dyn_39490(this$);
+return sci$impl$vars$IVar$unbind$dyn_38836(this$);
 }
 });
 
@@ -286,15 +304,15 @@ return sci$impl$vars$IVar$unbind$dyn_39490(this$);
  */
 sci.impl.vars.DynVar = function(){};
 
-var sci$impl$vars$DynVar$dynamic_QMARK_$dyn_39491 = (function (this$){
-var x__5373__auto__ = (((this$ == null))?null:this$);
-var m__5374__auto__ = (sci.impl.vars.dynamic_QMARK_[goog.typeOf(x__5373__auto__)]);
-if((!((m__5374__auto__ == null)))){
-return (m__5374__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5374__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5374__auto__.call(null,this$));
+var sci$impl$vars$DynVar$dynamic_QMARK_$dyn_38837 = (function (this$){
+var x__5519__auto__ = (((this$ == null))?null:this$);
+var m__5520__auto__ = (sci.impl.vars.dynamic_QMARK_[goog.typeOf(x__5519__auto__)]);
+if((!((m__5520__auto__ == null)))){
+return (m__5520__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5520__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5520__auto__.call(null,this$));
 } else {
-var m__5372__auto__ = (sci.impl.vars.dynamic_QMARK_["_"]);
-if((!((m__5372__auto__ == null)))){
-return (m__5372__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5372__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5372__auto__.call(null,this$));
+var m__5518__auto__ = (sci.impl.vars.dynamic_QMARK_["_"]);
+if((!((m__5518__auto__ == null)))){
+return (m__5518__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5518__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5518__auto__.call(null,this$));
 } else {
 throw cljs.core.missing_protocol("DynVar.dynamic?",this$);
 }
@@ -304,57 +322,7 @@ sci.impl.vars.dynamic_QMARK_ = (function sci$impl$vars$dynamic_QMARK_(this$){
 if((((!((this$ == null)))) && ((!((this$.sci$impl$vars$DynVar$dynamic_QMARK_$arity$1 == null)))))){
 return this$.sci$impl$vars$DynVar$dynamic_QMARK_$arity$1(this$);
 } else {
-return sci$impl$vars$DynVar$dynamic_QMARK_$dyn_39491(this$);
-}
-});
-
-
-/**
- * @interface
- */
-sci.impl.vars.CtxVar = function(){};
-
-var sci$impl$vars$CtxVar$needs_ctx_QMARK_$dyn_39492 = (function (this$){
-var x__5373__auto__ = (((this$ == null))?null:this$);
-var m__5374__auto__ = (sci.impl.vars.needs_ctx_QMARK_[goog.typeOf(x__5373__auto__)]);
-if((!((m__5374__auto__ == null)))){
-return (m__5374__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5374__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5374__auto__.call(null,this$));
-} else {
-var m__5372__auto__ = (sci.impl.vars.needs_ctx_QMARK_["_"]);
-if((!((m__5372__auto__ == null)))){
-return (m__5372__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5372__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5372__auto__.call(null,this$));
-} else {
-throw cljs.core.missing_protocol("CtxVar.needs-ctx?",this$);
-}
-}
-});
-sci.impl.vars.needs_ctx_QMARK_ = (function sci$impl$vars$needs_ctx_QMARK_(this$){
-if((((!((this$ == null)))) && ((!((this$.sci$impl$vars$CtxVar$needs_ctx_QMARK_$arity$1 == null)))))){
-return this$.sci$impl$vars$CtxVar$needs_ctx_QMARK_$arity$1(this$);
-} else {
-return sci$impl$vars$CtxVar$needs_ctx_QMARK_$dyn_39492(this$);
-}
-});
-
-var sci$impl$vars$CtxVar$needs_ctx_BANG_$dyn_39493 = (function (this$){
-var x__5373__auto__ = (((this$ == null))?null:this$);
-var m__5374__auto__ = (sci.impl.vars.needs_ctx_BANG_[goog.typeOf(x__5373__auto__)]);
-if((!((m__5374__auto__ == null)))){
-return (m__5374__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5374__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5374__auto__.call(null,this$));
-} else {
-var m__5372__auto__ = (sci.impl.vars.needs_ctx_BANG_["_"]);
-if((!((m__5372__auto__ == null)))){
-return (m__5372__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5372__auto__.cljs$core$IFn$_invoke$arity$1(this$) : m__5372__auto__.call(null,this$));
-} else {
-throw cljs.core.missing_protocol("CtxVar.needs-ctx!",this$);
-}
-}
-});
-sci.impl.vars.needs_ctx_BANG_ = (function sci$impl$vars$needs_ctx_BANG_(this$){
-if((((!((this$ == null)))) && ((!((this$.sci$impl$vars$CtxVar$needs_ctx_BANG_$arity$1 == null)))))){
-return this$.sci$impl$vars$CtxVar$needs_ctx_BANG_$arity$1(this$);
-} else {
-return sci$impl$vars$CtxVar$needs_ctx_BANG_$dyn_39493(this$);
+return sci$impl$vars$DynVar$dynamic_QMARK_$dyn_38837(this$);
 }
 });
 
@@ -366,12 +334,12 @@ return false;
 sci.impl.vars.push_thread_bindings = (function sci$impl$vars$push_thread_bindings(bindings){
 var frame = sci.impl.vars.get_thread_binding_frame();
 var bmap = frame.bindings;
-var bmap__$1 = cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (acc,p__39456){
-var vec__39457 = p__39456;
-var var_STAR_ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39457,(0),null);
-var val_STAR_ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39457,(1),null);
+var bmap__$1 = cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (acc,p__38804){
+var vec__38805 = p__38804;
+var var_STAR_ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__38805,(0),null);
+var val_STAR_ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__38805,(1),null);
 if(cljs.core.not(sci.impl.vars.dynamic_QMARK_(var_STAR_))){
-throw (new Error(["Can't dynamically bind non-dynamic var ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(var_STAR_)].join('')));
+throw (new Error((""+"Can't dynamically bind non-dynamic var "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(var_STAR_))));
 } else {
 }
 
@@ -379,9 +347,24 @@ sci.impl.vars.setThreadBound(var_STAR_,true);
 
 return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(acc,var_STAR_,(new sci.impl.vars.TBox(null,val_STAR_)));
 }),bmap,bindings);
+sci.impl.vars.bump_var_epoch_BANG_();
+
 return sci.impl.vars.reset_thread_binding_frame((new sci.impl.vars.Frame(bmap__$1,frame)));
 });
+/**
+ * Binds var* to val* in a new frame.
+ *   var* must be dynamic and thread-bound.
+ */
+sci.impl.vars.push_thread_binding = (function sci$impl$vars$push_thread_binding(var_STAR_,val_STAR_){
+var frame = sci.impl.vars.get_thread_binding_frame();
+var bmap = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(frame.bindings,var_STAR_,(new sci.impl.vars.TBox(null,val_STAR_)));
+sci.impl.vars.bump_var_epoch_BANG_();
+
+return sci.impl.vars.reset_thread_binding_frame((new sci.impl.vars.Frame(bmap,frame)));
+});
 sci.impl.vars.pop_thread_bindings = (function sci$impl$vars$pop_thread_bindings(){
+sci.impl.vars.bump_var_epoch_BANG_();
+
 var temp__5823__auto__ = sci.impl.vars.get_thread_binding_frame().prev;
 if(cljs.core.truth_(temp__5823__auto__)){
 var f = temp__5823__auto__;
@@ -400,14 +383,14 @@ var ret = cljs.core.PersistentArrayMap.EMPTY;
 var kvs = cljs.core.seq(f.bindings);
 while(true){
 if(kvs){
-var vec__39463 = cljs.core.first(kvs);
-var var_STAR_ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39463,(0),null);
-var tbox = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39463,(1),null);
+var vec__38812 = cljs.core.first(kvs);
+var var_STAR_ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__38812,(0),null);
+var tbox = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__38812,(1),null);
 var tbox_val = tbox.sci$impl$types$IBox$getVal$arity$1(null);
-var G__39495 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(ret,var_STAR_,tbox_val);
-var G__39496 = cljs.core.next(kvs);
-ret = G__39495;
-kvs = G__39496;
+var G__38838 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(ret,var_STAR_,tbox_val);
+var G__38839 = cljs.core.next(kvs);
+ret = G__38838;
+kvs = G__38839;
 continue;
 } else {
 return ret;
@@ -427,89 +410,89 @@ return null;
 sci.impl.vars.binding_conveyor_fn = (function sci$impl$vars$binding_conveyor_fn(f){
 var frame = sci.impl.vars.clone_thread_binding_frame();
 return (function() {
-var G__39498 = null;
-var G__39498__0 = (function (){
+var G__38840 = null;
+var G__38840__0 = (function (){
 sci.impl.vars.reset_thread_binding_frame(frame);
 
 return (f.cljs$core$IFn$_invoke$arity$0 ? f.cljs$core$IFn$_invoke$arity$0() : f.call(null));
 });
-var G__39498__1 = (function (x){
+var G__38840__1 = (function (x){
 sci.impl.vars.reset_thread_binding_frame(frame);
 
 return (f.cljs$core$IFn$_invoke$arity$1 ? f.cljs$core$IFn$_invoke$arity$1(x) : f.call(null,x));
 });
-var G__39498__2 = (function (x,y){
+var G__38840__2 = (function (x,y){
 sci.impl.vars.reset_thread_binding_frame(frame);
 
 return (f.cljs$core$IFn$_invoke$arity$2 ? f.cljs$core$IFn$_invoke$arity$2(x,y) : f.call(null,x,y));
 });
-var G__39498__3 = (function (x,y,z){
+var G__38840__3 = (function (x,y,z){
 sci.impl.vars.reset_thread_binding_frame(frame);
 
 return (f.cljs$core$IFn$_invoke$arity$3 ? f.cljs$core$IFn$_invoke$arity$3(x,y,z) : f.call(null,x,y,z));
 });
-var G__39498__4 = (function() { 
-var G__39500__delegate = function (x,y,z,args){
+var G__38840__4 = (function() { 
+var G__38841__delegate = function (x,y,z,args){
 sci.impl.vars.reset_thread_binding_frame(frame);
 
 return cljs.core.apply.cljs$core$IFn$_invoke$arity$5(f,x,y,z,args);
 };
-var G__39500 = function (x,y,z,var_args){
+var G__38841 = function (x,y,z,var_args){
 var args = null;
 if (arguments.length > 3) {
-var G__39501__i = 0, G__39501__a = new Array(arguments.length -  3);
-while (G__39501__i < G__39501__a.length) {G__39501__a[G__39501__i] = arguments[G__39501__i + 3]; ++G__39501__i;}
-  args = new cljs.core.IndexedSeq(G__39501__a,0,null);
+var G__38842__i = 0, G__38842__a = new Array(arguments.length -  3);
+while (G__38842__i < G__38842__a.length) {G__38842__a[G__38842__i] = arguments[G__38842__i + 3]; ++G__38842__i;}
+  args = new cljs.core.IndexedSeq(G__38842__a,0,null);
 } 
-return G__39500__delegate.call(this,x,y,z,args);};
-G__39500.cljs$lang$maxFixedArity = 3;
-G__39500.cljs$lang$applyTo = (function (arglist__39502){
-var x = cljs.core.first(arglist__39502);
-arglist__39502 = cljs.core.next(arglist__39502);
-var y = cljs.core.first(arglist__39502);
-arglist__39502 = cljs.core.next(arglist__39502);
-var z = cljs.core.first(arglist__39502);
-var args = cljs.core.rest(arglist__39502);
-return G__39500__delegate(x,y,z,args);
+return G__38841__delegate.call(this,x,y,z,args);};
+G__38841.cljs$lang$maxFixedArity = 3;
+G__38841.cljs$lang$applyTo = (function (arglist__38843){
+var x = cljs.core.first(arglist__38843);
+arglist__38843 = cljs.core.next(arglist__38843);
+var y = cljs.core.first(arglist__38843);
+arglist__38843 = cljs.core.next(arglist__38843);
+var z = cljs.core.first(arglist__38843);
+var args = cljs.core.rest(arglist__38843);
+return G__38841__delegate(x,y,z,args);
 });
-G__39500.cljs$core$IFn$_invoke$arity$variadic = G__39500__delegate;
-return G__39500;
+G__38841.cljs$core$IFn$_invoke$arity$variadic = G__38841__delegate;
+return G__38841;
 })()
 ;
-G__39498 = function(x,y,z,var_args){
+G__38840 = function(x,y,z,var_args){
 var args = var_args;
 switch(arguments.length){
 case 0:
-return G__39498__0.call(this);
+return G__38840__0.call(this);
 case 1:
-return G__39498__1.call(this,x);
+return G__38840__1.call(this,x);
 case 2:
-return G__39498__2.call(this,x,y);
+return G__38840__2.call(this,x,y);
 case 3:
-return G__39498__3.call(this,x,y,z);
+return G__38840__3.call(this,x,y,z);
 default:
-var G__39503 = null;
+var G__38844 = null;
 if (arguments.length > 3) {
-var G__39504__i = 0, G__39504__a = new Array(arguments.length -  3);
-while (G__39504__i < G__39504__a.length) {G__39504__a[G__39504__i] = arguments[G__39504__i + 3]; ++G__39504__i;}
-G__39503 = new cljs.core.IndexedSeq(G__39504__a,0,null);
+var G__38845__i = 0, G__38845__a = new Array(arguments.length -  3);
+while (G__38845__i < G__38845__a.length) {G__38845__a[G__38845__i] = arguments[G__38845__i + 3]; ++G__38845__i;}
+G__38844 = new cljs.core.IndexedSeq(G__38845__a,0,null);
 }
-return G__39498__4.cljs$core$IFn$_invoke$arity$variadic(x,y,z, G__39503);
+return G__38840__4.cljs$core$IFn$_invoke$arity$variadic(x,y,z, G__38844);
 }
 throw(new Error('Invalid arity: ' + arguments.length));
 };
-G__39498.cljs$lang$maxFixedArity = 3;
-G__39498.cljs$lang$applyTo = G__39498__4.cljs$lang$applyTo;
-G__39498.cljs$core$IFn$_invoke$arity$0 = G__39498__0;
-G__39498.cljs$core$IFn$_invoke$arity$1 = G__39498__1;
-G__39498.cljs$core$IFn$_invoke$arity$2 = G__39498__2;
-G__39498.cljs$core$IFn$_invoke$arity$3 = G__39498__3;
-G__39498.cljs$core$IFn$_invoke$arity$variadic = G__39498__4.cljs$core$IFn$_invoke$arity$variadic;
-return G__39498;
+G__38840.cljs$lang$maxFixedArity = 3;
+G__38840.cljs$lang$applyTo = G__38840__4.cljs$lang$applyTo;
+G__38840.cljs$core$IFn$_invoke$arity$0 = G__38840__0;
+G__38840.cljs$core$IFn$_invoke$arity$1 = G__38840__1;
+G__38840.cljs$core$IFn$_invoke$arity$2 = G__38840__2;
+G__38840.cljs$core$IFn$_invoke$arity$3 = G__38840__3;
+G__38840.cljs$core$IFn$_invoke$arity$variadic = G__38840__4.cljs$core$IFn$_invoke$arity$variadic;
+return G__38840;
 })()
 });
 sci.impl.vars.throw_unbound_call_exception = (function sci$impl$vars$throw_unbound_call_exception(the_var){
-throw (new Error(["Attempting to call unbound fn: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(the_var)].join('')));
+throw (new Error((""+"Attempting to call unbound fn: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(the_var))));
 });
 
 /**
@@ -524,14 +507,14 @@ this.cljs$lang$protocol_mask$partition1$ = 0;
 (sci.impl.vars.SciUnbound.prototype.toString = (function (){
 var self__ = this;
 var _ = this;
-return ["Unbound: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(self__.the_var)].join('');
+return (""+"Unbound: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(self__.the_var));
 }));
 
-(sci.impl.vars.SciUnbound.prototype.call = (function (unused__11801__auto__){
+(sci.impl.vars.SciUnbound.prototype.call = (function (unused__2830__auto__){
 var self__ = this;
 var self__ = this;
-var G__39467 = (arguments.length - (1));
-switch (G__39467) {
+var G__38816 = (arguments.length - (1));
+switch (G__38816) {
 case (0):
 return self__.cljs$core$IFn$_invoke$arity$0();
 
@@ -621,15 +604,20 @@ return self__.cljs$core$IFn$_invoke$arity$21((arguments[(1)]),(arguments[(2)]),(
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1((arguments.length - (1)))].join('')));
+throw (new Error((""+"Invalid arity: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1((arguments.length - (1))))));
 
 }
 }));
 
-(sci.impl.vars.SciUnbound.prototype.apply = (function (self__,args39466){
+(sci.impl.vars.SciUnbound.prototype.apply = (function (self__,args38815){
 var self__ = this;
 var self____$1 = this;
-return self____$1.call.apply(self____$1,[self____$1].concat(cljs.core.aclone(args39466)));
+var args__2831__auto__ = cljs.core.aclone(args38815);
+return self____$1.call.apply(self____$1,[self____$1].concat((((args__2831__auto__.length > (20)))?(function (){var G__38817 = args__2831__auto__.slice((0),(20));
+G__38817.push(args__2831__auto__.slice((20)));
+
+return G__38817;
+})():args__2831__auto__)));
 }));
 
 (sci.impl.vars.SciUnbound.prototype.cljs$core$IFn$_invoke$arity$0 = (function (){
@@ -772,8 +760,8 @@ return new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMP
 
 (sci.impl.vars.SciUnbound.cljs$lang$ctorStr = "sci.impl.vars/SciUnbound");
 
-(sci.impl.vars.SciUnbound.cljs$lang$ctorPrWriter = (function (this__5310__auto__,writer__5311__auto__,opt__5312__auto__){
-return cljs.core._write(writer__5311__auto__,"sci.impl.vars/SciUnbound");
+(sci.impl.vars.SciUnbound.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
+return cljs.core._write(writer__5456__auto__,"sci.impl.vars/SciUnbound");
 }));
 
 /**
@@ -803,37 +791,37 @@ return sym;
 }
 });
 sci.impl.vars.alter_var_root = (function sci$impl$vars$alter_var_root(var_args){
-var G__39477 = arguments.length;
-switch (G__39477) {
+var G__38828 = arguments.length;
+switch (G__38828) {
 case 2:
 return sci.impl.vars.alter_var_root.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
 break;
 default:
-var args_arr__5774__auto__ = [];
-var len__5749__auto___39510 = arguments.length;
-var i__5750__auto___39511 = (0);
+var args_arr__5922__auto__ = [];
+var len__5897__auto___38851 = arguments.length;
+var i__5898__auto___38852 = (0);
 while(true){
-if((i__5750__auto___39511 < len__5749__auto___39510)){
-args_arr__5774__auto__.push((arguments[i__5750__auto___39511]));
+if((i__5898__auto___38852 < len__5897__auto___38851)){
+args_arr__5922__auto__.push((arguments[i__5898__auto___38852]));
 
-var G__39512 = (i__5750__auto___39511 + (1));
-i__5750__auto___39511 = G__39512;
+var G__38853 = (i__5898__auto___38852 + (1));
+i__5898__auto___38852 = G__38853;
 continue;
 } else {
 }
 break;
 }
 
-var argseq__5775__auto__ = ((((2) < args_arr__5774__auto__.length))?(new cljs.core.IndexedSeq(args_arr__5774__auto__.slice((2)),(0),null)):null);
-return sci.impl.vars.alter_var_root.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),(arguments[(1)]),argseq__5775__auto__);
+var argseq__5923__auto__ = ((((2) < args_arr__5922__auto__.length))?(new cljs.core.IndexedSeq(args_arr__5922__auto__.slice((2)),(0),null)):null);
+return sci.impl.vars.alter_var_root.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),(arguments[(1)]),argseq__5923__auto__);
 
 }
 });
 
 (sci.impl.vars.alter_var_root.cljs$core$IFn$_invoke$arity$2 = (function (v,f){
-return sci.impl.vars.bindRoot(v,(function (){var G__39478 = sci.impl.vars.getRawRoot(v);
-return (f.cljs$core$IFn$_invoke$arity$1 ? f.cljs$core$IFn$_invoke$arity$1(G__39478) : f.call(null,G__39478));
+return sci.impl.vars.bindRoot(v,(function (){var G__38829 = sci.impl.vars.getRawRoot(v);
+return (f.cljs$core$IFn$_invoke$arity$1 ? f.cljs$core$IFn$_invoke$arity$1(G__38829) : f.call(null,G__38829));
 })());
 }));
 
@@ -842,13 +830,13 @@ return sci.impl.vars.bindRoot(v,cljs.core.apply.cljs$core$IFn$_invoke$arity$3(f,
 }));
 
 /** @this {Function} */
-(sci.impl.vars.alter_var_root.cljs$lang$applyTo = (function (seq39474){
-var G__39475 = cljs.core.first(seq39474);
-var seq39474__$1 = cljs.core.next(seq39474);
-var G__39476 = cljs.core.first(seq39474__$1);
-var seq39474__$2 = cljs.core.next(seq39474__$1);
-var self__5734__auto__ = this;
-return self__5734__auto__.cljs$core$IFn$_invoke$arity$variadic(G__39475,G__39476,seq39474__$2);
+(sci.impl.vars.alter_var_root.cljs$lang$applyTo = (function (seq38825){
+var G__38826 = cljs.core.first(seq38825);
+var seq38825__$1 = cljs.core.next(seq38825);
+var G__38827 = cljs.core.first(seq38825__$1);
+var seq38825__$2 = cljs.core.next(seq38825__$1);
+var self__5882__auto__ = this;
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__38826,G__38827,seq38825__$2);
 }));
 
 (sci.impl.vars.alter_var_root.cljs$lang$maxFixedArity = (2));

@@ -1,3 +1,22 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./re_frame.config.js";
+import "./re_frame.events.js";
+import "./re_frame.subs.js";
+import "./re_frame.interop.js";
+import "./re_frame.db.js";
+import "./re_frame.fx.js";
+import "./re_frame.cofx.js";
+import "./re_frame.router.js";
+import "./re_frame.settings.js";
+import "./re_frame.loggers.js";
+import "./re_frame.registrar.js";
+import "./re_frame.interceptor.js";
+import "./re_frame.std_interceptors.js";
+import "./re_frame.flow.alpha.js";
+import "./re_frame.trace.js";
+import "./re_frame.utils.js";
+import "./clojure.set.js";
 goog.provide('re_frame.core');
 /**
  * Queue `event` for processing (handling).
@@ -12,8 +31,12 @@ goog.provide('re_frame.core');
  * 
  *   Usage:
  * 
- *    #!clj
+ *    
  *    (dispatch [:order "pizza" {:supreme 2 :meatlovers 1 :veg 1}])
+ * 
+ *   See also: `dispatch-with` for per-dispatch fx substitution,
+ *   `dispatch-and-settle` for awaiting a dispatch cascade, and
+ *   `re-frame.core-instrumented/dispatch` for DEBUG call-site source metadata.
  *   
  */
 re_frame.core.dispatch = (function re_frame$core$dispatch(event){
@@ -40,12 +63,144 @@ return re_frame.router.dispatch(event);
  * 
  *   Usage:
  * 
- *    #!clj
+ *    
  *    (dispatch-sync [:sing :falsetto "piano accordion"])
+ * 
+ *   See also: `dispatch-sync-with` for synchronous fx substitution,
+ *   and `re-frame.core-instrumented/dispatch-sync` for DEBUG call-site source
+ *   metadata.
  *   
  */
 re_frame.core.dispatch_sync = (function re_frame$core$dispatch_sync(event){
 return re_frame.router.dispatch_sync(event);
+});
+/**
+ * Dispatch `event` with selected fx handlers temporarily
+ * substituted for the duration of the dispatch (and any
+ * `:fx [:dispatch ...]` cascade).
+ * 
+ * `overrides` is a `{fx-id stub-fn}` map. For each fx-id present,
+ * `stub-fn` is invoked instead of the registered handler when an
+ * effect of that id fires. Stub fns must mirror the contract of
+ * the original — same return shape, same callback / promise
+ * lifecycle.
+ * 
+ * Use cases:
+ * - Dry-run dispatches in dev: fire an event, observe its
+ *   `:effects` and the `app-db` change, but stub `:http-xhrio`
+ *   / navigation / local-storage so probing is safe.
+ * - Test scenarios that don't want to install global stubs.
+ * - REPL exploration with reversible side-effects.
+ * 
+ * Cascade: overrides apply to ALL events fired in the cascade —
+ * children queued via `:fx [:dispatch ...]` inherit the
+ * substitution map (via event metadata; see
+ * `re-frame.fx` for the propagation mechanism).
+ * 
+ * Restore: no try/finally needed. The override is carried as
+ * event metadata, not via a global state mutation; it expires
+ * when the event finishes processing. Two overlapping
+ * `dispatch-with` calls each carry their own meta and don't
+ * interfere.
+ * 
+ * Returns nil (matches `dispatch`).
+ * 
+ *     (dispatch-with [:user/login {:email "..." :password "..."}]
+ *                    {:http-xhrio (fn [req]
+ *                                   ;; mimic xhrio's on-success contract:
+ *                                   (re-frame.core/dispatch
+ *                                     (conj (:on-success req) {:stubbed true})))})
+ *   
+ */
+re_frame.core.dispatch_with = (function re_frame$core$dispatch_with(event,overrides){
+return re_frame.router.dispatch(cljs.core.vary_meta.cljs$core$IFn$_invoke$arity$4(event,cljs.core.assoc,new cljs.core.Keyword("re-frame","fx-overrides","re-frame/fx-overrides",1984520294),overrides));
+});
+/**
+ * Like `dispatch-with`, but processes the event synchronously
+ * (matching the difference between `dispatch` and
+ * `dispatch-sync`). Overrides apply to the event and any
+ * `:fx [:dispatch ...]` cascade it starts.
+ * 
+ *     (dispatch-sync-with [:user/login {:email "..."}]
+ *                         {:http-xhrio (fn [req] ...)})
+ * 
+ * See `dispatch-with` for the full override semantics.
+ */
+re_frame.core.dispatch_sync_with = (function re_frame$core$dispatch_sync_with(event,overrides){
+return re_frame.router.dispatch_sync(cljs.core.vary_meta.cljs$core$IFn$_invoke$arity$4(event,cljs.core.assoc,new cljs.core.Keyword("re-frame","fx-overrides","re-frame/fx-overrides",1984520294),overrides));
+});
+/**
+ * Dispatch `event` and return a deferred value that resolves once
+ * the event AND its synchronous cascade of `:fx [:dispatch ...]`
+ * children settle.
+ * 
+ * Resolves to:
+ *   {:ok? true :root-epoch <epoch> :cascaded-epochs [<epoch> ...]}
+ *   {:ok? false :reason :timeout :event ev :captured-epochs [...]}
+ * 
+ * CLJS returns a JS Promise; CLJ returns a `clojure.core/promise`.
+ * In both cases the resolved value is a Clojure map — CLJS callers
+ * should NOT `js->clj` it.
+ * 
+ * `opts` (all optional):
+ *   :timeout-ms        int  ; default 5000 — overall budget
+ *   :settle-window-ms  int  ; default 100  — quiet period before
+ *                           ;                declaring the cascade
+ *                           ;                settled
+ *   :include-cascaded? bool ; default true — include child epochs
+ *                           ;                fired via :fx [:dispatch ...]
+ *   :overrides         map  ; fx-id -> stub-fn, as in dispatch-with;
+ *                           ; inherited by the synchronous cascade
+ * 
+ * USAGE
+ * 
+ *   ;; CLJS — await the promise
+ *   (-> (dispatch-and-settle [:cart/checkout])
+ *       (.then (fn [result] (...))))
+ * 
+ *   ;; CLJ — deref the promise (blocks until resolved)
+ *   (deref (dispatch-and-settle [:cart/checkout]))
+ * 
+ *   ;; Override selected fx handlers while awaiting the cascade
+ *   (deref (dispatch-and-settle [:cart/checkout]
+ *                                {:overrides {:http-xhrio stub-success}}))
+ * 
+ * IMPLEMENTATION
+ * 
+ * See `re-frame.router/dispatch-and-settle` for the long comment
+ * covering the four design questions resolved (settle definition,
+ * cascade depth, promise vs channel, leverage of register-epoch-cb)
+ * and the v1 limitations around async effects.
+ */
+re_frame.core.dispatch_and_settle = (function re_frame$core$dispatch_and_settle(var_args){
+var G__27829 = arguments.length;
+switch (G__27829) {
+case 1:
+return re_frame.core.dispatch_and_settle.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
+
+break;
+case 2:
+return re_frame.core.dispatch_and_settle.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
+
+break;
+default:
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
+
+}
+});
+
+(re_frame.core.dispatch_and_settle.cljs$core$IFn$_invoke$arity$1 = (function (event){
+return re_frame.router.dispatch_and_settle.cljs$core$IFn$_invoke$arity$1(event);
+}));
+
+(re_frame.core.dispatch_and_settle.cljs$core$IFn$_invoke$arity$2 = (function (event,opts){
+return re_frame.router.dispatch_and_settle.cljs$core$IFn$_invoke$arity$2(event,opts);
+}));
+
+(re_frame.core.dispatch_and_settle.cljs$lang$maxFixedArity = 2);
+
+re_frame.core._reg_event = (function re_frame$core$_reg_event(id,interceptors,handler__GT_interceptor,handler){
+return re_frame.events.register(id,new cljs.core.PersistentVector(null, 6, 5, cljs.core.PersistentVector.EMPTY_NODE, [re_frame.cofx.inject_db,re_frame.fx.do_fx,re_frame.flow.alpha.interceptor,re_frame.std_interceptors.inject_global_interceptors,interceptors,(handler__GT_interceptor.cljs$core$IFn$_invoke$arity$1 ? handler__GT_interceptor.cljs$core$IFn$_invoke$arity$1(handler) : handler__GT_interceptor.call(null,handler))], null));
 });
 /**
  * Register the given event `handler` (function) for the given `id`. Optionally, provide
@@ -55,9 +210,10 @@ return re_frame.router.dispatch_sync(event);
  *  - `handler` is a function: (db event) -> db
  *  - `interceptors` is a collection of interceptors. Will be flattened and nils removed.
  * 
+ * 
  *   Example Usage:
  * 
- *    #!clj
+ * 
  *    (reg-event-db
  *      :token
  *      (fn [db event]
@@ -65,7 +221,7 @@ return re_frame.router.dispatch_sync(event);
  * 
  *   Or perhaps:
  * 
- *    #!clj
+ * 
  *    (reg-event-db
  *      :namespaced/id           ;; <-- namespaced keywords are often used
  *      [one two three]          ;; <-- a seq of interceptors
@@ -73,11 +229,14 @@ return re_frame.router.dispatch_sync(event);
  *        (-> db
  *          (dissoc arg1)
  *          (update :key + arg2))))   ;; return updated db
+ * 
+ *   See also: `re-frame.core-instrumented/reg-event-db` for DEBUG call-site source
+ *   metadata on registered handlers.
  *   
  */
 re_frame.core.reg_event_db = (function re_frame$core$reg_event_db(var_args){
-var G__26727 = arguments.length;
-switch (G__26727) {
+var G__27833 = arguments.length;
+switch (G__27833) {
 case 2:
 return re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -87,7 +246,7 @@ return re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$3((arguments[(0)])
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -97,7 +256,7 @@ return re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$3(id,null,handler)
 }));
 
 (re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$3 = (function (id,interceptors,handler){
-return re_frame.events.register(id,new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [re_frame.cofx.inject_db,re_frame.fx.do_fx,re_frame.std_interceptors.inject_global_interceptors,interceptors,re_frame.std_interceptors.db_handler__GT_interceptor(handler)], null));
+return re_frame.core._reg_event(id,interceptors,re_frame.std_interceptors.db_handler__GT_interceptor,handler);
 }));
 
 (re_frame.core.reg_event_db.cljs$lang$maxFixedArity = 3);
@@ -113,7 +272,7 @@ return re_frame.events.register(id,new cljs.core.PersistentVector(null, 5, 5, cl
  * 
  *   Example Usage:
  * 
- *    #!clj
+ * 
  *    (reg-event-fx
  *      :event-id
  *      (fn [cofx event]
@@ -122,18 +281,21 @@ return re_frame.events.register(id,new cljs.core.PersistentVector(null, 5, 5, cl
  * 
  *   Or perhaps:
  * 
- *    #!clj
+ * 
  *    (reg-event-fx
  *      :namespaced/id           ;; <-- namespaced keywords are often used
  *      [one two three]          ;; <-- a seq of interceptors
  *      (fn [{:keys [db] :as cofx} [_ arg1 arg2]] ;; destructure both arguments
  *        {:db (assoc db :some-key arg1)          ;; return a map of effects
  *         :fx [[:dispatch [:some-event arg2]]]}))
+ * 
+ *   See also: `re-frame.core-instrumented/reg-event-fx` for DEBUG call-site source
+ *   metadata on registered handlers.
  *   
  */
 re_frame.core.reg_event_fx = (function re_frame$core$reg_event_fx(var_args){
-var G__26735 = arguments.length;
-switch (G__26735) {
+var G__27835 = arguments.length;
+switch (G__27835) {
 case 2:
 return re_frame.core.reg_event_fx.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -143,7 +305,7 @@ return re_frame.core.reg_event_fx.cljs$core$IFn$_invoke$arity$3((arguments[(0)])
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -153,7 +315,7 @@ return re_frame.core.reg_event_fx.cljs$core$IFn$_invoke$arity$3(id,null,handler)
 }));
 
 (re_frame.core.reg_event_fx.cljs$core$IFn$_invoke$arity$3 = (function (id,interceptors,handler){
-return re_frame.events.register(id,new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [re_frame.cofx.inject_db,re_frame.fx.do_fx,re_frame.std_interceptors.inject_global_interceptors,interceptors,re_frame.std_interceptors.fx_handler__GT_interceptor(handler)], null));
+return re_frame.core._reg_event(id,interceptors,re_frame.std_interceptors.fx_handler__GT_interceptor,handler);
 }));
 
 (re_frame.core.reg_event_fx.cljs$lang$maxFixedArity = 3);
@@ -169,7 +331,7 @@ return re_frame.events.register(id,new cljs.core.PersistentVector(null, 5, 5, cl
  * 
  *   Example Usage:
  * 
- *    #!clj
+ * 
  *    (reg-event-ctx
  *      :event-id
  *      (fn [{:keys [coeffects] :as context}]
@@ -182,11 +344,14 @@ return re_frame.events.register(id,new cljs.core.PersistentVector(null, 5, 5, cl
  *                           function3)
  *              effects  (select-keys result [:db :fx])]
  *           (assoc context :effects effects))))
+ * 
+ *   See also: `re-frame.core-instrumented/reg-event-ctx` for DEBUG call-site source
+ *   metadata on registered handlers.
  *   
  */
 re_frame.core.reg_event_ctx = (function re_frame$core$reg_event_ctx(var_args){
-var G__26740 = arguments.length;
-switch (G__26740) {
+var G__27837 = arguments.length;
+switch (G__27837) {
 case 2:
 return re_frame.core.reg_event_ctx.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -196,7 +361,7 @@ return re_frame.core.reg_event_ctx.cljs$core$IFn$_invoke$arity$3((arguments[(0)]
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -206,7 +371,7 @@ return re_frame.core.reg_event_ctx.cljs$core$IFn$_invoke$arity$3(id,null,handler
 }));
 
 (re_frame.core.reg_event_ctx.cljs$core$IFn$_invoke$arity$3 = (function (id,interceptors,handler){
-return re_frame.events.register(id,new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [re_frame.cofx.inject_db,re_frame.fx.do_fx,re_frame.std_interceptors.inject_global_interceptors,interceptors,re_frame.std_interceptors.ctx_handler__GT_interceptor(handler)], null));
+return re_frame.core._reg_event(id,interceptors,re_frame.std_interceptors.ctx_handler__GT_interceptor,handler);
 }));
 
 (re_frame.core.reg_event_ctx.cljs$lang$maxFixedArity = 3);
@@ -221,8 +386,8 @@ return re_frame.events.register(id,new cljs.core.PersistentVector(null, 5, 5, cl
  *   console if it finds no matching registration.
  */
 re_frame.core.clear_event = (function re_frame$core$clear_event(var_args){
-var G__26742 = arguments.length;
-switch (G__26742) {
+var G__27839 = arguments.length;
+switch (G__27839) {
 case 0:
 return re_frame.core.clear_event.cljs$core$IFn$_invoke$arity$0();
 
@@ -232,7 +397,7 @@ return re_frame.core.clear_event.cljs$core$IFn$_invoke$arity$1((arguments[(0)]))
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -284,7 +449,7 @@ return re_frame.registrar.clear_handlers.cljs$core$IFn$_invoke$arity$2(re_frame.
  *   1. A function that will accept two parameters, the `input-values` and `query-vector`. This is the
  *   standard way to provide a `computation-function`
  * 
- *        #!clj
+ * 
  *        (reg-sub
  *          :query-id
  *          (fn [input-values query-vector]
@@ -292,7 +457,7 @@ return re_frame.registrar.clear_handlers.cljs$core$IFn$_invoke$arity$2(re_frame.
  * 
  *   2. A single sugary tuple of `:->` and a 1-arity `computation-function`:
  * 
- *        #!clj
+ * 
  *        (reg-sub
  *          :query-id
  *          :-> computation-fn)
@@ -306,7 +471,7 @@ return re_frame.registrar.clear_handlers.cljs$core$IFn$_invoke$arity$2(re_frame.
  *    from the `input-values`. As shown below, this subscription will simply retrieve
  *    the value associated with the `:foo` key in our db:
  * 
- *        #!clj
+ * 
  *        (reg-sub
  *          :query-id
  *          (fn [db _]    ;; :<---- trivial boilerplate we might want to skip over
@@ -315,7 +480,7 @@ return re_frame.registrar.clear_handlers.cljs$core$IFn$_invoke$arity$2(re_frame.
  *    This is slightly more boilerplate than we might like to do,
  *    as we can use a keyword directly as a function, and we might like to do this:
  * 
- *        #!clj
+ * 
  *        (reg-sub
  *          :query-id
  *          :foo)  ;; :<---- This could be dangerous. If `:foo` is not in db, we get the `query-vector` instead of `nil`.
@@ -323,7 +488,7 @@ return re_frame.registrar.clear_handlers.cljs$core$IFn$_invoke$arity$2(re_frame.
  *    By using `:->` our function would not contain the `query-vector`, and any
  *    missing keys would be represented as such:
  * 
- *        #!clj
+ * 
  *        (reg-sub
  *          :query-id
  *          :-> :foo)
@@ -334,7 +499,7 @@ return re_frame.registrar.clear_handlers.cljs$core$IFn$_invoke$arity$2(re_frame.
  * 
  *   3. A single sugary tuple of `:=>` and a multi-arity `computation-function`
  * 
- *        #!clj
+ * 
  *        (reg-sub
  *          :query-id
  *          :=> computation-fn)
@@ -344,7 +509,7 @@ return re_frame.registrar.clear_handlers.cljs$core$IFn$_invoke$arity$2(re_frame.
  *    To use them in variation #1, we need to destructure our `computation-function` parameters
  *    in order to use them.
  * 
- *        #!clj
+ * 
  *        (reg-sub
  *          :query-id
  *          (fn [db [_ foo]]
@@ -355,7 +520,7 @@ return re_frame.registrar.clear_handlers.cljs$core$IFn$_invoke$arity$2(re_frame.
  *    instead, so we might be able to use a multi-arity function directly as our `computation-function`.
  *    A rewrite of the above sub using this sugary syntax would look like this:
  * 
- *        #!clj
+ * 
  *        (reg-sub
  *          :query-id
  *          :=> vector)  ;; :<---- Could also be `(fn [db foo] [db foo])`
@@ -383,7 +548,7 @@ return re_frame.registrar.clear_handlers.cljs$core$IFn$_invoke$arity$2(re_frame.
  * 
  *   **First variation** - no input signal function given:
  * 
- *    #!clj
+ * 
  *    (reg-sub
  *      :query-id
  *      a-computation-fn)   ;; has signature:  (fn [db query-vec]  ... ret-value)
@@ -395,7 +560,7 @@ return re_frame.registrar.clear_handlers.cljs$core$IFn$_invoke$arity$2(re_frame.
  * 
  *   **Second variation** - a signal function is explicitly supplied:
  * 
- *    #!clj
+ * 
  *    (reg-sub
  *      :query-id
  *      signal-fn     ;; <-- here
@@ -414,7 +579,7 @@ return re_frame.registrar.clear_handlers.cljs$core$IFn$_invoke$arity$2(re_frame.
  * 
  *   This example `signal function` returns a 2-vector of input signals.
  * 
- *    #!clj
+ * 
  *    (fn [query-vec dynamic-vec]
  *       [(subscribe [:a-sub])
  *        (subscribe [:b-sub])])
@@ -422,26 +587,26 @@ return re_frame.registrar.clear_handlers.cljs$core$IFn$_invoke$arity$2(re_frame.
  *   The associated computation function must be written
  *   to expect a 2-vector of values for its first argument:
  * 
- *    #!clj
+ * 
  *    (fn [[a b] query-vec]     ;; 1st argument is a seq of two values
  *      ....)
  * 
  *   If, on the other hand, the signal function was simpler and returned a singleton, like this:
  * 
- *    #!clj
+ * 
  *    (fn [query-vec dynamic-vec]
  *      (subscribe [:a-sub]))      ;; <-- returning a singleton
  * 
  *   then the associated computation function must be written to expect a single value
  *   as the 1st argument:
  * 
- *    #!clj
+ * 
  *    (fn [a query-vec]       ;; 1st argument is a single value
  *       ...)
  * 
  *   Further Note: variation #1 above, in which an `signal-fn` was not supplied, like this:
  * 
- *    #!clj
+ * 
  *    (reg-sub
  *      :query-id
  *      a-computation-fn)   ;; has signature:  (fn [db query-vec]  ... ret-value)
@@ -449,7 +614,7 @@ return re_frame.registrar.clear_handlers.cljs$core$IFn$_invoke$arity$2(re_frame.
  *   is the equivalent of using this
  *   2nd variation and explicitly supplying a `signal-fn` which returns `app-db`:
  * 
- *    #!clj
+ * 
  *    (reg-sub
  *      :query-id
  *      (fn [_ _]  re-frame/app-db)   ;; <--- explicit signal-fn
@@ -457,7 +622,7 @@ return re_frame.registrar.clear_handlers.cljs$core$IFn$_invoke$arity$2(re_frame.
  * 
  *   **Third variation** - syntax Sugar
  * 
- *    #!clj
+ * 
  *    (reg-sub
  *      :a-b-sub
  *      :<- [:a-sub]
@@ -471,7 +636,7 @@ return re_frame.registrar.clear_handlers.cljs$core$IFn$_invoke$arity$2(re_frame.
  *   If you supply only one pair a singleton will be supplied to the computation function,
  *   as if you had supplied a `signal-fn` returning only a single value:
  * 
- *    #!clj
+ * 
  *    (reg-sub
  *      :a-sub
  *      :<- [:a-sub]
@@ -482,37 +647,39 @@ return re_frame.registrar.clear_handlers.cljs$core$IFn$_invoke$arity$2(re_frame.
  *   and the direction of arrows shows the flow of data and functions. The example from
  *   directly above is reproduced here:
  * 
- *    #!clj
+ * 
  *    (reg-sub
  *      :a-b-sub
  *      :<- [:a-sub]
  *      :<- [:b-sub]
  *      :-> (partial zipmap [:a :b]))
  * 
+ * 
  *   For further understanding, read the tutorials, and look at the detailed comments in
  *   /examples/todomvc/src/subs.cljs.
  * 
- *   See also: `subscribe`
+ *   See also: `subscribe`, and `re-frame.core-instrumented/reg-sub` for DEBUG
+ *   call-site source metadata on registered subscription handlers.
  *   
  */
 re_frame.core.reg_sub = (function re_frame$core$reg_sub(var_args){
-var args__5755__auto__ = [];
-var len__5749__auto___26782 = arguments.length;
-var i__5750__auto___26783 = (0);
+var args__5903__auto__ = [];
+var len__5897__auto___27889 = arguments.length;
+var i__5898__auto___27890 = (0);
 while(true){
-if((i__5750__auto___26783 < len__5749__auto___26782)){
-args__5755__auto__.push((arguments[i__5750__auto___26783]));
+if((i__5898__auto___27890 < len__5897__auto___27889)){
+args__5903__auto__.push((arguments[i__5898__auto___27890]));
 
-var G__26784 = (i__5750__auto___26783 + (1));
-i__5750__auto___26783 = G__26784;
+var G__27891 = (i__5898__auto___27890 + (1));
+i__5898__auto___27890 = G__27891;
 continue;
 } else {
 }
 break;
 }
 
-var argseq__5756__auto__ = ((((1) < args__5755__auto__.length))?(new cljs.core.IndexedSeq(args__5755__auto__.slice((1)),(0),null)):null);
-return re_frame.core.reg_sub.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5756__auto__);
+var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.IndexedSeq(args__5903__auto__.slice((1)),(0),null)):null);
+return re_frame.core.reg_sub.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
 (re_frame.core.reg_sub.cljs$core$IFn$_invoke$arity$variadic = (function (query_id,args){
@@ -522,11 +689,11 @@ return cljs.core.apply.cljs$core$IFn$_invoke$arity$3(re_frame.subs.reg_sub,query
 (re_frame.core.reg_sub.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(re_frame.core.reg_sub.cljs$lang$applyTo = (function (seq26743){
-var G__26744 = cljs.core.first(seq26743);
-var seq26743__$1 = cljs.core.next(seq26743);
-var self__5734__auto__ = this;
-return self__5734__auto__.cljs$core$IFn$_invoke$arity$variadic(G__26744,seq26743__$1);
+(re_frame.core.reg_sub.cljs$lang$applyTo = (function (seq27840){
+var G__27841 = cljs.core.first(seq27840);
+var seq27840__$1 = cljs.core.next(seq27840);
+var self__5882__auto__ = this;
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__27841,seq27840__$1);
 }));
 
 /**
@@ -536,14 +703,14 @@ return self__5734__auto__.cljs$core$IFn$_invoke$arity$variadic(G__26744,seq26743
  * 
  *   To obtain the current value from the Signal, it must be dereferenced:
  * 
- *    #!clj
+ *    
  *    (let [signal (subscribe [:items])
  *          value  (deref signal)]     ;; could be written as @signal
  *      ...)
  * 
  * which is typically written tersely as simple:
  * 
- *    #!clj
+ *    
  *    (let [items  @(subscribe [:items])]
  *      ...)
  * 
@@ -556,13 +723,13 @@ return self__5734__auto__.cljs$core$IFn$_invoke$arity$variadic(G__26744,seq26743
  *   `dynv` exists for historical reasons and is borderline deprecated these days.
  *   It is a vector of signals. Re-frame will dereference each of them and pass a
  *   vector of their values to your subscription handler as a third argument.
- *   If there's logic determing __what__ query to subscribe __to__, consider
+ *   If there's logic determining __what__ query to subscribe __to__, consider
  *   expressing it in a `signal function`, or use `reg-sub-raw`. Failing that, `dynv`
  *   allows you to colocate this logic with the `subscribe` call.
  * 
  *   **Example Usage**:
  * 
- *    #!clj
+ *    
  *    (subscribe [:items])
  *    (subscribe [:items "blue" :small])
  *    (subscribe [:items {:colour "blue"  :size :small}])
@@ -576,7 +743,7 @@ return self__5734__auto__.cljs$core$IFn$_invoke$arity$variadic(G__26744,seq26743
  *   When used in a view function BE SURE to `deref` the returned value.
  *   In fact, to avoid any mistakes, some prefer to define:
  * 
- *    #!clj
+ *    
  *    (def <sub  (comp deref re-frame.core/subscribe))
  * 
  *   And then, within their views, they call  `(<sub [:items :small])` rather
@@ -587,12 +754,14 @@ return self__5734__auto__.cljs$core$IFn$_invoke$arity$variadic(G__26744,seq26743
  *   Two, or more, concurrent subscriptions for the same query will
  *   source reactive updates from the one executing handler.
  * 
- *   See also: `reg-sub`
+ *   See also: `reg-sub`, `re-frame.core-instrumented/subscribe` for DEBUG
+ *   call-site source metadata, and `query-v-for-reaction` for recovering
+ *   the query vector from a held reaction.
  *   
  */
 re_frame.core.subscribe = (function re_frame$core$subscribe(var_args){
-var G__26746 = arguments.length;
-switch (G__26746) {
+var G__27843 = arguments.length;
+switch (G__27843) {
 case 1:
 return re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -602,7 +771,7 @@ return re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(a
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -629,8 +798,8 @@ return re_frame.subs.subscribe.cljs$core$IFn$_invoke$arity$2(query,dynv);
  *   NOTE: Depending on the usecase, it may be necessary to call `clear-subscription-cache!` afterwards
  */
 re_frame.core.clear_sub = (function re_frame$core$clear_sub(var_args){
-var G__26748 = arguments.length;
-switch (G__26748) {
+var G__27845 = arguments.length;
+switch (G__27845) {
 case 0:
 return re_frame.core.clear_sub.cljs$core$IFn$_invoke$arity$0();
 
@@ -640,7 +809,7 @@ return re_frame.core.clear_sub.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -666,6 +835,31 @@ re_frame.core.reg_sub_raw = (function re_frame$core$reg_sub_raw(query_id,handler
 return re_frame.registrar.register_handler(re_frame.subs.kind,query_id,handler_fn);
 });
 /**
+ * Returns the query-v that produced `reaction`, or nil if the reaction
+ * is unknown to re-frame's subscription cache.
+ * 
+ * The inverse of `subscribe`: given a reaction held by tooling or a
+ * diagnostic recipe, recover the query-v that originally produced it.
+ * Backed by an object-identity-keyed reverse map maintained alongside
+ * the subscription cache; entries are cleared when the reaction is
+ * disposed.
+ */
+re_frame.core.query_v_for_reaction = (function re_frame$core$query_v_for_reaction(reaction){
+return re_frame.subs.query_v_for_reaction(reaction);
+});
+/**
+ * Returns a sequence of all currently-live query-vectors — one entry
+ * per active cached subscription.
+ * 
+ * A snapshot of the subscription cache at call time; does not update
+ * reactively. Useful for devtools and diagnostic tools that need to
+ * enumerate active subscriptions without relying on internal cache
+ * structure details.
+ */
+re_frame.core.live_query_vs = (function re_frame$core$live_query_vs(){
+return re_frame.subs.live_query_vs();
+});
+/**
  * Removes all subscriptions from the cache.
  * 
  *   This function can be used at development time or test time. Useful when hot reloading
@@ -685,9 +879,10 @@ return re_frame.subs.clear_subscription_cache_BANG_();
  *  - `handler` is a side-effecting function which takes a single argument and whose return
  *    value is ignored.
  * 
+ * 
  *   To use, first, associate `:effect2` with a handler:
  * 
- *    #!clj
+ * 
  *    (reg-fx
  *       :effect2
  *       (fn [value]
@@ -695,11 +890,14 @@ return re_frame.subs.clear_subscription_cache_BANG_();
  * 
  *   Then, later, if an event handler were to return this effects map:
  * 
- *    #!clj
+ * 
  *    {:effect2  [1 2]}
  * 
  *   then the `handler` `fn` we registered previously, using `reg-fx`, will be
  *   called with an argument of `[1 2]`.
+ * 
+ *   See also: `re-frame.core-instrumented/reg-fx` for DEBUG call-site source
+ *   metadata on registered effect handlers.
  *   
  */
 re_frame.core.reg_fx = (function re_frame$core$reg_fx(id,handler){
@@ -716,8 +914,8 @@ return re_frame.fx.reg_fx(id,handler);
  *   
  */
 re_frame.core.clear_fx = (function re_frame$core$clear_fx(var_args){
-var G__26750 = arguments.length;
-switch (G__26750) {
+var G__27847 = arguments.length;
+switch (G__27847) {
 case 0:
 return re_frame.core.clear_fx.cljs$core$IFn$_invoke$arity$0();
 
@@ -727,7 +925,7 @@ return re_frame.core.clear_fx.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -777,7 +975,7 @@ return re_frame.cofx.reg_cofx(id,handler);
  * 
  *   First - Early in app startup, you register a `coeffect handler` for `:datetime`:
  * 
- *    #!clj
+ *    
  *    (re-frame.core/reg-cofx
  *      :datetime                        ;; usage  (inject-cofx :datetime)
  *      (fn coeffect-handler
@@ -786,7 +984,7 @@ return re_frame.cofx.reg_cofx(id,handler);
  * 
  *   Second - Later, add an interceptor to an -fx event handler, using `inject-cofx`:
  * 
- *    #!clj
+ *    
  *    (re-frame.core/reg-event-fx            ;; when registering an event handler
  *      :event-id
  *      [ ... (inject-cofx :datetime) ... ]  ;; <-- create an injecting interceptor
@@ -816,8 +1014,8 @@ return re_frame.cofx.reg_cofx(id,handler);
  *   
  */
 re_frame.core.inject_cofx = (function re_frame$core$inject_cofx(var_args){
-var G__26752 = arguments.length;
-switch (G__26752) {
+var G__27849 = arguments.length;
+switch (G__27849) {
 case 1:
 return re_frame.core.inject_cofx.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -827,7 +1025,7 @@ return re_frame.core.inject_cofx.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -852,8 +1050,8 @@ return re_frame.cofx.inject_cofx.cljs$core$IFn$_invoke$arity$2(id,value);
  *   console if it finds no matching registration.
  */
 re_frame.core.clear_cofx = (function re_frame$core$clear_cofx(var_args){
-var G__26754 = arguments.length;
-switch (G__26754) {
+var G__27851 = arguments.length;
+switch (G__27851) {
 case 0:
 return re_frame.core.clear_cofx.cljs$core$IFn$_invoke$arity$0();
 
@@ -863,7 +1061,7 @@ return re_frame.core.clear_cofx.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -888,7 +1086,7 @@ return re_frame.registrar.clear_handlers.cljs$core$IFn$_invoke$arity$2(re_frame.
  * 
  *   `(handler [original-error re-frame-error])`
  * 
- *   - `original-error`: A plaform-native Error object.
+ *   - `original-error`: A platform-native Error object.
  *   Represents the original error thrown by user code.
  *   this is the error you see when no `handler` is registered.
  * 
@@ -926,7 +1124,7 @@ re_frame.core.reg_event_error_handler(re_frame.interceptor.default_error_handler
  *   can be slow. So, you won't want this interceptor present in production
  *   code. So, you should condition it out like this:
  * 
- *    #!clj
+ *    
  *    (re-frame.core/reg-event-db
  *      :evt-id
  *      [(when ^boolean goog.DEBUG re-frame.core/debug)]  ;; <-- conditional
@@ -948,7 +1146,7 @@ re_frame.core.debug = re_frame.std_interceptors.debug;
  * 
  *   Examples:
  * 
- *    #!clj
+ *    
  *    (path :some :path)
  *    (path [:some :path])
  *    (path [:some :path] :to :here)
@@ -956,7 +1154,7 @@ re_frame.core.debug = re_frame.std_interceptors.debug;
  * 
  *   Example Use:
  * 
- *    #!clj
+ *    
  *    (reg-event-db
  *      :event-id
  *      (path [:a :b])  ;; <-- used here, in interceptor chain
@@ -970,23 +1168,23 @@ re_frame.core.debug = re_frame.std_interceptors.debug;
  *   
  */
 re_frame.core.path = (function re_frame$core$path(var_args){
-var args__5755__auto__ = [];
-var len__5749__auto___26790 = arguments.length;
-var i__5750__auto___26791 = (0);
+var args__5903__auto__ = [];
+var len__5897__auto___27901 = arguments.length;
+var i__5898__auto___27902 = (0);
 while(true){
-if((i__5750__auto___26791 < len__5749__auto___26790)){
-args__5755__auto__.push((arguments[i__5750__auto___26791]));
+if((i__5898__auto___27902 < len__5897__auto___27901)){
+args__5903__auto__.push((arguments[i__5898__auto___27902]));
 
-var G__26792 = (i__5750__auto___26791 + (1));
-i__5750__auto___26791 = G__26792;
+var G__27903 = (i__5898__auto___27902 + (1));
+i__5898__auto___27902 = G__27903;
 continue;
 } else {
 }
 break;
 }
 
-var argseq__5756__auto__ = ((((0) < args__5755__auto__.length))?(new cljs.core.IndexedSeq(args__5755__auto__.slice((0)),(0),null)):null);
-return re_frame.core.path.cljs$core$IFn$_invoke$arity$variadic(argseq__5756__auto__);
+var argseq__5904__auto__ = ((((0) < args__5903__auto__.length))?(new cljs.core.IndexedSeq(args__5903__auto__.slice((0)),(0),null)):null);
+return re_frame.core.path.cljs$core$IFn$_invoke$arity$variadic(argseq__5904__auto__);
 });
 
 (re_frame.core.path.cljs$core$IFn$_invoke$arity$variadic = (function (args){
@@ -996,9 +1194,9 @@ return cljs.core.apply.cljs$core$IFn$_invoke$arity$2(re_frame.std_interceptors.p
 (re_frame.core.path.cljs$lang$maxFixedArity = (0));
 
 /** @this {Function} */
-(re_frame.core.path.cljs$lang$applyTo = (function (seq26755){
-var self__5735__auto__ = this;
-return self__5735__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq26755));
+(re_frame.core.path.cljs$lang$applyTo = (function (seq27852){
+var self__5883__auto__ = this;
+return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq27852));
 }));
 
 /**
@@ -1056,7 +1254,7 @@ return self__5735__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq
  *   `:enrich` interceptor. Instead of forcing you to return the `db` from every
  *   non-applicable branch, you can return `nil` to use the given `db` value:
  * 
- *    #!clj
+ *    
  *    (def set-last-update
  *      (core/enrich
  *        (fn [{db :db} [_ {user :user}]]
@@ -1080,12 +1278,12 @@ return re_frame.std_interceptors.enrich(f);
  * 
  * If a dispatch looked like this:
  * 
- *    #!clj
+ *    
  *     (dispatch [:event-id {:x 1 :y 2 :z 3}])
  * 
  * Your event handlers can look like this:
  * 
- *    #!clj
+ *    
  *     (reg-event-fx
  *       :event-id
  *       [... unwrap ...]                    ;; <-- added to the interceptors
@@ -1104,7 +1302,7 @@ re_frame.core.unwrap = re_frame.std_interceptors.unwrap;
  * 
  *   Your event handlers will look like this:
  * 
- *    #!clj
+ *    
  *    (reg-event-db
  *      :event-id
  *      [... trim-v ...]    ;; <-- added to the interceptors
@@ -1137,7 +1335,7 @@ return re_frame.std_interceptors.after(f);
  * 
  *   Example Usage:
  * 
- *    #!clj
+ *    
  *    (defn my-f
  *      [a-val b-val]
  *      ... some computation on a and b in here)
@@ -1161,23 +1359,23 @@ return re_frame.std_interceptors.after(f);
  *   
  */
 re_frame.core.on_changes = (function re_frame$core$on_changes(var_args){
-var args__5755__auto__ = [];
-var len__5749__auto___26793 = arguments.length;
-var i__5750__auto___26794 = (0);
+var args__5903__auto__ = [];
+var len__5897__auto___27906 = arguments.length;
+var i__5898__auto___27907 = (0);
 while(true){
-if((i__5750__auto___26794 < len__5749__auto___26793)){
-args__5755__auto__.push((arguments[i__5750__auto___26794]));
+if((i__5898__auto___27907 < len__5897__auto___27906)){
+args__5903__auto__.push((arguments[i__5898__auto___27907]));
 
-var G__26795 = (i__5750__auto___26794 + (1));
-i__5750__auto___26794 = G__26795;
+var G__27908 = (i__5898__auto___27907 + (1));
+i__5898__auto___27907 = G__27908;
 continue;
 } else {
 }
 break;
 }
 
-var argseq__5756__auto__ = ((((2) < args__5755__auto__.length))?(new cljs.core.IndexedSeq(args__5755__auto__.slice((2)),(0),null)):null);
-return re_frame.core.on_changes.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),(arguments[(1)]),argseq__5756__auto__);
+var argseq__5904__auto__ = ((((2) < args__5903__auto__.length))?(new cljs.core.IndexedSeq(args__5903__auto__.slice((2)),(0),null)):null);
+return re_frame.core.on_changes.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),(arguments[(1)]),argseq__5904__auto__);
 });
 
 (re_frame.core.on_changes.cljs$core$IFn$_invoke$arity$variadic = (function (f,out_path,in_paths){
@@ -1187,13 +1385,13 @@ return cljs.core.apply.cljs$core$IFn$_invoke$arity$4(re_frame.std_interceptors.o
 (re_frame.core.on_changes.cljs$lang$maxFixedArity = (2));
 
 /** @this {Function} */
-(re_frame.core.on_changes.cljs$lang$applyTo = (function (seq26756){
-var G__26757 = cljs.core.first(seq26756);
-var seq26756__$1 = cljs.core.next(seq26756);
-var G__26758 = cljs.core.first(seq26756__$1);
-var seq26756__$2 = cljs.core.next(seq26756__$1);
-var self__5734__auto__ = this;
-return self__5734__auto__.cljs$core$IFn$_invoke$arity$variadic(G__26757,G__26758,seq26756__$2);
+(re_frame.core.on_changes.cljs$lang$applyTo = (function (seq27853){
+var G__27854 = cljs.core.first(seq27853);
+var seq27853__$1 = cljs.core.next(seq27853);
+var G__27855 = cljs.core.first(seq27853__$1);
+var seq27853__$2 = cljs.core.next(seq27853__$1);
+var self__5882__auto__ = this;
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__27854,G__27855,seq27853__$2);
 }));
 
 /**
@@ -1229,8 +1427,8 @@ return re_frame.settings.reg_global_interceptor(interceptor);
  *   console if it finds no matching registration.
  */
 re_frame.core.clear_global_interceptor = (function re_frame$core$clear_global_interceptor(var_args){
-var G__26760 = arguments.length;
-switch (G__26760) {
+var G__27857 = arguments.length;
+switch (G__27857) {
 case 0:
 return re_frame.core.clear_global_interceptor.cljs$core$IFn$_invoke$arity$0();
 
@@ -1240,7 +1438,7 @@ return re_frame.core.clear_global_interceptor.cljs$core$IFn$_invoke$arity$1((arg
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -1266,7 +1464,7 @@ return re_frame.settings.clear_global_interceptors.cljs$core$IFn$_invoke$arity$1
  * 
  *   Example use:
  * 
- *    #!clj
+ *    
  *    (def my-interceptor
  *      (->interceptor
  *       :id     :my-interceptor
@@ -1291,41 +1489,41 @@ return re_frame.settings.clear_global_interceptors.cljs$core$IFn$_invoke$arity$1
  *    and `assoc-effect`
  */
 re_frame.core.__GT_interceptor = (function re_frame$core$__GT_interceptor(var_args){
-var args__5755__auto__ = [];
-var len__5749__auto___26797 = arguments.length;
-var i__5750__auto___26798 = (0);
+var args__5903__auto__ = [];
+var len__5897__auto___27912 = arguments.length;
+var i__5898__auto___27913 = (0);
 while(true){
-if((i__5750__auto___26798 < len__5749__auto___26797)){
-args__5755__auto__.push((arguments[i__5750__auto___26798]));
+if((i__5898__auto___27913 < len__5897__auto___27912)){
+args__5903__auto__.push((arguments[i__5898__auto___27913]));
 
-var G__26799 = (i__5750__auto___26798 + (1));
-i__5750__auto___26798 = G__26799;
+var G__27914 = (i__5898__auto___27913 + (1));
+i__5898__auto___27913 = G__27914;
 continue;
 } else {
 }
 break;
 }
 
-var argseq__5756__auto__ = ((((0) < args__5755__auto__.length))?(new cljs.core.IndexedSeq(args__5755__auto__.slice((0)),(0),null)):null);
-return re_frame.core.__GT_interceptor.cljs$core$IFn$_invoke$arity$variadic(argseq__5756__auto__);
+var argseq__5904__auto__ = ((((0) < args__5903__auto__.length))?(new cljs.core.IndexedSeq(args__5903__auto__.slice((0)),(0),null)):null);
+return re_frame.core.__GT_interceptor.cljs$core$IFn$_invoke$arity$variadic(argseq__5904__auto__);
 });
 
-(re_frame.core.__GT_interceptor.cljs$core$IFn$_invoke$arity$variadic = (function (p__26762){
-var map__26763 = p__26762;
-var map__26763__$1 = cljs.core.__destructure_map(map__26763);
-var m = map__26763__$1;
-var id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__26763__$1,new cljs.core.Keyword(null,"id","id",-1388402092));
-var before = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__26763__$1,new cljs.core.Keyword(null,"before","before",-1633692388));
-var after = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__26763__$1,new cljs.core.Keyword(null,"after","after",594996914));
+(re_frame.core.__GT_interceptor.cljs$core$IFn$_invoke$arity$variadic = (function (p__27859){
+var map__27860 = p__27859;
+var map__27860__$1 = cljs.core.__destructure_map(map__27860);
+var m = map__27860__$1;
+var id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27860__$1,new cljs.core.Keyword(null,"id","id",-1388402092));
+var before = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27860__$1,new cljs.core.Keyword(null,"before","before",-1633692388));
+var after = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27860__$1,new cljs.core.Keyword(null,"after","after",594996914));
 return re_frame.utils.apply_kw.cljs$core$IFn$_invoke$arity$variadic(re_frame.interceptor.__GT_interceptor,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([m], 0));
 }));
 
 (re_frame.core.__GT_interceptor.cljs$lang$maxFixedArity = (0));
 
 /** @this {Function} */
-(re_frame.core.__GT_interceptor.cljs$lang$applyTo = (function (seq26761){
-var self__5735__auto__ = this;
-return self__5735__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq26761));
+(re_frame.core.__GT_interceptor.cljs$lang$applyTo = (function (seq27858){
+var self__5883__auto__ = this;
+return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq27858));
 }));
 
 /**
@@ -1338,8 +1536,8 @@ return self__5735__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq
  * `nil` if `key` is not present.
  */
 re_frame.core.get_coeffect = (function re_frame$core$get_coeffect(var_args){
-var G__26765 = arguments.length;
-switch (G__26765) {
+var G__27862 = arguments.length;
+switch (G__27862) {
 case 1:
 return re_frame.core.get_coeffect.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -1353,7 +1551,7 @@ return re_frame.core.get_coeffect.cljs$core$IFn$_invoke$arity$3((arguments[(0)])
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -1390,8 +1588,8 @@ return re_frame.interceptor.assoc_coeffect(context,key,value);
  * `nil` if `key` is not present.
  */
 re_frame.core.get_effect = (function re_frame$core$get_effect(var_args){
-var G__26767 = arguments.length;
-switch (G__26767) {
+var G__27864 = arguments.length;
+switch (G__27864) {
 case 1:
 return re_frame.core.get_effect.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -1405,7 +1603,7 @@ return re_frame.core.get_effect.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -1457,7 +1655,7 @@ return re_frame.interceptor.enqueue(context,interceptors);
  * 
  *   Example Usage:
  * 
- *    #!clj
+ *    
  *    (defn my-logger      ;; my alternative logging function
  *      [& args]
  *      (post-it-somewhere (apply str args)))
@@ -1481,29 +1679,29 @@ return re_frame.loggers.set_loggers_BANG_(new_loggers);
  * 
  *   Example usage:
  * 
- *    #!clj
+ *    
  *    (console :error "Sure enough it happened:" a-var "and" another)
  *    (console :warn "Possible breach of containment wall at:" dt)
  *   
  */
 re_frame.core.console = (function re_frame$core$console(var_args){
-var args__5755__auto__ = [];
-var len__5749__auto___26802 = arguments.length;
-var i__5750__auto___26803 = (0);
+var args__5903__auto__ = [];
+var len__5897__auto___27917 = arguments.length;
+var i__5898__auto___27918 = (0);
 while(true){
-if((i__5750__auto___26803 < len__5749__auto___26802)){
-args__5755__auto__.push((arguments[i__5750__auto___26803]));
+if((i__5898__auto___27918 < len__5897__auto___27917)){
+args__5903__auto__.push((arguments[i__5898__auto___27918]));
 
-var G__26804 = (i__5750__auto___26803 + (1));
-i__5750__auto___26803 = G__26804;
+var G__27919 = (i__5898__auto___27918 + (1));
+i__5898__auto___27918 = G__27919;
 continue;
 } else {
 }
 break;
 }
 
-var argseq__5756__auto__ = ((((1) < args__5755__auto__.length))?(new cljs.core.IndexedSeq(args__5755__auto__.slice((1)),(0),null)):null);
-return re_frame.core.console.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5756__auto__);
+var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.IndexedSeq(args__5903__auto__.slice((1)),(0),null)):null);
+return re_frame.core.console.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
 (re_frame.core.console.cljs$core$IFn$_invoke$arity$variadic = (function (level,args){
@@ -1513,13 +1711,45 @@ return cljs.core.apply.cljs$core$IFn$_invoke$arity$3(re_frame.loggers.console,le
 (re_frame.core.console.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(re_frame.core.console.cljs$lang$applyTo = (function (seq26768){
-var G__26769 = cljs.core.first(seq26768);
-var seq26768__$1 = cljs.core.next(seq26768);
-var self__5734__auto__ = this;
-return self__5734__auto__.cljs$core$IFn$_invoke$arity$variadic(G__26769,seq26768__$1);
+(re_frame.core.console.cljs$lang$applyTo = (function (seq27865){
+var G__27866 = cljs.core.first(seq27865);
+var seq27865__$1 = cljs.core.next(seq27865);
+var self__5882__auto__ = this;
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__27866,seq27865__$1);
 }));
 
+/**
+ * Schema for `:tags` of every op-type re-frame emits.
+ */
+re_frame.core.tag_schema = re_frame.trace.tag_schema;
+/**
+ * True iff runtime trace-tag validation is enabled.
+ */
+re_frame.core.validate_trace_QMARK_ = re_frame.trace.validate_trace_QMARK_;
+/**
+ * Enable or disable runtime trace-tag validation.
+ */
+re_frame.core.set_validate_trace_BANG_ = re_frame.trace.set_validate_trace_BANG_;
+/**
+ * Register a callback that receives each batch of finished traces.
+ */
+re_frame.core.register_trace_cb = re_frame.trace.register_trace_cb;
+/**
+ * Remove a trace callback by key.
+ */
+re_frame.core.remove_trace_cb = re_frame.trace.remove_trace_cb;
+/**
+ * Register a callback that receives assembled epoch records.
+ */
+re_frame.core.register_epoch_cb = re_frame.trace.register_epoch_cb;
+/**
+ * Remove an epoch callback by key.
+ */
+re_frame.core.remove_epoch_cb = re_frame.trace.remove_epoch_cb;
+/**
+ * Partition a finished trace batch into event epoch records.
+ */
+re_frame.core.assemble_epochs = re_frame.trace.assemble_epochs;
 /**
  * This is a utility function, typically used in testing.
  * 
@@ -1534,55 +1764,55 @@ var handlers = cljs.core.deref(re_frame.registrar.kind__GT_id__GT_handler);
 var app_db = cljs.core.deref(re_frame.db.app_db);
 var subs_cache = cljs.core.deref(re_frame.subs.query__GT_reaction);
 return (function (){
-var original_subs_26805 = cljs.core.set(cljs.core.vals(subs_cache));
-var current_subs_26806 = cljs.core.set(cljs.core.vals(cljs.core.deref(re_frame.subs.query__GT_reaction)));
-var seq__26770_26807 = cljs.core.seq(clojure.set.difference.cljs$core$IFn$_invoke$arity$2(current_subs_26806,original_subs_26805));
-var chunk__26771_26808 = null;
-var count__26772_26809 = (0);
-var i__26773_26810 = (0);
+var original_subs_27924 = cljs.core.set(cljs.core.vals(subs_cache));
+var current_subs_27925 = cljs.core.set(cljs.core.vals(cljs.core.deref(re_frame.subs.query__GT_reaction)));
+var seq__27867_27926 = cljs.core.seq(clojure.set.difference.cljs$core$IFn$_invoke$arity$2(current_subs_27925,original_subs_27924));
+var chunk__27868_27927 = null;
+var count__27869_27928 = (0);
+var i__27870_27929 = (0);
 while(true){
-if((i__26773_26810 < count__26772_26809)){
-var sub_26811 = chunk__26771_26808.cljs$core$IIndexed$_nth$arity$2(null,i__26773_26810);
-re_frame.interop.dispose_BANG_(sub_26811);
+if((i__27870_27929 < count__27869_27928)){
+var sub_27930 = chunk__27868_27927.cljs$core$IIndexed$_nth$arity$2(null,i__27870_27929);
+re_frame.interop.dispose_BANG_(sub_27930);
 
 
-var G__26812 = seq__26770_26807;
-var G__26813 = chunk__26771_26808;
-var G__26814 = count__26772_26809;
-var G__26815 = (i__26773_26810 + (1));
-seq__26770_26807 = G__26812;
-chunk__26771_26808 = G__26813;
-count__26772_26809 = G__26814;
-i__26773_26810 = G__26815;
+var G__27931 = seq__27867_27926;
+var G__27932 = chunk__27868_27927;
+var G__27933 = count__27869_27928;
+var G__27934 = (i__27870_27929 + (1));
+seq__27867_27926 = G__27931;
+chunk__27868_27927 = G__27932;
+count__27869_27928 = G__27933;
+i__27870_27929 = G__27934;
 continue;
 } else {
-var temp__5825__auto___26816 = cljs.core.seq(seq__26770_26807);
-if(temp__5825__auto___26816){
-var seq__26770_26817__$1 = temp__5825__auto___26816;
-if(cljs.core.chunked_seq_QMARK_(seq__26770_26817__$1)){
-var c__5548__auto___26818 = cljs.core.chunk_first(seq__26770_26817__$1);
-var G__26819 = cljs.core.chunk_rest(seq__26770_26817__$1);
-var G__26820 = c__5548__auto___26818;
-var G__26821 = cljs.core.count(c__5548__auto___26818);
-var G__26822 = (0);
-seq__26770_26807 = G__26819;
-chunk__26771_26808 = G__26820;
-count__26772_26809 = G__26821;
-i__26773_26810 = G__26822;
+var temp__5825__auto___27935 = cljs.core.seq(seq__27867_27926);
+if(temp__5825__auto___27935){
+var seq__27867_27936__$1 = temp__5825__auto___27935;
+if(cljs.core.chunked_seq_QMARK_(seq__27867_27936__$1)){
+var c__5694__auto___27937 = cljs.core.chunk_first(seq__27867_27936__$1);
+var G__27938 = cljs.core.chunk_rest(seq__27867_27936__$1);
+var G__27939 = c__5694__auto___27937;
+var G__27940 = cljs.core.count(c__5694__auto___27937);
+var G__27941 = (0);
+seq__27867_27926 = G__27938;
+chunk__27868_27927 = G__27939;
+count__27869_27928 = G__27940;
+i__27870_27929 = G__27941;
 continue;
 } else {
-var sub_26823 = cljs.core.first(seq__26770_26817__$1);
-re_frame.interop.dispose_BANG_(sub_26823);
+var sub_27944 = cljs.core.first(seq__27867_27936__$1);
+re_frame.interop.dispose_BANG_(sub_27944);
 
 
-var G__26824 = cljs.core.next(seq__26770_26817__$1);
-var G__26825 = null;
-var G__26826 = (0);
-var G__26827 = (0);
-seq__26770_26807 = G__26824;
-chunk__26771_26808 = G__26825;
-count__26772_26809 = G__26826;
-i__26773_26810 = G__26827;
+var G__27945 = cljs.core.next(seq__27867_27936__$1);
+var G__27946 = null;
+var G__27947 = (0);
+var G__27948 = (0);
+seq__27867_27926 = G__27945;
+chunk__27868_27927 = G__27946;
+count__27869_27928 = G__27947;
+i__27870_27929 = G__27948;
 continue;
 }
 } else {
@@ -1624,8 +1854,8 @@ return re_frame.router.event_queue.re_frame$router$IEventQueue$purge$arity$1(nul
  *   
  */
 re_frame.core.add_post_event_callback = (function re_frame$core$add_post_event_callback(var_args){
-var G__26775 = arguments.length;
-switch (G__26775) {
+var G__27872 = arguments.length;
+switch (G__27872) {
 case 1:
 return re_frame.core.add_post_event_callback.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -1635,7 +1865,7 @@ return re_frame.core.add_post_event_callback.cljs$core$IFn$_invoke$arity$2((argu
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -1659,30 +1889,40 @@ re_frame.core.remove_post_event_callback = (function re_frame$core$remove_post_e
 return re_frame.router.event_queue.re_frame$router$IEventQueue$remove_post_event_callback$arity$2(null,id);
 });
 /**
+ * Runtime-readable string identifying the deployed re-frame artifact —
+ * useful for devtools, instrumentation, and version-floor probes that
+ * need to know which re-frame they're running against without parsing
+ * pom.xml.
+ * 
+ * Re-exported from `re-frame.config/version`; see that namespace for
+ * the build-time override hook (`:closure-defines` in shadow-cljs).
+ */
+re_frame.core.version = re_frame.config.version;
+/**
  * Deprecated. Use `reg-event-db` instead.
  */
 re_frame.core.register_handler = (function re_frame$core$register_handler(var_args){
-var args__5755__auto__ = [];
-var len__5749__auto___26829 = arguments.length;
-var i__5750__auto___26830 = (0);
+var args__5903__auto__ = [];
+var len__5897__auto___27952 = arguments.length;
+var i__5898__auto___27953 = (0);
 while(true){
-if((i__5750__auto___26830 < len__5749__auto___26829)){
-args__5755__auto__.push((arguments[i__5750__auto___26830]));
+if((i__5898__auto___27953 < len__5897__auto___27952)){
+args__5903__auto__.push((arguments[i__5898__auto___27953]));
 
-var G__26831 = (i__5750__auto___26830 + (1));
-i__5750__auto___26830 = G__26831;
+var G__27954 = (i__5898__auto___27953 + (1));
+i__5898__auto___27953 = G__27954;
 continue;
 } else {
 }
 break;
 }
 
-var argseq__5756__auto__ = ((((0) < args__5755__auto__.length))?(new cljs.core.IndexedSeq(args__5755__auto__.slice((0)),(0),null)):null);
-return re_frame.core.register_handler.cljs$core$IFn$_invoke$arity$variadic(argseq__5756__auto__);
+var argseq__5904__auto__ = ((((0) < args__5903__auto__.length))?(new cljs.core.IndexedSeq(args__5903__auto__.slice((0)),(0),null)):null);
+return re_frame.core.register_handler.cljs$core$IFn$_invoke$arity$variadic(argseq__5904__auto__);
 });
 
 (re_frame.core.register_handler.cljs$core$IFn$_invoke$arity$variadic = (function (args){
-re_frame.core.console.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword(null,"warn","warn",-436710552),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2(["re-frame: \"register-handler\" has been renamed \"reg-event-db\" (look for registration of ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.first(args)),")"], 0));
+re_frame.core.console.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword(null,"warn","warn",-436710552),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2(["re-frame: \"register-handler\" has been renamed \"reg-event-db\" (look for registration of ",(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.first(args))),")"], 0));
 
 return cljs.core.apply.cljs$core$IFn$_invoke$arity$2(re_frame.core.reg_event_db,args);
 }));
@@ -1690,36 +1930,36 @@ return cljs.core.apply.cljs$core$IFn$_invoke$arity$2(re_frame.core.reg_event_db,
 (re_frame.core.register_handler.cljs$lang$maxFixedArity = (0));
 
 /** @this {Function} */
-(re_frame.core.register_handler.cljs$lang$applyTo = (function (seq26776){
-var self__5735__auto__ = this;
-return self__5735__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq26776));
+(re_frame.core.register_handler.cljs$lang$applyTo = (function (seq27873){
+var self__5883__auto__ = this;
+return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq27873));
 }));
 
 /**
  * Deprecated. Use `reg-sub-raw` instead.
  */
 re_frame.core.register_sub = (function re_frame$core$register_sub(var_args){
-var args__5755__auto__ = [];
-var len__5749__auto___26832 = arguments.length;
-var i__5750__auto___26833 = (0);
+var args__5903__auto__ = [];
+var len__5897__auto___27956 = arguments.length;
+var i__5898__auto___27957 = (0);
 while(true){
-if((i__5750__auto___26833 < len__5749__auto___26832)){
-args__5755__auto__.push((arguments[i__5750__auto___26833]));
+if((i__5898__auto___27957 < len__5897__auto___27956)){
+args__5903__auto__.push((arguments[i__5898__auto___27957]));
 
-var G__26834 = (i__5750__auto___26833 + (1));
-i__5750__auto___26833 = G__26834;
+var G__27958 = (i__5898__auto___27957 + (1));
+i__5898__auto___27957 = G__27958;
 continue;
 } else {
 }
 break;
 }
 
-var argseq__5756__auto__ = ((((0) < args__5755__auto__.length))?(new cljs.core.IndexedSeq(args__5755__auto__.slice((0)),(0),null)):null);
-return re_frame.core.register_sub.cljs$core$IFn$_invoke$arity$variadic(argseq__5756__auto__);
+var argseq__5904__auto__ = ((((0) < args__5903__auto__.length))?(new cljs.core.IndexedSeq(args__5903__auto__.slice((0)),(0),null)):null);
+return re_frame.core.register_sub.cljs$core$IFn$_invoke$arity$variadic(argseq__5904__auto__);
 });
 
 (re_frame.core.register_sub.cljs$core$IFn$_invoke$arity$variadic = (function (args){
-re_frame.core.console.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword(null,"warn","warn",-436710552),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2(["re-frame: \"register-sub\" is used to register the event ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.first(args))," but it is a deprecated part of the API. Please use \"reg-sub-raw\" instead."], 0));
+re_frame.core.console.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword(null,"warn","warn",-436710552),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2(["re-frame: \"register-sub\" is used to register the event ",(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.first(args)))," but it is a deprecated part of the API. Please use \"reg-sub-raw\" instead."], 0));
 
 return cljs.core.apply.cljs$core$IFn$_invoke$arity$2(re_frame.core.reg_sub_raw,args);
 }));
@@ -1727,9 +1967,9 @@ return cljs.core.apply.cljs$core$IFn$_invoke$arity$2(re_frame.core.reg_sub_raw,a
 (re_frame.core.register_sub.cljs$lang$maxFixedArity = (0));
 
 /** @this {Function} */
-(re_frame.core.register_sub.cljs$lang$applyTo = (function (seq26777){
-var self__5735__auto__ = this;
-return self__5735__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq26777));
+(re_frame.core.register_sub.cljs$lang$applyTo = (function (seq27874){
+var self__5883__auto__ = this;
+return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq27874));
 }));
 
 

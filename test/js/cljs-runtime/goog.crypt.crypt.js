@@ -1,3 +1,6 @@
+import "./cljs_env.js";
+import "./goog.asserts.asserts.js";
+import "./goog.async.throwexception.js";
 goog.provide("goog.crypt");
 goog.require("goog.asserts");
 goog.require("goog.async.throwException");

@@ -1,3 +1,6 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./clojure.set.js";
 goog.provide('re_frame.loggers');
 /**
  * Holds the current set of logging functions.
@@ -9,50 +12,50 @@ re_frame.loggers.loggers = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(new cljs
 return cljs.core.List.EMPTY;
 }))], null));
 re_frame.loggers.console = (function re_frame$loggers$console(var_args){
-var args__5755__auto__ = [];
-var len__5749__auto___25647 = arguments.length;
-var i__5750__auto___25648 = (0);
+var args__5903__auto__ = [];
+var len__5897__auto___26488 = arguments.length;
+var i__5898__auto___26489 = (0);
 while(true){
-if((i__5750__auto___25648 < len__5749__auto___25647)){
-args__5755__auto__.push((arguments[i__5750__auto___25648]));
+if((i__5898__auto___26489 < len__5897__auto___26488)){
+args__5903__auto__.push((arguments[i__5898__auto___26489]));
 
-var G__25649 = (i__5750__auto___25648 + (1));
-i__5750__auto___25648 = G__25649;
+var G__26490 = (i__5898__auto___26489 + (1));
+i__5898__auto___26489 = G__26490;
 continue;
 } else {
 }
 break;
 }
 
-var argseq__5756__auto__ = ((((1) < args__5755__auto__.length))?(new cljs.core.IndexedSeq(args__5755__auto__.slice((1)),(0),null)):null);
-return re_frame.loggers.console.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5756__auto__);
+var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.IndexedSeq(args__5903__auto__.slice((1)),(0),null)):null);
+return re_frame.loggers.console.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
 (re_frame.loggers.console.cljs$core$IFn$_invoke$arity$variadic = (function (level,args){
 if(cljs.core.contains_QMARK_(cljs.core.deref(re_frame.loggers.loggers),level)){
 } else {
-throw (new Error(["Assert failed: ",["re-frame: log called with unknown level: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(level)].join(''),"\n","(contains? (clojure.core/deref loggers) level)"].join('')));
+throw (new Error((""+"Assert failed: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1((""+"re-frame: log called with unknown level: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(level)))+"\n"+"(contains? (clojure.core/deref loggers) level)")));
 }
 
-return cljs.core.apply.cljs$core$IFn$_invoke$arity$2((function (){var G__25646 = cljs.core.deref(re_frame.loggers.loggers);
-return (level.cljs$core$IFn$_invoke$arity$1 ? level.cljs$core$IFn$_invoke$arity$1(G__25646) : level.call(null,G__25646));
+return cljs.core.apply.cljs$core$IFn$_invoke$arity$2((function (){var G__26487 = cljs.core.deref(re_frame.loggers.loggers);
+return (level.cljs$core$IFn$_invoke$arity$1 ? level.cljs$core$IFn$_invoke$arity$1(G__26487) : level.call(null,G__26487));
 })(),args);
 }));
 
 (re_frame.loggers.console.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(re_frame.loggers.console.cljs$lang$applyTo = (function (seq25644){
-var G__25645 = cljs.core.first(seq25644);
-var seq25644__$1 = cljs.core.next(seq25644);
-var self__5734__auto__ = this;
-return self__5734__auto__.cljs$core$IFn$_invoke$arity$variadic(G__25645,seq25644__$1);
+(re_frame.loggers.console.cljs$lang$applyTo = (function (seq26485){
+var G__26486 = cljs.core.first(seq26485);
+var seq26485__$1 = cljs.core.next(seq26485);
+var self__5882__auto__ = this;
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__26486,seq26485__$1);
 }));
 
 re_frame.loggers.set_loggers_BANG_ = (function re_frame$loggers$set_loggers_BANG_(new_loggers){
 if(cljs.core.empty_QMARK_(clojure.set.difference.cljs$core$IFn$_invoke$arity$2(cljs.core.set(cljs.core.keys(new_loggers)),cljs.core.set(cljs.core.keys(cljs.core.deref(re_frame.loggers.loggers)))))){
 } else {
-throw (new Error(["Assert failed: ","Unknown keys in new-loggers","\n","(empty? (difference (set (keys new-loggers)) (-> (clojure.core/deref loggers) keys set)))"].join('')));
+throw (new Error((""+"Assert failed: "+"Unknown keys in new-loggers"+"\n"+"(empty? (difference (set (keys new-loggers)) (-> (clojure.core/deref loggers) keys set)))")));
 }
 
 return cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$3(re_frame.loggers.loggers,cljs.core.merge,new_loggers);

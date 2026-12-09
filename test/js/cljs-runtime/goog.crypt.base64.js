@@ -1,3 +1,9 @@
+import "./cljs_env.js";
+import "./goog.asserts.asserts.js";
+import "./goog.crypt.crypt.js";
+import "./goog.string.internal.js";
+import "./goog.useragent.useragent.js";
+import "./goog.useragent.product.js";
 goog.provide("goog.crypt.base64");
 goog.require("goog.asserts");
 goog.require("goog.crypt");

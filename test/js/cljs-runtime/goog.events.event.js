@@ -1,3 +1,6 @@
+import "./cljs_env.js";
+import "./goog.disposable.disposable.js";
+import "./goog.events.eventid.js";
 goog.provide("goog.events.Event");
 goog.require("goog.Disposable");
 goog.require("goog.events.EventId");

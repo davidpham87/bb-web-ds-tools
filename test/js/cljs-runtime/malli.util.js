@@ -1,8 +1,11 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./malli.core.js";
 goog.provide('malli.util');
 
 malli.util.equals = (function malli$util$equals(var_args){
-var G__59979 = arguments.length;
-switch (G__59979) {
+var G__60830 = arguments.length;
+switch (G__60830) {
 case 2:
 return malli.util.equals.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -12,7 +15,7 @@ return malli.util.equals.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(argumen
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -27,19 +30,19 @@ return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(malli.core.form.cljs$core$IF
 
 (malli.util.equals.cljs$lang$maxFixedArity = 3);
 
-malli.util._simplify_map_entry = (function malli$util$_simplify_map_entry(p__59985){
-var vec__59986 = p__59985;
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59986,(0),null);
-var _QMARK_p = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59986,(1),null);
-var s = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59986,(2),null);
+malli.util._simplify_map_entry = (function malli$util$_simplify_map_entry(p__60842){
+var vec__60843 = p__60842;
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60843,(0),null);
+var _QMARK_p = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60843,(1),null);
+var s = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60843,(2),null);
 if(cljs.core.not(s)){
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [k,_QMARK_p], null);
 } else {
-if(cljs.core.truth_((function (){var and__5023__auto__ = _QMARK_p;
-if(cljs.core.truth_(and__5023__auto__)){
+if(cljs.core.truth_((function (){var and__5160__auto__ = _QMARK_p;
+if(cljs.core.truth_(and__5160__auto__)){
 return ((new cljs.core.Keyword(null,"optional","optional",2053951509).cljs$core$IFn$_invoke$arity$1(_QMARK_p) === false) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2((1),cljs.core.count(_QMARK_p))));
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 })())){
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [k,s], null);
@@ -57,26 +60,26 @@ return new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMP
 }
 }
 });
-malli.util._required_map_entry_QMARK_ = (function malli$util$_required_map_entry_QMARK_(p__59990){
-var vec__59991 = p__59990;
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59991,(0),null);
-var _QMARK_p = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59991,(1),null);
+malli.util._required_map_entry_QMARK_ = (function malli$util$_required_map_entry_QMARK_(p__60848){
+var vec__60849 = p__60848;
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60849,(0),null);
+var _QMARK_p = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60849,(1),null);
 return (!(((cljs.core.map_QMARK_(_QMARK_p)) && (new cljs.core.Keyword(null,"optional","optional",2053951509).cljs$core$IFn$_invoke$arity$1(_QMARK_p) === true))));
 });
-malli.util._entry = (function malli$util$_entry(p__59994,p__59995,merge_required,merge,options){
-var vec__59996 = p__59994;
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59996,(0),null);
-var _QMARK_p1 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59996,(1),null);
-var s1 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59996,(2),null);
-var e1 = vec__59996;
-var vec__59999 = p__59995;
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59999,(0),null);
-var _QMARK_p2 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59999,(1),null);
-var s2 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59999,(2),null);
-var e2 = vec__59999;
-var required = (function (){var G__60002 = malli.util._required_map_entry_QMARK_(e1);
-var G__60003 = malli.util._required_map_entry_QMARK_(e2);
-return (merge_required.cljs$core$IFn$_invoke$arity$2 ? merge_required.cljs$core$IFn$_invoke$arity$2(G__60002,G__60003) : merge_required.call(null,G__60002,G__60003));
+malli.util._entry = (function malli$util$_entry(p__60855,p__60856,merge_required,merge,options){
+var vec__60857 = p__60855;
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60857,(0),null);
+var _QMARK_p1 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60857,(1),null);
+var s1 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60857,(2),null);
+var e1 = vec__60857;
+var vec__60860 = p__60856;
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60860,(0),null);
+var _QMARK_p2 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60860,(1),null);
+var s2 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60860,(2),null);
+var e2 = vec__60860;
+var required = (function (){var G__60865 = malli.util._required_map_entry_QMARK_(e1);
+var G__60866 = malli.util._required_map_entry_QMARK_(e2);
+return (merge_required.cljs$core$IFn$_invoke$arity$2 ? merge_required.cljs$core$IFn$_invoke$arity$2(G__60865,G__60866) : merge_required.call(null,G__60865,G__60866));
 })();
 var p = cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([_QMARK_p1,_QMARK_p2], 0));
 return malli.util._simplify_map_entry(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [k,cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(p,new cljs.core.Keyword(null,"optional","optional",2053951509),cljs.core.not(required)),(merge.cljs$core$IFn$_invoke$arity$3 ? merge.cljs$core$IFn$_invoke$arity$3(s1,s2,options) : merge.call(null,s1,s2,options))], null));
@@ -91,42 +94,42 @@ return ((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null
  * @implements {cljs.core.IMeta}
  * @implements {cljs.core.IWithMeta}
 */
-malli.util.t_malli$util60010 = (function (_QMARK_schema,f,options,result,meta60011){
+malli.util.t_malli$util60882 = (function (_QMARK_schema,f,options,result,meta60883){
 this._QMARK_schema = _QMARK_schema;
 this.f = f;
 this.options = options;
 this.result = result;
-this.meta60011 = meta60011;
+this.meta60883 = meta60883;
 this.cljs$lang$protocol_mask$partition0$ = 393216;
 this.cljs$lang$protocol_mask$partition1$ = 0;
 });
-(malli.util.t_malli$util60010.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_60012,meta60011__$1){
+(malli.util.t_malli$util60882.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_60884,meta60883__$1){
 var self__ = this;
-var _60012__$1 = this;
-return (new malli.util.t_malli$util60010(self__._QMARK_schema,self__.f,self__.options,self__.result,meta60011__$1));
+var _60884__$1 = this;
+return (new malli.util.t_malli$util60882(self__._QMARK_schema,self__.f,self__.options,self__.result,meta60883__$1));
 }));
 
-(malli.util.t_malli$util60010.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_60012){
+(malli.util.t_malli$util60882.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_60884){
 var self__ = this;
-var _60012__$1 = this;
-return self__.meta60011;
+var _60884__$1 = this;
+return self__.meta60883;
 }));
 
-(malli.util.t_malli$util60010.prototype.malli$core$Walker$ = cljs.core.PROTOCOL_SENTINEL);
+(malli.util.t_malli$util60882.prototype.malli$core$Walker$ = cljs.core.PROTOCOL_SENTINEL);
 
-(malli.util.t_malli$util60010.prototype.malli$core$Walker$_accept$arity$4 = (function (_,s,path,options__$1){
+(malli.util.t_malli$util60882.prototype.malli$core$Walker$_accept$arity$4 = (function (_,s,path,options__$1){
 var self__ = this;
 var ___$1 = this;
-return cljs.core.not((function (){var or__5025__auto__ = cljs.core.deref(self__.result);
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+return cljs.core.not((function (){var or__5162__auto__ = cljs.core.deref(self__.result);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return cljs.core.reset_BANG_(self__.result,(self__.f.cljs$core$IFn$_invoke$arity$3 ? self__.f.cljs$core$IFn$_invoke$arity$3(s,path,options__$1) : self__.f.call(null,s,path,options__$1)));
 }
 })());
 }));
 
-(malli.util.t_malli$util60010.prototype.malli$core$Walker$_inner$arity$4 = (function (this$,s,path,options__$1){
+(malli.util.t_malli$util60882.prototype.malli$core$Walker$_inner$arity$4 = (function (this$,s,path,options__$1){
 var self__ = this;
 var this$__$1 = this;
 if(cljs.core.truth_(cljs.core.deref(self__.result))){
@@ -136,29 +139,29 @@ return malli.core._walk(s,this$__$1,path,options__$1);
 }
 }));
 
-(malli.util.t_malli$util60010.prototype.malli$core$Walker$_outer$arity$5 = (function (_,___$1,___$2,___$3,___$4){
+(malli.util.t_malli$util60882.prototype.malli$core$Walker$_outer$arity$5 = (function (_,___$1,___$2,___$3,___$4){
 var self__ = this;
 var ___$5 = this;
 return null;
 }));
 
-(malli.util.t_malli$util60010.getBasis = (function (){
-return new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"?schema","?schema",-271534072,null),new cljs.core.Symbol(null,"f","f",43394975,null),new cljs.core.Symbol(null,"options","options",1740170016,null),new cljs.core.Symbol(null,"result","result",-1239343558,null),new cljs.core.Symbol(null,"meta60011","meta60011",-1813289359,null)], null);
+(malli.util.t_malli$util60882.getBasis = (function (){
+return new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"?schema","?schema",-271534072,null),new cljs.core.Symbol(null,"f","f",43394975,null),new cljs.core.Symbol(null,"options","options",1740170016,null),new cljs.core.Symbol(null,"result","result",-1239343558,null),new cljs.core.Symbol(null,"meta60883","meta60883",-1793961098,null)], null);
 }));
 
-(malli.util.t_malli$util60010.cljs$lang$type = true);
+(malli.util.t_malli$util60882.cljs$lang$type = true);
 
-(malli.util.t_malli$util60010.cljs$lang$ctorStr = "malli.util/t_malli$util60010");
+(malli.util.t_malli$util60882.cljs$lang$ctorStr = "malli.util/t_malli$util60882");
 
-(malli.util.t_malli$util60010.cljs$lang$ctorPrWriter = (function (this__5310__auto__,writer__5311__auto__,opt__5312__auto__){
-return cljs.core._write(writer__5311__auto__,"malli.util/t_malli$util60010");
+(malli.util.t_malli$util60882.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
+return cljs.core._write(writer__5456__auto__,"malli.util/t_malli$util60882");
 }));
 
 /**
- * Positional factory function for malli.util/t_malli$util60010.
+ * Positional factory function for malli.util/t_malli$util60882.
  */
-malli.util.__GT_t_malli$util60010 = (function malli$util$__GT_t_malli$util60010(_QMARK_schema,f,options,result,meta60011){
-return (new malli.util.t_malli$util60010(_QMARK_schema,f,options,result,meta60011));
+malli.util.__GT_t_malli$util60882 = (function malli$util$__GT_t_malli$util60882(_QMARK_schema,f,options,result,meta60883){
+return (new malli.util.t_malli$util60882(_QMARK_schema,f,options,result,meta60883));
 });
 
 
@@ -167,8 +170,8 @@ return (new malli.util.t_malli$util60010(_QMARK_schema,f,options,result,meta6001
  *   and as soon as the function returns non-null value.
  */
 malli.util.find_first = (function malli$util$find_first(var_args){
-var G__60009 = arguments.length;
-switch (G__60009) {
+var G__60876 = arguments.length;
+switch (G__60876) {
 case 2:
 return malli.util.find_first.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -178,7 +181,7 @@ return malli.util.find_first.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(arg
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -189,7 +192,7 @@ return malli.util.find_first.cljs$core$IFn$_invoke$arity$3(_QMARK_schema,f,null)
 
 (malli.util.find_first.cljs$core$IFn$_invoke$arity$3 = (function (_QMARK_schema,f,options){
 var result = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null);
-malli.core._walk(malli.core.schema.cljs$core$IFn$_invoke$arity$2(_QMARK_schema,options),(new malli.util.t_malli$util60010(_QMARK_schema,f,options,result,cljs.core.PersistentArrayMap.EMPTY)),cljs.core.PersistentVector.EMPTY,options);
+malli.core._walk(malli.core.schema.cljs$core$IFn$_invoke$arity$2(_QMARK_schema,options),(new malli.util.t_malli$util60882(_QMARK_schema,f,options,result,cljs.core.PersistentArrayMap.EMPTY)),cljs.core.PersistentVector.EMPTY,options);
 
 return cljs.core.deref(result);
 }));
@@ -211,8 +214,8 @@ return cljs.core.deref(result);
  *   | `:merge-required` | `boolean boolean -> boolean` fn to resolve how required keys are merged
  */
 malli.util.merge = (function malli$util$merge(var_args){
-var G__60026 = arguments.length;
-switch (G__60026) {
+var G__60955 = arguments.length;
+switch (G__60955) {
 case 2:
 return malli.util.merge.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -222,7 +225,7 @@ return malli.util.merge.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(argument
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -237,27 +240,27 @@ var s2 = (cljs.core.truth_(_QMARK_schema2)?malli.core.deref_all.cljs$core$IFn$_i
 var t1 = (cljs.core.truth_(s1)?malli.core.type.cljs$core$IFn$_invoke$arity$1(s1):null);
 var t2 = (cljs.core.truth_(s2)?malli.core.type.cljs$core$IFn$_invoke$arity$1(s2):null);
 var can_distribute_QMARK_ = (((!(cljs.core.contains_QMARK_(options,new cljs.core.Keyword(null,"merge-default","merge-default",1152742083))))) && ((!(cljs.core.contains_QMARK_(options,new cljs.core.Keyword(null,"merge-required","merge-required",75277811))))));
-var map__60029 = options;
-var map__60029__$1 = cljs.core.__destructure_map(map__60029);
-var merge_default = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__60029__$1,new cljs.core.Keyword(null,"merge-default","merge-default",1152742083),(function (_,s2__$1,___$1){
+var map__60959 = options;
+var map__60959__$1 = cljs.core.__destructure_map(map__60959);
+var merge_default = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__60959__$1,new cljs.core.Keyword(null,"merge-default","merge-default",1152742083),(function (_,s2__$1,___$1){
 return s2__$1;
 }));
-var merge_required = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__60029__$1,new cljs.core.Keyword(null,"merge-required","merge-required",75277811),(function (_,r2){
+var merge_required = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__60959__$1,new cljs.core.Keyword(null,"merge-required","merge-required",75277811),(function (_,r2){
 return r2;
 }));
 var bear = (function (p1,p2){
-if(cljs.core.truth_((function (){var and__5023__auto__ = p1;
-if(cljs.core.truth_(and__5023__auto__)){
+if(cljs.core.truth_((function (){var and__5160__auto__ = p1;
+if(cljs.core.truth_(and__5160__auto__)){
 return p2;
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 })())){
 return cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([p1,p2], 0));
 } else {
-var or__5025__auto__ = p1;
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var or__5162__auto__ = p1;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return p2;
 }
@@ -270,25 +273,25 @@ return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMP
 return cljs.core.concat.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [malli.core.properties.cljs$core$IFn$_invoke$arity$1(s)], null),malli.core.children.cljs$core$IFn$_invoke$arity$1(s));
 }
 });
-var join = (function (p__60032,p__60033){
-var vec__60035 = p__60032;
-var seq__60036 = cljs.core.seq(vec__60035);
-var first__60037 = cljs.core.first(seq__60036);
-var seq__60036__$1 = cljs.core.next(seq__60036);
-var p1 = first__60037;
-var first__60037__$1 = cljs.core.first(seq__60036__$1);
-var seq__60036__$2 = cljs.core.next(seq__60036__$1);
-var c1 = first__60037__$1;
-var cs1 = seq__60036__$2;
-var vec__60038 = p__60033;
-var seq__60039 = cljs.core.seq(vec__60038);
-var first__60040 = cljs.core.first(seq__60039);
-var seq__60039__$1 = cljs.core.next(seq__60039);
-var p2 = first__60040;
-var first__60040__$1 = cljs.core.first(seq__60039__$1);
-var seq__60039__$2 = cljs.core.next(seq__60039__$1);
-var c2 = first__60040__$1;
-var cs2 = seq__60039__$2;
+var join = (function (p__60968,p__60969){
+var vec__60970 = p__60968;
+var seq__60971 = cljs.core.seq(vec__60970);
+var first__60972 = cljs.core.first(seq__60971);
+var seq__60971__$1 = cljs.core.next(seq__60971);
+var p1 = first__60972;
+var first__60972__$1 = cljs.core.first(seq__60971__$1);
+var seq__60971__$2 = cljs.core.next(seq__60971__$1);
+var c1 = first__60972__$1;
+var cs1 = seq__60971__$2;
+var vec__60973 = p__60969;
+var seq__60974 = cljs.core.seq(vec__60973);
+var first__60975 = cljs.core.first(seq__60974);
+var seq__60974__$1 = cljs.core.next(seq__60974);
+var p2 = first__60975;
+var first__60975__$1 = cljs.core.first(seq__60974__$1);
+var seq__60974__$2 = cljs.core.next(seq__60974__$1);
+var c2 = first__60975__$1;
+var cs2 = seq__60974__$2;
 return malli.core.into_schema.cljs$core$IFn$_invoke$arity$4(new cljs.core.Keyword(null,"and","and",-971899817),bear(p1,p2),cljs.core.concat.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [malli.util.merge.cljs$core$IFn$_invoke$arity$3(c1,c2,options)], null),cs1,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([cs2], 0)),options);
 });
 if((s1 == null)){
@@ -297,36 +300,36 @@ return s2;
 if((s2 == null)){
 return s1;
 } else {
-if(cljs.core.truth_((function (){var and__5023__auto__ = can_distribute_QMARK_;
-if(and__5023__auto__){
+if(cljs.core.truth_((function (){var and__5160__auto__ = can_distribute_QMARK_;
+if(and__5160__auto__){
 return malli.core._distributive_schema_QMARK_(s1);
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 })())){
 return malli.core._distribute_to_children(s1,(function (s,_options){
 return malli.util.merge.cljs$core$IFn$_invoke$arity$3(s,s2,options);
 }),options);
 } else {
-if(cljs.core.truth_((function (){var and__5023__auto__ = can_distribute_QMARK_;
-if(and__5023__auto__){
+if(cljs.core.truth_((function (){var and__5160__auto__ = can_distribute_QMARK_;
+if(and__5160__auto__){
 return malli.core._distributive_schema_QMARK_(s2);
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 })())){
 return malli.core._distribute_to_children(s2,(function (s,_options){
 return malli.util.merge.cljs$core$IFn$_invoke$arity$3(s1,s,options);
 }),options);
 } else {
-if(cljs.core.not((function (){var and__5023__auto__ = (function (){var fexpr__60042 = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"and","and",-971899817),null,new cljs.core.Keyword(null,"map","map",1371690461),null], null), null);
-return (fexpr__60042.cljs$core$IFn$_invoke$arity$1 ? fexpr__60042.cljs$core$IFn$_invoke$arity$1(t1) : fexpr__60042.call(null,t1));
+if(cljs.core.not((function (){var and__5160__auto__ = (function (){var fexpr__60983 = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"and","and",-971899817),null,new cljs.core.Keyword(null,"map","map",1371690461),null], null), null);
+return (fexpr__60983.cljs$core$IFn$_invoke$arity$1 ? fexpr__60983.cljs$core$IFn$_invoke$arity$1(t1) : fexpr__60983.call(null,t1));
 })();
-if(cljs.core.truth_(and__5023__auto__)){
-var fexpr__60043 = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"and","and",-971899817),null,new cljs.core.Keyword(null,"map","map",1371690461),null], null), null);
-return (fexpr__60043.cljs$core$IFn$_invoke$arity$1 ? fexpr__60043.cljs$core$IFn$_invoke$arity$1(t2) : fexpr__60043.call(null,t2));
+if(cljs.core.truth_(and__5160__auto__)){
+var fexpr__60984 = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"and","and",-971899817),null,new cljs.core.Keyword(null,"map","map",1371690461),null], null), null);
+return (fexpr__60984.cljs$core$IFn$_invoke$arity$1 ? fexpr__60984.cljs$core$IFn$_invoke$arity$1(t2) : fexpr__60984.call(null,t2));
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 })())){
 return (merge_default.cljs$core$IFn$_invoke$arity$3 ? merge_default.cljs$core$IFn$_invoke$arity$3(s1,s2,options) : merge_default.call(null,s1,s2,options));
@@ -336,17 +339,17 @@ return join(tear(t1,s1),tear(t2,s2));
 } else {
 var p = bear(malli.core._properties(s1),malli.core._properties(s2));
 var ks = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentHashSet.EMPTY);
-var children = cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (form,p__60044){
-var vec__60045 = p__60044;
-var k2 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60045,(0),null);
-var e2 = vec__60045;
-if(cljs.core.truth_((function (){var fexpr__60048 = cljs.core.deref(ks);
-return (fexpr__60048.cljs$core$IFn$_invoke$arity$1 ? fexpr__60048.cljs$core$IFn$_invoke$arity$1(k2) : fexpr__60048.call(null,k2));
+var children = cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (form,p__60988){
+var vec__60989 = p__60988;
+var k2 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60989,(0),null);
+var e2 = vec__60989;
+if(cljs.core.truth_((function (){var fexpr__60993 = cljs.core.deref(ks);
+return (fexpr__60993.cljs$core$IFn$_invoke$arity$1 ? fexpr__60993.cljs$core$IFn$_invoke$arity$1(k2) : fexpr__60993.call(null,k2));
 })())){
-return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (acc_SINGLEQUOTE_,p__60050){
-var vec__60051 = p__60050;
-var k1 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60051,(0),null);
-var e1 = vec__60051;
+return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (acc_SINGLEQUOTE_,p__60995){
+var vec__60996 = p__60995;
+var k1 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60996,(0),null);
+var e1 = vec__60996;
 return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(acc_SINGLEQUOTE_,((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(k1,k2))?malli.util._entry(e1,e2,merge_required,malli.util.merge,options):e1));
 }),cljs.core.PersistentVector.EMPTY,form);
 } else {
@@ -371,8 +374,8 @@ return malli.core.into_schema.cljs$core$IFn$_invoke$arity$4(new cljs.core.Keywor
  * Union of two schemas. See [[merge]] for more details.
  */
 malli.util.union = (function malli$util$union(var_args){
-var G__60059 = arguments.length;
-switch (G__60059) {
+var G__61005 = arguments.length;
+switch (G__61005) {
 case 2:
 return malli.util.union.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -382,7 +385,7 @@ return malli.util.union.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(argument
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -400,11 +403,11 @@ return malli.core.schema.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentV
 }
 });
 var merge_required = (function (r1,r2){
-var and__5023__auto__ = r1;
-if(cljs.core.truth_(and__5023__auto__)){
+var and__5160__auto__ = r1;
+if(cljs.core.truth_(and__5160__auto__)){
 return r2;
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 });
 return malli.util.merge.cljs$core$IFn$_invoke$arity$3(_QMARK_schema1,_QMARK_schema2,cljs.core.update.cljs$core$IFn$_invoke$arity$3(cljs.core.update.cljs$core$IFn$_invoke$arity$3(options,new cljs.core.Keyword(null,"merge-default","merge-default",1152742083),cljs.core.fnil.cljs$core$IFn$_invoke$arity$2(cljs.core.identity,merge_default)),new cljs.core.Keyword(null,"merge-required","merge-required",75277811),cljs.core.fnil.cljs$core$IFn$_invoke$arity$2(cljs.core.identity,merge_required)));
@@ -416,23 +419,23 @@ return malli.util.merge.cljs$core$IFn$_invoke$arity$3(_QMARK_schema1,_QMARK_sche
  * Returns a Schema instance with updated properties.
  */
 malli.util.update_properties = (function malli$util$update_properties(var_args){
-var args__5755__auto__ = [];
-var len__5749__auto___60373 = arguments.length;
-var i__5750__auto___60374 = (0);
+var args__5903__auto__ = [];
+var len__5897__auto___61613 = arguments.length;
+var i__5898__auto___61614 = (0);
 while(true){
-if((i__5750__auto___60374 < len__5749__auto___60373)){
-args__5755__auto__.push((arguments[i__5750__auto___60374]));
+if((i__5898__auto___61614 < len__5897__auto___61613)){
+args__5903__auto__.push((arguments[i__5898__auto___61614]));
 
-var G__60375 = (i__5750__auto___60374 + (1));
-i__5750__auto___60374 = G__60375;
+var G__61616 = (i__5898__auto___61614 + (1));
+i__5898__auto___61614 = G__61616;
 continue;
 } else {
 }
 break;
 }
 
-var argseq__5756__auto__ = ((((2) < args__5755__auto__.length))?(new cljs.core.IndexedSeq(args__5755__auto__.slice((2)),(0),null)):null);
-return malli.util.update_properties.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),(arguments[(1)]),argseq__5756__auto__);
+var argseq__5904__auto__ = ((((2) < args__5903__auto__.length))?(new cljs.core.IndexedSeq(args__5903__auto__.slice((2)),(0),null)):null);
+return malli.util.update_properties.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),(arguments[(1)]),argseq__5904__auto__);
 });
 
 (malli.util.update_properties.cljs$core$IFn$_invoke$arity$variadic = (function (_QMARK_schema,f,args){
@@ -443,65 +446,65 @@ return cljs.core.apply.cljs$core$IFn$_invoke$arity$4(malli.core._update_properti
 (malli.util.update_properties.cljs$lang$maxFixedArity = (2));
 
 /** @this {Function} */
-(malli.util.update_properties.cljs$lang$applyTo = (function (seq60069){
-var G__60070 = cljs.core.first(seq60069);
-var seq60069__$1 = cljs.core.next(seq60069);
-var G__60071 = cljs.core.first(seq60069__$1);
-var seq60069__$2 = cljs.core.next(seq60069__$1);
-var self__5734__auto__ = this;
-return self__5734__auto__.cljs$core$IFn$_invoke$arity$variadic(G__60070,G__60071,seq60069__$2);
+(malli.util.update_properties.cljs$lang$applyTo = (function (seq61013){
+var G__61015 = cljs.core.first(seq61013);
+var seq61013__$1 = cljs.core.next(seq61013);
+var G__61016 = cljs.core.first(seq61013__$1);
+var seq61013__$2 = cljs.core.next(seq61013__$1);
+var self__5882__auto__ = this;
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__61015,G__61016,seq61013__$2);
 }));
 
 /**
  * Returns a Schema instance with updated properties for entry k.
  */
 malli.util.update_entry_properties = (function malli$util$update_entry_properties(var_args){
-var args__5755__auto__ = [];
-var len__5749__auto___60376 = arguments.length;
-var i__5750__auto___60377 = (0);
+var args__5903__auto__ = [];
+var len__5897__auto___61622 = arguments.length;
+var i__5898__auto___61624 = (0);
 while(true){
-if((i__5750__auto___60377 < len__5749__auto___60376)){
-args__5755__auto__.push((arguments[i__5750__auto___60377]));
+if((i__5898__auto___61624 < len__5897__auto___61622)){
+args__5903__auto__.push((arguments[i__5898__auto___61624]));
 
-var G__60378 = (i__5750__auto___60377 + (1));
-i__5750__auto___60377 = G__60378;
+var G__61625 = (i__5898__auto___61624 + (1));
+i__5898__auto___61624 = G__61625;
 continue;
 } else {
 }
 break;
 }
 
-var argseq__5756__auto__ = ((((3) < args__5755__auto__.length))?(new cljs.core.IndexedSeq(args__5755__auto__.slice((3)),(0),null)):null);
-return malli.util.update_entry_properties.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),(arguments[(1)]),(arguments[(2)]),argseq__5756__auto__);
+var argseq__5904__auto__ = ((((3) < args__5903__auto__.length))?(new cljs.core.IndexedSeq(args__5903__auto__.slice((3)),(0),null)):null);
+return malli.util.update_entry_properties.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),(arguments[(1)]),(arguments[(2)]),argseq__5904__auto__);
 });
 
 (malli.util.update_entry_properties.cljs$core$IFn$_invoke$arity$variadic = (function (_QMARK_schema,k,f,args){
 var schema = malli.core.schema.cljs$core$IFn$_invoke$arity$1(_QMARK_schema);
-var vec__60088 = (function (){var or__5025__auto__ = (malli.util.find.cljs$core$IFn$_invoke$arity$2 ? malli.util.find.cljs$core$IFn$_invoke$arity$2(schema,k) : malli.util.find.call(null,schema,k));
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var vec__61037 = (function (){var or__5162__auto__ = (malli.util.find.cljs$core$IFn$_invoke$arity$2 ? malli.util.find.cljs$core$IFn$_invoke$arity$2(schema,k) : malli.util.find.call(null,schema,k));
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return malli.core._fail_BANG_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli.util","no-entry","malli.util/no-entry",2042444769),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"schema","schema",-1582001791),schema,new cljs.core.Keyword(null,"k","k",-2146297393),k], null));
 }
 })();
-var k__$1 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60088,(0),null);
-var p = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60088,(1),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60088,(2),null);
+var k__$1 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__61037,(0),null);
+var p = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__61037,(1),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__61037,(2),null);
 return malli.core._set_entries(schema,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [k__$1,cljs.core.apply.cljs$core$IFn$_invoke$arity$3(f,p,args)], null),v);
 }));
 
 (malli.util.update_entry_properties.cljs$lang$maxFixedArity = (3));
 
 /** @this {Function} */
-(malli.util.update_entry_properties.cljs$lang$applyTo = (function (seq60077){
-var G__60079 = cljs.core.first(seq60077);
-var seq60077__$1 = cljs.core.next(seq60077);
-var G__60080 = cljs.core.first(seq60077__$1);
-var seq60077__$2 = cljs.core.next(seq60077__$1);
-var G__60081 = cljs.core.first(seq60077__$2);
-var seq60077__$3 = cljs.core.next(seq60077__$2);
-var self__5734__auto__ = this;
-return self__5734__auto__.cljs$core$IFn$_invoke$arity$variadic(G__60079,G__60080,G__60081,seq60077__$3);
+(malli.util.update_entry_properties.cljs$lang$applyTo = (function (seq61024){
+var G__61025 = cljs.core.first(seq61024);
+var seq61024__$1 = cljs.core.next(seq61024);
+var G__61026 = cljs.core.first(seq61024__$1);
+var seq61024__$2 = cljs.core.next(seq61024__$1);
+var G__61027 = cljs.core.first(seq61024__$2);
+var seq61024__$3 = cljs.core.next(seq61024__$2);
+var self__5882__auto__ = this;
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__61025,G__61026,G__61027,seq61024__$3);
 }));
 
 /**
@@ -514,8 +517,8 @@ return self__5734__auto__.cljs$core$IFn$_invoke$arity$variadic(G__60079,G__60080
  *   See [[open-schema]]
  */
 malli.util.closed_schema = (function malli$util$closed_schema(var_args){
-var G__60098 = arguments.length;
-switch (G__60098) {
+var G__61085 = arguments.length;
+switch (G__61085) {
 case 1:
 return malli.util.closed_schema.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -525,7 +528,7 @@ return malli.util.closed_schema.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -556,8 +559,8 @@ return schema;
  *   See [[closed-schema]]
  */
 malli.util.open_schema = (function malli$util$open_schema(var_args){
-var G__60110 = arguments.length;
-switch (G__60110) {
+var G__61090 = arguments.length;
+switch (G__61090) {
 case 1:
 return malli.util.open_schema.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -567,7 +570,7 @@ return malli.util.open_schema.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(ar
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -593,8 +596,8 @@ return schema;
  * Walks over :schema references and top-level :refs. See [[malli.core/-walk]] for all options.
  */
 malli.util.subschemas = (function malli$util$subschemas(var_args){
-var G__60124 = arguments.length;
-switch (G__60124) {
+var G__61101 = arguments.length;
+switch (G__61101) {
 case 1:
 return malli.util.subschemas.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -604,7 +607,7 @@ return malli.util.subschemas.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arg
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -615,21 +618,21 @@ return malli.util.subschemas.cljs$core$IFn$_invoke$arity$2(_QMARK_schema,null);
 
 (malli.util.subschemas.cljs$core$IFn$_invoke$arity$2 = (function (_QMARK_schema,options){
 var schema = malli.core.schema.cljs$core$IFn$_invoke$arity$2(_QMARK_schema,options);
-var options__$1 = (function (){var ref = (function (){var and__5023__auto__ = cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"ref","ref",1289896967),malli.core.type.cljs$core$IFn$_invoke$arity$1(schema));
-if(and__5023__auto__){
+var options__$1 = (function (){var ref = (function (){var and__5160__auto__ = cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"ref","ref",1289896967),malli.core.type.cljs$core$IFn$_invoke$arity$1(schema));
+if(and__5160__auto__){
 return malli.core._ref(schema);
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 })();
 return cljs.core.update.cljs$core$IFn$_invoke$arity$3(cljs.core.update.cljs$core$IFn$_invoke$arity$3(options,new cljs.core.Keyword("malli.core","walk-schema-refs","malli.core/walk-schema-refs",-1140065954),cljs.core.fnil.cljs$core$IFn$_invoke$arity$2(cljs.core.identity,true)),new cljs.core.Keyword("malli.core","walk-refs","malli.core/walk-refs",755904802),(function (f){
-return (function (p1__60118_SHARP_){
-var or__5025__auto__ = cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(ref,p1__60118_SHARP_);
-if(or__5025__auto__){
-return or__5025__auto__;
+return (function (p1__61098_SHARP_){
+var or__5162__auto__ = cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(ref,p1__61098_SHARP_);
+if(or__5162__auto__){
+return or__5162__auto__;
 } else {
-var fexpr__60132 = malli.core._boolean_fn(f);
-return (fexpr__60132.cljs$core$IFn$_invoke$arity$1 ? fexpr__60132.cljs$core$IFn$_invoke$arity$1(p1__60118_SHARP_) : fexpr__60132.call(null,p1__60118_SHARP_));
+var fexpr__61108 = malli.core._boolean_fn(f);
+return (fexpr__61108.cljs$core$IFn$_invoke$arity$1 ? fexpr__61108.cljs$core$IFn$_invoke$arity$1(p1__61098_SHARP_) : fexpr__61108.call(null,p1__61098_SHARP_));
 }
 });
 }));
@@ -653,8 +656,8 @@ malli.util.distinct_by = (function malli$util$distinct_by(f,coll){
 var seen = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentHashSet.EMPTY);
 return cljs.core.filter.cljs$core$IFn$_invoke$arity$2((function (x){
 var v = (f.cljs$core$IFn$_invoke$arity$1 ? f.cljs$core$IFn$_invoke$arity$1(x) : f.call(null,x));
-if(cljs.core.truth_((function (){var fexpr__60137 = cljs.core.deref(seen);
-return (fexpr__60137.cljs$core$IFn$_invoke$arity$1 ? fexpr__60137.cljs$core$IFn$_invoke$arity$1(v) : fexpr__60137.call(null,v));
+if(cljs.core.truth_((function (){var fexpr__61116 = cljs.core.deref(seen);
+return (fexpr__61116.cljs$core$IFn$_invoke$arity$1 ? fexpr__61116.cljs$core$IFn$_invoke$arity$1(v) : fexpr__61116.call(null,v));
 })())){
 return null;
 } else {
@@ -670,28 +673,28 @@ var i = (0);
 var s = schema;
 var acc = cljs.core.PersistentVector.EMPTY;
 while(true){
-var or__5025__auto__ = (function (){var and__5023__auto__ = (i >= cljs.core.count(path));
-if(and__5023__auto__){
+var or__5162__auto__ = (function (){var and__5160__auto__ = (i >= cljs.core.count(path));
+if(and__5160__auto__){
 return acc;
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 })();
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
-var G__60392 = (i + (1));
-var G__60393 = malli.core._get(s,(path.cljs$core$IFn$_invoke$arity$1 ? path.cljs$core$IFn$_invoke$arity$1(i) : path.call(null,i)),null);
-var G__60394 = (function (){var G__60147 = acc;
+var G__61644 = (i + (1));
+var G__61645 = malli.core._get(s,(path.cljs$core$IFn$_invoke$arity$1 ? path.cljs$core$IFn$_invoke$arity$1(i) : path.call(null,i)),null);
+var G__61646 = (function (){var G__61126 = acc;
 if(cljs.core.truth_(malli.core._keep(s))){
-return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(G__60147,(path.cljs$core$IFn$_invoke$arity$1 ? path.cljs$core$IFn$_invoke$arity$1(i) : path.call(null,i)));
+return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(G__61126,(path.cljs$core$IFn$_invoke$arity$1 ? path.cljs$core$IFn$_invoke$arity$1(i) : path.call(null,i)));
 } else {
-return G__60147;
+return G__61126;
 }
 })();
-i = G__60392;
-s = G__60393;
-acc = G__60394;
+i = G__61644;
+s = G__61645;
+acc = G__61646;
 continue;
 }
 break;
@@ -702,41 +705,41 @@ break;
  */
 malli.util.in__GT_paths = (function malli$util$in__GT_paths(schema,in$){
 var state = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentVector.EMPTY);
-var in_equals = (function (p__60166,p__60167){
+var in_equals = (function (p__61130,p__61131){
 while(true){
-var vec__60168 = p__60166;
-var seq__60169 = cljs.core.seq(vec__60168);
-var first__60170 = cljs.core.first(seq__60169);
-var seq__60169__$1 = cljs.core.next(seq__60169);
-var x = first__60170;
-var xs = seq__60169__$1;
-var vec__60171 = p__60167;
-var seq__60172 = cljs.core.seq(vec__60171);
-var first__60173 = cljs.core.first(seq__60172);
-var seq__60172__$1 = cljs.core.next(seq__60172);
-var y = first__60173;
-var ys = seq__60172__$1;
-if(cljs.core.truth_((function (){var and__5023__auto__ = x;
-if(cljs.core.truth_(and__5023__auto__)){
+var vec__61132 = p__61130;
+var seq__61133 = cljs.core.seq(vec__61132);
+var first__61134 = cljs.core.first(seq__61133);
+var seq__61133__$1 = cljs.core.next(seq__61133);
+var x = first__61134;
+var xs = seq__61133__$1;
+var vec__61135 = p__61131;
+var seq__61136 = cljs.core.seq(vec__61135);
+var first__61137 = cljs.core.first(seq__61136);
+var seq__61136__$1 = cljs.core.next(seq__61136);
+var y = first__61137;
+var ys = seq__61136__$1;
+if(cljs.core.truth_((function (){var and__5160__auto__ = x;
+if(cljs.core.truth_(and__5160__auto__)){
 return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(x,y);
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 })())){
-var G__60397 = xs;
-var G__60398 = ys;
-p__60166 = G__60397;
-p__60167 = G__60398;
+var G__61647 = xs;
+var G__61648 = ys;
+p__61130 = G__61647;
+p__61131 = G__61648;
 continue;
 } else {
 if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(x,y)){
 return true;
 } else {
 if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("malli.core","in","malli.core/in",-1208578537),x)){
-var G__60399 = xs;
-var G__60400 = ys;
-p__60166 = G__60399;
-p__60167 = G__60400;
+var G__61649 = xs;
+var G__61650 = ys;
+p__61130 = G__61649;
+p__61131 = G__61650;
 continue;
 } else {
 return null;
@@ -747,20 +750,17 @@ break;
 }
 });
 var parent_exists = (function (v1,v2){
-var i = (function (){var x__5113__auto__ = cljs.core.count(v1);
-var y__5114__auto__ = cljs.core.count(v2);
-return ((x__5113__auto__ < y__5114__auto__) ? x__5113__auto__ : y__5114__auto__);
-})();
+var i = cljs.core.min.cljs$core$IFn$_invoke$arity$2(cljs.core.count(v1),cljs.core.count(v2));
 return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(cljs.core.subvec.cljs$core$IFn$_invoke$arity$3(v1,(0),i),cljs.core.subvec.cljs$core$IFn$_invoke$arity$3(v2,(0),i));
 });
 malli.util.find_first.cljs$core$IFn$_invoke$arity$2(schema,(function (_,path,___$1){
-if(cljs.core.truth_((function (){var and__5023__auto__ = in_equals(malli.util.path__GT_in(schema,path),in$);
-if(cljs.core.truth_(and__5023__auto__)){
-return cljs.core.not(cljs.core.some((function (p1__60153_SHARP_){
-return parent_exists(path,p1__60153_SHARP_);
+if(cljs.core.truth_((function (){var and__5160__auto__ = in_equals(malli.util.path__GT_in(schema,path),in$);
+if(cljs.core.truth_(and__5160__auto__)){
+return cljs.core.not(cljs.core.some((function (p1__61128_SHARP_){
+return parent_exists(path,p1__61128_SHARP_);
 }),cljs.core.deref(state)));
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 })())){
 cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$3(state,cljs.core.conj,path);
@@ -778,8 +778,8 @@ return cljs.core.deref(state);
  * Useful when you need to serialise errrors.
  */
 malli.util.data_explainer = (function malli$util$data_explainer(var_args){
-var G__60182 = arguments.length;
-switch (G__60182) {
+var G__61145 = arguments.length;
+switch (G__61145) {
 case 1:
 return malli.util.data_explainer.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -789,7 +789,7 @@ return malli.util.data_explainer.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -806,13 +806,13 @@ var malli$util$data_explainer__1 = (function (value){
 return malli$util$data_explainer.cljs$core$IFn$_invoke$arity$3(value,cljs.core.PersistentVector.EMPTY,cljs.core.PersistentVector.EMPTY);
 });
 var malli$util$data_explainer__3 = (function (value,in$,acc){
-var G__60200 = explainer_SINGLEQUOTE_(value,in$,acc);
-var G__60200__$1 = (((G__60200 == null))?null:cljs.core.update.cljs$core$IFn$_invoke$arity$3(G__60200,new cljs.core.Keyword(null,"schema","schema",-1582001791),malli.core.form));
-if((G__60200__$1 == null)){
+var G__61150 = explainer_SINGLEQUOTE_(value,in$,acc);
+var G__61150__$1 = (((G__61150 == null))?null:cljs.core.update.cljs$core$IFn$_invoke$arity$3(G__61150,new cljs.core.Keyword(null,"schema","schema",-1582001791),malli.core.form));
+if((G__61150__$1 == null)){
 return null;
 } else {
-return cljs.core.update.cljs$core$IFn$_invoke$arity$3(G__60200__$1,new cljs.core.Keyword(null,"errors","errors",-908790718),cljs.core.partial.cljs$core$IFn$_invoke$arity$2(cljs.core.mapv,(function (p1__60179_SHARP_){
-return cljs.core.update.cljs$core$IFn$_invoke$arity$3(p1__60179_SHARP_,new cljs.core.Keyword(null,"schema","schema",-1582001791),malli.core.form);
+return cljs.core.update.cljs$core$IFn$_invoke$arity$3(G__61150__$1,new cljs.core.Keyword(null,"errors","errors",-908790718),cljs.core.partial.cljs$core$IFn$_invoke$arity$2(cljs.core.mapv,(function (p1__61142_SHARP_){
+return cljs.core.update.cljs$core$IFn$_invoke$arity$3(p1__61142_SHARP_,new cljs.core.Keyword(null,"schema","schema",-1582001791),malli.core.form);
 })));
 }
 });
@@ -840,8 +840,8 @@ return malli$util$data_explainer;
  *   Creates the `mu/data-explainer` for every call. When performance matters, (re-)use `mu/data-explainer` instead.
  */
 malli.util.explain_data = (function malli$util$explain_data(var_args){
-var G__60205 = arguments.length;
-switch (G__60205) {
+var G__61152 = arguments.length;
+switch (G__61152) {
 case 2:
 return malli.util.explain_data.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -851,7 +851,7 @@ return malli.util.explain_data.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(a
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -870,8 +870,8 @@ return malli.util.data_explainer.cljs$core$IFn$_invoke$arity$2(_QMARK_schema,opt
  * Transforms entries with f.
  */
 malli.util.transform_entries = (function malli$util$transform_entries(var_args){
-var G__60215 = arguments.length;
-switch (G__60215) {
+var G__61154 = arguments.length;
+switch (G__61154) {
 case 2:
 return malli.util.transform_entries.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -881,7 +881,7 @@ return malli.util.transform_entries.cljs$core$IFn$_invoke$arity$3((arguments[(0)
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -892,11 +892,11 @@ return malli.util.transform_entries.cljs$core$IFn$_invoke$arity$3(_QMARK_schema,
 
 (malli.util.transform_entries.cljs$core$IFn$_invoke$arity$3 = (function (_QMARK_schema,f,options){
 var schema = malli.core.deref_all.cljs$core$IFn$_invoke$arity$1(malli.core.schema.cljs$core$IFn$_invoke$arity$2(_QMARK_schema,options));
-return malli.core.into_schema.cljs$core$IFn$_invoke$arity$4(malli.core._parent(schema),malli.core._properties(schema),(function (){var G__60216 = malli.core._children(schema);
-return (f.cljs$core$IFn$_invoke$arity$1 ? f.cljs$core$IFn$_invoke$arity$1(G__60216) : f.call(null,G__60216));
-})(),(function (){var or__5025__auto__ = malli.core.options.cljs$core$IFn$_invoke$arity$1(schema);
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+return malli.core.into_schema.cljs$core$IFn$_invoke$arity$4(malli.core._parent(schema),malli.core._properties(schema),(function (){var G__61155 = malli.core._children(schema);
+return (f.cljs$core$IFn$_invoke$arity$1 ? f.cljs$core$IFn$_invoke$arity$1(G__61155) : f.call(null,G__61155));
+})(),(function (){var or__5162__auto__ = malli.core.options.cljs$core$IFn$_invoke$arity$1(schema);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return options;
 }
@@ -909,8 +909,8 @@ return options;
  * Makes map keys optional.
  */
 malli.util.optional_keys = (function malli$util$optional_keys(var_args){
-var G__60228 = arguments.length;
-switch (G__60228) {
+var G__61164 = arguments.length;
+switch (G__61164) {
 case 1:
 return malli.util.optional_keys.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -924,7 +924,7 @@ return malli.util.optional_keys.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -934,26 +934,26 @@ return malli.util.optional_keys.cljs$core$IFn$_invoke$arity$3(_QMARK_schema,null
 }));
 
 (malli.util.optional_keys.cljs$core$IFn$_invoke$arity$2 = (function (_QMARK_schema,_QMARK_keys){
-var vec__60229 = ((cljs.core.map_QMARK_(_QMARK_keys))?new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [null,_QMARK_keys], null):new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [_QMARK_keys,null], null));
-var keys = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60229,(0),null);
-var options = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60229,(1),null);
+var vec__61196 = ((cljs.core.map_QMARK_(_QMARK_keys))?new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [null,_QMARK_keys], null):new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [_QMARK_keys,null], null));
+var keys = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__61196,(0),null);
+var options = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__61196,(1),null);
 return malli.util.optional_keys.cljs$core$IFn$_invoke$arity$3(_QMARK_schema,keys,options);
 }));
 
 (malli.util.optional_keys.cljs$core$IFn$_invoke$arity$3 = (function (_QMARK_schema,keys,options){
 var accept = (cljs.core.truth_(keys)?cljs.core.set(keys):cljs.core.constantly(true));
-var mapper = (function (p__60233){
-var vec__60234 = p__60233;
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60234,(0),null);
-var e = vec__60234;
+var mapper = (function (p__61215){
+var vec__61217 = p__61215;
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__61217,(0),null);
+var e = vec__61217;
 if(cljs.core.truth_((accept.cljs$core$IFn$_invoke$arity$1 ? accept.cljs$core$IFn$_invoke$arity$1(k) : accept.call(null,k)))){
 return cljs.core.update.cljs$core$IFn$_invoke$arity$5(e,(1),cljs.core.assoc,new cljs.core.Keyword(null,"optional","optional",2053951509),true);
 } else {
 return e;
 }
 });
-return malli.util.transform_entries.cljs$core$IFn$_invoke$arity$3(_QMARK_schema,(function (p1__60220_SHARP_){
-return cljs.core.map.cljs$core$IFn$_invoke$arity$2(mapper,p1__60220_SHARP_);
+return malli.util.transform_entries.cljs$core$IFn$_invoke$arity$3(_QMARK_schema,(function (p1__61157_SHARP_){
+return cljs.core.map.cljs$core$IFn$_invoke$arity$2(mapper,p1__61157_SHARP_);
 }),options);
 }));
 
@@ -963,8 +963,8 @@ return cljs.core.map.cljs$core$IFn$_invoke$arity$2(mapper,p1__60220_SHARP_);
  * Makes map keys required.
  */
 malli.util.required_keys = (function malli$util$required_keys(var_args){
-var G__60240 = arguments.length;
-switch (G__60240) {
+var G__61224 = arguments.length;
+switch (G__61224) {
 case 1:
 return malli.util.required_keys.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -978,7 +978,7 @@ return malli.util.required_keys.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -988,9 +988,9 @@ return malli.util.required_keys.cljs$core$IFn$_invoke$arity$3(_QMARK_schema,null
 }));
 
 (malli.util.required_keys.cljs$core$IFn$_invoke$arity$2 = (function (_QMARK_schema,_QMARK_keys){
-var vec__60241 = ((cljs.core.map_QMARK_(_QMARK_keys))?new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [null,_QMARK_keys], null):new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [_QMARK_keys,null], null));
-var keys = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60241,(0),null);
-var options = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60241,(1),null);
+var vec__61229 = ((cljs.core.map_QMARK_(_QMARK_keys))?new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [null,_QMARK_keys], null):new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [_QMARK_keys,null], null));
+var keys = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__61229,(0),null);
+var options = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__61229,(1),null);
 return malli.util.required_keys.cljs$core$IFn$_invoke$arity$3(_QMARK_schema,keys,options);
 }));
 
@@ -1004,18 +1004,18 @@ return p_SINGLEQUOTE_;
 return null;
 }
 });
-var mapper = (function (p__60249){
-var vec__60250 = p__60249;
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60250,(0),null);
-var e = vec__60250;
+var mapper = (function (p__61235){
+var vec__61236 = p__61235;
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__61236,(0),null);
+var e = vec__61236;
 if(cljs.core.truth_((accept.cljs$core$IFn$_invoke$arity$1 ? accept.cljs$core$IFn$_invoke$arity$1(k) : accept.call(null,k)))){
 return cljs.core.update.cljs$core$IFn$_invoke$arity$3(e,(1),required);
 } else {
 return e;
 }
 });
-return malli.util.transform_entries.cljs$core$IFn$_invoke$arity$3(_QMARK_schema,(function (p1__60238_SHARP_){
-return cljs.core.map.cljs$core$IFn$_invoke$arity$2(mapper,p1__60238_SHARP_);
+return malli.util.transform_entries.cljs$core$IFn$_invoke$arity$3(_QMARK_schema,(function (p1__61221_SHARP_){
+return cljs.core.map.cljs$core$IFn$_invoke$arity$2(mapper,p1__61221_SHARP_);
 }),options);
 }));
 
@@ -1025,8 +1025,8 @@ return cljs.core.map.cljs$core$IFn$_invoke$arity$2(mapper,p1__60238_SHARP_);
  * Like [[clojure.core/select-keys]], but for EntrySchemas.
  */
 malli.util.select_keys = (function malli$util$select_keys(var_args){
-var G__60255 = arguments.length;
-switch (G__60255) {
+var G__61244 = arguments.length;
+switch (G__61244) {
 case 2:
 return malli.util.select_keys.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -1036,7 +1036,7 @@ return malli.util.select_keys.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(ar
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -1047,12 +1047,12 @@ return malli.util.select_keys.cljs$core$IFn$_invoke$arity$3(_QMARK_schema,keys,n
 
 (malli.util.select_keys.cljs$core$IFn$_invoke$arity$3 = (function (_QMARK_schema,keys,options){
 var key_set = cljs.core.set(keys);
-return malli.util.transform_entries.cljs$core$IFn$_invoke$arity$3(_QMARK_schema,(function (p1__60253_SHARP_){
-return cljs.core.filter.cljs$core$IFn$_invoke$arity$2((function (p__60258){
-var vec__60259 = p__60258;
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60259,(0),null);
+return malli.util.transform_entries.cljs$core$IFn$_invoke$arity$3(_QMARK_schema,(function (p1__61242_SHARP_){
+return cljs.core.filter.cljs$core$IFn$_invoke$arity$2((function (p__61245){
+var vec__61246 = p__61245;
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__61246,(0),null);
 return (key_set.cljs$core$IFn$_invoke$arity$1 ? key_set.cljs$core$IFn$_invoke$arity$1(k) : key_set.call(null,k));
-}),p1__60253_SHARP_);
+}),p1__61242_SHARP_);
 }),options);
 }));
 
@@ -1062,8 +1062,8 @@ return (key_set.cljs$core$IFn$_invoke$arity$1 ? key_set.cljs$core$IFn$_invoke$ar
  * Like [[clojure.set/rename-keys]], but for EntrySchemas. Collisions are resolved in favor of the renamed key, like `assoc`-ing.
  */
 malli.util.rename_keys = (function malli$util$rename_keys(var_args){
-var G__60264 = arguments.length;
-switch (G__60264) {
+var G__61251 = arguments.length;
+switch (G__61251) {
 case 2:
 return malli.util.rename_keys.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -1073,7 +1073,7 @@ return malli.util.rename_keys.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(ar
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -1086,21 +1086,21 @@ return malli.util.rename_keys.cljs$core$IFn$_invoke$arity$3(_QMARK_schema,kmap,n
 return malli.util.transform_entries.cljs$core$IFn$_invoke$arity$3(_QMARK_schema,(function (entries){
 var source_keys = cljs.core.set(cljs.core.keys(kmap));
 var target_keys = cljs.core.set(cljs.core.vals(kmap));
-var remove_conflicts = (function (p__60269){
-var vec__60270 = p__60269;
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60270,(0),null);
-var or__5025__auto__ = (source_keys.cljs$core$IFn$_invoke$arity$1 ? source_keys.cljs$core$IFn$_invoke$arity$1(k) : source_keys.call(null,k));
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var remove_conflicts = (function (p__61253){
+var vec__61254 = p__61253;
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__61254,(0),null);
+var or__5162__auto__ = (source_keys.cljs$core$IFn$_invoke$arity$1 ? source_keys.cljs$core$IFn$_invoke$arity$1(k) : source_keys.call(null,k));
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return cljs.core.not((target_keys.cljs$core$IFn$_invoke$arity$1 ? target_keys.cljs$core$IFn$_invoke$arity$1(k) : target_keys.call(null,k)));
 }
 });
-var alter_keys = (function (p__60273){
-var vec__60274 = p__60273;
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60274,(0),null);
-var m = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60274,(1),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60274,(2),null);
+var alter_keys = (function (p__61257){
+var vec__61258 = p__61257;
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__61258,(0),null);
+var m = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__61258,(1),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__61258,(2),null);
 return new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [cljs.core.get.cljs$core$IFn$_invoke$arity$3(kmap,k,k),m,v], null);
 });
 return cljs.core.map.cljs$core$IFn$_invoke$arity$2(alter_keys,cljs.core.filter.cljs$core$IFn$_invoke$arity$2(remove_conflicts,entries));
@@ -1113,8 +1113,8 @@ return cljs.core.map.cljs$core$IFn$_invoke$arity$2(alter_keys,cljs.core.filter.c
  * Like [[clojure.core/dissoc]], but for EntrySchemas. Only supports one key at a time.
  */
 malli.util.dissoc = (function malli$util$dissoc(var_args){
-var G__60279 = arguments.length;
-switch (G__60279) {
+var G__61267 = arguments.length;
+switch (G__61267) {
 case 2:
 return malli.util.dissoc.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -1124,7 +1124,7 @@ return malli.util.dissoc.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(argumen
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -1134,12 +1134,12 @@ return malli.util.dissoc.cljs$core$IFn$_invoke$arity$3(_QMARK_schema,key,null);
 }));
 
 (malli.util.dissoc.cljs$core$IFn$_invoke$arity$3 = (function (_QMARK_schema,key,options){
-return malli.util.transform_entries.cljs$core$IFn$_invoke$arity$3(_QMARK_schema,(function (p1__60277_SHARP_){
-return cljs.core.remove.cljs$core$IFn$_invoke$arity$2((function (p__60280){
-var vec__60281 = p__60280;
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60281,(0),null);
+return malli.util.transform_entries.cljs$core$IFn$_invoke$arity$3(_QMARK_schema,(function (p1__61265_SHARP_){
+return cljs.core.remove.cljs$core$IFn$_invoke$arity$2((function (p__61273){
+var vec__61274 = p__61273;
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__61274,(0),null);
 return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(key,k);
-}),p1__60277_SHARP_);
+}),p1__61265_SHARP_);
 }),options);
 }));
 
@@ -1149,8 +1149,8 @@ return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(key,k);
  * Like [[clojure.core/find]], but for EntrySchemas.
  */
 malli.util.find = (function malli$util$find(var_args){
-var G__60285 = arguments.length;
-switch (G__60285) {
+var G__61279 = arguments.length;
+switch (G__61279) {
 case 2:
 return malli.util.find.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -1160,7 +1160,7 @@ return malli.util.find.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(arguments
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -1170,9 +1170,9 @@ return malli.util.find.cljs$core$IFn$_invoke$arity$3(_QMARK_schema,k,null);
 }));
 
 (malli.util.find.cljs$core$IFn$_invoke$arity$3 = (function (_QMARK_schema,k,options){
-var schema = malli.core.schema.cljs$core$IFn$_invoke$arity$2((function (){var or__5025__auto__ = _QMARK_schema;
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var schema = malli.core.schema.cljs$core$IFn$_invoke$arity$2((function (){var or__5162__auto__ = _QMARK_schema;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return new cljs.core.Keyword(null,"map","map",1371690461);
 }
@@ -1193,27 +1193,27 @@ malli.util.keys = (function malli$util$keys(_QMARK_schema){
 var temp__5825__auto__ = malli.core.entries.cljs$core$IFn$_invoke$arity$1(_QMARK_schema);
 if(cljs.core.truth_(temp__5825__auto__)){
 var ents = temp__5825__auto__;
-var iter__5503__auto__ = (function malli$util$keys_$_iter__60286(s__60287){
+var iter__5649__auto__ = (function malli$util$keys_$_iter__61285(s__61286){
 return (new cljs.core.LazySeq(null,(function (){
-var s__60287__$1 = s__60287;
+var s__61286__$1 = s__61286;
 while(true){
-var temp__5825__auto____$1 = cljs.core.seq(s__60287__$1);
+var temp__5825__auto____$1 = cljs.core.seq(s__61286__$1);
 if(temp__5825__auto____$1){
-var s__60287__$2 = temp__5825__auto____$1;
-if(cljs.core.chunked_seq_QMARK_(s__60287__$2)){
-var c__5501__auto__ = cljs.core.chunk_first(s__60287__$2);
-var size__5502__auto__ = cljs.core.count(c__5501__auto__);
-var b__60289 = cljs.core.chunk_buffer(size__5502__auto__);
-if((function (){var i__60288 = (0);
+var s__61286__$2 = temp__5825__auto____$1;
+if(cljs.core.chunked_seq_QMARK_(s__61286__$2)){
+var c__5647__auto__ = cljs.core.chunk_first(s__61286__$2);
+var size__5648__auto__ = cljs.core.count(c__5647__auto__);
+var b__61288 = cljs.core.chunk_buffer(size__5648__auto__);
+if((function (){var i__61287 = (0);
 while(true){
-if((i__60288 < size__5502__auto__)){
-var vec__60290 = cljs.core._nth(c__5501__auto__,i__60288);
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60290,(0),null);
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60290,(1),null);
-cljs.core.chunk_append(b__60289,k);
+if((i__61287 < size__5648__auto__)){
+var vec__61292 = cljs.core._nth(c__5647__auto__,i__61287);
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__61292,(0),null);
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__61292,(1),null);
+cljs.core.chunk_append(b__61288,k);
 
-var G__60414 = (i__60288 + (1));
-i__60288 = G__60414;
+var G__61660 = (i__61287 + (1));
+i__61287 = G__61660;
 continue;
 } else {
 return true;
@@ -1221,15 +1221,15 @@ return true;
 break;
 }
 })()){
-return cljs.core.chunk_cons(cljs.core.chunk(b__60289),malli$util$keys_$_iter__60286(cljs.core.chunk_rest(s__60287__$2)));
+return cljs.core.chunk_cons(cljs.core.chunk(b__61288),malli$util$keys_$_iter__61285(cljs.core.chunk_rest(s__61286__$2)));
 } else {
-return cljs.core.chunk_cons(cljs.core.chunk(b__60289),null);
+return cljs.core.chunk_cons(cljs.core.chunk(b__61288),null);
 }
 } else {
-var vec__60293 = cljs.core.first(s__60287__$2);
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60293,(0),null);
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__60293,(1),null);
-return cljs.core.cons(k,malli$util$keys_$_iter__60286(cljs.core.rest(s__60287__$2)));
+var vec__61297 = cljs.core.first(s__61286__$2);
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__61297,(0),null);
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__61297,(1),null);
+return cljs.core.cons(k,malli$util$keys_$_iter__61285(cljs.core.rest(s__61286__$2)));
 }
 } else {
 return null;
@@ -1238,7 +1238,7 @@ break;
 }
 }),null,null));
 });
-return iter__5503__auto__(ents);
+return iter__5649__auto__(ents);
 } else {
 return null;
 }
@@ -1247,8 +1247,8 @@ return null;
  * Like [[clojure.core/get]], but for LensSchemas.
  */
 malli.util.get = (function malli$util$get(var_args){
-var G__60297 = arguments.length;
-switch (G__60297) {
+var G__61302 = arguments.length;
+switch (G__61302) {
 case 2:
 return malli.util.get.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -1262,7 +1262,7 @@ return malli.util.get.cljs$core$IFn$_invoke$arity$4((arguments[(0)]),(arguments[
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -1276,9 +1276,9 @@ return malli.util.get.cljs$core$IFn$_invoke$arity$4(_QMARK_schema,k,default$,nul
 }));
 
 (malli.util.get.cljs$core$IFn$_invoke$arity$4 = (function (_QMARK_schema,k,default$,options){
-var schema = malli.core.schema.cljs$core$IFn$_invoke$arity$2((function (){var or__5025__auto__ = _QMARK_schema;
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var schema = malli.core.schema.cljs$core$IFn$_invoke$arity$2((function (){var or__5162__auto__ = _QMARK_schema;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return new cljs.core.Keyword(null,"map","map",1371690461);
 }
@@ -1294,10 +1294,15 @@ return null;
 
 /**
  * Like [[clojure.core/assoc]], but for LensSchemas. Only supports one key-value pair at a time.
+ * 
+ *   Key can also be a vector of [key props override?] if you want to set properties for the key-value pair.
+ *   The boolean override? decides if existing props for the key are to be overwritten. Defaults to true.
+ * 
+ *   If key is a vector, use [key] to avoid a conflict with the aforementioned feature.
  */
 malli.util.assoc = (function malli$util$assoc(var_args){
-var G__60301 = arguments.length;
-switch (G__60301) {
+var G__61350 = arguments.length;
+switch (G__61350) {
 case 3:
 return malli.util.assoc.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(arguments[(1)]),(arguments[(2)]));
 
@@ -1307,7 +1312,7 @@ return malli.util.assoc.cljs$core$IFn$_invoke$arity$4((arguments[(0)]),(argument
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -1324,25 +1329,28 @@ return malli.core._set(malli.core.schema.cljs$core$IFn$_invoke$arity$2(_QMARK_sc
 
 /**
  * Like [[clojure.core/update]], but for LensSchema instances.
+ * 
+ *   See [[malli.util/assoc]] for a description of [key props override?] feature.
+ *   If key is a vector, use [key] instead.
  */
 malli.util.update = (function malli$util$update(var_args){
-var args__5755__auto__ = [];
-var len__5749__auto___60428 = arguments.length;
-var i__5750__auto___60429 = (0);
+var args__5903__auto__ = [];
+var len__5897__auto___61666 = arguments.length;
+var i__5898__auto___61667 = (0);
 while(true){
-if((i__5750__auto___60429 < len__5749__auto___60428)){
-args__5755__auto__.push((arguments[i__5750__auto___60429]));
+if((i__5898__auto___61667 < len__5897__auto___61666)){
+args__5903__auto__.push((arguments[i__5898__auto___61667]));
 
-var G__60430 = (i__5750__auto___60429 + (1));
-i__5750__auto___60429 = G__60430;
+var G__61668 = (i__5898__auto___61667 + (1));
+i__5898__auto___61667 = G__61668;
 continue;
 } else {
 }
 break;
 }
 
-var argseq__5756__auto__ = ((((3) < args__5755__auto__.length))?(new cljs.core.IndexedSeq(args__5755__auto__.slice((3)),(0),null)):null);
-return malli.util.update.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),(arguments[(1)]),(arguments[(2)]),argseq__5756__auto__);
+var argseq__5904__auto__ = ((((3) < args__5903__auto__.length))?(new cljs.core.IndexedSeq(args__5903__auto__.slice((3)),(0),null)):null);
+return malli.util.update.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),(arguments[(1)]),(arguments[(2)]),argseq__5904__auto__);
 });
 
 (malli.util.update.cljs$core$IFn$_invoke$arity$variadic = (function (schema,key,f,args){
@@ -1352,23 +1360,23 @@ return malli.core._set(malli.core.schema.cljs$core$IFn$_invoke$arity$1(schema),k
 (malli.util.update.cljs$lang$maxFixedArity = (3));
 
 /** @this {Function} */
-(malli.util.update.cljs$lang$applyTo = (function (seq60302){
-var G__60303 = cljs.core.first(seq60302);
-var seq60302__$1 = cljs.core.next(seq60302);
-var G__60304 = cljs.core.first(seq60302__$1);
-var seq60302__$2 = cljs.core.next(seq60302__$1);
-var G__60305 = cljs.core.first(seq60302__$2);
-var seq60302__$3 = cljs.core.next(seq60302__$2);
-var self__5734__auto__ = this;
-return self__5734__auto__.cljs$core$IFn$_invoke$arity$variadic(G__60303,G__60304,G__60305,seq60302__$3);
+(malli.util.update.cljs$lang$applyTo = (function (seq61382){
+var G__61383 = cljs.core.first(seq61382);
+var seq61382__$1 = cljs.core.next(seq61382);
+var G__61384 = cljs.core.first(seq61382__$1);
+var seq61382__$2 = cljs.core.next(seq61382__$1);
+var G__61385 = cljs.core.first(seq61382__$2);
+var seq61382__$3 = cljs.core.next(seq61382__$2);
+var self__5882__auto__ = this;
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__61383,G__61384,G__61385,seq61382__$3);
 }));
 
 /**
  * Like [[clojure.core/get-in]], but for LensSchemas.
  */
 malli.util.get_in = (function malli$util$get_in(var_args){
-var G__60308 = arguments.length;
-switch (G__60308) {
+var G__61391 = arguments.length;
+switch (G__61391) {
 case 2:
 return malli.util.get_in.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -1382,7 +1390,7 @@ return malli.util.get_in.cljs$core$IFn$_invoke$arity$4((arguments[(0)]),(argumen
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -1396,9 +1404,9 @@ return malli.util.get_in.cljs$core$IFn$_invoke$arity$4(_QMARK_schema,ks,default$
 }));
 
 (malli.util.get_in.cljs$core$IFn$_invoke$arity$4 = (function (_QMARK_schema,ks,default$,options){
-var schema = malli.core.schema.cljs$core$IFn$_invoke$arity$2((function (){var or__5025__auto__ = _QMARK_schema;
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var schema = malli.core.schema.cljs$core$IFn$_invoke$arity$2((function (){var or__5162__auto__ = _QMARK_schema;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return new cljs.core.Keyword(null,"map","map",1371690461);
 }
@@ -1406,12 +1414,12 @@ return new cljs.core.Keyword(null,"map","map",1371690461);
 if(cljs.core.not(cljs.core.seq(ks))){
 return schema;
 } else {
-var vec__60309 = ks;
-var seq__60310 = cljs.core.seq(vec__60309);
-var first__60311 = cljs.core.first(seq__60310);
-var seq__60310__$1 = cljs.core.next(seq__60310);
-var k = first__60311;
-var ks__$1 = seq__60310__$1;
+var vec__61396 = ks;
+var seq__61397 = cljs.core.seq(vec__61396);
+var first__61398 = cljs.core.first(seq__61397);
+var seq__61397__$1 = cljs.core.next(seq__61397);
+var k = first__61398;
+var ks__$1 = seq__61397__$1;
 var sentinel = ({});
 var schema__$1 = malli.util.get.cljs$core$IFn$_invoke$arity$3(schema,k,sentinel);
 if((schema__$1 === sentinel)){
@@ -1431,10 +1439,13 @@ return schema__$1;
 
 /**
  * Like [[clojure.core/assoc-in]], but for LensSchemas.
+ * 
+ *   See [[malli.util/assoc]] for a description of [key props override?] feature.
+ *   If key is a vector, use [key] instead.
  */
 malli.util.assoc_in = (function malli$util$assoc_in(var_args){
-var G__60315 = arguments.length;
-switch (G__60315) {
+var G__61405 = arguments.length;
+switch (G__61405) {
 case 3:
 return malli.util.assoc_in.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(arguments[(1)]),(arguments[(2)]));
 
@@ -1444,7 +1455,7 @@ return malli.util.assoc_in.cljs$core$IFn$_invoke$arity$4((arguments[(0)]),(argum
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -1453,13 +1464,13 @@ throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(
 return malli.util.assoc_in.cljs$core$IFn$_invoke$arity$4(_QMARK_schema,ks,value,null);
 }));
 
-(malli.util.assoc_in.cljs$core$IFn$_invoke$arity$4 = (function (_QMARK_schema,p__60316,value,options){
-var vec__60317 = p__60316;
-var seq__60318 = cljs.core.seq(vec__60317);
-var first__60319 = cljs.core.first(seq__60318);
-var seq__60318__$1 = cljs.core.next(seq__60318);
-var k = first__60319;
-var ks = seq__60318__$1;
+(malli.util.assoc_in.cljs$core$IFn$_invoke$arity$4 = (function (_QMARK_schema,p__61411,value,options){
+var vec__61412 = p__61411;
+var seq__61413 = cljs.core.seq(vec__61412);
+var first__61414 = cljs.core.first(seq__61413);
+var seq__61413__$1 = cljs.core.next(seq__61413);
+var k = first__61414;
+var ks = seq__61413__$1;
 var schema = malli.core.schema.cljs$core$IFn$_invoke$arity$2(_QMARK_schema,options);
 return malli.util.assoc.cljs$core$IFn$_invoke$arity$3(schema,k,((ks)?malli.util.assoc_in.cljs$core$IFn$_invoke$arity$3(malli.util.get.cljs$core$IFn$_invoke$arity$3(schema,k,malli.core.schema.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"map","map",1371690461),malli.core.options.cljs$core$IFn$_invoke$arity$1(schema))),ks,value):value));
 }));
@@ -1468,35 +1479,38 @@ return malli.util.assoc.cljs$core$IFn$_invoke$arity$3(schema,k,((ks)?malli.util.
 
 /**
  * Like [[clojure.core/update-in]], but for LensSchemas.
+ * 
+ *   See [[malli.util/assoc]] for a description of [key props override?] feature.
+ *   If key is a vector, use [key] instead.
  */
 malli.util.update_in = (function malli$util$update_in(var_args){
-var args__5755__auto__ = [];
-var len__5749__auto___60437 = arguments.length;
-var i__5750__auto___60438 = (0);
+var args__5903__auto__ = [];
+var len__5897__auto___61677 = arguments.length;
+var i__5898__auto___61678 = (0);
 while(true){
-if((i__5750__auto___60438 < len__5749__auto___60437)){
-args__5755__auto__.push((arguments[i__5750__auto___60438]));
+if((i__5898__auto___61678 < len__5897__auto___61677)){
+args__5903__auto__.push((arguments[i__5898__auto___61678]));
 
-var G__60439 = (i__5750__auto___60438 + (1));
-i__5750__auto___60438 = G__60439;
+var G__61679 = (i__5898__auto___61678 + (1));
+i__5898__auto___61678 = G__61679;
 continue;
 } else {
 }
 break;
 }
 
-var argseq__5756__auto__ = ((((3) < args__5755__auto__.length))?(new cljs.core.IndexedSeq(args__5755__auto__.slice((3)),(0),null)):null);
-return malli.util.update_in.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),(arguments[(1)]),(arguments[(2)]),argseq__5756__auto__);
+var argseq__5904__auto__ = ((((3) < args__5903__auto__.length))?(new cljs.core.IndexedSeq(args__5903__auto__.slice((3)),(0),null)):null);
+return malli.util.update_in.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),(arguments[(1)]),(arguments[(2)]),argseq__5904__auto__);
 });
 
 (malli.util.update_in.cljs$core$IFn$_invoke$arity$variadic = (function (schema,ks,f,args){
-var up = (function malli$util$up(s,p__60328,f__$1,args__$1){
-var vec__60329 = p__60328;
-var seq__60330 = cljs.core.seq(vec__60329);
-var first__60331 = cljs.core.first(seq__60330);
-var seq__60330__$1 = cljs.core.next(seq__60330);
-var k = first__60331;
-var ks__$1 = seq__60330__$1;
+var up = (function malli$util$up(s,p__61434,f__$1,args__$1){
+var vec__61435 = p__61434;
+var seq__61436 = cljs.core.seq(vec__61435);
+var first__61437 = cljs.core.first(seq__61436);
+var seq__61436__$1 = cljs.core.next(seq__61436);
+var k = first__61437;
+var ks__$1 = seq__61436__$1;
 return malli.util.assoc.cljs$core$IFn$_invoke$arity$3(s,k,((ks__$1)?malli$util$up(malli.util.get.cljs$core$IFn$_invoke$arity$3(s,k,malli.core.schema.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"map","map",1371690461),malli.core.options.cljs$core$IFn$_invoke$arity$1(schema))),ks__$1,f__$1,args__$1):cljs.core.apply.cljs$core$IFn$_invoke$arity$3(f__$1,malli.util.get.cljs$core$IFn$_invoke$arity$2(s,k),args__$1)));
 });
 return up(schema,ks,f,args);
@@ -1505,15 +1519,15 @@ return up(schema,ks,f,args);
 (malli.util.update_in.cljs$lang$maxFixedArity = (3));
 
 /** @this {Function} */
-(malli.util.update_in.cljs$lang$applyTo = (function (seq60320){
-var G__60321 = cljs.core.first(seq60320);
-var seq60320__$1 = cljs.core.next(seq60320);
-var G__60322 = cljs.core.first(seq60320__$1);
-var seq60320__$2 = cljs.core.next(seq60320__$1);
-var G__60323 = cljs.core.first(seq60320__$2);
-var seq60320__$3 = cljs.core.next(seq60320__$2);
-var self__5734__auto__ = this;
-return self__5734__auto__.cljs$core$IFn$_invoke$arity$variadic(G__60321,G__60322,G__60323,seq60320__$3);
+(malli.util.update_in.cljs$lang$applyTo = (function (seq61419){
+var G__61420 = cljs.core.first(seq61419);
+var seq61419__$1 = cljs.core.next(seq61419);
+var G__61422 = cljs.core.first(seq61419__$1);
+var seq61419__$2 = cljs.core.next(seq61419__$1);
+var G__61423 = cljs.core.first(seq61419__$2);
+var seq61419__$3 = cljs.core.next(seq61419__$2);
+var self__5882__auto__ = this;
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__61420,G__61422,G__61423,seq61419__$3);
 }));
 
 malli.util._reducing = (function malli$util$_reducing(f){
@@ -1523,18 +1537,18 @@ malli.core._fail_BANG_.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword("mall
 } else {
 }
 
-var vec__60342 = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__60335_SHARP_){
-return malli.core.schema.cljs$core$IFn$_invoke$arity$2(p1__60335_SHARP_,options);
+var vec__61451 = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__61445_SHARP_){
+return malli.core.schema.cljs$core$IFn$_invoke$arity$2(p1__61445_SHARP_,options);
 }),children);
-var seq__60343 = cljs.core.seq(vec__60342);
-var first__60344 = cljs.core.first(seq__60343);
-var seq__60343__$1 = cljs.core.next(seq__60343);
-var first = first__60344;
-var rest = seq__60343__$1;
-var children__$1 = vec__60342;
+var seq__61452 = cljs.core.seq(vec__61451);
+var first__61453 = cljs.core.first(seq__61452);
+var seq__61452__$1 = cljs.core.next(seq__61452);
+var first = first__61453;
+var rest = seq__61452__$1;
+var children__$1 = vec__61451;
 return new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [children__$1,cljs.core.mapv.cljs$core$IFn$_invoke$arity$2(malli.core.form,children__$1),(new cljs.core.Delay((function (){
-return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (p1__60337_SHARP_,p2__60338_SHARP_){
-return (f.cljs$core$IFn$_invoke$arity$3 ? f.cljs$core$IFn$_invoke$arity$3(p1__60337_SHARP_,p2__60338_SHARP_,options) : f.call(null,p1__60337_SHARP_,p2__60338_SHARP_,options));
+return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (p1__61447_SHARP_,p2__61448_SHARP_){
+return (f.cljs$core$IFn$_invoke$arity$3 ? f.cljs$core$IFn$_invoke$arity$3(p1__61447_SHARP_,p2__61448_SHARP_,options) : f.call(null,p1__61447_SHARP_,p2__61448_SHARP_,options));
 }),first,rest);
 }),null))], null);
 });
@@ -1544,10 +1558,10 @@ return (function (_,children,options){
 var children__$1 = cljs.core.update.cljs$core$IFn$_invoke$arity$4(children,(0),malli.core.schema,options);
 return new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [children__$1,cljs.core.update.cljs$core$IFn$_invoke$arity$3(children__$1,(0),malli.core._form),(new cljs.core.Delay((function (){
 if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2((2),cljs.core.count(children__$1))){
-var G__60346 = cljs.core.nth.cljs$core$IFn$_invoke$arity$2(children__$1,(0));
-var G__60347 = cljs.core.nth.cljs$core$IFn$_invoke$arity$2(children__$1,(1));
-var G__60348 = options;
-return (f.cljs$core$IFn$_invoke$arity$3 ? f.cljs$core$IFn$_invoke$arity$3(G__60346,G__60347,G__60348) : f.call(null,G__60346,G__60347,G__60348));
+var G__61461 = cljs.core.nth.cljs$core$IFn$_invoke$arity$2(children__$1,(0));
+var G__61462 = cljs.core.nth.cljs$core$IFn$_invoke$arity$2(children__$1,(1));
+var G__61463 = options;
+return (f.cljs$core$IFn$_invoke$arity$3 ? f.cljs$core$IFn$_invoke$arity$3(G__61461,G__61462,G__61463) : f.call(null,G__61461,G__61462,G__61463));
 } else {
 return cljs.core.apply.cljs$core$IFn$_invoke$arity$2(f,cljs.core.conj.cljs$core$IFn$_invoke$arity$2(children__$1,options));
 }

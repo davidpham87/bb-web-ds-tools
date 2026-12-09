@@ -1,3 +1,6 @@
+import "./cljs_env.js";
+import "./com.cognitect.transit.impl.decoder.js";
+import "./com.cognitect.transit.caching.js";
 goog.provide("com.cognitect.transit.impl.reader");
 goog.require("com.cognitect.transit.impl.decoder");
 goog.require("com.cognitect.transit.caching");

@@ -1,8 +1,11 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./bb_web_ds_tools.components.landing.animations.common.js";
 goog.provide('bb_web_ds_tools.components.landing.animations.changelog');
 bb_web_ds_tools.components.landing.animations.changelog.draw_log_entry = (function bb_web_ds_tools$components$landing$animations$changelog$draw_log_entry(ctx,i,scroll_y){
 var y = (((200) + (i * (20))) - scroll_y);
 if((((y > (0))) && ((y < (200))))){
-return ctx.fillText(["- Update ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(i)," fixed stuff"].join(''),(20),y);
+return ctx.fillText((""+"- Update "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(i)+" fixed stuff"),(20),y);
 } else {
 return null;
 }
@@ -17,53 +20,53 @@ var scroll_y = cljs.core.mod((t * 0.05),(200));
 
 (ctx.textAlign = "left");
 
-var seq__52924 = cljs.core.seq(cljs.core.range.cljs$core$IFn$_invoke$arity$1((10)));
-var chunk__52925 = null;
-var count__52926 = (0);
-var i__52927 = (0);
+var seq__66193 = cljs.core.seq(cljs.core.range.cljs$core$IFn$_invoke$arity$1((10)));
+var chunk__66194 = null;
+var count__66195 = (0);
+var i__66196 = (0);
 while(true){
-if((i__52927 < count__52926)){
-var i = chunk__52925.cljs$core$IIndexed$_nth$arity$2(null,i__52927);
+if((i__66196 < count__66195)){
+var i = chunk__66194.cljs$core$IIndexed$_nth$arity$2(null,i__66196);
 bb_web_ds_tools.components.landing.animations.changelog.draw_log_entry(ctx,i,scroll_y);
 
 
-var G__52928 = seq__52924;
-var G__52929 = chunk__52925;
-var G__52930 = count__52926;
-var G__52931 = (i__52927 + (1));
-seq__52924 = G__52928;
-chunk__52925 = G__52929;
-count__52926 = G__52930;
-i__52927 = G__52931;
+var G__66197 = seq__66193;
+var G__66198 = chunk__66194;
+var G__66199 = count__66195;
+var G__66200 = (i__66196 + (1));
+seq__66193 = G__66197;
+chunk__66194 = G__66198;
+count__66195 = G__66199;
+i__66196 = G__66200;
 continue;
 } else {
-var temp__5825__auto__ = cljs.core.seq(seq__52924);
+var temp__5825__auto__ = cljs.core.seq(seq__66193);
 if(temp__5825__auto__){
-var seq__52924__$1 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(seq__52924__$1)){
-var c__5548__auto__ = cljs.core.chunk_first(seq__52924__$1);
-var G__52932 = cljs.core.chunk_rest(seq__52924__$1);
-var G__52933 = c__5548__auto__;
-var G__52934 = cljs.core.count(c__5548__auto__);
-var G__52935 = (0);
-seq__52924 = G__52932;
-chunk__52925 = G__52933;
-count__52926 = G__52934;
-i__52927 = G__52935;
+var seq__66193__$1 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(seq__66193__$1)){
+var c__5694__auto__ = cljs.core.chunk_first(seq__66193__$1);
+var G__66201 = cljs.core.chunk_rest(seq__66193__$1);
+var G__66202 = c__5694__auto__;
+var G__66203 = cljs.core.count(c__5694__auto__);
+var G__66204 = (0);
+seq__66193 = G__66201;
+chunk__66194 = G__66202;
+count__66195 = G__66203;
+i__66196 = G__66204;
 continue;
 } else {
-var i = cljs.core.first(seq__52924__$1);
+var i = cljs.core.first(seq__66193__$1);
 bb_web_ds_tools.components.landing.animations.changelog.draw_log_entry(ctx,i,scroll_y);
 
 
-var G__52936 = cljs.core.next(seq__52924__$1);
-var G__52937 = null;
-var G__52938 = (0);
-var G__52939 = (0);
-seq__52924 = G__52936;
-chunk__52925 = G__52937;
-count__52926 = G__52938;
-i__52927 = G__52939;
+var G__66205 = cljs.core.next(seq__66193__$1);
+var G__66206 = null;
+var G__66207 = (0);
+var G__66208 = (0);
+seq__66193 = G__66205;
+chunk__66194 = G__66206;
+count__66195 = G__66207;
+i__66196 = G__66208;
 continue;
 }
 } else {

@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+
 goog.provide("goog.fs.blob");
 goog.fs.blob.getBlob = function(var_args) {
   const BlobBuilder = goog.global.BlobBuilder || goog.global.WebKitBlobBuilder;

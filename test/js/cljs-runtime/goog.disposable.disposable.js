@@ -1,3 +1,7 @@
+import "./cljs_env.js";
+import "./goog.disposable.idisposable.js";
+import "./goog.disposable.dispose.js";
+import "./goog.disposable.disposeall.js";
 goog.provide("goog.Disposable");
 goog.require("goog.disposable.IDisposable");
 goog.require("goog.dispose");

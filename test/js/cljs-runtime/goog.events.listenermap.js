@@ -1,3 +1,7 @@
+import "./cljs_env.js";
+import "./goog.array.array.js";
+import "./goog.events.listener.js";
+import "./goog.object.object.js";
 goog.provide("goog.events.ListenerMap");
 goog.require("goog.array");
 goog.require("goog.events.Listener");

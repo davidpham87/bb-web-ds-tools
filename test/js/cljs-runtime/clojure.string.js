@@ -1,3 +1,7 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./goog.string.string.js";
+import "./goog.string.stringbuffer.js";
 goog.provide('clojure.string');
 clojure.string.seq_reverse = (function clojure$string$seq_reverse(coll){
 return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3(cljs.core.conj,cljs.core.List.EMPTY,coll);
@@ -10,44 +14,44 @@ clojure.string.reverse = (function clojure$string$reverse(s){
 return s.replace(clojure.string.re_surrogate_pair,"$2$1").split("").reverse().join("");
 });
 clojure.string.replace_all = (function clojure$string$replace_all(s,re,replacement){
-var r = (new RegExp(re.source,(function (){var G__22161 = "g";
-var G__22161__$1 = (cljs.core.truth_(re.ignoreCase)?[G__22161,"i"].join(''):G__22161);
-var G__22161__$2 = (cljs.core.truth_(re.multiline)?[G__22161__$1,"m"].join(''):G__22161__$1);
+var r = (new RegExp(re.source,(function (){var G__23003 = "g";
+var G__23003__$1 = (cljs.core.truth_(re.ignoreCase)?(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(G__23003)+"i"):G__23003);
+var G__23003__$2 = (cljs.core.truth_(re.multiline)?(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(G__23003__$1)+"m"):G__23003__$1);
 if(cljs.core.truth_(re.unicode)){
-return [G__22161__$2,"u"].join('');
+return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(G__23003__$2)+"u");
 } else {
-return G__22161__$2;
+return G__23003__$2;
 }
 })()));
 return s.replace(r,replacement);
 });
 clojure.string.replace_with = (function clojure$string$replace_with(f){
 return (function() { 
-var G__22213__delegate = function (args){
+var G__23036__delegate = function (args){
 var matches = cljs.core.drop_last.cljs$core$IFn$_invoke$arity$2((2),args);
 if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(cljs.core.count(matches),(1))){
-var G__22168 = cljs.core.first(matches);
-return (f.cljs$core$IFn$_invoke$arity$1 ? f.cljs$core$IFn$_invoke$arity$1(G__22168) : f.call(null,G__22168));
+var G__23004 = cljs.core.first(matches);
+return (f.cljs$core$IFn$_invoke$arity$1 ? f.cljs$core$IFn$_invoke$arity$1(G__23004) : f.call(null,G__23004));
 } else {
-var G__22169 = cljs.core.vec(matches);
-return (f.cljs$core$IFn$_invoke$arity$1 ? f.cljs$core$IFn$_invoke$arity$1(G__22169) : f.call(null,G__22169));
+var G__23005 = cljs.core.vec(matches);
+return (f.cljs$core$IFn$_invoke$arity$1 ? f.cljs$core$IFn$_invoke$arity$1(G__23005) : f.call(null,G__23005));
 }
 };
-var G__22213 = function (var_args){
+var G__23036 = function (var_args){
 var args = null;
 if (arguments.length > 0) {
-var G__22215__i = 0, G__22215__a = new Array(arguments.length -  0);
-while (G__22215__i < G__22215__a.length) {G__22215__a[G__22215__i] = arguments[G__22215__i + 0]; ++G__22215__i;}
-  args = new cljs.core.IndexedSeq(G__22215__a,0,null);
+var G__23037__i = 0, G__23037__a = new Array(arguments.length -  0);
+while (G__23037__i < G__23037__a.length) {G__23037__a[G__23037__i] = arguments[G__23037__i + 0]; ++G__23037__i;}
+  args = new cljs.core.IndexedSeq(G__23037__a,0,null);
 } 
-return G__22213__delegate.call(this,args);};
-G__22213.cljs$lang$maxFixedArity = 0;
-G__22213.cljs$lang$applyTo = (function (arglist__22216){
-var args = cljs.core.seq(arglist__22216);
-return G__22213__delegate(args);
+return G__23036__delegate.call(this,args);};
+G__23036.cljs$lang$maxFixedArity = 0;
+G__23036.cljs$lang$applyTo = (function (arglist__23038){
+var args = cljs.core.seq(arglist__23038);
+return G__23036__delegate(args);
 });
-G__22213.cljs$core$IFn$_invoke$arity$variadic = G__22213__delegate;
-return G__22213;
+G__23036.cljs$core$IFn$_invoke$arity$variadic = G__23036__delegate;
+return G__23036;
 })()
 ;
 });
@@ -83,7 +87,7 @@ return clojure.string.replace_all(s,match,replacement);
 return clojure.string.replace_all(s,match,clojure.string.replace_with(replacement));
 }
 } else {
-throw ["Invalid match arg: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(match)].join('');
+throw (""+"Invalid match arg: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(match));
 
 }
 }
@@ -118,8 +122,8 @@ return s.replace(match,replacement);
  *   separated by an optional separator.
  */
 clojure.string.join = (function clojure$string$join(var_args){
-var G__22174 = arguments.length;
-switch (G__22174) {
+var G__23007 = arguments.length;
+switch (G__23007) {
 case 1:
 return clojure.string.join.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -129,7 +133,7 @@ return clojure.string.join.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(argum
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -139,10 +143,10 @@ var sb = (new goog.string.StringBuffer());
 var coll__$1 = cljs.core.seq(coll);
 while(true){
 if((!((coll__$1 == null)))){
-var G__22222 = sb.append(cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.first(coll__$1)));
-var G__22223 = cljs.core.next(coll__$1);
-sb = G__22222;
-coll__$1 = G__22223;
+var G__23050 = sb.append((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.first(coll__$1))));
+var G__23051 = cljs.core.next(coll__$1);
+sb = G__23050;
+coll__$1 = G__23051;
 continue;
 } else {
 return sb.toString();
@@ -156,7 +160,7 @@ var sb = (new goog.string.StringBuffer());
 var coll__$1 = cljs.core.seq(coll);
 while(true){
 if((!((coll__$1 == null)))){
-sb.append(cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.first(coll__$1)));
+sb.append((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.first(coll__$1))));
 
 var coll__$2 = cljs.core.next(coll__$1);
 if((coll__$2 == null)){
@@ -164,10 +168,10 @@ if((coll__$2 == null)){
 sb.append(separator);
 }
 
-var G__22228 = sb;
-var G__22229 = coll__$2;
-sb = G__22228;
-coll__$1 = G__22229;
+var G__23064 = sb;
+var G__23065 = coll__$2;
+sb = G__23064;
+coll__$1 = G__23065;
 continue;
 } else {
 return sb.toString();
@@ -201,8 +205,8 @@ clojure.string.pop_last_while_empty = (function clojure$string$pop_last_while_em
 var v__$1 = v;
 while(true){
 if(("" === cljs.core.peek(v__$1))){
-var G__22230 = cljs.core.pop(v__$1);
-v__$1 = G__22230;
+var G__23074 = cljs.core.pop(v__$1);
+v__$1 = G__23074;
 continue;
 } else {
 return v__$1;
@@ -221,12 +225,12 @@ clojure.string.split_with_empty_regex = (function clojure$string$split_with_empt
 if((((limit <= (0))) || ((limit >= ((2) + cljs.core.count(s)))))){
 return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(cljs.core.vec(cljs.core.cons("",cljs.core.map.cljs$core$IFn$_invoke$arity$2(cljs.core.str,cljs.core.seq(s)))),"");
 } else {
-var pred__22181 = cljs.core._EQ__EQ_;
-var expr__22182 = limit;
-if(cljs.core.truth_((pred__22181.cljs$core$IFn$_invoke$arity$2 ? pred__22181.cljs$core$IFn$_invoke$arity$2((1),expr__22182) : pred__22181.call(null,(1),expr__22182)))){
+var pred__23023 = cljs.core._EQ__EQ_;
+var expr__23024 = limit;
+if(cljs.core.truth_((pred__23023.cljs$core$IFn$_invoke$arity$2 ? pred__23023.cljs$core$IFn$_invoke$arity$2((1),expr__23024) : pred__23023.call(null,(1),expr__23024)))){
 return (new cljs.core.PersistentVector(null,1,(5),cljs.core.PersistentVector.EMPTY_NODE,[s],null));
 } else {
-if(cljs.core.truth_((pred__22181.cljs$core$IFn$_invoke$arity$2 ? pred__22181.cljs$core$IFn$_invoke$arity$2((2),expr__22182) : pred__22181.call(null,(2),expr__22182)))){
+if(cljs.core.truth_((pred__23023.cljs$core$IFn$_invoke$arity$2 ? pred__23023.cljs$core$IFn$_invoke$arity$2((2),expr__23024) : pred__23023.call(null,(2),expr__23024)))){
 return (new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,["",s],null));
 } else {
 var c = (limit - (2));
@@ -241,8 +245,8 @@ return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(cljs.core.vec(cljs.core.cons
  *   Trailing empty strings are not returned - pass limit of -1 to return all.
  */
 clojure.string.split = (function clojure$string$split(var_args){
-var G__22187 = arguments.length;
-switch (G__22187) {
+var G__23027 = arguments.length;
+switch (G__23027) {
 case 2:
 return clojure.string.split.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -252,7 +256,7 @@ return clojure.string.split.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(argu
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -262,7 +266,7 @@ return clojure.string.split.cljs$core$IFn$_invoke$arity$3(s,re,(0));
 }));
 
 (clojure.string.split.cljs$core$IFn$_invoke$arity$3 = (function (s,re,limit){
-return clojure.string.discard_trailing_if_needed(limit,((("/(?:)/" === cljs.core.str.cljs$core$IFn$_invoke$arity$1(re)))?clojure.string.split_with_empty_regex(s,limit):(((limit < (1)))?cljs.core.vec(cljs.core.str.cljs$core$IFn$_invoke$arity$1(s).split(re)):(function (){var s__$1 = s;
+return clojure.string.discard_trailing_if_needed(limit,((("/(?:)/" === (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(re))))?clojure.string.split_with_empty_regex(s,limit):(((limit < (1)))?cljs.core.vec((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(s)).split(re)):(function (){var s__$1 = s;
 var limit__$1 = limit;
 var parts = cljs.core.PersistentVector.EMPTY;
 while(true){
@@ -272,12 +276,12 @@ return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(parts,s__$1);
 var m = cljs.core.re_find(re,s__$1);
 if((!((m == null)))){
 var index = s__$1.indexOf(m);
-var G__22236 = s__$1.substring((index + cljs.core.count(m)));
-var G__22237 = (limit__$1 - (1));
-var G__22238 = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(parts,s__$1.substring((0),index));
-s__$1 = G__22236;
-limit__$1 = G__22237;
-parts = G__22238;
+var G__23085 = s__$1.substring((index + cljs.core.count(m)));
+var G__23086 = (limit__$1 - (1));
+var G__23087 = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(parts,s__$1.substring((0),index));
+s__$1 = G__23085;
+limit__$1 = G__23086;
+parts = G__23087;
 continue;
 } else {
 return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(parts,s__$1);
@@ -326,8 +330,8 @@ return "";
 } else {
 var ch = cljs.core.get.cljs$core$IFn$_invoke$arity$2(s,(index - (1)));
 if(((("\n" === ch)) || (("\r" === ch)))){
-var G__22247 = (index - (1));
-index = G__22247;
+var G__23092 = (index - (1));
+index = G__23092;
 continue;
 } else {
 return s.substring((0),index);
@@ -360,13 +364,13 @@ return buffer.toString();
 var ch = s.charAt(index);
 var replacement = (cmap.cljs$core$IFn$_invoke$arity$1 ? cmap.cljs$core$IFn$_invoke$arity$1(ch) : cmap.call(null,ch));
 if((!((replacement == null)))){
-buffer.append(cljs.core.str.cljs$core$IFn$_invoke$arity$1(replacement));
+buffer.append((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(replacement)));
 } else {
 buffer.append(ch);
 }
 
-var G__22258 = (index + (1));
-index = G__22258;
+var G__23097 = (index + (1));
+index = G__23097;
 continue;
 }
 break;
@@ -377,8 +381,8 @@ break;
  *   forward from from-index or nil if not found.
  */
 clojure.string.index_of = (function clojure$string$index_of(var_args){
-var G__22190 = arguments.length;
-switch (G__22190) {
+var G__23029 = arguments.length;
+switch (G__23029) {
 case 2:
 return clojure.string.index_of.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -388,7 +392,7 @@ return clojure.string.index_of.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(a
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -418,8 +422,8 @@ return result;
  *   searching backward from from-index or nil if not found.
  */
 clojure.string.last_index_of = (function clojure$string$last_index_of(var_args){
-var G__22196 = arguments.length;
-switch (G__22196) {
+var G__23031 = arguments.length;
+switch (G__23031) {
 case 2:
 return clojure.string.last_index_of.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -429,7 +433,7 @@ return clojure.string.last_index_of.cljs$core$IFn$_invoke$arity$3((arguments[(0)
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });

@@ -1,3 +1,6 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./clojure.set.js";
 goog.provide('meta_merge.core');
 /**
  * Returns the metadata of an object, or nil if the object cannot hold
@@ -43,9 +46,9 @@ return new cljs.core.Keyword(null,"top-displace","top-displace",-2094589019).clj
  * Returns true if either left has a higher priority than right or vice versa.
  */
 meta_merge.core.different_priority_QMARK_ = (function meta_merge$core$different_priority_QMARK_(left,right){
-return cljs.core.boolean$((function (){var or__5025__auto__ = cljs.core.some(cljs.core.some_fn.cljs$core$IFn$_invoke$arity$3(cljs.core.nil_QMARK_,meta_merge.core.displace_QMARK_,meta_merge.core.replace_QMARK_),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [left,right], null));
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+return cljs.core.boolean$((function (){var or__5162__auto__ = cljs.core.some(cljs.core.some_fn.cljs$core$IFn$_invoke$arity$3(cljs.core.nil_QMARK_,meta_merge.core.displace_QMARK_,meta_merge.core.replace_QMARK_),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [left,right], null));
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return meta_merge.core.top_displace_QMARK_(left);
 }
@@ -72,36 +75,36 @@ return meta_merge.core.remove_top_displace(left);
 if(cljs.core.truth_(meta_merge.core.top_displace_QMARK_(left))){
 return right;
 } else {
-if(cljs.core.truth_((function (){var and__5023__auto__ = meta_merge.core.displace_QMARK_(left);
-if(cljs.core.truth_(and__5023__auto__)){
+if(cljs.core.truth_((function (){var and__5160__auto__ = meta_merge.core.displace_QMARK_(left);
+if(cljs.core.truth_(and__5160__auto__)){
 return meta_merge.core.displace_QMARK_(right);
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 })())){
 return meta_merge.core.with_meta_STAR_(right,cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([meta_merge.core.meta_STAR_(left),meta_merge.core.meta_STAR_(right)], 0)));
 } else {
-if(cljs.core.truth_((function (){var and__5023__auto__ = meta_merge.core.replace_QMARK_(left);
-if(cljs.core.truth_(and__5023__auto__)){
+if(cljs.core.truth_((function (){var and__5160__auto__ = meta_merge.core.replace_QMARK_(left);
+if(cljs.core.truth_(and__5160__auto__)){
 return meta_merge.core.replace_QMARK_(right);
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 })())){
 return meta_merge.core.with_meta_STAR_(right,cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([meta_merge.core.meta_STAR_(left),meta_merge.core.meta_STAR_(right)], 0)));
 } else {
-if(cljs.core.truth_((function (){var or__5025__auto__ = meta_merge.core.displace_QMARK_(left);
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+if(cljs.core.truth_((function (){var or__5162__auto__ = meta_merge.core.displace_QMARK_(left);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return meta_merge.core.replace_QMARK_(right);
 }
 })())){
 return meta_merge.core.with_meta_STAR_(right,cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(meta_merge.core.meta_STAR_(left),new cljs.core.Keyword(null,"displace","displace",-1153355602)),cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(meta_merge.core.meta_STAR_(right),new cljs.core.Keyword(null,"replace","replace",-786587770))], 0)));
 } else {
-if(cljs.core.truth_((function (){var or__5025__auto__ = meta_merge.core.replace_QMARK_(left);
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+if(cljs.core.truth_((function (){var or__5162__auto__ = meta_merge.core.replace_QMARK_(left);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return meta_merge.core.displace_QMARK_(right);
 }
@@ -121,8 +124,8 @@ return null;
  * Recursively merge values based on the information in their metadata.
  */
 meta_merge.core.meta_merge = (function meta_merge$core$meta_merge(var_args){
-var G__26910 = arguments.length;
-switch (G__26910) {
+var G__28071 = arguments.length;
+switch (G__28071) {
 case 0:
 return meta_merge.core.meta_merge.cljs$core$IFn$_invoke$arity$0();
 
@@ -136,23 +139,23 @@ return meta_merge.core.meta_merge.cljs$core$IFn$_invoke$arity$2((arguments[(0)])
 
 break;
 default:
-var args_arr__5774__auto__ = [];
-var len__5749__auto___26918 = arguments.length;
-var i__5750__auto___26919 = (0);
+var args_arr__5922__auto__ = [];
+var len__5897__auto___28081 = arguments.length;
+var i__5898__auto___28082 = (0);
 while(true){
-if((i__5750__auto___26919 < len__5749__auto___26918)){
-args_arr__5774__auto__.push((arguments[i__5750__auto___26919]));
+if((i__5898__auto___28082 < len__5897__auto___28081)){
+args_arr__5922__auto__.push((arguments[i__5898__auto___28082]));
 
-var G__26920 = (i__5750__auto___26919 + (1));
-i__5750__auto___26919 = G__26920;
+var G__28083 = (i__5898__auto___28082 + (1));
+i__5898__auto___28082 = G__28083;
 continue;
 } else {
 }
 break;
 }
 
-var argseq__5775__auto__ = ((((2) < args_arr__5774__auto__.length))?(new cljs.core.IndexedSeq(args_arr__5774__auto__.slice((2)),(0),null)):null);
-return meta_merge.core.meta_merge.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),(arguments[(1)]),argseq__5775__auto__);
+var argseq__5923__auto__ = ((((2) < args_arr__5922__auto__.length))?(new cljs.core.IndexedSeq(args_arr__5922__auto__.slice((2)),(0),null)):null);
+return meta_merge.core.meta_merge.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),(arguments[(1)]),argseq__5923__auto__);
 
 }
 });
@@ -176,9 +179,9 @@ if(((cljs.core.set_QMARK_(left)) && (cljs.core.set_QMARK_(right)))){
 return clojure.set.union.cljs$core$IFn$_invoke$arity$2(right,left);
 } else {
 if(((cljs.core.coll_QMARK_(left)) && (cljs.core.coll_QMARK_(right)))){
-if(cljs.core.truth_((function (){var or__5025__auto__ = new cljs.core.Keyword(null,"prepend","prepend",342616040).cljs$core$IFn$_invoke$arity$1(cljs.core.meta(left));
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+if(cljs.core.truth_((function (){var or__5162__auto__ = new cljs.core.Keyword(null,"prepend","prepend",342616040).cljs$core$IFn$_invoke$arity$1(cljs.core.meta(left));
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return new cljs.core.Keyword(null,"prepend","prepend",342616040).cljs$core$IFn$_invoke$arity$1(cljs.core.meta(right));
 }
@@ -201,13 +204,13 @@ return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3(meta_merge.core.meta_merge
 }));
 
 /** @this {Function} */
-(meta_merge.core.meta_merge.cljs$lang$applyTo = (function (seq26907){
-var G__26908 = cljs.core.first(seq26907);
-var seq26907__$1 = cljs.core.next(seq26907);
-var G__26909 = cljs.core.first(seq26907__$1);
-var seq26907__$2 = cljs.core.next(seq26907__$1);
-var self__5734__auto__ = this;
-return self__5734__auto__.cljs$core$IFn$_invoke$arity$variadic(G__26908,G__26909,seq26907__$2);
+(meta_merge.core.meta_merge.cljs$lang$applyTo = (function (seq28068){
+var G__28069 = cljs.core.first(seq28068);
+var seq28068__$1 = cljs.core.next(seq28068);
+var G__28070 = cljs.core.first(seq28068__$1);
+var seq28068__$2 = cljs.core.next(seq28068__$1);
+var self__5882__auto__ = this;
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__28069,G__28070,seq28068__$2);
 }));
 
 (meta_merge.core.meta_merge.cljs$lang$maxFixedArity = (2));

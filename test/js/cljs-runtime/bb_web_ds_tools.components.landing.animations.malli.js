@@ -1,7 +1,10 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./bb_web_ds_tools.components.landing.animations.common.js";
 goog.provide('bb_web_ds_tools.components.landing.animations.malli');
 bb_web_ds_tools.components.landing.animations.malli.font_size = (12);
 bb_web_ds_tools.components.landing.animations.malli.setup_font = (function bb_web_ds_tools$components$landing$animations$malli$setup_font(ctx){
-(ctx.font = [cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.malli.font_size),"px monospace"].join(''));
+(ctx.font = (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.malli.font_size)+"px monospace"));
 
 (ctx.textAlign = "center");
 
@@ -19,10 +22,7 @@ return (ctx.globalAlpha = 1.0);
 });
 bb_web_ds_tools.components.landing.animations.malli.draw_schema_inference = (function bb_web_ds_tools$components$landing$animations$malli$draw_schema_inference(ctx,_w,_h,_t,phase,cx,cy){
 var progress = ((phase - (2000)) / (1000));
-var alpha_in = (function (){var x__5113__auto__ = 1.0;
-var y__5114__auto__ = progress;
-return ((x__5113__auto__ < y__5114__auto__) ? x__5113__auto__ : y__5114__auto__);
-})();
+var alpha_in = cljs.core.min.cljs$core$IFn$_invoke$arity$2(1.0,progress);
 var alpha_out = (((phase > (4500)))?(1.0 - ((phase - (4500)) / (500))):1.0);
 (ctx.globalAlpha = (alpha_in * alpha_out));
 
@@ -36,7 +36,7 @@ ctx.fillText("[{:a 1} {:a 2}]",cx,(cy - (20)));
 
 ctx.fillText("\u2B07",cx,(cy + (5)));
 
-(ctx.font = [cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.malli.font_size),"px monospace"].join(''));
+(ctx.font = (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.malli.font_size)+"px monospace"));
 
 (ctx.fillStyle = new cljs.core.Keyword("portal.colors","keyword","portal.colors/keyword",-1873282591).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn));
 
@@ -46,10 +46,7 @@ return (ctx.globalAlpha = 1.0);
 });
 bb_web_ds_tools.components.landing.animations.malli.draw_validation = (function bb_web_ds_tools$components$landing$animations$malli$draw_validation(ctx,_w,_h,_t,phase,cx,cy){
 var progress = ((phase - (5000)) / (500));
-var alpha = (function (){var x__5113__auto__ = 1.0;
-var y__5114__auto__ = progress;
-return ((x__5113__auto__ < y__5114__auto__) ? x__5113__auto__ : y__5114__auto__);
-})();
+var alpha = cljs.core.min.cljs$core$IFn$_invoke$arity$2(1.0,progress);
 var radius = (30);
 (ctx.globalAlpha = alpha);
 

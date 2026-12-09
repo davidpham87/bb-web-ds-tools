@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+
 goog.provide("goog.string.internal");
 goog.string.internal.startsWith = function(str, prefix) {
   return str.lastIndexOf(prefix, 0) == 0;

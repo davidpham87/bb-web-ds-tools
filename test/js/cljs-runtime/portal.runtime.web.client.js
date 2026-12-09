@@ -1,3 +1,6 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./portal.runtime.js";
 goog.provide('portal.runtime.web.client');
 if((typeof portal !== 'undefined') && (typeof portal.runtime !== 'undefined') && (typeof portal.runtime.web !== 'undefined') && (typeof portal.runtime.web.client !== 'undefined') && (typeof portal.runtime.web.client.connection !== 'undefined')){
 } else {
@@ -8,8 +11,8 @@ if((typeof portal !== 'undefined') && (typeof portal.runtime !== 'undefined') &&
 portal.runtime.web.client.session = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"session-id","session-id",-1147060351),new cljs.core.Keyword("portal.runtime.web.client","id","portal.runtime.web.client/id",964542999)], null));
 }
 portal.runtime.web.client.request = (function portal$runtime$web$client$request(var_args){
-var G__29276 = arguments.length;
-switch (G__29276) {
+var G__30345 = arguments.length;
+switch (G__30345) {
 case 1:
 return portal.runtime.web.client.request.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -19,7 +22,7 @@ return portal.runtime.web.client.request.cljs$core$IFn$_invoke$arity$2((argument
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -74,27 +77,27 @@ return portal.runtime.web.client.push_state(self__.session_id,new_value);
 (portal.runtime.web.client.Portal.prototype.cljs$core$ISwap$_swap_BANG_$arity$2 = (function (this$,f){
 var self__ = this;
 var this$__$1 = this;
-return cljs.core.reset_BANG_(this$__$1,(function (){var G__29326 = cljs.core.deref(this$__$1);
-return (f.cljs$core$IFn$_invoke$arity$1 ? f.cljs$core$IFn$_invoke$arity$1(G__29326) : f.call(null,G__29326));
+return cljs.core.reset_BANG_(this$__$1,(function (){var G__30346 = cljs.core.deref(this$__$1);
+return (f.cljs$core$IFn$_invoke$arity$1 ? f.cljs$core$IFn$_invoke$arity$1(G__30346) : f.call(null,G__30346));
 })());
 }));
 
 (portal.runtime.web.client.Portal.prototype.cljs$core$ISwap$_swap_BANG_$arity$3 = (function (this$,f,a){
 var self__ = this;
 var this$__$1 = this;
-return cljs.core.reset_BANG_(this$__$1,(function (){var G__29348 = cljs.core.deref(this$__$1);
-var G__29349 = a;
-return (f.cljs$core$IFn$_invoke$arity$2 ? f.cljs$core$IFn$_invoke$arity$2(G__29348,G__29349) : f.call(null,G__29348,G__29349));
+return cljs.core.reset_BANG_(this$__$1,(function (){var G__30347 = cljs.core.deref(this$__$1);
+var G__30348 = a;
+return (f.cljs$core$IFn$_invoke$arity$2 ? f.cljs$core$IFn$_invoke$arity$2(G__30347,G__30348) : f.call(null,G__30347,G__30348));
 })());
 }));
 
 (portal.runtime.web.client.Portal.prototype.cljs$core$ISwap$_swap_BANG_$arity$4 = (function (this$,f,a,b){
 var self__ = this;
 var this$__$1 = this;
-return cljs.core.reset_BANG_(this$__$1,(function (){var G__29350 = cljs.core.deref(this$__$1);
-var G__29351 = a;
-var G__29352 = b;
-return (f.cljs$core$IFn$_invoke$arity$3 ? f.cljs$core$IFn$_invoke$arity$3(G__29350,G__29351,G__29352) : f.call(null,G__29350,G__29351,G__29352));
+return cljs.core.reset_BANG_(this$__$1,(function (){var G__30349 = cljs.core.deref(this$__$1);
+var G__30350 = a;
+var G__30351 = b;
+return (f.cljs$core$IFn$_invoke$arity$3 ? f.cljs$core$IFn$_invoke$arity$3(G__30349,G__30350,G__30351) : f.call(null,G__30349,G__30350,G__30351));
 })());
 }));
 
@@ -112,8 +115,8 @@ return new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMP
 
 (portal.runtime.web.client.Portal.cljs$lang$ctorStr = "portal.runtime.web.client/Portal");
 
-(portal.runtime.web.client.Portal.cljs$lang$ctorPrWriter = (function (this__5310__auto__,writer__5311__auto__,opt__5312__auto__){
-return cljs.core._write(writer__5311__auto__,"portal.runtime.web.client/Portal");
+(portal.runtime.web.client.Portal.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
+return cljs.core._write(writer__5456__auto__,"portal.runtime.web.client/Portal");
 }));
 
 /**

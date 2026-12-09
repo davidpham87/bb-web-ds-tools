@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+
 goog.provide("goog.i18n.DateTimeSymbols");
 goog.provide("goog.i18n.DateTimeSymbolsType");
 goog.provide("goog.i18n.DateTimeSymbols_af");

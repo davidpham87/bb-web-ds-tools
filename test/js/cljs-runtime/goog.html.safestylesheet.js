@@ -1,3 +1,10 @@
+import "./cljs_env.js";
+import "./goog.string.const.js";
+import "./goog.html.safestyle.js";
+import "./goog.string.typedstring.js";
+import "./goog.object.object.js";
+import "./goog.asserts.asserts.js";
+import "./goog.string.internal.js";
 goog.loadModule(function(exports) {
   "use strict";
   goog.module("goog.html.SafeStyleSheet");
@@ -22,7 +29,7 @@ goog.loadModule(function(exports) {
     }
     static createRule(selector, style) {
       if (contains(selector, "\x3c")) {
-        throw new Error(`Selector does not allow '<', got: ${selector}`);
+        throw new Error(`Selector does not allow '\x3c', got: ${selector}`);
       }
       const selectorToCheck = selector.replace(/('|")((?!\1)[^\r\n\f\\]|\\[\s\S])*\1/g, "");
       if (!/^[-_a-zA-Z0-9#.:* ,>+~[\]()=\\^$|]+$/.test(selectorToCheck)) {
@@ -69,7 +76,7 @@ goog.loadModule(function(exports) {
       if (styleSheetString.length === 0) {
         return SafeStyleSheet.EMPTY;
       }
-      assert(!contains(styleSheetString, "\x3c"), `Forbidden '<' character in style sheet string: ${styleSheetString}`);
+      assert(!contains(styleSheetString, "\x3c"), `Forbidden '\x3c' character in style sheet string: ${styleSheetString}`);
       return SafeStyleSheet.createSafeStyleSheetSecurityPrivateDoNotAccessOrElse(styleSheetString);
     }
     getTypedStringValue() {

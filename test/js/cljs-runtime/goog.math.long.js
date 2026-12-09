@@ -1,3 +1,6 @@
+import "./cljs_env.js";
+import "./goog.asserts.asserts.js";
+import "./goog.reflect.reflect.js";
 goog.loadModule(function(exports) {
   "use strict";
   goog.module("goog.math.Long");

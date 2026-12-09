@@ -1,3 +1,10 @@
+import "./cljs_env.js";
+import "./goog.asserts.asserts.js";
+import "./goog.fs.url.js";
+import "./goog.html.trustedresourceurl.js";
+import "./goog.string.const.js";
+import "./goog.string.typedstring.js";
+import "./goog.string.internal.js";
 goog.provide("goog.html.SafeUrl");
 goog.require("goog.asserts");
 goog.require("goog.fs.url");

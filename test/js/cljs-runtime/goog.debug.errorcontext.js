@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+
 goog.provide("goog.debug.errorcontext");
 goog.debug.errorcontext.addErrorContext = function(err, contextKey, contextValue) {
   if (!err[goog.debug.errorcontext.CONTEXT_KEY_]) {

@@ -19,18 +19,22 @@ var module$shadow_js_shim_module$react_dom=$CLJS.module$shadow_js_shim_module$re
 var meta_merge=$CLJS.meta_merge || ($CLJS.meta_merge = {});
 var goog=$CLJS.goog || ($CLJS.goog = {});
 var reagent=$CLJS.reagent || ($CLJS.reagent = {});
-var module$shadow_js_shim_module$$js_joda$core=$CLJS.module$shadow_js_shim_module$$js_joda$core || ($CLJS.module$shadow_js_shim_module$$js_joda$core = {});
 var camel_snake_kebab=$CLJS.camel_snake_kebab || ($CLJS.camel_snake_kebab = {});
 var module$shadow_js_shim_module$js_yaml=$CLJS.module$shadow_js_shim_module$js_yaml || ($CLJS.module$shadow_js_shim_module$js_yaml = {});
+var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution = {});
+var module$shadow_js_shim_module$lz_string=$CLJS.module$shadow_js_shim_module$lz_string || ($CLJS.module$shadow_js_shim_module$lz_string = {});
 var portal=$CLJS.portal || ($CLJS.portal = {});
 var edamame=$CLJS.edamame || ($CLJS.edamame = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution = {});
 var datascript=$CLJS.datascript || ($CLJS.datascript = {});
+var module$shadow_js_shim_module$$bokuweb$zstd_wasm=$CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm || ($CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm = {});
 var malli=$CLJS.malli || ($CLJS.malli = {});
+var module$shadow_js_shim_module$$duckdb$duckdb_wasm=$CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm || ($CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm = {});
 var me=$CLJS.me || ($CLJS.me = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api = {});
+var extend_clj=$CLJS.extend_clj || ($CLJS.extend_clj = {});
 var com=$CLJS.com || ($CLJS.com = {});
 
 $CLJS.SHADOW_ENV.setLoaded("reitit.frontend.easy.js");
@@ -77,13 +81,14 @@ return (on_navigate.cljs$core$IFn$_invoke$arity$2 ? on_navigate.cljs$core$IFn$_i
  *   The URL is formatted using Reitit frontend history handler, so using it with
  *   anchor element href will correctly trigger route change event.
  * 
- *   Note: currently collections in query-parameters are encoded as field-value
- *   pairs separated by &, i.e. "?a=1&a=2", if you want to encode them
- *   differently, convert the collections to strings first.
+ *   By default currently collections in query parameters are encoded as field-value
+ *   pairs separated by &, i.e. "?a=1&a=2". To encode them differently, you can
+ *   either use Malli coercion to encode values, or just turn the values to strings
+ *   before calling the function.
  */
 reitit.frontend.easy.href = (function reitit$frontend$easy$href(var_args){
-var G__26992 = arguments.length;
-switch (G__26992) {
+var G__27381 = arguments.length;
+switch (G__27381) {
 case 1:
 return reitit.frontend.easy.href.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -101,7 +106,7 @@ return reitit.frontend.easy.href.cljs$core$IFn$_invoke$arity$4((arguments[(0)]),
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -131,16 +136,17 @@ return reitit.frontend.history.href.cljs$core$IFn$_invoke$arity$5(cljs.core.dere
  * 
  *   Will also trigger on-navigate callback on Reitit frontend History handler.
  * 
- *   Note: currently collections in query parameters are encoded as field-value
- *   pairs separated by &, i.e. "?a=1&a=2", if you want to encode them
- *   differently, convert the collections to strings first.
+ *   By default currently collections in query parameters are encoded as field-value
+ *   pairs separated by &, i.e. "?a=1&a=2". To encode them differently, you can
+ *   either use Malli coercion to encode values, or just turn the values to strings
+ *   before calling the function.
  * 
  *   See also:
  *   https://developer.mozilla.org/en-US/docs/Web/API/History/pushState
  */
 reitit.frontend.easy.push_state = (function reitit$frontend$easy$push_state(var_args){
-var G__26995 = arguments.length;
-switch (G__26995) {
+var G__27386 = arguments.length;
+switch (G__27386) {
 case 1:
 return reitit.frontend.easy.push_state.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -158,7 +164,7 @@ return reitit.frontend.easy.push_state.cljs$core$IFn$_invoke$arity$4((arguments[
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -188,16 +194,17 @@ return reitit.frontend.history.push_state.cljs$core$IFn$_invoke$arity$5(cljs.cor
  * 
  *   Will also trigger on-navigate callback on Reitit frontend History handler.
  * 
- *   Note: currently collections in query-parameters are encoded as field-value
- *   pairs separated by &, i.e. "?a=1&a=2", if you want to encode them
- *   differently, convert the collections to strings first.
+ *   By default currently collections in query parameters are encoded as field-value
+ *   pairs separated by &, i.e. "?a=1&a=2". To encode them differently, you can
+ *   either use Malli coercion to encode values, or just turn the values to strings
+ *   before calling the function.
  * 
  *   See also:
  *   https://developer.mozilla.org/en-US/docs/Web/API/History/replaceState
  */
 reitit.frontend.easy.replace_state = (function reitit$frontend$easy$replace_state(var_args){
-var G__26999 = arguments.length;
-switch (G__26999) {
+var G__27389 = arguments.length;
+switch (G__27389) {
 case 1:
 return reitit.frontend.easy.replace_state.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -215,7 +222,7 @@ return reitit.frontend.easy.replace_state.cljs$core$IFn$_invoke$arity$4((argumen
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -246,17 +253,18 @@ return reitit.frontend.history.replace_state.cljs$core$IFn$_invoke$arity$5(cljs.
  * 
  *   Will also trigger on-navigate callback on Reitit frontend History handler.
  * 
- *   Note: currently collections in query-parameters are encoded as field-value
- *   pairs separated by &, i.e. "?a=1&a=2", if you want to encode them
- *   differently, convert the collections to strings first.
+ *   By default currently collections in query parameters are encoded as field-value
+ *   pairs separated by &, i.e. "?a=1&a=2". To encode them differently, you can
+ *   either use Malli coercion to encode values, or just turn the values to strings
+ *   before calling the function.
  * 
  *   See also:
  *   https://developer.mozilla.org/en-US/docs/Web/API/History/pushState
  *   https://developer.mozilla.org/en-US/docs/Web/API/History/replaceState
  */
 reitit.frontend.easy.navigate = (function reitit$frontend$easy$navigate(var_args){
-var G__27001 = arguments.length;
-switch (G__27001) {
+var G__27391 = arguments.length;
+switch (G__27391) {
 case 1:
 return reitit.frontend.easy.navigate.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -266,7 +274,7 @@ return reitit.frontend.easy.navigate.cljs$core$IFn$_invoke$arity$2((arguments[(0
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -275,14 +283,14 @@ throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(
 return reitit.frontend.history.navigate.cljs$core$IFn$_invoke$arity$2(cljs.core.deref(reitit.frontend.easy.history),name);
 }));
 
-(reitit.frontend.easy.navigate.cljs$core$IFn$_invoke$arity$2 = (function (name,p__27003){
-var map__27004 = p__27003;
-var map__27004__$1 = cljs.core.__destructure_map(map__27004);
-var opts = map__27004__$1;
-var path_params = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27004__$1,new cljs.core.Keyword(null,"path-params","path-params",-48130597));
-var query_params = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27004__$1,new cljs.core.Keyword(null,"query-params","query-params",900640534));
-var replace = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27004__$1,new cljs.core.Keyword(null,"replace","replace",-786587770));
-var fragment = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27004__$1,new cljs.core.Keyword(null,"fragment","fragment",826775688));
+(reitit.frontend.easy.navigate.cljs$core$IFn$_invoke$arity$2 = (function (name,p__27392){
+var map__27393 = p__27392;
+var map__27393__$1 = cljs.core.__destructure_map(map__27393);
+var opts = map__27393__$1;
+var path_params = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27393__$1,new cljs.core.Keyword(null,"path-params","path-params",-48130597));
+var query_params = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27393__$1,new cljs.core.Keyword(null,"query-params","query-params",900640534));
+var replace = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27393__$1,new cljs.core.Keyword(null,"replace","replace",-786587770));
+var fragment = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27393__$1,new cljs.core.Keyword(null,"fragment","fragment",826775688));
 return reitit.frontend.history.navigate.cljs$core$IFn$_invoke$arity$3(cljs.core.deref(reitit.frontend.easy.history),name,opts);
 }));
 
@@ -294,12 +302,15 @@ return reitit.frontend.history.navigate.cljs$core$IFn$_invoke$arity$3(cljs.core.
  *   New query params can be given as a map, or a function taking
  *   the old params and returning the new modified params.
  * 
- *   Note: The query parameter values aren't coereced, so the
- *   update fn will see string values for all query params.
+ *   The current path is matched against the routing tree, and the match data
+ *   (schema, coercion) is used to encode the query parameters.
+ *   If the current path doesn't match any route, the query parameters
+ *   are parsed from the path without coercion and new values
+ *   are also stored without coercion encoding.
  */
 reitit.frontend.easy.set_query = (function reitit$frontend$easy$set_query(var_args){
-var G__27006 = arguments.length;
-switch (G__27006) {
+var G__27396 = arguments.length;
+switch (G__27396) {
 case 1:
 return reitit.frontend.easy.set_query.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -309,7 +320,7 @@ return reitit.frontend.easy.set_query.cljs$core$IFn$_invoke$arity$2((arguments[(
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -318,11 +329,11 @@ throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(
 return reitit.frontend.history.set_query.cljs$core$IFn$_invoke$arity$2(cljs.core.deref(reitit.frontend.easy.history),new_query_or_update_fn);
 }));
 
-(reitit.frontend.easy.set_query.cljs$core$IFn$_invoke$arity$2 = (function (new_query_or_update_fn,p__27008){
-var map__27010 = p__27008;
-var map__27010__$1 = cljs.core.__destructure_map(map__27010);
-var opts = map__27010__$1;
-var replace = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27010__$1,new cljs.core.Keyword(null,"replace","replace",-786587770));
+(reitit.frontend.easy.set_query.cljs$core$IFn$_invoke$arity$2 = (function (new_query_or_update_fn,p__27397){
+var map__27398 = p__27397;
+var map__27398__$1 = cljs.core.__destructure_map(map__27398);
+var opts = map__27398__$1;
+var replace = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27398__$1,new cljs.core.Keyword(null,"replace","replace",-786587770));
 return reitit.frontend.history.set_query.cljs$core$IFn$_invoke$arity$3(cljs.core.deref(reitit.frontend.easy.history),new_query_or_update_fn,opts);
 }));
 

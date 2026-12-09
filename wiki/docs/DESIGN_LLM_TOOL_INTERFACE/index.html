@@ -1,0 +1,1484 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Hammock Design: LLM Interface for All Front-End Tools - BB Web DS Tools Wiki</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#hammock-design-llm-interface-for-all-front-end-tools" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="BB Web DS Tools Wiki" class="md-header__button md-logo" aria-label="BB Web DS Tools Wiki" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BB Web DS Tools Wiki
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Hammock Design: LLM Interface for All Front-End Tools
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/davidpham87/bb-web-ds-tools" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../app_db/" class="md-tabs__link">
+          
+  
+  
+  Features
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../CLI_DATA_STRUCTURES/" class="md-tabs__link">
+          
+  
+  
+  Design & Documentation
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="BB Web DS Tools Wiki" class="md-nav__button md-logo" aria-label="BB Web DS Tools Wiki" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    BB Web DS Tools Wiki
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/davidpham87/bb-web-ds-tools" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Features
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Features
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../app_db/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    App DB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli_tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code_environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code Environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gemma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gemma
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../honeysql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HoneySQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../malli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Malli
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vega_lite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vega Lite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design & Documentation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Design & Documentation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CLI_DATA_STRUCTURES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Data Structures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client_side_filesystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client Side Filesystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dataset_sync_design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dataset Sync Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DESIGN_WORKSPACES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design Workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fsm_logic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FSM Logic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../persistence_design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Persistence Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../POST_MORTEM_APP_DISPLAY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post Mortem App Display
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../r-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    R Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../VISUAL_BUG_REPORT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visual Bug Report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../visual_report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visual Report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-stating-the-problem-honestly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Stating the Problem Honestly
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Stating the Problem Honestly">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-we-actually-want" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What We Actually Want
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#real-constraints-facts-before-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Real Constraints (Facts Before Code)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-we-explicitly-reject-anti-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What We Explicitly Reject (Anti-Patterns)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-core-architectural-insight-5-orthogonal-instruments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Core Architectural Insight: 5 Orthogonal Instruments
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Core Architectural Insight: 5 Orthogonal Instruments">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#instrument-1-declarative-tool-registry-domaintoolscljc-data-not-wrappers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instrument 1: Declarative Tool Registry (domain/tools.cljc) — Data, Not Wrappers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#instrument-2-workspace-vfs-as-the-shared-conveyance-bus-pass-by-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instrument 2: Workspace VFS as the Shared Conveyance Bus (Pass-by-Reference)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#instrument-3-epochal-session-log-facts-undo-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instrument 3: Epochal Session Log (Facts, Undo &amp; Replay)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#instrument-4-pure-finite-state-orchestrator-llmloopcljc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instrument 4: Pure Finite-State Orchestrator (llm/loop.cljc)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#instrument-5-thin-provider-agnostic-transport-adapters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instrument 5: Thin Provider-Agnostic Transport Adapters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-keeping-the-tool-surface-small-the-12-instrument-kit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Keeping the Tool Surface Small (The 12-Instrument Kit)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-phased-implementation-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Phased Implementation Plan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="hammock-design-llm-interface-for-all-front-end-tools">Hammock Design: LLM Interface for All Front-End Tools</h1>
+<blockquote>
+<p><em>"Design is taking things apart so they can be put back together cleanly."</em> — Rich Hickey (<em>Design in Practice</em>, 2023)</p>
+</blockquote>
+<p>This document applies <strong>Hammock Driven Development</strong> (2010), <strong>Simple Made Easy</strong> (2011), <strong>The Language of the System</strong> (2012), <strong>The Database as a Value</strong> (2012), and <strong>Spec-ulation</strong> (2016) to design an LLM interface capable of driving every front-end tool in <code>bb-web-ds-tools</code> (Workspaces VFS, Datasets, Malli, HoneySQL, Vega-Lite, SCI Clojure, Pyodide Python, WebR R, and Portal).</p>
+<hr />
+<h2 id="1-stating-the-problem-honestly">1. Stating the Problem Honestly</h2>
+<h3 id="what-we-actually-want">What We Actually Want</h3>
+<p>A user opens <code>bb-web-ds-tools</code> in a browser and asks an LLM:
+- <em>"Inspect <code>/data/sales.csv</code> in my Analysis workspace, infer a Malli schema, save it to <code>/schemas/sales.edn</code>, write a HoneySQL query for top regions, and build a Vega-Lite bar chart."</em>
+- <em>"Run a quick Python pandas or Clojure SCI transform on <code>/data/sales.csv</code>, save the cleaned table to <code>/data/sales_clean.csv</code>, and open it in the Datasets table."</em></p>
+<h3 id="real-constraints-facts-before-code">Real Constraints (Facts Before Code)</h3>
+<ol>
+<li><strong>Two wildly different model tiers:</strong></li>
+<li><em>Local on-device WASM/WebGPU models</em> (MediaPipe Gemma 2B/4B): tiny context window (2k–8k tokens), no native JSON function-calling protocol, sensitive to schema bloat.</li>
+<li><em>Remote frontier models</em> (BYOK Gemini / OpenAI / Anthropic): large context, native JSON Schema tool calling, streaming deltas.</li>
+<li><strong>Data size vs. token budget:</strong> A 20,000-row CSV cannot live inside chat prompts. The LLM needs <em>handles</em> (paths + metadata + samples), not raw megabytes.</li>
+<li><strong>Browser-native execution:</strong> Everything runs client-side across the main thread and Web Workers (SCI, Pyodide, WebR). Tool invocations are a mix of <strong>pure synchronous <code>.cljc</code> functions</strong> (Malli, HoneySQL, VFS ops), <strong>Re-frame UI transitions</strong> (navigate, open in Datasets/Portal), and <strong>async worker RPCs</strong> (SCI/Pyodide/WebR eval).</li>
+<li><strong>Safety, agency &amp; reversibility:</strong> Users must be able to see proposed mutations/code runs, approve or reject sensitive operations, and <strong>undo</strong> any LLM step cleanly.</li>
+</ol>
+<h3 id="what-we-explicitly-reject-anti-patterns">What We Explicitly Reject (Anti-Patterns)</h3>
+<ul>
+<li><strong>No OOP "Agent / Chain / ToolExecutor" class hierarchies</strong> hiding state inside mutable singletons.</li>
+<li><strong>No duplicated tool schemas</strong> (writing a Malli schema, then hand-writing JSON Schema, then hand-writing validation <code>if</code>s, then hand-writing prompt docs).</li>
+<li><strong>No 60-tool micro-API zoo</strong> (<code>filter_csv</code>, <code>sort_csv</code>, <code>pivot_csv</code>, <code>rename_column</code>...) when a dozen orthogonal instruments + sandboxed code runtimes compose infinitely better.</li>
+<li><strong>No raw prompt-string mutations of <code>app-db</code>:</strong> the LLM never mutates <code>app-db</code> directly — it proposes <strong>typed command values</strong> that pass through validation, policy, and the normal Re-frame/VFS transition pipeline.</li>
+</ul>
+<hr />
+<h2 id="2-core-architectural-insight-5-orthogonal-instruments">2. Core Architectural Insight: 5 Orthogonal Instruments</h2>
+<pre><code class="language-mermaid">flowchart LR
+    User[&quot;User Prompt&quot;] --&gt; Loop[&quot;Pure Session Reducer (llm/loop.cljc)&quot;]
+    Loop -. &quot;LLM request value&quot; .-&gt; Transport[&quot;Thin Provider Adapter (Gemma / Gemini / OpenAI / Mock)&quot;]
+    Transport -. &quot;typed delta / tool-call events&quot; .-&gt; Loop
+    Loop --&gt; Policy[&quot;Approval Policy (auto vs confirm)&quot;]
+    Policy --&gt; Registry[&quot;Declarative Tool Registry (domain/tools.cljc + Malli)&quot;]
+    Registry --&gt; Pure[&quot;Pure .cljc Tools (VFS, Malli, HoneySQL)&quot;]
+    Registry --&gt; Workers[&quot;Async Runtimes (SCI, Pyodide, WebR)&quot;]
+    Registry --&gt; UI[&quot;Re-frame UI Commands (Datasets, Vega-Lite, Portal, Nav)&quot;]
+    Pure --&gt; VFS[&quot;Immutable Workspace VFS Value&quot;]
+    Workers --&gt; VFS
+    UI --&gt; VFS
+    VFS -. &quot;compact summaries + path handles&quot; .-&gt; Loop
+</code></pre>
+<h3 id="instrument-1-declarative-tool-registry-domaintoolscljc-data-not-wrappers">Instrument 1: Declarative Tool Registry (<code>domain/tools.cljc</code>) — Data, Not Wrappers</h3>
+<p>Every front-end capability is described <strong>once</strong> as an open Clojure map with namespaced keys and Malli schemas:</p>
+<pre><code class="language-clojure">(def tools
+  {:vfs/list
+   {:tool/id            :vfs/list
+    :tool/group         :vfs
+    :tool/doc           &quot;List files and directories at a path in the active workspace.&quot;
+    :tool/input-schema  [:map [:path {:optional true :default &quot;/&quot;} :string]]
+    :tool/output-schema [:map [:entries [:vector :map]]]
+    :tool/capability    :read
+    :tool/approval      :auto
+    :tool/exec          :vfs-fn}
+
+   :vfs/read-file
+   {:tool/id            :vfs/read-file
+    :tool/group         :vfs
+    :tool/doc           &quot;Read a file from the active workspace (truncated to max-chars).&quot;
+    :tool/input-schema  [:map
+                         [:path :string]
+                         [:max-chars {:optional true :default 4000} [:int {:min 1 :max 50000}]]]
+    :tool/output-schema [:map [:path :string] [:content :string] [:truncated? :boolean] [:rev :int]]
+    :tool/capability    :read
+    :tool/approval      :auto}
+
+   :vfs/write-file
+   {:tool/id            :vfs/write-file
+    :tool/group         :vfs
+    :tool/doc           &quot;Create or update a file at path in the active workspace.&quot;
+    :tool/input-schema  [:map [:path :string] [:content :string]]
+    :tool/output-schema [:map [:path :string] [:rev :int] [:format :keyword]]
+    :tool/capability    :write-vfs
+    :tool/approval      :confirm}
+
+   :malli/infer-file
+   {:tool/id            :malli/infer-file
+    :tool/group         :malli
+    :tool/doc           &quot;Infer a Malli schema from a workspace dataset file and optionally save it.&quot;
+    :tool/input-schema  [:map
+                         [:path :string]
+                         [:max-enum {:optional true :default 10} :int]
+                         [:save-to {:optional true} :string]]
+    :tool/capability    :pure
+    :tool/approval      :auto}
+
+   :honeysql/compile
+   {:tool/id            :honeysql/compile
+    :tool/group         :honeysql
+    :tool/doc           &quot;Compile a HoneySQL EDN query map string into formatted SQL.&quot;
+    :tool/input-schema  [:map [:query-edn :string]]
+    :tool/capability    :pure
+    :tool/approval      :auto}
+
+   :vega-lite/preview
+   {:tool/id            :vega-lite/preview
+    :tool/group         :vega-lite
+    :tool/doc           &quot;Bind a workspace dataset file and Vega-Lite spec file and open the chart.&quot;
+    :tool/input-schema  [:map [:data-path :string] [:spec-path :string]]
+    :tool/capability    :ui-nav
+    :tool/approval      :auto}
+
+   :runtime/eval
+   {:tool/id            :runtime/eval
+    :tool/group         :code
+    :tool/doc           &quot;Evaluate Clojure (SCI), Python (Pyodide), or R (WebR) against active workspace files.&quot;
+    :tool/input-schema  [:map
+                         [:lang [:enum :clojure :python :r]]
+                         [:code :string]]
+    :tool/capability    :exec-runtime
+    :tool/approval      :confirm}})
+</code></pre>
+<p><strong>Why this single data table pays for itself 4× over:</strong>
+1. <strong>Native JSON Schema generation:</strong> <code>malli.json-schema/transform</code> (already a dependency!) compiles <code>:tool/input-schema</code> directly into OpenAI/Gemini/Anthropic tool declarations.
+2. <strong>Compact Local-Model Prompts (Gemma):</strong> A pure 20-line formatter renders only the selected tool subset (e.g., <code>:vfs</code> + <code>:malli</code>) into concise EDN signatures for small context windows.
+3. <strong>Automatic Input Validation &amp; Self-Correction:</strong> Before executing any tool call, validate <code>args</code> with <code>m/validate</code>. On failure, return <code>{:ok? false :error/type :tool/invalid-args :details (me/humanize (m/explain schema args))}</code> back to the LLM — the model immediately fixes its own malformed call without crashing the app!
+4. <strong>Testability:</strong> <code>malli.generator/generate</code> can fuzz every tool handler automatically.</p>
+<hr />
+<h3 id="instrument-2-workspace-vfs-as-the-shared-conveyance-bus-pass-by-reference">Instrument 2: Workspace VFS as the Shared Conveyance Bus (Pass-by-Reference)</h3>
+<p>Because <code>bb-web-ds-tools.vfs.core</code> models the entire VFS as an <strong>immutable persistent value with workspace isolation</strong>:
+- <strong>Zero prompt bloat:</strong> Tools exchange <strong>VFS paths</strong> (<code>/data/sales.csv</code>, <code>/schemas/sales.edn</code>, <code>/charts/bar.json</code>) plus bounded summaries (<code>row-count</code>, <code>columns</code>, first 5 rows, char count) instead of raw data blobs.
+- <strong>Zero-cost Sandboxed Forking ("AI Scratch Branch"):</strong> Want an LLM to experiment safely without touching the user's real files? Because <code>vfs</code> is a persistent Clojure map, forking the active workspace into an isolated <code>"Analysis (AI Draft)"</code> workspace via <code>vfs/copy-entry</code> / <code>vfs/import-workspace</code> shares structure in O(1) memory. The user can inspect the resulting files/charts, diff revisions, and either <strong>Accept (merge)</strong> or <strong>Discard</strong> the draft workspace!
+- <strong>Cross-Tool Composition:</strong>
+  1. <code>:vfs/list</code> discovers <code>/data/sales.csv</code>.
+  2. <code>:malli/infer-file</code> reads <code>/data/sales.csv</code>, writes <code>/schemas/sales.edn</code>.
+  3. <code>:runtime/eval</code> (<code>:python</code> or <code>:clojure</code>) reads <code>/data/sales.csv</code>, writes <code>/data/sales_summary.json</code>.
+  4. <code>:vega-lite/preview</code> binds <code>/data/sales_summary.json</code> + <code>/charts/revenue.json</code> and navigates the user straight to the interactive chart.</p>
+<hr />
+<h3 id="instrument-3-epochal-session-log-facts-undo-replay">Instrument 3: Epochal Session Log (Facts, Undo &amp; Replay)</h3>
+<p>Instead of mutating a flat <code>[{:role :user :content "..."}]</code> vector, represent a conversation as an <strong>append-only immutable log of typed facts</strong> in <code>app-db</code>:</p>
+<pre><code class="language-clojure">{:session/id           &quot;sess-1&quot;
+ :session/workspace-id &quot;ws-analysis&quot;
+ :session/status       :idle ;; :idle | :awaiting-llm | :awaiting-approval | :executing-tools | :failed
+ :session/gen          4     ;; monotonic cancellation/stale-reply token
+ :session/budget       {:max-steps 8 :steps-used 2}
+ :session/events
+ [{:event/id &quot;e1&quot; :event/at 1700001 :event/kind :user/message :text &quot;Chart sales by region&quot;}
+  {:event/id &quot;e2&quot; :event/at 1700002 :event/kind :tool/proposed
+   :call/id &quot;c1&quot; :tool/id :vfs/read-file :args {:path &quot;/data/sales.csv&quot; :max-chars 2000}}
+  {:event/id &quot;e3&quot; :event/at 1700002 :event/kind :tool/completed
+   :call/id &quot;c1&quot; :ok? true :result {:path &quot;/data/sales.csv&quot; :rows 5 :columns [:region :revenue]}}
+  {:event/id &quot;e4&quot; :event/at 1700004 :event/kind :tool/proposed
+   :call/id &quot;c2&quot; :tool/id :vfs/write-file :args {:path &quot;/charts/sales.json&quot; :content &quot;...&quot;}}
+  {:event/id &quot;e5&quot; :event/at 1700006 :event/kind :policy/approved :call/id &quot;c2&quot; :by :user}
+  {:event/id &quot;e6&quot; :event/at 1700006 :event/kind :tool/completed
+   :call/id &quot;c2&quot; :ok? true :result {:path &quot;/charts/sales.json&quot; :rev 1}
+   :vfs/before-snapshot &lt;vfs-val-before&gt;
+   :vfs/after-snapshot  &lt;vfs-val-after&gt;}]}
+</code></pre>
+<p><strong>What this gives us for free:</strong>
+- <strong>Instant per-step Undo / Time Travel:</strong> Restoring <code>:vfs/before-snapshot</code> on any <code>:tool/completed</code> fact rolls back the workspace atomically in O(1) time.
+- <strong>UI Projection (<code>reg-sub</code>):</strong> The chat UI, tool-call timeline, diff inspector, and approval cards are <strong>pure derived views</strong> over <code>:session/events</code>.
+- <strong>Provider Message Projection:</strong> Converting <code>:session/events</code> into OpenAI / Gemini / Gemma prompt payloads is a pure <code>(events-&gt;provider-messages events)</code> function — switch providers mid-session without losing history!</p>
+<hr />
+<h3 id="instrument-4-pure-finite-state-orchestrator-llmloopcljc">Instrument 4: Pure Finite-State Orchestrator (<code>llm/loop.cljc</code>)</h3>
+<pre><code class="language-mermaid">stateDiagram-v2
+    [*] --&gt; idle
+    idle --&gt; awaiting_llm : user/submit
+    awaiting_llm --&gt; idle : llm/final-answer
+    awaiting_llm --&gt; awaiting_approval : llm/tool-calls (any requires confirm)
+    awaiting_llm --&gt; executing_tools : llm/tool-calls (all auto-approved)
+    awaiting_approval --&gt; executing_tools : user/approve
+    awaiting_approval --&gt; awaiting_llm : user/reject (feeds rejection fact back to LLM)
+    executing_tools --&gt; awaiting_llm : tools/all-settled (within step budget)
+    executing_tools --&gt; idle : budget-exhausted
+    awaiting_llm --&gt; idle : user/cancel (bumps :session/gen)
+    awaiting_llm --&gt; failed : llm/error
+    failed --&gt; idle : user/retry-or-clear
+</code></pre>
+<ul>
+<li><strong>100% pure <code>.cljc</code> state machine:</strong> <code>(step session vfs event) -&gt; {:session ... :vfs ... :effects [...]}</code>.</li>
+<li><strong>Cancellation by Generation Token (<code>:session/gen</code>):</strong> Clicking "Stop" increments <code>:session/gen</code> and fires an <code>AbortController</code> effect; any late stream delta or worker reply carrying an older <code>:gen</code> is deterministically ignored.</li>
+<li><strong>Strict Step &amp; Output Budgets:</strong> Caps recursion (<code>:max-steps 8</code>), truncates large tool outputs at the boundary (<code>:max-chars 4000</code>) with an explicit <code>:truncated? true</code> flag and line/row counts so the LLM knows it can slice or filter via code instead of hallucinating.</li>
+</ul>
+<hr />
+<h3 id="instrument-5-thin-provider-agnostic-transport-adapters">Instrument 5: Thin Provider-Agnostic Transport Adapters</h3>
+<table>
+<thead>
+<tr>
+<th>Adapter</th>
+<th>Target</th>
+<th>Tool-Calling Wire Format</th>
+<th>Context Strategy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Remote Frontier (Gemini / OpenAI / Anthropic)</strong></td>
+<td>User-supplied API key (stored in memory/sessionStorage, never committed) or user proxy</td>
+<td>Native <code>tools</code> JSON Schema derived via <code>malli.json-schema/transform</code></td>
+<td>Full tool set (~12 tools), streaming deltas</td>
+</tr>
+<tr>
+<td><strong>Local On-Device Gemma (<code>@mediapipe/tasks-genai</code>)</strong></td>
+<td>Browser WebGPU/WASM (zero external calls, 100% private)</td>
+<td>Structured fenced EDN/JSON block (<code>```tool-call {:tool :vfs/list :args {:path "/"}} ```</code>) with strict parser + single-tool-per-turn mode</td>
+<td>Curated 5-tool subset (active tool group + VFS) to respect 2k–8k token limits</td>
+</tr>
+<tr>
+<td><strong>Deterministic Mock / Replay</strong></td>
+<td>Automated <code>.cljc</code> / Karma tests</td>
+<td>Scripted queue of proposals</td>
+<td>Zero network, tests full loop + approval + VFS rollback</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-keeping-the-tool-surface-small-the-12-instrument-kit">3. Keeping the Tool Surface Small (The 12-Instrument Kit)</h2>
+<p>Instead of wrapping every UI button as a separate tool, expose <strong>12 orthogonal instruments</strong> grouped into 4 tiers:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Tools</th>
+<th>Approval Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Workspace VFS</strong></td>
+<td><code>:vfs/list</code>, <code>:vfs/read-file</code>, <code>:vfs/search</code>, <code>:vfs/write-file</code>, <code>:vfs/move</code>, <code>:vfs/delete</code></td>
+<td>Reads <code>:auto</code>; Writes/Moves/Deletes <code>:confirm</code> (or <code>:auto</code> inside an isolated AI Draft workspace!)</td>
+</tr>
+<tr>
+<td><strong>Data &amp; Schemas</strong></td>
+<td><code>:datasets/summarize</code> (cols, types, sample rows), <code>:malli/infer</code>, <code>:malli/validate</code>, <code>:malli/generate</code>, <code>:honeysql/compile</code></td>
+<td><code>:auto</code> (pure functions)</td>
+</tr>
+<tr>
+<td><strong>Visualization &amp; UI</strong></td>
+<td><code>:vega-lite/preview</code> (validates spec + renders chart), <code>:ui/navigate</code>, <code>:portal/submit</code></td>
+<td><code>:auto</code></td>
+</tr>
+<tr>
+<td><strong>Sandboxed Compute (Meta-Tool)</strong></td>
+<td><code>:runtime/eval</code> (<code>{:lang :clojure | :python | :r :code "..."}</code> with workspace files mounted)</td>
+<td><code>:confirm</code> (shows code diff/preview before running)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-phased-implementation-plan">4. Phased Implementation Plan</h2>
+<ol>
+<li><strong>Phase 1 — Pure Tool Registry &amp; Loop (<code>.cljc</code>):</strong></li>
+<li>Create <code>src/bb_web_ds_tools/llm/tools.cljc</code> (declarative Malli tool registry + <code>malli.json-schema/transform</code> compiler + compact Gemma prompt formatter + input validator).</li>
+<li>Create <code>src/bb_web_ds_tools/llm/loop.cljc</code> (pure FSM reducer + epochal event log + rollback helpers) with 100% pure <code>.cljc</code> unit &amp; property tests.</li>
+<li><strong>Phase 2 — Tool Execution Bridge (<code>.cljs</code>):</strong></li>
+<li>Wire <code>src/bb_web_ds_tools/llm/executor.cljs</code> dispatching <code>:vfs/*</code>, <code>:malli/*</code>, <code>:honeysql/*</code>, <code>:vega-lite/*</code>, <code>:datasets/*</code>, and <code>:runtime/eval</code> against the active Workspace VFS, capturing <code>:vfs/before-snapshot</code> / <code>:vfs/after-snapshot</code>.</li>
+<li><strong>Phase 3 — Transport Adapters &amp; Assistant Drawer UI:</strong></li>
+<li>Upgrade <code>views/gemma.cljs</code> to use the new <code>llm/loop</code> + fenced tool-call parser, and add an optional BYOK remote provider adapter in Settings.</li>
+<li>Add a collapsible <strong>Assistant Drawer</strong> accessible from any tool view (Workspaces, Datasets, Vega-Lite, Malli, HoneySQL, Code) showing tool-call cards, Approve/Reject buttons, VFS file diffs, and 1-click Undo.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

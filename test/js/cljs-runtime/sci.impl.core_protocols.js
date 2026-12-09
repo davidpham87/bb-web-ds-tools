@@ -1,262 +1,133 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./sci.impl.deftype.js";
+import "./sci.impl.copy_vars.js";
+import "./sci.impl.records.js";
+import "./sci.impl.types.js";
+import "./sci.impl.utils.js";
+import "./sci.lang.js";
 goog.provide('sci.impl.core_protocols');
-if((typeof sci !== 'undefined') && (typeof sci.impl !== 'undefined') && (typeof sci.impl.core_protocols !== 'undefined') && (typeof sci.impl.core_protocols._deref !== 'undefined')){
-} else {
-sci.impl.core_protocols._deref = (function (){var method_table__5622__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
-var prefer_table__5623__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
-var method_cache__5624__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
-var cached_hierarchy__5625__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
-var hierarchy__5626__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentArrayMap.EMPTY,new cljs.core.Keyword(null,"hierarchy","hierarchy",-1053470341),(function (){var fexpr__39219 = cljs.core.get_global_hierarchy;
-return (fexpr__39219.cljs$core$IFn$_invoke$arity$0 ? fexpr__39219.cljs$core$IFn$_invoke$arity$0() : fexpr__39219.call(null));
-})());
-return (new cljs.core.MultiFn(cljs.core.symbol.cljs$core$IFn$_invoke$arity$2("sci.impl.core-protocols","-deref"),sci.impl.types.type_impl,new cljs.core.Keyword(null,"default","default",-1987822328),hierarchy__5626__auto__,method_table__5622__auto__,prefer_table__5623__auto__,method_cache__5624__auto__,cached_hierarchy__5625__auto__));
-})();
-}
-sci.impl.core_protocols._deref.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Keyword("sci.impl.protocols","reified","sci.impl.protocols/reified",-2019939396),(function (ref){
-var methods$ = sci.impl.types.getMethods(ref);
-var fexpr__39221 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(methods$,new cljs.core.Symbol(null,"-deref","-deref",-283116853,null));
-return (fexpr__39221.cljs$core$IFn$_invoke$arity$1 ? fexpr__39221.cljs$core$IFn$_invoke$arity$1(ref) : fexpr__39221.call(null,ref));
-}));
-sci.impl.core_protocols.ideref_default = sci.impl.core_protocols._deref.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Keyword(null,"default","default",-1987822328),(function (ref){
-return cljs.core.deref(ref);
-}));
-sci.impl.core_protocols.deref_STAR_ = (function sci$impl$core_protocols$deref_STAR_(x){
-if((function (){var or__5025__auto__ = (x instanceof cljs.core.Atom);
-if(or__5025__auto__){
-return or__5025__auto__;
-} else {
-if((!((x == null)))){
-if((((x.cljs$lang$protocol_mask$partition0$ & (32768))) || ((cljs.core.PROTOCOL_SENTINEL === x.cljs$core$IDeref$)))){
-return true;
-} else {
-return false;
-}
-} else {
-return false;
-}
-}
-})()){
-return cljs.core.deref(x);
-} else {
-return sci.impl.core_protocols._deref.cljs$core$IFn$_invoke$arity$1(x);
-}
-});
 sci.impl.core_protocols.cljs_core_ns = sci.lang.__GT_Namespace(new cljs.core.Symbol(null,"cljs.core","cljs.core",770546058,null),null);
-sci.impl.core_protocols.deref_protocol = sci.impl.utils.new_var.cljs$core$IFn$_invoke$arity$3(new cljs.core.Symbol(null,"cljs.core.IDeref","cljs.core.IDeref",-783543206,null),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"protocol","protocol",652470118),cljs.core.IDeref,new cljs.core.Keyword(null,"methods","methods",453930866),cljs.core.PersistentHashSet.createAsIfByAssoc([sci.impl.core_protocols._deref]),new cljs.core.Keyword(null,"ns","ns",441598760),sci.impl.core_protocols.cljs_core_ns], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"ns","ns",441598760),sci.impl.core_protocols.cljs_core_ns], null));
-if((typeof sci !== 'undefined') && (typeof sci.impl !== 'undefined') && (typeof sci.impl.core_protocols !== 'undefined') && (typeof sci.impl.core_protocols._swap_BANG_ !== 'undefined')){
-} else {
-sci.impl.core_protocols._swap_BANG_ = (function (){var method_table__5622__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
-var prefer_table__5623__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
-var method_cache__5624__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
-var cached_hierarchy__5625__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
-var hierarchy__5626__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentArrayMap.EMPTY,new cljs.core.Keyword(null,"hierarchy","hierarchy",-1053470341),(function (){var fexpr__39228 = cljs.core.get_global_hierarchy;
-return (fexpr__39228.cljs$core$IFn$_invoke$arity$0 ? fexpr__39228.cljs$core$IFn$_invoke$arity$0() : fexpr__39228.call(null));
-})());
-return (new cljs.core.MultiFn(cljs.core.symbol.cljs$core$IFn$_invoke$arity$2("sci.impl.core-protocols","-swap!"),sci.impl.types.type_impl,new cljs.core.Keyword(null,"default","default",-1987822328),hierarchy__5626__auto__,method_table__5622__auto__,prefer_table__5623__auto__,method_cache__5624__auto__,cached_hierarchy__5625__auto__));
-})();
-}
-if((typeof sci !== 'undefined') && (typeof sci.impl !== 'undefined') && (typeof sci.impl.core_protocols !== 'undefined') && (typeof sci.impl.core_protocols._reset_BANG_ !== 'undefined')){
-} else {
-sci.impl.core_protocols._reset_BANG_ = (function (){var method_table__5622__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
-var prefer_table__5623__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
-var method_cache__5624__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
-var cached_hierarchy__5625__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
-var hierarchy__5626__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentArrayMap.EMPTY,new cljs.core.Keyword(null,"hierarchy","hierarchy",-1053470341),(function (){var fexpr__39232 = cljs.core.get_global_hierarchy;
-return (fexpr__39232.cljs$core$IFn$_invoke$arity$0 ? fexpr__39232.cljs$core$IFn$_invoke$arity$0() : fexpr__39232.call(null));
-})());
-return (new cljs.core.MultiFn(cljs.core.symbol.cljs$core$IFn$_invoke$arity$2("sci.impl.core-protocols","-reset!"),sci.impl.types.type_impl,new cljs.core.Keyword(null,"default","default",-1987822328),hierarchy__5626__auto__,method_table__5622__auto__,prefer_table__5623__auto__,method_cache__5624__auto__,cached_hierarchy__5625__auto__));
-})();
-}
-sci.impl.core_protocols._swap_BANG_.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Keyword("sci.impl.protocols","reified","sci.impl.protocols/reified",-2019939396),(function() {
-var G__39259 = null;
-var G__39259__2 = (function (ref,f){
-var methods$ = sci.impl.types.getMethods(ref);
-var fexpr__39234 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(methods$,new cljs.core.Symbol(null,"-swap!","-swap!",-535359318,null));
-return (fexpr__39234.cljs$core$IFn$_invoke$arity$2 ? fexpr__39234.cljs$core$IFn$_invoke$arity$2(ref,f) : fexpr__39234.call(null,ref,f));
-});
-var G__39259__3 = (function (ref,f,a1){
-var methods$ = sci.impl.types.getMethods(ref);
-var fexpr__39235 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(methods$,new cljs.core.Symbol(null,"-swap!","-swap!",-535359318,null));
-return (fexpr__39235.cljs$core$IFn$_invoke$arity$3 ? fexpr__39235.cljs$core$IFn$_invoke$arity$3(ref,f,a1) : fexpr__39235.call(null,ref,f,a1));
-});
-var G__39259__4 = (function (ref,f,a1,a2){
-var methods$ = sci.impl.types.getMethods(ref);
-var fexpr__39236 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(methods$,new cljs.core.Symbol(null,"-swap!","-swap!",-535359318,null));
-return (fexpr__39236.cljs$core$IFn$_invoke$arity$4 ? fexpr__39236.cljs$core$IFn$_invoke$arity$4(ref,f,a1,a2) : fexpr__39236.call(null,ref,f,a1,a2));
-});
-var G__39259__5 = (function() { 
-var G__39260__delegate = function (ref,f,a1,a2,args){
-var methods$ = sci.impl.types.getMethods(ref);
-return cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(cljs.core.get.cljs$core$IFn$_invoke$arity$2(methods$,new cljs.core.Symbol(null,"-swap!","-swap!",-535359318,null)),ref,f,a1,a2,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([args], 0));
-};
-var G__39260 = function (ref,f,a1,a2,var_args){
-var args = null;
-if (arguments.length > 4) {
-var G__39261__i = 0, G__39261__a = new Array(arguments.length -  4);
-while (G__39261__i < G__39261__a.length) {G__39261__a[G__39261__i] = arguments[G__39261__i + 4]; ++G__39261__i;}
-  args = new cljs.core.IndexedSeq(G__39261__a,0,null);
-} 
-return G__39260__delegate.call(this,ref,f,a1,a2,args);};
-G__39260.cljs$lang$maxFixedArity = 4;
-G__39260.cljs$lang$applyTo = (function (arglist__39262){
-var ref = cljs.core.first(arglist__39262);
-arglist__39262 = cljs.core.next(arglist__39262);
-var f = cljs.core.first(arglist__39262);
-arglist__39262 = cljs.core.next(arglist__39262);
-var a1 = cljs.core.first(arglist__39262);
-arglist__39262 = cljs.core.next(arglist__39262);
-var a2 = cljs.core.first(arglist__39262);
-var args = cljs.core.rest(arglist__39262);
-return G__39260__delegate(ref,f,a1,a2,args);
-});
-G__39260.cljs$core$IFn$_invoke$arity$variadic = G__39260__delegate;
-return G__39260;
-})()
-;
-G__39259 = function(ref,f,a1,a2,var_args){
-var args = var_args;
-switch(arguments.length){
-case 2:
-return G__39259__2.call(this,ref,f);
-case 3:
-return G__39259__3.call(this,ref,f,a1);
-case 4:
-return G__39259__4.call(this,ref,f,a1,a2);
-default:
-var G__39263 = null;
-if (arguments.length > 4) {
-var G__39264__i = 0, G__39264__a = new Array(arguments.length -  4);
-while (G__39264__i < G__39264__a.length) {G__39264__a[G__39264__i] = arguments[G__39264__i + 4]; ++G__39264__i;}
-G__39263 = new cljs.core.IndexedSeq(G__39264__a,0,null);
-}
-return G__39259__5.cljs$core$IFn$_invoke$arity$variadic(ref,f,a1,a2, G__39263);
-}
-throw(new Error('Invalid arity: ' + arguments.length));
-};
-G__39259.cljs$lang$maxFixedArity = 4;
-G__39259.cljs$lang$applyTo = G__39259__5.cljs$lang$applyTo;
-G__39259.cljs$core$IFn$_invoke$arity$2 = G__39259__2;
-G__39259.cljs$core$IFn$_invoke$arity$3 = G__39259__3;
-G__39259.cljs$core$IFn$_invoke$arity$4 = G__39259__4;
-G__39259.cljs$core$IFn$_invoke$arity$variadic = G__39259__5.cljs$core$IFn$_invoke$arity$variadic;
-return G__39259;
-})()
-);
-sci.impl.core_protocols._reset_BANG_.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Keyword("sci.impl.protocols","reified","sci.impl.protocols/reified",-2019939396),(function (ref,v){
-var methods$ = sci.impl.types.getMethods(ref);
-var fexpr__39241 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(methods$,new cljs.core.Symbol(null,"-reset!","-reset!",1965723739,null));
-return (fexpr__39241.cljs$core$IFn$_invoke$arity$2 ? fexpr__39241.cljs$core$IFn$_invoke$arity$2(ref,v) : fexpr__39241.call(null,ref,v));
-}));
-sci.impl.core_protocols.iatom_defaults = new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [sci.impl.core_protocols._swap_BANG_.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Keyword(null,"default","default",-1987822328),(function() { 
-var G__39273__delegate = function (ref,f,args){
-return cljs.core.apply.cljs$core$IFn$_invoke$arity$4(cljs.core.swap_BANG_,ref,f,args);
-};
-var G__39273 = function (ref,f,var_args){
-var args = null;
-if (arguments.length > 2) {
-var G__39274__i = 0, G__39274__a = new Array(arguments.length -  2);
-while (G__39274__i < G__39274__a.length) {G__39274__a[G__39274__i] = arguments[G__39274__i + 2]; ++G__39274__i;}
-  args = new cljs.core.IndexedSeq(G__39274__a,0,null);
-} 
-return G__39273__delegate.call(this,ref,f,args);};
-G__39273.cljs$lang$maxFixedArity = 2;
-G__39273.cljs$lang$applyTo = (function (arglist__39275){
-var ref = cljs.core.first(arglist__39275);
-arglist__39275 = cljs.core.next(arglist__39275);
-var f = cljs.core.first(arglist__39275);
-var args = cljs.core.rest(arglist__39275);
-return G__39273__delegate(ref,f,args);
-});
-G__39273.cljs$core$IFn$_invoke$arity$variadic = G__39273__delegate;
-return G__39273;
-})()
-),sci.impl.core_protocols._reset_BANG_.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Keyword(null,"default","default",-1987822328),(function (ref,v){
-return cljs.core.reset_BANG_(ref,v);
-}))], null);
-sci.impl.core_protocols.swap_BANG__STAR_ = (function sci$impl$core_protocols$swap_BANG__STAR_(var_args){
-var args__5755__auto__ = [];
-var len__5749__auto___39276 = arguments.length;
-var i__5750__auto___39277 = (0);
-while(true){
-if((i__5750__auto___39277 < len__5749__auto___39276)){
-args__5755__auto__.push((arguments[i__5750__auto___39277]));
+sci.impl.core_protocols.deref_protocol = sci.impl.utils.new_var.cljs$core$IFn$_invoke$arity$3(new cljs.core.Symbol(null,"cljs.core.IDeref","cljs.core.IDeref",-783543206,null),new cljs.core.PersistentArrayMap(null, 7, [new cljs.core.Keyword(null,"protocol","protocol",652470118),cljs.core.IDeref,new cljs.core.Keyword(null,"ns","ns",441598760),sci.impl.core_protocols.cljs_core_ns,new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Symbol("cljs.core","IDeref","cljs.core/IDeref",1331648568,null),new cljs.core.Keyword(null,"marker-setter","marker-setter",-2016550354),(function (o__34991__auto__){
+(o__34991__auto__.cljs$core$IDeref$ = cljs.core.PROTOCOL_SENTINEL);
 
-var G__39278 = (i__5750__auto___39277 + (1));
-i__5750__auto___39277 = G__39278;
-continue;
-} else {
-}
-break;
-}
+return null;
+}),new cljs.core.Keyword(null,"native-methods","native-methods",-280481425),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Symbol(null,"-deref","-deref",-283116853,null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"setters","setters",1079616252),new cljs.core.PersistentArrayMap(null, 1, [1,(function (o__34988__auto__,f__34989__auto__){
+(o__34988__auto__.cljs$core$IDeref$_deref$arity$1 = f__34989__auto__);
 
-var argseq__5756__auto__ = ((((2) < args__5755__auto__.length))?(new cljs.core.IndexedSeq(args__5755__auto__.slice((2)),(0),null)):null);
-return sci.impl.core_protocols.swap_BANG__STAR_.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),(arguments[(1)]),argseq__5756__auto__);
-});
-
-(sci.impl.core_protocols.swap_BANG__STAR_.cljs$core$IFn$_invoke$arity$variadic = (function (ref,f,args){
-if((function (){var or__5025__auto__ = (ref instanceof cljs.core.Atom);
-if(or__5025__auto__){
-return or__5025__auto__;
-} else {
-if((!((ref == null)))){
-if((((ref.cljs$lang$protocol_mask$partition1$ & (65536))) || ((cljs.core.PROTOCOL_SENTINEL === ref.cljs$core$ISwap$)))){
+return null;
+})], null)], null)], null),new cljs.core.Keyword(null,"methods","methods",453930866),cljs.core.PersistentHashSet.EMPTY,new cljs.core.Keyword(null,"satisfies-fn","satisfies-fn",-1398658946),(function (x__34990__auto__){
+if((!((x__34990__auto__ == null)))){
+if((((x__34990__auto__.cljs$lang$protocol_mask$partition0$ & (32768))) || ((cljs.core.PROTOCOL_SENTINEL === x__34990__auto__.cljs$core$IDeref$)))){
 return true;
 } else {
-return false;
-}
+if((!x__34990__auto__.cljs$lang$protocol_mask$partition0$)){
+return cljs.core.native_satisfies_QMARK_(cljs.core.IDeref,x__34990__auto__);
 } else {
 return false;
 }
 }
-})()){
-if(cljs.core.truth_(args)){
-return cljs.core.apply.cljs$core$IFn$_invoke$arity$4(cljs.core.swap_BANG_,ref,f,args);
 } else {
-return cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$2(ref,f);
+return cljs.core.native_satisfies_QMARK_(cljs.core.IDeref,x__34990__auto__);
 }
-} else {
-if(cljs.core.truth_(args)){
-return cljs.core.apply.cljs$core$IFn$_invoke$arity$4(sci.impl.core_protocols._swap_BANG_,ref,f,args);
-} else {
-return sci.impl.core_protocols._swap_BANG_.cljs$core$IFn$_invoke$arity$2(ref,f);
-}
-}
-}));
+})], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"ns","ns",441598760),sci.impl.core_protocols.cljs_core_ns], null));
+sci.impl.core_protocols.swap_protocol = sci.impl.utils.new_var.cljs$core$IFn$_invoke$arity$3(new cljs.core.Symbol(null,"cljs.core.ISwap","cljs.core.ISwap",2045511362,null),new cljs.core.PersistentArrayMap(null, 7, [new cljs.core.Keyword(null,"protocol","protocol",652470118),cljs.core.ISwap,new cljs.core.Keyword(null,"ns","ns",441598760),sci.impl.core_protocols.cljs_core_ns,new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Symbol("cljs.core","ISwap","cljs.core/ISwap",-190928468,null),new cljs.core.Keyword(null,"marker-setter","marker-setter",-2016550354),(function (o__34991__auto__){
+(o__34991__auto__.cljs$core$ISwap$ = cljs.core.PROTOCOL_SENTINEL);
 
-(sci.impl.core_protocols.swap_BANG__STAR_.cljs$lang$maxFixedArity = (2));
+return null;
+}),new cljs.core.Keyword(null,"native-methods","native-methods",-280481425),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Symbol(null,"-swap!","-swap!",-535359318,null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"setters","setters",1079616252),new cljs.core.PersistentArrayMap(null, 4, [2,(function (o__34988__auto__,f__34989__auto__){
+(o__34988__auto__.cljs$core$ISwap$_swap_BANG_$arity$2 = f__34989__auto__);
 
-/** @this {Function} */
-(sci.impl.core_protocols.swap_BANG__STAR_.cljs$lang$applyTo = (function (seq39242){
-var G__39243 = cljs.core.first(seq39242);
-var seq39242__$1 = cljs.core.next(seq39242);
-var G__39244 = cljs.core.first(seq39242__$1);
-var seq39242__$2 = cljs.core.next(seq39242__$1);
-var self__5734__auto__ = this;
-return self__5734__auto__.cljs$core$IFn$_invoke$arity$variadic(G__39243,G__39244,seq39242__$2);
-}));
+return null;
+}),3,(function (o__34988__auto__,f__34989__auto__){
+(o__34988__auto__.cljs$core$ISwap$_swap_BANG_$arity$3 = f__34989__auto__);
 
-sci.impl.core_protocols.reset_BANG__STAR_ = (function sci$impl$core_protocols$reset_BANG__STAR_(ref,v){
-if((function (){var or__5025__auto__ = (ref instanceof cljs.core.Atom);
-if(or__5025__auto__){
-return or__5025__auto__;
-} else {
-if((!((ref == null)))){
-if((((ref.cljs$lang$protocol_mask$partition1$ & (32768))) || ((cljs.core.PROTOCOL_SENTINEL === ref.cljs$core$IReset$)))){
+return null;
+}),4,(function (o__34988__auto__,f__34989__auto__){
+(o__34988__auto__.cljs$core$ISwap$_swap_BANG_$arity$4 = f__34989__auto__);
+
+return null;
+}),5,(function (o__34988__auto__,f__34989__auto__){
+(o__34988__auto__.cljs$core$ISwap$_swap_BANG_$arity$5 = f__34989__auto__);
+
+return null;
+})], null)], null)], null),new cljs.core.Keyword(null,"methods","methods",453930866),cljs.core.PersistentHashSet.EMPTY,new cljs.core.Keyword(null,"satisfies-fn","satisfies-fn",-1398658946),(function (x__34990__auto__){
+if((!((x__34990__auto__ == null)))){
+if((((x__34990__auto__.cljs$lang$protocol_mask$partition1$ & (65536))) || ((cljs.core.PROTOCOL_SENTINEL === x__34990__auto__.cljs$core$ISwap$)))){
 return true;
 } else {
-return false;
-}
+if((!x__34990__auto__.cljs$lang$protocol_mask$partition1$)){
+return cljs.core.native_satisfies_QMARK_(cljs.core.ISwap,x__34990__auto__);
 } else {
 return false;
 }
 }
-})()){
-return cljs.core.reset_BANG_(ref,v);
 } else {
-return sci.impl.core_protocols._reset_BANG_.cljs$core$IFn$_invoke$arity$2(ref,v);
+return cljs.core.native_satisfies_QMARK_(cljs.core.ISwap,x__34990__auto__);
+}
+})], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"ns","ns",441598760),sci.impl.core_protocols.cljs_core_ns], null));
+sci.impl.core_protocols.reset_protocol = sci.impl.utils.new_var.cljs$core$IFn$_invoke$arity$3(new cljs.core.Symbol(null,"cljs.core.IReset","cljs.core.IReset",348905844,null),new cljs.core.PersistentArrayMap(null, 7, [new cljs.core.Keyword(null,"protocol","protocol",652470118),cljs.core.IReset,new cljs.core.Keyword(null,"ns","ns",441598760),sci.impl.core_protocols.cljs_core_ns,new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Symbol("cljs.core","IReset","cljs.core/IReset",-1478584309,null),new cljs.core.Keyword(null,"marker-setter","marker-setter",-2016550354),(function (o__34991__auto__){
+(o__34991__auto__.cljs$core$IReset$ = cljs.core.PROTOCOL_SENTINEL);
+
+return null;
+}),new cljs.core.Keyword(null,"native-methods","native-methods",-280481425),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Symbol(null,"-reset!","-reset!",1965723739,null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"setters","setters",1079616252),new cljs.core.PersistentArrayMap(null, 1, [2,(function (o__34988__auto__,f__34989__auto__){
+(o__34988__auto__.cljs$core$IReset$_reset_BANG_$arity$2 = f__34989__auto__);
+
+return null;
+})], null)], null)], null),new cljs.core.Keyword(null,"methods","methods",453930866),cljs.core.PersistentHashSet.EMPTY,new cljs.core.Keyword(null,"satisfies-fn","satisfies-fn",-1398658946),(function (x__34990__auto__){
+if((!((x__34990__auto__ == null)))){
+if((((x__34990__auto__.cljs$lang$protocol_mask$partition1$ & (32768))) || ((cljs.core.PROTOCOL_SENTINEL === x__34990__auto__.cljs$core$IReset$)))){
+return true;
+} else {
+if((!x__34990__auto__.cljs$lang$protocol_mask$partition1$)){
+return cljs.core.native_satisfies_QMARK_(cljs.core.IReset,x__34990__auto__);
+} else {
+return false;
+}
+}
+} else {
+return cljs.core.native_satisfies_QMARK_(cljs.core.IReset,x__34990__auto__);
+}
+})], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"ns","ns",441598760),sci.impl.core_protocols.cljs_core_ns], null));
+sci.impl.core_protocols.print_writer_protocol = sci.impl.utils.new_var.cljs$core$IFn$_invoke$arity$3(new cljs.core.Symbol(null,"cljs.core.IPrintWithWriter","cljs.core.IPrintWithWriter",-757712002,null),new cljs.core.PersistentArrayMap(null, 7, [new cljs.core.Keyword(null,"protocol","protocol",652470118),cljs.core.IPrintWithWriter,new cljs.core.Keyword(null,"ns","ns",441598760),sci.impl.core_protocols.cljs_core_ns,new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Symbol("cljs.core","IPrintWithWriter","cljs.core/IPrintWithWriter",1349251417,null),new cljs.core.Keyword(null,"marker-setter","marker-setter",-2016550354),(function (o__34991__auto__){
+(o__34991__auto__.cljs$core$IPrintWithWriter$ = cljs.core.PROTOCOL_SENTINEL);
+
+return null;
+}),new cljs.core.Keyword(null,"native-methods","native-methods",-280481425),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Symbol(null,"-pr-writer","-pr-writer",-445354136,null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"setters","setters",1079616252),new cljs.core.PersistentArrayMap(null, 1, [3,(function (o__34988__auto__,f__34989__auto__){
+(o__34988__auto__.cljs$core$IPrintWithWriter$_pr_writer$arity$3 = f__34989__auto__);
+
+return null;
+})], null)], null)], null),new cljs.core.Keyword(null,"methods","methods",453930866),cljs.core.PersistentHashSet.EMPTY,new cljs.core.Keyword(null,"satisfies-fn","satisfies-fn",-1398658946),(function (x__34990__auto__){
+if((!((x__34990__auto__ == null)))){
+if((((x__34990__auto__.cljs$lang$protocol_mask$partition0$ & (2147483648))) || ((cljs.core.PROTOCOL_SENTINEL === x__34990__auto__.cljs$core$IPrintWithWriter$)))){
+return true;
+} else {
+if((!x__34990__auto__.cljs$lang$protocol_mask$partition0$)){
+return cljs.core.native_satisfies_QMARK_(cljs.core.IPrintWithWriter,x__34990__auto__);
+} else {
+return false;
+}
+}
+} else {
+return cljs.core.native_satisfies_QMARK_(cljs.core.IPrintWithWriter,x__34990__auto__);
+}
+})], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"ns","ns",441598760),sci.impl.core_protocols.cljs_core_ns], null));
+sci.impl.core_protocols.ifn_protocol = sci.impl.utils.new_var.cljs$core$IFn$_invoke$arity$3(new cljs.core.Symbol(null,"cljs.core.IFn","cljs.core.IFn",2039673258,null),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"protocol","protocol",652470118),cljs.core.IFn,new cljs.core.Keyword(null,"methods","methods",453930866),cljs.core.PersistentHashSet.createAsIfByAssoc([sci.impl.types.sci_invoke]),new cljs.core.Keyword(null,"ns","ns",441598760),sci.impl.core_protocols.cljs_core_ns], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"ns","ns",441598760),sci.impl.core_protocols.cljs_core_ns], null));
+sci.impl.core_protocols.sci_ifn_QMARK_ = (function sci$impl$core_protocols$sci_ifn_QMARK_(x){
+if(cljs.core.fn_QMARK_(x)){
+return true;
+} else {
+if((((!((x == null))))?((((false) || ((cljs.core.PROTOCOL_SENTINEL === x.sci$impl$types$SciTypeInstance$))))?true:false):false)){
+return cljs.core.boolean$(cljs.core.get_method(sci.impl.types.sci_invoke,sci.impl.types.type_impl(x)));
+} else {
+if((x instanceof sci.impl.types.Reified)){
+return cljs.core.boolean$(cljs.core.get.cljs$core$IFn$_invoke$arity$2(x.sci$impl$types$ICustomType$getMethods$arity$1(null),new cljs.core.Symbol(null,"-invoke","-invoke",1821963807,null)));
+} else {
+return cljs.core.ifn_QMARK_(x);
+
+}
+}
 }
 });
-sci.impl.core_protocols.swap_protocol = sci.impl.utils.new_var.cljs$core$IFn$_invoke$arity$3(new cljs.core.Symbol(null,"cljs.core.ISwap","cljs.core.ISwap",2045511362,null),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"protocol","protocol",652470118),cljs.core.ISwap,new cljs.core.Keyword(null,"methods","methods",453930866),cljs.core.PersistentHashSet.createAsIfByAssoc([sci.impl.core_protocols._swap_BANG_]),new cljs.core.Keyword(null,"ns","ns",441598760),sci.impl.core_protocols.cljs_core_ns], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"ns","ns",441598760),sci.impl.core_protocols.cljs_core_ns], null));
-sci.impl.core_protocols.reset_protocol = sci.impl.utils.new_var.cljs$core$IFn$_invoke$arity$3(new cljs.core.Symbol(null,"cljs.core.IReset","cljs.core.IReset",348905844,null),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"protocol","protocol",652470118),cljs.core.IReset,new cljs.core.Keyword(null,"methods","methods",453930866),cljs.core.PersistentHashSet.createAsIfByAssoc([sci.impl.core_protocols._reset_BANG_]),new cljs.core.Keyword(null,"ns","ns",441598760),sci.impl.core_protocols.cljs_core_ns], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"ns","ns",441598760),sci.impl.core_protocols.cljs_core_ns], null));
-sci.impl.core_protocols.defaults = cljs.core.set(cljs.core.conj.cljs$core$IFn$_invoke$arity$2(sci.impl.core_protocols.iatom_defaults,sci.impl.core_protocols.ideref_default));
 
 //# sourceMappingURL=sci.impl.core_protocols.js.map

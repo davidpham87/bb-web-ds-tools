@@ -1,3 +1,9 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./re_frame.db.js";
+import "./re_frame.interceptor.js";
+import "./re_frame.registrar.js";
+import "./re_frame.loggers.js";
 goog.provide('re_frame.cofx');
 re_frame.cofx.kind = new cljs.core.Keyword(null,"cofx","cofx",2013202907);
 if(cljs.core.truth_((re_frame.registrar.kinds.cljs$core$IFn$_invoke$arity$1 ? re_frame.registrar.kinds.cljs$core$IFn$_invoke$arity$1(re_frame.cofx.kind) : re_frame.registrar.kinds.call(null,re_frame.cofx.kind)))){
@@ -8,8 +14,8 @@ re_frame.cofx.reg_cofx = (function re_frame$cofx$reg_cofx(id,handler){
 return re_frame.registrar.register_handler(re_frame.cofx.kind,id,handler);
 });
 re_frame.cofx.inject_cofx = (function re_frame$cofx$inject_cofx(var_args){
-var G__26457 = arguments.length;
-switch (G__26457) {
+var G__27453 = arguments.length;
+switch (G__27453) {
 case 1:
 return re_frame.cofx.inject_cofx.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -19,7 +25,7 @@ return re_frame.cofx.inject_cofx.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });

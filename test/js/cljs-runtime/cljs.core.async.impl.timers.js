@@ -1,9 +1,14 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./cljs.core.async.impl.protocols.js";
+import "./cljs.core.async.impl.channels.js";
+import "./cljs.core.async.impl.dispatch.js";
 goog.provide('cljs.core.async.impl.timers');
 cljs.core.async.impl.timers.MAX_LEVEL = (15);
 cljs.core.async.impl.timers.P = ((1) / (2));
 cljs.core.async.impl.timers.random_level = (function cljs$core$async$impl$timers$random_level(var_args){
-var G__32553 = arguments.length;
-switch (G__32553) {
+var G__49758 = arguments.length;
+switch (G__49758) {
 case 0:
 return cljs.core.async.impl.timers.random_level.cljs$core$IFn$_invoke$arity$0();
 
@@ -13,7 +18,7 @@ return cljs.core.async.impl.timers.random_level.cljs$core$IFn$_invoke$arity$1((a
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -25,8 +30,8 @@ return cljs.core.async.impl.timers.random_level.cljs$core$IFn$_invoke$arity$1((0
 (cljs.core.async.impl.timers.random_level.cljs$core$IFn$_invoke$arity$1 = (function (level){
 while(true){
 if((((Math.random() < cljs.core.async.impl.timers.P)) && ((level < cljs.core.async.impl.timers.MAX_LEVEL)))){
-var G__32572 = (level + (1));
-level = G__32572;
+var G__49809 = (level + (1));
+level = G__49809;
 continue;
 } else {
 return level;
@@ -70,8 +75,8 @@ return new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMP
 
 (cljs.core.async.impl.timers.SkipListNode.cljs$lang$ctorStr = "cljs.core.async.impl.timers/SkipListNode");
 
-(cljs.core.async.impl.timers.SkipListNode.cljs$lang$ctorPrWriter = (function (this__5310__auto__,writer__5311__auto__,opt__5312__auto__){
-return cljs.core._write(writer__5311__auto__,"cljs.core.async.impl.timers/SkipListNode");
+(cljs.core.async.impl.timers.SkipListNode.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
+return cljs.core._write(writer__5456__auto__,"cljs.core.async.impl.timers/SkipListNode");
 }));
 
 /**
@@ -82,8 +87,8 @@ return (new cljs.core.async.impl.timers.SkipListNode(key,val,forward));
 });
 
 cljs.core.async.impl.timers.skip_list_node = (function cljs$core$async$impl$timers$skip_list_node(var_args){
-var G__32558 = arguments.length;
-switch (G__32558) {
+var G__49760 = arguments.length;
+switch (G__49760) {
 case 1:
 return cljs.core.async.impl.timers.skip_list_node.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -93,7 +98,7 @@ return cljs.core.async.impl.timers.skip_list_node.cljs$core$IFn$_invoke$arity$3(
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -104,13 +109,13 @@ return cljs.core.async.impl.timers.skip_list_node.cljs$core$IFn$_invoke$arity$3(
 
 (cljs.core.async.impl.timers.skip_list_node.cljs$core$IFn$_invoke$arity$3 = (function (k,v,level){
 var arr = (new Array((level + (1))));
-var i_32574 = (0);
+var i_49840 = (0);
 while(true){
-if((i_32574 < arr.length)){
-(arr[i_32574] = null);
+if((i_49840 < arr.length)){
+(arr[i_49840] = null);
 
-var G__32575 = (i_32574 + (1));
-i_32574 = G__32575;
+var G__49843 = (i_49840 + (1));
+i_49840 = G__49843;
 continue;
 } else {
 }
@@ -123,8 +128,8 @@ return (new cljs.core.async.impl.timers.SkipListNode(k,v,arr));
 (cljs.core.async.impl.timers.skip_list_node.cljs$lang$maxFixedArity = 3);
 
 cljs.core.async.impl.timers.least_greater_node = (function cljs$core$async$impl$timers$least_greater_node(var_args){
-var G__32561 = arguments.length;
-switch (G__32561) {
+var G__49762 = arguments.length;
+switch (G__49762) {
 case 3:
 return cljs.core.async.impl.timers.least_greater_node.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(arguments[(1)]),(arguments[(2)]));
 
@@ -134,7 +139,7 @@ return cljs.core.async.impl.timers.least_greater_node.cljs$core$IFn$_invoke$arit
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -152,8 +157,8 @@ var temp__5823__auto__ = (((level < x__$1.forward.length))?(x__$1.forward[level]
 if(cljs.core.truth_(temp__5823__auto__)){
 var x_SINGLEQUOTE_ = temp__5823__auto__;
 if((x_SINGLEQUOTE_.key < k)){
-var G__32577 = x_SINGLEQUOTE_;
-x__$1 = G__32577;
+var G__49848 = x_SINGLEQUOTE_;
+x__$1 = G__49848;
 continue;
 } else {
 return x__$1;
@@ -169,14 +174,14 @@ if((update == null)){
 (update[level] = x__$1);
 }
 
-var G__32578 = x__$1;
-var G__32579 = k;
-var G__32580 = (level - (1));
-var G__32581 = update;
-x = G__32578;
-k = G__32579;
-level = G__32580;
-update = G__32581;
+var G__49850 = x__$1;
+var G__49851 = k;
+var G__49852 = (level - (1));
+var G__49853 = update;
+x = G__49850;
+k = G__49851;
+level = G__49852;
+update = G__49853;
 continue;
 } else {
 return x;
@@ -210,13 +215,13 @@ return (x__$1.val = v);
 } else {
 var new_level = cljs.core.async.impl.timers.random_level.cljs$core$IFn$_invoke$arity$0();
 if((new_level > self__.level)){
-var i_32582 = (self__.level + (1));
+var i_49856 = (self__.level + (1));
 while(true){
-if((i_32582 <= (new_level + (1)))){
-(update[i_32582] = self__.header);
+if((i_49856 <= (new_level + (1)))){
+(update[i_49856] = self__.header);
 
-var G__32583 = (i_32582 + (1));
-i_32582 = G__32583;
+var G__49858 = (i_49856 + (1));
+i_49856 = G__49858;
 continue;
 } else {
 }
@@ -231,21 +236,21 @@ var x__$2 = cljs.core.async.impl.timers.skip_list_node.cljs$core$IFn$_invoke$ari
 var i = (0);
 while(true){
 if((i <= self__.level)){
-var links_32584 = (update[i]).forward;
+var links_49859 = (update[i]).forward;
 if((i < x__$2.forward.length)){
-(x__$2.forward[i] = (links_32584[i]));
+(x__$2.forward[i] = (links_49859[i]));
 } else {
-x__$2.forward.push((((i < links_32584.length))?(links_32584[i]):null));
+x__$2.forward.push((((i < links_49859.length))?(links_49859[i]):null));
 }
 
-if((i < links_32584.length)){
-(links_32584[i] = x__$2);
+if((i < links_49859.length)){
+(links_49859[i] = x__$2);
 } else {
-links_32584.push(x__$2);
+links_49859.push(x__$2);
 }
 
-var G__32585 = (i + (1));
-i = G__32585;
+var G__49862 = (i + (1));
+i = G__49862;
 continue;
 } else {
 return null;
@@ -262,19 +267,19 @@ var update = (new Array(cljs.core.async.impl.timers.MAX_LEVEL));
 var x = cljs.core.async.impl.timers.least_greater_node.cljs$core$IFn$_invoke$arity$4(self__.header,k,self__.level,update);
 var x__$1 = (((x.forward.length === (0)))?null:(x.forward[(0)]));
 if((((!((x__$1 == null)))) && ((x__$1.key === k)))){
-var i_32586 = (0);
+var i_49864 = (0);
 while(true){
-if((i_32586 <= self__.level)){
-var links_32587 = (update[i_32586]).forward;
-if((x__$1 === (((i_32586 < links_32587.length))?(links_32587[i_32586]):null))){
-(links_32587[i_32586] = (x__$1.forward[i_32586]));
+if((i_49864 <= self__.level)){
+var links_49865 = (update[i_49864]).forward;
+if((x__$1 === (((i_49864 < links_49865.length))?(links_49865[i_49864]):null))){
+(links_49865[i_49864] = (x__$1.forward[i_49864]));
 
-var G__32588 = (i_32586 + (1));
-i_32586 = G__32588;
+var G__49866 = (i_49864 + (1));
+i_49864 = G__49866;
 continue;
 } else {
-var G__32589 = (i_32586 + (1));
-i_32586 = G__32589;
+var G__49867 = (i_49864 + (1));
+i_49864 = G__49867;
 continue;
 }
 } else {
@@ -311,8 +316,8 @@ if((!((x_SINGLEQUOTE_ == null)))){
 if((x_SINGLEQUOTE_.key > k)){
 return x__$1;
 } else {
-var G__32590 = x_SINGLEQUOTE_;
-x__$1 = G__32590;
+var G__49871 = x_SINGLEQUOTE_;
+x__$1 = G__49871;
 continue;
 }
 } else {
@@ -326,16 +331,16 @@ break;
 }
 })();
 if(cljs.core.truth_(nx)){
-var G__32591 = nx;
-var G__32592 = (level__$1 - (1));
-x = G__32591;
-level__$1 = G__32592;
+var G__49872 = nx;
+var G__49873 = (level__$1 - (1));
+x = G__49872;
+level__$1 = G__49873;
 continue;
 } else {
-var G__32593 = x;
-var G__32594 = (level__$1 - (1));
-x = G__32593;
-level__$1 = G__32594;
+var G__49874 = x;
+var G__49875 = (level__$1 - (1));
+x = G__49874;
+level__$1 = G__49875;
 continue;
 }
 } else {
@@ -363,8 +368,8 @@ if((!((x_SINGLEQUOTE_ == null)))){
 if((x_SINGLEQUOTE_.key > k)){
 return x__$1;
 } else {
-var G__32595 = x_SINGLEQUOTE_;
-x__$1 = G__32595;
+var G__49878 = x_SINGLEQUOTE_;
+x__$1 = G__49878;
 continue;
 }
 } else {
@@ -378,16 +383,16 @@ break;
 }
 })();
 if(cljs.core.truth_(nx)){
-var G__32596 = nx;
-var G__32597 = (level__$1 - (1));
-x = G__32596;
-level__$1 = G__32597;
+var G__49921 = nx;
+var G__49922 = (level__$1 - (1));
+x = G__49921;
+level__$1 = G__49922;
 continue;
 } else {
-var G__32598 = x;
-var G__32599 = (level__$1 - (1));
-x = G__32598;
-level__$1 = G__32599;
+var G__49924 = x;
+var G__49925 = (level__$1 - (1));
+x = G__49924;
+level__$1 = G__49925;
 continue;
 }
 } else {
@@ -433,8 +438,8 @@ return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMP
 
 (cljs.core.async.impl.timers.SkipList.cljs$lang$ctorStr = "cljs.core.async.impl.timers/SkipList");
 
-(cljs.core.async.impl.timers.SkipList.cljs$lang$ctorPrWriter = (function (this__5310__auto__,writer__5311__auto__,opt__5312__auto__){
-return cljs.core._write(writer__5311__auto__,"cljs.core.async.impl.timers/SkipList");
+(cljs.core.async.impl.timers.SkipList.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
+return cljs.core._write(writer__5456__auto__,"cljs.core.async.impl.timers/SkipList");
 }));
 
 /**
@@ -455,15 +460,15 @@ cljs.core.async.impl.timers.TIMEOUT_RESOLUTION_MS = (10);
 cljs.core.async.impl.timers.timeout = (function cljs$core$async$impl$timers$timeout(msecs){
 var timeout = ((new Date()).valueOf() + msecs);
 var me__$1 = cljs.core.async.impl.timers.timeouts_map.ceilingEntry(timeout);
-var or__5025__auto__ = (cljs.core.truth_((function (){var and__5023__auto__ = me__$1;
-if(cljs.core.truth_(and__5023__auto__)){
+var or__5162__auto__ = (cljs.core.truth_((function (){var and__5160__auto__ = me__$1;
+if(cljs.core.truth_(and__5160__auto__)){
 return (me__$1.key < (timeout + cljs.core.async.impl.timers.TIMEOUT_RESOLUTION_MS));
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 })())?me__$1.val:null);
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 var timeout_channel = cljs.core.async.impl.channels.chan.cljs$core$IFn$_invoke$arity$1(null);
 cljs.core.async.impl.timers.timeouts_map.put(timeout,timeout_channel);

@@ -1,7 +1,13 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./goog.async.nexttick.js";
+import "./goog.events.events.js";
+import "./reagent.core.js";
+import "./reagent.ratom.js";
 goog.provide('re_frame.interop');
 re_frame.interop.on_load = (function re_frame$interop$on_load(listener){
 try{return goog.events.listen(self,"load",listener);
-}catch (e25575){var _ = e25575;
+}catch (e26444){var _ = e26444;
 return null;
 }});
 re_frame.interop.next_tick = goog.async.nextTick;
@@ -11,6 +17,9 @@ re_frame.interop.after_render = reagent.core.after_render;
  * @define {boolean}
  */
 re_frame.interop.debug_enabled_QMARK_ = goog.DEBUG;
+re_frame.interop.new_uuid = (function re_frame$interop$new_uuid(){
+return cljs.core.random_uuid();
+});
 re_frame.interop.ratom = (function re_frame$interop$ratom(x){
 return reagent.core.atom.cljs$core$IFn$_invoke$arity$1(x);
 });
@@ -53,8 +62,24 @@ return reagent.ratom.add_on_dispose_BANG_(a_ratom,f);
 re_frame.interop.dispose_BANG_ = (function re_frame$interop$dispose_BANG_(a_ratom){
 return reagent.ratom.dispose_BANG_(a_ratom);
 });
+/**
+ * Schedule `f` to run after `ms` milliseconds. Returns a handle that
+ *   can be passed to `clear-timeout!` to cancel before it fires.
+ */
 re_frame.interop.set_timeout_BANG_ = (function re_frame$interop$set_timeout_BANG_(f,ms){
 return setTimeout(f,ms);
+});
+/**
+ * Cancel a pending timeout previously scheduled with `set-timeout!`.
+ *   No-op if `handle` is nil or the timeout has already fired.
+ */
+re_frame.interop.clear_timeout_BANG_ = (function re_frame$interop$clear_timeout_BANG_(handle){
+if((!((handle == null)))){
+clearTimeout(handle);
+} else {
+}
+
+return null;
 });
 re_frame.interop.now = (function re_frame$interop$now(){
 if((((typeof performance !== 'undefined')) && ((typeof performance !== 'undefined') && (typeof performance.now !== 'undefined')))){
@@ -69,18 +94,18 @@ return Date.now();
  */
 re_frame.interop.reagent_id = (function re_frame$interop$reagent_id(reactive_val){
 if((((!((reactive_val == null))))?((((false) || ((cljs.core.PROTOCOL_SENTINEL === reactive_val.reagent$ratom$IReactiveAtom$))))?true:false):false)){
-return [(function (){var pred__25636 = cljs.core.instance_QMARK_;
-var expr__25637 = reactive_val;
-if(cljs.core.truth_((pred__25636.cljs$core$IFn$_invoke$arity$2 ? pred__25636.cljs$core$IFn$_invoke$arity$2(reagent.ratom.RAtom,expr__25637) : pred__25636.call(null,reagent.ratom.RAtom,expr__25637)))){
+return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1((function (){var pred__26455 = cljs.core.instance_QMARK_;
+var expr__26456 = reactive_val;
+if(cljs.core.truth_((pred__26455.cljs$core$IFn$_invoke$arity$2 ? pred__26455.cljs$core$IFn$_invoke$arity$2(reagent.ratom.RAtom,expr__26456) : pred__26455.call(null,reagent.ratom.RAtom,expr__26456)))){
 return "ra";
 } else {
-if(cljs.core.truth_((pred__25636.cljs$core$IFn$_invoke$arity$2 ? pred__25636.cljs$core$IFn$_invoke$arity$2(reagent.ratom.RCursor,expr__25637) : pred__25636.call(null,reagent.ratom.RCursor,expr__25637)))){
+if(cljs.core.truth_((pred__26455.cljs$core$IFn$_invoke$arity$2 ? pred__26455.cljs$core$IFn$_invoke$arity$2(reagent.ratom.RCursor,expr__26456) : pred__26455.call(null,reagent.ratom.RCursor,expr__26456)))){
 return "rc";
 } else {
-if(cljs.core.truth_((pred__25636.cljs$core$IFn$_invoke$arity$2 ? pred__25636.cljs$core$IFn$_invoke$arity$2(reagent.ratom.Reaction,expr__25637) : pred__25636.call(null,reagent.ratom.Reaction,expr__25637)))){
+if(cljs.core.truth_((pred__26455.cljs$core$IFn$_invoke$arity$2 ? pred__26455.cljs$core$IFn$_invoke$arity$2(reagent.ratom.Reaction,expr__26456) : pred__26455.call(null,reagent.ratom.Reaction,expr__26456)))){
 return "rx";
 } else {
-if(cljs.core.truth_((pred__25636.cljs$core$IFn$_invoke$arity$2 ? pred__25636.cljs$core$IFn$_invoke$arity$2(reagent.ratom.Track,expr__25637) : pred__25636.call(null,reagent.ratom.Track,expr__25637)))){
+if(cljs.core.truth_((pred__26455.cljs$core$IFn$_invoke$arity$2 ? pred__26455.cljs$core$IFn$_invoke$arity$2(reagent.ratom.Track,expr__26456) : pred__26455.call(null,reagent.ratom.Track,expr__26456)))){
 return "tr";
 } else {
 return "other";
@@ -88,7 +113,7 @@ return "other";
 }
 }
 }
-})(),cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.hash(reactive_val))].join('');
+})())+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.hash(reactive_val)));
 } else {
 return null;
 }

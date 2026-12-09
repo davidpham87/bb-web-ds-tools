@@ -1,3 +1,9 @@
+import "./cljs_env.js";
+import "./goog.string.const.js";
+import "./goog.html.safeurl.js";
+import "./goog.string.typedstring.js";
+import "./goog.asserts.asserts.js";
+import "./goog.string.internal.js";
 goog.loadModule(function(exports) {
   "use strict";
   goog.module("goog.html.SafeStyle");

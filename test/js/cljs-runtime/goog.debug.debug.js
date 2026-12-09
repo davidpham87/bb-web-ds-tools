@@ -1,3 +1,6 @@
+import "./cljs_env.js";
+import "./goog.array.array.js";
+import "./goog.debug.errorcontext.js";
 goog.provide("goog.debug");
 goog.require("goog.array");
 goog.require("goog.debug.errorcontext");

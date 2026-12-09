@@ -1,40 +1,60 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./bb_web_ds_tools.utils.worker.js";
+import "./bb_web_ds_tools.views.datasets.js";
+import "./portal.web.js";
+import "./sci.core.js";
+import "./cljs.tools.reader.js";
+import "./cljs.tools.reader.reader_types.js";
+import "./re_frame.core.js";
 goog.provide('bb_web_ds_tools.runtime.sci');
 if((typeof bb_web_ds_tools !== 'undefined') && (typeof bb_web_ds_tools.runtime !== 'undefined') && (typeof bb_web_ds_tools.runtime.sci !== 'undefined') && (typeof bb_web_ds_tools.runtime.sci.sci_worker !== 'undefined')){
 } else {
 bb_web_ds_tools.runtime.sci.sci_worker = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null);
 }
 /**
- * Default handler for messages from the SCI worker.
- * 
- *   Args:
- *  msg (map): The message map containing :type, :event, :value, or :text.
- * 
- *   Returns:
- *  nil: Performs side-effects (dispatch or console log).
+ * Handles system-level SCI worker messages (:dispatch, :patch-datasets).
+ * Returns true if handled.
  */
-bb_web_ds_tools.runtime.sci.default_on_message = (function bb_web_ds_tools$runtime$sci$default_on_message(msg){
-var map__32542 = msg;
-var map__32542__$1 = cljs.core.__destructure_map(map__32542);
-var type = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__32542__$1,new cljs.core.Keyword(null,"type","type",1174270348));
-var event = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__32542__$1,new cljs.core.Keyword(null,"event","event",301435442));
-var value = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__32542__$1,new cljs.core.Keyword(null,"value","value",305978217));
-var text = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__32542__$1,new cljs.core.Keyword(null,"text","text",-1790561697));
-var patch = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__32542__$1,new cljs.core.Keyword(null,"patch","patch",380775109));
-var G__32543 = cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(type);
-var G__32543__$1 = (((G__32543 instanceof cljs.core.Keyword))?G__32543.fqn:null);
-switch (G__32543__$1) {
+bb_web_ds_tools.runtime.sci.handle_system_message = (function bb_web_ds_tools$runtime$sci$handle_system_message(p__59803){
+var map__59804 = p__59803;
+var map__59804__$1 = cljs.core.__destructure_map(map__59804);
+var type = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59804__$1,new cljs.core.Keyword(null,"type","type",1174270348));
+var event = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59804__$1,new cljs.core.Keyword(null,"event","event",301435442));
+var patch = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59804__$1,new cljs.core.Keyword(null,"patch","patch",380775109));
+var removed = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59804__$1,new cljs.core.Keyword(null,"removed","removed",609626430));
+var G__59806 = cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(type);
+var G__59806__$1 = (((G__59806 instanceof cljs.core.Keyword))?G__59806.fqn:null);
+switch (G__59806__$1) {
 case "dispatch":
-return re_frame.core.dispatch(event);
+re_frame.core.dispatch(event);
+
+return true;
 
 break;
 case "patch-datasets":
-return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.datasets","patch-datasets","bb-web-ds-tools.views.datasets/patch-datasets",-67060040),patch], null));
+re_frame.core.dispatch(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.datasets","patch-datasets","bb-web-ds-tools.views.datasets/patch-datasets",-67060040),patch,removed], null));
+
+return true;
 
 break;
 default:
-return console.warn("Unknown worker msg:",msg);
+return false;
 
 }
+});
+bb_web_ds_tools.runtime.sci.compose_handler = (function bb_web_ds_tools$runtime$sci$compose_handler(on_message){
+return (function (msg){
+if(cljs.core.truth_(bb_web_ds_tools.runtime.sci.handle_system_message(msg))){
+return null;
+} else {
+if(cljs.core.truth_(on_message)){
+return (on_message.cljs$core$IFn$_invoke$arity$1 ? on_message.cljs$core$IFn$_invoke$arity$1(msg) : on_message.call(null,msg));
+} else {
+return console.warn("Unknown worker msg:",msg);
+}
+}
+});
 });
 /**
  * Subscribes to datasets changes and sends them to the worker.
@@ -56,58 +76,58 @@ return null;
 }
 });
 /**
- * Initializes the SCI worker if it hasn't been initialized yet.
+ * Initializes the SCI worker if it hasn't been initialized yet, or updates its
+ * composed message handler without dropping system messages.
  * 
  *   Args:
- *  on-message (fn, optional): Custom message handler. Defaults to `default-on-message`.
+ *  on-message (fn, optional): Custom message handler for view-level messages.
  * 
  *   Returns:
  *  nil: Sets the global sci-worker atom.
  */
 bb_web_ds_tools.runtime.sci.init_BANG_ = (function bb_web_ds_tools$runtime$sci$init_BANG_(var_args){
-var args__5755__auto__ = [];
-var len__5749__auto___32599 = arguments.length;
-var i__5750__auto___32600 = (0);
+var args__5903__auto__ = [];
+var len__5897__auto___59874 = arguments.length;
+var i__5898__auto___59875 = (0);
 while(true){
-if((i__5750__auto___32600 < len__5749__auto___32599)){
-args__5755__auto__.push((arguments[i__5750__auto___32600]));
+if((i__5898__auto___59875 < len__5897__auto___59874)){
+args__5903__auto__.push((arguments[i__5898__auto___59875]));
 
-var G__32601 = (i__5750__auto___32600 + (1));
-i__5750__auto___32600 = G__32601;
+var G__59876 = (i__5898__auto___59875 + (1));
+i__5898__auto___59875 = G__59876;
 continue;
 } else {
 }
 break;
 }
 
-var argseq__5756__auto__ = ((((0) < args__5755__auto__.length))?(new cljs.core.IndexedSeq(args__5755__auto__.slice((0)),(0),null)):null);
-return bb_web_ds_tools.runtime.sci.init_BANG_.cljs$core$IFn$_invoke$arity$variadic(argseq__5756__auto__);
+var argseq__5904__auto__ = ((((0) < args__5903__auto__.length))?(new cljs.core.IndexedSeq(args__5903__auto__.slice((0)),(0),null)):null);
+return bb_web_ds_tools.runtime.sci.init_BANG_.cljs$core$IFn$_invoke$arity$variadic(argseq__5904__auto__);
 });
 
-(bb_web_ds_tools.runtime.sci.init_BANG_.cljs$core$IFn$_invoke$arity$variadic = (function (p__32550){
-var vec__32551 = p__32550;
-var on_message = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__32551,(0),null);
-if(cljs.core.truth_(cljs.core.deref(bb_web_ds_tools.runtime.sci.sci_worker))){
-return null;
-} else {
-cljs.core.reset_BANG_(bb_web_ds_tools.runtime.sci.sci_worker,bb_web_ds_tools.utils.worker.create_worker.cljs$core$IFn$_invoke$arity$2("js/compiled/sci-worker.js",(function (){var or__5025__auto__ = on_message;
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
-} else {
-return bb_web_ds_tools.runtime.sci.default_on_message;
-}
-})()));
+(bb_web_ds_tools.runtime.sci.init_BANG_.cljs$core$IFn$_invoke$arity$variadic = (function (p__59851){
+var vec__59852 = p__59851;
+var on_message = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59852,(0),null);
+var handler = bb_web_ds_tools.runtime.sci.compose_handler(on_message);
+if(cljs.core.not(cljs.core.deref(bb_web_ds_tools.runtime.sci.sci_worker))){
+cljs.core.reset_BANG_(bb_web_ds_tools.runtime.sci.sci_worker,bb_web_ds_tools.utils.worker.create_worker.cljs$core$IFn$_invoke$arity$2("js/compiled/sci-worker.js",handler));
 
 return bb_web_ds_tools.runtime.sci.sync_datasets_BANG_();
+} else {
+if(cljs.core.truth_(on_message)){
+return bb_web_ds_tools.utils.worker.set_handler(cljs.core.deref(bb_web_ds_tools.runtime.sci.sci_worker),handler);
+} else {
+return null;
+}
 }
 }));
 
 (bb_web_ds_tools.runtime.sci.init_BANG_.cljs$lang$maxFixedArity = (0));
 
 /** @this {Function} */
-(bb_web_ds_tools.runtime.sci.init_BANG_.cljs$lang$applyTo = (function (seq32548){
-var self__5735__auto__ = this;
-return self__5735__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq32548));
+(bb_web_ds_tools.runtime.sci.init_BANG_.cljs$lang$applyTo = (function (seq59850){
+var self__5883__auto__ = this;
+return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq59850));
 }));
 
 /**
@@ -125,24 +145,24 @@ bb_web_ds_tools.runtime.sci.init_BANG_();
 return bb_web_ds_tools.utils.worker.post_message(cljs.core.deref(bb_web_ds_tools.runtime.sci.sci_worker),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"type","type",1174270348),"eval",new cljs.core.Keyword(null,"code","code",1586293142),code], null));
 });
 bb_web_ds_tools.runtime.sci.sci_ctx = sci.core.init(new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"namespaces","namespaces",-1444157469),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Symbol(null,"clojure.core","clojure.core",-189332625,null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Symbol(null,"println","println",-733595439,null),(function() { 
-var G__32602__delegate = function (args){
+var G__59897__delegate = function (args){
 return portal.web.submit(new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"stdout","stdout",-531490018),new cljs.core.Keyword(null,"text","text",-1790561697),cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.str,cljs.core.interpose.cljs$core$IFn$_invoke$arity$2(" ",args))], null));
 };
-var G__32602 = function (var_args){
+var G__59897 = function (var_args){
 var args = null;
 if (arguments.length > 0) {
-var G__32604__i = 0, G__32604__a = new Array(arguments.length -  0);
-while (G__32604__i < G__32604__a.length) {G__32604__a[G__32604__i] = arguments[G__32604__i + 0]; ++G__32604__i;}
-  args = new cljs.core.IndexedSeq(G__32604__a,0,null);
+var G__59898__i = 0, G__59898__a = new Array(arguments.length -  0);
+while (G__59898__i < G__59898__a.length) {G__59898__a[G__59898__i] = arguments[G__59898__i + 0]; ++G__59898__i;}
+  args = new cljs.core.IndexedSeq(G__59898__a,0,null);
 } 
-return G__32602__delegate.call(this,args);};
-G__32602.cljs$lang$maxFixedArity = 0;
-G__32602.cljs$lang$applyTo = (function (arglist__32605){
-var args = cljs.core.seq(arglist__32605);
-return G__32602__delegate(args);
+return G__59897__delegate.call(this,args);};
+G__59897.cljs$lang$maxFixedArity = 0;
+G__59897.cljs$lang$applyTo = (function (arglist__59899){
+var args = cljs.core.seq(arglist__59899);
+return G__59897__delegate(args);
 });
-G__32602.cljs$core$IFn$_invoke$arity$variadic = G__32602__delegate;
-return G__32602;
+G__59897.cljs$core$IFn$_invoke$arity$variadic = G__59897__delegate;
+return G__59897;
 })()
 ], null),new cljs.core.Symbol(null,"re-frame.core","re-frame.core",-1549073474,null),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Symbol(null,"dispatch","dispatch",-1335098760,null),re_frame.core.dispatch,new cljs.core.Symbol(null,"subscribe","subscribe",2056785283,null),(function (_){
 portal.web.submit(new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"stderr","stderr",-1571650309),new cljs.core.Keyword(null,"text","text",-1790561697),"rf/subscribe is not supported in SCI main thread yet."], null));
@@ -163,40 +183,40 @@ var rdr = cljs.tools.reader.reader_types.string_push_back_reader.cljs$core$IFn$_
 try{var acc = cljs.core.PersistentVector.EMPTY;
 while(true){
 var form = (function (){try{return cljs.tools.reader.read.cljs$core$IFn$_invoke$arity$3(rdr,false,new cljs.core.Keyword(null,"eof","eof",-489063237));
-}catch (e32582){var e = e32582;
-return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"error","error",-978969032),["Read Error: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(e)].join('')], null);
+}catch (e59865){var e = e59865;
+return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"error","error",-978969032),(""+"Read Error: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(e))], null);
 }})();
 if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(form,new cljs.core.Keyword(null,"eof","eof",-489063237))){
 return acc;
 } else {
-if(cljs.core.truth_((function (){var and__5023__auto__ = cljs.core.map_QMARK_(form);
-if(and__5023__auto__){
+if(cljs.core.truth_((function (){var and__5160__auto__ = cljs.core.map_QMARK_(form);
+if(and__5160__auto__){
 return new cljs.core.Keyword(null,"error","error",-978969032).cljs$core$IFn$_invoke$arity$1(form);
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 })())){
 portal.web.submit(new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"error","error",-978969032),new cljs.core.Keyword(null,"text","text",-1790561697),new cljs.core.Keyword(null,"error","error",-978969032).cljs$core$IFn$_invoke$arity$1(form)], null));
 
-var G__32606 = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(acc,form);
-acc = G__32606;
+var G__59900 = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(acc,form);
+acc = G__59900;
 continue;
 } else {
 var res = (function (){try{return sci.core.eval_form(bb_web_ds_tools.runtime.sci.sci_ctx,form);
-}catch (e32587){var e = e32587;
-return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"error","error",-978969032),["Eval Error: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(e)].join('')], null);
+}catch (e59869){var e = e59869;
+return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"error","error",-978969032),(""+"Eval Error: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(e))], null);
 }})();
-portal.web.submit(new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"result","result",1415092211),new cljs.core.Keyword(null,"value","value",305978217),cljs.core.str.cljs$core$IFn$_invoke$arity$1(res)], null));
+portal.web.submit(new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"result","result",1415092211),new cljs.core.Keyword(null,"value","value",305978217),(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(res))], null));
 
-var G__32616 = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(acc,res);
-acc = G__32616;
+var G__59901 = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(acc,res);
+acc = G__59901;
 continue;
 }
 }
 break;
 }
-}catch (e32569){var e = e32569;
-return portal.web.submit(new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"error","error",-978969032),new cljs.core.Keyword(null,"text","text",-1790561697),cljs.core.str.cljs$core$IFn$_invoke$arity$1(e)], null));
+}catch (e59856){var e = e59856;
+return portal.web.submit(new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"error","error",-978969032),new cljs.core.Keyword(null,"text","text",-1790561697),(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(e))], null));
 }});
 
 //# sourceMappingURL=bb_web_ds_tools.runtime.sci.js.map

@@ -1,3 +1,5 @@
+import "./cljs_env.js";
+
 goog.provide("goog.disposable.IDisposable");
 goog.disposable.IDisposable = function() {
 };

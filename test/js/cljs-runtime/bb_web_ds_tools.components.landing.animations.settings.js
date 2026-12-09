@@ -1,3 +1,6 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./bb_web_ds_tools.components.landing.animations.common.js";
 goog.provide('bb_web_ds_tools.components.landing.animations.settings');
 bb_web_ds_tools.components.landing.animations.settings.draw_gear = (function bb_web_ds_tools$components$landing$animations$settings$draw_gear(ctx,t,x,y,r,teeth,speed,color){
 ctx.save();
@@ -13,16 +16,16 @@ ctx.beginPath();
 var outer_r = r;
 var inner_r = (r * 0.8);
 var hole_r = (r * 0.3);
-var n__5616__auto___52940 = (teeth * (2));
-var i_52941 = (0);
+var n__5762__auto___66188 = (teeth * (2));
+var i_66189 = (0);
 while(true){
-if((i_52941 < n__5616__auto___52940)){
-var angle_52942 = (i_52941 * (Math.PI / teeth));
-var rad_52943 = ((cljs.core.even_QMARK_(i_52941))?outer_r:inner_r);
-ctx.lineTo((rad_52943 * Math.cos(angle_52942)),(rad_52943 * Math.sin(angle_52942)));
+if((i_66189 < n__5762__auto___66188)){
+var angle_66190 = (i_66189 * (Math.PI / teeth));
+var rad_66191 = ((cljs.core.even_QMARK_(i_66189))?outer_r:inner_r);
+ctx.lineTo((rad_66191 * Math.cos(angle_66190)),(rad_66191 * Math.sin(angle_66190)));
 
-var G__52944 = (i_52941 + (1));
-i_52941 = G__52944;
+var G__66192 = (i_66189 + (1));
+i_66189 = G__66192;
 continue;
 } else {
 }

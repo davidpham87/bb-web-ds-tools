@@ -1,3 +1,6 @@
+import "./cljs_env.js";
+import "./goog.events.eventtypehelpers.js";
+import "./goog.useragent.useragent.js";
 goog.provide("goog.events.EventType");
 goog.require("goog.events.eventTypeHelpers");
 goog.require("goog.userAgent");

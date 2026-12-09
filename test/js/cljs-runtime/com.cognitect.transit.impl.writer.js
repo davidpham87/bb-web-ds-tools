@@ -1,3 +1,10 @@
+import "./cljs_env.js";
+import "./com.cognitect.transit.util.js";
+import "./com.cognitect.transit.caching.js";
+import "./com.cognitect.transit.handlers.js";
+import "./com.cognitect.transit.types.js";
+import "./com.cognitect.transit.delimiters.js";
+import "./goog.math.long.js";
 goog.provide("com.cognitect.transit.impl.writer");
 goog.require("com.cognitect.transit.util");
 goog.require("com.cognitect.transit.caching");

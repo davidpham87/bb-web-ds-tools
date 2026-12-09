@@ -1,3 +1,6 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./clojure.core.protocols.js";
 goog.provide('clojure.datafy');
 /**
  * Attempts to return x as data.

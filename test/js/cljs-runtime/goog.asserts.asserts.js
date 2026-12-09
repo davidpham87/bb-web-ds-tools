@@ -1,3 +1,6 @@
+import "./cljs_env.js";
+import "./goog.debug.error.js";
+import "./goog.dom.nodetype.js";
 goog.loadModule(function(exports) {
   "use strict";
   goog.module("goog.asserts");

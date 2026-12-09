@@ -1,3 +1,9 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./clojure.string.js";
+import "./meta_merge.core.js";
+import "./reitit.exception.js";
+import "./reitit.trie.js";
 goog.provide('reitit.impl');
 reitit.impl._match = (function reitit$impl$_match(path,path_map){
 var match = (function reitit$impl$_match_$_match(x,f){
@@ -7,10 +13,10 @@ return (f.cljs$core$IFn$_invoke$arity$1 ? f.cljs$core$IFn$_invoke$arity$1(x) : f
 return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(x,f);
 }
 });
-return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (_,p__28164){
-var vec__28165 = p__28164;
-var ps = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28165,(0),null);
-var f = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28165,(1),null);
+return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (_,p__29274){
+var vec__29275 = p__29274;
+var ps = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29275,(0),null);
+var f = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29275,(1),null);
 if((((cljs.core.count(path) >= cljs.core.count(ps))) && (cljs.core.every_QMARK_(cljs.core.identity,cljs.core.map.cljs$core$IFn$_invoke$arity$3(match,path,ps))))){
 return cljs.core.reduced(f);
 } else {
@@ -40,11 +46,11 @@ return _path_vals(cljs.core.PersistentVector.EMPTY,cljs.core.PersistentVector.EM
 reitit.impl._copy_meta = (function reitit$impl$_copy_meta(to,from){
 var _with_meta = (function reitit$impl$_copy_meta_$__with_meta(x,m){
 try{return cljs.core.with_meta(x,m);
-}catch (e28169){if((e28169 instanceof Error)){
-var _ = e28169;
+}catch (e29279){if((e29279 instanceof Error)){
+var _ = e29279;
 return x;
 } else {
-throw e28169;
+throw e29279;
 
 }
 }});
@@ -76,8 +82,8 @@ reitit.impl.accumulator_QMARK_ = (function reitit$impl$accumulator_QMARK_(x){
 return new cljs.core.Keyword("reitit.impl","accumulator","reitit.impl/accumulator",1345422212).cljs$core$IFn$_invoke$arity$1(cljs.core.meta(x));
 });
 reitit.impl.accumulate = (function reitit$impl$accumulate(var_args){
-var G__28171 = arguments.length;
-switch (G__28171) {
+var G__29281 = arguments.length;
+switch (G__29281) {
 case 1:
 return reitit.impl.accumulate.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -87,7 +93,7 @@ return reitit.impl.accumulate.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(ar
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -116,9 +122,9 @@ reitit.impl.wild_path_QMARK_ = (function reitit$impl$wild_path_QMARK_(path,opts)
 return cljs.core.boolean$(cljs.core.seq(new cljs.core.Keyword(null,"path-params","path-params",-48130597).cljs$core$IFn$_invoke$arity$1(reitit.impl.parse(path,opts))));
 });
 reitit.impl.__GT_wild_route_QMARK_ = (function reitit$impl$__GT_wild_route_QMARK_(opts){
-return (function (p__28172){
-var vec__28173 = p__28172;
-var path = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28173,(0),null);
+return (function (p__29282){
+var vec__29283 = p__29282;
+var path = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29283,(0),null);
 return cljs.core.boolean$(cljs.core.seq(new cljs.core.Keyword(null,"path-params","path-params",-48130597).cljs$core$IFn$_invoke$arity$1(reitit.impl.parse(path,opts))));
 });
 });
@@ -137,17 +143,17 @@ return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(coll__$1,k,v_SINGLEQUOTE_);
 }
 }),coll,coll);
 });
-reitit.impl.walk = (function reitit$impl$walk(raw_routes,p__28178){
-var map__28179 = p__28178;
-var map__28179__$1 = cljs.core.__destructure_map(map__28179);
-var opts = map__28179__$1;
-var path = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__28179__$1,new cljs.core.Keyword(null,"path","path",-188191168));
-var data = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__28179__$1,new cljs.core.Keyword(null,"data","data",-232669377),cljs.core.PersistentVector.EMPTY);
-var routes = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__28179__$1,new cljs.core.Keyword(null,"routes","routes",457900162),cljs.core.PersistentVector.EMPTY);
-var expand = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__28179__$1,new cljs.core.Keyword(null,"expand","expand",595248157));
+reitit.impl.walk = (function reitit$impl$walk(raw_routes,p__29288){
+var map__29289 = p__29288;
+var map__29289__$1 = cljs.core.__destructure_map(map__29289);
+var opts = map__29289__$1;
+var path = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29289__$1,new cljs.core.Keyword(null,"path","path",-188191168));
+var data = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__29289__$1,new cljs.core.Keyword(null,"data","data",-232669377),cljs.core.PersistentVector.EMPTY);
+var routes = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__29289__$1,new cljs.core.Keyword(null,"routes","routes",457900162),cljs.core.PersistentVector.EMPTY);
+var expand = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29289__$1,new cljs.core.Keyword(null,"expand","expand",595248157));
 var walk_many = (function reitit$impl$walk_$_walk_many(p,m,r){
-return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (p1__28176_SHARP_,p2__28177_SHARP_){
-return cljs.core.into.cljs$core$IFn$_invoke$arity$2(p1__28176_SHARP_,walk_one(p,m,p2__28177_SHARP_));
+return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (p1__29286_SHARP_,p2__29287_SHARP_){
+return cljs.core.into.cljs$core$IFn$_invoke$arity$2(p1__29286_SHARP_,walk_one(p,m,p2__29287_SHARP_));
 }),cljs.core.PersistentVector.EMPTY,r);
 });
 var walk_one = (function reitit$impl$walk_$_walk_one(pacc,macc,routes__$1){
@@ -155,23 +161,23 @@ if(cljs.core.vector_QMARK_(cljs.core.first(routes__$1))){
 return walk_many(pacc,macc,routes__$1);
 } else {
 if(typeof cljs.core.first(routes__$1) === 'string'){
-var vec__28189 = routes__$1;
-var seq__28190 = cljs.core.seq(vec__28189);
-var first__28191 = cljs.core.first(seq__28190);
-var seq__28190__$1 = cljs.core.next(seq__28190);
-var path__$1 = first__28191;
-var vec__28192 = seq__28190__$1;
-var maybe_arg = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28192,(0),null);
-var args = vec__28192;
-var vec__28195 = ((((cljs.core.vector_QMARK_(maybe_arg)) || (((((cljs.core.sequential_QMARK_(maybe_arg)) && (cljs.core.sequential_QMARK_(cljs.core.first(maybe_arg))))) || ((maybe_arg == null))))))?new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [cljs.core.PersistentArrayMap.EMPTY,args], null):new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [maybe_arg,cljs.core.rest(args)], null));
-var data__$1 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28195,(0),null);
-var childs = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28195,(1),null);
+var vec__29299 = routes__$1;
+var seq__29300 = cljs.core.seq(vec__29299);
+var first__29301 = cljs.core.first(seq__29300);
+var seq__29300__$1 = cljs.core.next(seq__29300);
+var path__$1 = first__29301;
+var vec__29302 = seq__29300__$1;
+var maybe_arg = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29302,(0),null);
+var args = vec__29302;
+var vec__29305 = ((((cljs.core.vector_QMARK_(maybe_arg)) || (((((cljs.core.sequential_QMARK_(maybe_arg)) && (cljs.core.sequential_QMARK_(cljs.core.first(maybe_arg))))) || ((maybe_arg == null))))))?new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [cljs.core.PersistentArrayMap.EMPTY,args], null):new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [maybe_arg,cljs.core.rest(args)], null));
+var data__$1 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29305,(0),null);
+var childs = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29305,(1),null);
 var macc__$1 = cljs.core.into.cljs$core$IFn$_invoke$arity$2(macc,(expand.cljs$core$IFn$_invoke$arity$2 ? expand.cljs$core$IFn$_invoke$arity$2(data__$1,opts) : expand.call(null,data__$1,opts)));
-var child_routes = walk_many([cljs.core.str.cljs$core$IFn$_invoke$arity$1(pacc),cljs.core.str.cljs$core$IFn$_invoke$arity$1(path__$1)].join(''),macc__$1,cljs.core.keep.cljs$core$IFn$_invoke$arity$2(cljs.core.identity,childs));
+var child_routes = walk_many((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(pacc)+cljs.core.str.cljs$core$IFn$_invoke$arity$1(path__$1)),macc__$1,cljs.core.keep.cljs$core$IFn$_invoke$arity$2(cljs.core.identity,childs));
 if(cljs.core.seq(childs)){
 return cljs.core.seq(child_routes);
 } else {
-return new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [[cljs.core.str.cljs$core$IFn$_invoke$arity$1(pacc),cljs.core.str.cljs$core$IFn$_invoke$arity$1(path__$1)].join(''),macc__$1], null)], null);
+return new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(pacc)+cljs.core.str.cljs$core$IFn$_invoke$arity$1(path__$1)),macc__$1], null)], null);
 }
 } else {
 return null;
@@ -181,78 +187,78 @@ return null;
 return walk_one(path,cljs.core.mapv.cljs$core$IFn$_invoke$arity$2(cljs.core.identity,data),raw_routes);
 });
 reitit.impl.map_data = (function reitit$impl$map_data(f,routes){
-return cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p__28198){
-var vec__28199 = p__28198;
-var p = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28199,(0),null);
-var ds = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28199,(1),null);
+return cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p__29308){
+var vec__29309 = p__29308;
+var p = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29309,(0),null);
+var ds = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29309,(1),null);
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [p,(f.cljs$core$IFn$_invoke$arity$2 ? f.cljs$core$IFn$_invoke$arity$2(p,ds) : f.call(null,p,ds))], null);
 }),routes);
 });
-reitit.impl.meta_merge = (function reitit$impl$meta_merge(left,right,p__28203){
-var map__28204 = p__28203;
-var map__28204__$1 = cljs.core.__destructure_map(map__28204);
-var meta_merge__$1 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__28204__$1,new cljs.core.Keyword(null,"meta-merge","meta-merge",638856199));
-var update_paths = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__28204__$1,new cljs.core.Keyword(null,"update-paths","update-paths",-813404599));
-var update = (cljs.core.truth_(update_paths)?(function (p1__28202_SHARP_){
-return reitit.impl.path_update(p1__28202_SHARP_,update_paths);
+reitit.impl.meta_merge = (function reitit$impl$meta_merge(left,right,p__29313){
+var map__29314 = p__29313;
+var map__29314__$1 = cljs.core.__destructure_map(map__29314);
+var meta_merge__$1 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29314__$1,new cljs.core.Keyword(null,"meta-merge","meta-merge",638856199));
+var update_paths = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29314__$1,new cljs.core.Keyword(null,"update-paths","update-paths",-813404599));
+var update = (cljs.core.truth_(update_paths)?(function (p1__29312_SHARP_){
+return reitit.impl.path_update(p1__29312_SHARP_,update_paths);
 }):cljs.core.identity);
-var merge = (function (){var or__5025__auto__ = meta_merge__$1;
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var merge = (function (){var or__5162__auto__ = meta_merge__$1;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return meta_merge.core.meta_merge;
 }
 })();
-var G__28205 = (update.cljs$core$IFn$_invoke$arity$1 ? update.cljs$core$IFn$_invoke$arity$1(left) : update.call(null,left));
-var G__28206 = (update.cljs$core$IFn$_invoke$arity$1 ? update.cljs$core$IFn$_invoke$arity$1(right) : update.call(null,right));
-return (merge.cljs$core$IFn$_invoke$arity$2 ? merge.cljs$core$IFn$_invoke$arity$2(G__28205,G__28206) : merge.call(null,G__28205,G__28206));
+var G__29315 = (update.cljs$core$IFn$_invoke$arity$1 ? update.cljs$core$IFn$_invoke$arity$1(left) : update.call(null,left));
+var G__29316 = (update.cljs$core$IFn$_invoke$arity$1 ? update.cljs$core$IFn$_invoke$arity$1(right) : update.call(null,right));
+return (merge.cljs$core$IFn$_invoke$arity$2 ? merge.cljs$core$IFn$_invoke$arity$2(G__29315,G__29316) : merge.call(null,G__29315,G__29316));
 });
 reitit.impl.merge_data = (function reitit$impl$merge_data(opts,p,x){
-return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (acc,p__28207){
-var vec__28208 = p__28207;
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28208,(0),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28208,(1),null);
+return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (acc,p__29317){
+var vec__29318 = p__29317;
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29318,(0),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29318,(1),null);
 try{return reitit.impl.meta_merge(acc,cljs.core.PersistentArrayMap.createAsIfByAssoc([k,v]),opts);
-}catch (e28211){if((e28211 instanceof Error)){
-var e = e28211;
+}catch (e29321){if((e29321 instanceof Error)){
+var e = e29321;
 return reitit.exception.fail_BANG_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("reitit.impl","merge-data","reitit.impl/merge-data",-588218417),new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"path","path",-188191168),p,new cljs.core.Keyword(null,"left","left",-399115937),acc,new cljs.core.Keyword(null,"right","right",-452581833),cljs.core.PersistentArrayMap.createAsIfByAssoc([k,v]),new cljs.core.Keyword(null,"exception","exception",-335277064),e], null));
 } else {
-throw e28211;
+throw e29321;
 
 }
 }}),cljs.core.PersistentArrayMap.EMPTY,x);
 });
-reitit.impl.resolve_routes = (function reitit$impl$resolve_routes(raw_routes,p__28215){
-var map__28216 = p__28215;
-var map__28216__$1 = cljs.core.__destructure_map(map__28216);
-var opts = map__28216__$1;
-var coerce = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__28216__$1,new cljs.core.Keyword(null,"coerce","coerce",1917884504));
-var G__28217 = reitit.impl.map_data((function (p1__28212_SHARP_,p2__28213_SHARP_){
-return reitit.impl.merge_data(opts,p1__28212_SHARP_,p2__28213_SHARP_);
+reitit.impl.resolve_routes = (function reitit$impl$resolve_routes(raw_routes,p__29325){
+var map__29326 = p__29325;
+var map__29326__$1 = cljs.core.__destructure_map(map__29326);
+var opts = map__29326__$1;
+var coerce = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29326__$1,new cljs.core.Keyword(null,"coerce","coerce",1917884504));
+var G__29327 = reitit.impl.map_data((function (p1__29322_SHARP_,p2__29323_SHARP_){
+return reitit.impl.merge_data(opts,p1__29322_SHARP_,p2__29323_SHARP_);
 }),reitit.impl.walk(raw_routes,opts));
 if(cljs.core.truth_(coerce)){
-return cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentVector.EMPTY,cljs.core.keep.cljs$core$IFn$_invoke$arity$1((function (p1__28214_SHARP_){
-return (coerce.cljs$core$IFn$_invoke$arity$2 ? coerce.cljs$core$IFn$_invoke$arity$2(p1__28214_SHARP_,opts) : coerce.call(null,p1__28214_SHARP_,opts));
-})),G__28217);
+return cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentVector.EMPTY,cljs.core.keep.cljs$core$IFn$_invoke$arity$1((function (p1__29324_SHARP_){
+return (coerce.cljs$core$IFn$_invoke$arity$2 ? coerce.cljs$core$IFn$_invoke$arity$2(p1__29324_SHARP_,opts) : coerce.call(null,p1__29324_SHARP_,opts));
+})),G__29327);
 } else {
-return G__28217;
+return G__29327;
 }
 });
 reitit.impl.path_conflicting_routes = (function reitit$impl$path_conflicting_routes(routes,opts){
-var parts_and_routes = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p__28218){
-var vec__28219 = p__28218;
-var s = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28219,(0),null);
-var r = vec__28219;
+var parts_and_routes = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p__29328){
+var vec__29329 = p__29328;
+var s = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29329,(0),null);
+var r = vec__29329;
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [reitit.trie.split_path(s,opts),r], null);
 }),routes);
-return cljs.core.not_empty(cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentArrayMap.EMPTY,cljs.core.comp.cljs$core$IFn$_invoke$arity$2(cljs.core.map_indexed.cljs$core$IFn$_invoke$arity$1((function (index,p__28222){
-var vec__28223 = p__28222;
-var p = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28223,(0),null);
-var r = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28223,(1),null);
-return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [r,cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (acc,p__28226){
-var vec__28227 = p__28226;
-var p_SINGLEQUOTE_ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28227,(0),null);
-var r_SINGLEQUOTE_ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28227,(1),null);
+return cljs.core.not_empty(cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentArrayMap.EMPTY,cljs.core.comp.cljs$core$IFn$_invoke$arity$2(cljs.core.map_indexed.cljs$core$IFn$_invoke$arity$1((function (index,p__29332){
+var vec__29333 = p__29332;
+var p = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29333,(0),null);
+var r = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29333,(1),null);
+return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [r,cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (acc,p__29336){
+var vec__29337 = p__29336;
+var p_SINGLEQUOTE_ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29337,(0),null);
+var r_SINGLEQUOTE_ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29337,(1),null);
 if(reitit.trie.conflicting_parts_QMARK_(p,p_SINGLEQUOTE_)){
 return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(acc,r_SINGLEQUOTE_);
 } else {
@@ -262,42 +268,42 @@ return acc;
 })),cljs.core.filter.cljs$core$IFn$_invoke$arity$1(cljs.core.comp.cljs$core$IFn$_invoke$arity$2(cljs.core.seq,cljs.core.second))),parts_and_routes));
 });
 reitit.impl.unresolved_conflicts = (function reitit$impl$unresolved_conflicts(path_conflicting){
-return cljs.core.not_empty(cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentArrayMap.EMPTY,cljs.core.remove.cljs$core$IFn$_invoke$arity$1((function (p__28230){
-var vec__28231 = p__28230;
-var vec__28234 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28231,(0),null);
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28234,(0),null);
-var route_data = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28234,(1),null);
-var conflicts = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28231,(1),null);
-var and__5023__auto__ = new cljs.core.Keyword(null,"conflicting","conflicting",2003828416).cljs$core$IFn$_invoke$arity$1(route_data);
-if(cljs.core.truth_(and__5023__auto__)){
+return cljs.core.not_empty(cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentArrayMap.EMPTY,cljs.core.remove.cljs$core$IFn$_invoke$arity$1((function (p__29340){
+var vec__29341 = p__29340;
+var vec__29344 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29341,(0),null);
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29344,(0),null);
+var route_data = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29344,(1),null);
+var conflicts = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29341,(1),null);
+var and__5160__auto__ = new cljs.core.Keyword(null,"conflicting","conflicting",2003828416).cljs$core$IFn$_invoke$arity$1(route_data);
+if(cljs.core.truth_(and__5160__auto__)){
 return cljs.core.every_QMARK_(cljs.core.comp.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"conflicting","conflicting",2003828416),cljs.core.second),conflicts);
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 })),path_conflicting));
 });
 reitit.impl.conflicting_paths = (function reitit$impl$conflicting_paths(conflicts){
-return cljs.core.set(cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.concat,(function (){var iter__5503__auto__ = (function reitit$impl$conflicting_paths_$_iter__28237(s__28238){
+return cljs.core.set(cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.concat,(function (){var iter__5649__auto__ = (function reitit$impl$conflicting_paths_$_iter__29347(s__29348){
 return (new cljs.core.LazySeq(null,(function (){
-var s__28238__$1 = s__28238;
+var s__29348__$1 = s__29348;
 while(true){
-var temp__5825__auto__ = cljs.core.seq(s__28238__$1);
+var temp__5825__auto__ = cljs.core.seq(s__29348__$1);
 if(temp__5825__auto__){
-var s__28238__$2 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(s__28238__$2)){
-var c__5501__auto__ = cljs.core.chunk_first(s__28238__$2);
-var size__5502__auto__ = cljs.core.count(c__5501__auto__);
-var b__28240 = cljs.core.chunk_buffer(size__5502__auto__);
-if((function (){var i__28239 = (0);
+var s__29348__$2 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(s__29348__$2)){
+var c__5647__auto__ = cljs.core.chunk_first(s__29348__$2);
+var size__5648__auto__ = cljs.core.count(c__5647__auto__);
+var b__29350 = cljs.core.chunk_buffer(size__5648__auto__);
+if((function (){var i__29349 = (0);
 while(true){
-if((i__28239 < size__5502__auto__)){
-var vec__28241 = cljs.core._nth(c__5501__auto__,i__28239);
-var p = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28241,(0),null);
-var pc = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28241,(1),null);
-cljs.core.chunk_append(b__28240,cljs.core.conj.cljs$core$IFn$_invoke$arity$2(cljs.core.map.cljs$core$IFn$_invoke$arity$2(cljs.core.first,pc),cljs.core.first(p)));
+if((i__29349 < size__5648__auto__)){
+var vec__29351 = cljs.core._nth(c__5647__auto__,i__29349);
+var p = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29351,(0),null);
+var pc = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29351,(1),null);
+cljs.core.chunk_append(b__29350,cljs.core.conj.cljs$core$IFn$_invoke$arity$2(cljs.core.map.cljs$core$IFn$_invoke$arity$2(cljs.core.first,pc),cljs.core.first(p)));
 
-var G__28268 = (i__28239 + (1));
-i__28239 = G__28268;
+var G__29383 = (i__29349 + (1));
+i__29349 = G__29383;
 continue;
 } else {
 return true;
@@ -305,15 +311,15 @@ return true;
 break;
 }
 })()){
-return cljs.core.chunk_cons(cljs.core.chunk(b__28240),reitit$impl$conflicting_paths_$_iter__28237(cljs.core.chunk_rest(s__28238__$2)));
+return cljs.core.chunk_cons(cljs.core.chunk(b__29350),reitit$impl$conflicting_paths_$_iter__29347(cljs.core.chunk_rest(s__29348__$2)));
 } else {
-return cljs.core.chunk_cons(cljs.core.chunk(b__28240),null);
+return cljs.core.chunk_cons(cljs.core.chunk(b__29350),null);
 }
 } else {
-var vec__28244 = cljs.core.first(s__28238__$2);
-var p = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28244,(0),null);
-var pc = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28244,(1),null);
-return cljs.core.cons(cljs.core.conj.cljs$core$IFn$_invoke$arity$2(cljs.core.map.cljs$core$IFn$_invoke$arity$2(cljs.core.first,pc),cljs.core.first(p)),reitit$impl$conflicting_paths_$_iter__28237(cljs.core.rest(s__28238__$2)));
+var vec__29354 = cljs.core.first(s__29348__$2);
+var p = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29354,(0),null);
+var pc = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29354,(1),null);
+return cljs.core.cons(cljs.core.conj.cljs$core$IFn$_invoke$arity$2(cljs.core.map.cljs$core$IFn$_invoke$arity$2(cljs.core.first,pc),cljs.core.first(p)),reitit$impl$conflicting_paths_$_iter__29347(cljs.core.rest(s__29348__$2)));
 }
 } else {
 return null;
@@ -322,46 +328,46 @@ break;
 }
 }),null,null));
 });
-return iter__5503__auto__(conflicts);
+return iter__5649__auto__(conflicts);
 })()));
 });
 reitit.impl.name_conflicting_routes = (function reitit$impl$name_conflicting_routes(routes){
-var G__28247 = routes;
-var G__28247__$1 = (((G__28247 == null))?null:cljs.core.group_by(cljs.core.comp.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"name","name",1843675177),cljs.core.second),G__28247));
-var G__28247__$2 = (((G__28247__$1 == null))?null:cljs.core.remove.cljs$core$IFn$_invoke$arity$2(cljs.core.comp.cljs$core$IFn$_invoke$arity$2(cljs.core.nil_QMARK_,cljs.core.first),G__28247__$1));
-var G__28247__$3 = (((G__28247__$2 == null))?null:cljs.core.filter.cljs$core$IFn$_invoke$arity$2(cljs.core.comp.cljs$core$IFn$_invoke$arity$variadic(cljs.core.pos_QMARK_,cljs.core.count,cljs.core.butlast,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([cljs.core.second], 0)),G__28247__$2));
-var G__28247__$4 = (((G__28247__$3 == null))?null:cljs.core.seq(G__28247__$3));
-var G__28247__$5 = (((G__28247__$4 == null))?null:cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p__28248){
-var vec__28249 = p__28248;
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28249,(0),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28249,(1),null);
+var G__29357 = routes;
+var G__29357__$1 = (((G__29357 == null))?null:cljs.core.group_by(cljs.core.comp.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"name","name",1843675177),cljs.core.second),G__29357));
+var G__29357__$2 = (((G__29357__$1 == null))?null:cljs.core.remove.cljs$core$IFn$_invoke$arity$2(cljs.core.comp.cljs$core$IFn$_invoke$arity$2(cljs.core.nil_QMARK_,cljs.core.first),G__29357__$1));
+var G__29357__$3 = (((G__29357__$2 == null))?null:cljs.core.filter.cljs$core$IFn$_invoke$arity$2(cljs.core.comp.cljs$core$IFn$_invoke$arity$variadic(cljs.core.pos_QMARK_,cljs.core.count,cljs.core.butlast,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([cljs.core.second], 0)),G__29357__$2));
+var G__29357__$4 = (((G__29357__$3 == null))?null:cljs.core.seq(G__29357__$3));
+var G__29357__$5 = (((G__29357__$4 == null))?null:cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p__29358){
+var vec__29359 = p__29358;
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29359,(0),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29359,(1),null);
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [k,cljs.core.set(v)], null);
-}),G__28247__$4));
-if((G__28247__$5 == null)){
+}),G__29357__$4));
+if((G__29357__$5 == null)){
 return null;
 } else {
-return cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,G__28247__$5);
+return cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,G__29357__$5);
 }
 });
 reitit.impl.find_names = (function reitit$impl$find_names(routes,_){
-return cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentVector.EMPTY,cljs.core.keep.cljs$core$IFn$_invoke$arity$1((function (p1__28252_SHARP_){
-return new cljs.core.Keyword(null,"name","name",1843675177).cljs$core$IFn$_invoke$arity$1(cljs.core.second(p1__28252_SHARP_));
+return cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentVector.EMPTY,cljs.core.keep.cljs$core$IFn$_invoke$arity$1((function (p1__29362_SHARP_){
+return new cljs.core.Keyword(null,"name","name",1843675177).cljs$core$IFn$_invoke$arity$1(cljs.core.second(p1__29362_SHARP_));
 })),routes);
 });
-reitit.impl.compile_route = (function reitit$impl$compile_route(p__28253,p__28254){
-var vec__28255 = p__28253;
-var p = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28255,(0),null);
-var m = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28255,(1),null);
-var route = vec__28255;
-var map__28258 = p__28254;
-var map__28258__$1 = cljs.core.__destructure_map(map__28258);
-var opts = map__28258__$1;
-var compile = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__28258__$1,new cljs.core.Keyword(null,"compile","compile",608186429));
+reitit.impl.compile_route = (function reitit$impl$compile_route(p__29363,p__29364){
+var vec__29365 = p__29363;
+var p = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29365,(0),null);
+var m = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29365,(1),null);
+var route = vec__29365;
+var map__29368 = p__29364;
+var map__29368__$1 = cljs.core.__destructure_map(map__29368);
+var opts = map__29368__$1;
+var compile = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29368__$1,new cljs.core.Keyword(null,"compile","compile",608186429));
 return new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [p,m,(cljs.core.truth_(compile)?(compile.cljs$core$IFn$_invoke$arity$2 ? compile.cljs$core$IFn$_invoke$arity$2(route,opts) : compile.call(null,route,opts)):null)], null);
 });
 reitit.impl.compile_routes = (function reitit$impl$compile_routes(routes,opts){
-return cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentVector.EMPTY,cljs.core.keep.cljs$core$IFn$_invoke$arity$2((function (p1__28259_SHARP_){
-return reitit.impl.compile_route(p1__28259_SHARP_,opts);
+return cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentVector.EMPTY,cljs.core.keep.cljs$core$IFn$_invoke$arity$2((function (p1__29369_SHARP_){
+return reitit.impl.compile_route(p1__29369_SHARP_,opts);
 }),routes));
 });
 reitit.impl.uncompile_routes = (function reitit$impl$uncompile_routes(routes){
@@ -393,14 +399,13 @@ return new cljs.core.Keyword(null,"path","path",-188191168).cljs$core$IFn$_invok
 }
 });
 reitit.impl.throw_on_missing_path_params = (function reitit$impl$throw_on_missing_path_params(template,required,path_params){
-if(cljs.core.every_QMARK_((function (p1__28260_SHARP_){
-return cljs.core.contains_QMARK_(path_params,p1__28260_SHARP_);
-}),required)){
+var missing = cljs.core.set(cljs.core.remove.cljs$core$IFn$_invoke$arity$2((function (p1__29370_SHARP_){
+return cljs.core.get.cljs$core$IFn$_invoke$arity$2(path_params,p1__29370_SHARP_);
+}),required));
+if(cljs.core.empty_QMARK_(missing)){
 return null;
 } else {
-var defined = cljs.core.set(cljs.core.keys(path_params));
-var missing = clojure.set.difference.cljs$core$IFn$_invoke$arity$2(required,defined);
-return reitit.exception.fail_BANG_.cljs$core$IFn$_invoke$arity$2(["missing path-params for route ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(template)," -> ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(missing)].join(''),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"path-params","path-params",-48130597),path_params,new cljs.core.Keyword(null,"required","required",1807647006),required], null));
+return reitit.exception.fail_BANG_.cljs$core$IFn$_invoke$arity$2((""+"missing path-params for route "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(template)+" -> "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(missing)),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"path-params","path-params",-48130597),path_params,new cljs.core.Keyword(null,"required","required",1807647006),required], null));
 }
 });
 reitit.impl.fast_assoc = (function reitit$impl$fast_assoc(a,k,v){
@@ -430,9 +435,9 @@ return null;
 }
 });
 reitit.impl.url_decode = (function reitit$impl$url_decode(s){
-var or__5025__auto__ = reitit.impl.maybe_url_decode(s);
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var or__5162__auto__ = reitit.impl.maybe_url_decode(s);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return s;
 }
@@ -463,15 +468,15 @@ return reitit.impl.maybe_map_values(reitit.impl.maybe_url_decode,coll);
  */
 reitit.impl.IntoString = function(){};
 
-var reitit$impl$IntoString$into_string$dyn_28269 = (function (_){
-var x__5373__auto__ = (((_ == null))?null:_);
-var m__5374__auto__ = (reitit.impl.into_string[goog.typeOf(x__5373__auto__)]);
-if((!((m__5374__auto__ == null)))){
-return (m__5374__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5374__auto__.cljs$core$IFn$_invoke$arity$1(_) : m__5374__auto__.call(null,_));
+var reitit$impl$IntoString$into_string$dyn_29384 = (function (_){
+var x__5519__auto__ = (((_ == null))?null:_);
+var m__5520__auto__ = (reitit.impl.into_string[goog.typeOf(x__5519__auto__)]);
+if((!((m__5520__auto__ == null)))){
+return (m__5520__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5520__auto__.cljs$core$IFn$_invoke$arity$1(_) : m__5520__auto__.call(null,_));
 } else {
-var m__5372__auto__ = (reitit.impl.into_string["_"]);
-if((!((m__5372__auto__ == null)))){
-return (m__5372__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5372__auto__.cljs$core$IFn$_invoke$arity$1(_) : m__5372__auto__.call(null,_));
+var m__5518__auto__ = (reitit.impl.into_string["_"]);
+if((!((m__5518__auto__ == null)))){
+return (m__5518__auto__.cljs$core$IFn$_invoke$arity$1 ? m__5518__auto__.cljs$core$IFn$_invoke$arity$1(_) : m__5518__auto__.call(null,_));
 } else {
 throw cljs.core.missing_protocol("IntoString.into-string",_);
 }
@@ -481,7 +486,7 @@ reitit.impl.into_string = (function reitit$impl$into_string(_){
 if((((!((_ == null)))) && ((!((_.reitit$impl$IntoString$into_string$arity$1 == null)))))){
 return _.reitit$impl$IntoString$into_string$arity$1(_);
 } else {
-return reitit$impl$IntoString$into_string$dyn_28269(_);
+return reitit$impl$IntoString$into_string$dyn_29384(_);
 }
 });
 
@@ -496,25 +501,25 @@ return this$;
 (cljs.core.Keyword.prototype.reitit$impl$IntoString$into_string$arity$1 = (function (this$){
 var this$__$1 = this;
 var ns = cljs.core.namespace(this$__$1);
-return [ns,(cljs.core.truth_(ns)?"/":null),cljs.core.name(this$__$1)].join('');
+return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(ns)+cljs.core.str.cljs$core$IFn$_invoke$arity$1((cljs.core.truth_(ns)?"/":null))+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.name(this$__$1)));
 }));
 
 (reitit.impl.IntoString["boolean"] = true);
 
 (reitit.impl.into_string["boolean"] = (function (this$){
-return cljs.core.str.cljs$core$IFn$_invoke$arity$1(this$);
+return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(this$));
 }));
 
 (reitit.impl.IntoString["number"] = true);
 
 (reitit.impl.into_string["number"] = (function (this$){
-return cljs.core.str.cljs$core$IFn$_invoke$arity$1(this$);
+return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(this$));
 }));
 
 (reitit.impl.IntoString["object"] = true);
 
 (reitit.impl.into_string["object"] = (function (this$){
-return cljs.core.str.cljs$core$IFn$_invoke$arity$1(this$);
+return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(this$));
 }));
 
 (reitit.impl.IntoString["null"] = true);
@@ -525,22 +530,55 @@ return null;
 /**
  * Convert parameters' values into URL-encoded strings, suitable for URL paths
  */
-reitit.impl.path_params = (function reitit$impl$path_params(params){
-return reitit.impl.maybe_map_values((function (p1__28262_SHARP_){
-return reitit.impl.url_encode(reitit.impl.into_string(p1__28262_SHARP_));
-}),params);
+reitit.impl.path_params = (function reitit$impl$path_params(var_args){
+var G__29375 = arguments.length;
+switch (G__29375) {
+case 1:
+return reitit.impl.path_params.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
+
+break;
+case 2:
+return reitit.impl.path_params.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
+
+break;
+default:
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
+
+}
 });
+
+(reitit.impl.path_params.cljs$core$IFn$_invoke$arity$1 = (function (params){
+return reitit.impl.path_params.cljs$core$IFn$_invoke$arity$2(params,null);
+}));
+
+(reitit.impl.path_params.cljs$core$IFn$_invoke$arity$2 = (function (params,p__29376){
+var map__29377 = p__29376;
+var map__29377__$1 = cljs.core.__destructure_map(map__29377);
+var url_encode_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__29377__$1,new cljs.core.Keyword(null,"url-encode?","url-encode?",1474619738),true);
+if(cljs.core.truth_(url_encode_QMARK_)){
+return reitit.impl.maybe_map_values((function (p1__29372_SHARP_){
+return reitit.impl.url_encode(reitit.impl.into_string(p1__29372_SHARP_));
+}),params);
+} else {
+return reitit.impl.maybe_map_values((function (p1__29373_SHARP_){
+return reitit.impl.into_string(p1__29373_SHARP_);
+}),params);
+}
+}));
+
+(reitit.impl.path_params.cljs$lang$maxFixedArity = 2);
+
 reitit.impl.query_parameter = (function reitit$impl$query_parameter(k,v){
-return [reitit.impl.form_encode(reitit.impl.into_string(k)),"=",reitit.impl.form_encode(reitit.impl.into_string(v))].join('');
+return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(reitit.impl.form_encode(reitit.impl.into_string(k)))+"="+cljs.core.str.cljs$core$IFn$_invoke$arity$1(reitit.impl.form_encode(reitit.impl.into_string(v))));
 });
 /**
  * shallow transform of query parameters into query string
  */
 reitit.impl.query_string = (function reitit$impl$query_string(params){
-return clojure.string.join.cljs$core$IFn$_invoke$arity$2("&",cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p__28263){
-var vec__28264 = p__28263;
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28264,(0),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28264,(1),null);
+return clojure.string.join.cljs$core$IFn$_invoke$arity$2("&",cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p__29378){
+var vec__29379 = p__29378;
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29379,(0),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29379,(1),null);
 if(((cljs.core.sequential_QMARK_(v)) || (cljs.core.set_QMARK_(v)))){
 if(cljs.core.seq(v)){
 return clojure.string.join.cljs$core$IFn$_invoke$arity$2("&",cljs.core.map.cljs$core$IFn$_invoke$arity$3(reitit.impl.query_parameter,cljs.core.repeat.cljs$core$IFn$_invoke$arity$1(k),v));

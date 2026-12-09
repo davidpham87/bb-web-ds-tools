@@ -1,3 +1,10 @@
+import "./cljs_env.js";
+import "./goog.debug.entrypointregistry.js";
+import "./goog.dom.dom.js";
+import "./goog.dom.tagname.js";
+import "./goog.functions.functions.js";
+import "./goog.labs.useragent.browser.js";
+import "./goog.labs.useragent.engine.js";
 goog.provide("goog.async.nextTick");
 goog.require("goog.debug.entryPointRegistry");
 goog.require("goog.dom");

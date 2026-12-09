@@ -29,18 +29,22 @@ var module$shadow_js_shim_module$react_dom=$CLJS.module$shadow_js_shim_module$re
 var meta_merge=$CLJS.meta_merge || ($CLJS.meta_merge = {});
 var goog=$CLJS.goog || ($CLJS.goog = {});
 var reagent=$CLJS.reagent || ($CLJS.reagent = {});
-var module$shadow_js_shim_module$$js_joda$core=$CLJS.module$shadow_js_shim_module$$js_joda$core || ($CLJS.module$shadow_js_shim_module$$js_joda$core = {});
 var camel_snake_kebab=$CLJS.camel_snake_kebab || ($CLJS.camel_snake_kebab = {});
 var module$shadow_js_shim_module$js_yaml=$CLJS.module$shadow_js_shim_module$js_yaml || ($CLJS.module$shadow_js_shim_module$js_yaml = {});
+var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$sql$sql_contribution = {});
+var module$shadow_js_shim_module$lz_string=$CLJS.module$shadow_js_shim_module$lz_string || ($CLJS.module$shadow_js_shim_module$lz_string = {});
 var portal=$CLJS.portal || ($CLJS.portal = {});
 var edamame=$CLJS.edamame || ($CLJS.edamame = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution = {});
 var datascript=$CLJS.datascript || ($CLJS.datascript = {});
+var module$shadow_js_shim_module$$bokuweb$zstd_wasm=$CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm || ($CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm = {});
 var malli=$CLJS.malli || ($CLJS.malli = {});
+var module$shadow_js_shim_module$$duckdb$duckdb_wasm=$CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm || ($CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm = {});
 var me=$CLJS.me || ($CLJS.me = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api = {});
+var extend_clj=$CLJS.extend_clj || ($CLJS.extend_clj = {});
 var com=$CLJS.com || ($CLJS.com = {});
 
 $CLJS.SHADOW_ENV.setLoaded("edamame.impl.parser.js");
@@ -56,8 +60,8 @@ edamame.impl.parser.Exception = Error;
  *   optional parameter.
  */
 edamame.impl.parser.throw_reader = (function edamame$impl$parser$throw_reader(var_args){
-var G__38720 = arguments.length;
-switch (G__38720) {
+var G__38007 = arguments.length;
+switch (G__38007) {
 case 3:
 return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(arguments[(1)]),(arguments[(2)]));
 
@@ -71,7 +75,7 @@ return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$5((arguments
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -94,8 +98,8 @@ throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2(msg,cljs.core.merge.cljs$c
 (edamame.impl.parser.throw_reader.cljs$lang$maxFixedArity = 5);
 
 edamame.impl.parser.dispatch_macro_QMARK_ = (function edamame$impl$parser$dispatch_macro_QMARK_(ch){
-var G__38730 = ch;
-switch (G__38730) {
+var G__38014 = ch;
+switch (G__38014) {
 case "^":
 case "'":
 case "(":
@@ -115,8 +119,8 @@ return false;
 }
 });
 edamame.impl.parser.macro_QMARK_ = (function edamame$impl$parser$macro_QMARK_(ch){
-var G__38734 = ch;
-switch (G__38734) {
+var G__38015 = ch;
+switch (G__38015) {
 case ":":
 case ";":
 case "'":
@@ -143,8 +147,8 @@ return false;
 }
 });
 edamame.impl.parser.macro_terminating_QMARK_ = (function edamame$impl$parser$macro_terminating_QMARK_(ch){
-var G__38737 = ch;
-switch (G__38737) {
+var G__38017 = ch;
+switch (G__38017) {
 case "\"":
 case ";":
 case "@":
@@ -167,11 +171,11 @@ return false;
 }
 });
 edamame.impl.parser.whitespace_QMARK_ = (function edamame$impl$parser$whitespace_QMARK_(c){
-var and__5023__auto__ = c;
-if(cljs.core.truth_(and__5023__auto__)){
+var and__5160__auto__ = c;
+if(cljs.core.truth_(and__5160__auto__)){
 return ((-1) < ["\r","\n","\t"," ",","].indexOf(c));
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 });
 /**
@@ -181,13 +185,13 @@ edamame.impl.parser.read_token = (function edamame$impl$parser$read_token(rdr,_k
 var sb = (new goog.string.StringBuffer());
 var ch = initch;
 while(true){
-if(cljs.core.truth_((function (){var or__5025__auto__ = edamame.impl.parser.whitespace_QMARK_(ch);
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+if(cljs.core.truth_((function (){var or__5162__auto__ = edamame.impl.parser.whitespace_QMARK_(ch);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
-var or__5025__auto____$1 = edamame.impl.parser.macro_terminating_QMARK_(ch);
-if(cljs.core.truth_(or__5025__auto____$1)){
-return or__5025__auto____$1;
+var or__5162__auto____$1 = edamame.impl.parser.macro_terminating_QMARK_(ch);
+if(cljs.core.truth_(or__5162__auto____$1)){
+return or__5162__auto____$1;
 } else {
 return (ch == null);
 }
@@ -198,12 +202,12 @@ rdr.cljs$tools$reader$reader_types$IPushbackReader$unread$arity$2(null,ch);
 } else {
 }
 
-return cljs.core.str.cljs$core$IFn$_invoke$arity$1(sb);
+return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sb));
 } else {
-var G__39275 = sb.append(ch);
-var G__39276 = rdr.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
-sb = G__39275;
-ch = G__39276;
+var G__38705 = sb.append(ch);
+var G__38706 = rdr.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
+sb = G__38705;
+ch = G__38706;
 continue;
 }
 break;
@@ -217,7 +221,7 @@ return s.length;
  */
 edamame.impl.parser.parse_long_STAR_ = (function edamame$impl$parser$parse_long_STAR_(c){
 var x = parseInt(c);
-if(cljs.core.NaN_QMARK_(x)){
+if(cljs.core.truth_(cljs.core.NaN_QMARK_(x))){
 return null;
 } else {
 return x;
@@ -244,13 +248,13 @@ return null;
  * Parses a string into a vector of the namespace and symbol
  */
 edamame.impl.parser.parse_symbol = (function edamame$impl$parser$parse_symbol(token){
-if(cljs.core.truth_((function (){var or__5025__auto__ = cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("",token);
-if(or__5025__auto__){
-return or__5025__auto__;
+if(cljs.core.truth_((function (){var or__5162__auto__ = cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("",token);
+if(or__5162__auto__){
+return or__5162__auto__;
 } else {
-var or__5025__auto____$1 = token.endsWith(":");
-if(cljs.core.truth_(or__5025__auto____$1)){
-return or__5025__auto____$1;
+var or__5162__auto____$1 = token.endsWith(":");
+if(cljs.core.truth_(or__5162__auto____$1)){
+return or__5162__auto____$1;
 } else {
 return token.startsWith("::");
 }
@@ -259,11 +263,11 @@ return token.startsWith("::");
 return null;
 } else {
 var ns_idx = token.indexOf("/");
-var temp__5823__auto__ = (function (){var and__5023__auto__ = (ns_idx > (0));
-if(and__5023__auto__){
+var temp__5823__auto__ = (function (){var and__5160__auto__ = (ns_idx > (0));
+if(and__5160__auto__){
 return cljs.core.subs.cljs$core$IFn$_invoke$arity$3(token,(0),ns_idx);
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 })();
 if(cljs.core.truth_(temp__5823__auto__)){
@@ -297,47 +301,50 @@ return null;
 }
 });
 edamame.impl.parser.number_literal_QMARK_ = cljs.core.deref(new cljs.core.Var(function(){return cljs.tools.reader.impl.commons.number_literal_QMARK_;},new cljs.core.Symbol("cljs.tools.reader.impl.commons","number-literal?","cljs.tools.reader.impl.commons/number-literal?",-1450304800,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"tag","tag",-1290361223),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[new cljs.core.Symbol(null,"cljs.tools.reader.impl.commons","cljs.tools.reader.impl.commons",1569241026,null),new cljs.core.Symbol(null,"number-literal?","number-literal?",843787662,null),"cljs/tools/reader/impl/commons.cljs",31,1,20,20,new cljs.core.Symbol(null,"boolean","boolean",-278886877,null),cljs.core.list(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [cljs.core.with_meta(new cljs.core.Symbol(null,"reader","reader",1810192380,null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"tag","tag",-1290361223),new cljs.core.Symbol(null,"not-native","not-native",-236392494,null)], null)),new cljs.core.Symbol(null,"initch","initch",946908919,null)], null)),"Checks whether the reader is at the start of a number literal",((cljs.tools.reader.impl.commons.number_literal_QMARK_)?cljs.tools.reader.impl.commons.number_literal_QMARK_.cljs$lang$test:null)])));
-edamame.impl.parser.escape_char = cljs.core.deref(new cljs.core.Var(function(){return cljs.tools.reader.edn.escape_char;},new cljs.core.Symbol("cljs.tools.reader.edn","escape-char","cljs.tools.reader.edn/escape-char",17562632,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"private","private",-558947994),new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[true,new cljs.core.Symbol(null,"cljs.tools.reader.edn","cljs.tools.reader.edn",-1275821532,null),new cljs.core.Symbol(null,"escape-char","escape-char",-2072670949,null),"cljs/tools/reader/edn.cljs",19,1,217,217,cljs.core.list(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"sb","sb",-1249746442,null),new cljs.core.Symbol(null,"rdr","rdr",190007785,null)], null)),null,(cljs.core.truth_(cljs.tools.reader.edn.escape_char)?cljs.tools.reader.edn.escape_char.cljs$lang$test:null)])));
-edamame.impl.parser.read_char_STAR_ = cljs.core.deref(new cljs.core.Var(function(){return cljs.tools.reader.edn.read_char_STAR_;},new cljs.core.Symbol("cljs.tools.reader.edn","read-char*","cljs.tools.reader.edn/read-char*",-606185164,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"private","private",-558947994),new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[true,new cljs.core.Symbol(null,"cljs.tools.reader.edn","cljs.tools.reader.edn",-1275821532,null),new cljs.core.Symbol(null,"read-char*","read-char*",1494526523,null),"cljs/tools/reader/edn.cljs",18,1,118,118,cljs.core.list(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"rdr","rdr",190007785,null),new cljs.core.Symbol(null,"backslash","backslash",-863649243,null),new cljs.core.Symbol(null,"opts","opts",1795607228,null)], null)),null,(cljs.core.truth_(cljs.tools.reader.edn.read_char_STAR_)?cljs.tools.reader.edn.read_char_STAR_.cljs$lang$test:null)])));
-edamame.impl.parser.read_symbolic_value = cljs.core.deref(new cljs.core.Var(function(){return cljs.tools.reader.edn.read_symbolic_value;},new cljs.core.Symbol("cljs.tools.reader.edn","read-symbolic-value","cljs.tools.reader.edn/read-symbolic-value",111468855,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"private","private",-558947994),new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[true,new cljs.core.Symbol(null,"cljs.tools.reader.edn","cljs.tools.reader.edn",-1275821532,null),new cljs.core.Symbol(null,"read-symbolic-value","read-symbolic-value",-100790078,null),"cljs/tools/reader/edn.cljs",27,1,324,324,cljs.core.list(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"rdr","rdr",190007785,null),new cljs.core.Symbol(null,"_","_",-1201019570,null),new cljs.core.Symbol(null,"opts","opts",1795607228,null)], null)),null,(cljs.core.truth_(cljs.tools.reader.edn.read_symbolic_value)?cljs.tools.reader.edn.read_symbolic_value.cljs$lang$test:null)])));
-edamame.impl.parser.read_number = (function edamame$impl$parser$read_number(ctx,rdr,initch){
-var sb = (function (){var G__38753 = (new goog.string.StringBuffer());
-G__38753.append(initch);
 
-return G__38753;
+edamame.impl.parser.escape_char = cljs.core.deref(new cljs.core.Var(function(){return cljs.tools.reader.edn.escape_char;},new cljs.core.Symbol("cljs.tools.reader.edn","escape-char","cljs.tools.reader.edn/escape-char",17562632,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"private","private",-558947994),new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[true,new cljs.core.Symbol(null,"cljs.tools.reader.edn","cljs.tools.reader.edn",-1275821532,null),new cljs.core.Symbol(null,"escape-char","escape-char",-2072670949,null),"cljs/tools/reader/edn.cljs",19,1,220,220,cljs.core.list(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"sb","sb",-1249746442,null),new cljs.core.Symbol(null,"rdr","rdr",190007785,null)], null)),null,(cljs.core.truth_(cljs.tools.reader.edn.escape_char)?cljs.tools.reader.edn.escape_char.cljs$lang$test:null)])));
+
+edamame.impl.parser.read_char_STAR_ = cljs.core.deref(new cljs.core.Var(function(){return cljs.tools.reader.edn.read_char_STAR_;},new cljs.core.Symbol("cljs.tools.reader.edn","read-char*","cljs.tools.reader.edn/read-char*",-606185164,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"private","private",-558947994),new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[true,new cljs.core.Symbol(null,"cljs.tools.reader.edn","cljs.tools.reader.edn",-1275821532,null),new cljs.core.Symbol(null,"read-char*","read-char*",1494526523,null),"cljs/tools/reader/edn.cljs",18,1,120,120,cljs.core.list(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"rdr","rdr",190007785,null),new cljs.core.Symbol(null,"backslash","backslash",-863649243,null),new cljs.core.Symbol(null,"opts","opts",1795607228,null)], null)),null,(cljs.core.truth_(cljs.tools.reader.edn.read_char_STAR_)?cljs.tools.reader.edn.read_char_STAR_.cljs$lang$test:null)])));
+
+edamame.impl.parser.read_symbolic_value = cljs.core.deref(new cljs.core.Var(function(){return cljs.tools.reader.edn.read_symbolic_value;},new cljs.core.Symbol("cljs.tools.reader.edn","read-symbolic-value","cljs.tools.reader.edn/read-symbolic-value",111468855,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"private","private",-558947994),new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[true,new cljs.core.Symbol(null,"cljs.tools.reader.edn","cljs.tools.reader.edn",-1275821532,null),new cljs.core.Symbol(null,"read-symbolic-value","read-symbolic-value",-100790078,null),"cljs/tools/reader/edn.cljs",27,1,327,327,cljs.core.list(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"rdr","rdr",190007785,null),new cljs.core.Symbol(null,"_","_",-1201019570,null),new cljs.core.Symbol(null,"opts","opts",1795607228,null)], null)),null,(cljs.core.truth_(cljs.tools.reader.edn.read_symbolic_value)?cljs.tools.reader.edn.read_symbolic_value.cljs$lang$test:null)])));
+edamame.impl.parser.read_number = (function edamame$impl$parser$read_number(ctx,rdr,initch){
+var sb = (function (){var G__38042 = (new goog.string.StringBuffer());
+G__38042.append(initch);
+
+return G__38042;
 })();
 var ch = rdr.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
 while(true){
-if(cljs.core.truth_((function (){var or__5025__auto__ = edamame.impl.parser.whitespace_QMARK_(ch);
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+if(cljs.core.truth_((function (){var or__5162__auto__ = edamame.impl.parser.whitespace_QMARK_(ch);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
-var or__5025__auto____$1 = edamame.impl.parser.macro_QMARK_(ch);
-if(cljs.core.truth_(or__5025__auto____$1)){
-return or__5025__auto____$1;
+var or__5162__auto____$1 = edamame.impl.parser.macro_QMARK_(ch);
+if(cljs.core.truth_(or__5162__auto____$1)){
+return or__5162__auto____$1;
 } else {
 return (ch == null);
 }
 }
 })())){
-var s = cljs.core.str.cljs$core$IFn$_invoke$arity$1(sb);
+var s = (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sb));
 rdr.cljs$tools$reader$reader_types$IPushbackReader$unread$arity$2(null,ch);
 
-var or__5025__auto__ = cljs.tools.reader.impl.commons.match_number(s);
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var or__5162__auto__ = cljs.tools.reader.impl.commons.match_number(s);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
-return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$3(ctx,rdr,["Invalid number: ",s].join(''));
+return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$3(ctx,rdr,(""+"Invalid number: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(s)));
 }
 } else {
-var G__39277 = (function (){var G__38754 = sb;
-G__38754.append(ch);
+var G__38715 = (function (){var G__38047 = sb;
+G__38047.append(ch);
 
-return G__38754;
+return G__38047;
 })();
-var G__39278 = rdr.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
-sb = G__39277;
-ch = G__39278;
+var G__38716 = rdr.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
+sb = G__38715;
+ch = G__38716;
 continue;
 }
 break;
@@ -355,32 +362,32 @@ var opened = reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null
 var sb = (new goog.string.StringBuffer());
 var ch = reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
 while(true){
-var G__38759 = ch;
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(null,G__38759)){
-return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$4(ctx,reader,["EOF while reading, expected ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(opened)," to match ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(opened)," at [",cljs.core.str.cljs$core$IFn$_invoke$arity$1(row),",",cljs.core.str.cljs$core$IFn$_invoke$arity$1(col),"]"].join(''),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword("edamame","expected-delimiter","edamame/expected-delimiter",93379254),cljs.core.str.cljs$core$IFn$_invoke$arity$1(opened),new cljs.core.Keyword("edamame","opened-delimiter","edamame/opened-delimiter",-1906008305),cljs.core.str.cljs$core$IFn$_invoke$arity$1(opened),new cljs.core.Keyword("edamame","opened-delimiter-loc","edamame/opened-delimiter-loc",443885208),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"row","row",-570139521),row,new cljs.core.Keyword(null,"col","col",-1959363084),col], null)], null));
+var G__38059 = ch;
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(null,G__38059)){
+return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$4(ctx,reader,(""+"EOF while reading, expected "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(opened)+" to match "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(opened)+" at ["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(row)+","+cljs.core.str.cljs$core$IFn$_invoke$arity$1(col)+"]"),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword("edamame","expected-delimiter","edamame/expected-delimiter",93379254),(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(opened)),new cljs.core.Keyword("edamame","opened-delimiter","edamame/opened-delimiter",-1906008305),(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(opened)),new cljs.core.Keyword("edamame","opened-delimiter-loc","edamame/opened-delimiter-loc",443885208),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"row","row",-570139521),row,new cljs.core.Keyword(null,"col","col",-1959363084),col], null)], null));
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("\\",G__38759)){
-var G__39279 = (function (){var G__38762 = sb;
-G__38762.append((edamame.impl.parser.escape_char.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.escape_char.cljs$core$IFn$_invoke$arity$2(sb,reader) : edamame.impl.parser.escape_char.call(null,sb,reader)));
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("\\",G__38059)){
+var G__38717 = (function (){var G__38062 = sb;
+G__38062.append((edamame.impl.parser.escape_char.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.escape_char.cljs$core$IFn$_invoke$arity$2(sb,reader) : edamame.impl.parser.escape_char.call(null,sb,reader)));
 
-return G__38762;
+return G__38062;
 })();
-var G__39280 = reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
-sb = G__39279;
-ch = G__39280;
+var G__38718 = reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
+sb = G__38717;
+ch = G__38718;
 continue;
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("\"",G__38759)){
-return cljs.core.str.cljs$core$IFn$_invoke$arity$1(sb);
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("\"",G__38059)){
+return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sb));
 } else {
-var G__39281 = (function (){var G__38768 = sb;
-G__38768.append(ch);
+var G__38721 = (function (){var G__38063 = sb;
+G__38063.append(ch);
 
-return G__38768;
+return G__38063;
 })();
-var G__39282 = reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
-sb = G__39281;
-ch = G__39282;
+var G__38722 = reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
+sb = G__38721;
+ch = G__38722;
 continue;
 
 }
@@ -417,18 +424,18 @@ this.__hash = __hash;
 this.cljs$lang$protocol_mask$partition0$ = 2230716170;
 this.cljs$lang$protocol_mask$partition1$ = 139264;
 });
-(edamame.impl.parser.Loc.prototype.cljs$core$ILookup$_lookup$arity$2 = (function (this__5323__auto__,k__5324__auto__){
+(edamame.impl.parser.Loc.prototype.cljs$core$ILookup$_lookup$arity$2 = (function (this__5469__auto__,k__5470__auto__){
 var self__ = this;
-var this__5323__auto____$1 = this;
-return this__5323__auto____$1.cljs$core$ILookup$_lookup$arity$3(null,k__5324__auto__,null);
+var this__5469__auto____$1 = this;
+return this__5469__auto____$1.cljs$core$ILookup$_lookup$arity$3(null,k__5470__auto__,null);
 }));
 
-(edamame.impl.parser.Loc.prototype.cljs$core$ILookup$_lookup$arity$3 = (function (this__5325__auto__,k38772,else__5326__auto__){
+(edamame.impl.parser.Loc.prototype.cljs$core$ILookup$_lookup$arity$3 = (function (this__5471__auto__,k38067,else__5472__auto__){
 var self__ = this;
-var this__5325__auto____$1 = this;
-var G__38778 = k38772;
-var G__38778__$1 = (((G__38778 instanceof cljs.core.Keyword))?G__38778.fqn:null);
-switch (G__38778__$1) {
+var this__5471__auto____$1 = this;
+var G__38092 = k38067;
+var G__38092__$1 = (((G__38092 instanceof cljs.core.Keyword))?G__38092.fqn:null);
+switch (G__38092__$1) {
 case "row":
 return self__.row;
 
@@ -438,139 +445,139 @@ return self__.col;
 
 break;
 default:
-return cljs.core.get.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k38772,else__5326__auto__);
+return cljs.core.get.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k38067,else__5472__auto__);
 
 }
 }));
 
-(edamame.impl.parser.Loc.prototype.cljs$core$IKVReduce$_kv_reduce$arity$3 = (function (this__5343__auto__,f__5344__auto__,init__5345__auto__){
+(edamame.impl.parser.Loc.prototype.cljs$core$IKVReduce$_kv_reduce$arity$3 = (function (this__5489__auto__,f__5490__auto__,init__5491__auto__){
 var self__ = this;
-var this__5343__auto____$1 = this;
-return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (ret__5346__auto__,p__38779){
-var vec__38780 = p__38779;
-var k__5347__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__38780,(0),null);
-var v__5348__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__38780,(1),null);
-return (f__5344__auto__.cljs$core$IFn$_invoke$arity$3 ? f__5344__auto__.cljs$core$IFn$_invoke$arity$3(ret__5346__auto__,k__5347__auto__,v__5348__auto__) : f__5344__auto__.call(null,ret__5346__auto__,k__5347__auto__,v__5348__auto__));
-}),init__5345__auto__,this__5343__auto____$1);
+var this__5489__auto____$1 = this;
+return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (ret__5492__auto__,p__38096){
+var vec__38097 = p__38096;
+var k__5493__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__38097,(0),null);
+var v__5494__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__38097,(1),null);
+return (f__5490__auto__.cljs$core$IFn$_invoke$arity$3 ? f__5490__auto__.cljs$core$IFn$_invoke$arity$3(ret__5492__auto__,k__5493__auto__,v__5494__auto__) : f__5490__auto__.call(null,ret__5492__auto__,k__5493__auto__,v__5494__auto__));
+}),init__5491__auto__,this__5489__auto____$1);
 }));
 
-(edamame.impl.parser.Loc.prototype.cljs$core$IPrintWithWriter$_pr_writer$arity$3 = (function (this__5338__auto__,writer__5339__auto__,opts__5340__auto__){
+(edamame.impl.parser.Loc.prototype.cljs$core$IPrintWithWriter$_pr_writer$arity$3 = (function (this__5484__auto__,writer__5485__auto__,opts__5486__auto__){
 var self__ = this;
-var this__5338__auto____$1 = this;
-var pr_pair__5341__auto__ = (function (keyval__5342__auto__){
-return cljs.core.pr_sequential_writer(writer__5339__auto__,cljs.core.pr_writer,""," ","",opts__5340__auto__,keyval__5342__auto__);
+var this__5484__auto____$1 = this;
+var pr_pair__5487__auto__ = (function (keyval__5488__auto__){
+return cljs.core.pr_sequential_writer(writer__5485__auto__,cljs.core.pr_writer,""," ","",opts__5486__auto__,keyval__5488__auto__);
 });
-return cljs.core.pr_sequential_writer(writer__5339__auto__,pr_pair__5341__auto__,"#edamame.impl.parser.Loc{",", ","}",opts__5340__auto__,cljs.core.concat.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"row","row",-570139521),self__.row],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"col","col",-1959363084),self__.col],null))], null),self__.__extmap));
+return cljs.core.pr_sequential_writer(writer__5485__auto__,pr_pair__5487__auto__,"#edamame.impl.parser.Loc{",", ","}",opts__5486__auto__,cljs.core.concat.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"row","row",-570139521),self__.row],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"col","col",-1959363084),self__.col],null))], null),self__.__extmap));
 }));
 
-(edamame.impl.parser.Loc.prototype.cljs$core$IIterable$_iterator$arity$1 = (function (G__38771){
+(edamame.impl.parser.Loc.prototype.cljs$core$IIterable$_iterator$arity$1 = (function (G__38066){
 var self__ = this;
-var G__38771__$1 = this;
-return (new cljs.core.RecordIter((0),G__38771__$1,2,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"row","row",-570139521),new cljs.core.Keyword(null,"col","col",-1959363084)], null),(cljs.core.truth_(self__.__extmap)?cljs.core._iterator(self__.__extmap):cljs.core.nil_iter())));
+var G__38066__$1 = this;
+return (new cljs.core.RecordIter((0),G__38066__$1,2,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"row","row",-570139521),new cljs.core.Keyword(null,"col","col",-1959363084)], null),(cljs.core.truth_(self__.__extmap)?cljs.core._iterator(self__.__extmap):cljs.core.nil_iter())));
 }));
 
-(edamame.impl.parser.Loc.prototype.cljs$core$IMeta$_meta$arity$1 = (function (this__5321__auto__){
+(edamame.impl.parser.Loc.prototype.cljs$core$IMeta$_meta$arity$1 = (function (this__5467__auto__){
 var self__ = this;
-var this__5321__auto____$1 = this;
+var this__5467__auto____$1 = this;
 return self__.__meta;
 }));
 
-(edamame.impl.parser.Loc.prototype.cljs$core$ICloneable$_clone$arity$1 = (function (this__5318__auto__){
+(edamame.impl.parser.Loc.prototype.cljs$core$ICloneable$_clone$arity$1 = (function (this__5464__auto__){
 var self__ = this;
-var this__5318__auto____$1 = this;
+var this__5464__auto____$1 = this;
 return (new edamame.impl.parser.Loc(self__.row,self__.col,self__.__meta,self__.__extmap,self__.__hash));
 }));
 
-(edamame.impl.parser.Loc.prototype.cljs$core$ICounted$_count$arity$1 = (function (this__5327__auto__){
+(edamame.impl.parser.Loc.prototype.cljs$core$ICounted$_count$arity$1 = (function (this__5473__auto__){
 var self__ = this;
-var this__5327__auto____$1 = this;
+var this__5473__auto____$1 = this;
 return (2 + cljs.core.count(self__.__extmap));
 }));
 
-(edamame.impl.parser.Loc.prototype.cljs$core$IHash$_hash$arity$1 = (function (this__5319__auto__){
+(edamame.impl.parser.Loc.prototype.cljs$core$IHash$_hash$arity$1 = (function (this__5465__auto__){
 var self__ = this;
-var this__5319__auto____$1 = this;
-var h__5134__auto__ = self__.__hash;
-if((!((h__5134__auto__ == null)))){
-return h__5134__auto__;
+var this__5465__auto____$1 = this;
+var h__5272__auto__ = self__.__hash;
+if((!((h__5272__auto__ == null)))){
+return h__5272__auto__;
 } else {
-var h__5134__auto____$1 = (function (coll__5320__auto__){
-return (1435872067 ^ cljs.core.hash_unordered_coll(coll__5320__auto__));
-})(this__5319__auto____$1);
-(self__.__hash = h__5134__auto____$1);
+var h__5272__auto____$1 = (function (coll__5466__auto__){
+return (1435872067 ^ cljs.core.hash_unordered_coll(coll__5466__auto__));
+})(this__5465__auto____$1);
+(self__.__hash = h__5272__auto____$1);
 
-return h__5134__auto____$1;
+return h__5272__auto____$1;
 }
 }));
 
-(edamame.impl.parser.Loc.prototype.cljs$core$IEquiv$_equiv$arity$2 = (function (this38773,other38774){
+(edamame.impl.parser.Loc.prototype.cljs$core$IEquiv$_equiv$arity$2 = (function (this38068,other38069){
 var self__ = this;
-var this38773__$1 = this;
-return (((!((other38774 == null)))) && ((((this38773__$1.constructor === other38774.constructor)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38773__$1.row,other38774.row)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38773__$1.col,other38774.col)) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38773__$1.__extmap,other38774.__extmap)))))))));
+var this38068__$1 = this;
+return (((!((other38069 == null)))) && ((((this38068__$1.constructor === other38069.constructor)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38068__$1.row,other38069.row)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38068__$1.col,other38069.col)) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38068__$1.__extmap,other38069.__extmap)))))))));
 }));
 
-(edamame.impl.parser.Loc.prototype.cljs$core$IMap$_dissoc$arity$2 = (function (this__5333__auto__,k__5334__auto__){
+(edamame.impl.parser.Loc.prototype.cljs$core$IMap$_dissoc$arity$2 = (function (this__5479__auto__,k__5480__auto__){
 var self__ = this;
-var this__5333__auto____$1 = this;
-if(cljs.core.contains_QMARK_(new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"col","col",-1959363084),null,new cljs.core.Keyword(null,"row","row",-570139521),null], null), null),k__5334__auto__)){
-return cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(cljs.core._with_meta(cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,this__5333__auto____$1),self__.__meta),k__5334__auto__);
+var this__5479__auto____$1 = this;
+if(cljs.core.contains_QMARK_(new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"col","col",-1959363084),null,new cljs.core.Keyword(null,"row","row",-570139521),null], null), null),k__5480__auto__)){
+return cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(cljs.core._with_meta(cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,this__5479__auto____$1),self__.__meta),k__5480__auto__);
 } else {
-return (new edamame.impl.parser.Loc(self__.row,self__.col,self__.__meta,cljs.core.not_empty(cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(self__.__extmap,k__5334__auto__)),null));
+return (new edamame.impl.parser.Loc(self__.row,self__.col,self__.__meta,cljs.core.not_empty(cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(self__.__extmap,k__5480__auto__)),null));
 }
 }));
 
-(edamame.impl.parser.Loc.prototype.cljs$core$IAssociative$_contains_key_QMARK_$arity$2 = (function (this__5330__auto__,k38772){
+(edamame.impl.parser.Loc.prototype.cljs$core$IAssociative$_contains_key_QMARK_$arity$2 = (function (this__5476__auto__,k38067){
 var self__ = this;
-var this__5330__auto____$1 = this;
-var G__38816 = k38772;
-var G__38816__$1 = (((G__38816 instanceof cljs.core.Keyword))?G__38816.fqn:null);
-switch (G__38816__$1) {
+var this__5476__auto____$1 = this;
+var G__38109 = k38067;
+var G__38109__$1 = (((G__38109 instanceof cljs.core.Keyword))?G__38109.fqn:null);
+switch (G__38109__$1) {
 case "row":
 case "col":
 return true;
 
 break;
 default:
-return cljs.core.contains_QMARK_(self__.__extmap,k38772);
+return cljs.core.contains_QMARK_(self__.__extmap,k38067);
 
 }
 }));
 
-(edamame.impl.parser.Loc.prototype.cljs$core$IAssociative$_assoc$arity$3 = (function (this__5331__auto__,k__5332__auto__,G__38771){
+(edamame.impl.parser.Loc.prototype.cljs$core$IAssociative$_assoc$arity$3 = (function (this__5477__auto__,k__5478__auto__,G__38066){
 var self__ = this;
-var this__5331__auto____$1 = this;
-var pred__38818 = cljs.core.keyword_identical_QMARK_;
-var expr__38819 = k__5332__auto__;
-if(cljs.core.truth_((pred__38818.cljs$core$IFn$_invoke$arity$2 ? pred__38818.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"row","row",-570139521),expr__38819) : pred__38818.call(null,new cljs.core.Keyword(null,"row","row",-570139521),expr__38819)))){
-return (new edamame.impl.parser.Loc(G__38771,self__.col,self__.__meta,self__.__extmap,null));
+var this__5477__auto____$1 = this;
+var pred__38112 = cljs.core.keyword_identical_QMARK_;
+var expr__38113 = k__5478__auto__;
+if(cljs.core.truth_((pred__38112.cljs$core$IFn$_invoke$arity$2 ? pred__38112.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"row","row",-570139521),expr__38113) : pred__38112.call(null,new cljs.core.Keyword(null,"row","row",-570139521),expr__38113)))){
+return (new edamame.impl.parser.Loc(G__38066,self__.col,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__38818.cljs$core$IFn$_invoke$arity$2 ? pred__38818.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"col","col",-1959363084),expr__38819) : pred__38818.call(null,new cljs.core.Keyword(null,"col","col",-1959363084),expr__38819)))){
-return (new edamame.impl.parser.Loc(self__.row,G__38771,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__38112.cljs$core$IFn$_invoke$arity$2 ? pred__38112.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"col","col",-1959363084),expr__38113) : pred__38112.call(null,new cljs.core.Keyword(null,"col","col",-1959363084),expr__38113)))){
+return (new edamame.impl.parser.Loc(self__.row,G__38066,self__.__meta,self__.__extmap,null));
 } else {
-return (new edamame.impl.parser.Loc(self__.row,self__.col,self__.__meta,cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k__5332__auto__,G__38771),null));
+return (new edamame.impl.parser.Loc(self__.row,self__.col,self__.__meta,cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k__5478__auto__,G__38066),null));
 }
 }
 }));
 
-(edamame.impl.parser.Loc.prototype.cljs$core$ISeqable$_seq$arity$1 = (function (this__5336__auto__){
+(edamame.impl.parser.Loc.prototype.cljs$core$ISeqable$_seq$arity$1 = (function (this__5482__auto__){
 var self__ = this;
-var this__5336__auto____$1 = this;
+var this__5482__auto____$1 = this;
 return cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [(new cljs.core.MapEntry(new cljs.core.Keyword(null,"row","row",-570139521),self__.row,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"col","col",-1959363084),self__.col,null))], null),self__.__extmap));
 }));
 
-(edamame.impl.parser.Loc.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (this__5322__auto__,G__38771){
+(edamame.impl.parser.Loc.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (this__5468__auto__,G__38066){
 var self__ = this;
-var this__5322__auto____$1 = this;
-return (new edamame.impl.parser.Loc(self__.row,self__.col,G__38771,self__.__extmap,self__.__hash));
+var this__5468__auto____$1 = this;
+return (new edamame.impl.parser.Loc(self__.row,self__.col,G__38066,self__.__extmap,self__.__hash));
 }));
 
-(edamame.impl.parser.Loc.prototype.cljs$core$ICollection$_conj$arity$2 = (function (this__5328__auto__,entry__5329__auto__){
+(edamame.impl.parser.Loc.prototype.cljs$core$ICollection$_conj$arity$2 = (function (this__5474__auto__,entry__5475__auto__){
 var self__ = this;
-var this__5328__auto____$1 = this;
-if(cljs.core.vector_QMARK_(entry__5329__auto__)){
-return this__5328__auto____$1.cljs$core$IAssociative$_assoc$arity$3(null,cljs.core._nth(entry__5329__auto__,(0)),cljs.core._nth(entry__5329__auto__,(1)));
+var this__5474__auto____$1 = this;
+if(cljs.core.vector_QMARK_(entry__5475__auto__)){
+return this__5474__auto____$1.cljs$core$IAssociative$_assoc$arity$3(null,cljs.core._nth(entry__5475__auto__,(0)),cljs.core._nth(entry__5475__auto__,(1)));
 } else {
-return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3(cljs.core._conj,this__5328__auto____$1,entry__5329__auto__);
+return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3(cljs.core._conj,this__5474__auto____$1,entry__5475__auto__);
 }
 }));
 
@@ -580,12 +587,12 @@ return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMP
 
 (edamame.impl.parser.Loc.cljs$lang$type = true);
 
-(edamame.impl.parser.Loc.cljs$lang$ctorPrSeq = (function (this__5369__auto__){
+(edamame.impl.parser.Loc.cljs$lang$ctorPrSeq = (function (this__5515__auto__){
 return (new cljs.core.List(null,"edamame.impl.parser/Loc",null,(1),null));
 }));
 
-(edamame.impl.parser.Loc.cljs$lang$ctorPrWriter = (function (this__5369__auto__,writer__5370__auto__){
-return cljs.core._write(writer__5370__auto__,"edamame.impl.parser/Loc");
+(edamame.impl.parser.Loc.cljs$lang$ctorPrWriter = (function (this__5515__auto__,writer__5516__auto__){
+return cljs.core._write(writer__5516__auto__,"edamame.impl.parser/Loc");
 }));
 
 /**
@@ -598,15 +605,255 @@ return (new edamame.impl.parser.Loc(row,col,null,null,null));
 /**
  * Factory function for edamame.impl.parser/Loc, taking a map of keywords to field values.
  */
-edamame.impl.parser.map__GT_Loc = (function edamame$impl$parser$map__GT_Loc(G__38777){
-var extmap__5365__auto__ = (function (){var G__38838 = cljs.core.dissoc.cljs$core$IFn$_invoke$arity$variadic(G__38777,new cljs.core.Keyword(null,"row","row",-570139521),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"col","col",-1959363084)], 0));
-if(cljs.core.record_QMARK_(G__38777)){
-return cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,G__38838);
+edamame.impl.parser.map__GT_Loc = (function edamame$impl$parser$map__GT_Loc(G__38077){
+var extmap__5511__auto__ = (function (){var G__38128 = cljs.core.dissoc.cljs$core$IFn$_invoke$arity$variadic(G__38077,new cljs.core.Keyword(null,"row","row",-570139521),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"col","col",-1959363084)], 0));
+if(cljs.core.record_QMARK_(G__38077)){
+return cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,G__38128);
 } else {
-return G__38838;
+return G__38128;
 }
 })();
-return (new edamame.impl.parser.Loc(new cljs.core.Keyword(null,"row","row",-570139521).cljs$core$IFn$_invoke$arity$1(G__38777),new cljs.core.Keyword(null,"col","col",-1959363084).cljs$core$IFn$_invoke$arity$1(G__38777),null,cljs.core.not_empty(extmap__5365__auto__),null));
+return (new edamame.impl.parser.Loc(new cljs.core.Keyword(null,"row","row",-570139521).cljs$core$IFn$_invoke$arity$1(G__38077),new cljs.core.Keyword(null,"col","col",-1959363084).cljs$core$IFn$_invoke$arity$1(G__38077),null,cljs.core.not_empty(extmap__5511__auto__),null));
+});
+
+
+/**
+* @constructor
+ * @implements {cljs.core.IRecord}
+ * @implements {cljs.core.IKVReduce}
+ * @implements {cljs.core.IEquiv}
+ * @implements {cljs.core.IHash}
+ * @implements {cljs.core.ICollection}
+ * @implements {cljs.core.ICounted}
+ * @implements {cljs.core.ISeqable}
+ * @implements {cljs.core.IMeta}
+ * @implements {cljs.core.ICloneable}
+ * @implements {cljs.core.IPrintWithWriter}
+ * @implements {cljs.core.IIterable}
+ * @implements {cljs.core.IWithMeta}
+ * @implements {cljs.core.IAssociative}
+ * @implements {cljs.core.IMap}
+ * @implements {cljs.core.ILookup}
+*/
+edamame.impl.parser.Delims = (function (expected,char$,row,col,__meta,__extmap,__hash){
+this.expected = expected;
+this.char$ = char$;
+this.row = row;
+this.col = col;
+this.__meta = __meta;
+this.__extmap = __extmap;
+this.__hash = __hash;
+this.cljs$lang$protocol_mask$partition0$ = 2230716170;
+this.cljs$lang$protocol_mask$partition1$ = 139264;
+});
+(edamame.impl.parser.Delims.prototype.cljs$core$ILookup$_lookup$arity$2 = (function (this__5469__auto__,k__5470__auto__){
+var self__ = this;
+var this__5469__auto____$1 = this;
+return this__5469__auto____$1.cljs$core$ILookup$_lookup$arity$3(null,k__5470__auto__,null);
+}));
+
+(edamame.impl.parser.Delims.prototype.cljs$core$ILookup$_lookup$arity$3 = (function (this__5471__auto__,k38140,else__5472__auto__){
+var self__ = this;
+var this__5471__auto____$1 = this;
+var G__38162 = k38140;
+var G__38162__$1 = (((G__38162 instanceof cljs.core.Keyword))?G__38162.fqn:null);
+switch (G__38162__$1) {
+case "expected":
+return self__.expected;
+
+break;
+case "char":
+return self__.char$;
+
+break;
+case "row":
+return self__.row;
+
+break;
+case "col":
+return self__.col;
+
+break;
+default:
+return cljs.core.get.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k38140,else__5472__auto__);
+
+}
+}));
+
+(edamame.impl.parser.Delims.prototype.cljs$core$IKVReduce$_kv_reduce$arity$3 = (function (this__5489__auto__,f__5490__auto__,init__5491__auto__){
+var self__ = this;
+var this__5489__auto____$1 = this;
+return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (ret__5492__auto__,p__38163){
+var vec__38164 = p__38163;
+var k__5493__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__38164,(0),null);
+var v__5494__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__38164,(1),null);
+return (f__5490__auto__.cljs$core$IFn$_invoke$arity$3 ? f__5490__auto__.cljs$core$IFn$_invoke$arity$3(ret__5492__auto__,k__5493__auto__,v__5494__auto__) : f__5490__auto__.call(null,ret__5492__auto__,k__5493__auto__,v__5494__auto__));
+}),init__5491__auto__,this__5489__auto____$1);
+}));
+
+(edamame.impl.parser.Delims.prototype.cljs$core$IPrintWithWriter$_pr_writer$arity$3 = (function (this__5484__auto__,writer__5485__auto__,opts__5486__auto__){
+var self__ = this;
+var this__5484__auto____$1 = this;
+var pr_pair__5487__auto__ = (function (keyval__5488__auto__){
+return cljs.core.pr_sequential_writer(writer__5485__auto__,cljs.core.pr_writer,""," ","",opts__5486__auto__,keyval__5488__auto__);
+});
+return cljs.core.pr_sequential_writer(writer__5485__auto__,pr_pair__5487__auto__,"#edamame.impl.parser.Delims{",", ","}",opts__5486__auto__,cljs.core.concat.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"expected","expected",1583670997),self__.expected],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"char","char",-641587586),self__.char$],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"row","row",-570139521),self__.row],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"col","col",-1959363084),self__.col],null))], null),self__.__extmap));
+}));
+
+(edamame.impl.parser.Delims.prototype.cljs$core$IIterable$_iterator$arity$1 = (function (G__38139){
+var self__ = this;
+var G__38139__$1 = this;
+return (new cljs.core.RecordIter((0),G__38139__$1,4,new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"char","char",-641587586),new cljs.core.Keyword(null,"row","row",-570139521),new cljs.core.Keyword(null,"col","col",-1959363084)], null),(cljs.core.truth_(self__.__extmap)?cljs.core._iterator(self__.__extmap):cljs.core.nil_iter())));
+}));
+
+(edamame.impl.parser.Delims.prototype.cljs$core$IMeta$_meta$arity$1 = (function (this__5467__auto__){
+var self__ = this;
+var this__5467__auto____$1 = this;
+return self__.__meta;
+}));
+
+(edamame.impl.parser.Delims.prototype.cljs$core$ICloneable$_clone$arity$1 = (function (this__5464__auto__){
+var self__ = this;
+var this__5464__auto____$1 = this;
+return (new edamame.impl.parser.Delims(self__.expected,self__.char$,self__.row,self__.col,self__.__meta,self__.__extmap,self__.__hash));
+}));
+
+(edamame.impl.parser.Delims.prototype.cljs$core$ICounted$_count$arity$1 = (function (this__5473__auto__){
+var self__ = this;
+var this__5473__auto____$1 = this;
+return (4 + cljs.core.count(self__.__extmap));
+}));
+
+(edamame.impl.parser.Delims.prototype.cljs$core$IHash$_hash$arity$1 = (function (this__5465__auto__){
+var self__ = this;
+var this__5465__auto____$1 = this;
+var h__5272__auto__ = self__.__hash;
+if((!((h__5272__auto__ == null)))){
+return h__5272__auto__;
+} else {
+var h__5272__auto____$1 = (function (coll__5466__auto__){
+return (-168220369 ^ cljs.core.hash_unordered_coll(coll__5466__auto__));
+})(this__5465__auto____$1);
+(self__.__hash = h__5272__auto____$1);
+
+return h__5272__auto____$1;
+}
+}));
+
+(edamame.impl.parser.Delims.prototype.cljs$core$IEquiv$_equiv$arity$2 = (function (this38141,other38142){
+var self__ = this;
+var this38141__$1 = this;
+return (((!((other38142 == null)))) && ((((this38141__$1.constructor === other38142.constructor)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38141__$1.expected,other38142.expected)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38141__$1.char,other38142.char)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38141__$1.row,other38142.row)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38141__$1.col,other38142.col)) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38141__$1.__extmap,other38142.__extmap)))))))))))));
+}));
+
+(edamame.impl.parser.Delims.prototype.cljs$core$IMap$_dissoc$arity$2 = (function (this__5479__auto__,k__5480__auto__){
+var self__ = this;
+var this__5479__auto____$1 = this;
+if(cljs.core.contains_QMARK_(new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"col","col",-1959363084),null,new cljs.core.Keyword(null,"expected","expected",1583670997),null,new cljs.core.Keyword(null,"char","char",-641587586),null,new cljs.core.Keyword(null,"row","row",-570139521),null], null), null),k__5480__auto__)){
+return cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(cljs.core._with_meta(cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,this__5479__auto____$1),self__.__meta),k__5480__auto__);
+} else {
+return (new edamame.impl.parser.Delims(self__.expected,self__.char$,self__.row,self__.col,self__.__meta,cljs.core.not_empty(cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(self__.__extmap,k__5480__auto__)),null));
+}
+}));
+
+(edamame.impl.parser.Delims.prototype.cljs$core$IAssociative$_contains_key_QMARK_$arity$2 = (function (this__5476__auto__,k38140){
+var self__ = this;
+var this__5476__auto____$1 = this;
+var G__38182 = k38140;
+var G__38182__$1 = (((G__38182 instanceof cljs.core.Keyword))?G__38182.fqn:null);
+switch (G__38182__$1) {
+case "expected":
+case "char":
+case "row":
+case "col":
+return true;
+
+break;
+default:
+return cljs.core.contains_QMARK_(self__.__extmap,k38140);
+
+}
+}));
+
+(edamame.impl.parser.Delims.prototype.cljs$core$IAssociative$_assoc$arity$3 = (function (this__5477__auto__,k__5478__auto__,G__38139){
+var self__ = this;
+var this__5477__auto____$1 = this;
+var pred__38184 = cljs.core.keyword_identical_QMARK_;
+var expr__38185 = k__5478__auto__;
+if(cljs.core.truth_((pred__38184.cljs$core$IFn$_invoke$arity$2 ? pred__38184.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"expected","expected",1583670997),expr__38185) : pred__38184.call(null,new cljs.core.Keyword(null,"expected","expected",1583670997),expr__38185)))){
+return (new edamame.impl.parser.Delims(G__38139,self__.char$,self__.row,self__.col,self__.__meta,self__.__extmap,null));
+} else {
+if(cljs.core.truth_((pred__38184.cljs$core$IFn$_invoke$arity$2 ? pred__38184.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"char","char",-641587586),expr__38185) : pred__38184.call(null,new cljs.core.Keyword(null,"char","char",-641587586),expr__38185)))){
+return (new edamame.impl.parser.Delims(self__.expected,G__38139,self__.row,self__.col,self__.__meta,self__.__extmap,null));
+} else {
+if(cljs.core.truth_((pred__38184.cljs$core$IFn$_invoke$arity$2 ? pred__38184.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"row","row",-570139521),expr__38185) : pred__38184.call(null,new cljs.core.Keyword(null,"row","row",-570139521),expr__38185)))){
+return (new edamame.impl.parser.Delims(self__.expected,self__.char$,G__38139,self__.col,self__.__meta,self__.__extmap,null));
+} else {
+if(cljs.core.truth_((pred__38184.cljs$core$IFn$_invoke$arity$2 ? pred__38184.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"col","col",-1959363084),expr__38185) : pred__38184.call(null,new cljs.core.Keyword(null,"col","col",-1959363084),expr__38185)))){
+return (new edamame.impl.parser.Delims(self__.expected,self__.char$,self__.row,G__38139,self__.__meta,self__.__extmap,null));
+} else {
+return (new edamame.impl.parser.Delims(self__.expected,self__.char$,self__.row,self__.col,self__.__meta,cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k__5478__auto__,G__38139),null));
+}
+}
+}
+}
+}));
+
+(edamame.impl.parser.Delims.prototype.cljs$core$ISeqable$_seq$arity$1 = (function (this__5482__auto__){
+var self__ = this;
+var this__5482__auto____$1 = this;
+return cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [(new cljs.core.MapEntry(new cljs.core.Keyword(null,"expected","expected",1583670997),self__.expected,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"char","char",-641587586),self__.char$,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"row","row",-570139521),self__.row,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"col","col",-1959363084),self__.col,null))], null),self__.__extmap));
+}));
+
+(edamame.impl.parser.Delims.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (this__5468__auto__,G__38139){
+var self__ = this;
+var this__5468__auto____$1 = this;
+return (new edamame.impl.parser.Delims(self__.expected,self__.char$,self__.row,self__.col,G__38139,self__.__extmap,self__.__hash));
+}));
+
+(edamame.impl.parser.Delims.prototype.cljs$core$ICollection$_conj$arity$2 = (function (this__5474__auto__,entry__5475__auto__){
+var self__ = this;
+var this__5474__auto____$1 = this;
+if(cljs.core.vector_QMARK_(entry__5475__auto__)){
+return this__5474__auto____$1.cljs$core$IAssociative$_assoc$arity$3(null,cljs.core._nth(entry__5475__auto__,(0)),cljs.core._nth(entry__5475__auto__,(1)));
+} else {
+return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3(cljs.core._conj,this__5474__auto____$1,entry__5475__auto__);
+}
+}));
+
+(edamame.impl.parser.Delims.getBasis = (function (){
+return new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"expected","expected",-1070764772,null),new cljs.core.Symbol(null,"char","char",998943941,null),new cljs.core.Symbol(null,"row","row",1070392006,null),new cljs.core.Symbol(null,"col","col",-318831557,null)], null);
+}));
+
+(edamame.impl.parser.Delims.cljs$lang$type = true);
+
+(edamame.impl.parser.Delims.cljs$lang$ctorPrSeq = (function (this__5515__auto__){
+return (new cljs.core.List(null,"edamame.impl.parser/Delims",null,(1),null));
+}));
+
+(edamame.impl.parser.Delims.cljs$lang$ctorPrWriter = (function (this__5515__auto__,writer__5516__auto__){
+return cljs.core._write(writer__5516__auto__,"edamame.impl.parser/Delims");
+}));
+
+/**
+ * Positional factory function for edamame.impl.parser/Delims.
+ */
+edamame.impl.parser.__GT_Delims = (function edamame$impl$parser$__GT_Delims(expected,char$,row,col){
+return (new edamame.impl.parser.Delims(expected,char$,row,col,null,null,null));
+});
+
+/**
+ * Factory function for edamame.impl.parser/Delims, taking a map of keywords to field values.
+ */
+edamame.impl.parser.map__GT_Delims = (function edamame$impl$parser$map__GT_Delims(G__38149){
+var extmap__5511__auto__ = (function (){var G__38196 = cljs.core.dissoc.cljs$core$IFn$_invoke$arity$variadic(G__38149,new cljs.core.Keyword(null,"expected","expected",1583670997),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"char","char",-641587586),new cljs.core.Keyword(null,"row","row",-570139521),new cljs.core.Keyword(null,"col","col",-1959363084)], 0));
+if(cljs.core.record_QMARK_(G__38149)){
+return cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,G__38196);
+} else {
+return G__38196;
+}
+})();
+return (new edamame.impl.parser.Delims(new cljs.core.Keyword(null,"expected","expected",1583670997).cljs$core$IFn$_invoke$arity$1(G__38149),new cljs.core.Keyword(null,"char","char",-641587586).cljs$core$IFn$_invoke$arity$1(G__38149),new cljs.core.Keyword(null,"row","row",-570139521).cljs$core$IFn$_invoke$arity$1(G__38149),new cljs.core.Keyword(null,"col","col",-1959363084).cljs$core$IFn$_invoke$arity$1(G__38149),null,cljs.core.not_empty(extmap__5511__auto__),null));
 });
 
 edamame.impl.parser.location = (function edamame$impl$parser$location(reader){
@@ -628,8 +875,8 @@ var temp__5825__auto__ = reader.cljs$tools$reader$reader_types$Reader$read_char$
 if(cljs.core.truth_(temp__5825__auto__)){
 var c = temp__5825__auto__;
 if(cljs.core.truth_(edamame.impl.parser.whitespace_QMARK_(c))){
-var G__39311 = new cljs.core.Keyword(null,"some","some",-1951079573);
-read = G__39311;
+var G__38750 = new cljs.core.Keyword(null,"some","some",-1951079573);
+read = G__38750;
 continue;
 } else {
 reader.cljs$tools$reader$reader_types$IPushbackReader$unread$arity$2(null,c);
@@ -649,9 +896,45 @@ return (v === edamame.impl.parser.non_match);
 edamame.impl.parser.throw_eof_while_reading = (function edamame$impl$parser$throw_eof_while_reading(ctx,reader){
 return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$3(ctx,reader,"EOF while reading");
 });
+/**
+ * Parses the next form. Throws an EOF error at the end of input.
+ */
+edamame.impl.parser.parse_next_or_throw_eof = (function edamame$impl$parser$parse_next_or_throw_eof(var_args){
+var G__38219 = arguments.length;
+switch (G__38219) {
+case 2:
+return edamame.impl.parser.parse_next_or_throw_eof.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
+
+break;
+case 3:
+return edamame.impl.parser.parse_next_or_throw_eof.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(arguments[(1)]),(arguments[(2)]));
+
+break;
+default:
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
+
+}
+});
+
+(edamame.impl.parser.parse_next_or_throw_eof.cljs$core$IFn$_invoke$arity$2 = (function (ctx,reader){
+return edamame.impl.parser.parse_next_or_throw_eof.cljs$core$IFn$_invoke$arity$3(ctx,reader,null);
+}));
+
+(edamame.impl.parser.parse_next_or_throw_eof.cljs$core$IFn$_invoke$arity$3 = (function (ctx,reader,desugar){
+var v = (edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$3 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$3(ctx,reader,desugar) : edamame.impl.parser.parse_next.call(null,ctx,reader,desugar));
+if((edamame.impl.parser.eof === v)){
+edamame.impl.parser.throw_eof_while_reading(ctx,reader);
+} else {
+}
+
+return v;
+}));
+
+(edamame.impl.parser.parse_next_or_throw_eof.cljs$lang$maxFixedArity = 3);
+
 edamame.impl.parser.parse_to_delimiter = (function edamame$impl$parser$parse_to_delimiter(var_args){
-var G__38872 = arguments.length;
-switch (G__38872) {
+var G__38234 = arguments.length;
+switch (G__38234) {
 case 3:
 return edamame.impl.parser.parse_to_delimiter.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(arguments[(1)]),(arguments[(2)]));
 
@@ -661,7 +944,7 @@ return edamame.impl.parser.parse_to_delimiter.cljs$core$IFn$_invoke$arity$4((arg
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -675,37 +958,37 @@ var ir_QMARK_ = cljs.tools.reader.reader_types.indexing_reader_QMARK_(reader);
 var row = ((ir_QMARK_)?reader.cljs$tools$reader$reader_types$IndexingReader$get_line_number$arity$1(null):null);
 var col = ((ir_QMARK_)?reader.cljs$tools$reader$reader_types$IndexingReader$get_column_number$arity$1(null):null);
 var opened = reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
-var ctx__$1 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(ctx,new cljs.core.Keyword("edamame.impl.parser","expected-delimiter","edamame.impl.parser/expected-delimiter",2057965803),delimiter),new cljs.core.Keyword("edamame.impl.parser","opened-delimiter","edamame.impl.parser/opened-delimiter",1199661648),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"char","char",-641587586),opened,new cljs.core.Keyword(null,"row","row",-570139521),row,new cljs.core.Keyword(null,"col","col",-1959363084),col], null));
+var ctx__$1 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(ctx,new cljs.core.Keyword(null,"delims","delims",439187590),edamame.impl.parser.__GT_Delims(delimiter,opened,row,col));
 var vals = cljs.core.transient$(into);
 while(true){
 var next_val = (edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(ctx__$1,reader) : edamame.impl.parser.parse_next.call(null,ctx__$1,reader));
-var cond_splice_QMARK_ = (function (){var G__38888 = next_val;
-var G__38888__$1 = (((G__38888 == null))?null:cljs.core.meta(G__38888));
-if((G__38888__$1 == null)){
+var cond_splice_QMARK_ = (function (){var G__38244 = next_val;
+var G__38244__$1 = (((G__38244 == null))?null:cljs.core.meta(G__38244));
+if((G__38244__$1 == null)){
 return null;
 } else {
-return new cljs.core.Keyword("edamame.impl.parser","cond-splice","edamame.impl.parser/cond-splice",1534599765).cljs$core$IFn$_invoke$arity$1(G__38888__$1);
+return new cljs.core.Keyword("edamame","read-cond-splicing","edamame/read-cond-splicing",-1992728777).cljs$core$IFn$_invoke$arity$1(G__38244__$1);
 }
 })();
 if((edamame.impl.parser.eof === next_val)){
-return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$4(ctx__$1,reader,["EOF while reading, expected ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(delimiter)," to match ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(opened)," at [",cljs.core.str.cljs$core$IFn$_invoke$arity$1(row),",",cljs.core.str.cljs$core$IFn$_invoke$arity$1(col),"]"].join(''),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword("edamame","expected-delimiter","edamame/expected-delimiter",93379254),cljs.core.str.cljs$core$IFn$_invoke$arity$1(delimiter),new cljs.core.Keyword("edamame","opened-delimiter","edamame/opened-delimiter",-1906008305),cljs.core.str.cljs$core$IFn$_invoke$arity$1(opened),new cljs.core.Keyword("edamame","opened-delimiter-loc","edamame/opened-delimiter-loc",443885208),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"row","row",-570139521),row,new cljs.core.Keyword(null,"col","col",-1959363084),col], null)], null));
+return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$4(ctx__$1,reader,(""+"EOF while reading, expected "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(delimiter)+" to match "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(opened)+" at ["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(row)+","+cljs.core.str.cljs$core$IFn$_invoke$arity$1(col)+"]"),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword("edamame","expected-delimiter","edamame/expected-delimiter",93379254),(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(delimiter)),new cljs.core.Keyword("edamame","opened-delimiter","edamame/opened-delimiter",-1906008305),(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(opened)),new cljs.core.Keyword("edamame","opened-delimiter-loc","edamame/opened-delimiter-loc",443885208),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"row","row",-570139521),row,new cljs.core.Keyword(null,"col","col",-1959363084),col], null)], null));
 } else {
 if((edamame.impl.parser.expected_delimiter === next_val)){
 return cljs.core.persistent_BANG_(vals);
 } else {
 if(cljs.core.truth_(cond_splice_QMARK_)){
 var vals__$1 = cljs.core.reduce.cljs$core$IFn$_invoke$arity$3(cljs.core.conj_BANG_,vals,next_val);
-var G__39326 = vals__$1;
-vals = G__39326;
+var G__38763 = vals__$1;
+vals = G__38763;
 continue;
 } else {
 if(edamame.impl.parser.non_match_QMARK_(next_val)){
-var G__39329 = vals;
-vals = G__39329;
+var G__38764 = vals;
+vals = G__38764;
 continue;
 } else {
-var G__39330 = cljs.core.conj_BANG_.cljs$core$IFn$_invoke$arity$2(vals,next_val);
-vals = G__39330;
+var G__38765 = cljs.core.conj_BANG_.cljs$core$IFn$_invoke$arity$2(vals,next_val);
+vals = G__38765;
 continue;
 
 }
@@ -731,7 +1014,7 @@ var sb = (new goog.string.StringBuffer());
 var ch = reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
 while(true){
 if(("\"" === ch)){
-return cljs.core.str.cljs$core$IFn$_invoke$arity$1(sb);
+return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sb));
 } else {
 if((ch == null)){
 return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$3(ctx,reader,"Error while parsing regex");
@@ -739,18 +1022,18 @@ return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$3(ctx,reader
 sb.append(ch);
 
 if(("\\" === ch)){
-var ch_39332__$1 = reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
-if((ch_39332__$1 == null)){
+var ch_38766__$1 = reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
+if((ch_38766__$1 == null)){
 edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$3(ctx,reader,"Error while parsing regex");
 } else {
 }
 
-sb.append(ch_39332__$1);
+sb.append(ch_38766__$1);
 } else {
 }
 
-var G__39335 = reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
-ch = G__39335;
+var G__38767 = reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
+ch = G__38767;
 continue;
 }
 }
@@ -759,32 +1042,32 @@ break;
 });
 edamame.impl.parser.duplicate_keys_error = (function edamame$impl$parser$duplicate_keys_error(msg,coll){
 var duplicates = (function edamame$impl$parser$duplicate_keys_error_$_duplicates(seq){
-var iter__5503__auto__ = (function edamame$impl$parser$duplicate_keys_error_$_duplicates_$_iter__38940(s__38941){
+var iter__5649__auto__ = (function edamame$impl$parser$duplicate_keys_error_$_duplicates_$_iter__38289(s__38290){
 return (new cljs.core.LazySeq(null,(function (){
-var s__38941__$1 = s__38941;
+var s__38290__$1 = s__38290;
 while(true){
-var temp__5825__auto__ = cljs.core.seq(s__38941__$1);
+var temp__5825__auto__ = cljs.core.seq(s__38290__$1);
 if(temp__5825__auto__){
-var s__38941__$2 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(s__38941__$2)){
-var c__5501__auto__ = cljs.core.chunk_first(s__38941__$2);
-var size__5502__auto__ = cljs.core.count(c__5501__auto__);
-var b__38943 = cljs.core.chunk_buffer(size__5502__auto__);
-if((function (){var i__38942 = (0);
+var s__38290__$2 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(s__38290__$2)){
+var c__5647__auto__ = cljs.core.chunk_first(s__38290__$2);
+var size__5648__auto__ = cljs.core.count(c__5647__auto__);
+var b__38292 = cljs.core.chunk_buffer(size__5648__auto__);
+if((function (){var i__38291 = (0);
 while(true){
-if((i__38942 < size__5502__auto__)){
-var vec__38958 = cljs.core._nth(c__5501__auto__,i__38942);
-var id = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__38958,(0),null);
-var freq = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__38958,(1),null);
+if((i__38291 < size__5648__auto__)){
+var vec__38294 = cljs.core._nth(c__5647__auto__,i__38291);
+var id = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__38294,(0),null);
+var freq = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__38294,(1),null);
 if((freq > (1))){
-cljs.core.chunk_append(b__38943,id);
+cljs.core.chunk_append(b__38292,id);
 
-var G__39345 = (i__38942 + (1));
-i__38942 = G__39345;
+var G__38769 = (i__38291 + (1));
+i__38291 = G__38769;
 continue;
 } else {
-var G__39346 = (i__38942 + (1));
-i__38942 = G__39346;
+var G__38770 = (i__38291 + (1));
+i__38291 = G__38770;
 continue;
 }
 } else {
@@ -793,19 +1076,19 @@ return true;
 break;
 }
 })()){
-return cljs.core.chunk_cons(cljs.core.chunk(b__38943),edamame$impl$parser$duplicate_keys_error_$_duplicates_$_iter__38940(cljs.core.chunk_rest(s__38941__$2)));
+return cljs.core.chunk_cons(cljs.core.chunk(b__38292),edamame$impl$parser$duplicate_keys_error_$_duplicates_$_iter__38289(cljs.core.chunk_rest(s__38290__$2)));
 } else {
-return cljs.core.chunk_cons(cljs.core.chunk(b__38943),null);
+return cljs.core.chunk_cons(cljs.core.chunk(b__38292),null);
 }
 } else {
-var vec__38962 = cljs.core.first(s__38941__$2);
-var id = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__38962,(0),null);
-var freq = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__38962,(1),null);
+var vec__38298 = cljs.core.first(s__38290__$2);
+var id = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__38298,(0),null);
+var freq = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__38298,(1),null);
 if((freq > (1))){
-return cljs.core.cons(id,edamame$impl$parser$duplicate_keys_error_$_duplicates_$_iter__38940(cljs.core.rest(s__38941__$2)));
+return cljs.core.cons(id,edamame$impl$parser$duplicate_keys_error_$_duplicates_$_iter__38289(cljs.core.rest(s__38290__$2)));
 } else {
-var G__39351 = cljs.core.rest(s__38941__$2);
-s__38941__$1 = G__39351;
+var G__38772 = cljs.core.rest(s__38290__$2);
+s__38290__$1 = G__38772;
 continue;
 }
 }
@@ -816,13 +1099,13 @@ break;
 }
 }),null,null));
 });
-return iter__5503__auto__(cljs.core.frequencies(seq));
+return iter__5649__auto__(cljs.core.frequencies(seq));
 });
 var dups = duplicates(coll);
 return cljs.core.apply.cljs$core$IFn$_invoke$arity$5(cljs.core.str,msg,(((cljs.core.count(dups) > (1)))?"s":null),": ",cljs.core.interpose.cljs$core$IFn$_invoke$arity$2(", ",dups));
 });
 edamame.impl.parser.throw_dup_keys = (function edamame$impl$parser$throw_dup_keys(ctx,reader,loc,kind,ks){
-return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$5(ctx,reader,edamame.impl.parser.duplicate_keys_error([clojure.string.capitalize(cljs.core.name(kind))," literal contains duplicate key"].join(''),ks),null,loc);
+return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$5(ctx,reader,edamame.impl.parser.duplicate_keys_error((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(clojure.string.capitalize(cljs.core.name(kind)))+" literal contains duplicate key"),ks),null,loc);
 });
 edamame.impl.parser.parse_set = (function edamame$impl$parser$parse_set(ctx,reader){
 var start_loc = ((cljs.tools.reader.reader_types.indexing_reader_QMARK_(reader))?edamame.impl.parser.location(reader):null);
@@ -841,35 +1124,55 @@ edamame.impl.parser.throw_dup_keys(ctx,reader,start_loc,new cljs.core.Keyword(nu
 return the_set;
 }
 });
+edamame.impl.parser.throw_eof_in_reader_conditional = (function edamame$impl$parser$throw_eof_in_reader_conditional(ctx,reader){
+var map__38307 = new cljs.core.Keyword(null,"delims","delims",439187590).cljs$core$IFn$_invoke$arity$1(ctx);
+var map__38307__$1 = cljs.core.__destructure_map(map__38307);
+var expected = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38307__$1,new cljs.core.Keyword(null,"expected","expected",1583670997));
+var row = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38307__$1,new cljs.core.Keyword(null,"row","row",-570139521));
+var col = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38307__$1,new cljs.core.Keyword(null,"col","col",-1959363084));
+var char$ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38307__$1,new cljs.core.Keyword(null,"char","char",-641587586));
+return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$4(ctx,reader,(""+"EOF while reading, expected "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(expected)+" to match "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(char$)+" at ["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(row)+","+cljs.core.str.cljs$core$IFn$_invoke$arity$1(col)+"]"),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword("edamame","expected-delimiter","edamame/expected-delimiter",93379254),(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(expected)),new cljs.core.Keyword("edamame","opened-delimiter","edamame/opened-delimiter",-1906008305),(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(char$))], null));
+});
 edamame.impl.parser.parse_first_matching_condition = (function edamame$impl$parser$parse_first_matching_condition(ctx,reader){
 var features = new cljs.core.Keyword(null,"features","features",-1146962336).cljs$core$IFn$_invoke$arity$1(ctx);
+var features_QMARK_ = (!((features == null)));
 var match = edamame.impl.parser.non_match;
 while(true){
 var k = (edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(ctx,reader) : edamame.impl.parser.parse_next.call(null,ctx,reader));
 if((edamame.impl.parser.expected_delimiter === k)){
 return match;
 } else {
-if((k instanceof cljs.core.Keyword)){
+if((edamame.impl.parser.eof === k)){
+edamame.impl.parser.throw_eof_in_reader_conditional(ctx,reader);
 } else {
-edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$3(ctx,reader,["Feature should be a keyword: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(k)].join(''));
 }
 
-var next_is_match_QMARK_ = ((edamame.impl.parser.non_match_QMARK_(match)) && (((cljs.core.contains_QMARK_(features,k)) || (cljs.core.keyword_identical_QMARK_(k,new cljs.core.Keyword(null,"default","default",-1987822328))))));
-if(next_is_match_QMARK_){
+if((k instanceof cljs.core.Keyword)){
+} else {
+edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$3(ctx,reader,(""+"Feature should be a keyword: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(k)));
+}
+
+var next_is_match_QMARK_ = (function (){var and__5160__auto__ = edamame.impl.parser.non_match_QMARK_(match);
+if(and__5160__auto__){
+var or__5162__auto__ = ((features_QMARK_)?(features.cljs$core$IFn$_invoke$arity$1 ? features.cljs$core$IFn$_invoke$arity$1(k) : features.call(null,k)):null);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return cljs.core.keyword_identical_QMARK_(k,new cljs.core.Keyword(null,"default","default",-1987822328));
+}
+} else {
+return and__5160__auto__;
+}
+})();
+if(cljs.core.truth_(next_is_match_QMARK_)){
 var match__$1 = (edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(ctx,reader) : edamame.impl.parser.parse_next.call(null,ctx,reader));
 var ctx__$1 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(ctx,new cljs.core.Keyword(null,"suppress-read","suppress-read",-1620847046),true);
 while(true){
-var next_val_39362 = (edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(ctx__$1,reader) : edamame.impl.parser.parse_next.call(null,ctx__$1,reader));
-if((edamame.impl.parser.expected_delimiter === next_val_39362)){
+var next_val_38775 = (edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(ctx__$1,reader) : edamame.impl.parser.parse_next.call(null,ctx__$1,reader));
+if((edamame.impl.parser.expected_delimiter === next_val_38775)){
 } else {
-if((edamame.impl.parser.eof === next_val_39362)){
-var delimiter_39365 = new cljs.core.Keyword("edamame.impl.parser","expected-delimiter","edamame.impl.parser/expected-delimiter",2057965803).cljs$core$IFn$_invoke$arity$1(ctx__$1);
-var map__39003_39366 = new cljs.core.Keyword("edamame.impl.parser","opened-delimiter","edamame.impl.parser/opened-delimiter",1199661648).cljs$core$IFn$_invoke$arity$1(ctx__$1);
-var map__39003_39367__$1 = cljs.core.__destructure_map(map__39003_39366);
-var row_39368 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39003_39367__$1,new cljs.core.Keyword(null,"row","row",-570139521));
-var col_39369 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39003_39367__$1,new cljs.core.Keyword(null,"col","col",-1959363084));
-var char_39370 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39003_39367__$1,new cljs.core.Keyword(null,"char","char",-641587586));
-edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$4(ctx__$1,reader,["EOF while reading, expected ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(delimiter_39365)," to match ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(char_39370)," at [",cljs.core.str.cljs$core$IFn$_invoke$arity$1(row_39368),",",cljs.core.str.cljs$core$IFn$_invoke$arity$1(col_39369),"]"].join(''),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword("edamame","expected-delimiter","edamame/expected-delimiter",93379254),cljs.core.str.cljs$core$IFn$_invoke$arity$1(delimiter_39365),new cljs.core.Keyword("edamame","opened-delimiter","edamame/opened-delimiter",-1906008305),cljs.core.str.cljs$core$IFn$_invoke$arity$1(char_39370)], null));
+if((edamame.impl.parser.eof === next_val_38775)){
+edamame.impl.parser.throw_eof_in_reader_conditional(ctx__$1,reader);
 } else {
 continue;
 }
@@ -879,16 +1182,56 @@ break;
 
 return match__$1;
 } else {
-var G__39007_39375 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(ctx,new cljs.core.Keyword(null,"suppress-read","suppress-read",-1620847046),true);
-var G__39008_39376 = reader;
-(edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(G__39007_39375,G__39008_39376) : edamame.impl.parser.parse_next.call(null,G__39007_39375,G__39008_39376));
+var G__38322_38776 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(ctx,new cljs.core.Keyword(null,"suppress-read","suppress-read",-1620847046),true);
+var G__38323_38777 = reader;
+(edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(G__38322_38776,G__38323_38777) : edamame.impl.parser.parse_next.call(null,G__38322_38776,G__38323_38777));
 
-var G__39377 = match;
-match = G__39377;
+var G__38778 = match;
+match = G__38778;
 continue;
 }
 }
 break;
+}
+});
+edamame.impl.parser.iobj_QMARK_ = (function edamame$impl$parser$iobj_QMARK_(obj){
+if((!((obj == null)))){
+if((((obj.cljs$lang$protocol_mask$partition0$ & (262144))) || ((cljs.core.PROTOCOL_SENTINEL === obj.cljs$core$IWithMeta$)))){
+return true;
+} else {
+if((!obj.cljs$lang$protocol_mask$partition0$)){
+return cljs.core.native_satisfies_QMARK_(cljs.core.IWithMeta,obj);
+} else {
+return false;
+}
+}
+} else {
+return cljs.core.native_satisfies_QMARK_(cljs.core.IWithMeta,obj);
+}
+});
+edamame.impl.parser.attach_splice = (function edamame$impl$parser$attach_splice(v,splice_QMARK_,override_QMARK_){
+if(cljs.core.truth_((function (){var and__5160__auto__ = splice_QMARK_;
+if(cljs.core.truth_(and__5160__auto__)){
+return edamame.impl.parser.iobj_QMARK_(v);
+} else {
+return and__5160__auto__;
+}
+})())){
+return cljs.core.vary_meta.cljs$core$IFn$_invoke$arity$2(v,(function (m){
+if(cljs.core.truth_((function (){var or__5162__auto__ = override_QMARK_;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return (!(cljs.core.contains_QMARK_(m,new cljs.core.Keyword("edamame","read-cond-splicing","edamame/read-cond-splicing",-1992728777))));
+}
+})())){
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(m,new cljs.core.Keyword("edamame","read-cond-splicing","edamame/read-cond-splicing",-1992728777),splice_QMARK_);
+} else {
+return m;
+}
+}));
+} else {
+return v;
 }
 });
 edamame.impl.parser.parse_reader_conditional = (function edamame$impl$parser$parse_reader_conditional(ctx,reader){
@@ -904,37 +1247,33 @@ reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
 edamame.impl.parser.skip_whitespace(ctx,reader);
 
 if(cljs.core.keyword_identical_QMARK_(new cljs.core.Keyword(null,"preserve","preserve",1276846509),opt)){
-return cljs.tools.reader.impl.utils.reader_conditional((edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(ctx,reader) : edamame.impl.parser.parse_next.call(null,ctx,reader)),splice_QMARK_);
+return cljs.tools.reader.impl.utils.reader_conditional(edamame.impl.parser.parse_next_or_throw_eof.cljs$core$IFn$_invoke$arity$2(ctx,reader),splice_QMARK_);
 } else {
 if(cljs.core.fn_QMARK_(opt)){
-var G__39014 = cljs.core.vary_meta.cljs$core$IFn$_invoke$arity$4((edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(ctx,reader) : edamame.impl.parser.parse_next.call(null,ctx,reader)),cljs.core.assoc,new cljs.core.Keyword("edamame","read-cond-splicing","edamame/read-cond-splicing",-1992728777),splice_QMARK_);
-return (opt.cljs$core$IFn$_invoke$arity$1 ? opt.cljs$core$IFn$_invoke$arity$1(G__39014) : opt.call(null,G__39014));
+var ret = (function (){var G__38339 = edamame.impl.parser.attach_splice(edamame.impl.parser.parse_next_or_throw_eof.cljs$core$IFn$_invoke$arity$2(ctx,reader),splice_QMARK_,true);
+return (opt.cljs$core$IFn$_invoke$arity$1 ? opt.cljs$core$IFn$_invoke$arity$1(G__38339) : opt.call(null,G__38339));
+})();
+return edamame.impl.parser.attach_splice(ret,splice_QMARK_,false);
 } else {
 var ir_QMARK_ = cljs.tools.reader.reader_types.indexing_reader_QMARK_(reader);
 var row = ((ir_QMARK_)?reader.cljs$tools$reader$reader_types$IndexingReader$get_line_number$arity$1(null):null);
 var col = ((ir_QMARK_)?reader.cljs$tools$reader$reader_types$IndexingReader$get_column_number$arity$1(null):null);
 var opened = reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
-var ctx__$1 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(ctx,new cljs.core.Keyword("edamame.impl.parser","expected-delimiter","edamame.impl.parser/expected-delimiter",2057965803),")"),new cljs.core.Keyword("edamame.impl.parser","opened-delimiter","edamame.impl.parser/opened-delimiter",1199661648),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"char","char",-641587586),opened,new cljs.core.Keyword(null,"row","row",-570139521),row,new cljs.core.Keyword(null,"col","col",-1959363084),col], null));
+var _ = (((opened == null))?edamame.impl.parser.throw_eof_while_reading(ctx,reader):null);
+var ctx__$1 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(ctx,new cljs.core.Keyword(null,"delims","delims",439187590),edamame.impl.parser.__GT_Delims(")",opened,row,col));
 var match = edamame.impl.parser.parse_first_matching_condition(ctx__$1,reader);
 if(edamame.impl.parser.non_match_QMARK_(match)){
 return edamame.impl.parser.continue$;
 } else {
-if(splice_QMARK_){
-return cljs.core.vary_meta.cljs$core$IFn$_invoke$arity$2(match,(function (p1__39011_SHARP_){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(p1__39011_SHARP_,new cljs.core.Keyword("edamame.impl.parser","cond-splice","edamame.impl.parser/cond-splice",1534599765),true);
-}));
-} else {
-return match;
-
-}
+return edamame.impl.parser.attach_splice(match,splice_QMARK_,true);
 }
 
 }
 }
 });
 edamame.impl.parser.get_auto_resolve = (function edamame$impl$parser$get_auto_resolve(var_args){
-var G__39016 = arguments.length;
-switch (G__39016) {
+var G__38353 = arguments.length;
+switch (G__38353) {
 case 3:
 return edamame.impl.parser.get_auto_resolve.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(arguments[(1)]),(arguments[(2)]));
 
@@ -944,7 +1283,7 @@ return edamame.impl.parser.get_auto_resolve.cljs$core$IFn$_invoke$arity$4((argum
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -955,20 +1294,20 @@ return edamame.impl.parser.get_auto_resolve.cljs$core$IFn$_invoke$arity$4(ctx,re
 
 (edamame.impl.parser.get_auto_resolve.cljs$core$IFn$_invoke$arity$4 = (function (ctx,reader,next_val,msg){
 var temp__5823__auto__ = (function (){var ar = new cljs.core.Keyword(null,"auto-resolve","auto-resolve",1851201983).cljs$core$IFn$_invoke$arity$1(ctx);
-var temp__5823__auto__ = (function (){var G__39017 = ctx;
-var G__39017__$1 = (((G__39017 == null))?null:new cljs.core.Keyword(null,"ns-state","ns-state",-532270771).cljs$core$IFn$_invoke$arity$1(G__39017));
-if((G__39017__$1 == null)){
+var temp__5823__auto__ = (function (){var G__38358 = ctx;
+var G__38358__$1 = (((G__38358 == null))?null:new cljs.core.Keyword(null,"ns-state","ns-state",-532270771).cljs$core$IFn$_invoke$arity$1(G__38358));
+if((G__38358__$1 == null)){
 return null;
 } else {
-return cljs.core.deref(G__39017__$1);
+return cljs.core.deref(G__38358__$1);
 }
 })();
 if(cljs.core.truth_(temp__5823__auto__)){
 var ns_state = temp__5823__auto__;
 return (function (alias){
-var or__5025__auto__ = (ns_state.cljs$core$IFn$_invoke$arity$1 ? ns_state.cljs$core$IFn$_invoke$arity$1(alias) : ns_state.call(null,alias));
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var or__5162__auto__ = (ns_state.cljs$core$IFn$_invoke$arity$1 ? ns_state.cljs$core$IFn$_invoke$arity$1(alias) : ns_state.call(null,alias));
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 if(cljs.core.truth_(ar)){
 return (ar.cljs$core$IFn$_invoke$arity$1 ? ar.cljs$core$IFn$_invoke$arity$1(alias) : ar.call(null,alias));
@@ -985,13 +1324,13 @@ if(cljs.core.truth_(temp__5823__auto__)){
 var v = temp__5823__auto__;
 return v;
 } else {
-return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$4(ctx,reader,(function (){var or__5025__auto__ = msg;
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$4(ctx,reader,(function (){var or__5162__auto__ = msg;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return "Use `:auto-resolve` to resolve aliases.";
 }
-})(),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"expr","expr",745722291),[":",cljs.core.str.cljs$core$IFn$_invoke$arity$1(next_val)].join('')], null));
+})(),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"expr","expr",745722291),(""+":"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(next_val))], null));
 }
 }));
 
@@ -1001,8 +1340,8 @@ return "Use `:auto-resolve` to resolve aliases.";
  * Returns namespace for given alias.
  */
 edamame.impl.parser.auto_resolve = (function edamame$impl$parser$auto_resolve(var_args){
-var G__39019 = arguments.length;
-switch (G__39019) {
+var G__38360 = arguments.length;
+switch (G__38360) {
 case 5:
 return edamame.impl.parser.auto_resolve.cljs$core$IFn$_invoke$arity$5((arguments[(0)]),(arguments[(1)]),(arguments[(2)]),(arguments[(3)]),(arguments[(4)]));
 
@@ -1012,7 +1351,7 @@ return edamame.impl.parser.auto_resolve.cljs$core$IFn$_invoke$arity$6((arguments
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -1027,21 +1366,21 @@ if(cljs.core.truth_(temp__5823__auto__)){
 var kns__$1 = temp__5823__auto__;
 return kns__$1;
 } else {
-return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$4(ctx,reader,(function (){var or__5025__auto__ = msg;
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$4(ctx,reader,(function (){var or__5162__auto__ = msg;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
-return ["Alias `",cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.symbol.cljs$core$IFn$_invoke$arity$1(kns)),"` not found in `:auto-resolve`"].join('');
+return (""+"Alias `"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.symbol.cljs$core$IFn$_invoke$arity$1(kns))+"` not found in `:auto-resolve`");
 }
-})(),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"expr","expr",745722291),[":",cljs.core.str.cljs$core$IFn$_invoke$arity$1(next_val)].join('')], null));
+})(),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"expr","expr",745722291),(""+":"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(next_val))], null));
 }
 }));
 
 (edamame.impl.parser.auto_resolve.cljs$lang$maxFixedArity = 6);
 
 edamame.impl.parser.read_symbol = (function edamame$impl$parser$read_symbol(var_args){
-var G__39021 = arguments.length;
-switch (G__39021) {
+var G__38370 = arguments.length;
+switch (G__38370) {
 case 2:
 return edamame.impl.parser.read_symbol.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -1051,7 +1390,7 @@ return edamame.impl.parser.read_symbol.cljs$core$IFn$_invoke$arity$3((arguments[
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -1064,8 +1403,8 @@ return edamame.impl.parser.read_symbol.cljs$core$IFn$_invoke$arity$3(ctx,reader,
 var temp__5825__auto__ = edamame.impl.parser.read_token(reader,new cljs.core.Keyword(null,"symbol","symbol",-1038572696),initch);
 if(cljs.core.truth_(temp__5825__auto__)){
 var token = temp__5825__auto__;
-var G__39022 = token;
-switch (G__39022) {
+var G__38371 = token;
+switch (G__38371) {
 case "nil":
 return null;
 
@@ -1083,7 +1422,7 @@ return new cljs.core.Symbol(null,"/","/",-1371932971,null);
 
 break;
 default:
-var or__5025__auto__ = (function (){var temp__5825__auto____$1 = edamame.impl.parser.parse_symbol(token);
+var or__5162__auto__ = (function (){var temp__5825__auto____$1 = edamame.impl.parser.parse_symbol(token);
 if(cljs.core.truth_(temp__5825__auto____$1)){
 var p = temp__5825__auto____$1;
 return cljs.core.symbol.cljs$core$IFn$_invoke$arity$2((p.cljs$core$IFn$_invoke$arity$1 ? p.cljs$core$IFn$_invoke$arity$1((0)) : p.call(null,(0))),(p.cljs$core$IFn$_invoke$arity$1 ? p.cljs$core$IFn$_invoke$arity$1((1)) : p.call(null,(1))));
@@ -1091,10 +1430,10 @@ return cljs.core.symbol.cljs$core$IFn$_invoke$arity$2((p.cljs$core$IFn$_invoke$a
 return null;
 }
 })();
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
-return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$4(ctx,reader,["Invalid symbol: ",token].join(''),cljs.core.update.cljs$core$IFn$_invoke$arity$4(edamame.impl.parser.location(reader),new cljs.core.Keyword(null,"col","col",-1959363084),cljs.core._,((token).length)));
+return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$4(ctx,reader,(""+"Invalid symbol: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(token)),cljs.core.update.cljs$core$IFn$_invoke$arity$4(edamame.impl.parser.location(reader),new cljs.core.Keyword(null,"col","col",-1959363084),cljs.core._,((token).length)));
 }
 
 }
@@ -1116,25 +1455,25 @@ return true;
 :null);
 var whitespace_after_QMARK_ = cljs.core.keyword_identical_QMARK_(new cljs.core.Keyword(null,"some","some",-1951079573),edamame.impl.parser.skip_whitespace(ctx,reader));
 var current_ns_QMARK_ = (cljs.core.truth_(auto_resolved_QMARK_)?("{" === reader.cljs$tools$reader$reader_types$Reader$peek_char$arity$1(null)):null);
-var _ = (cljs.core.truth_((function (){var and__5023__auto__ = cljs.core.not(current_ns_QMARK_);
-if(and__5023__auto__){
-var or__5025__auto__ = whitespace_before_QMARK_;
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var _ = (cljs.core.truth_((function (){var and__5160__auto__ = cljs.core.not(current_ns_QMARK_);
+if(and__5160__auto__){
+var or__5162__auto__ = whitespace_before_QMARK_;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return whitespace_after_QMARK_;
 }
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 })())?edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$3(ctx,reader,"Namespaced map must specify a namespace"):null);
 var prefix = (cljs.core.truth_(auto_resolved_QMARK_)?(cljs.core.truth_(current_ns_QMARK_)?null:edamame.impl.parser.read_symbol.cljs$core$IFn$_invoke$arity$2(ctx,reader)):edamame.impl.parser.read_symbol.cljs$core$IFn$_invoke$arity$2(ctx,reader));
-var the_map = (edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(ctx,reader) : edamame.impl.parser.parse_next.call(null,ctx,reader));
+var the_map = edamame.impl.parser.parse_next_or_throw_eof.cljs$core$IFn$_invoke$arity$2(ctx,reader);
 if(cljs.core.truth_(auto_resolved_QMARK_)){
 var ns = (cljs.core.truth_(current_ns_QMARK_)?new cljs.core.Keyword(null,"current","current",-1088038603):cljs.core.symbol.cljs$core$IFn$_invoke$arity$1(cljs.core.name(prefix)));
 var f = edamame.impl.parser.get_auto_resolve.cljs$core$IFn$_invoke$arity$3(ctx,reader,ns);
 var resolved_ns = edamame.impl.parser.auto_resolve.cljs$core$IFn$_invoke$arity$5(ctx,f,ns,reader,prefix);
-return cljs.core.zipmap(cljs.tools.reader.impl.utils.namespace_keys(cljs.core.str.cljs$core$IFn$_invoke$arity$1(resolved_ns),cljs.core.keys(the_map)),cljs.core.vals(the_map));
+return cljs.core.zipmap(cljs.tools.reader.impl.utils.namespace_keys((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(resolved_ns)),cljs.core.keys(the_map)),cljs.core.vals(the_map));
 } else {
 var resolved_ns = cljs.core.name(prefix);
 return cljs.core.zipmap(cljs.tools.reader.impl.utils.namespace_keys(resolved_ns,cljs.core.keys(the_map)),cljs.core.vals(the_map));
@@ -1142,16 +1481,16 @@ return cljs.core.zipmap(cljs.tools.reader.impl.utils.namespace_keys(resolved_ns,
 });
 edamame.impl.parser.parse_sharp = (function edamame$impl$parser$parse_sharp(ctx,reader){
 var c = reader.cljs$tools$reader$reader_types$Reader$peek_char$arity$1(null);
-var G__39023 = c;
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(null,G__39023)){
+var G__38376 = c;
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(null,G__38376)){
 return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$3(ctx,reader,"Unexpected EOF.");
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("!",G__39023)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("!",G__38376)){
 edamame.impl.parser.parse_comment(reader);
 
 return edamame.impl.parser.continue$;
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("\"",G__39023)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("\"",G__38376)){
 var temp__5823__auto__ = new cljs.core.Keyword(null,"regex","regex",939488856).cljs$core$IFn$_invoke$arity$1(ctx);
 if(cljs.core.truth_(temp__5823__auto__)){
 var v = temp__5823__auto__;
@@ -1165,23 +1504,18 @@ return (v.cljs$core$IFn$_invoke$arity$1 ? v.cljs$core$IFn$_invoke$arity$1(pat) :
 return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$3(ctx,reader,"Regex not allowed. Use the `:regex` option");
 }
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("#",G__39023)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("#",G__38376)){
 reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
 
 return (edamame.impl.parser.read_symbolic_value.cljs$core$IFn$_invoke$arity$3 ? edamame.impl.parser.read_symbolic_value.cljs$core$IFn$_invoke$arity$3(reader,null,null) : edamame.impl.parser.read_symbolic_value.call(null,reader,null,null));
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("'",G__39023)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("'",G__38376)){
 var temp__5823__auto__ = new cljs.core.Keyword(null,"var","var",-769682797).cljs$core$IFn$_invoke$arity$1(ctx);
 if(cljs.core.truth_(temp__5823__auto__)){
 var v = temp__5823__auto__;
 reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
 
-var next_val = (edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(ctx,reader) : edamame.impl.parser.parse_next.call(null,ctx,reader));
-if((edamame.impl.parser.eof === next_val)){
-edamame.impl.parser.throw_eof_while_reading(ctx,reader);
-} else {
-}
-
+var next_val = edamame.impl.parser.parse_next_or_throw_eof.cljs$core$IFn$_invoke$arity$2(ctx,reader);
 if(v === true){
 return (new cljs.core.List(null,new cljs.core.Symbol(null,"var","var",870848730,null),(new cljs.core.List(null,next_val,null,(1),null)),(2),null));
 } else {
@@ -1191,16 +1525,16 @@ return (v.cljs$core$IFn$_invoke$arity$1 ? v.cljs$core$IFn$_invoke$arity$1(next_v
 return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$3(ctx,reader,"Var literal not allowed. Use the `:var` option");
 }
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("(",G__39023)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("(",G__38376)){
 var temp__5823__auto__ = new cljs.core.Keyword(null,"fn","fn",-1175266204).cljs$core$IFn$_invoke$arity$1(ctx);
 if(cljs.core.truth_(temp__5823__auto__)){
 var v = temp__5823__auto__;
-if(cljs.core.truth_(new cljs.core.Keyword("edamame.impl.parser","fn-literal","edamame.impl.parser/fn-literal",-1835933155).cljs$core$IFn$_invoke$arity$1(ctx))){
+if(cljs.core.truth_(new cljs.core.Keyword(null,"fn-literal","fn-literal",-626382700).cljs$core$IFn$_invoke$arity$1(ctx))){
 return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$3(ctx,reader,"Nested fn literals not allowed.");
 } else {
-var fn_expr = (function (){var G__39024 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(ctx,new cljs.core.Keyword("edamame.impl.parser","fn-literal","edamame.impl.parser/fn-literal",-1835933155),true);
-var G__39025 = reader;
-return (edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(G__39024,G__39025) : edamame.impl.parser.parse_next.call(null,G__39024,G__39025));
+var fn_expr = (function (){var G__38379 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(ctx,new cljs.core.Keyword(null,"fn-literal","fn-literal",-626382700),true);
+var G__38380 = reader;
+return (edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(G__38379,G__38380) : edamame.impl.parser.parse_next.call(null,G__38379,G__38380));
 })();
 if(v === true){
 return edamame.impl.read_fn.read_fn(fn_expr);
@@ -1212,21 +1546,21 @@ return (v.cljs$core$IFn$_invoke$arity$1 ? v.cljs$core$IFn$_invoke$arity$1(fn_exp
 return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$3(ctx,reader,"Function literal not allowed. Use the `:fn` option");
 }
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(":",G__39023)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(":",G__38376)){
 reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
 
 return edamame.impl.parser.parse_namespaced_map(ctx,reader);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("{",G__39023)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("{",G__38376)){
 return edamame.impl.parser.parse_set(ctx,reader);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("=",G__39023)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("=",G__38376)){
 var temp__5823__auto__ = new cljs.core.Keyword(null,"read-eval","read-eval",1788733932).cljs$core$IFn$_invoke$arity$1(ctx);
 if(cljs.core.truth_(temp__5823__auto__)){
 var v = temp__5823__auto__;
 reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
 
-var next_val = (edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(ctx,reader) : edamame.impl.parser.parse_next.call(null,ctx,reader));
+var next_val = edamame.impl.parser.parse_next_or_throw_eof.cljs$core$IFn$_invoke$arity$2(ctx,reader);
 if(v === true){
 return (new cljs.core.List(null,new cljs.core.Symbol("edamame.core","read-eval","edamame.core/read-eval",1461005554,null),(new cljs.core.List(null,next_val,null,(1),null)),(2),null));
 } else {
@@ -1236,14 +1570,13 @@ return (v.cljs$core$IFn$_invoke$arity$1 ? v.cljs$core$IFn$_invoke$arity$1(next_v
 return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$3(ctx,reader,"Read-eval not allowed. Use the `:read-eval` option");
 }
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("^",G__39023)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("^",G__38376)){
 reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
 
-var meta_val = (edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$3 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$3(ctx,reader,true) : edamame.impl.parser.parse_next.call(null,ctx,reader,true));
-var val_val = cljs.core.vary_meta.cljs$core$IFn$_invoke$arity$3((edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(ctx,reader) : edamame.impl.parser.parse_next.call(null,ctx,reader)),cljs.core.merge,meta_val);
-return val_val;
+var meta_val = edamame.impl.parser.parse_next_or_throw_eof.cljs$core$IFn$_invoke$arity$3(ctx,reader,true);
+return cljs.core.vary_meta.cljs$core$IFn$_invoke$arity$3(edamame.impl.parser.parse_next_or_throw_eof.cljs$core$IFn$_invoke$arity$2(ctx,reader),cljs.core.merge,meta_val);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("?",G__39023)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("?",G__38376)){
 if(cljs.core.truth_(new cljs.core.Keyword(null,"read-cond","read-cond",1056899244).cljs$core$IFn$_invoke$arity$1(ctx))){
 } else {
 edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$3(ctx,reader,"Conditional read not allowed.");
@@ -1253,7 +1586,7 @@ reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
 
 return edamame.impl.parser.parse_reader_conditional(ctx,reader);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("_",G__39023)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("_",G__38376)){
 reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
 
 var uneval_fn = new cljs.core.Keyword(null,"uneval","uneval",1932037707).cljs$core$IFn$_invoke$arity$1(ctx);
@@ -1263,8 +1596,8 @@ var val_val = (edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? ed
 if((edamame.impl.parser.eof === val_val)){
 return edamame.impl.parser.eof;
 } else {
-var G__39026 = new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"uneval","uneval",1932037707),uneval,new cljs.core.Keyword(null,"next","next",-117701485),val_val], null);
-return (uneval_fn.cljs$core$IFn$_invoke$arity$1 ? uneval_fn.cljs$core$IFn$_invoke$arity$1(G__39026) : uneval_fn.call(null,G__39026));
+var G__38384 = new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"uneval","uneval",1932037707),uneval,new cljs.core.Keyword(null,"next","next",-117701485),val_val], null);
+return (uneval_fn.cljs$core$IFn$_invoke$arity$1 ? uneval_fn.cljs$core$IFn$_invoke$arity$1(G__38384) : uneval_fn.call(null,G__38384));
 }
 } else {
 return edamame.impl.parser.continue$;
@@ -1277,11 +1610,11 @@ return edamame.impl.parser.edn_read(ctx,reader);
 } else {
 var suppress_QMARK_ = new cljs.core.Keyword(null,"suppress-read","suppress-read",-1620847046).cljs$core$IFn$_invoke$arity$1(ctx);
 if(cljs.core.truth_(suppress_QMARK_)){
-return cljs.core.tagged_literal((edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(ctx,reader) : edamame.impl.parser.parse_next.call(null,ctx,reader)),(edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(ctx,reader) : edamame.impl.parser.parse_next.call(null,ctx,reader)));
+return cljs.core.tagged_literal(edamame.impl.parser.parse_next_or_throw_eof.cljs$core$IFn$_invoke$arity$2(ctx,reader),edamame.impl.parser.parse_next_or_throw_eof.cljs$core$IFn$_invoke$arity$2(ctx,reader));
 } else {
-var sym = (edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(ctx,reader) : edamame.impl.parser.parse_next.call(null,ctx,reader));
-var data = (edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(ctx,reader) : edamame.impl.parser.parse_next.call(null,ctx,reader));
-var f = (function (){var or__5025__auto__ = (function (){var temp__5825__auto__ = new cljs.core.Keyword(null,"readers","readers",-2118263030).cljs$core$IFn$_invoke$arity$1(ctx);
+var sym = edamame.impl.parser.parse_next_or_throw_eof.cljs$core$IFn$_invoke$arity$2(ctx,reader);
+var data = edamame.impl.parser.parse_next_or_throw_eof.cljs$core$IFn$_invoke$arity$2(ctx,reader);
+var f = (function (){var or__5162__auto__ = (function (){var temp__5825__auto__ = new cljs.core.Keyword(null,"readers","readers",-2118263030).cljs$core$IFn$_invoke$arity$1(ctx);
 if(cljs.core.truth_(temp__5825__auto__)){
 var readers = temp__5825__auto__;
 return (readers.cljs$core$IFn$_invoke$arity$1 ? readers.cljs$core$IFn$_invoke$arity$1(sym) : readers.call(null,sym));
@@ -1289,8 +1622,8 @@ return (readers.cljs$core$IFn$_invoke$arity$1 ? readers.cljs$core$IFn$_invoke$ar
 return null;
 }
 })();
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return cljs.tagged_literals._STAR_cljs_data_readers_STAR_.call(null,sym);
 }
@@ -1298,7 +1631,7 @@ return cljs.tagged_literals._STAR_cljs_data_readers_STAR_.call(null,sym);
 if(cljs.core.truth_(f)){
 return (f.cljs$core$IFn$_invoke$arity$1 ? f.cljs$core$IFn$_invoke$arity$1(data) : f.call(null,data));
 } else {
-throw (new Error(["No reader function for tag ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(sym)].join('')));
+throw (new Error((""+"No reader function for tag "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sym))));
 }
 }
 }
@@ -1317,7 +1650,7 @@ throw (new Error(["No reader function for tag ",cljs.core.str.cljs$core$IFn$_inv
 }
 });
 edamame.impl.parser.throw_odd_map = (function edamame$impl$parser$throw_odd_map(ctx,reader,loc,elements){
-return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$5(ctx,reader,["The map literal starting with ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.tools.reader.impl.inspect.inspect.cljs$core$IFn$_invoke$arity$1(cljs.core.first(elements)))," contains ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.count(elements))," form(s). Map literals must contain an even number of forms."].join(''),null,loc);
+return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$5(ctx,reader,(""+"The map literal starting with "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.tools.reader.impl.inspect.inspect.cljs$core$IFn$_invoke$arity$1(cljs.core.first(elements)))+" contains "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.count(elements))+" form(s). Map literals must contain an even number of forms."),null,loc);
 });
 edamame.impl.parser.parse_map = (function edamame$impl$parser$parse_map(ctx,reader){
 var ir_QMARK_ = cljs.tools.reader.reader_types.indexing_reader_QMARK_(reader);
@@ -1329,24 +1662,29 @@ if(cljs.core.truth_(temp__5823__auto__)){
 var mf = temp__5823__auto__;
 return cljs.core.apply.cljs$core$IFn$_invoke$arity$2(mf,elements);
 } else {
-if((c > (0))){
 if(cljs.core.odd_QMARK_(c)){
 edamame.impl.parser.throw_odd_map(ctx,reader,start_loc,elements);
 } else {
 }
 
-var ks_39417 = cljs.core.take_nth.cljs$core$IFn$_invoke$arity$2((2),elements);
-if(cljs.core.truth_(cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.distinct_QMARK_,ks_39417))){
+var i = (0);
+var m = cljs.core.transient$(cljs.core.PersistentArrayMap.EMPTY);
+while(true){
+if((i < c)){
+var m__$1 = cljs.core.assoc_BANG_.cljs$core$IFn$_invoke$arity$3(m,cljs.core.nth.cljs$core$IFn$_invoke$arity$2(elements,i),cljs.core.nth.cljs$core$IFn$_invoke$arity$2(elements,(i + (1))));
+if((cljs.core.count(m__$1) === (cljs.core.quot(i,(2)) + (1)))){
+var G__38791 = (i + (2));
+var G__38792 = m__$1;
+i = G__38791;
+m = G__38792;
+continue;
 } else {
-edamame.impl.parser.throw_dup_keys(ctx,reader,start_loc,new cljs.core.Keyword(null,"map","map",1371690461),ks_39417);
+return edamame.impl.parser.throw_dup_keys(ctx,reader,start_loc,new cljs.core.Keyword(null,"map","map",1371690461),cljs.core.take_nth.cljs$core$IFn$_invoke$arity$2((2),elements));
 }
 } else {
+return cljs.core.persistent_BANG_(m);
 }
-
-if((c <= (16))){
-return cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.array_map,elements);
-} else {
-return cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.hash_map,elements);
+break;
 }
 }
 });
@@ -1368,23 +1706,23 @@ if(cljs.core.truth_(s)){
 var auto_resolve_QMARK_ = (":" === token.charAt((0)));
 if(auto_resolve_QMARK_){
 var token__$1 = ((auto_resolve_QMARK_)?cljs.core.subs.cljs$core$IFn$_invoke$arity$2(token,(1)):token);
-var vec__39034 = s;
-var token_ns = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39034,(0),null);
-var token_name = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39034,(1),null);
+var vec__38393 = s;
+var token_ns = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__38393,(0),null);
+var token_name = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__38393,(1),null);
 if(cljs.core.truth_(token_ns)){
 var f = edamame.impl.parser.get_auto_resolve.cljs$core$IFn$_invoke$arity$3(ctx,reader,token__$1);
 var kns = edamame.impl.parser.auto_resolve.cljs$core$IFn$_invoke$arity$5(ctx,f,cljs.core.symbol.cljs$core$IFn$_invoke$arity$1(cljs.core.subs.cljs$core$IFn$_invoke$arity$2(token_ns,(1))),reader,token_ns);
-return cljs.core.keyword.cljs$core$IFn$_invoke$arity$2(cljs.core.str.cljs$core$IFn$_invoke$arity$1(kns),token_name);
+return cljs.core.keyword.cljs$core$IFn$_invoke$arity$2((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(kns)),token_name);
 } else {
 var f = edamame.impl.parser.get_auto_resolve.cljs$core$IFn$_invoke$arity$4(ctx,reader,token__$1,"Use `:auto-resolve` + `:current` to resolve current namespace.");
 var kns = edamame.impl.parser.auto_resolve.cljs$core$IFn$_invoke$arity$6(ctx,f,new cljs.core.Keyword(null,"current","current",-1088038603),reader,token__$1,"Use `:auto-resolve` + `:current` to resolve current namespace.");
-return cljs.core.keyword.cljs$core$IFn$_invoke$arity$2(cljs.core.str.cljs$core$IFn$_invoke$arity$1(kns),cljs.core.subs.cljs$core$IFn$_invoke$arity$2(token_name,(1)));
+return cljs.core.keyword.cljs$core$IFn$_invoke$arity$2((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(kns)),cljs.core.subs.cljs$core$IFn$_invoke$arity$2(token_name,(1)));
 }
 } else {
 return cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(token);
 }
 } else {
-return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$3(ctx,reader,["Invalid keyword: :",cljs.core.str.cljs$core$IFn$_invoke$arity$1(token),"."].join(''));
+return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$3(ctx,reader,(""+"Invalid keyword: :"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(token)+"."));
 }
 }
 });
@@ -1392,8 +1730,8 @@ return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$3(ctx,reader
  * Resolves syntactical sugar in metadata
  */
 edamame.impl.parser.desugar_meta = (function edamame$impl$parser$desugar_meta(var_args){
-var G__39042 = arguments.length;
-switch (G__39042) {
+var G__38397 = arguments.length;
+switch (G__38397) {
 case 1:
 return edamame.impl.parser.desugar_meta.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -1403,7 +1741,7 @@ return edamame.impl.parser.desugar_meta.cljs$core$IFn$_invoke$arity$2((arguments
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -1460,17 +1798,17 @@ reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
 
 return edamame.impl.parser.parse_sharp(ctx,reader);
 } else {
-var G__39049 = c;
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(null,G__39049)){
+var G__38412 = c;
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(null,G__38412)){
 return edamame.impl.parser.eof;
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("@",G__39049)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("@",G__38412)){
 var temp__5823__auto__ = new cljs.core.Keyword(null,"deref","deref",-145586795).cljs$core$IFn$_invoke$arity$1(ctx);
 if(cljs.core.truth_(temp__5823__auto__)){
 var v = temp__5823__auto__;
 reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
 
-var next_val = (edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(ctx,reader) : edamame.impl.parser.parse_next.call(null,ctx,reader));
+var next_val = edamame.impl.parser.parse_next_or_throw_eof.cljs$core$IFn$_invoke$arity$2(ctx,reader);
 if(v === true){
 return (new cljs.core.List(null,new cljs.core.Symbol("clojure.core","deref","clojure.core/deref",188719157,null),(new cljs.core.List(null,next_val,null,(1),null)),(2),null));
 } else {
@@ -1480,13 +1818,13 @@ return (v.cljs$core$IFn$_invoke$arity$1 ? v.cljs$core$IFn$_invoke$arity$1(next_v
 return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$3(ctx,reader,"Deref not allowed. Use the `:deref` option");
 }
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("`",G__39049)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("`",G__38412)){
 var temp__5823__auto__ = new cljs.core.Keyword(null,"syntax-quote","syntax-quote",-1233164847).cljs$core$IFn$_invoke$arity$1(ctx);
 if(cljs.core.truth_(temp__5823__auto__)){
 var v = temp__5823__auto__;
 reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
 
-var next_val = (edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(ctx,reader) : edamame.impl.parser.parse_next.call(null,ctx,reader));
+var next_val = edamame.impl.parser.parse_next_or_throw_eof.cljs$core$IFn$_invoke$arity$2(ctx,reader);
 if(((v === true) || (cljs.core.map_QMARK_(v)))){
 var gensyms = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
 var ctx__$1 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(ctx,new cljs.core.Keyword(null,"gensyms","gensyms",248713782),gensyms);
@@ -1499,21 +1837,16 @@ return (v.cljs$core$IFn$_invoke$arity$1 ? v.cljs$core$IFn$_invoke$arity$1(next_v
 return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$3(ctx,reader,"Syntax quote not allowed. Use the `:syntax-quote` option");
 }
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("\"",G__39049)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("\"",G__38412)){
 return edamame.impl.parser.parse_string_STAR_(ctx,reader);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("'",G__39049)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("'",G__38412)){
 var temp__5823__auto__ = new cljs.core.Keyword(null,"quote","quote",-262615245).cljs$core$IFn$_invoke$arity$1(ctx);
 if(cljs.core.truth_(temp__5823__auto__)){
 var v = temp__5823__auto__;
 reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
 
-var next_val = (edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(ctx,reader) : edamame.impl.parser.parse_next.call(null,ctx,reader));
-if((edamame.impl.parser.eof === next_val)){
-edamame.impl.parser.throw_eof_while_reading(ctx,reader);
-} else {
-}
-
+var next_val = edamame.impl.parser.parse_next_or_throw_eof.cljs$core$IFn$_invoke$arity$2(ctx,reader);
 if(v === true){
 return (new cljs.core.List(null,new cljs.core.Symbol(null,"quote","quote",1377916282,null),(new cljs.core.List(null,next_val,null,(1),null)),(2),null));
 } else {
@@ -1523,32 +1856,33 @@ return (v.cljs$core$IFn$_invoke$arity$1 ? v.cljs$core$IFn$_invoke$arity$1(next_v
 return edamame.impl.parser.edn_read(ctx,reader);
 }
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("(",G__39049)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("(",G__38412)){
 return edamame.impl.parser.parse_list(ctx,reader);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(")",G__39049)){
-var expected = new cljs.core.Keyword("edamame.impl.parser","expected-delimiter","edamame.impl.parser/expected-delimiter",2057965803).cljs$core$IFn$_invoke$arity$1(ctx);
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(")",G__38412)){
+var delims = new cljs.core.Keyword(null,"delims","delims",439187590).cljs$core$IFn$_invoke$arity$1(ctx);
+var expected = new cljs.core.Keyword(null,"expected","expected",1583670997).cljs$core$IFn$_invoke$arity$1(delims);
 if(cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(expected,c)){
 var loc = ((ir_QMARK_)?edamame.impl.parser.location(reader):null);
 reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
 
-return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$5(ctx,reader,["Unmatched delimiter: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(c),(cljs.core.truth_(expected)?[", expected: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(expected),(function (){var temp__5825__auto__ = new cljs.core.Keyword("edamame.impl.parser","opened-delimiter","edamame.impl.parser/opened-delimiter",1199661648).cljs$core$IFn$_invoke$arity$1(ctx);
+return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$5(ctx,reader,(""+"Unmatched delimiter: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(c)+cljs.core.str.cljs$core$IFn$_invoke$arity$1((cljs.core.truth_(expected)?(""+", expected: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(expected)+cljs.core.str.cljs$core$IFn$_invoke$arity$1((function (){var temp__5825__auto__ = delims;
 if(cljs.core.truth_(temp__5825__auto__)){
-var map__39053 = temp__5825__auto__;
-var map__39053__$1 = cljs.core.__destructure_map(map__39053);
-var row = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39053__$1,new cljs.core.Keyword(null,"row","row",-570139521));
-var col = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39053__$1,new cljs.core.Keyword(null,"col","col",-1959363084));
-var char$ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39053__$1,new cljs.core.Keyword(null,"char","char",-641587586));
-return [" to match ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(char$)," at ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [row,col], null))].join('');
+var map__38419 = temp__5825__auto__;
+var map__38419__$1 = cljs.core.__destructure_map(map__38419);
+var row = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38419__$1,new cljs.core.Keyword(null,"row","row",-570139521));
+var col = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38419__$1,new cljs.core.Keyword(null,"col","col",-1959363084));
+var char$ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38419__$1,new cljs.core.Keyword(null,"char","char",-641587586));
+return (""+" to match "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(char$)+" at "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [row,col], null)));
 } else {
 return null;
 }
-})()].join(''):null)].join(''),(function (){var map__39054 = new cljs.core.Keyword("edamame.impl.parser","opened-delimiter","edamame.impl.parser/opened-delimiter",1199661648).cljs$core$IFn$_invoke$arity$1(ctx);
-var map__39054__$1 = cljs.core.__destructure_map(map__39054);
-var char$ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39054__$1,new cljs.core.Keyword(null,"char","char",-641587586));
-var row = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39054__$1,new cljs.core.Keyword(null,"row","row",-570139521));
-var col = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39054__$1,new cljs.core.Keyword(null,"col","col",-1959363084));
-return new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword("edamame","opened-delimiter","edamame/opened-delimiter",-1906008305),cljs.core.str.cljs$core$IFn$_invoke$arity$1(char$),new cljs.core.Keyword("edamame","opened-delimiter-loc","edamame/opened-delimiter-loc",443885208),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"row","row",-570139521),row,new cljs.core.Keyword(null,"col","col",-1959363084),col], null),new cljs.core.Keyword("edamame","expected-delimiter","edamame/expected-delimiter",93379254),cljs.core.str.cljs$core$IFn$_invoke$arity$1(expected)], null);
+})())):null))),(function (){var map__38425 = delims;
+var map__38425__$1 = cljs.core.__destructure_map(map__38425);
+var char$ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38425__$1,new cljs.core.Keyword(null,"char","char",-641587586));
+var row = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38425__$1,new cljs.core.Keyword(null,"row","row",-570139521));
+var col = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38425__$1,new cljs.core.Keyword(null,"col","col",-1959363084));
+return new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword("edamame","opened-delimiter","edamame/opened-delimiter",-1906008305),(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(char$)),new cljs.core.Keyword("edamame","opened-delimiter-loc","edamame/opened-delimiter-loc",443885208),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"row","row",-570139521),row,new cljs.core.Keyword(null,"col","col",-1959363084),col], null),new cljs.core.Keyword("edamame","expected-delimiter","edamame/expected-delimiter",93379254),(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(expected))], null);
 })(),loc);
 } else {
 reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
@@ -1556,47 +1890,48 @@ reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
 return edamame.impl.parser.expected_delimiter;
 }
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(":",G__39049)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(":",G__38412)){
 return edamame.impl.parser.parse_keyword(ctx,reader);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(";",G__39049)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(";",G__38412)){
 return edamame.impl.parser.parse_comment(reader);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("[",G__39049)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("[",G__38412)){
 return edamame.impl.parser.parse_to_delimiter.cljs$core$IFn$_invoke$arity$3(ctx,reader,"]");
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("{",G__39049)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("{",G__38412)){
 return edamame.impl.parser.parse_map(ctx,reader);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("\\",G__39049)){
-var G__39056 = reader;
-var G__39057 = reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
-var G__39058 = null;
-return (edamame.impl.parser.read_char_STAR_.cljs$core$IFn$_invoke$arity$3 ? edamame.impl.parser.read_char_STAR_.cljs$core$IFn$_invoke$arity$3(G__39056,G__39057,G__39058) : edamame.impl.parser.read_char_STAR_.call(null,G__39056,G__39057,G__39058));
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("\\",G__38412)){
+var G__38426 = reader;
+var G__38427 = reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
+var G__38428 = null;
+return (edamame.impl.parser.read_char_STAR_.cljs$core$IFn$_invoke$arity$3 ? edamame.impl.parser.read_char_STAR_.cljs$core$IFn$_invoke$arity$3(G__38426,G__38427,G__38428) : edamame.impl.parser.read_char_STAR_.call(null,G__38426,G__38427,G__38428));
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("]",G__39049)){
-var expected = new cljs.core.Keyword("edamame.impl.parser","expected-delimiter","edamame.impl.parser/expected-delimiter",2057965803).cljs$core$IFn$_invoke$arity$1(ctx);
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("]",G__38412)){
+var delims = new cljs.core.Keyword(null,"delims","delims",439187590).cljs$core$IFn$_invoke$arity$1(ctx);
+var expected = new cljs.core.Keyword(null,"expected","expected",1583670997).cljs$core$IFn$_invoke$arity$1(delims);
 if(cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(expected,c)){
 var loc = ((ir_QMARK_)?edamame.impl.parser.location(reader):null);
 reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
 
-return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$5(ctx,reader,["Unmatched delimiter: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(c),(cljs.core.truth_(expected)?[", expected: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(expected),(function (){var temp__5825__auto__ = new cljs.core.Keyword("edamame.impl.parser","opened-delimiter","edamame.impl.parser/opened-delimiter",1199661648).cljs$core$IFn$_invoke$arity$1(ctx);
+return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$5(ctx,reader,(""+"Unmatched delimiter: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(c)+cljs.core.str.cljs$core$IFn$_invoke$arity$1((cljs.core.truth_(expected)?(""+", expected: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(expected)+cljs.core.str.cljs$core$IFn$_invoke$arity$1((function (){var temp__5825__auto__ = delims;
 if(cljs.core.truth_(temp__5825__auto__)){
-var map__39065 = temp__5825__auto__;
-var map__39065__$1 = cljs.core.__destructure_map(map__39065);
-var row = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39065__$1,new cljs.core.Keyword(null,"row","row",-570139521));
-var col = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39065__$1,new cljs.core.Keyword(null,"col","col",-1959363084));
-var char$ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39065__$1,new cljs.core.Keyword(null,"char","char",-641587586));
-return [" to match ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(char$)," at ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [row,col], null))].join('');
+var map__38429 = temp__5825__auto__;
+var map__38429__$1 = cljs.core.__destructure_map(map__38429);
+var row = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38429__$1,new cljs.core.Keyword(null,"row","row",-570139521));
+var col = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38429__$1,new cljs.core.Keyword(null,"col","col",-1959363084));
+var char$ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38429__$1,new cljs.core.Keyword(null,"char","char",-641587586));
+return (""+" to match "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(char$)+" at "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [row,col], null)));
 } else {
 return null;
 }
-})()].join(''):null)].join(''),(function (){var map__39066 = new cljs.core.Keyword("edamame.impl.parser","opened-delimiter","edamame.impl.parser/opened-delimiter",1199661648).cljs$core$IFn$_invoke$arity$1(ctx);
-var map__39066__$1 = cljs.core.__destructure_map(map__39066);
-var char$ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39066__$1,new cljs.core.Keyword(null,"char","char",-641587586));
-var row = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39066__$1,new cljs.core.Keyword(null,"row","row",-570139521));
-var col = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39066__$1,new cljs.core.Keyword(null,"col","col",-1959363084));
-return new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword("edamame","opened-delimiter","edamame/opened-delimiter",-1906008305),cljs.core.str.cljs$core$IFn$_invoke$arity$1(char$),new cljs.core.Keyword("edamame","opened-delimiter-loc","edamame/opened-delimiter-loc",443885208),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"row","row",-570139521),row,new cljs.core.Keyword(null,"col","col",-1959363084),col], null),new cljs.core.Keyword("edamame","expected-delimiter","edamame/expected-delimiter",93379254),cljs.core.str.cljs$core$IFn$_invoke$arity$1(expected)], null);
+})())):null))),(function (){var map__38430 = delims;
+var map__38430__$1 = cljs.core.__destructure_map(map__38430);
+var char$ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38430__$1,new cljs.core.Keyword(null,"char","char",-641587586));
+var row = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38430__$1,new cljs.core.Keyword(null,"row","row",-570139521));
+var col = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38430__$1,new cljs.core.Keyword(null,"col","col",-1959363084));
+return new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword("edamame","opened-delimiter","edamame/opened-delimiter",-1906008305),(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(char$)),new cljs.core.Keyword("edamame","opened-delimiter-loc","edamame/opened-delimiter-loc",443885208),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"row","row",-570139521),row,new cljs.core.Keyword(null,"col","col",-1959363084),col], null),new cljs.core.Keyword("edamame","expected-delimiter","edamame/expected-delimiter",93379254),(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(expected))], null);
 })(),loc);
 } else {
 reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
@@ -1604,29 +1939,30 @@ reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
 return edamame.impl.parser.expected_delimiter;
 }
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("}",G__39049)){
-var expected = new cljs.core.Keyword("edamame.impl.parser","expected-delimiter","edamame.impl.parser/expected-delimiter",2057965803).cljs$core$IFn$_invoke$arity$1(ctx);
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("}",G__38412)){
+var delims = new cljs.core.Keyword(null,"delims","delims",439187590).cljs$core$IFn$_invoke$arity$1(ctx);
+var expected = new cljs.core.Keyword(null,"expected","expected",1583670997).cljs$core$IFn$_invoke$arity$1(delims);
 if(cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(expected,c)){
 var loc = ((ir_QMARK_)?edamame.impl.parser.location(reader):null);
 reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
 
-return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$5(ctx,reader,["Unmatched delimiter: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(c),(cljs.core.truth_(expected)?[", expected: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(expected),(function (){var temp__5825__auto__ = new cljs.core.Keyword("edamame.impl.parser","opened-delimiter","edamame.impl.parser/opened-delimiter",1199661648).cljs$core$IFn$_invoke$arity$1(ctx);
+return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$5(ctx,reader,(""+"Unmatched delimiter: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(c)+cljs.core.str.cljs$core$IFn$_invoke$arity$1((cljs.core.truth_(expected)?(""+", expected: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(expected)+cljs.core.str.cljs$core$IFn$_invoke$arity$1((function (){var temp__5825__auto__ = delims;
 if(cljs.core.truth_(temp__5825__auto__)){
-var map__39073 = temp__5825__auto__;
-var map__39073__$1 = cljs.core.__destructure_map(map__39073);
-var row = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39073__$1,new cljs.core.Keyword(null,"row","row",-570139521));
-var col = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39073__$1,new cljs.core.Keyword(null,"col","col",-1959363084));
-var char$ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39073__$1,new cljs.core.Keyword(null,"char","char",-641587586));
-return [" to match ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(char$)," at ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [row,col], null))].join('');
+var map__38431 = temp__5825__auto__;
+var map__38431__$1 = cljs.core.__destructure_map(map__38431);
+var row = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38431__$1,new cljs.core.Keyword(null,"row","row",-570139521));
+var col = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38431__$1,new cljs.core.Keyword(null,"col","col",-1959363084));
+var char$ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38431__$1,new cljs.core.Keyword(null,"char","char",-641587586));
+return (""+" to match "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(char$)+" at "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [row,col], null)));
 } else {
 return null;
 }
-})()].join(''):null)].join(''),(function (){var map__39074 = new cljs.core.Keyword("edamame.impl.parser","opened-delimiter","edamame.impl.parser/opened-delimiter",1199661648).cljs$core$IFn$_invoke$arity$1(ctx);
-var map__39074__$1 = cljs.core.__destructure_map(map__39074);
-var char$ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39074__$1,new cljs.core.Keyword(null,"char","char",-641587586));
-var row = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39074__$1,new cljs.core.Keyword(null,"row","row",-570139521));
-var col = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__39074__$1,new cljs.core.Keyword(null,"col","col",-1959363084));
-return new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword("edamame","opened-delimiter","edamame/opened-delimiter",-1906008305),cljs.core.str.cljs$core$IFn$_invoke$arity$1(char$),new cljs.core.Keyword("edamame","opened-delimiter-loc","edamame/opened-delimiter-loc",443885208),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"row","row",-570139521),row,new cljs.core.Keyword(null,"col","col",-1959363084),col], null),new cljs.core.Keyword("edamame","expected-delimiter","edamame/expected-delimiter",93379254),cljs.core.str.cljs$core$IFn$_invoke$arity$1(expected)], null);
+})())):null))),(function (){var map__38432 = delims;
+var map__38432__$1 = cljs.core.__destructure_map(map__38432);
+var char$ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38432__$1,new cljs.core.Keyword(null,"char","char",-641587586));
+var row = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38432__$1,new cljs.core.Keyword(null,"row","row",-570139521));
+var col = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38432__$1,new cljs.core.Keyword(null,"col","col",-1959363084));
+return new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword("edamame","opened-delimiter","edamame/opened-delimiter",-1906008305),(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(char$)),new cljs.core.Keyword("edamame","opened-delimiter-loc","edamame/opened-delimiter-loc",443885208),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"row","row",-570139521),row,new cljs.core.Keyword(null,"col","col",-1959363084),col], null),new cljs.core.Keyword("edamame","expected-delimiter","edamame/expected-delimiter",93379254),(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(expected))], null);
 })(),loc);
 } else {
 reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
@@ -1634,24 +1970,23 @@ reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
 return edamame.impl.parser.expected_delimiter;
 }
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("^",G__39049)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("^",G__38412)){
 reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
 
-var meta_val = (edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$3 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$3(ctx,reader,true) : edamame.impl.parser.parse_next.call(null,ctx,reader,true));
-var val_val = cljs.core.vary_meta.cljs$core$IFn$_invoke$arity$3((edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(ctx,reader) : edamame.impl.parser.parse_next.call(null,ctx,reader)),cljs.core.merge,meta_val);
-return val_val;
+var meta_val = edamame.impl.parser.parse_next_or_throw_eof.cljs$core$IFn$_invoke$arity$3(ctx,reader,true);
+return cljs.core.vary_meta.cljs$core$IFn$_invoke$arity$3(edamame.impl.parser.parse_next_or_throw_eof.cljs$core$IFn$_invoke$arity$2(ctx,reader),cljs.core.merge,meta_val);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("~",G__39049)){
-var temp__5823__auto__ = (function (){var and__5023__auto__ = new cljs.core.Keyword(null,"syntax-quote","syntax-quote",-1233164847).cljs$core$IFn$_invoke$arity$1(ctx);
-if(cljs.core.truth_(and__5023__auto__)){
-var or__5025__auto__ = new cljs.core.Keyword(null,"unquote","unquote",1649741032).cljs$core$IFn$_invoke$arity$1(ctx);
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("~",G__38412)){
+var temp__5823__auto__ = (function (){var and__5160__auto__ = new cljs.core.Keyword(null,"syntax-quote","syntax-quote",-1233164847).cljs$core$IFn$_invoke$arity$1(ctx);
+if(cljs.core.truth_(and__5160__auto__)){
+var or__5162__auto__ = new cljs.core.Keyword(null,"unquote","unquote",1649741032).cljs$core$IFn$_invoke$arity$1(ctx);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return true;
 }
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 })();
 if(cljs.core.truth_(temp__5823__auto__)){
@@ -1660,23 +1995,23 @@ reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
 
 var nc = reader.cljs$tools$reader$reader_types$Reader$peek_char$arity$1(null);
 if((nc === "@")){
-var temp__5823__auto____$1 = (function (){var and__5023__auto__ = new cljs.core.Keyword(null,"syntax-quote","syntax-quote",-1233164847).cljs$core$IFn$_invoke$arity$1(ctx);
-if(cljs.core.truth_(and__5023__auto__)){
-var or__5025__auto__ = new cljs.core.Keyword(null,"unquote-splicing","unquote-splicing",1295267556).cljs$core$IFn$_invoke$arity$1(ctx);
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+var temp__5823__auto____$1 = (function (){var and__5160__auto__ = new cljs.core.Keyword(null,"syntax-quote","syntax-quote",-1233164847).cljs$core$IFn$_invoke$arity$1(ctx);
+if(cljs.core.truth_(and__5160__auto__)){
+var or__5162__auto__ = new cljs.core.Keyword(null,"unquote-splicing","unquote-splicing",1295267556).cljs$core$IFn$_invoke$arity$1(ctx);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return true;
 }
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 })();
 if(cljs.core.truth_(temp__5823__auto____$1)){
 var v__$1 = temp__5823__auto____$1;
 reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
 
-var next_val = (edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(ctx,reader) : edamame.impl.parser.parse_next.call(null,ctx,reader));
+var next_val = edamame.impl.parser.parse_next_or_throw_eof.cljs$core$IFn$_invoke$arity$2(ctx,reader);
 if(v__$1 === true){
 return (new cljs.core.List(null,new cljs.core.Symbol("clojure.core","unquote-splicing","clojure.core/unquote-splicing",-552003150,null),(new cljs.core.List(null,next_val,null,(1),null)),(2),null));
 } else {
@@ -1686,7 +2021,7 @@ return (v__$1.cljs$core$IFn$_invoke$arity$1 ? v__$1.cljs$core$IFn$_invoke$arity$
 return edamame.impl.parser.throw_reader.cljs$core$IFn$_invoke$arity$3(ctx,reader,"Syntax unquote splice not allowed. Use the `:syntax-quote` option");
 }
 } else {
-var next_val = (edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2 ? edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(ctx,reader) : edamame.impl.parser.parse_next.call(null,ctx,reader));
+var next_val = edamame.impl.parser.parse_next_or_throw_eof.cljs$core$IFn$_invoke$arity$2(ctx,reader);
 if(v === true){
 return (new cljs.core.List(null,new cljs.core.Symbol("clojure.core","unquote","clojure.core/unquote",843087510,null),(new cljs.core.List(null,next_val,null,(1),null)),(2),null));
 } else {
@@ -1723,27 +2058,12 @@ return edamame.impl.parser.read_symbol.cljs$core$IFn$_invoke$arity$3(ctx,reader,
 }
 }
 });
-edamame.impl.parser.iobj_QMARK_ = (function edamame$impl$parser$iobj_QMARK_(obj){
-if((!((obj == null)))){
-if((((obj.cljs$lang$protocol_mask$partition0$ & (262144))) || ((cljs.core.PROTOCOL_SENTINEL === obj.cljs$core$IWithMeta$)))){
-return true;
-} else {
-if((!obj.cljs$lang$protocol_mask$partition0$)){
-return cljs.core.native_satisfies_QMARK_(cljs.core.IWithMeta,obj);
-} else {
-return false;
-}
-}
-} else {
-return cljs.core.native_satisfies_QMARK_(cljs.core.IWithMeta,obj);
-}
-});
 edamame.impl.parser.buf = (function edamame$impl$parser$buf(reader){
 return new cljs.core.Keyword(null,"buffer","buffer",617295198).cljs$core$IFn$_invoke$arity$1(cljs.core.deref(reader.frames));
 });
 edamame.impl.parser.parse_next = (function edamame$impl$parser$parse_next(var_args){
-var G__39083 = arguments.length;
-switch (G__39083) {
+var G__38451 = arguments.length;
+switch (G__38451) {
 case 2:
 return edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -1753,7 +2073,7 @@ return edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$3((arguments[(
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -1765,31 +2085,32 @@ return edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$3(ctx,reader,n
 (edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$3 = (function (ctx,reader,desugar){
 while(true){
 var ir_QMARK_ = cljs.tools.reader.reader_types.indexing_reader_QMARK_(reader);
-var temp__5823__auto__ = (function (){var and__5023__auto__ = edamame.impl.parser.skip_whitespace(ctx,reader);
-if(cljs.core.truth_(and__5023__auto__)){
+var temp__5823__auto__ = (function (){var and__5160__auto__ = edamame.impl.parser.skip_whitespace(ctx,reader);
+if(cljs.core.truth_(and__5160__auto__)){
 return cljs.tools.reader.reader_types.peek_char(reader);
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 })();
 if(cljs.core.truth_(temp__5823__auto__)){
 var c = temp__5823__auto__;
-var loc = ((ir_QMARK_)?edamame.impl.parser.location(reader):null);
+var start_row = ((ir_QMARK_)?cljs.tools.reader.reader_types.get_line_number(reader):null);
+var start_col = ((ir_QMARK_)?cljs.tools.reader.reader_types.get_column_number(reader):null);
 var log_QMARK_ = new cljs.core.Keyword(null,"source","source",-433931539).cljs$core$IFn$_invoke$arity$1(ctx);
 var buf = (cljs.core.truth_(log_QMARK_)?edamame.impl.parser.buf(reader):null);
 var offset = (cljs.core.truth_(log_QMARK_)?buf.getLength():null);
-var obj = (cljs.core.truth_(log_QMARK_)?cljs.tools.reader.reader_types.log_source_STAR_(reader,((function (ctx,reader,desugar,loc,log_QMARK_,buf,offset,c,temp__5823__auto__,ir_QMARK_){
+var obj = (cljs.core.truth_(log_QMARK_)?cljs.tools.reader.reader_types.log_source_STAR_(reader,((function (ctx,reader,desugar,start_row,start_col,log_QMARK_,buf,offset,c,temp__5823__auto__,ir_QMARK_){
 return (function (){
 return edamame.impl.parser.dispatch(ctx,reader,c);
-});})(ctx,reader,desugar,loc,log_QMARK_,buf,offset,c,temp__5823__auto__,ir_QMARK_))
+});})(ctx,reader,desugar,start_row,start_col,log_QMARK_,buf,offset,c,temp__5823__auto__,ir_QMARK_))
 ):edamame.impl.parser.dispatch(ctx,reader,c));
 if((edamame.impl.parser.continue$ === obj)){
-var G__39440 = ctx;
-var G__39441 = reader;
-var G__39442 = desugar;
-ctx = G__39440;
-reader = G__39441;
-desugar = G__39442;
+var G__38800 = ctx;
+var G__38801 = reader;
+var G__38802 = desugar;
+ctx = G__38800;
+reader = G__38801;
+desugar = G__38802;
 continue;
 } else {
 if((edamame.impl.parser.expected_delimiter === obj)){
@@ -1797,11 +2118,11 @@ return obj;
 } else {
 var auto_resolve_ns = new cljs.core.Keyword(null,"auto-resolve-ns","auto-resolve-ns",-417488467).cljs$core$IFn$_invoke$arity$1(ctx);
 var _ = (cljs.core.truth_(auto_resolve_ns)?(function (){var temp__5825__auto__ = ((((cljs.core.seq_QMARK_(obj)) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Symbol(null,"ns","ns",2082130287,null),cljs.core.first(obj)))))?(function (){try{return edamame.impl.ns_parser.parse_ns_form(obj);
-}catch (e39085){if((e39085 instanceof edamame.impl.parser.Exception)){
-var _ = e39085;
+}catch (e38458){if((e38458 instanceof edamame.impl.parser.Exception)){
+var _ = e38458;
 return null;
 } else {
-throw e39085;
+throw e38458;
 
 }
 }})():null);
@@ -1810,7 +2131,32 @@ var ns_parsed = temp__5825__auto__;
 var temp__5825__auto____$1 = new cljs.core.Keyword(null,"ns-state","ns-state",-532270771).cljs$core$IFn$_invoke$arity$1(ctx);
 if(cljs.core.truth_(temp__5825__auto____$1)){
 var ns_state = temp__5825__auto____$1;
-return cljs.core.reset_BANG_(ns_state,cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(new cljs.core.Keyword(null,"aliases","aliases",1346874714).cljs$core$IFn$_invoke$arity$1(ns_parsed),new cljs.core.Keyword(null,"current","current",-1088038603),new cljs.core.Keyword(null,"current","current",-1088038603).cljs$core$IFn$_invoke$arity$1(ns_parsed)));
+return cljs.core.reset_BANG_(ns_state,cljs.core.assoc.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword(null,"aliases","aliases",1346874714).cljs$core$IFn$_invoke$arity$1(ns_parsed),new cljs.core.Keyword(null,"current","current",-1088038603),new cljs.core.Keyword(null,"current","current",-1088038603).cljs$core$IFn$_invoke$arity$1(ns_parsed),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"refers","refers",158076809),cljs.core.reduce.cljs$core$IFn$_invoke$arity$3(((function (ctx,reader,desugar,ns_state,temp__5825__auto____$1,ns_parsed,temp__5825__auto__,auto_resolve_ns,start_row,start_col,log_QMARK_,buf,offset,obj,c,temp__5823__auto__,ir_QMARK_){
+return (function (acc,p__38459){
+var map__38460 = p__38459;
+var map__38460__$1 = cljs.core.__destructure_map(map__38460);
+var lib = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38460__$1,new cljs.core.Keyword(null,"lib","lib",191808726));
+var refer = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38460__$1,new cljs.core.Keyword(null,"refer","refer",-964295553));
+var rename = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38460__$1,new cljs.core.Keyword(null,"rename","rename",1508157613));
+if(cljs.core.sequential_QMARK_(refer)){
+return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3(((function (ctx,reader,desugar,map__38460,map__38460__$1,lib,refer,rename,ns_state,temp__5825__auto____$1,ns_parsed,temp__5825__auto__,auto_resolve_ns,start_row,start_col,log_QMARK_,buf,offset,obj,c,temp__5823__auto__,ir_QMARK_){
+return (function (acc__$1,sym){
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(acc__$1,cljs.core.get.cljs$core$IFn$_invoke$arity$3(rename,sym,sym),cljs.core.symbol.cljs$core$IFn$_invoke$arity$2((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(lib)),(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sym))));
+});})(ctx,reader,desugar,map__38460,map__38460__$1,lib,refer,rename,ns_state,temp__5825__auto____$1,ns_parsed,temp__5825__auto__,auto_resolve_ns,start_row,start_col,log_QMARK_,buf,offset,obj,c,temp__5823__auto__,ir_QMARK_))
+,acc,refer);
+} else {
+return acc;
+}
+});})(ctx,reader,desugar,ns_state,temp__5825__auto____$1,ns_parsed,temp__5825__auto__,auto_resolve_ns,start_row,start_col,log_QMARK_,buf,offset,obj,c,temp__5823__auto__,ir_QMARK_))
+,cljs.core.PersistentArrayMap.EMPTY,new cljs.core.Keyword(null,"requires","requires",-1201390927).cljs$core$IFn$_invoke$arity$1(ns_parsed)),new cljs.core.Keyword(null,"imports","imports",-1249933394),cljs.core.reduce.cljs$core$IFn$_invoke$arity$3(((function (ctx,reader,desugar,ns_state,temp__5825__auto____$1,ns_parsed,temp__5825__auto__,auto_resolve_ns,start_row,start_col,log_QMARK_,buf,offset,obj,c,temp__5823__auto__,ir_QMARK_){
+return (function (acc,p__38465){
+var map__38466 = p__38465;
+var map__38466__$1 = cljs.core.__destructure_map(map__38466);
+var classname = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38466__$1,new cljs.core.Keyword(null,"classname","classname",777390796));
+var full_classname = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__38466__$1,new cljs.core.Keyword(null,"full-classname","full-classname",-750434875));
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(acc,classname,full_classname);
+});})(ctx,reader,desugar,ns_state,temp__5825__auto____$1,ns_parsed,temp__5825__auto__,auto_resolve_ns,start_row,start_col,log_QMARK_,buf,offset,obj,c,temp__5823__auto__,ir_QMARK_))
+,cljs.core.PersistentArrayMap.EMPTY,new cljs.core.Keyword(null,"imports","imports",-1249933394).cljs$core$IFn$_invoke$arity$1(ns_parsed))], 0)));
 } else {
 return null;
 }
@@ -1822,83 +2168,86 @@ var postprocess = new cljs.core.Keyword(null,"postprocess","postprocess",-186376
 var location_QMARK_ = new cljs.core.Keyword(null,"location?","location?",425878086).cljs$core$IFn$_invoke$arity$1(ctx);
 var end_loc_QMARK_ = new cljs.core.Keyword(null,"end-location","end-location",-1199449467).cljs$core$IFn$_invoke$arity$1(ctx);
 var iobj_QMARK__QMARK_ = edamame.impl.parser.iobj_QMARK_(obj);
-var src = (cljs.core.truth_(log_QMARK_)?cljs.core.subs.cljs$core$IFn$_invoke$arity$2(cljs.core.str.cljs$core$IFn$_invoke$arity$1(buf),offset).trim():null);
-var loc_QMARK_ = (function (){var and__5023__auto__ = ir_QMARK_;
-if(and__5023__auto__){
-var or__5025__auto__ = (function (){var and__5023__auto____$1 = iobj_QMARK__QMARK_;
-if(and__5023__auto____$1){
-var or__5025__auto__ = cljs.core.not(location_QMARK_);
-if(or__5025__auto__){
-return or__5025__auto__;
+var src = (cljs.core.truth_(log_QMARK_)?cljs.core.subs.cljs$core$IFn$_invoke$arity$2((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(buf)),offset).trim():null);
+var loc_QMARK_ = (function (){var and__5160__auto__ = ir_QMARK_;
+if(and__5160__auto__){
+var or__5162__auto__ = (function (){var and__5160__auto____$1 = iobj_QMARK__QMARK_;
+if(and__5160__auto____$1){
+var or__5162__auto__ = cljs.core.not(location_QMARK_);
+if(or__5162__auto__){
+return or__5162__auto__;
 } else {
 return (location_QMARK_.cljs$core$IFn$_invoke$arity$1 ? location_QMARK_.cljs$core$IFn$_invoke$arity$1(obj) : location_QMARK_.call(null,obj));
 }
 } else {
-return and__5023__auto____$1;
+return and__5160__auto____$1;
 }
 })();
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return postprocess;
 }
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
 })();
-var end_loc = (cljs.core.truth_((function (){var and__5023__auto__ = ir_QMARK_;
-if(and__5023__auto__){
-var and__5023__auto____$1 = loc_QMARK_;
-if(cljs.core.truth_(and__5023__auto____$1)){
+var end_QMARK_ = (function (){var and__5160__auto__ = ir_QMARK_;
+if(and__5160__auto__){
+var and__5160__auto____$1 = loc_QMARK_;
+if(cljs.core.truth_(and__5160__auto____$1)){
 return end_loc_QMARK_;
 } else {
-return and__5023__auto____$1;
+return and__5160__auto____$1;
 }
 } else {
-return and__5023__auto__;
+return and__5160__auto__;
 }
-})())?edamame.impl.parser.location(reader):null);
-var row = (cljs.core.truth_(loc_QMARK_)?new cljs.core.Keyword(null,"row","row",-570139521).cljs$core$IFn$_invoke$arity$1(loc):null);
-var end_row = (cljs.core.truth_(end_loc_QMARK_)?new cljs.core.Keyword(null,"row","row",-570139521).cljs$core$IFn$_invoke$arity$1(end_loc):null);
-var col = (cljs.core.truth_(loc_QMARK_)?new cljs.core.Keyword(null,"col","col",-1959363084).cljs$core$IFn$_invoke$arity$1(loc):null);
-var end_col = (cljs.core.truth_(end_loc_QMARK_)?new cljs.core.Keyword(null,"col","col",-1959363084).cljs$core$IFn$_invoke$arity$1(end_loc):null);
-var postprocess_fn = (cljs.core.truth_(postprocess)?((function (ctx,reader,desugar,auto_resolve_ns,_,postprocess,location_QMARK_,end_loc_QMARK_,iobj_QMARK__QMARK_,src,loc_QMARK_,end_loc,row,end_row,col,end_col,loc,log_QMARK_,buf,offset,obj,c,temp__5823__auto__,ir_QMARK_){
-return (function (p1__39079_SHARP_){
-var G__39092 = (function (){var G__39093 = new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"obj","obj",981763962),p1__39079_SHARP_], null);
-var G__39093__$1 = (cljs.core.truth_(loc_QMARK_)?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__39093,new cljs.core.Keyword(null,"loc","loc",-584284901),(function (){var G__39094 = cljs.core.PersistentArrayMap.createAsIfByAssoc([new cljs.core.Keyword(null,"row-key","row-key",-1189010712).cljs$core$IFn$_invoke$arity$1(ctx),row,new cljs.core.Keyword(null,"col-key","col-key",-2009675766).cljs$core$IFn$_invoke$arity$1(ctx),col]);
+})();
+var row = (cljs.core.truth_(loc_QMARK_)?start_row:null);
+var end_row = (cljs.core.truth_(end_QMARK_)?cljs.tools.reader.reader_types.get_line_number(reader):null);
+var col = (cljs.core.truth_(loc_QMARK_)?start_col:null);
+var end_col = (cljs.core.truth_(end_QMARK_)?cljs.tools.reader.reader_types.get_column_number(reader):null);
+var postprocess_fn = (cljs.core.truth_(postprocess)?((function (ctx,reader,desugar,auto_resolve_ns,_,postprocess,location_QMARK_,end_loc_QMARK_,iobj_QMARK__QMARK_,src,loc_QMARK_,end_QMARK_,row,end_row,col,end_col,start_row,start_col,log_QMARK_,buf,offset,obj,c,temp__5823__auto__,ir_QMARK_){
+return (function (p1__38445_SHARP_){
+var G__38468 = (function (){var G__38469 = new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"obj","obj",981763962),p1__38445_SHARP_], null);
+var G__38469__$1 = (cljs.core.truth_(loc_QMARK_)?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__38469,new cljs.core.Keyword(null,"loc","loc",-584284901),(function (){var G__38470 = cljs.core.PersistentArrayMap.createAsIfByAssoc([new cljs.core.Keyword(null,"row-key","row-key",-1189010712).cljs$core$IFn$_invoke$arity$1(ctx),row,new cljs.core.Keyword(null,"col-key","col-key",-2009675766).cljs$core$IFn$_invoke$arity$1(ctx),col]);
 if(cljs.core.truth_(end_loc_QMARK_)){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$variadic(G__39094,new cljs.core.Keyword(null,"end-row-key","end-row-key",-1126662680).cljs$core$IFn$_invoke$arity$1(ctx),end_row,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"end-col-key","end-col-key",81813304).cljs$core$IFn$_invoke$arity$1(ctx),end_col], 0));
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$variadic(G__38470,new cljs.core.Keyword(null,"end-row-key","end-row-key",-1126662680).cljs$core$IFn$_invoke$arity$1(ctx),end_row,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"end-col-key","end-col-key",81813304).cljs$core$IFn$_invoke$arity$1(ctx),end_col], 0));
 } else {
-return G__39094;
+return G__38470;
 }
-})()):G__39093);
+})()):G__38469);
 if(cljs.core.truth_(src)){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__39093__$1,(function (){var or__5025__auto__ = new cljs.core.Keyword(null,"source-key","source-key",-1325875542).cljs$core$IFn$_invoke$arity$1(ctx);
-if(cljs.core.truth_(or__5025__auto__)){
-return or__5025__auto__;
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__38469__$1,(function (){var or__5162__auto__ = new cljs.core.Keyword(null,"source-key","source-key",-1325875542).cljs$core$IFn$_invoke$arity$1(ctx);
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
 } else {
 return new cljs.core.Keyword(null,"source","source",-433931539);
 }
 })(),src);
 } else {
-return G__39093__$1;
+return G__38469__$1;
 }
 })();
-return (postprocess.cljs$core$IFn$_invoke$arity$1 ? postprocess.cljs$core$IFn$_invoke$arity$1(G__39092) : postprocess.call(null,G__39092));
-});})(ctx,reader,desugar,auto_resolve_ns,_,postprocess,location_QMARK_,end_loc_QMARK_,iobj_QMARK__QMARK_,src,loc_QMARK_,end_loc,row,end_row,col,end_col,loc,log_QMARK_,buf,offset,obj,c,temp__5823__auto__,ir_QMARK_))
+return (postprocess.cljs$core$IFn$_invoke$arity$1 ? postprocess.cljs$core$IFn$_invoke$arity$1(G__38468) : postprocess.call(null,G__38468));
+});})(ctx,reader,desugar,auto_resolve_ns,_,postprocess,location_QMARK_,end_loc_QMARK_,iobj_QMARK__QMARK_,src,loc_QMARK_,end_QMARK_,row,end_row,col,end_col,start_row,start_col,log_QMARK_,buf,offset,obj,c,temp__5823__auto__,ir_QMARK_))
 :null);
 var obj__$1 = (cljs.core.truth_(desugar)?(cljs.core.truth_(postprocess_fn)?edamame.impl.parser.desugar_meta.cljs$core$IFn$_invoke$arity$2(obj,postprocess_fn):edamame.impl.parser.desugar_meta.cljs$core$IFn$_invoke$arity$1(obj)):obj);
-var obj__$2 = (cljs.core.truth_(postprocess)?(postprocess_fn.cljs$core$IFn$_invoke$arity$1 ? postprocess_fn.cljs$core$IFn$_invoke$arity$1(obj__$1) : postprocess_fn.call(null,obj__$1)):(cljs.core.truth_(loc_QMARK_)?cljs.core.vary_meta.cljs$core$IFn$_invoke$arity$2(obj__$1,((function (ctx,reader,desugar,auto_resolve_ns,_,postprocess,location_QMARK_,end_loc_QMARK_,iobj_QMARK__QMARK_,src,loc_QMARK_,end_loc,row,end_row,col,end_col,postprocess_fn,obj__$1,loc,log_QMARK_,buf,offset,obj,c,temp__5823__auto__,ir_QMARK_){
-return (function (p1__39080_SHARP_){
-var G__39101 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(p1__39080_SHARP_,new cljs.core.Keyword(null,"row-key","row-key",-1189010712).cljs$core$IFn$_invoke$arity$1(ctx),row),new cljs.core.Keyword(null,"col-key","col-key",-2009675766).cljs$core$IFn$_invoke$arity$1(ctx),col);
-var G__39101__$1 = (cljs.core.truth_(end_loc_QMARK_)?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__39101,new cljs.core.Keyword(null,"end-row-key","end-row-key",-1126662680).cljs$core$IFn$_invoke$arity$1(ctx),end_row),new cljs.core.Keyword(null,"end-col-key","end-col-key",81813304).cljs$core$IFn$_invoke$arity$1(ctx),end_col):G__39101);
-if(cljs.core.truth_(src)){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__39101__$1,new cljs.core.Keyword(null,"source-key","source-key",-1325875542).cljs$core$IFn$_invoke$arity$1(ctx),src);
+var obj__$2 = (cljs.core.truth_(postprocess_fn)?postprocess_fn(obj__$1):(cljs.core.truth_(loc_QMARK_)?cljs.core.with_meta(obj__$1,(function (){var m = cljs.core.meta(obj__$1);
+var m__$1 = (((m == null))?(cljs.core.truth_(end_loc_QMARK_)?cljs.core.PersistentArrayMap.createAsIfByAssoc([new cljs.core.Keyword(null,"row-key","row-key",-1189010712).cljs$core$IFn$_invoke$arity$1(ctx),row,new cljs.core.Keyword(null,"col-key","col-key",-2009675766).cljs$core$IFn$_invoke$arity$1(ctx),col,new cljs.core.Keyword(null,"end-row-key","end-row-key",-1126662680).cljs$core$IFn$_invoke$arity$1(ctx),end_row,new cljs.core.Keyword(null,"end-col-key","end-col-key",81813304).cljs$core$IFn$_invoke$arity$1(ctx),end_col]):cljs.core.PersistentArrayMap.createAsIfByAssoc([new cljs.core.Keyword(null,"row-key","row-key",-1189010712).cljs$core$IFn$_invoke$arity$1(ctx),row,new cljs.core.Keyword(null,"col-key","col-key",-2009675766).cljs$core$IFn$_invoke$arity$1(ctx),col])):(function (){var G__38471 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$variadic(m,new cljs.core.Keyword(null,"row-key","row-key",-1189010712).cljs$core$IFn$_invoke$arity$1(ctx),row,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"col-key","col-key",-2009675766).cljs$core$IFn$_invoke$arity$1(ctx),col], 0));
+if(cljs.core.truth_(end_loc_QMARK_)){
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$variadic(G__38471,new cljs.core.Keyword(null,"end-row-key","end-row-key",-1126662680).cljs$core$IFn$_invoke$arity$1(ctx),end_row,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"end-col-key","end-col-key",81813304).cljs$core$IFn$_invoke$arity$1(ctx),end_col], 0));
 } else {
-return G__39101__$1;
+return G__38471;
 }
-});})(ctx,reader,desugar,auto_resolve_ns,_,postprocess,location_QMARK_,end_loc_QMARK_,iobj_QMARK__QMARK_,src,loc_QMARK_,end_loc,row,end_row,col,end_col,postprocess_fn,obj__$1,loc,log_QMARK_,buf,offset,obj,c,temp__5823__auto__,ir_QMARK_))
-):obj__$1
+})());
+if(cljs.core.truth_(src)){
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(m__$1,new cljs.core.Keyword(null,"source-key","source-key",-1325875542).cljs$core$IFn$_invoke$arity$1(ctx),src);
+} else {
+return m__$1;
+}
+})()):obj__$1
 ));
 return obj__$2;
 }
@@ -1937,7 +2286,7 @@ return cljs.tools.reader.reader_types.indexing_push_back_reader.cljs$core$IFn$_i
  * @implements {cljs.core.IMap}
  * @implements {cljs.core.ILookup}
 */
-edamame.impl.parser.Options = (function (dispatch,deref,syntax_quote,unquote,unquote_splicing,quote,fn,var$,read_eval,regex,row_key,col_key,end_row_key,end_col_key,source,source_key,postprocess,location_QMARK_,end_location,ns_state,suppress_read,__meta,__extmap,__hash){
+edamame.impl.parser.Options = (function (dispatch,deref,syntax_quote,unquote,unquote_splicing,quote,fn,var$,read_eval,regex,row_key,col_key,end_row_key,end_col_key,source,source_key,postprocess,location_QMARK_,end_location,ns_state,suppress_read,read_cond,features,auto_resolve,auto_resolve_ns,readers,uneval,set,delims,fn_literal,gensyms,__meta,__extmap,__hash){
 this.dispatch = dispatch;
 this.deref = deref;
 this.syntax_quote = syntax_quote;
@@ -1959,24 +2308,34 @@ this.location_QMARK_ = location_QMARK_;
 this.end_location = end_location;
 this.ns_state = ns_state;
 this.suppress_read = suppress_read;
+this.read_cond = read_cond;
+this.features = features;
+this.auto_resolve = auto_resolve;
+this.auto_resolve_ns = auto_resolve_ns;
+this.readers = readers;
+this.uneval = uneval;
+this.set = set;
+this.delims = delims;
+this.fn_literal = fn_literal;
+this.gensyms = gensyms;
 this.__meta = __meta;
 this.__extmap = __extmap;
 this.__hash = __hash;
 this.cljs$lang$protocol_mask$partition0$ = 2230716170;
 this.cljs$lang$protocol_mask$partition1$ = 139264;
 });
-(edamame.impl.parser.Options.prototype.cljs$core$ILookup$_lookup$arity$2 = (function (this__5323__auto__,k__5324__auto__){
+(edamame.impl.parser.Options.prototype.cljs$core$ILookup$_lookup$arity$2 = (function (this__5469__auto__,k__5470__auto__){
 var self__ = this;
-var this__5323__auto____$1 = this;
-return this__5323__auto____$1.cljs$core$ILookup$_lookup$arity$3(null,k__5324__auto__,null);
+var this__5469__auto____$1 = this;
+return this__5469__auto____$1.cljs$core$ILookup$_lookup$arity$3(null,k__5470__auto__,null);
 }));
 
-(edamame.impl.parser.Options.prototype.cljs$core$ILookup$_lookup$arity$3 = (function (this__5325__auto__,k39104,else__5326__auto__){
+(edamame.impl.parser.Options.prototype.cljs$core$ILookup$_lookup$arity$3 = (function (this__5471__auto__,k38476,else__5472__auto__){
 var self__ = this;
-var this__5325__auto____$1 = this;
-var G__39115 = k39104;
-var G__39115__$1 = (((G__39115 instanceof cljs.core.Keyword))?G__39115.fqn:null);
-switch (G__39115__$1) {
+var this__5471__auto____$1 = this;
+var G__38480 = k38476;
+var G__38480__$1 = (((G__38480 instanceof cljs.core.Keyword))?G__38480.fqn:null);
+switch (G__38480__$1) {
 case "dispatch":
 return self__.dispatch;
 
@@ -2061,94 +2420,134 @@ case "suppress-read":
 return self__.suppress_read;
 
 break;
+case "read-cond":
+return self__.read_cond;
+
+break;
+case "features":
+return self__.features;
+
+break;
+case "auto-resolve":
+return self__.auto_resolve;
+
+break;
+case "auto-resolve-ns":
+return self__.auto_resolve_ns;
+
+break;
+case "readers":
+return self__.readers;
+
+break;
+case "uneval":
+return self__.uneval;
+
+break;
+case "set":
+return self__.set;
+
+break;
+case "delims":
+return self__.delims;
+
+break;
+case "fn-literal":
+return self__.fn_literal;
+
+break;
+case "gensyms":
+return self__.gensyms;
+
+break;
 default:
-return cljs.core.get.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k39104,else__5326__auto__);
+return cljs.core.get.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k38476,else__5472__auto__);
 
 }
 }));
 
-(edamame.impl.parser.Options.prototype.cljs$core$IKVReduce$_kv_reduce$arity$3 = (function (this__5343__auto__,f__5344__auto__,init__5345__auto__){
+(edamame.impl.parser.Options.prototype.cljs$core$IKVReduce$_kv_reduce$arity$3 = (function (this__5489__auto__,f__5490__auto__,init__5491__auto__){
 var self__ = this;
-var this__5343__auto____$1 = this;
-return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (ret__5346__auto__,p__39118){
-var vec__39119 = p__39118;
-var k__5347__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39119,(0),null);
-var v__5348__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__39119,(1),null);
-return (f__5344__auto__.cljs$core$IFn$_invoke$arity$3 ? f__5344__auto__.cljs$core$IFn$_invoke$arity$3(ret__5346__auto__,k__5347__auto__,v__5348__auto__) : f__5344__auto__.call(null,ret__5346__auto__,k__5347__auto__,v__5348__auto__));
-}),init__5345__auto__,this__5343__auto____$1);
+var this__5489__auto____$1 = this;
+return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (ret__5492__auto__,p__38481){
+var vec__38482 = p__38481;
+var k__5493__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__38482,(0),null);
+var v__5494__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__38482,(1),null);
+return (f__5490__auto__.cljs$core$IFn$_invoke$arity$3 ? f__5490__auto__.cljs$core$IFn$_invoke$arity$3(ret__5492__auto__,k__5493__auto__,v__5494__auto__) : f__5490__auto__.call(null,ret__5492__auto__,k__5493__auto__,v__5494__auto__));
+}),init__5491__auto__,this__5489__auto____$1);
 }));
 
-(edamame.impl.parser.Options.prototype.cljs$core$IPrintWithWriter$_pr_writer$arity$3 = (function (this__5338__auto__,writer__5339__auto__,opts__5340__auto__){
+(edamame.impl.parser.Options.prototype.cljs$core$IPrintWithWriter$_pr_writer$arity$3 = (function (this__5484__auto__,writer__5485__auto__,opts__5486__auto__){
 var self__ = this;
-var this__5338__auto____$1 = this;
-var pr_pair__5341__auto__ = (function (keyval__5342__auto__){
-return cljs.core.pr_sequential_writer(writer__5339__auto__,cljs.core.pr_writer,""," ","",opts__5340__auto__,keyval__5342__auto__);
+var this__5484__auto____$1 = this;
+var pr_pair__5487__auto__ = (function (keyval__5488__auto__){
+return cljs.core.pr_sequential_writer(writer__5485__auto__,cljs.core.pr_writer,""," ","",opts__5486__auto__,keyval__5488__auto__);
 });
-return cljs.core.pr_sequential_writer(writer__5339__auto__,pr_pair__5341__auto__,"#edamame.impl.parser.Options{",", ","}",opts__5340__auto__,cljs.core.concat.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 21, 5, cljs.core.PersistentVector.EMPTY_NODE, [(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"dispatch","dispatch",1319337009),self__.dispatch],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"deref","deref",-145586795),self__.deref],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"syntax-quote","syntax-quote",-1233164847),self__.syntax_quote],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"unquote","unquote",1649741032),self__.unquote],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"unquote-splicing","unquote-splicing",1295267556),self__.unquote_splicing],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"quote","quote",-262615245),self__.quote],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"fn","fn",-1175266204),self__.fn],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"var","var",-769682797),self__.var$],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"read-eval","read-eval",1788733932),self__.read_eval],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"regex","regex",939488856),self__.regex],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"row-key","row-key",-1189010712),self__.row_key],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"col-key","col-key",-2009675766),self__.col_key],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"end-row-key","end-row-key",-1126662680),self__.end_row_key],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"end-col-key","end-col-key",81813304),self__.end_col_key],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"source","source",-433931539),self__.source],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"source-key","source-key",-1325875542),self__.source_key],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"postprocess","postprocess",-1863762881),self__.postprocess],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"location?","location?",425878086),self__.location_QMARK_],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"end-location","end-location",-1199449467),self__.end_location],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"ns-state","ns-state",-532270771),self__.ns_state],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"suppress-read","suppress-read",-1620847046),self__.suppress_read],null))], null),self__.__extmap));
+return cljs.core.pr_sequential_writer(writer__5485__auto__,pr_pair__5487__auto__,"#edamame.impl.parser.Options{",", ","}",opts__5486__auto__,cljs.core.concat.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 31, 5, cljs.core.PersistentVector.EMPTY_NODE, [(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"dispatch","dispatch",1319337009),self__.dispatch],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"deref","deref",-145586795),self__.deref],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"syntax-quote","syntax-quote",-1233164847),self__.syntax_quote],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"unquote","unquote",1649741032),self__.unquote],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"unquote-splicing","unquote-splicing",1295267556),self__.unquote_splicing],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"quote","quote",-262615245),self__.quote],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"fn","fn",-1175266204),self__.fn],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"var","var",-769682797),self__.var$],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"read-eval","read-eval",1788733932),self__.read_eval],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"regex","regex",939488856),self__.regex],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"row-key","row-key",-1189010712),self__.row_key],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"col-key","col-key",-2009675766),self__.col_key],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"end-row-key","end-row-key",-1126662680),self__.end_row_key],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"end-col-key","end-col-key",81813304),self__.end_col_key],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"source","source",-433931539),self__.source],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"source-key","source-key",-1325875542),self__.source_key],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"postprocess","postprocess",-1863762881),self__.postprocess],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"location?","location?",425878086),self__.location_QMARK_],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"end-location","end-location",-1199449467),self__.end_location],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"ns-state","ns-state",-532270771),self__.ns_state],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"suppress-read","suppress-read",-1620847046),self__.suppress_read],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"read-cond","read-cond",1056899244),self__.read_cond],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"features","features",-1146962336),self__.features],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"auto-resolve","auto-resolve",1851201983),self__.auto_resolve],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"auto-resolve-ns","auto-resolve-ns",-417488467),self__.auto_resolve_ns],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"readers","readers",-2118263030),self__.readers],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"uneval","uneval",1932037707),self__.uneval],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"set","set",304602554),self__.set],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"delims","delims",439187590),self__.delims],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"fn-literal","fn-literal",-626382700),self__.fn_literal],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"gensyms","gensyms",248713782),self__.gensyms],null))], null),self__.__extmap));
 }));
 
-(edamame.impl.parser.Options.prototype.cljs$core$IIterable$_iterator$arity$1 = (function (G__39103){
+(edamame.impl.parser.Options.prototype.cljs$core$IIterable$_iterator$arity$1 = (function (G__38475){
 var self__ = this;
-var G__39103__$1 = this;
-return (new cljs.core.RecordIter((0),G__39103__$1,21,new cljs.core.PersistentVector(null, 21, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"dispatch","dispatch",1319337009),new cljs.core.Keyword(null,"deref","deref",-145586795),new cljs.core.Keyword(null,"syntax-quote","syntax-quote",-1233164847),new cljs.core.Keyword(null,"unquote","unquote",1649741032),new cljs.core.Keyword(null,"unquote-splicing","unquote-splicing",1295267556),new cljs.core.Keyword(null,"quote","quote",-262615245),new cljs.core.Keyword(null,"fn","fn",-1175266204),new cljs.core.Keyword(null,"var","var",-769682797),new cljs.core.Keyword(null,"read-eval","read-eval",1788733932),new cljs.core.Keyword(null,"regex","regex",939488856),new cljs.core.Keyword(null,"row-key","row-key",-1189010712),new cljs.core.Keyword(null,"col-key","col-key",-2009675766),new cljs.core.Keyword(null,"end-row-key","end-row-key",-1126662680),new cljs.core.Keyword(null,"end-col-key","end-col-key",81813304),new cljs.core.Keyword(null,"source","source",-433931539),new cljs.core.Keyword(null,"source-key","source-key",-1325875542),new cljs.core.Keyword(null,"postprocess","postprocess",-1863762881),new cljs.core.Keyword(null,"location?","location?",425878086),new cljs.core.Keyword(null,"end-location","end-location",-1199449467),new cljs.core.Keyword(null,"ns-state","ns-state",-532270771),new cljs.core.Keyword(null,"suppress-read","suppress-read",-1620847046)], null),(cljs.core.truth_(self__.__extmap)?cljs.core._iterator(self__.__extmap):cljs.core.nil_iter())));
+var G__38475__$1 = this;
+return (new cljs.core.RecordIter((0),G__38475__$1,31,new cljs.core.PersistentVector(null, 31, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"dispatch","dispatch",1319337009),new cljs.core.Keyword(null,"deref","deref",-145586795),new cljs.core.Keyword(null,"syntax-quote","syntax-quote",-1233164847),new cljs.core.Keyword(null,"unquote","unquote",1649741032),new cljs.core.Keyword(null,"unquote-splicing","unquote-splicing",1295267556),new cljs.core.Keyword(null,"quote","quote",-262615245),new cljs.core.Keyword(null,"fn","fn",-1175266204),new cljs.core.Keyword(null,"var","var",-769682797),new cljs.core.Keyword(null,"read-eval","read-eval",1788733932),new cljs.core.Keyword(null,"regex","regex",939488856),new cljs.core.Keyword(null,"row-key","row-key",-1189010712),new cljs.core.Keyword(null,"col-key","col-key",-2009675766),new cljs.core.Keyword(null,"end-row-key","end-row-key",-1126662680),new cljs.core.Keyword(null,"end-col-key","end-col-key",81813304),new cljs.core.Keyword(null,"source","source",-433931539),new cljs.core.Keyword(null,"source-key","source-key",-1325875542),new cljs.core.Keyword(null,"postprocess","postprocess",-1863762881),new cljs.core.Keyword(null,"location?","location?",425878086),new cljs.core.Keyword(null,"end-location","end-location",-1199449467),new cljs.core.Keyword(null,"ns-state","ns-state",-532270771),new cljs.core.Keyword(null,"suppress-read","suppress-read",-1620847046),new cljs.core.Keyword(null,"read-cond","read-cond",1056899244),new cljs.core.Keyword(null,"features","features",-1146962336),new cljs.core.Keyword(null,"auto-resolve","auto-resolve",1851201983),new cljs.core.Keyword(null,"auto-resolve-ns","auto-resolve-ns",-417488467),new cljs.core.Keyword(null,"readers","readers",-2118263030),new cljs.core.Keyword(null,"uneval","uneval",1932037707),new cljs.core.Keyword(null,"set","set",304602554),new cljs.core.Keyword(null,"delims","delims",439187590),new cljs.core.Keyword(null,"fn-literal","fn-literal",-626382700),new cljs.core.Keyword(null,"gensyms","gensyms",248713782)], null),(cljs.core.truth_(self__.__extmap)?cljs.core._iterator(self__.__extmap):cljs.core.nil_iter())));
 }));
 
-(edamame.impl.parser.Options.prototype.cljs$core$IMeta$_meta$arity$1 = (function (this__5321__auto__){
+(edamame.impl.parser.Options.prototype.cljs$core$IMeta$_meta$arity$1 = (function (this__5467__auto__){
 var self__ = this;
-var this__5321__auto____$1 = this;
+var this__5467__auto____$1 = this;
 return self__.__meta;
 }));
 
-(edamame.impl.parser.Options.prototype.cljs$core$ICloneable$_clone$arity$1 = (function (this__5318__auto__){
+(edamame.impl.parser.Options.prototype.cljs$core$ICloneable$_clone$arity$1 = (function (this__5464__auto__){
 var self__ = this;
-var this__5318__auto____$1 = this;
-return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.__meta,self__.__extmap,self__.__hash));
+var this__5464__auto____$1 = this;
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,self__.__hash));
 }));
 
-(edamame.impl.parser.Options.prototype.cljs$core$ICounted$_count$arity$1 = (function (this__5327__auto__){
+(edamame.impl.parser.Options.prototype.cljs$core$ICounted$_count$arity$1 = (function (this__5473__auto__){
 var self__ = this;
-var this__5327__auto____$1 = this;
-return (21 + cljs.core.count(self__.__extmap));
+var this__5473__auto____$1 = this;
+return (31 + cljs.core.count(self__.__extmap));
 }));
 
-(edamame.impl.parser.Options.prototype.cljs$core$IHash$_hash$arity$1 = (function (this__5319__auto__){
+(edamame.impl.parser.Options.prototype.cljs$core$IHash$_hash$arity$1 = (function (this__5465__auto__){
 var self__ = this;
-var this__5319__auto____$1 = this;
-var h__5134__auto__ = self__.__hash;
-if((!((h__5134__auto__ == null)))){
-return h__5134__auto__;
+var this__5465__auto____$1 = this;
+var h__5272__auto__ = self__.__hash;
+if((!((h__5272__auto__ == null)))){
+return h__5272__auto__;
 } else {
-var h__5134__auto____$1 = (function (coll__5320__auto__){
-return (-1037796634 ^ cljs.core.hash_unordered_coll(coll__5320__auto__));
-})(this__5319__auto____$1);
-(self__.__hash = h__5134__auto____$1);
+var h__5272__auto____$1 = (function (coll__5466__auto__){
+return (-1037796634 ^ cljs.core.hash_unordered_coll(coll__5466__auto__));
+})(this__5465__auto____$1);
+(self__.__hash = h__5272__auto____$1);
 
-return h__5134__auto____$1;
+return h__5272__auto____$1;
 }
 }));
 
-(edamame.impl.parser.Options.prototype.cljs$core$IEquiv$_equiv$arity$2 = (function (this39105,other39106){
+(edamame.impl.parser.Options.prototype.cljs$core$IEquiv$_equiv$arity$2 = (function (this38477,other38478){
 var self__ = this;
-var this39105__$1 = this;
-return (((!((other39106 == null)))) && ((((this39105__$1.constructor === other39106.constructor)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this39105__$1.dispatch,other39106.dispatch)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this39105__$1.deref,other39106.deref)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this39105__$1.syntax_quote,other39106.syntax_quote)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this39105__$1.unquote,other39106.unquote)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this39105__$1.unquote_splicing,other39106.unquote_splicing)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this39105__$1.quote,other39106.quote)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this39105__$1.fn,other39106.fn)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this39105__$1.var,other39106.var)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this39105__$1.read_eval,other39106.read_eval)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this39105__$1.regex,other39106.regex)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this39105__$1.row_key,other39106.row_key)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this39105__$1.col_key,other39106.col_key)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this39105__$1.end_row_key,other39106.end_row_key)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this39105__$1.end_col_key,other39106.end_col_key)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this39105__$1.source,other39106.source)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this39105__$1.source_key,other39106.source_key)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this39105__$1.postprocess,other39106.postprocess)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this39105__$1.location_QMARK_,other39106.location_QMARK_)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this39105__$1.end_location,other39106.end_location)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this39105__$1.ns_state,other39106.ns_state)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this39105__$1.suppress_read,other39106.suppress_read)) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this39105__$1.__extmap,other39106.__extmap)))))))))))))))))))))))))))))))))))))))))))))));
+var this38477__$1 = this;
+return (((!((other38478 == null)))) && ((((this38477__$1.constructor === other38478.constructor)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.dispatch,other38478.dispatch)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.deref,other38478.deref)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.syntax_quote,other38478.syntax_quote)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.unquote,other38478.unquote)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.unquote_splicing,other38478.unquote_splicing)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.quote,other38478.quote)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.fn,other38478.fn)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.var,other38478.var)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.read_eval,other38478.read_eval)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.regex,other38478.regex)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.row_key,other38478.row_key)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.col_key,other38478.col_key)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.end_row_key,other38478.end_row_key)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.end_col_key,other38478.end_col_key)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.source,other38478.source)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.source_key,other38478.source_key)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.postprocess,other38478.postprocess)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.location_QMARK_,other38478.location_QMARK_)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.end_location,other38478.end_location)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.ns_state,other38478.ns_state)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.suppress_read,other38478.suppress_read)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.read_cond,other38478.read_cond)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.features,other38478.features)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.auto_resolve,other38478.auto_resolve)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.auto_resolve_ns,other38478.auto_resolve_ns)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.readers,other38478.readers)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.uneval,other38478.uneval)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.set,other38478.set)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.delims,other38478.delims)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.fn_literal,other38478.fn_literal)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.gensyms,other38478.gensyms)) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this38477__$1.__extmap,other38478.__extmap)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
 }));
 
-(edamame.impl.parser.Options.prototype.cljs$core$IMap$_dissoc$arity$2 = (function (this__5333__auto__,k__5334__auto__){
+(edamame.impl.parser.Options.prototype.cljs$core$IMap$_dissoc$arity$2 = (function (this__5479__auto__,k__5480__auto__){
 var self__ = this;
-var this__5333__auto____$1 = this;
-if(cljs.core.contains_QMARK_(new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 21, [new cljs.core.Keyword(null,"fn","fn",-1175266204),null,new cljs.core.Keyword(null,"unquote-splicing","unquote-splicing",1295267556),null,new cljs.core.Keyword(null,"end-location","end-location",-1199449467),null,new cljs.core.Keyword(null,"location?","location?",425878086),null,new cljs.core.Keyword(null,"unquote","unquote",1649741032),null,new cljs.core.Keyword(null,"end-row-key","end-row-key",-1126662680),null,new cljs.core.Keyword(null,"row-key","row-key",-1189010712),null,new cljs.core.Keyword(null,"col-key","col-key",-2009675766),null,new cljs.core.Keyword(null,"source-key","source-key",-1325875542),null,new cljs.core.Keyword(null,"read-eval","read-eval",1788733932),null,new cljs.core.Keyword(null,"ns-state","ns-state",-532270771),null,new cljs.core.Keyword(null,"source","source",-433931539),null,new cljs.core.Keyword(null,"dispatch","dispatch",1319337009),null,new cljs.core.Keyword(null,"syntax-quote","syntax-quote",-1233164847),null,new cljs.core.Keyword(null,"var","var",-769682797),null,new cljs.core.Keyword(null,"quote","quote",-262615245),null,new cljs.core.Keyword(null,"deref","deref",-145586795),null,new cljs.core.Keyword(null,"regex","regex",939488856),null,new cljs.core.Keyword(null,"end-col-key","end-col-key",81813304),null,new cljs.core.Keyword(null,"suppress-read","suppress-read",-1620847046),null,new cljs.core.Keyword(null,"postprocess","postprocess",-1863762881),null], null), null),k__5334__auto__)){
-return cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(cljs.core._with_meta(cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,this__5333__auto____$1),self__.__meta),k__5334__auto__);
+var this__5479__auto____$1 = this;
+if(cljs.core.contains_QMARK_(new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 31, [new cljs.core.Keyword(null,"features","features",-1146962336),null,new cljs.core.Keyword(null,"fn","fn",-1175266204),null,new cljs.core.Keyword(null,"unquote-splicing","unquote-splicing",1295267556),null,new cljs.core.Keyword(null,"end-location","end-location",-1199449467),null,new cljs.core.Keyword(null,"delims","delims",439187590),null,new cljs.core.Keyword(null,"location?","location?",425878086),null,new cljs.core.Keyword(null,"unquote","unquote",1649741032),null,new cljs.core.Keyword(null,"end-row-key","end-row-key",-1126662680),null,new cljs.core.Keyword(null,"row-key","row-key",-1189010712),null,new cljs.core.Keyword(null,"col-key","col-key",-2009675766),null,new cljs.core.Keyword(null,"source-key","source-key",-1325875542),null,new cljs.core.Keyword(null,"readers","readers",-2118263030),null,new cljs.core.Keyword(null,"uneval","uneval",1932037707),null,new cljs.core.Keyword(null,"read-cond","read-cond",1056899244),null,new cljs.core.Keyword(null,"read-eval","read-eval",1788733932),null,new cljs.core.Keyword(null,"ns-state","ns-state",-532270771),null,new cljs.core.Keyword(null,"auto-resolve-ns","auto-resolve-ns",-417488467),null,new cljs.core.Keyword(null,"source","source",-433931539),null,new cljs.core.Keyword(null,"dispatch","dispatch",1319337009),null,new cljs.core.Keyword(null,"syntax-quote","syntax-quote",-1233164847),null,new cljs.core.Keyword(null,"var","var",-769682797),null,new cljs.core.Keyword(null,"quote","quote",-262615245),null,new cljs.core.Keyword(null,"fn-literal","fn-literal",-626382700),null,new cljs.core.Keyword(null,"deref","deref",-145586795),null,new cljs.core.Keyword(null,"gensyms","gensyms",248713782),null,new cljs.core.Keyword(null,"regex","regex",939488856),null,new cljs.core.Keyword(null,"end-col-key","end-col-key",81813304),null,new cljs.core.Keyword(null,"set","set",304602554),null,new cljs.core.Keyword(null,"suppress-read","suppress-read",-1620847046),null,new cljs.core.Keyword(null,"postprocess","postprocess",-1863762881),null,new cljs.core.Keyword(null,"auto-resolve","auto-resolve",1851201983),null], null), null),k__5480__auto__)){
+return cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(cljs.core._with_meta(cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,this__5479__auto____$1),self__.__meta),k__5480__auto__);
 } else {
-return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.__meta,cljs.core.not_empty(cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(self__.__extmap,k__5334__auto__)),null));
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,cljs.core.not_empty(cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(self__.__extmap,k__5480__auto__)),null));
 }
 }));
 
-(edamame.impl.parser.Options.prototype.cljs$core$IAssociative$_contains_key_QMARK_$arity$2 = (function (this__5330__auto__,k39104){
+(edamame.impl.parser.Options.prototype.cljs$core$IAssociative$_contains_key_QMARK_$arity$2 = (function (this__5476__auto__,k38476){
 var self__ = this;
-var this__5330__auto____$1 = this;
-var G__39154 = k39104;
-var G__39154__$1 = (((G__39154 instanceof cljs.core.Keyword))?G__39154.fqn:null);
-switch (G__39154__$1) {
+var this__5476__auto____$1 = this;
+var G__38533 = k38476;
+var G__38533__$1 = (((G__38533 instanceof cljs.core.Keyword))?G__38533.fqn:null);
+switch (G__38533__$1) {
 case "dispatch":
 case "deref":
 case "syntax-quote":
@@ -2170,84 +2569,134 @@ case "location?":
 case "end-location":
 case "ns-state":
 case "suppress-read":
+case "read-cond":
+case "features":
+case "auto-resolve":
+case "auto-resolve-ns":
+case "readers":
+case "uneval":
+case "set":
+case "delims":
+case "fn-literal":
+case "gensyms":
 return true;
 
 break;
 default:
-return cljs.core.contains_QMARK_(self__.__extmap,k39104);
+return cljs.core.contains_QMARK_(self__.__extmap,k38476);
 
 }
 }));
 
-(edamame.impl.parser.Options.prototype.cljs$core$IAssociative$_assoc$arity$3 = (function (this__5331__auto__,k__5332__auto__,G__39103){
+(edamame.impl.parser.Options.prototype.cljs$core$IAssociative$_assoc$arity$3 = (function (this__5477__auto__,k__5478__auto__,G__38475){
 var self__ = this;
-var this__5331__auto____$1 = this;
-var pred__39158 = cljs.core.keyword_identical_QMARK_;
-var expr__39159 = k__5332__auto__;
-if(cljs.core.truth_((pred__39158.cljs$core$IFn$_invoke$arity$2 ? pred__39158.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"dispatch","dispatch",1319337009),expr__39159) : pred__39158.call(null,new cljs.core.Keyword(null,"dispatch","dispatch",1319337009),expr__39159)))){
-return (new edamame.impl.parser.Options(G__39103,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.__meta,self__.__extmap,null));
+var this__5477__auto____$1 = this;
+var pred__38534 = cljs.core.keyword_identical_QMARK_;
+var expr__38535 = k__5478__auto__;
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"dispatch","dispatch",1319337009),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"dispatch","dispatch",1319337009),expr__38535)))){
+return (new edamame.impl.parser.Options(G__38475,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__39158.cljs$core$IFn$_invoke$arity$2 ? pred__39158.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"deref","deref",-145586795),expr__39159) : pred__39158.call(null,new cljs.core.Keyword(null,"deref","deref",-145586795),expr__39159)))){
-return (new edamame.impl.parser.Options(self__.dispatch,G__39103,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"deref","deref",-145586795),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"deref","deref",-145586795),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,G__38475,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__39158.cljs$core$IFn$_invoke$arity$2 ? pred__39158.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"syntax-quote","syntax-quote",-1233164847),expr__39159) : pred__39158.call(null,new cljs.core.Keyword(null,"syntax-quote","syntax-quote",-1233164847),expr__39159)))){
-return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,G__39103,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"syntax-quote","syntax-quote",-1233164847),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"syntax-quote","syntax-quote",-1233164847),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,G__38475,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__39158.cljs$core$IFn$_invoke$arity$2 ? pred__39158.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"unquote","unquote",1649741032),expr__39159) : pred__39158.call(null,new cljs.core.Keyword(null,"unquote","unquote",1649741032),expr__39159)))){
-return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,G__39103,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"unquote","unquote",1649741032),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"unquote","unquote",1649741032),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,G__38475,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__39158.cljs$core$IFn$_invoke$arity$2 ? pred__39158.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"unquote-splicing","unquote-splicing",1295267556),expr__39159) : pred__39158.call(null,new cljs.core.Keyword(null,"unquote-splicing","unquote-splicing",1295267556),expr__39159)))){
-return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,G__39103,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"unquote-splicing","unquote-splicing",1295267556),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"unquote-splicing","unquote-splicing",1295267556),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,G__38475,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__39158.cljs$core$IFn$_invoke$arity$2 ? pred__39158.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"quote","quote",-262615245),expr__39159) : pred__39158.call(null,new cljs.core.Keyword(null,"quote","quote",-262615245),expr__39159)))){
-return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,G__39103,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"quote","quote",-262615245),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"quote","quote",-262615245),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,G__38475,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__39158.cljs$core$IFn$_invoke$arity$2 ? pred__39158.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"fn","fn",-1175266204),expr__39159) : pred__39158.call(null,new cljs.core.Keyword(null,"fn","fn",-1175266204),expr__39159)))){
-return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,G__39103,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"fn","fn",-1175266204),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"fn","fn",-1175266204),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,G__38475,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__39158.cljs$core$IFn$_invoke$arity$2 ? pred__39158.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"var","var",-769682797),expr__39159) : pred__39158.call(null,new cljs.core.Keyword(null,"var","var",-769682797),expr__39159)))){
-return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,G__39103,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"var","var",-769682797),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"var","var",-769682797),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,G__38475,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__39158.cljs$core$IFn$_invoke$arity$2 ? pred__39158.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"read-eval","read-eval",1788733932),expr__39159) : pred__39158.call(null,new cljs.core.Keyword(null,"read-eval","read-eval",1788733932),expr__39159)))){
-return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,G__39103,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"read-eval","read-eval",1788733932),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"read-eval","read-eval",1788733932),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,G__38475,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__39158.cljs$core$IFn$_invoke$arity$2 ? pred__39158.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"regex","regex",939488856),expr__39159) : pred__39158.call(null,new cljs.core.Keyword(null,"regex","regex",939488856),expr__39159)))){
-return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,G__39103,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"regex","regex",939488856),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"regex","regex",939488856),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,G__38475,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__39158.cljs$core$IFn$_invoke$arity$2 ? pred__39158.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"row-key","row-key",-1189010712),expr__39159) : pred__39158.call(null,new cljs.core.Keyword(null,"row-key","row-key",-1189010712),expr__39159)))){
-return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,G__39103,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"row-key","row-key",-1189010712),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"row-key","row-key",-1189010712),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,G__38475,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__39158.cljs$core$IFn$_invoke$arity$2 ? pred__39158.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"col-key","col-key",-2009675766),expr__39159) : pred__39158.call(null,new cljs.core.Keyword(null,"col-key","col-key",-2009675766),expr__39159)))){
-return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,G__39103,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"col-key","col-key",-2009675766),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"col-key","col-key",-2009675766),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,G__38475,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__39158.cljs$core$IFn$_invoke$arity$2 ? pred__39158.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"end-row-key","end-row-key",-1126662680),expr__39159) : pred__39158.call(null,new cljs.core.Keyword(null,"end-row-key","end-row-key",-1126662680),expr__39159)))){
-return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,G__39103,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"end-row-key","end-row-key",-1126662680),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"end-row-key","end-row-key",-1126662680),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,G__38475,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__39158.cljs$core$IFn$_invoke$arity$2 ? pred__39158.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"end-col-key","end-col-key",81813304),expr__39159) : pred__39158.call(null,new cljs.core.Keyword(null,"end-col-key","end-col-key",81813304),expr__39159)))){
-return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,G__39103,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"end-col-key","end-col-key",81813304),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"end-col-key","end-col-key",81813304),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,G__38475,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__39158.cljs$core$IFn$_invoke$arity$2 ? pred__39158.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"source","source",-433931539),expr__39159) : pred__39158.call(null,new cljs.core.Keyword(null,"source","source",-433931539),expr__39159)))){
-return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,G__39103,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"source","source",-433931539),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"source","source",-433931539),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,G__38475,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__39158.cljs$core$IFn$_invoke$arity$2 ? pred__39158.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"source-key","source-key",-1325875542),expr__39159) : pred__39158.call(null,new cljs.core.Keyword(null,"source-key","source-key",-1325875542),expr__39159)))){
-return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,G__39103,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"source-key","source-key",-1325875542),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"source-key","source-key",-1325875542),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,G__38475,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__39158.cljs$core$IFn$_invoke$arity$2 ? pred__39158.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"postprocess","postprocess",-1863762881),expr__39159) : pred__39158.call(null,new cljs.core.Keyword(null,"postprocess","postprocess",-1863762881),expr__39159)))){
-return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,G__39103,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"postprocess","postprocess",-1863762881),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"postprocess","postprocess",-1863762881),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,G__38475,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__39158.cljs$core$IFn$_invoke$arity$2 ? pred__39158.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"location?","location?",425878086),expr__39159) : pred__39158.call(null,new cljs.core.Keyword(null,"location?","location?",425878086),expr__39159)))){
-return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,G__39103,self__.end_location,self__.ns_state,self__.suppress_read,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"location?","location?",425878086),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"location?","location?",425878086),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,G__38475,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__39158.cljs$core$IFn$_invoke$arity$2 ? pred__39158.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"end-location","end-location",-1199449467),expr__39159) : pred__39158.call(null,new cljs.core.Keyword(null,"end-location","end-location",-1199449467),expr__39159)))){
-return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,G__39103,self__.ns_state,self__.suppress_read,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"end-location","end-location",-1199449467),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"end-location","end-location",-1199449467),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,G__38475,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__39158.cljs$core$IFn$_invoke$arity$2 ? pred__39158.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"ns-state","ns-state",-532270771),expr__39159) : pred__39158.call(null,new cljs.core.Keyword(null,"ns-state","ns-state",-532270771),expr__39159)))){
-return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,G__39103,self__.suppress_read,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"ns-state","ns-state",-532270771),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"ns-state","ns-state",-532270771),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,G__38475,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__39158.cljs$core$IFn$_invoke$arity$2 ? pred__39158.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"suppress-read","suppress-read",-1620847046),expr__39159) : pred__39158.call(null,new cljs.core.Keyword(null,"suppress-read","suppress-read",-1620847046),expr__39159)))){
-return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,G__39103,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"suppress-read","suppress-read",-1620847046),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"suppress-read","suppress-read",-1620847046),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,G__38475,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
 } else {
-return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.__meta,cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k__5332__auto__,G__39103),null));
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"read-cond","read-cond",1056899244),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"read-cond","read-cond",1056899244),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,G__38475,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
+} else {
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"features","features",-1146962336),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"features","features",-1146962336),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,G__38475,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
+} else {
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"auto-resolve","auto-resolve",1851201983),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"auto-resolve","auto-resolve",1851201983),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,G__38475,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
+} else {
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"auto-resolve-ns","auto-resolve-ns",-417488467),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"auto-resolve-ns","auto-resolve-ns",-417488467),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,G__38475,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
+} else {
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"readers","readers",-2118263030),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"readers","readers",-2118263030),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,G__38475,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
+} else {
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"uneval","uneval",1932037707),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"uneval","uneval",1932037707),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,G__38475,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
+} else {
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"set","set",304602554),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"set","set",304602554),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,G__38475,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
+} else {
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"delims","delims",439187590),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"delims","delims",439187590),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,G__38475,self__.fn_literal,self__.gensyms,self__.__meta,self__.__extmap,null));
+} else {
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"fn-literal","fn-literal",-626382700),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"fn-literal","fn-literal",-626382700),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,G__38475,self__.gensyms,self__.__meta,self__.__extmap,null));
+} else {
+if(cljs.core.truth_((pred__38534.cljs$core$IFn$_invoke$arity$2 ? pred__38534.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"gensyms","gensyms",248713782),expr__38535) : pred__38534.call(null,new cljs.core.Keyword(null,"gensyms","gensyms",248713782),expr__38535)))){
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,G__38475,self__.__meta,self__.__extmap,null));
+} else {
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,self__.__meta,cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k__5478__auto__,G__38475),null));
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
 }
 }
 }
@@ -2271,61 +2720,61 @@ return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.synt
 }
 }));
 
-(edamame.impl.parser.Options.prototype.cljs$core$ISeqable$_seq$arity$1 = (function (this__5336__auto__){
+(edamame.impl.parser.Options.prototype.cljs$core$ISeqable$_seq$arity$1 = (function (this__5482__auto__){
 var self__ = this;
-var this__5336__auto____$1 = this;
-return cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 21, 5, cljs.core.PersistentVector.EMPTY_NODE, [(new cljs.core.MapEntry(new cljs.core.Keyword(null,"dispatch","dispatch",1319337009),self__.dispatch,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"deref","deref",-145586795),self__.deref,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"syntax-quote","syntax-quote",-1233164847),self__.syntax_quote,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"unquote","unquote",1649741032),self__.unquote,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"unquote-splicing","unquote-splicing",1295267556),self__.unquote_splicing,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"quote","quote",-262615245),self__.quote,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"fn","fn",-1175266204),self__.fn,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"var","var",-769682797),self__.var$,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"read-eval","read-eval",1788733932),self__.read_eval,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"regex","regex",939488856),self__.regex,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"row-key","row-key",-1189010712),self__.row_key,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"col-key","col-key",-2009675766),self__.col_key,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"end-row-key","end-row-key",-1126662680),self__.end_row_key,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"end-col-key","end-col-key",81813304),self__.end_col_key,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"source","source",-433931539),self__.source,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"source-key","source-key",-1325875542),self__.source_key,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"postprocess","postprocess",-1863762881),self__.postprocess,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"location?","location?",425878086),self__.location_QMARK_,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"end-location","end-location",-1199449467),self__.end_location,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"ns-state","ns-state",-532270771),self__.ns_state,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"suppress-read","suppress-read",-1620847046),self__.suppress_read,null))], null),self__.__extmap));
+var this__5482__auto____$1 = this;
+return cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 31, 5, cljs.core.PersistentVector.EMPTY_NODE, [(new cljs.core.MapEntry(new cljs.core.Keyword(null,"dispatch","dispatch",1319337009),self__.dispatch,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"deref","deref",-145586795),self__.deref,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"syntax-quote","syntax-quote",-1233164847),self__.syntax_quote,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"unquote","unquote",1649741032),self__.unquote,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"unquote-splicing","unquote-splicing",1295267556),self__.unquote_splicing,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"quote","quote",-262615245),self__.quote,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"fn","fn",-1175266204),self__.fn,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"var","var",-769682797),self__.var$,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"read-eval","read-eval",1788733932),self__.read_eval,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"regex","regex",939488856),self__.regex,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"row-key","row-key",-1189010712),self__.row_key,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"col-key","col-key",-2009675766),self__.col_key,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"end-row-key","end-row-key",-1126662680),self__.end_row_key,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"end-col-key","end-col-key",81813304),self__.end_col_key,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"source","source",-433931539),self__.source,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"source-key","source-key",-1325875542),self__.source_key,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"postprocess","postprocess",-1863762881),self__.postprocess,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"location?","location?",425878086),self__.location_QMARK_,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"end-location","end-location",-1199449467),self__.end_location,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"ns-state","ns-state",-532270771),self__.ns_state,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"suppress-read","suppress-read",-1620847046),self__.suppress_read,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"read-cond","read-cond",1056899244),self__.read_cond,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"features","features",-1146962336),self__.features,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"auto-resolve","auto-resolve",1851201983),self__.auto_resolve,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"auto-resolve-ns","auto-resolve-ns",-417488467),self__.auto_resolve_ns,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"readers","readers",-2118263030),self__.readers,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"uneval","uneval",1932037707),self__.uneval,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"set","set",304602554),self__.set,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"delims","delims",439187590),self__.delims,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"fn-literal","fn-literal",-626382700),self__.fn_literal,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"gensyms","gensyms",248713782),self__.gensyms,null))], null),self__.__extmap));
 }));
 
-(edamame.impl.parser.Options.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (this__5322__auto__,G__39103){
+(edamame.impl.parser.Options.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (this__5468__auto__,G__38475){
 var self__ = this;
-var this__5322__auto____$1 = this;
-return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,G__39103,self__.__extmap,self__.__hash));
+var this__5468__auto____$1 = this;
+return (new edamame.impl.parser.Options(self__.dispatch,self__.deref,self__.syntax_quote,self__.unquote,self__.unquote_splicing,self__.quote,self__.fn,self__.var$,self__.read_eval,self__.regex,self__.row_key,self__.col_key,self__.end_row_key,self__.end_col_key,self__.source,self__.source_key,self__.postprocess,self__.location_QMARK_,self__.end_location,self__.ns_state,self__.suppress_read,self__.read_cond,self__.features,self__.auto_resolve,self__.auto_resolve_ns,self__.readers,self__.uneval,self__.set,self__.delims,self__.fn_literal,self__.gensyms,G__38475,self__.__extmap,self__.__hash));
 }));
 
-(edamame.impl.parser.Options.prototype.cljs$core$ICollection$_conj$arity$2 = (function (this__5328__auto__,entry__5329__auto__){
+(edamame.impl.parser.Options.prototype.cljs$core$ICollection$_conj$arity$2 = (function (this__5474__auto__,entry__5475__auto__){
 var self__ = this;
-var this__5328__auto____$1 = this;
-if(cljs.core.vector_QMARK_(entry__5329__auto__)){
-return this__5328__auto____$1.cljs$core$IAssociative$_assoc$arity$3(null,cljs.core._nth(entry__5329__auto__,(0)),cljs.core._nth(entry__5329__auto__,(1)));
+var this__5474__auto____$1 = this;
+if(cljs.core.vector_QMARK_(entry__5475__auto__)){
+return this__5474__auto____$1.cljs$core$IAssociative$_assoc$arity$3(null,cljs.core._nth(entry__5475__auto__,(0)),cljs.core._nth(entry__5475__auto__,(1)));
 } else {
-return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3(cljs.core._conj,this__5328__auto____$1,entry__5329__auto__);
+return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3(cljs.core._conj,this__5474__auto____$1,entry__5475__auto__);
 }
 }));
 
 (edamame.impl.parser.Options.getBasis = (function (){
-return new cljs.core.PersistentVector(null, 21, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"dispatch","dispatch",-1335098760,null),new cljs.core.Symbol(null,"deref","deref",1494944732,null),new cljs.core.Symbol(null,"syntax-quote","syntax-quote",407366680,null),new cljs.core.Symbol(null,"unquote","unquote",-1004694737,null),new cljs.core.Symbol(null,"unquote-splicing","unquote-splicing",-1359168213,null),new cljs.core.Symbol(null,"quote","quote",1377916282,null),new cljs.core.Symbol(null,"fn","fn",465265323,null),new cljs.core.Symbol(null,"var","var",870848730,null),new cljs.core.Symbol(null,"read-eval","read-eval",-865701837,null),new cljs.core.Symbol(null,"regex","regex",-1714946913,null),new cljs.core.Symbol(null,"row-key","row-key",451520815,null),new cljs.core.Symbol(null,"col-key","col-key",-369144239,null),new cljs.core.Symbol(null,"end-row-key","end-row-key",513868847,null),new cljs.core.Symbol(null,"end-col-key","end-col-key",1722344831,null),new cljs.core.Symbol(null,"source","source",1206599988,null),new cljs.core.Symbol(null,"source-key","source-key",314655985,null),new cljs.core.Symbol(null,"postprocess","postprocess",-223231354,null),new cljs.core.Symbol(null,"location?","location?",2066409613,null),new cljs.core.Symbol(null,"end-location","end-location",441082060,null),new cljs.core.Symbol(null,"ns-state","ns-state",1108260756,null),new cljs.core.Symbol(null,"suppress-read","suppress-read",19684481,null)], null);
+return new cljs.core.PersistentVector(null, 31, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"dispatch","dispatch",-1335098760,null),new cljs.core.Symbol(null,"deref","deref",1494944732,null),new cljs.core.Symbol(null,"syntax-quote","syntax-quote",407366680,null),new cljs.core.Symbol(null,"unquote","unquote",-1004694737,null),new cljs.core.Symbol(null,"unquote-splicing","unquote-splicing",-1359168213,null),new cljs.core.Symbol(null,"quote","quote",1377916282,null),new cljs.core.Symbol(null,"fn","fn",465265323,null),new cljs.core.Symbol(null,"var","var",870848730,null),new cljs.core.Symbol(null,"read-eval","read-eval",-865701837,null),new cljs.core.Symbol(null,"regex","regex",-1714946913,null),new cljs.core.Symbol(null,"row-key","row-key",451520815,null),new cljs.core.Symbol(null,"col-key","col-key",-369144239,null),new cljs.core.Symbol(null,"end-row-key","end-row-key",513868847,null),new cljs.core.Symbol(null,"end-col-key","end-col-key",1722344831,null),new cljs.core.Symbol(null,"source","source",1206599988,null),new cljs.core.Symbol(null,"source-key","source-key",314655985,null),new cljs.core.Symbol(null,"postprocess","postprocess",-223231354,null),new cljs.core.Symbol(null,"location?","location?",2066409613,null),new cljs.core.Symbol(null,"end-location","end-location",441082060,null),new cljs.core.Symbol(null,"ns-state","ns-state",1108260756,null),new cljs.core.Symbol(null,"suppress-read","suppress-read",19684481,null),new cljs.core.Symbol(null,"read-cond","read-cond",-1597536525,null),new cljs.core.Symbol(null,"features","features",493569191,null),new cljs.core.Symbol(null,"auto-resolve","auto-resolve",-803233786,null),new cljs.core.Symbol(null,"auto-resolve-ns","auto-resolve-ns",1223043060,null),new cljs.core.Symbol(null,"readers","readers",-477731503,null),new cljs.core.Symbol(null,"uneval","uneval",-722398062,null),new cljs.core.Symbol(null,"set","set",1945134081,null),new cljs.core.Symbol(null,"delims","delims",2079719117,null),new cljs.core.Symbol(null,"fn-literal","fn-literal",1014148827,null),new cljs.core.Symbol(null,"gensyms","gensyms",1889245309,null)], null);
 }));
 
 (edamame.impl.parser.Options.cljs$lang$type = true);
 
-(edamame.impl.parser.Options.cljs$lang$ctorPrSeq = (function (this__5369__auto__){
+(edamame.impl.parser.Options.cljs$lang$ctorPrSeq = (function (this__5515__auto__){
 return (new cljs.core.List(null,"edamame.impl.parser/Options",null,(1),null));
 }));
 
-(edamame.impl.parser.Options.cljs$lang$ctorPrWriter = (function (this__5369__auto__,writer__5370__auto__){
-return cljs.core._write(writer__5370__auto__,"edamame.impl.parser/Options");
+(edamame.impl.parser.Options.cljs$lang$ctorPrWriter = (function (this__5515__auto__,writer__5516__auto__){
+return cljs.core._write(writer__5516__auto__,"edamame.impl.parser/Options");
 }));
 
 /**
  * Positional factory function for edamame.impl.parser/Options.
  */
-edamame.impl.parser.__GT_Options = (function edamame$impl$parser$__GT_Options(dispatch,deref,syntax_quote,unquote,unquote_splicing,quote,fn,var$,read_eval,regex,row_key,col_key,end_row_key,end_col_key,source,source_key,postprocess,location_QMARK_,end_location,ns_state,suppress_read){
-return (new edamame.impl.parser.Options(dispatch,deref,syntax_quote,unquote,unquote_splicing,quote,fn,var$,read_eval,regex,row_key,col_key,end_row_key,end_col_key,source,source_key,postprocess,location_QMARK_,end_location,ns_state,suppress_read,null,null,null));
+edamame.impl.parser.__GT_Options = (function edamame$impl$parser$__GT_Options(dispatch,deref,syntax_quote,unquote,unquote_splicing,quote,fn,var$,read_eval,regex,row_key,col_key,end_row_key,end_col_key,source,source_key,postprocess,location_QMARK_,end_location,ns_state,suppress_read,read_cond,features,auto_resolve,auto_resolve_ns,readers,uneval,set,delims,fn_literal,gensyms){
+return (new edamame.impl.parser.Options(dispatch,deref,syntax_quote,unquote,unquote_splicing,quote,fn,var$,read_eval,regex,row_key,col_key,end_row_key,end_col_key,source,source_key,postprocess,location_QMARK_,end_location,ns_state,suppress_read,read_cond,features,auto_resolve,auto_resolve_ns,readers,uneval,set,delims,fn_literal,gensyms,null,null,null));
 });
 
 /**
  * Factory function for edamame.impl.parser/Options, taking a map of keywords to field values.
  */
-edamame.impl.parser.map__GT_Options = (function edamame$impl$parser$map__GT_Options(G__39109){
-var extmap__5365__auto__ = (function (){var G__39186 = cljs.core.dissoc.cljs$core$IFn$_invoke$arity$variadic(G__39109,new cljs.core.Keyword(null,"dispatch","dispatch",1319337009),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"deref","deref",-145586795),new cljs.core.Keyword(null,"syntax-quote","syntax-quote",-1233164847),new cljs.core.Keyword(null,"unquote","unquote",1649741032),new cljs.core.Keyword(null,"unquote-splicing","unquote-splicing",1295267556),new cljs.core.Keyword(null,"quote","quote",-262615245),new cljs.core.Keyword(null,"fn","fn",-1175266204),new cljs.core.Keyword(null,"var","var",-769682797),new cljs.core.Keyword(null,"read-eval","read-eval",1788733932),new cljs.core.Keyword(null,"regex","regex",939488856),new cljs.core.Keyword(null,"row-key","row-key",-1189010712),new cljs.core.Keyword(null,"col-key","col-key",-2009675766),new cljs.core.Keyword(null,"end-row-key","end-row-key",-1126662680),new cljs.core.Keyword(null,"end-col-key","end-col-key",81813304),new cljs.core.Keyword(null,"source","source",-433931539),new cljs.core.Keyword(null,"source-key","source-key",-1325875542),new cljs.core.Keyword(null,"postprocess","postprocess",-1863762881),new cljs.core.Keyword(null,"location?","location?",425878086),new cljs.core.Keyword(null,"end-location","end-location",-1199449467),new cljs.core.Keyword(null,"ns-state","ns-state",-532270771),new cljs.core.Keyword(null,"suppress-read","suppress-read",-1620847046)], 0));
-if(cljs.core.record_QMARK_(G__39109)){
-return cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,G__39186);
+edamame.impl.parser.map__GT_Options = (function edamame$impl$parser$map__GT_Options(G__38479){
+var extmap__5511__auto__ = (function (){var G__38553 = cljs.core.dissoc.cljs$core$IFn$_invoke$arity$variadic(G__38479,new cljs.core.Keyword(null,"dispatch","dispatch",1319337009),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"deref","deref",-145586795),new cljs.core.Keyword(null,"syntax-quote","syntax-quote",-1233164847),new cljs.core.Keyword(null,"unquote","unquote",1649741032),new cljs.core.Keyword(null,"unquote-splicing","unquote-splicing",1295267556),new cljs.core.Keyword(null,"quote","quote",-262615245),new cljs.core.Keyword(null,"fn","fn",-1175266204),new cljs.core.Keyword(null,"var","var",-769682797),new cljs.core.Keyword(null,"read-eval","read-eval",1788733932),new cljs.core.Keyword(null,"regex","regex",939488856),new cljs.core.Keyword(null,"row-key","row-key",-1189010712),new cljs.core.Keyword(null,"col-key","col-key",-2009675766),new cljs.core.Keyword(null,"end-row-key","end-row-key",-1126662680),new cljs.core.Keyword(null,"end-col-key","end-col-key",81813304),new cljs.core.Keyword(null,"source","source",-433931539),new cljs.core.Keyword(null,"source-key","source-key",-1325875542),new cljs.core.Keyword(null,"postprocess","postprocess",-1863762881),new cljs.core.Keyword(null,"location?","location?",425878086),new cljs.core.Keyword(null,"end-location","end-location",-1199449467),new cljs.core.Keyword(null,"ns-state","ns-state",-532270771),new cljs.core.Keyword(null,"suppress-read","suppress-read",-1620847046),new cljs.core.Keyword(null,"read-cond","read-cond",1056899244),new cljs.core.Keyword(null,"features","features",-1146962336),new cljs.core.Keyword(null,"auto-resolve","auto-resolve",1851201983),new cljs.core.Keyword(null,"auto-resolve-ns","auto-resolve-ns",-417488467),new cljs.core.Keyword(null,"readers","readers",-2118263030),new cljs.core.Keyword(null,"uneval","uneval",1932037707),new cljs.core.Keyword(null,"set","set",304602554),new cljs.core.Keyword(null,"delims","delims",439187590),new cljs.core.Keyword(null,"fn-literal","fn-literal",-626382700),new cljs.core.Keyword(null,"gensyms","gensyms",248713782)], 0));
+if(cljs.core.record_QMARK_(G__38479)){
+return cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,G__38553);
 } else {
-return G__39186;
+return G__38553;
 }
 })();
-return (new edamame.impl.parser.Options(new cljs.core.Keyword(null,"dispatch","dispatch",1319337009).cljs$core$IFn$_invoke$arity$1(G__39109),new cljs.core.Keyword(null,"deref","deref",-145586795).cljs$core$IFn$_invoke$arity$1(G__39109),new cljs.core.Keyword(null,"syntax-quote","syntax-quote",-1233164847).cljs$core$IFn$_invoke$arity$1(G__39109),new cljs.core.Keyword(null,"unquote","unquote",1649741032).cljs$core$IFn$_invoke$arity$1(G__39109),new cljs.core.Keyword(null,"unquote-splicing","unquote-splicing",1295267556).cljs$core$IFn$_invoke$arity$1(G__39109),new cljs.core.Keyword(null,"quote","quote",-262615245).cljs$core$IFn$_invoke$arity$1(G__39109),new cljs.core.Keyword(null,"fn","fn",-1175266204).cljs$core$IFn$_invoke$arity$1(G__39109),new cljs.core.Keyword(null,"var","var",-769682797).cljs$core$IFn$_invoke$arity$1(G__39109),new cljs.core.Keyword(null,"read-eval","read-eval",1788733932).cljs$core$IFn$_invoke$arity$1(G__39109),new cljs.core.Keyword(null,"regex","regex",939488856).cljs$core$IFn$_invoke$arity$1(G__39109),new cljs.core.Keyword(null,"row-key","row-key",-1189010712).cljs$core$IFn$_invoke$arity$1(G__39109),new cljs.core.Keyword(null,"col-key","col-key",-2009675766).cljs$core$IFn$_invoke$arity$1(G__39109),new cljs.core.Keyword(null,"end-row-key","end-row-key",-1126662680).cljs$core$IFn$_invoke$arity$1(G__39109),new cljs.core.Keyword(null,"end-col-key","end-col-key",81813304).cljs$core$IFn$_invoke$arity$1(G__39109),new cljs.core.Keyword(null,"source","source",-433931539).cljs$core$IFn$_invoke$arity$1(G__39109),new cljs.core.Keyword(null,"source-key","source-key",-1325875542).cljs$core$IFn$_invoke$arity$1(G__39109),new cljs.core.Keyword(null,"postprocess","postprocess",-1863762881).cljs$core$IFn$_invoke$arity$1(G__39109),new cljs.core.Keyword(null,"location?","location?",425878086).cljs$core$IFn$_invoke$arity$1(G__39109),new cljs.core.Keyword(null,"end-location","end-location",-1199449467).cljs$core$IFn$_invoke$arity$1(G__39109),new cljs.core.Keyword(null,"ns-state","ns-state",-532270771).cljs$core$IFn$_invoke$arity$1(G__39109),new cljs.core.Keyword(null,"suppress-read","suppress-read",-1620847046).cljs$core$IFn$_invoke$arity$1(G__39109),null,cljs.core.not_empty(extmap__5365__auto__),null));
+return (new edamame.impl.parser.Options(new cljs.core.Keyword(null,"dispatch","dispatch",1319337009).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"deref","deref",-145586795).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"syntax-quote","syntax-quote",-1233164847).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"unquote","unquote",1649741032).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"unquote-splicing","unquote-splicing",1295267556).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"quote","quote",-262615245).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"fn","fn",-1175266204).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"var","var",-769682797).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"read-eval","read-eval",1788733932).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"regex","regex",939488856).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"row-key","row-key",-1189010712).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"col-key","col-key",-2009675766).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"end-row-key","end-row-key",-1126662680).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"end-col-key","end-col-key",81813304).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"source","source",-433931539).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"source-key","source-key",-1325875542).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"postprocess","postprocess",-1863762881).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"location?","location?",425878086).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"end-location","end-location",-1199449467).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"ns-state","ns-state",-532270771).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"suppress-read","suppress-read",-1620847046).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"read-cond","read-cond",1056899244).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"features","features",-1146962336).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"auto-resolve","auto-resolve",1851201983).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"auto-resolve-ns","auto-resolve-ns",-417488467).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"readers","readers",-2118263030).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"uneval","uneval",1932037707).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"set","set",304602554).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"delims","delims",439187590).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"fn-literal","fn-literal",-626382700).cljs$core$IFn$_invoke$arity$1(G__38479),new cljs.core.Keyword(null,"gensyms","gensyms",248713782).cljs$core$IFn$_invoke$arity$1(G__38479),null,cljs.core.not_empty(extmap__5511__auto__),null));
 });
 
 edamame.impl.parser.normalize_opts = (function edamame$impl$parser$normalize_opts(opts){
@@ -2411,16 +2860,16 @@ return opts;
 }
 })();
 var opts__$2 = (cljs.core.truth_(new cljs.core.Keyword(null,"all","all",892129742).cljs$core$IFn$_invoke$arity$1(opts__$1))?cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.PersistentArrayMap(null, 7, [new cljs.core.Keyword(null,"deref","deref",-145586795),true,new cljs.core.Keyword(null,"fn","fn",-1175266204),true,new cljs.core.Keyword(null,"quote","quote",-262615245),true,new cljs.core.Keyword(null,"read-eval","read-eval",1788733932),true,new cljs.core.Keyword(null,"regex","regex",939488856),true,new cljs.core.Keyword(null,"syntax-quote","syntax-quote",-1233164847),true,new cljs.core.Keyword(null,"var","var",-769682797),true], null),opts__$1], 0)):opts__$1);
-var opts__$3 = (function (){var G__39211 = opts__$2;
-var G__39211__$1 = ((cljs.core.not(new cljs.core.Keyword(null,"row-key","row-key",-1189010712).cljs$core$IFn$_invoke$arity$1(opts__$2)))?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__39211,new cljs.core.Keyword(null,"row-key","row-key",-1189010712),new cljs.core.Keyword(null,"row","row",-570139521)):G__39211);
-var G__39211__$2 = ((cljs.core.not(new cljs.core.Keyword(null,"col-key","col-key",-2009675766).cljs$core$IFn$_invoke$arity$1(opts__$2)))?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__39211__$1,new cljs.core.Keyword(null,"col-key","col-key",-2009675766),new cljs.core.Keyword(null,"col","col",-1959363084)):G__39211__$1);
-var G__39211__$3 = ((cljs.core.not(new cljs.core.Keyword(null,"end-row-key","end-row-key",-1126662680).cljs$core$IFn$_invoke$arity$1(opts__$2)))?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__39211__$2,new cljs.core.Keyword(null,"end-row-key","end-row-key",-1126662680),new cljs.core.Keyword(null,"end-row","end-row",-545103581)):G__39211__$2);
-var G__39211__$4 = ((cljs.core.not(new cljs.core.Keyword(null,"end-col-key","end-col-key",81813304).cljs$core$IFn$_invoke$arity$1(opts__$2)))?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__39211__$3,new cljs.core.Keyword(null,"end-col-key","end-col-key",81813304),new cljs.core.Keyword(null,"end-col","end-col",-724155879)):G__39211__$3);
-var G__39211__$5 = ((cljs.core.not(new cljs.core.Keyword(null,"source-key","source-key",-1325875542).cljs$core$IFn$_invoke$arity$1(opts__$2)))?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__39211__$4,new cljs.core.Keyword(null,"source-key","source-key",-1325875542),new cljs.core.Keyword(null,"source","source",-433931539)):G__39211__$4);
+var opts__$3 = (function (){var G__38611 = opts__$2;
+var G__38611__$1 = ((cljs.core.not(new cljs.core.Keyword(null,"row-key","row-key",-1189010712).cljs$core$IFn$_invoke$arity$1(opts__$2)))?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__38611,new cljs.core.Keyword(null,"row-key","row-key",-1189010712),new cljs.core.Keyword(null,"row","row",-570139521)):G__38611);
+var G__38611__$2 = ((cljs.core.not(new cljs.core.Keyword(null,"col-key","col-key",-2009675766).cljs$core$IFn$_invoke$arity$1(opts__$2)))?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__38611__$1,new cljs.core.Keyword(null,"col-key","col-key",-2009675766),new cljs.core.Keyword(null,"col","col",-1959363084)):G__38611__$1);
+var G__38611__$3 = ((cljs.core.not(new cljs.core.Keyword(null,"end-row-key","end-row-key",-1126662680).cljs$core$IFn$_invoke$arity$1(opts__$2)))?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__38611__$2,new cljs.core.Keyword(null,"end-row-key","end-row-key",-1126662680),new cljs.core.Keyword(null,"end-row","end-row",-545103581)):G__38611__$2);
+var G__38611__$4 = ((cljs.core.not(new cljs.core.Keyword(null,"end-col-key","end-col-key",81813304).cljs$core$IFn$_invoke$arity$1(opts__$2)))?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__38611__$3,new cljs.core.Keyword(null,"end-col-key","end-col-key",81813304),new cljs.core.Keyword(null,"end-col","end-col",-724155879)):G__38611__$3);
+var G__38611__$5 = ((cljs.core.not(new cljs.core.Keyword(null,"source-key","source-key",-1325875542).cljs$core$IFn$_invoke$arity$1(opts__$2)))?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__38611__$4,new cljs.core.Keyword(null,"source-key","source-key",-1325875542),new cljs.core.Keyword(null,"source","source",-433931539)):G__38611__$4);
 if((!(cljs.core.contains_QMARK_(opts__$2,new cljs.core.Keyword(null,"end-location","end-location",-1199449467))))){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__39211__$5,new cljs.core.Keyword(null,"end-location","end-location",-1199449467),true);
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__38611__$5,new cljs.core.Keyword(null,"end-location","end-location",-1199449467),true);
 } else {
-return G__39211__$5;
+return G__38611__$5;
 }
 })();
 var opts__$4 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(opts__$3,new cljs.core.Keyword(null,"ns-state","ns-state",-532270771),cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null));
@@ -2430,7 +2879,7 @@ edamame.impl.parser.parse_string = (function edamame$impl$parser$parse_string(s,
 var opts__$1 = edamame.impl.parser.normalize_opts(opts);
 var src_QMARK_ = opts__$1.source;
 var r = (cljs.core.truth_(src_QMARK_)?cljs.tools.reader.reader_types.source_logging_push_back_reader.cljs$core$IFn$_invoke$arity$1(s):edamame.impl.parser.string_reader(s));
-var ctx = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(opts__$1,new cljs.core.Keyword("edamame.impl.parser","expected-delimiter","edamame.impl.parser/expected-delimiter",2057965803),null);
+var ctx = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(opts__$1,new cljs.core.Keyword(null,"delims","delims",439187590),null);
 var v = edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(ctx,r);
 if((edamame.impl.parser.eof === v)){
 return null;
@@ -2442,15 +2891,15 @@ edamame.impl.parser.parse_string_all = (function edamame$impl$parser$parse_strin
 var opts__$1 = edamame.impl.parser.normalize_opts(opts);
 var src_QMARK_ = opts__$1.source;
 var r = (cljs.core.truth_(src_QMARK_)?cljs.tools.reader.reader_types.source_logging_push_back_reader.cljs$core$IFn$_invoke$arity$1(s):edamame.impl.parser.string_reader(s));
-var ctx = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(opts__$1,new cljs.core.Keyword("edamame.impl.parser","expected-delimiter","edamame.impl.parser/expected-delimiter",2057965803),null);
+var ctx = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(opts__$1,new cljs.core.Keyword(null,"delims","delims",439187590),null);
 var ret = cljs.core.transient$(cljs.core.PersistentVector.EMPTY);
 while(true){
 var next_val = edamame.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$2(ctx,r);
 if((edamame.impl.parser.eof === next_val)){
 return cljs.core.persistent_BANG_(ret);
 } else {
-var G__39455 = cljs.core.conj_BANG_.cljs$core$IFn$_invoke$arity$2(ret,next_val);
-ret = G__39455;
+var G__38818 = cljs.core.conj_BANG_.cljs$core$IFn$_invoke$arity$2(ret,next_val);
+ret = G__38818;
 continue;
 }
 break;

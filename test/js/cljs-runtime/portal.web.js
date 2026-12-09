@@ -1,3 +1,10 @@
+import "./cljs_env.js";
+import "./cljs.core.js";
+import "./clojure.set.js";
+import "./portal.runtime.js";
+import "./portal.runtime.web.client.js";
+import "./portal.runtime.web.launcher.js";
+import "./portal.shortcuts.js";
 goog.provide('portal.web');
 portal.web.send_BANG_ = portal.runtime.web.launcher.send_BANG_;
 goog.exportSymbol('portal.web.send_BANG_', portal.web.send_BANG_);
@@ -14,7 +21,7 @@ goog.exportSymbol('portal.web.submit', portal.web.submit);
  * Add portal as a tap> target.
  */
 portal.web.tap = (function portal$web$tap(){
-cljs.core.add_tap(new cljs.core.Var(function(){return portal.web.submit;},new cljs.core.Symbol("portal.web","submit","portal.web/submit",1322595104,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"export","export",214356590),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[new cljs.core.Symbol(null,"portal.web","portal.web",1079961926,null),new cljs.core.Symbol(null,"submit","submit",1591216210,null),"portal/web.cljs",22,true,1,11,11,cljs.core.list(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"value","value",1946509744,null)], null)),"Tap target function.",(cljs.core.truth_(portal.web.submit)?portal.web.submit.cljs$lang$test:null)])));
+cljs.core.add_tap(new cljs.core.Var(function(){return portal.web.submit;},new cljs.core.Symbol("portal.web","submit","portal.web/submit",1322595104,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"export","export",214356590),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[new cljs.core.Symbol(null,"portal.web","portal.web",1079961926,null),new cljs.core.Symbol(null,"submit","submit",1591216210,null),"portal/web.cljs",22,true,1,10,10,cljs.core.list(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"value","value",1946509744,null)], null)),"Tap target function.",(cljs.core.truth_(portal.web.submit)?portal.web.submit.cljs$lang$test:null)])));
 
 return null;
 });
@@ -34,8 +41,8 @@ return cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$3(portal.runtime.default
  * Open a new inspector window.
  */
 portal.web.open = (function portal$web$open(var_args){
-var G__30232 = arguments.length;
-switch (G__30232) {
+var G__30492 = arguments.length;
+switch (G__30492) {
 case 0:
 return portal.web.open.cljs$core$IFn$_invoke$arity$0();
 
@@ -45,7 +52,7 @@ return portal.web.open.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -56,8 +63,6 @@ return portal.web.open.cljs$core$IFn$_invoke$arity$1(null);
 }));
 
 (portal.web.open.cljs$core$IFn$_invoke$arity$1 = (function (options){
-portal.spec.assert_options(options);
-
 return portal.runtime.web.launcher.open(portal.web.rename(options));
 }));
 
@@ -70,8 +75,8 @@ return portal.runtime.web.launcher.open(portal.web.rename(options));
  * - options: see `portal.web/open` for options.
  */
 portal.web.inspect = (function portal$web$inspect(var_args){
-var G__30244 = arguments.length;
-switch (G__30244) {
+var G__30496 = arguments.length;
+switch (G__30496) {
 case 1:
 return portal.web.inspect.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -81,7 +86,7 @@ return portal.web.inspect.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(argume
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -130,8 +135,8 @@ return null;
  * Evaluate ClojureScript source given as a string in the UI runtime.
  */
 portal.web.eval_str = (function portal$web$eval_str(var_args){
-var G__30246 = arguments.length;
-switch (G__30246) {
+var G__30498 = arguments.length;
+switch (G__30498) {
 case 1:
 return portal.web.eval_str.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -141,7 +146,7 @@ return portal.web.eval_str.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(argum
 
 break;
 default:
-throw (new Error(["Invalid arity: ",cljs.core.str.cljs$core$IFn$_invoke$arity$1(arguments.length)].join('')));
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
 
 }
 });
@@ -152,11 +157,11 @@ return portal.web.eval_str.cljs$core$IFn$_invoke$arity$3(new cljs.core.Keyword(n
 
 (portal.web.eval_str.cljs$core$IFn$_invoke$arity$3 = (function (_portal,code,opts){
 var result = portal.runtime.web.launcher.eval_str(cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(opts,new cljs.core.Keyword(null,"code","code",1586293142),code));
-var G__30248 = result;
+var G__30503 = result;
 if(cljs.core.not(new cljs.core.Keyword(null,"verbose","verbose",1694226060).cljs$core$IFn$_invoke$arity$1(opts))){
-return new cljs.core.Keyword(null,"value","value",305978217).cljs$core$IFn$_invoke$arity$1(G__30248);
+return new cljs.core.Keyword(null,"value","value",305978217).cljs$core$IFn$_invoke$arity$1(G__30503);
 } else {
-return G__30248;
+return G__30503;
 }
 }));
 

@@ -1,3 +1,7 @@
+import "./cljs_env.js";
+import "./goog.labs.useragent.browser.js";
+import "./goog.labs.useragent.platform.js";
+import "./goog.useragent.useragent.js";
 goog.provide("goog.userAgent.product");
 goog.require("goog.labs.userAgent.browser");
 goog.require("goog.labs.userAgent.platform");
