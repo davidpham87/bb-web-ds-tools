@@ -63,7 +63,11 @@
   ;; Draw CTRL+ENTER hint
   (let [local-t (- phase type-duration highlight-duration)
         hint-alpha (Math/sin (* local-t 0.005))
-        is-mac (re-find #"(?i)mac" (or (.-platform js/navigator) ""))
+        is-mac (and (exists? js/navigator)
+                    (re-find #"(?i)mac"
+                             (or (some-> js/navigator .-userAgentData .-platform)
+                                 (.-userAgent js/navigator)
+                                 "")))
         key-text (if is-mac "Cmd+Enter" "Ctrl+Enter")]
     (set! (.-fillStyle ctx) (:portal.colors/tag zenburn))
     (set! (.-globalAlpha ctx) hint-alpha)

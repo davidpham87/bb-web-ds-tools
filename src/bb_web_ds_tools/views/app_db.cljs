@@ -91,58 +91,122 @@
 
 ;; Components
 
+(defn- confirm-delete-dialog
+  "Native modal <dialog> for confirming watch path removal."
+  [{:keys [open? path on-confirm on-cancel]}]
+  (let [dialog-ref (atom nil)
+        sync-open! (fn [is-open?]
+                     (when-let [^js el @dialog-ref]
+                       (if is-open?
+                         (when-not (.-open el)
+                           (if (.-showModal el)
+                             (.showModal el)
+                             (.setAttribute el "open" "")))
+                         (when (.-open el)
+                           (if (.-close el)
+                             (.close el)
+                             (.removeAttribute el "open"))))))]
+    (r/create-class
+     {:display-name "app-db-confirm-delete-dialog"
+      :component-did-mount
+      (fn [this]
+        (sync-open! (:open? (r/props this))))
+      :component-did-update
+      (fn [this _]
+        (sync-open! (:open? (r/props this))))
+      :reagent-render
+      (fn [{:keys [open? path on-confirm on-cancel]}]
+        (let [title-id "app-db-delete-dialog-title"]
+          [:dialog {:ref #(reset! dialog-ref %)
+                    :aria-labelledby title-id
+                    :on-close #(when open? (on-cancel))
+                    :on-cancel (fn [e]
+                                 (.preventDefault e)
+                                 (on-cancel))
+                    :class (str "m-auto p-6 rounded shadow-xl border w-full max-w-md backdrop:bg-black/60 "
+                                t/bg-card " " t/text-primary " " t/border-default)}
+           [:h1 {:id title-id :class (str "text-lg font-bold mb-2 " t/text-accent)}
+            "Remove Watched Path"]
+           [:p {:class (str "text-sm mb-4 " t/text-secondary)}
+            (str "Remove watch '" path "'?")]
+           [:form {:method "dialog"
+                   :class "flex justify-end gap-2"}
+            [c/button {:type "button"
+                       :size :sm
+                       :auto-focus true
+                       :on-click on-cancel}
+             "Cancel"]
+            [c/button {:type "button"
+                       :size :sm
+                       :variant :danger
+                       :on-click on-confirm}
+             "Remove"]]]))})))
+
 (defn path-list-item
   "Renders a single item in the watched paths list.
 
   Args:
     path (any): The path vector or string.
     active? (boolean): Whether this path is currently active.
+    on-request-delete (fn, optional): Callback to request deletion confirmation.
 
   Returns:
     vector: A hiccup vector."
-  [path active?]
+  [path active? & [on-request-delete]]
   (let [editing? (r/atom false)
         temp-path (r/atom path)]
-    (fn [path active?]
+    (fn [path active? & [on-request-delete]]
       (if @editing?
-        [:div {:class (str "p-2 rounded " t/bg-input " border " t/border-focus " flex items-center space-x-2")}
-         [c/input {:class "flex-grow h-6 text-sm py-0 font-mono"
-                   :value @temp-path
-                   :auto-focus true
-                   :on-change #(reset! temp-path (.. % -target -value))
-                   :on-key-down #(case (.-key %)
-                                   "Enter" (do (rf/dispatch [::update-watch-path path @temp-path])
-                                               (reset! editing? false))
-                                   "Escape" (do (reset! temp-path path)
-                                                (reset! editing? false))
-                                   nil)}]
-         [c/button {:size :sm
-                    :on-click #(do (rf/dispatch [::update-watch-path path @temp-path])
-                                   (reset! editing? false))} "Save"]]
-        [:div {:class (str "group flex items-center justify-between p-3 rounded cursor-pointer transition-colors text-sm font-medium "
-                           (if active?
-                             (str t/bg-card " " t/text-accent " shadow-sm")
-                             (str t/text-primary " " t/bg-item-hover)))
-               :on-click #(rf/dispatch [::set-active-path path])}
-         [:span {:class "truncate flex-grow font-mono"} path]
-         [:div {:class (str "flex space-x-1 opacity-0 group-hover:opacity-100 transition-opacity "
+        [:li {:class (str "p-2 rounded " t/bg-input " border " t/border-focus)}
+         [:form {:class "flex items-center space-x-2"
+                 :on-submit (fn [e]
+                              (.preventDefault e)
+                              (rf/dispatch [::update-watch-path path @temp-path])
+                              (reset! editing? false))}
+          [c/input {:class "flex-grow h-6 text-sm py-0 font-mono"
+                    :aria-label (str "Edit watch path " path)
+                    :value @temp-path
+                    :auto-focus true
+                    :on-change #(reset! temp-path (.. % -target -value))
+                    :on-key-down (fn [e]
+                                   (when-not (.-isComposing e)
+                                     (case (.-key e)
+                                       "Escape" (do (reset! temp-path path)
+                                                    (reset! editing? false))
+                                       nil)))}]
+          [c/button {:type "submit"
+                     :size :sm}
+           "Save"]]]
+        [:li {:class (str "group flex items-center justify-between rounded transition-colors text-sm font-medium "
+                          (if active?
+                            (str t/bg-card " " t/text-accent " shadow-sm")
+                            (str t/text-primary " " t/bg-item-hover)))}
+         [:button {:type "button"
+                   :aria-current (when active? "true")
+                   :class "flex-grow min-w-0 text-left p-3 truncate font-mono rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                   :on-click #(rf/dispatch [::set-active-path path])}
+          path]
+         [:div {:class (str "flex items-center space-x-1 pr-2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch-visible transition-opacity shrink-0 "
                             (when active? "opacity-100"))}
           ;; Rename button
-          [:button {:class (str "p-1 rounded hover:" t/bg-button-hover " text-xs")
-                    :title "Edit"
-                    :on-click (fn [e]
-                                (.stopPropagation e)
+          [:button {:type "button"
+                    :class (str "p-1 min-w-6 min-h-6 flex items-center justify-center rounded hover:" t/bg-button-hover " text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2")
+                    :title (str "Edit watch " path)
+                    :aria-label (str "Edit watch " path)
+                    :on-click (fn [_]
                                 (reset! temp-path path)
                                 (reset! editing? true))}
-           "✎"]
+           [:span {:aria-hidden "true"} "✎"]]
           ;; Delete button
-          [:button {:class (str "p-1 rounded hover:" t/bg-button-danger-hover " hover:text-white text-xs")
-                    :title "Delete"
-                    :on-click (fn [e]
-                                (.stopPropagation e)
-                                (when (js/confirm (str "Remove watch '" path "'?"))
+          [:button {:type "button"
+                    :class (str "p-1 min-w-6 min-h-6 flex items-center justify-center rounded hover:" t/bg-button-danger-hover " hover:text-white text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2")
+                    :title (str "Delete watch " path)
+                    :aria-label (str "Delete watch " path)
+                    :on-click (fn [_]
+                                (if on-request-delete
+                                  (on-request-delete path)
                                   (rf/dispatch [::remove-watch-path path])))}
-           [c/dustbin-icon]]]]))))
+           [c/dustbin-icon {:aria-hidden "true"}]]]]))))
 
 (defn path-list
   "Renders the sidebar list of watched paths.
@@ -150,24 +214,36 @@
   Returns:
     vector: A hiccup vector."
   []
-  (let [watched-paths @(rf/subscribe [::watched-paths])
-        active-path @(rf/subscribe [::active-path])]
-    [:div {:class (str "h-full " t/bg-sidebar " flex flex-col")}
-     [:div {:class (str "p-4 border-b " t/border-main)}
-      [c/section-header "App DB"
-       [c/help-button
-        {:href (nav/get-wiki-url :app-db)
-         :title "Help: App DB"
-         :class "!p-1 !w-5 !h-5 opacity-50 hover:opacity-100"}]]
-      [c/button {:size :sm
-                 :class (str "w-full " t/bg-button " " t/bg-button-hover " justify-center")
-                 :on-click #(rf/dispatch [::set-active-path :new])}
-       "+ New Watch"]]
-     [:div {:class "flex-grow overflow-y-auto p-2 space-y-1"}
-      (if (seq watched-paths)
-        (for [path watched-paths]
-          ^{:key path} [path-list-item path (= path active-path)])
-        [:div {:class (str "text-sm " t/text-muted " italic p-2")} "No watched paths"])]]))
+  (r/with-let [delete-target (r/atom nil)]
+    (let [watched-paths @(rf/subscribe [::watched-paths])
+          active-path @(rf/subscribe [::active-path])]
+      [:div {:class (str "h-full " t/bg-sidebar " flex flex-col")}
+       [confirm-delete-dialog
+        {:open? (some? @delete-target)
+         :path @delete-target
+         :on-cancel #(reset! delete-target nil)
+         :on-confirm (fn []
+                       (when-let [p @delete-target]
+                         (rf/dispatch [::remove-watch-path p]))
+                       (reset! delete-target nil))}]
+       [:div {:class (str "p-4 border-b " t/border-main)}
+        [:div {:class "flex items-center justify-between mb-4"}
+         [:h1 {:class (str "text-xl font-semibold " t/text-accent)} "App DB"]
+         [c/help-button
+          {:href (nav/get-wiki-url :app-db)
+           :title "Help: App DB"
+           :class "!p-1 min-w-6 min-h-6 opacity-50 hover:opacity-100"}]]
+        [c/button {:type "button"
+                   :size :sm
+                   :class (str "w-full " t/bg-button " " t/bg-button-hover " justify-center")
+                   :on-click #(rf/dispatch [::set-active-path :new])}
+         "+ New Watch"]]
+       [:div {:class "flex-grow overflow-y-auto p-2"}
+        (if (seq watched-paths)
+          [:ul {:class "space-y-1"}
+           (for [path watched-paths]
+             ^{:key path} [path-list-item path (= path active-path) #(reset! delete-target %)])]
+          [:div {:class (str "text-sm " t/text-muted " italic p-2")} "No watched paths"])]])))
 
 (defn add-path-view
   "Renders the form to add a new path to watch.
@@ -177,15 +253,22 @@
   []
   (r/with-let [new-path (r/atom "")]
     [c/card {:class "p-8 flex flex-col items-center justify-center space-y-4 bg-transparent shadow-none h-full"}
-     [:h3 {:class "text-xl font-bold"} "Watch New Path"]
-     [:div {:class "w-full max-w-lg"}
-      [c/input {:value @new-path
+     [:h2 {:class "text-xl font-bold"} "Watch New Path"]
+     [:form {:class "w-full max-w-lg"
+             :on-submit (fn [e]
+                          (.preventDefault e)
+                          (rf/dispatch [::add-watch-path @new-path])
+                          (reset! new-path ""))}
+      [:label {:for "app-db-new-watch-path"
+               :class (str "block text-sm font-medium " t/text-secondary " mb-1")}
+       "App DB Path"]
+      [c/input {:id "app-db-new-watch-path"
+                :value @new-path
                 :on-change #(reset! new-path (.. % -target -value))
                 :placeholder "Enter path e.g. [:user-input :datasets]"
                 :class "font-mono mb-4"}]
-      [c/button {:class "w-full"
-                 :on-click #(do (rf/dispatch [::add-watch-path @new-path])
-                                (reset! new-path ""))}
+      [c/button {:type "submit"
+                 :class "w-full"}
        "Add Watch"]]]))
 
 (defn panel

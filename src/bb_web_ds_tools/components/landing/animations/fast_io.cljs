@@ -65,6 +65,37 @@
     (.fillRect ctx (- (/ win-w 2)) (- (/ win-h 2)) win-w win-h)
     (.restore ctx)))
 
+(defonce ^:private text-width-cache (atom {}))
+
+(defn- cached-text-width [ctx text]
+  (if-let [w (get @text-width-cache text)]
+    w
+    (let [w (.-width (.measureText ctx text))]
+      (swap! text-width-cache assoc text w)
+      w)))
+
+(def ^:private result-line-1
+  [["[{" (:portal.colors/text zenburn)]
+   [":n" (:portal.colors/keyword zenburn)]
+   [" " (:portal.colors/text zenburn)]
+   ["\"A\"" (:portal.colors/string zenburn)]
+   [" " (:portal.colors/text zenburn)]
+   [":v" (:portal.colors/keyword zenburn)]
+   [" " (:portal.colors/text zenburn)]
+   ["1" (:portal.colors/number zenburn)]
+   ["}" (:portal.colors/text zenburn)]])
+
+(def ^:private result-line-2
+  [[" {" (:portal.colors/text zenburn)]
+   [":n" (:portal.colors/keyword zenburn)]
+   [" " (:portal.colors/text zenburn)]
+   ["\"B\"" (:portal.colors/string zenburn)]
+   [" " (:portal.colors/text zenburn)]
+   [":v" (:portal.colors/keyword zenburn)]
+   [" " (:portal.colors/text zenburn)]
+   ["2" (:portal.colors/number zenburn)]
+   ["}]" (:portal.colors/text zenburn)]])
+
 (defn- draw-result [ctx _w _h _t phase cx cy]
   (let [progress (/ (- phase 3500) 500) ;; 0 -> 1 (fade in)
         alpha (min 1.0 progress)
@@ -79,31 +110,14 @@
                           (let [[text color] (first toks)]
                             (set! (.-fillStyle ctx) color)
                             (.fillText ctx text cur-x y)
-                            (recur (rest toks) (+ cur-x (.-width (.measureText ctx text))))))))]
+                            (recur (rest toks) (+ cur-x (cached-text-width ctx text)))))))]
     (set! (.-globalAlpha ctx) alpha)
     (set! (.-font ctx) (str font-size "px monospace"))
     (set! (.-textAlign ctx) "left")
     (set! (.-textBaseline ctx) "middle")
 
-    (draw-tokens start-y [["[{" (:portal.colors/text zenburn)]
-                          [":n" (:portal.colors/keyword zenburn)]
-                          [" " (:portal.colors/text zenburn)]
-                          ["\"A\"" (:portal.colors/string zenburn)]
-                          [" " (:portal.colors/text zenburn)]
-                          [":v" (:portal.colors/keyword zenburn)]
-                          [" " (:portal.colors/text zenburn)]
-                          ["1" (:portal.colors/number zenburn)]
-                          ["}" (:portal.colors/text zenburn)]])
-
-    (draw-tokens (+ start-y line-h) [[" {" (:portal.colors/text zenburn)]
-                                     [":n" (:portal.colors/keyword zenburn)]
-                                     [" " (:portal.colors/text zenburn)]
-                                     ["\"B\"" (:portal.colors/string zenburn)]
-                                     [" " (:portal.colors/text zenburn)]
-                                     [":v" (:portal.colors/keyword zenburn)]
-                                     [" " (:portal.colors/text zenburn)]
-                                     ["2" (:portal.colors/number zenburn)]
-                                     ["}]" (:portal.colors/text zenburn)]])
+    (draw-tokens start-y result-line-1)
+    (draw-tokens (+ start-y line-h) result-line-2)
     (set! (.-globalAlpha ctx) 1.0)))
 
 (defn draw-fast-io [ctx w h t]

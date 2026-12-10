@@ -189,11 +189,12 @@
         col-names  (or (seq (:column-names result)) (mapv name cols))
         rows       (:rows result)
         max-rows   200
-        shown-rows (take max-rows rows)]
+        shown-rows (take max-rows rows)
+        caption-id "honeysql-duckdb-result-caption"]
     [l/flex-col {:class (str "gap-2 rounded border " t/border-default " " t/bg-card " p-3 max-h-[55%] overflow-hidden")}
      [l/flex-row {:class "items-center justify-between flex-wrap gap-2"}
       [l/flex-row {:class "items-center gap-2"}
-       [:span {:class (str "text-xs font-bold " t/text-accent)} "DuckDB-WASM Result"]
+       [:h2 {:class (str "text-xs font-bold " t/text-accent)} "DuckDB-WASM Result"]
        (when result
          [:span {:class (str "text-xs px-2 py-0.5 rounded bg-black/20 " t/text-secondary)}
           (str (:row-count result (count rows)) " rows")])
@@ -201,30 +202,40 @@
          [:span {:class (str "text-xs px-2 py-0.5 rounded bg-black/20 font-mono text-green-300")}
           (str (.toFixed (double (:elapsed-ms result)) 2) " ms")])
        (when loading?
-         [:span {:class "text-xs text-yellow-400 animate-pulse"} "Executing on DuckDB-WASM..."])]
+         [:span {:role "status" :class "inline-flex items-center gap-2 text-xs text-yellow-400"}
+          [:progress {:aria-label "Executing query on DuckDB-WASM"
+                      :class "w-16 h-2"}]
+          [:span "Executing on DuckDB-WASM..."]])]
       (when result
-        [c/button {:size :xs
+        [c/button {:type "button"
+                   :size :xs
                    :on-click #(rf/dispatch [:honeysql/duckdb-send-to-portal])}
          "Send to Portal"])]
 
      (when error
-       [:div {:class "p-2 rounded border border-red-500/60 bg-red-950/40 text-red-200 text-xs font-mono whitespace-pre-wrap"}
+       [:div {:role "alert"
+              :class "p-2 rounded border border-red-500/60 bg-red-950/40 text-red-200 text-xs font-mono whitespace-pre-wrap"}
         error])
 
      (when result
-       [c/table-container {:class "overflow-auto flex-grow"}
+       [:div {:tab-index 0
+              :role "region"
+              :aria-labelledby caption-id
+              :class (str "overflow-auto flex-grow " t/bg-table-body " rounded shadow-md border " t/border-subtle " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2")}
         [c/table {}
-         [c/thead {}
+         [:caption {:id caption-id :class "sr-only"}
+          (str "DuckDB-WASM query results (" (:row-count result (count rows)) " rows)")]
+         [c/thead {:class (str "sticky top-0 z-10 " t/bg-table-head)}
           (into [c/tr {}]
                 (map-indexed (fn [idx cname]
                                ^{:key idx}
-                               [c/th {} cname])
+                               [c/th {:scope "col"} cname])
                              col-names))]
          (into [c/tbody {}]
                (map-indexed
                 (fn [ridx row]
                   ^{:key ridx}
-                  (into [c/tr {}]
+                  (into [c/tr {:class "[content-visibility:auto] [contain-intrinsic-size:auto_none_auto_32px]"}]
                         (map-indexed (fn [cidx col]
                                        ^{:key cidx}
                                        [c/td {:class "font-mono text-xs"}
@@ -253,8 +264,10 @@
                                          :options {:rulers [80]}
                                          :on-change #(rf/dispatch [:honeysql/update-input %])}]
           :actions [:<>
-                    [c/button {:on-click #(rf/dispatch [:honeysql/convert-to-sql])} "Convert"]
-                    [c/button {:variant :primary
+                    [c/button {:type "button"
+                               :on-click #(rf/dispatch [:honeysql/convert-to-sql])} "Convert"]
+                    [c/button {:type "button"
+                               :variant :primary
                                :disabled loading?
                                :on-click #(rf/dispatch [:honeysql/run-duckdb])}
                      (if loading? "Running..." "Run on DuckDB-WASM")]
@@ -264,7 +277,7 @@
                     [:div {:class "flex flex-col w-full h-full overflow-hidden p-4 gap-3"}
                      (when-not (str/blank? output)
                        [:div {:class "shrink-0 space-y-1"}
-                        [:div {:class (str "text-xs font-semibold " t/text-secondary)} "Compiled SQL"]
+                        [:h2 {:class (str "text-xs font-semibold " t/text-secondary)} "Compiled SQL"]
                         [c/pre-block {:content output :class "max-h-24 text-xs !p-2"}]])
                      [duckdb-result-panel duck-state]
                      [:div {:class (str "flex-grow min-h-[180px] rounded overflow-hidden border " t/border-default)}

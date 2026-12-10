@@ -170,10 +170,12 @@
           :editor [editor/monaco-editor
                    {:value code
                     :language "clojure"
+                    :aria-label "Clojure REPL code editor"
                     :options {:rulers [80] :lineNumbers "off"}
                     :on-change #(rf/dispatch [::update-code instance-id %])
                     :on-mount #(setup-editor-actions % instance-id mac-os?)}]
-          :actions [c/button {:on-click #(rf/dispatch [::eval-code instance-id code])} "Eval"]}]))))
+          :actions [c/button {:type "button"
+                              :on-click #(rf/dispatch [::eval-code instance-id code])} "Eval"]}]))))
 
 (defn on-worker-message
   "Handles messages from the SCI worker.

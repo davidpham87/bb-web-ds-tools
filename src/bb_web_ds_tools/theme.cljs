@@ -39,28 +39,30 @@
    :border-focus-accent "var(--border-focus-accent)"
    :border-accent "var(--border-accent)"
 
-   :ring-focus "var(--ring-focus)"})
+   :ring-focus "var(--ring-focus)"
+   :scrollbar-thumb "var(--scrollbar-thumb)"
+   :scrollbar-track "var(--scrollbar-track)"})
 
 (def mapping
   "Maps App semantic keys to Portal theme keys."
   {:bg-page :portal.colors/background
    :bg-sidebar :portal.colors/background2
-   :bg-card :portal.colors/border
+   :bg-card :portal.colors/background2
    :bg-input :portal.colors/background2
    :bg-toolbar :portal.colors/background2
    :bg-table-head :portal.colors/background
    :bg-table-body :portal.colors/background2
    :bg-table-row-hover :portal.colors/background
-   :bg-item-hover :portal.colors/border
+   :bg-item-hover :app.colors/surface
 
-   :bg-button :portal.colors/border
-   :bg-button-hover :portal.colors/namespace
+   :bg-button :app.colors/surface
+   :bg-button-hover :app.colors/surface-hover
    :bg-button-primary :portal.colors/diff-add
    :bg-button-primary-hover :portal.colors/boolean
    :bg-button-danger :portal.colors/exception
    :bg-button-danger-hover :portal.colors/uri
-   :bg-button-xs :portal.colors/border
-   :bg-button-xs-hover :portal.colors/namespace
+   :bg-button-xs :app.colors/surface
+   :bg-button-xs-hover :app.colors/surface-hover
    :bg-button-disabled :portal.colors/background2
 
    :text-primary :portal.colors/text
@@ -81,7 +83,9 @@
    :border-focus-accent :portal.colors/tag
    :border-accent :portal.colors/tag
 
-   :ring-focus :portal.colors/number})
+   :ring-focus :portal.colors/number
+   :scrollbar-thumb :portal.colors/border
+   :scrollbar-track :portal.colors/background2})
 
 (defn color
   "Retrieves the CSS variable for a given semantic key."
@@ -118,7 +122,7 @@
 (def text-danger (str "text-[" (:text-danger colors) "]"))
 (def text-disabled (str "disabled:text-[" (:text-disabled colors) "]"))
 (def text-button (str "text-[" (:text-button colors) "]"))
-(def text-button-primary (str "!text-[" (:text-button-primary colors) "]"))
+(def text-button-primary (str "text-[" (:text-button-primary colors) "]"))
 
 ;; Borders
 (def border-main (str "border-[" (:border-main colors) "]"))
@@ -130,8 +134,8 @@
 (def border-accent (str "border-[" (:border-accent colors) "]"))
 
 ;; Rings/Focus
-(def ring-focus (str "focus:ring-[" (:ring-focus colors) "]"))
-(def outline-none "focus:outline-none")
+(def ring-focus (str "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[" (:ring-focus colors) "]"))
+(def outline-none (str "focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[" (:ring-focus colors) "]"))
 
 (defn css-var-name
   "Returns the CSS custom property name for a semantic key (e.g. `:bg-page` -> `\"--bg-page\"`)."

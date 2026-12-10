@@ -43,8 +43,8 @@
     -webkit-user-select: none;
 }
 
-.xterm.focus,
-.xterm:focus {
+.xterm.focus:not(:focus-visible),
+.xterm:focus:not(:focus-visible) {
     outline: none;
 }
 

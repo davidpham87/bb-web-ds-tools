@@ -200,9 +200,13 @@
            (is (str/includes? (.-textContent root) "No file tab open"))
            (is (some? (find-button-exact root "+ New File")))
 
-           ;; Clicking Reset in workspace-bar restores starter workspace & fallback file
+           ;; Clicking Reset in workspace-bar opens confirmation dialog, then restores starter workspace & fallback file
            (.click (find-button-exact root "↺ Reset"))
            (r/flush)
+           (let [confirm-btn (find-button-exact root "Reset")]
+             (is (some? confirm-btn))
+             (.click confirm-btn)
+             (r/flush))
            (is (str/includes? (.-textContent root) "/README.md"))
 
            (finally

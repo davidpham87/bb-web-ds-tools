@@ -1,17 +1,19 @@
 (ns bb-web-ds-tools.views.landing.background
-  (:require [reagent.core :as r]))
+  (:require [clojure.string :as str]
+            [reagent.core :as r]
+            [bb-web-ds-tools.components.landing.animations.common :as anim-common]))
 
 (defn- update-background-colors
   "Updates the color state based on CSS variables."
   [colors]
   (let [style (js/getComputedStyle js/document.body)
-        get-color (fn [k]
+        get-color (fn [k fallback-key]
                     (let [v (.getPropertyValue style k)]
-                      (if (empty? v) (get @colors k) (clojure.string/trim v))))]
-    (reset! colors {:c1 (get-color "--text-accent")
-                    :c2 (get-color "--text-secondary")
-                    :c3 (get-color "--bg-button-primary")
-                    :c4 (get-color "--text-danger")})))
+                      (if (empty? v) (get @colors fallback-key) (str/trim v))))]
+    (reset! colors {:c1 (get-color "--text-accent" :c1)
+                    :c2 (get-color "--text-secondary" :c2)
+                    :c3 (get-color "--bg-button-primary" :c3)
+                    :c4 (get-color "--text-danger" :c4)})))
 
 (defn- draw-background-pattern
   "Draws the animated background pattern on the canvas."
@@ -60,7 +62,7 @@
   "Renders an animated background canvas."
   []
   (let [canvas-ref (r/atom nil)
-        animation-id (r/atom nil)
+        loop-ctrl (r/atom nil)
         resize-observer (r/atom nil)
         dimensions (r/atom {:width 0 :height 0})
         colors (r/atom {:c1 "#8cd0d3" :c2 "#dfaf8f" :c3 "#9fc59f" :c4 "#cc9393"})]
@@ -69,15 +71,19 @@
      {:display-name "background-canvas"
 
       :component-did-mount
-      (fn [this]
+      (fn [_this]
         (when-let [canvas @canvas-ref]
           (let [ctx (.getContext canvas "2d")
                 update-size (fn []
                               (let [w js/window.innerWidth
-                                    h js/window.innerHeight]
+                                    h js/window.innerHeight
+                                    dpr (min (or js/window.devicePixelRatio 1) 2)]
                                 (reset! dimensions {:width w :height h})
-                                (set! (.-width canvas) w)
-                                (set! (.-height canvas) h)))
+                                (set! (.-width canvas) (* w dpr))
+                                (set! (.-height canvas) (* h dpr))
+                                (.setTransform ctx dpr 0 0 dpr 0 0)
+                                (when-let [{:keys [redraw!]} @loop-ctrl]
+                                  (redraw!))))
                 observer (js/ResizeObserver. (fn [_] (update-size)))]
 
             (.observe observer js/document.body)
@@ -85,24 +91,27 @@
             (update-size)
             (update-background-colors colors)
 
-            (let [start-time (js/Date.now)
-                  loop-fn (fn loop-fn []
-                            (let [elapsed (- (js/Date.now) start-time)
-                                  {:keys [width height]} @dimensions
-                                  t (* elapsed 0.0002)
-                                  cols @colors]
-                              (when (and (> width 0) (> height 0))
-                                (draw-background-pattern ctx width height t cols))
-                              (reset! animation-id (js/requestAnimationFrame loop-fn))))]
-              (loop-fn)))))
+            (reset! loop-ctrl
+                    (anim-common/start-managed-loop!
+                     {:canvas canvas
+                      :target-fps 30
+                      :static-time 5000
+                      :on-frame (fn [elapsed]
+                                  (let [{:keys [width height]} @dimensions
+                                        t (* elapsed 0.0002)
+                                        cols @colors]
+                                    (when (and (> width 0) (> height 0))
+                                      (draw-background-pattern ctx width height t cols))))})))))
 
       :component-will-unmount
       (fn []
-        (when-let [id @animation-id]
-          (js/cancelAnimationFrame id))
+        (when-let [{:keys [stop!]} @loop-ctrl]
+          (stop!))
         (when-let [obs @resize-observer]
           (.disconnect obs)))
 
       :reagent-render
       (fn []
-        [:canvas {:ref #(reset! canvas-ref %) :class "fixed top-0 left-0 w-full h-full pointer-events-none z-0 opacity-40"}])})))
+        [:canvas {:ref #(reset! canvas-ref %)
+                  :aria-hidden "true"
+                  :class "fixed top-0 left-0 w-full h-full pointer-events-none z-0 opacity-40"}])})))
