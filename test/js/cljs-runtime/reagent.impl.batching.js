@@ -54,14 +54,14 @@ var n__5762__auto__ = a.length;
 var i = (0);
 while(true){
 if((i < n__5762__auto__)){
-var c_24263 = (a[i]);
-if(c_24263.cljsIsDirty === true){
-c_24263.forceUpdate();
+var c_23685 = (a[i]);
+if(c_23685.cljsIsDirty === true){
+c_23685.forceUpdate();
 } else {
 }
 
-var G__24265 = (i + (1));
-i = G__24265;
+var G__23686 = (i + (1));
+i = G__23686;
 continue;
 } else {
 return null;
@@ -81,11 +81,11 @@ var n__5762__auto__ = fs.length;
 var i = (0);
 while(true){
 if((i < n__5762__auto__)){
-var fexpr__24164_24269 = (fs[i]);
-(fexpr__24164_24269.cljs$core$IFn$_invoke$arity$0 ? fexpr__24164_24269.cljs$core$IFn$_invoke$arity$0() : fexpr__24164_24269.call(null));
+var fexpr__23655_23687 = (fs[i]);
+(fexpr__23655_23687.cljs$core$IFn$_invoke$arity$0 ? fexpr__23655_23687.cljs$core$IFn$_invoke$arity$0() : fexpr__23655_23687.call(null));
 
-var G__24287 = (i + (1));
-i = G__24287;
+var G__23689 = (i + (1));
+i = G__23689;
 continue;
 } else {
 return null;
@@ -143,10 +143,10 @@ return null;
 } else {
 (self__.scheduled_QMARK_ = true);
 
-var G__24177 = (function (){
+var G__23665 = (function (){
 return this$.run_queues();
 });
-return (reagent.impl.batching.next_tick.cljs$core$IFn$_invoke$arity$1 ? reagent.impl.batching.next_tick.cljs$core$IFn$_invoke$arity$1(G__24177) : reagent.impl.batching.next_tick.call(null,G__24177));
+return (reagent.impl.batching.next_tick.cljs$core$IFn$_invoke$arity$1 ? reagent.impl.batching.next_tick.cljs$core$IFn$_invoke$arity$1(G__23665) : reagent.impl.batching.next_tick.call(null,G__23665));
 }
 }));
 

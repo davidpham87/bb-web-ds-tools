@@ -7,7 +7,7 @@ goog.provide('shadow.grove.protocols');
  */
 shadow.grove.protocols.IWork = function(){};
 
-var shadow$grove$protocols$IWork$work_BANG_$dyn_79858 = (function (this$){
+var shadow$grove$protocols$IWork$work_BANG_$dyn_80152 = (function (this$){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (shadow.grove.protocols.work_BANG_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -25,7 +25,7 @@ shadow.grove.protocols.work_BANG_ = (function shadow$grove$protocols$work_BANG_(
 if((((!((this$ == null)))) && ((!((this$.shadow$grove$protocols$IWork$work_BANG_$arity$1 == null)))))){
 return this$.shadow$grove$protocols$IWork$work_BANG_$arity$1(this$);
 } else {
-return shadow$grove$protocols$IWork$work_BANG_$dyn_79858(this$);
+return shadow$grove$protocols$IWork$work_BANG_$dyn_80152(this$);
 }
 });
 
@@ -35,7 +35,7 @@ return shadow$grove$protocols$IWork$work_BANG_$dyn_79858(this$);
  */
 shadow.grove.protocols.IScheduleWork = function(){};
 
-var shadow$grove$protocols$IScheduleWork$schedule_work_BANG_$dyn_79859 = (function (this$,task,trigger){
+var shadow$grove$protocols$IScheduleWork$schedule_work_BANG_$dyn_80153 = (function (this$,task,trigger){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (shadow.grove.protocols.schedule_work_BANG_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -53,11 +53,11 @@ shadow.grove.protocols.schedule_work_BANG_ = (function shadow$grove$protocols$sc
 if((((!((this$ == null)))) && ((!((this$.shadow$grove$protocols$IScheduleWork$schedule_work_BANG_$arity$3 == null)))))){
 return this$.shadow$grove$protocols$IScheduleWork$schedule_work_BANG_$arity$3(this$,task,trigger);
 } else {
-return shadow$grove$protocols$IScheduleWork$schedule_work_BANG_$dyn_79859(this$,task,trigger);
+return shadow$grove$protocols$IScheduleWork$schedule_work_BANG_$dyn_80153(this$,task,trigger);
 }
 });
 
-var shadow$grove$protocols$IScheduleWork$unschedule_BANG_$dyn_79860 = (function (this$,task){
+var shadow$grove$protocols$IScheduleWork$unschedule_BANG_$dyn_80156 = (function (this$,task){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (shadow.grove.protocols.unschedule_BANG_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -75,11 +75,11 @@ shadow.grove.protocols.unschedule_BANG_ = (function shadow$grove$protocols$unsch
 if((((!((this$ == null)))) && ((!((this$.shadow$grove$protocols$IScheduleWork$unschedule_BANG_$arity$2 == null)))))){
 return this$.shadow$grove$protocols$IScheduleWork$unschedule_BANG_$arity$2(this$,task);
 } else {
-return shadow$grove$protocols$IScheduleWork$unschedule_BANG_$dyn_79860(this$,task);
+return shadow$grove$protocols$IScheduleWork$unschedule_BANG_$dyn_80156(this$,task);
 }
 });
 
-var shadow$grove$protocols$IScheduleWork$did_suspend_BANG_$dyn_79861 = (function (this$,target){
+var shadow$grove$protocols$IScheduleWork$did_suspend_BANG_$dyn_80161 = (function (this$,target){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (shadow.grove.protocols.did_suspend_BANG_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -97,11 +97,11 @@ shadow.grove.protocols.did_suspend_BANG_ = (function shadow$grove$protocols$did_
 if((((!((this$ == null)))) && ((!((this$.shadow$grove$protocols$IScheduleWork$did_suspend_BANG_$arity$2 == null)))))){
 return this$.shadow$grove$protocols$IScheduleWork$did_suspend_BANG_$arity$2(this$,target);
 } else {
-return shadow$grove$protocols$IScheduleWork$did_suspend_BANG_$dyn_79861(this$,target);
+return shadow$grove$protocols$IScheduleWork$did_suspend_BANG_$dyn_80161(this$,target);
 }
 });
 
-var shadow$grove$protocols$IScheduleWork$did_finish_BANG_$dyn_79869 = (function (this$,target){
+var shadow$grove$protocols$IScheduleWork$did_finish_BANG_$dyn_80163 = (function (this$,target){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (shadow.grove.protocols.did_finish_BANG_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -119,7 +119,7 @@ shadow.grove.protocols.did_finish_BANG_ = (function shadow$grove$protocols$did_f
 if((((!((this$ == null)))) && ((!((this$.shadow$grove$protocols$IScheduleWork$did_finish_BANG_$arity$2 == null)))))){
 return this$.shadow$grove$protocols$IScheduleWork$did_finish_BANG_$arity$2(this$,target);
 } else {
-return shadow$grove$protocols$IScheduleWork$did_finish_BANG_$dyn_79869(this$,target);
+return shadow$grove$protocols$IScheduleWork$did_finish_BANG_$dyn_80163(this$,target);
 }
 });
 
@@ -129,7 +129,7 @@ return shadow$grove$protocols$IScheduleWork$did_finish_BANG_$dyn_79869(this$,tar
  */
 shadow.grove.protocols.IHandleEvents = function(){};
 
-var shadow$grove$protocols$IHandleEvents$handle_event_BANG_$dyn_79876 = (function (this$,ev_map,e,origin){
+var shadow$grove$protocols$IHandleEvents$handle_event_BANG_$dyn_80164 = (function (this$,ev_map,e,origin){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (shadow.grove.protocols.handle_event_BANG_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -147,7 +147,7 @@ shadow.grove.protocols.handle_event_BANG_ = (function shadow$grove$protocols$han
 if((((!((this$ == null)))) && ((!((this$.shadow$grove$protocols$IHandleEvents$handle_event_BANG_$arity$4 == null)))))){
 return this$.shadow$grove$protocols$IHandleEvents$handle_event_BANG_$arity$4(this$,ev_map,e,origin);
 } else {
-return shadow$grove$protocols$IHandleEvents$handle_event_BANG_$dyn_79876(this$,ev_map,e,origin);
+return shadow$grove$protocols$IHandleEvents$handle_event_BANG_$dyn_80164(this$,ev_map,e,origin);
 }
 });
 
@@ -157,7 +157,7 @@ return shadow$grove$protocols$IHandleEvents$handle_event_BANG_$dyn_79876(this$,e
  */
 shadow.grove.protocols.IEnvSource = function(){};
 
-var shadow$grove$protocols$IEnvSource$get_component_env$dyn_79877 = (function (this$){
+var shadow$grove$protocols$IEnvSource$get_component_env$dyn_80169 = (function (this$){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (shadow.grove.protocols.get_component_env[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -175,7 +175,7 @@ shadow.grove.protocols.get_component_env = (function shadow$grove$protocols$get_
 if((((!((this$ == null)))) && ((!((this$.shadow$grove$protocols$IEnvSource$get_component_env$arity$1 == null)))))){
 return this$.shadow$grove$protocols$IEnvSource$get_component_env$arity$1(this$);
 } else {
-return shadow$grove$protocols$IEnvSource$get_component_env$dyn_79877(this$);
+return shadow$grove$protocols$IEnvSource$get_component_env$dyn_80169(this$);
 }
 });
 
@@ -185,7 +185,7 @@ return shadow$grove$protocols$IEnvSource$get_component_env$dyn_79877(this$);
  */
 shadow.grove.protocols.ISchedulerSource = function(){};
 
-var shadow$grove$protocols$ISchedulerSource$get_scheduler$dyn_79878 = (function (this$){
+var shadow$grove$protocols$ISchedulerSource$get_scheduler$dyn_80170 = (function (this$){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (shadow.grove.protocols.get_scheduler[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -203,7 +203,7 @@ shadow.grove.protocols.get_scheduler = (function shadow$grove$protocols$get_sche
 if((((!((this$ == null)))) && ((!((this$.shadow$grove$protocols$ISchedulerSource$get_scheduler$arity$1 == null)))))){
 return this$.shadow$grove$protocols$ISchedulerSource$get_scheduler$arity$1(this$);
 } else {
-return shadow$grove$protocols$ISchedulerSource$get_scheduler$dyn_79878(this$);
+return shadow$grove$protocols$ISchedulerSource$get_scheduler$dyn_80170(this$);
 }
 });
 
@@ -213,7 +213,7 @@ return shadow$grove$protocols$ISchedulerSource$get_scheduler$dyn_79878(this$);
  */
 shadow.grove.protocols.IInvalidateSlot = function(){};
 
-var shadow$grove$protocols$IInvalidateSlot$invalidate_BANG_$dyn_79879 = (function (ref){
+var shadow$grove$protocols$IInvalidateSlot$invalidate_BANG_$dyn_80172 = (function (ref){
 var x__5519__auto__ = (((ref == null))?null:ref);
 var m__5520__auto__ = (shadow.grove.protocols.invalidate_BANG_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -234,7 +234,7 @@ shadow.grove.protocols.invalidate_BANG_ = (function shadow$grove$protocols$inval
 if((((!((ref == null)))) && ((!((ref.shadow$grove$protocols$IInvalidateSlot$invalidate_BANG_$arity$1 == null)))))){
 return ref.shadow$grove$protocols$IInvalidateSlot$invalidate_BANG_$arity$1(ref);
 } else {
-return shadow$grove$protocols$IInvalidateSlot$invalidate_BANG_$dyn_79879(ref);
+return shadow$grove$protocols$IInvalidateSlot$invalidate_BANG_$dyn_80172(ref);
 }
 });
 
@@ -244,7 +244,7 @@ return shadow$grove$protocols$IInvalidateSlot$invalidate_BANG_$dyn_79879(ref);
  */
 shadow.grove.protocols.IProvideSlot = function(){};
 
-var shadow$grove$protocols$IProvideSlot$_invalidate_slot_BANG_$dyn_79880 = (function (this$,idx){
+var shadow$grove$protocols$IProvideSlot$_invalidate_slot_BANG_$dyn_80177 = (function (this$,idx){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (shadow.grove.protocols._invalidate_slot_BANG_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -262,11 +262,11 @@ shadow.grove.protocols._invalidate_slot_BANG_ = (function shadow$grove$protocols
 if((((!((this$ == null)))) && ((!((this$.shadow$grove$protocols$IProvideSlot$_invalidate_slot_BANG_$arity$2 == null)))))){
 return this$.shadow$grove$protocols$IProvideSlot$_invalidate_slot_BANG_$arity$2(this$,idx);
 } else {
-return shadow$grove$protocols$IProvideSlot$_invalidate_slot_BANG_$dyn_79880(this$,idx);
+return shadow$grove$protocols$IProvideSlot$_invalidate_slot_BANG_$dyn_80177(this$,idx);
 }
 });
 
-var shadow$grove$protocols$IProvideSlot$_init_slot_ref$dyn_79883 = (function (this$,idx){
+var shadow$grove$protocols$IProvideSlot$_init_slot_ref$dyn_80179 = (function (this$,idx){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (shadow.grove.protocols._init_slot_ref[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -284,7 +284,7 @@ shadow.grove.protocols._init_slot_ref = (function shadow$grove$protocols$_init_s
 if((((!((this$ == null)))) && ((!((this$.shadow$grove$protocols$IProvideSlot$_init_slot_ref$arity$2 == null)))))){
 return this$.shadow$grove$protocols$IProvideSlot$_init_slot_ref$arity$2(this$,idx);
 } else {
-return shadow$grove$protocols$IProvideSlot$_init_slot_ref$dyn_79883(this$,idx);
+return shadow$grove$protocols$IProvideSlot$_init_slot_ref$dyn_80179(this$,idx);
 }
 });
 
@@ -294,7 +294,7 @@ return shadow$grove$protocols$IProvideSlot$_init_slot_ref$dyn_79883(this$,idx);
  */
 shadow.grove.protocols.IRefInit = function(){};
 
-var shadow$grove$protocols$IRefInit$_ref_init$dyn_79886 = (function (this$,env){
+var shadow$grove$protocols$IRefInit$_ref_init$dyn_80184 = (function (this$,env){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (shadow.grove.protocols._ref_init[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -312,7 +312,7 @@ shadow.grove.protocols._ref_init = (function shadow$grove$protocols$_ref_init(th
 if((((!((this$ == null)))) && ((!((this$.shadow$grove$protocols$IRefInit$_ref_init$arity$2 == null)))))){
 return this$.shadow$grove$protocols$IRefInit$_ref_init$arity$2(this$,env);
 } else {
-return shadow$grove$protocols$IRefInit$_ref_init$dyn_79886(this$,env);
+return shadow$grove$protocols$IRefInit$_ref_init$dyn_80184(this$,env);
 }
 });
 
@@ -322,7 +322,7 @@ return shadow$grove$protocols$IRefInit$_ref_init$dyn_79886(this$,env);
  */
 shadow.grove.protocols.IRefDestroy = function(){};
 
-var shadow$grove$protocols$IRefDestroy$_ref_destroy_BANG_$dyn_79889 = (function (this$){
+var shadow$grove$protocols$IRefDestroy$_ref_destroy_BANG_$dyn_80185 = (function (this$){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (shadow.grove.protocols._ref_destroy_BANG_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -340,7 +340,7 @@ shadow.grove.protocols._ref_destroy_BANG_ = (function shadow$grove$protocols$_re
 if((((!((this$ == null)))) && ((!((this$.shadow$grove$protocols$IRefDestroy$_ref_destroy_BANG_$arity$1 == null)))))){
 return this$.shadow$grove$protocols$IRefDestroy$_ref_destroy_BANG_$arity$1(this$);
 } else {
-return shadow$grove$protocols$IRefDestroy$_ref_destroy_BANG_$dyn_79889(this$);
+return shadow$grove$protocols$IRefDestroy$_ref_destroy_BANG_$dyn_80185(this$);
 }
 });
 
@@ -350,7 +350,7 @@ return shadow$grove$protocols$IRefDestroy$_ref_destroy_BANG_$dyn_79889(this$);
  */
 shadow.grove.protocols.IRefRender = function(){};
 
-var shadow$grove$protocols$IRefRender$_ref_before_render_BANG_$dyn_79892 = (function (this$,env){
+var shadow$grove$protocols$IRefRender$_ref_before_render_BANG_$dyn_80189 = (function (this$,env){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (shadow.grove.protocols._ref_before_render_BANG_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -368,11 +368,11 @@ shadow.grove.protocols._ref_before_render_BANG_ = (function shadow$grove$protoco
 if((((!((this$ == null)))) && ((!((this$.shadow$grove$protocols$IRefRender$_ref_before_render_BANG_$arity$2 == null)))))){
 return this$.shadow$grove$protocols$IRefRender$_ref_before_render_BANG_$arity$2(this$,env);
 } else {
-return shadow$grove$protocols$IRefRender$_ref_before_render_BANG_$dyn_79892(this$,env);
+return shadow$grove$protocols$IRefRender$_ref_before_render_BANG_$dyn_80189(this$,env);
 }
 });
 
-var shadow$grove$protocols$IRefRender$_ref_after_render_BANG_$dyn_79905 = (function (this$,env){
+var shadow$grove$protocols$IRefRender$_ref_after_render_BANG_$dyn_80192 = (function (this$,env){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (shadow.grove.protocols._ref_after_render_BANG_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -390,7 +390,7 @@ shadow.grove.protocols._ref_after_render_BANG_ = (function shadow$grove$protocol
 if((((!((this$ == null)))) && ((!((this$.shadow$grove$protocols$IRefRender$_ref_after_render_BANG_$arity$2 == null)))))){
 return this$.shadow$grove$protocols$IRefRender$_ref_after_render_BANG_$arity$2(this$,env);
 } else {
-return shadow$grove$protocols$IRefRender$_ref_after_render_BANG_$dyn_79905(this$,env);
+return shadow$grove$protocols$IRefRender$_ref_after_render_BANG_$dyn_80192(this$,env);
 }
 });
 

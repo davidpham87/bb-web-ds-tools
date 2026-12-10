@@ -42,14 +42,14 @@ goog.provide('clojure.test.check.random.longs.bit_count_impl');
 clojure.test.check.random.longs.bit_count_impl.lookup = (function (){var arr = [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null];
 (arr[(0)] = (0));
 
-var n__5762__auto___32220 = (256);
-var i_32221 = (0);
+var n__5762__auto___32481 = (256);
+var i_32482 = (0);
 while(true){
-if((i_32221 < n__5762__auto___32220)){
-(arr[i_32221] = ((arr[(i_32221 >> (1))]) + (i_32221 & (1))));
+if((i_32482 < n__5762__auto___32481)){
+(arr[i_32482] = ((arr[(i_32482 >> (1))]) + (i_32482 & (1))));
 
-var G__32222 = (i_32221 + (1));
-i_32221 = G__32222;
+var G__32483 = (i_32482 + (1));
+i_32482 = G__32483;
 continue;
 } else {
 }

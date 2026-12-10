@@ -17,14 +17,14 @@ return (sci.ctx_store._STAR_ctx_STAR_ = ctx);
  */
 sci.ctx_store.swap_ctx_BANG_ = (function sci$ctx_store$swap_ctx_BANG_(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___32306 = arguments.length;
-var i__5898__auto___32307 = (0);
+var len__5897__auto___31304 = arguments.length;
+var i__5898__auto___31305 = (0);
 while(true){
-if((i__5898__auto___32307 < len__5897__auto___32306)){
-args__5903__auto__.push((arguments[i__5898__auto___32307]));
+if((i__5898__auto___31305 < len__5897__auto___31304)){
+args__5903__auto__.push((arguments[i__5898__auto___31305]));
 
-var G__32308 = (i__5898__auto___32307 + (1));
-i__5898__auto___32307 = G__32308;
+var G__31306 = (i__5898__auto___31305 + (1));
+i__5898__auto___31305 = G__31306;
 continue;
 } else {
 }
@@ -42,11 +42,11 @@ return (sci.ctx_store._STAR_ctx_STAR_ = cljs.core.apply.cljs$core$IFn$_invoke$ar
 (sci.ctx_store.swap_ctx_BANG_.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(sci.ctx_store.swap_ctx_BANG_.cljs$lang$applyTo = (function (seq32301){
-var G__32302 = cljs.core.first(seq32301);
-var seq32301__$1 = cljs.core.next(seq32301);
+(sci.ctx_store.swap_ctx_BANG_.cljs$lang$applyTo = (function (seq31302){
+var G__31303 = cljs.core.first(seq31302);
+var seq31302__$1 = cljs.core.next(seq31302);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__32302,seq32301__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__31303,seq31302__$1);
 }));
 
 /**

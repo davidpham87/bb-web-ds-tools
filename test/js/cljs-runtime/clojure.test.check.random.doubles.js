@@ -8,10 +8,10 @@ while(true){
 if((i === (0))){
 return x;
 } else {
-var G__63521 = (i - (1));
-var G__63522 = (x / (2));
-i = G__63521;
-x = G__63522;
+var G__63952 = (i - (1));
+var G__63953 = (x / (2));
+i = G__63952;
+x = G__63953;
 continue;
 }
 break;

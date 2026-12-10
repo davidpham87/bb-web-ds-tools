@@ -46,7 +46,7 @@ goog.provide('extend_clj.core');
  */
 extend_clj.core.IAtom3 = function(){};
 
-var extend_clj$core$IAtom3$deref_impl$dyn_50849 = (function (this$){
+var extend_clj$core$IAtom3$deref_impl$dyn_50887 = (function (this$){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (extend_clj.core.deref_impl[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -64,11 +64,11 @@ extend_clj.core.deref_impl = (function extend_clj$core$deref_impl(this$){
 if((((!((this$ == null)))) && ((!((this$.extend_clj$core$IAtom3$deref_impl$arity$1 == null)))))){
 return this$.extend_clj$core$IAtom3$deref_impl$arity$1(this$);
 } else {
-return extend_clj$core$IAtom3$deref_impl$dyn_50849(this$);
+return extend_clj$core$IAtom3$deref_impl$dyn_50887(this$);
 }
 });
 
-var extend_clj$core$IAtom3$compare_and_set_impl$dyn_50850 = (function (this$,oldv,newv){
+var extend_clj$core$IAtom3$compare_and_set_impl$dyn_50888 = (function (this$,oldv,newv){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (extend_clj.core.compare_and_set_impl[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -86,11 +86,11 @@ extend_clj.core.compare_and_set_impl = (function extend_clj$core$compare_and_set
 if((((!((this$ == null)))) && ((!((this$.extend_clj$core$IAtom3$compare_and_set_impl$arity$3 == null)))))){
 return this$.extend_clj$core$IAtom3$compare_and_set_impl$arity$3(this$,oldv,newv);
 } else {
-return extend_clj$core$IAtom3$compare_and_set_impl$dyn_50850(this$,oldv,newv);
+return extend_clj$core$IAtom3$compare_and_set_impl$dyn_50888(this$,oldv,newv);
 }
 });
 
-var extend_clj$core$IAtom3$validate$dyn_50851 = (function (this$,validator,value){
+var extend_clj$core$IAtom3$validate$dyn_50889 = (function (this$,validator,value){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (extend_clj.core.validate[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -108,11 +108,11 @@ extend_clj.core.validate = (function extend_clj$core$validate(this$,validator,va
 if((((!((this$ == null)))) && ((!((this$.extend_clj$core$IAtom3$validate$arity$3 == null)))))){
 return this$.extend_clj$core$IAtom3$validate$arity$3(this$,validator,value);
 } else {
-return extend_clj$core$IAtom3$validate$dyn_50851(this$,validator,value);
+return extend_clj$core$IAtom3$validate$dyn_50889(this$,validator,value);
 }
 });
 
-var extend_clj$core$IAtom3$notify_watches$dyn_50853 = (function (this$,oldv,newv){
+var extend_clj$core$IAtom3$notify_watches$dyn_50890 = (function (this$,oldv,newv){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (extend_clj.core.notify_watches[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -130,11 +130,11 @@ extend_clj.core.notify_watches = (function extend_clj$core$notify_watches(this$,
 if((((!((this$ == null)))) && ((!((this$.extend_clj$core$IAtom3$notify_watches$arity$3 == null)))))){
 return this$.extend_clj$core$IAtom3$notify_watches$arity$3(this$,oldv,newv);
 } else {
-return extend_clj$core$IAtom3$notify_watches$dyn_50853(this$,oldv,newv);
+return extend_clj$core$IAtom3$notify_watches$dyn_50890(this$,oldv,newv);
 }
 });
 
-var extend_clj$core$IAtom3$swap_STAR_$dyn_50854 = (function (this$,f,args){
+var extend_clj$core$IAtom3$swap_STAR_$dyn_50891 = (function (this$,f,args){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (extend_clj.core.swap_STAR_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -152,7 +152,7 @@ extend_clj.core.swap_STAR_ = (function extend_clj$core$swap_STAR_(this$,f,args){
 if((((!((this$ == null)))) && ((!((this$.extend_clj$core$IAtom3$swap_STAR_$arity$3 == null)))))){
 return this$.extend_clj$core$IAtom3$swap_STAR_$arity$3(this$,f,args);
 } else {
-return extend_clj$core$IAtom3$swap_STAR_$dyn_50854(this$,f,args);
+return extend_clj$core$IAtom3$swap_STAR_$dyn_50891(this$,f,args);
 }
 });
 

@@ -101,8 +101,8 @@ return ((typeof s === 'string') && (clojure.string.starts_with_QMARK_(s,bb_web_d
  * without producing an unhandled rejection.
  */
 bb_web_ds_tools.utils.compression.init_BANG_ = (function bb_web_ds_tools$utils$compression$init_BANG_(var_args){
-var G__49112 = arguments.length;
-switch (G__49112) {
+var G__49149 = arguments.length;
+switch (G__49149) {
 case 0:
 return bb_web_ds_tools.utils.compression.init_BANG_.cljs$core$IFn$_invoke$arity$0();
 
@@ -122,10 +122,10 @@ return bb_web_ds_tools.utils.compression.init_BANG_.cljs$core$IFn$_invoke$arity$
 }));
 
 (bb_web_ds_tools.utils.compression.init_BANG_.cljs$core$IFn$_invoke$arity$1 = (function (wasm_url){
-var map__49113 = cljs.core.deref(bb_web_ds_tools.utils.compression.state);
-var map__49113__$1 = cljs.core.__destructure_map(map__49113);
-var ready_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49113__$1,new cljs.core.Keyword(null,"ready?","ready?",-105765697));
-var promise = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49113__$1,new cljs.core.Keyword(null,"promise","promise",1767129287));
+var map__49150 = cljs.core.deref(bb_web_ds_tools.utils.compression.state);
+var map__49150__$1 = cljs.core.__destructure_map(map__49150);
+var ready_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49150__$1,new cljs.core.Keyword(null,"ready?","ready?",-105765697));
+var promise = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49150__$1,new cljs.core.Keyword(null,"promise","promise",1767129287));
 if(cljs.core.truth_(ready_QMARK_)){
 var or__5162__auto__ = promise;
 if(cljs.core.truth_(or__5162__auto__)){
@@ -193,15 +193,15 @@ return buf.toString("base64url");
 var len = u8.length;
 var chunks = (new Array());
 var from_char = String.fromCharCode;
-var i_49135 = (0);
+var i_49169 = (0);
 while(true){
-if((i_49135 < len)){
-var end_49136 = cljs.core.min.cljs$core$IFn$_invoke$arity$2(len,(i_49135 + bb_web_ds_tools.utils.compression.base64_chunk_size));
-var slice_49137 = u8.subarray(i_49135,end_49136);
-chunks.push(from_char.apply(null,slice_49137));
+if((i_49169 < len)){
+var end_49170 = cljs.core.min.cljs$core$IFn$_invoke$arity$2(len,(i_49169 + bb_web_ds_tools.utils.compression.base64_chunk_size));
+var slice_49171 = u8.subarray(i_49169,end_49170);
+chunks.push(from_char.apply(null,slice_49171));
 
-var G__49138 = end_49136;
-i_49135 = G__49138;
+var G__49172 = end_49170;
+i_49169 = G__49172;
 continue;
 } else {
 }
@@ -234,8 +234,8 @@ throw (new Error("Invalid Base64URL length"));
 }
 
 if(cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(s.length,stripped.length)){
-var expected_pad_49139 = (function (){var G__49119 = rem_len;
-switch (G__49119) {
+var expected_pad_49173 = (function (){var G__49153 = rem_len;
+switch (G__49153) {
 case (0):
 return (0);
 
@@ -249,11 +249,11 @@ return (1);
 
 break;
 default:
-throw (new Error((""+"No matching clause: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(G__49119))));
+throw (new Error((""+"No matching clause: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(G__49153))));
 
 }
 })();
-if(cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2((s.length - stripped.length),expected_pad_49139)){
+if(cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2((s.length - stripped.length),expected_pad_49173)){
 throw (new Error("Invalid Base64URL padding"));
 } else {
 }
@@ -265,8 +265,8 @@ var buf = Buffer.from(stripped,"base64url");
 return (new Uint8Array(buf.buffer,buf.byteOffset,buf.byteLength));
 } else {
 var b64_base = clojure.string.replace(clojure.string.replace(stripped,"-","+"),"_","/");
-var padded = (function (){var G__49120 = rem_len;
-switch (G__49120) {
+var padded = (function (){var G__49154 = rem_len;
+switch (G__49154) {
 case (0):
 return b64_base;
 
@@ -280,21 +280,21 @@ return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(b64_base)+"=");
 
 break;
 default:
-throw (new Error((""+"No matching clause: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(G__49120))));
+throw (new Error((""+"No matching clause: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(G__49154))));
 
 }
 })();
 var bin = atob(padded);
 var len = bin.length;
 var out = (new Uint8Array(len));
-var n__5762__auto___49144 = len;
-var i_49145 = (0);
+var n__5762__auto___49178 = len;
+var i_49179 = (0);
 while(true){
-if((i_49145 < n__5762__auto___49144)){
-(out[i_49145] = bin.charCodeAt(i_49145));
+if((i_49179 < n__5762__auto___49178)){
+(out[i_49179] = bin.charCodeAt(i_49179));
 
-var G__49146 = (i_49145 + (1));
-i_49145 = G__49146;
+var G__49180 = (i_49179 + (1));
+i_49179 = G__49180;
 continue;
 } else {
 }
@@ -309,8 +309,8 @@ return out;
  * Throws if Zstd-WASM is not initialized.
  */
 bb_web_ds_tools.utils.compression.compress_bytes = (function bb_web_ds_tools$utils$compression$compress_bytes(var_args){
-var G__49122 = arguments.length;
-switch (G__49122) {
+var G__49158 = arguments.length;
+switch (G__49158) {
 case 1:
 return bb_web_ds_tools.utils.compression.compress_bytes.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -369,8 +369,8 @@ return shadow.js.shim.module$$bokuweb$zstd_wasm.decompress(u8);
  * seamlessly to `lz/compressToEncodedURIComponent` when uninitialized or on error.
  */
 bb_web_ds_tools.utils.compression.compress_uri = (function bb_web_ds_tools$utils$compression$compress_uri(var_args){
-var G__49126 = arguments.length;
-switch (G__49126) {
+var G__49160 = arguments.length;
+switch (G__49160) {
 case 1:
 return bb_web_ds_tools.utils.compression.compress_uri.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -394,7 +394,7 @@ if(typeof s === 'string'){
 if(bb_web_ds_tools.utils.compression.ready_QMARK_()){
 try{var compressed = bb_web_ds_tools.utils.compression.compress_bytes.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.utils.compression.str__GT_utf8(s),level);
 return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.utils.compression.zstd_prefix)+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.utils.compression.u8__GT_base64url(compressed)));
-}catch (e49127){var _ = e49127;
+}catch (e49161){var _ = e49161;
 return shadow.js.shim.module$lz_string.compressToEncodedURIComponent(s);
 }} else {
 return shadow.js.shim.module$lz_string.compressToEncodedURIComponent(s);
@@ -421,14 +421,14 @@ return bb_web_ds_tools.utils.compression.utf8__GT_str(bb_web_ds_tools.utils.comp
 } else {
 return null;
 }
-}catch (e49128){var _ = e49128;
+}catch (e49164){var _ = e49164;
 return null;
 }} else {
 return null;
 }
 } else {
 try{return shadow.js.shim.module$lz_string.decompressFromEncodedURIComponent(s);
-}catch (e49129){var _ = e49129;
+}catch (e49165){var _ = e49165;
 return null;
 }}
 } else {

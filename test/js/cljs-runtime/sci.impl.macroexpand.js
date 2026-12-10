@@ -10,9 +10,9 @@ goog.provide('sci.impl.macroexpand');
 sci.impl.macroexpand.macroexpand_1 = (function sci$impl$macroexpand$macroexpand_1(ctx,expr){
 var ctx__$1 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(ctx,new cljs.core.Keyword("sci.impl","macroexpanding","sci.impl/macroexpanding",2113471825),true);
 var original_expr = expr;
-var _STAR_ctx_STAR__orig_val__35120 = sci.ctx_store._STAR_ctx_STAR_;
-var _STAR_ctx_STAR__temp_val__35121 = ctx__$1;
-(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__temp_val__35121);
+var _STAR_ctx_STAR__orig_val__35123 = sci.ctx_store._STAR_ctx_STAR_;
+var _STAR_ctx_STAR__temp_val__35124 = ctx__$1;
+(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__temp_val__35124);
 
 try{if(cljs.core.seq_QMARK_(expr)){
 var op = cljs.core.first(expr);
@@ -28,7 +28,7 @@ if(((clojure.string.ends_with_QMARK_(sname,".")) && ((!(clojure.string.starts_wi
 return cljs.core.list_STAR_.cljs$core$IFn$_invoke$arity$3(new cljs.core.Symbol(null,"new","new",-444906321,null),cljs.core.symbol.cljs$core$IFn$_invoke$arity$1(cljs.core.subs.cljs$core$IFn$_invoke$arity$3(sname,(0),(((sname).length) - (1)))),cljs.core.rest(expr));
 } else {
 var f = (function (){try{return sci.impl.resolve.resolve_symbol.cljs$core$IFn$_invoke$arity$3(ctx__$1,op,true);
-}catch (e35122){var _ = e35122;
+}catch (e35125){var _ = e35125;
 return new cljs.core.Keyword("sci.impl.macroexpand","unresolved","sci.impl.macroexpand/unresolved",-1337804580);
 }})();
 if(cljs.core.keyword_identical_QMARK_(new cljs.core.Keyword("sci.impl.macroexpand","unresolved","sci.impl.macroexpand/unresolved",-1337804580),f)){
@@ -87,7 +87,7 @@ return expr;
 } else {
 return expr;
 }
-}finally {(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__orig_val__35120);
+}finally {(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__orig_val__35123);
 }});
 sci.impl.macroexpand.macroexpand = (function sci$impl$macroexpand$macroexpand(ctx,form){
 var ex = sci.impl.macroexpand.macroexpand_1(ctx,form);

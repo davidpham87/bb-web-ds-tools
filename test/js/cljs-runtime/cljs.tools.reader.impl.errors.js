@@ -17,14 +17,14 @@ return details;
  */
 cljs.tools.reader.impl.errors.throw_ex = (function cljs$tools$reader$impl$errors$throw_ex(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___30836 = arguments.length;
-var i__5898__auto___30837 = (0);
+var len__5897__auto___30858 = arguments.length;
+var i__5898__auto___30859 = (0);
 while(true){
-if((i__5898__auto___30837 < len__5897__auto___30836)){
-args__5903__auto__.push((arguments[i__5898__auto___30837]));
+if((i__5898__auto___30859 < len__5897__auto___30858)){
+args__5903__auto__.push((arguments[i__5898__auto___30859]));
 
-var G__30838 = (i__5898__auto___30837 + (1));
-i__5898__auto___30837 = G__30838;
+var G__30860 = (i__5898__auto___30859 + (1));
+i__5898__auto___30859 = G__30860;
 continue;
 } else {
 }
@@ -56,13 +56,13 @@ throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2(full_msg,details);
 (cljs.tools.reader.impl.errors.throw_ex.cljs$lang$maxFixedArity = (2));
 
 /** @this {Function} */
-(cljs.tools.reader.impl.errors.throw_ex.cljs$lang$applyTo = (function (seq30796){
-var G__30797 = cljs.core.first(seq30796);
-var seq30796__$1 = cljs.core.next(seq30796);
-var G__30798 = cljs.core.first(seq30796__$1);
-var seq30796__$2 = cljs.core.next(seq30796__$1);
+(cljs.tools.reader.impl.errors.throw_ex.cljs$lang$applyTo = (function (seq30818){
+var G__30819 = cljs.core.first(seq30818);
+var seq30818__$1 = cljs.core.next(seq30818);
+var G__30820 = cljs.core.first(seq30818__$1);
+var seq30818__$2 = cljs.core.next(seq30818__$1);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__30797,G__30798,seq30796__$2);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__30819,G__30820,seq30818__$2);
 }));
 
 /**
@@ -71,14 +71,14 @@ return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__30797,G__30798
  */
 cljs.tools.reader.impl.errors.reader_error = (function cljs$tools$reader$impl$errors$reader_error(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___30839 = arguments.length;
-var i__5898__auto___30840 = (0);
+var len__5897__auto___30861 = arguments.length;
+var i__5898__auto___30862 = (0);
 while(true){
-if((i__5898__auto___30840 < len__5897__auto___30839)){
-args__5903__auto__.push((arguments[i__5898__auto___30840]));
+if((i__5898__auto___30862 < len__5897__auto___30861)){
+args__5903__auto__.push((arguments[i__5898__auto___30862]));
 
-var G__30841 = (i__5898__auto___30840 + (1));
-i__5898__auto___30840 = G__30841;
+var G__30863 = (i__5898__auto___30862 + (1));
+i__5898__auto___30862 = G__30863;
 continue;
 } else {
 }
@@ -96,11 +96,11 @@ return cljs.tools.reader.impl.errors.throw_ex.cljs$core$IFn$_invoke$arity$variad
 (cljs.tools.reader.impl.errors.reader_error.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(cljs.tools.reader.impl.errors.reader_error.cljs$lang$applyTo = (function (seq30799){
-var G__30800 = cljs.core.first(seq30799);
-var seq30799__$1 = cljs.core.next(seq30799);
+(cljs.tools.reader.impl.errors.reader_error.cljs$lang$applyTo = (function (seq30821){
+var G__30822 = cljs.core.first(seq30821);
+var seq30821__$1 = cljs.core.next(seq30821);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__30800,seq30799__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__30822,seq30821__$1);
 }));
 
 /**
@@ -109,14 +109,14 @@ return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__30800,seq30799
  */
 cljs.tools.reader.impl.errors.illegal_arg_error = (function cljs$tools$reader$impl$errors$illegal_arg_error(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___30842 = arguments.length;
-var i__5898__auto___30843 = (0);
+var len__5897__auto___30864 = arguments.length;
+var i__5898__auto___30865 = (0);
 while(true){
-if((i__5898__auto___30843 < len__5897__auto___30842)){
-args__5903__auto__.push((arguments[i__5898__auto___30843]));
+if((i__5898__auto___30865 < len__5897__auto___30864)){
+args__5903__auto__.push((arguments[i__5898__auto___30865]));
 
-var G__30844 = (i__5898__auto___30843 + (1));
-i__5898__auto___30843 = G__30844;
+var G__30866 = (i__5898__auto___30865 + (1));
+i__5898__auto___30865 = G__30866;
 continue;
 } else {
 }
@@ -134,11 +134,11 @@ return cljs.tools.reader.impl.errors.throw_ex.cljs$core$IFn$_invoke$arity$variad
 (cljs.tools.reader.impl.errors.illegal_arg_error.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(cljs.tools.reader.impl.errors.illegal_arg_error.cljs$lang$applyTo = (function (seq30801){
-var G__30802 = cljs.core.first(seq30801);
-var seq30801__$1 = cljs.core.next(seq30801);
+(cljs.tools.reader.impl.errors.illegal_arg_error.cljs$lang$applyTo = (function (seq30823){
+var G__30824 = cljs.core.first(seq30823);
+var seq30823__$1 = cljs.core.next(seq30823);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__30802,seq30801__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__30824,seq30823__$1);
 }));
 
 /**
@@ -147,14 +147,14 @@ return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__30802,seq30801
  */
 cljs.tools.reader.impl.errors.eof_error = (function cljs$tools$reader$impl$errors$eof_error(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___30845 = arguments.length;
-var i__5898__auto___30846 = (0);
+var len__5897__auto___30867 = arguments.length;
+var i__5898__auto___30868 = (0);
 while(true){
-if((i__5898__auto___30846 < len__5897__auto___30845)){
-args__5903__auto__.push((arguments[i__5898__auto___30846]));
+if((i__5898__auto___30868 < len__5897__auto___30867)){
+args__5903__auto__.push((arguments[i__5898__auto___30868]));
 
-var G__30847 = (i__5898__auto___30846 + (1));
-i__5898__auto___30846 = G__30847;
+var G__30869 = (i__5898__auto___30868 + (1));
+i__5898__auto___30868 = G__30869;
 continue;
 } else {
 }
@@ -172,16 +172,16 @@ return cljs.tools.reader.impl.errors.throw_ex.cljs$core$IFn$_invoke$arity$variad
 (cljs.tools.reader.impl.errors.eof_error.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(cljs.tools.reader.impl.errors.eof_error.cljs$lang$applyTo = (function (seq30803){
-var G__30804 = cljs.core.first(seq30803);
-var seq30803__$1 = cljs.core.next(seq30803);
+(cljs.tools.reader.impl.errors.eof_error.cljs$lang$applyTo = (function (seq30825){
+var G__30826 = cljs.core.first(seq30825);
+var seq30825__$1 = cljs.core.next(seq30825);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__30804,seq30803__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__30826,seq30825__$1);
 }));
 
 cljs.tools.reader.impl.errors.throw_eof_delimited = (function cljs$tools$reader$impl$errors$throw_eof_delimited(var_args){
-var G__30806 = arguments.length;
-switch (G__30806) {
+var G__30831 = arguments.length;
+switch (G__30831) {
 case 4:
 return cljs.tools.reader.impl.errors.throw_eof_delimited.cljs$core$IFn$_invoke$arity$4((arguments[(0)]),(arguments[(1)]),(arguments[(2)]),(arguments[(3)]));
 
@@ -235,14 +235,14 @@ return cljs.tools.reader.impl.errors.reader_error.cljs$core$IFn$_invoke$arity$va
 });
 cljs.tools.reader.impl.errors.throw_eof_reading = (function cljs$tools$reader$impl$errors$throw_eof_reading(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___30849 = arguments.length;
-var i__5898__auto___30850 = (0);
+var len__5897__auto___30871 = arguments.length;
+var i__5898__auto___30872 = (0);
 while(true){
-if((i__5898__auto___30850 < len__5897__auto___30849)){
-args__5903__auto__.push((arguments[i__5898__auto___30850]));
+if((i__5898__auto___30872 < len__5897__auto___30871)){
+args__5903__auto__.push((arguments[i__5898__auto___30872]));
 
-var G__30851 = (i__5898__auto___30850 + (1));
-i__5898__auto___30850 = G__30851;
+var G__30873 = (i__5898__auto___30872 + (1));
+i__5898__auto___30872 = G__30873;
 continue;
 } else {
 }
@@ -254,9 +254,9 @@ return cljs.tools.reader.impl.errors.throw_eof_reading.cljs$core$IFn$_invoke$ari
 });
 
 (cljs.tools.reader.impl.errors.throw_eof_reading.cljs$core$IFn$_invoke$arity$variadic = (function (rdr,kind,start){
-var init = (function (){var G__30815 = kind;
-var G__30815__$1 = (((G__30815 instanceof cljs.core.Keyword))?G__30815.fqn:null);
-switch (G__30815__$1) {
+var init = (function (){var G__30837 = kind;
+var G__30837__$1 = (((G__30837 instanceof cljs.core.Keyword))?G__30837.fqn:null);
+switch (G__30837__$1) {
 case "regex":
 return "#\"";
 
@@ -266,7 +266,7 @@ return "\"";
 
 break;
 default:
-throw (new Error((""+"No matching clause: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(G__30815__$1))));
+throw (new Error((""+"No matching clause: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(G__30837__$1))));
 
 }
 })();
@@ -276,13 +276,13 @@ return cljs.tools.reader.impl.errors.eof_error.cljs$core$IFn$_invoke$arity$varia
 (cljs.tools.reader.impl.errors.throw_eof_reading.cljs$lang$maxFixedArity = (2));
 
 /** @this {Function} */
-(cljs.tools.reader.impl.errors.throw_eof_reading.cljs$lang$applyTo = (function (seq30812){
-var G__30813 = cljs.core.first(seq30812);
-var seq30812__$1 = cljs.core.next(seq30812);
-var G__30814 = cljs.core.first(seq30812__$1);
-var seq30812__$2 = cljs.core.next(seq30812__$1);
+(cljs.tools.reader.impl.errors.throw_eof_reading.cljs$lang$applyTo = (function (seq30834){
+var G__30835 = cljs.core.first(seq30834);
+var seq30834__$1 = cljs.core.next(seq30834);
+var G__30836 = cljs.core.first(seq30834__$1);
+var seq30834__$2 = cljs.core.next(seq30834__$1);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__30813,G__30814,seq30812__$2);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__30835,G__30836,seq30834__$2);
 }));
 
 cljs.tools.reader.impl.errors.throw_invalid_unicode_char = (function cljs$tools$reader$impl$errors$throw_invalid_unicode_char(rdr,token){
@@ -341,32 +341,32 @@ return cljs.tools.reader.impl.errors.reader_error.cljs$core$IFn$_invoke$arity$va
 });
 cljs.tools.reader.impl.errors.duplicate_keys_error = (function cljs$tools$reader$impl$errors$duplicate_keys_error(msg,coll){
 var duplicates = (function cljs$tools$reader$impl$errors$duplicate_keys_error_$_duplicates(seq){
-var iter__5649__auto__ = (function cljs$tools$reader$impl$errors$duplicate_keys_error_$_duplicates_$_iter__30826(s__30827){
+var iter__5649__auto__ = (function cljs$tools$reader$impl$errors$duplicate_keys_error_$_duplicates_$_iter__30848(s__30849){
 return (new cljs.core.LazySeq(null,(function (){
-var s__30827__$1 = s__30827;
+var s__30849__$1 = s__30849;
 while(true){
-var temp__5825__auto__ = cljs.core.seq(s__30827__$1);
+var temp__5825__auto__ = cljs.core.seq(s__30849__$1);
 if(temp__5825__auto__){
-var s__30827__$2 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(s__30827__$2)){
-var c__5647__auto__ = cljs.core.chunk_first(s__30827__$2);
+var s__30849__$2 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(s__30849__$2)){
+var c__5647__auto__ = cljs.core.chunk_first(s__30849__$2);
 var size__5648__auto__ = cljs.core.count(c__5647__auto__);
-var b__30829 = cljs.core.chunk_buffer(size__5648__auto__);
-if((function (){var i__30828 = (0);
+var b__30851 = cljs.core.chunk_buffer(size__5648__auto__);
+if((function (){var i__30850 = (0);
 while(true){
-if((i__30828 < size__5648__auto__)){
-var vec__30830 = cljs.core._nth(c__5647__auto__,i__30828);
-var id = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__30830,(0),null);
-var freq = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__30830,(1),null);
+if((i__30850 < size__5648__auto__)){
+var vec__30852 = cljs.core._nth(c__5647__auto__,i__30850);
+var id = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__30852,(0),null);
+var freq = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__30852,(1),null);
 if((freq > (1))){
-cljs.core.chunk_append(b__30829,id);
+cljs.core.chunk_append(b__30851,id);
 
-var G__30856 = (i__30828 + (1));
-i__30828 = G__30856;
+var G__30878 = (i__30850 + (1));
+i__30850 = G__30878;
 continue;
 } else {
-var G__30857 = (i__30828 + (1));
-i__30828 = G__30857;
+var G__30879 = (i__30850 + (1));
+i__30850 = G__30879;
 continue;
 }
 } else {
@@ -375,19 +375,19 @@ return true;
 break;
 }
 })()){
-return cljs.core.chunk_cons(cljs.core.chunk(b__30829),cljs$tools$reader$impl$errors$duplicate_keys_error_$_duplicates_$_iter__30826(cljs.core.chunk_rest(s__30827__$2)));
+return cljs.core.chunk_cons(cljs.core.chunk(b__30851),cljs$tools$reader$impl$errors$duplicate_keys_error_$_duplicates_$_iter__30848(cljs.core.chunk_rest(s__30849__$2)));
 } else {
-return cljs.core.chunk_cons(cljs.core.chunk(b__30829),null);
+return cljs.core.chunk_cons(cljs.core.chunk(b__30851),null);
 }
 } else {
-var vec__30833 = cljs.core.first(s__30827__$2);
-var id = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__30833,(0),null);
-var freq = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__30833,(1),null);
+var vec__30855 = cljs.core.first(s__30849__$2);
+var id = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__30855,(0),null);
+var freq = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__30855,(1),null);
 if((freq > (1))){
-return cljs.core.cons(id,cljs$tools$reader$impl$errors$duplicate_keys_error_$_duplicates_$_iter__30826(cljs.core.rest(s__30827__$2)));
+return cljs.core.cons(id,cljs$tools$reader$impl$errors$duplicate_keys_error_$_duplicates_$_iter__30848(cljs.core.rest(s__30849__$2)));
 } else {
-var G__30858 = cljs.core.rest(s__30827__$2);
-s__30827__$1 = G__30858;
+var G__30880 = cljs.core.rest(s__30849__$2);
+s__30849__$1 = G__30880;
 continue;
 }
 }

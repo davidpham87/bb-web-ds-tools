@@ -75,14 +75,14 @@ return cljs.core.assoc.cljs$core$IFn$_invoke$arity$variadic(env__$1,new cljs.cor
 });
 sci.impl.opts.process_permissions = (function sci$impl$opts$process_permissions(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___46972 = arguments.length;
-var i__5898__auto___46973 = (0);
+var len__5897__auto___47043 = arguments.length;
+var i__5898__auto___47044 = (0);
 while(true){
-if((i__5898__auto___46973 < len__5897__auto___46972)){
-args__5903__auto__.push((arguments[i__5898__auto___46973]));
+if((i__5898__auto___47044 < len__5897__auto___47043)){
+args__5903__auto__.push((arguments[i__5898__auto___47044]));
 
-var G__46974 = (i__5898__auto___46973 + (1));
-i__5898__auto___46973 = G__46974;
+var G__47045 = (i__5898__auto___47044 + (1));
+i__5898__auto___47044 = G__47045;
 continue;
 } else {
 }
@@ -100,42 +100,42 @@ return cljs.core.not_empty(cljs.core.into.cljs$core$IFn$_invoke$arity$3(prev_per
 (sci.impl.opts.process_permissions.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(sci.impl.opts.process_permissions.cljs$lang$applyTo = (function (seq46911){
-var G__46912 = cljs.core.first(seq46911);
-var seq46911__$1 = cljs.core.next(seq46911);
+(sci.impl.opts.process_permissions.cljs$lang$applyTo = (function (seq46943){
+var G__46944 = cljs.core.first(seq46943);
+var seq46943__$1 = cljs.core.next(seq46943);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__46912,seq46911__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__46944,seq46943__$1);
 }));
 
 sci.impl.opts.default_classes = new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Symbol(null,"Error","Error",-1692662047,null),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"class","class",-2030961996),Error,new cljs.core.Keyword(null,"constructor","constructor",-1953928811),(function() {
-var G__46978 = null;
-var G__46978__1 = (function (msg){
+var G__47046 = null;
+var G__47046__1 = (function (msg){
 return (new Error(msg));
 });
-var G__46978__2 = (function (msg,filename){
+var G__47046__2 = (function (msg,filename){
 return (new Error(msg,filename));
 });
-var G__46978__3 = (function (msg,filename,line){
+var G__47046__3 = (function (msg,filename,line){
 return (new Error(msg,filename,line));
 });
-G__46978 = function(msg,filename,line){
+G__47046 = function(msg,filename,line){
 switch(arguments.length){
 case 1:
-return G__46978__1.call(this,msg);
+return G__47046__1.call(this,msg);
 case 2:
-return G__46978__2.call(this,msg,filename);
+return G__47046__2.call(this,msg,filename);
 case 3:
-return G__46978__3.call(this,msg,filename,line);
+return G__47046__3.call(this,msg,filename,line);
 }
 throw(new Error('Invalid arity: ' + arguments.length));
 };
-G__46978.cljs$core$IFn$_invoke$arity$1 = G__46978__1;
-G__46978.cljs$core$IFn$_invoke$arity$2 = G__46978__2;
-G__46978.cljs$core$IFn$_invoke$arity$3 = G__46978__3;
-return G__46978;
+G__47046.cljs$core$IFn$_invoke$arity$1 = G__47046__1;
+G__47046.cljs$core$IFn$_invoke$arity$2 = G__47046__2;
+G__47046.cljs$core$IFn$_invoke$arity$3 = G__47046__3;
+return G__47046;
 })()
-], null),new cljs.core.Symbol(null,"cljs.core.PersistentQueue.EMPTY","cljs.core.PersistentQueue.EMPTY",399917828,null),cljs.core.PersistentQueue.EMPTY,new cljs.core.Symbol(null,"goog.string.StringBuffer","goog.string.StringBuffer",-1220229842,null),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"class","class",-2030961996),goog.string.StringBuffer,new cljs.core.Keyword(null,"constructor","constructor",-1953928811),(function (p1__46913_SHARP_){
-return (new goog.string.StringBuffer(p1__46913_SHARP_));
+], null),new cljs.core.Symbol(null,"cljs.core.PersistentQueue.EMPTY","cljs.core.PersistentQueue.EMPTY",399917828,null),cljs.core.PersistentQueue.EMPTY,new cljs.core.Symbol(null,"goog.string.StringBuffer","goog.string.StringBuffer",-1220229842,null),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"class","class",-2030961996),goog.string.StringBuffer,new cljs.core.Keyword(null,"constructor","constructor",-1953928811),(function (p1__46965_SHARP_){
+return (new goog.string.StringBuffer(p1__46965_SHARP_));
 })], null),new cljs.core.Symbol(null,"sci.lang.Type","sci.lang.Type",-534180168,null),sci.lang.Type], null);
 sci.impl.opts.default_imports = cljs.core.PersistentArrayMap.EMPTY;
 sci.impl.opts.stringify_keys = (function sci$impl$opts$stringify_keys(m){
@@ -149,10 +149,10 @@ var kvs = classes;
 while(true){
 var temp__5823__auto__ = cljs.core.first(kvs);
 if(cljs.core.truth_(temp__5823__auto__)){
-var vec__46918 = temp__5823__auto__;
-var sym = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__46918,(0),null);
-var class_opts = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__46918,(1),null);
-var G__46979 = ((cljs.core.map_QMARK_(class_opts))?(function (){var temp__5823__auto____$1 = new cljs.core.Keyword(null,"static-methods","static-methods",-599124455).cljs$core$IFn$_invoke$arity$1(class_opts);
+var vec__46982 = temp__5823__auto__;
+var sym = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__46982,(0),null);
+var class_opts = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__46982,(1),null);
+var G__47047 = ((cljs.core.map_QMARK_(class_opts))?(function (){var temp__5823__auto____$1 = new cljs.core.Keyword(null,"static-methods","static-methods",-599124455).cljs$core$IFn$_invoke$arity$1(class_opts);
 if(cljs.core.truth_(temp__5823__auto____$1)){
 var sm = temp__5823__auto____$1;
 return cljs.core.assoc_BANG_.cljs$core$IFn$_invoke$arity$3(cljs.core.assoc_BANG_.cljs$core$IFn$_invoke$arity$3(class__GT_opts,sym,class_opts),new cljs.core.Keyword(null,"static-methods","static-methods",-599124455),cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(new cljs.core.Keyword(null,"static-methods","static-methods",-599124455).cljs$core$IFn$_invoke$arity$1(class__GT_opts),sym,sm));
@@ -160,9 +160,9 @@ return cljs.core.assoc_BANG_.cljs$core$IFn$_invoke$arity$3(cljs.core.assoc_BANG_
 return cljs.core.assoc_BANG_.cljs$core$IFn$_invoke$arity$3(class__GT_opts,sym,class_opts);
 }
 })():cljs.core.assoc_BANG_.cljs$core$IFn$_invoke$arity$3(class__GT_opts,sym,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),class_opts], null)));
-var G__46980 = cljs.core.rest(kvs);
-class__GT_opts = G__46979;
-kvs = G__46980;
+var G__47048 = cljs.core.rest(kvs);
+class__GT_opts = G__47047;
+kvs = G__47048;
 continue;
 } else {
 var co = cljs.core.persistent_BANG_(class__GT_opts);
@@ -176,14 +176,14 @@ return null;
 });
 sci.impl.opts.__GT_ctx = (function sci$impl$opts$__GT_ctx(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___46985 = arguments.length;
-var i__5898__auto___46986 = (0);
+var len__5897__auto___47052 = arguments.length;
+var i__5898__auto___47053 = (0);
 while(true){
-if((i__5898__auto___46986 < len__5897__auto___46985)){
-args__5903__auto__.push((arguments[i__5898__auto___46986]));
+if((i__5898__auto___47053 < len__5897__auto___47052)){
+args__5903__auto__.push((arguments[i__5898__auto___47053]));
 
-var G__46987 = (i__5898__auto___46986 + (1));
-i__5898__auto___46986 = G__46987;
+var G__47056 = (i__5898__auto___47053 + (1));
+i__5898__auto___47053 = G__47056;
 continue;
 } else {
 }
@@ -194,57 +194,57 @@ var argseq__5904__auto__ = ((((5) < args__5903__auto__.length))?(new cljs.core.I
 return sci.impl.opts.__GT_ctx.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),(arguments[(1)]),(arguments[(2)]),(arguments[(3)]),(arguments[(4)]),argseq__5904__auto__);
 });
 
-(sci.impl.opts.__GT_ctx.cljs$core$IFn$_invoke$arity$variadic = (function (bindings,env,features,readers,check_permissions_QMARK_,p__46940){
-var map__46941 = p__46940;
-var map__46941__$1 = cljs.core.__destructure_map(map__46941);
-var interrupt_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46941__$1,new cljs.core.Keyword(null,"interrupt-fn","interrupt-fn",-1305940178));
+(sci.impl.opts.__GT_ctx.cljs$core$IFn$_invoke$arity$variadic = (function (bindings,env,features,readers,check_permissions_QMARK_,p__47004){
+var map__47005 = p__47004;
+var map__47005__$1 = cljs.core.__destructure_map(map__47005);
+var interrupt_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47005__$1,new cljs.core.Keyword(null,"interrupt-fn","interrupt-fn",-1305940178));
 return new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"bindings","bindings",1271397192),bindings,new cljs.core.Keyword(null,"env","env",-1815813235),env,new cljs.core.Keyword(null,"features","features",-1146962336),features,new cljs.core.Keyword(null,"readers","readers",-2118263030),readers,new cljs.core.Keyword(null,"check-permissions","check-permissions",669054317),check_permissions_QMARK_,new cljs.core.Keyword(null,"interrupt-fn","interrupt-fn",-1305940178),interrupt_fn], null);
 }));
 
 (sci.impl.opts.__GT_ctx.cljs$lang$maxFixedArity = (5));
 
 /** @this {Function} */
-(sci.impl.opts.__GT_ctx.cljs$lang$applyTo = (function (seq46929){
-var G__46930 = cljs.core.first(seq46929);
-var seq46929__$1 = cljs.core.next(seq46929);
-var G__46931 = cljs.core.first(seq46929__$1);
-var seq46929__$2 = cljs.core.next(seq46929__$1);
-var G__46932 = cljs.core.first(seq46929__$2);
-var seq46929__$3 = cljs.core.next(seq46929__$2);
-var G__46933 = cljs.core.first(seq46929__$3);
-var seq46929__$4 = cljs.core.next(seq46929__$3);
-var G__46934 = cljs.core.first(seq46929__$4);
-var seq46929__$5 = cljs.core.next(seq46929__$4);
+(sci.impl.opts.__GT_ctx.cljs$lang$applyTo = (function (seq46994){
+var G__46996 = cljs.core.first(seq46994);
+var seq46994__$1 = cljs.core.next(seq46994);
+var G__46997 = cljs.core.first(seq46994__$1);
+var seq46994__$2 = cljs.core.next(seq46994__$1);
+var G__46998 = cljs.core.first(seq46994__$2);
+var seq46994__$3 = cljs.core.next(seq46994__$2);
+var G__46999 = cljs.core.first(seq46994__$3);
+var seq46994__$4 = cljs.core.next(seq46994__$3);
+var G__47000 = cljs.core.first(seq46994__$4);
+var seq46994__$5 = cljs.core.next(seq46994__$4);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__46930,G__46931,G__46932,G__46933,G__46934,seq46929__$5);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__46996,G__46997,G__46998,G__46999,G__47000,seq46994__$5);
 }));
 
 sci.impl.opts.default_ns_aliases = new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Symbol(null,"cljs.core","cljs.core",770546058,null),new cljs.core.Symbol(null,"clojure.core","clojure.core",-189332625,null)], null);
 /**
  * Initializes options
  */
-sci.impl.opts.init = (function sci$impl$opts$init(p__46948){
-var map__46949 = p__46948;
-var map__46949__$1 = cljs.core.__destructure_map(map__46949);
-var aliases = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46949__$1,new cljs.core.Keyword(null,"aliases","aliases",1346874714));
-var deny = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46949__$1,new cljs.core.Keyword(null,"deny","deny",1589338523));
-var classes = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46949__$1,new cljs.core.Keyword(null,"classes","classes",2037804510));
-var proxy_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46949__$1,new cljs.core.Keyword(null,"proxy-fn","proxy-fn",1116677438));
-var features = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46949__$1,new cljs.core.Keyword(null,"features","features",-1146962336));
-var deftype_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46949__$1,new cljs.core.Keyword(null,"deftype-fn","deftype-fn",237765313));
-var namespaces = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46949__$1,new cljs.core.Keyword(null,"namespaces","namespaces",-1444157469));
-var ns_aliases = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46949__$1,new cljs.core.Keyword(null,"ns-aliases","ns-aliases",1290254821));
-var js_libs = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46949__$1,new cljs.core.Keyword(null,"js-libs","js-libs",-502933721));
-var bindings = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46949__$1,new cljs.core.Keyword(null,"bindings","bindings",1271397192));
-var readers = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46949__$1,new cljs.core.Keyword(null,"readers","readers",-2118263030));
-var reify_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46949__$1,new cljs.core.Keyword(null,"reify-fn","reify-fn",-1360983316));
-var env = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46949__$1,new cljs.core.Keyword(null,"env","env",-1815813235));
-var interrupt_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46949__$1,new cljs.core.Keyword(null,"interrupt-fn","interrupt-fn",-1305940178));
-var imports = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46949__$1,new cljs.core.Keyword(null,"imports","imports",-1249933394));
-var allow = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46949__$1,new cljs.core.Keyword(null,"allow","allow",-1857325745));
-var load_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46949__$1,new cljs.core.Keyword(null,"load-fn","load-fn",-2121144334));
-var async_load_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46949__$1,new cljs.core.Keyword(null,"async-load-fn","async-load-fn",-472170029));
-var unrestricted = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46949__$1,new cljs.core.Keyword(null,"unrestricted","unrestricted",556818995));
+sci.impl.opts.init = (function sci$impl$opts$init(p__47016){
+var map__47017 = p__47016;
+var map__47017__$1 = cljs.core.__destructure_map(map__47017);
+var aliases = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47017__$1,new cljs.core.Keyword(null,"aliases","aliases",1346874714));
+var deny = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47017__$1,new cljs.core.Keyword(null,"deny","deny",1589338523));
+var classes = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47017__$1,new cljs.core.Keyword(null,"classes","classes",2037804510));
+var proxy_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47017__$1,new cljs.core.Keyword(null,"proxy-fn","proxy-fn",1116677438));
+var features = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47017__$1,new cljs.core.Keyword(null,"features","features",-1146962336));
+var deftype_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47017__$1,new cljs.core.Keyword(null,"deftype-fn","deftype-fn",237765313));
+var namespaces = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47017__$1,new cljs.core.Keyword(null,"namespaces","namespaces",-1444157469));
+var ns_aliases = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47017__$1,new cljs.core.Keyword(null,"ns-aliases","ns-aliases",1290254821));
+var js_libs = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47017__$1,new cljs.core.Keyword(null,"js-libs","js-libs",-502933721));
+var bindings = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47017__$1,new cljs.core.Keyword(null,"bindings","bindings",1271397192));
+var readers = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47017__$1,new cljs.core.Keyword(null,"readers","readers",-2118263030));
+var reify_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47017__$1,new cljs.core.Keyword(null,"reify-fn","reify-fn",-1360983316));
+var env = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47017__$1,new cljs.core.Keyword(null,"env","env",-1815813235));
+var interrupt_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47017__$1,new cljs.core.Keyword(null,"interrupt-fn","interrupt-fn",-1305940178));
+var imports = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47017__$1,new cljs.core.Keyword(null,"imports","imports",-1249933394));
+var allow = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47017__$1,new cljs.core.Keyword(null,"allow","allow",-1857325745));
+var load_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47017__$1,new cljs.core.Keyword(null,"load-fn","load-fn",-2121144334));
+var async_load_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47017__$1,new cljs.core.Keyword(null,"async-load-fn","async-load-fn",-472170029));
+var unrestricted = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47017__$1,new cljs.core.Keyword(null,"unrestricted","unrestricted",556818995));
 var env__$1 = (function (){var or__5162__auto__ = env;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
@@ -256,11 +256,11 @@ var imports__$1 = cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core
 var ns_aliases__$1 = cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([sci.impl.opts.default_ns_aliases,ns_aliases], 0));
 var raw_classes = cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([sci.impl.opts.default_classes,classes], 0));
 var classes__$1 = sci.impl.opts.normalize_classes(raw_classes);
-var namespaces__$1 = (function (){var G__46953 = namespaces;
+var namespaces__$1 = (function (){var G__47021 = namespaces;
 if(cljs.core.truth_(bindings)){
-return cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([G__46953,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Symbol(null,"user","user",-1122004413,null),cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(bindings,new cljs.core.Keyword(null,"obj","obj",981763962),sci.impl.utils.user_ns)], null)], 0));
+return cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([G__47021,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Symbol(null,"user","user",-1122004413,null),cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(bindings,new cljs.core.Keyword(null,"obj","obj",981763962),sci.impl.utils.user_ns)], null)], 0));
 } else {
-return G__46953;
+return G__47021;
 }
 })();
 var _ = sci.impl.opts.init_env_BANG_(env__$1,aliases,namespaces__$1,classes__$1,raw_classes,imports__$1,load_fn,async_load_fn,js_libs,ns_aliases__$1);
@@ -282,30 +282,30 @@ return ctx;
 sci.impl.opts.merge_opts = (function sci$impl$opts$merge_opts(ctx,opts){
 var _BANG_env = new cljs.core.Keyword(null,"env","env",-1815813235).cljs$core$IFn$_invoke$arity$1(ctx);
 var env = cljs.core.deref(_BANG_env);
-var map__46955 = opts;
-var map__46955__$1 = cljs.core.__destructure_map(map__46955);
-var aliases = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46955__$1,new cljs.core.Keyword(null,"aliases","aliases",1346874714));
-var deny = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46955__$1,new cljs.core.Keyword(null,"deny","deny",1589338523));
-var classes = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46955__$1,new cljs.core.Keyword(null,"classes","classes",2037804510));
-var features = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__46955__$1,new cljs.core.Keyword(null,"features","features",-1146962336),new cljs.core.Keyword(null,"features","features",-1146962336).cljs$core$IFn$_invoke$arity$1(ctx));
-var deftype_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46955__$1,new cljs.core.Keyword(null,"deftype-fn","deftype-fn",237765313));
-var namespaces = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46955__$1,new cljs.core.Keyword(null,"namespaces","namespaces",-1444157469));
-var ns_aliases = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46955__$1,new cljs.core.Keyword(null,"ns-aliases","ns-aliases",1290254821));
-var js_libs = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46955__$1,new cljs.core.Keyword(null,"js-libs","js-libs",-502933721));
-var bindings = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46955__$1,new cljs.core.Keyword(null,"bindings","bindings",1271397192));
-var readers = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46955__$1,new cljs.core.Keyword(null,"readers","readers",-2118263030));
-var reify_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46955__$1,new cljs.core.Keyword(null,"reify-fn","reify-fn",-1360983316));
-var imports = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46955__$1,new cljs.core.Keyword(null,"imports","imports",-1249933394));
-var allow = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__46955__$1,new cljs.core.Keyword(null,"allow","allow",-1857325745));
-var load_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__46955__$1,new cljs.core.Keyword(null,"load-fn","load-fn",-2121144334),new cljs.core.Keyword(null,"load-fn","load-fn",-2121144334).cljs$core$IFn$_invoke$arity$1(env));
-var async_load_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__46955__$1,new cljs.core.Keyword(null,"async-load-fn","async-load-fn",-472170029),new cljs.core.Keyword(null,"async-load-fn","async-load-fn",-472170029).cljs$core$IFn$_invoke$arity$1(env));
+var map__47031 = opts;
+var map__47031__$1 = cljs.core.__destructure_map(map__47031);
+var aliases = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47031__$1,new cljs.core.Keyword(null,"aliases","aliases",1346874714));
+var deny = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47031__$1,new cljs.core.Keyword(null,"deny","deny",1589338523));
+var classes = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47031__$1,new cljs.core.Keyword(null,"classes","classes",2037804510));
+var features = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__47031__$1,new cljs.core.Keyword(null,"features","features",-1146962336),new cljs.core.Keyword(null,"features","features",-1146962336).cljs$core$IFn$_invoke$arity$1(ctx));
+var deftype_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47031__$1,new cljs.core.Keyword(null,"deftype-fn","deftype-fn",237765313));
+var namespaces = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47031__$1,new cljs.core.Keyword(null,"namespaces","namespaces",-1444157469));
+var ns_aliases = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47031__$1,new cljs.core.Keyword(null,"ns-aliases","ns-aliases",1290254821));
+var js_libs = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47031__$1,new cljs.core.Keyword(null,"js-libs","js-libs",-502933721));
+var bindings = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47031__$1,new cljs.core.Keyword(null,"bindings","bindings",1271397192));
+var readers = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47031__$1,new cljs.core.Keyword(null,"readers","readers",-2118263030));
+var reify_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47031__$1,new cljs.core.Keyword(null,"reify-fn","reify-fn",-1360983316));
+var imports = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47031__$1,new cljs.core.Keyword(null,"imports","imports",-1249933394));
+var allow = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__47031__$1,new cljs.core.Keyword(null,"allow","allow",-1857325745));
+var load_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__47031__$1,new cljs.core.Keyword(null,"load-fn","load-fn",-2121144334),new cljs.core.Keyword(null,"load-fn","load-fn",-2121144334).cljs$core$IFn$_invoke$arity$1(env));
+var async_load_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__47031__$1,new cljs.core.Keyword(null,"async-load-fn","async-load-fn",-472170029),new cljs.core.Keyword(null,"async-load-fn","async-load-fn",-472170029).cljs$core$IFn$_invoke$arity$1(env));
 var raw_classes = cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"raw-classes","raw-classes",1669916511).cljs$core$IFn$_invoke$arity$1(cljs.core.deref(_BANG_env)),classes], 0));
 var classes__$1 = sci.impl.opts.normalize_classes(raw_classes);
-var namespaces__$1 = (function (){var G__46959 = namespaces;
+var namespaces__$1 = (function (){var G__47033 = namespaces;
 if(cljs.core.truth_(bindings)){
-return cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([G__46959,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Symbol(null,"user","user",-1122004413,null),cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(bindings,new cljs.core.Keyword(null,"obj","obj",981763962),sci.impl.utils.user_ns)], null)], 0));
+return cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([G__47033,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Symbol(null,"user","user",-1122004413,null),cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(bindings,new cljs.core.Keyword(null,"obj","obj",981763962),sci.impl.utils.user_ns)], null)], 0));
 } else {
-return G__46959;
+return G__47033;
 }
 })();
 var _ = sci.impl.opts.init_env_BANG_(_BANG_env,aliases,namespaces__$1,classes__$1,raw_classes,imports,load_fn,async_load_fn,js_libs,ns_aliases);

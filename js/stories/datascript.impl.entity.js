@@ -62,11 +62,11 @@ var temp__5825__auto__ = datascript.impl.entity.entid(db,eid);
 if(cljs.core.truth_(temp__5825__auto__)){
 var e = temp__5825__auto__;
 if(datascript.db.numeric_eid_exists_QMARK_(db,e)){
-var G__52722 = db;
-var G__52723 = e;
-var G__52724 = cljs.core.volatile_BANG_(false);
-var G__52725 = cljs.core.volatile_BANG_(cljs.core.PersistentArrayMap.EMPTY);
-return (datascript.impl.entity.__GT_Entity.cljs$core$IFn$_invoke$arity$4 ? datascript.impl.entity.__GT_Entity.cljs$core$IFn$_invoke$arity$4(G__52722,G__52723,G__52724,G__52725) : datascript.impl.entity.__GT_Entity.call(null,G__52722,G__52723,G__52724,G__52725));
+var G__52758 = db;
+var G__52759 = e;
+var G__52760 = cljs.core.volatile_BANG_(false);
+var G__52761 = cljs.core.volatile_BANG_(cljs.core.PersistentArrayMap.EMPTY);
+return (datascript.impl.entity.__GT_Entity.cljs$core$IFn$_invoke$arity$4 ? datascript.impl.entity.__GT_Entity.cljs$core$IFn$_invoke$arity$4(G__52758,G__52759,G__52760,G__52761) : datascript.impl.entity.__GT_Entity.call(null,G__52758,G__52759,G__52760,G__52761));
 } else {
 return null;
 }
@@ -77,12 +77,12 @@ return null;
 datascript.impl.entity.entity_attr = (function datascript$impl$entity$entity_attr(db,a,datoms){
 if(datascript.db.multival_QMARK_(db,a)){
 if(datascript.db.ref_QMARK_(db,a)){
-return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (p1__52728_SHARP_,p2__52729_SHARP_){
-return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(p1__52728_SHARP_,datascript.impl.entity.entity(db,new cljs.core.Keyword(null,"v","v",21465059).cljs$core$IFn$_invoke$arity$1(p2__52729_SHARP_)));
+return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (p1__52762_SHARP_,p2__52763_SHARP_){
+return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(p1__52762_SHARP_,datascript.impl.entity.entity(db,new cljs.core.Keyword(null,"v","v",21465059).cljs$core$IFn$_invoke$arity$1(p2__52763_SHARP_)));
 }),cljs.core.PersistentHashSet.EMPTY,datoms);
 } else {
-return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (p1__52730_SHARP_,p2__52731_SHARP_){
-return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(p1__52730_SHARP_,new cljs.core.Keyword(null,"v","v",21465059).cljs$core$IFn$_invoke$arity$1(p2__52731_SHARP_));
+return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (p1__52764_SHARP_,p2__52765_SHARP_){
+return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(p1__52764_SHARP_,new cljs.core.Keyword(null,"v","v",21465059).cljs$core$IFn$_invoke$arity$1(p2__52765_SHARP_));
 }),cljs.core.PersistentHashSet.EMPTY,datoms);
 }
 } else {
@@ -100,8 +100,8 @@ var datoms = temp__5823__auto__;
 if(datascript.db.component_QMARK_(db,attr)){
 return datascript.impl.entity.entity(db,new cljs.core.Keyword(null,"e","e",1381269198).cljs$core$IFn$_invoke$arity$1(cljs.core.first(datoms)));
 } else {
-return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (p1__52734_SHARP_,p2__52735_SHARP_){
-return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(p1__52734_SHARP_,datascript.impl.entity.entity(db,new cljs.core.Keyword(null,"e","e",1381269198).cljs$core$IFn$_invoke$arity$1(p2__52735_SHARP_)));
+return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (p1__52766_SHARP_,p2__52767_SHARP_){
+return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(p1__52766_SHARP_,datascript.impl.entity.entity(db,new cljs.core.Keyword(null,"e","e",1381269198).cljs$core$IFn$_invoke$arity$1(p2__52767_SHARP_)));
 }),cljs.core.PersistentHashSet.EMPTY,datoms);
 }
 } else {
@@ -118,27 +118,27 @@ return null;
 datascript.impl.entity.js_seq = (function datascript$impl$entity$js_seq(e){
 (datascript.impl.entity.touch.cljs$core$IFn$_invoke$arity$1 ? datascript.impl.entity.touch.cljs$core$IFn$_invoke$arity$1(e) : datascript.impl.entity.touch.call(null,e));
 
-var iter__5649__auto__ = (function datascript$impl$entity$js_seq_$_iter__52737(s__52738){
+var iter__5649__auto__ = (function datascript$impl$entity$js_seq_$_iter__52770(s__52771){
 return (new cljs.core.LazySeq(null,(function (){
-var s__52738__$1 = s__52738;
+var s__52771__$1 = s__52771;
 while(true){
-var temp__5825__auto__ = cljs.core.seq(s__52738__$1);
+var temp__5825__auto__ = cljs.core.seq(s__52771__$1);
 if(temp__5825__auto__){
-var s__52738__$2 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(s__52738__$2)){
-var c__5647__auto__ = cljs.core.chunk_first(s__52738__$2);
+var s__52771__$2 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(s__52771__$2)){
+var c__5647__auto__ = cljs.core.chunk_first(s__52771__$2);
 var size__5648__auto__ = cljs.core.count(c__5647__auto__);
-var b__52740 = cljs.core.chunk_buffer(size__5648__auto__);
-if((function (){var i__52739 = (0);
+var b__52773 = cljs.core.chunk_buffer(size__5648__auto__);
+if((function (){var i__52772 = (0);
 while(true){
-if((i__52739 < size__5648__auto__)){
-var vec__52743 = cljs.core._nth(c__5647__auto__,i__52739);
-var a = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__52743,(0),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__52743,(1),null);
-cljs.core.chunk_append(b__52740,((datascript.db.multival_QMARK_(e.db,a))?new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [a,datascript.impl.entity.multival__GT_js(v)], null):new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [a,v], null)));
+if((i__52772 < size__5648__auto__)){
+var vec__52777 = cljs.core._nth(c__5647__auto__,i__52772);
+var a = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__52777,(0),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__52777,(1),null);
+cljs.core.chunk_append(b__52773,((datascript.db.multival_QMARK_(e.db,a))?new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [a,datascript.impl.entity.multival__GT_js(v)], null):new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [a,v], null)));
 
-var G__52954 = (i__52739 + (1));
-i__52739 = G__52954;
+var G__52996 = (i__52772 + (1));
+i__52772 = G__52996;
 continue;
 } else {
 return true;
@@ -146,15 +146,15 @@ return true;
 break;
 }
 })()){
-return cljs.core.chunk_cons(cljs.core.chunk(b__52740),datascript$impl$entity$js_seq_$_iter__52737(cljs.core.chunk_rest(s__52738__$2)));
+return cljs.core.chunk_cons(cljs.core.chunk(b__52773),datascript$impl$entity$js_seq_$_iter__52770(cljs.core.chunk_rest(s__52771__$2)));
 } else {
-return cljs.core.chunk_cons(cljs.core.chunk(b__52740),null);
+return cljs.core.chunk_cons(cljs.core.chunk(b__52773),null);
 }
 } else {
-var vec__52791 = cljs.core.first(s__52738__$2);
-var a = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__52791,(0),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__52791,(1),null);
-return cljs.core.cons(((datascript.db.multival_QMARK_(e.db,a))?new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [a,datascript.impl.entity.multival__GT_js(v)], null):new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [a,v], null)),datascript$impl$entity$js_seq_$_iter__52737(cljs.core.rest(s__52738__$2)));
+var vec__52780 = cljs.core.first(s__52771__$2);
+var a = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__52780,(0),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__52780,(1),null);
+return cljs.core.cons(((datascript.db.multival_QMARK_(e.db,a))?new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [a,datascript.impl.entity.multival__GT_js(v)], null):new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [a,v], null)),datascript$impl$entity$js_seq_$_iter__52770(cljs.core.rest(s__52771__$2)));
 }
 } else {
 return null;
@@ -200,61 +200,61 @@ return cljs.core.to_array(cljs.core.map.cljs$core$IFn$_invoke$arity$2(cljs.core.
 }));
 
 (datascript.impl.entity.Entity.prototype.forEach = (function() {
-var G__52957 = null;
-var G__52957__1 = (function (f){
+var G__52997 = null;
+var G__52997__1 = (function (f){
 var self__ = this;
 var this$ = this;
-var seq__52819 = cljs.core.seq(datascript.impl.entity.js_seq(this$));
-var chunk__52820 = null;
-var count__52821 = (0);
-var i__52822 = (0);
+var seq__52806 = cljs.core.seq(datascript.impl.entity.js_seq(this$));
+var chunk__52807 = null;
+var count__52808 = (0);
+var i__52809 = (0);
 while(true){
-if((i__52822 < count__52821)){
-var vec__52830 = chunk__52820.cljs$core$IIndexed$_nth$arity$2(null,i__52822);
-var a = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__52830,(0),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__52830,(1),null);
+if((i__52809 < count__52808)){
+var vec__52842 = chunk__52807.cljs$core$IIndexed$_nth$arity$2(null,i__52809);
+var a = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__52842,(0),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__52842,(1),null);
 (f.cljs$core$IFn$_invoke$arity$3 ? f.cljs$core$IFn$_invoke$arity$3(v,a,this$) : f.call(null,v,a,this$));
 
 
-var G__52958 = seq__52819;
-var G__52959 = chunk__52820;
-var G__52960 = count__52821;
-var G__52961 = (i__52822 + (1));
-seq__52819 = G__52958;
-chunk__52820 = G__52959;
-count__52821 = G__52960;
-i__52822 = G__52961;
+var G__53003 = seq__52806;
+var G__53004 = chunk__52807;
+var G__53005 = count__52808;
+var G__53006 = (i__52809 + (1));
+seq__52806 = G__53003;
+chunk__52807 = G__53004;
+count__52808 = G__53005;
+i__52809 = G__53006;
 continue;
 } else {
-var temp__5825__auto__ = cljs.core.seq(seq__52819);
+var temp__5825__auto__ = cljs.core.seq(seq__52806);
 if(temp__5825__auto__){
-var seq__52819__$1 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(seq__52819__$1)){
-var c__5694__auto__ = cljs.core.chunk_first(seq__52819__$1);
-var G__52962 = cljs.core.chunk_rest(seq__52819__$1);
-var G__52963 = c__5694__auto__;
-var G__52964 = cljs.core.count(c__5694__auto__);
-var G__52965 = (0);
-seq__52819 = G__52962;
-chunk__52820 = G__52963;
-count__52821 = G__52964;
-i__52822 = G__52965;
+var seq__52806__$1 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(seq__52806__$1)){
+var c__5694__auto__ = cljs.core.chunk_first(seq__52806__$1);
+var G__53007 = cljs.core.chunk_rest(seq__52806__$1);
+var G__53008 = c__5694__auto__;
+var G__53009 = cljs.core.count(c__5694__auto__);
+var G__53010 = (0);
+seq__52806 = G__53007;
+chunk__52807 = G__53008;
+count__52808 = G__53009;
+i__52809 = G__53010;
 continue;
 } else {
-var vec__52833 = cljs.core.first(seq__52819__$1);
-var a = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__52833,(0),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__52833,(1),null);
+var vec__52846 = cljs.core.first(seq__52806__$1);
+var a = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__52846,(0),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__52846,(1),null);
 (f.cljs$core$IFn$_invoke$arity$3 ? f.cljs$core$IFn$_invoke$arity$3(v,a,this$) : f.call(null,v,a,this$));
 
 
-var G__52966 = cljs.core.next(seq__52819__$1);
-var G__52967 = null;
-var G__52968 = (0);
-var G__52969 = (0);
-seq__52819 = G__52966;
-chunk__52820 = G__52967;
-count__52821 = G__52968;
-i__52822 = G__52969;
+var G__53011 = cljs.core.next(seq__52806__$1);
+var G__53012 = null;
+var G__53013 = (0);
+var G__53014 = (0);
+seq__52806 = G__53011;
+chunk__52807 = G__53012;
+count__52808 = G__53013;
+i__52809 = G__53014;
 continue;
 }
 } else {
@@ -264,60 +264,60 @@ return null;
 break;
 }
 });
-var G__52957__2 = (function (f,use_as_this){
+var G__52997__2 = (function (f,use_as_this){
 var self__ = this;
 var this$ = this;
-var seq__52837 = cljs.core.seq(datascript.impl.entity.js_seq(this$));
-var chunk__52838 = null;
-var count__52839 = (0);
-var i__52840 = (0);
+var seq__52850 = cljs.core.seq(datascript.impl.entity.js_seq(this$));
+var chunk__52851 = null;
+var count__52852 = (0);
+var i__52853 = (0);
 while(true){
-if((i__52840 < count__52839)){
-var vec__52853 = chunk__52838.cljs$core$IIndexed$_nth$arity$2(null,i__52840);
-var a = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__52853,(0),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__52853,(1),null);
+if((i__52853 < count__52852)){
+var vec__52862 = chunk__52851.cljs$core$IIndexed$_nth$arity$2(null,i__52853);
+var a = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__52862,(0),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__52862,(1),null);
 f.call(use_as_this,v,a,this$);
 
 
-var G__52975 = seq__52837;
-var G__52976 = chunk__52838;
-var G__52977 = count__52839;
-var G__52978 = (i__52840 + (1));
-seq__52837 = G__52975;
-chunk__52838 = G__52976;
-count__52839 = G__52977;
-i__52840 = G__52978;
+var G__53015 = seq__52850;
+var G__53016 = chunk__52851;
+var G__53017 = count__52852;
+var G__53018 = (i__52853 + (1));
+seq__52850 = G__53015;
+chunk__52851 = G__53016;
+count__52852 = G__53017;
+i__52853 = G__53018;
 continue;
 } else {
-var temp__5825__auto__ = cljs.core.seq(seq__52837);
+var temp__5825__auto__ = cljs.core.seq(seq__52850);
 if(temp__5825__auto__){
-var seq__52837__$1 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(seq__52837__$1)){
-var c__5694__auto__ = cljs.core.chunk_first(seq__52837__$1);
-var G__52979 = cljs.core.chunk_rest(seq__52837__$1);
-var G__52980 = c__5694__auto__;
-var G__52981 = cljs.core.count(c__5694__auto__);
-var G__52982 = (0);
-seq__52837 = G__52979;
-chunk__52838 = G__52980;
-count__52839 = G__52981;
-i__52840 = G__52982;
+var seq__52850__$1 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(seq__52850__$1)){
+var c__5694__auto__ = cljs.core.chunk_first(seq__52850__$1);
+var G__53019 = cljs.core.chunk_rest(seq__52850__$1);
+var G__53020 = c__5694__auto__;
+var G__53021 = cljs.core.count(c__5694__auto__);
+var G__53022 = (0);
+seq__52850 = G__53019;
+chunk__52851 = G__53020;
+count__52852 = G__53021;
+i__52853 = G__53022;
 continue;
 } else {
-var vec__52856 = cljs.core.first(seq__52837__$1);
-var a = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__52856,(0),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__52856,(1),null);
+var vec__52876 = cljs.core.first(seq__52850__$1);
+var a = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__52876,(0),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__52876,(1),null);
 f.call(use_as_this,v,a,this$);
 
 
-var G__52983 = cljs.core.next(seq__52837__$1);
-var G__52984 = null;
-var G__52985 = (0);
-var G__52986 = (0);
-seq__52837 = G__52983;
-chunk__52838 = G__52984;
-count__52839 = G__52985;
-i__52840 = G__52986;
+var G__53023 = cljs.core.next(seq__52850__$1);
+var G__53024 = null;
+var G__53025 = (0);
+var G__53026 = (0);
+seq__52850 = G__53023;
+chunk__52851 = G__53024;
+count__52852 = G__53025;
+i__52853 = G__53026;
 continue;
 }
 } else {
@@ -327,18 +327,18 @@ return null;
 break;
 }
 });
-G__52957 = function(f,use_as_this){
+G__52997 = function(f,use_as_this){
 switch(arguments.length){
 case 1:
-return G__52957__1.call(this,f);
+return G__52997__1.call(this,f);
 case 2:
-return G__52957__2.call(this,f,use_as_this);
+return G__52997__2.call(this,f,use_as_this);
 }
 throw(new Error('Invalid arity: ' + arguments.length));
 };
-G__52957.cljs$core$IFn$_invoke$arity$1 = G__52957__1;
-G__52957.cljs$core$IFn$_invoke$arity$2 = G__52957__2;
-return G__52957;
+G__52997.cljs$core$IFn$_invoke$arity$1 = G__52997__1;
+G__52997.cljs$core$IFn$_invoke$arity$2 = G__52997__2;
+return G__52997;
 })()
 );
 
@@ -351,11 +351,11 @@ return self__.eid;
 if(datascript.db.reverse_ref_QMARK_(attr)){
 return datascript.impl.entity.multival__GT_js(datascript.impl.entity._lookup_backwards(self__.db,self__.eid,datascript.db.reverse_ref(attr),null));
 } else {
-var G__52859 = (datascript.impl.entity.lookup_entity.cljs$core$IFn$_invoke$arity$2 ? datascript.impl.entity.lookup_entity.cljs$core$IFn$_invoke$arity$2(this$,attr) : datascript.impl.entity.lookup_entity.call(null,this$,attr));
+var G__52880 = (datascript.impl.entity.lookup_entity.cljs$core$IFn$_invoke$arity$2 ? datascript.impl.entity.lookup_entity.cljs$core$IFn$_invoke$arity$2(this$,attr) : datascript.impl.entity.lookup_entity.call(null,this$,attr));
 if(datascript.db.multival_QMARK_(self__.db,attr)){
-return datascript.impl.entity.multival__GT_js(G__52859);
+return datascript.impl.entity.multival__GT_js(G__52880);
 } else {
-return G__52859;
+return G__52880;
 }
 }
 }
@@ -464,8 +464,8 @@ return cljs.core.seq(cljs.core.deref(self__.cache));
 (datascript.impl.entity.Entity.prototype.call = (function (unused__2830__auto__){
 var self__ = this;
 var self__ = this;
-var G__52865 = (arguments.length - (1));
-switch (G__52865) {
+var G__52899 = (arguments.length - (1));
+switch (G__52899) {
 case (1):
 return self__.cljs$core$IFn$_invoke$arity$1((arguments[(1)]));
 
@@ -480,14 +480,14 @@ throw (new Error((""+"Invalid arity: "+cljs.core.str.cljs$core$IFn$_invoke$arity
 }
 }));
 
-(datascript.impl.entity.Entity.prototype.apply = (function (self__,args52815){
+(datascript.impl.entity.Entity.prototype.apply = (function (self__,args52805){
 var self__ = this;
 var self____$1 = this;
-var args__2831__auto__ = cljs.core.aclone(args52815);
-return self____$1.call.apply(self____$1,[self____$1].concat((((args__2831__auto__.length > (20)))?(function (){var G__52866 = args__2831__auto__.slice((0),(20));
-G__52866.push(args__2831__auto__.slice((20)));
+var args__2831__auto__ = cljs.core.aclone(args52805);
+return self____$1.call.apply(self____$1,[self____$1].concat((((args__2831__auto__.length > (20)))?(function (){var G__52900 = args__2831__auto__.slice((0),(20));
+G__52900.push(args__2831__auto__.slice((20)));
 
-return G__52866;
+return G__52900;
 })():args__2831__auto__)));
 }));
 
@@ -536,8 +536,8 @@ datascript.impl.entity.hash_entity = (function datascript$impl$entity$hash_entit
 return datascript.db.combine_hashes(cljs.core.hash(e.eid),goog.getUid(e.db));
 });
 datascript.impl.entity.lookup_entity = (function datascript$impl$entity$lookup_entity(var_args){
-var G__52869 = arguments.length;
-switch (G__52869) {
+var G__52956 = arguments.length;
+switch (G__52956) {
 case 2:
 return datascript.impl.entity.lookup_entity.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -563,8 +563,8 @@ return this$.eid;
 if(datascript.db.reverse_ref_QMARK_(attr)){
 return datascript.impl.entity._lookup_backwards(this$.db,this$.eid,datascript.db.reverse_ref(attr),not_found);
 } else {
-var temp__5827__auto__ = (function (){var fexpr__52871 = cljs.core.deref(this$.cache);
-return (fexpr__52871.cljs$core$IFn$_invoke$arity$1 ? fexpr__52871.cljs$core$IFn$_invoke$arity$1(attr) : fexpr__52871.call(null,attr));
+var temp__5827__auto__ = (function (){var fexpr__52971 = cljs.core.deref(this$.cache);
+return (fexpr__52971.cljs$core$IFn$_invoke$arity$1 ? fexpr__52971.cljs$core$IFn$_invoke$arity$1(attr) : fexpr__52971.call(null,attr));
 })();
 if((temp__5827__auto__ == null)){
 if(cljs.core.truth_(cljs.core.deref(this$.touched))){
@@ -611,10 +611,10 @@ throw (new Error("Assert failed: (or (nil? e) (entity? e))"));
 if((!((e == null)))){
 if(cljs.core.truth_(cljs.core.deref(e.touched))){
 } else {
-var temp__5825__auto___53006 = cljs.core.not_empty(datascript.db._search(e.db,new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [e.eid], null)));
-if(cljs.core.truth_(temp__5825__auto___53006)){
-var datoms_53008 = temp__5825__auto___53006;
-cljs.core.vreset_BANG_(e.cache,datascript.impl.entity.touch_components(e.db,datascript.impl.entity.datoms__GT_cache(e.db,datoms_53008)));
+var temp__5825__auto___53053 = cljs.core.not_empty(datascript.db._search(e.db,new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [e.eid], null)));
+if(cljs.core.truth_(temp__5825__auto___53053)){
+var datoms_53054 = temp__5825__auto___53053;
+cljs.core.vreset_BANG_(e.cache,datascript.impl.entity.touch_components(e.db,datascript.impl.entity.datoms__GT_cache(e.db,datoms_53054)));
 
 cljs.core.vreset_BANG_(e.touched,true);
 } else {

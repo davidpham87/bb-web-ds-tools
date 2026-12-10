@@ -92,8 +92,8 @@ var left = datascript.db.datom.cljs$core$IFn$_invoke$arity$3((0),attr,null);
 var right = datascript.db.datom.cljs$core$IFn$_invoke$arity$3((2147483647),null,null);
 var next_attr = new cljs.core.Keyword(null,"a","a",-2123407586).cljs$core$IFn$_invoke$arity$1(cljs.core.first(me.tonsky.persistent_sorted_set.slice.cljs$core$IFn$_invoke$arity$4(new cljs.core.Keyword(null,"aevt","aevt",-585148059).cljs$core$IFn$_invoke$arity$1(db),left,right,datascript.serialize.attr_comparator)));
 if((!((next_attr == null)))){
-var G__56451 = cljs.core.conj_BANG_.cljs$core$IFn$_invoke$arity$2(attrs,next_attr);
-attrs = G__56451;
+var G__56781 = cljs.core.conj_BANG_.cljs$core$IFn$_invoke$arity$2(attrs,next_attr);
+attrs = G__56781;
 continue;
 } else {
 return cljs.core.persistent_BANG_(attrs);
@@ -127,11 +127,11 @@ return s;
  * aevt     :: [<index in eavt> ...]
  * avet     :: [<index in eavt> ...]
  */
-datascript.serialize.serializable_impl = (function datascript$serialize$serializable_impl(db,p__56413){
-var map__56414 = p__56413;
-var map__56414__$1 = cljs.core.__destructure_map(map__56414);
-var freeze_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__56414__$1,new cljs.core.Keyword(null,"freeze-fn","freeze-fn",-575885995),cljs.core.pr_str);
-var freeze_kw = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__56414__$1,new cljs.core.Keyword(null,"freeze-kw","freeze-kw",391758233),datascript.serialize.freeze_kw);
+datascript.serialize.serializable_impl = (function datascript$serialize$serializable_impl(db,p__56629){
+var map__56630 = p__56629;
+var map__56630__$1 = cljs.core.__destructure_map(map__56630);
+var freeze_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__56630__$1,new cljs.core.Keyword(null,"freeze-fn","freeze-fn",-575885995),cljs.core.pr_str);
+var freeze_kw = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__56630__$1,new cljs.core.Keyword(null,"freeze-kw","freeze-kw",391758233),datascript.serialize.freeze_kw);
 if(cljs.core.truth_(datascript.storage.storage(db))){
 throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2("serializable doesn't work with databases that have :storage",cljs.core.PersistentArrayMap.EMPTY);
 } else {
@@ -195,8 +195,8 @@ var eavt = datascript.serialize.amap_indexed((function (idx,d){
 d.datascript$db$IDatom$datom_set_idx$arity$2(null,idx);
 
 var e = d.e;
-var a = (function (){var G__56415 = d.a;
-return (attrs_map.cljs$core$IFn$_invoke$arity$1 ? attrs_map.cljs$core$IFn$_invoke$arity$1(G__56415) : attrs_map.call(null,G__56415));
+var a = (function (){var G__56675 = d.a;
+return (attrs_map.cljs$core$IFn$_invoke$arity$1 ? attrs_map.cljs$core$IFn$_invoke$arity$1(G__56675) : attrs_map.call(null,G__56675));
 })();
 var v = write_v(d.v);
 var tx = (d.tx - (536870912));
@@ -208,16 +208,16 @@ return d.datascript$db$IDatom$datom_get_idx$arity$1(null);
 var avet = datascript.serialize.amap_indexed((function (_,d){
 return d.datascript$db$IDatom$datom_get_idx$arity$1(null);
 }),new cljs.core.Keyword(null,"avet","avet",1383857032).cljs$core$IFn$_invoke$arity$1(db));
-var schema = (function (){var G__56416 = new cljs.core.Keyword(null,"schema","schema",-1582001791).cljs$core$IFn$_invoke$arity$1(db);
-return (freeze_fn.cljs$core$IFn$_invoke$arity$1 ? freeze_fn.cljs$core$IFn$_invoke$arity$1(G__56416) : freeze_fn.call(null,G__56416));
+var schema = (function (){var G__56690 = new cljs.core.Keyword(null,"schema","schema",-1582001791).cljs$core$IFn$_invoke$arity$1(db);
+return (freeze_fn.cljs$core$IFn$_invoke$arity$1 ? freeze_fn.cljs$core$IFn$_invoke$arity$1(G__56690) : freeze_fn.call(null,G__56690));
 })();
 var attrs__$1 = datascript.serialize.amap(freeze_kw,attrs);
 var kws = datascript.serialize.amap(freeze_kw,cljs.core.persistent_BANG_(cljs.core.deref(_STAR_kws)));
 return {"count":cljs.core.count(new cljs.core.Keyword(null,"eavt","eavt",-666437073).cljs$core$IFn$_invoke$arity$1(db)),"tx0":(536870912),"max-eid":new cljs.core.Keyword(null,"max-eid","max-eid",2134868075).cljs$core$IFn$_invoke$arity$1(db),"max-tx":new cljs.core.Keyword(null,"max-tx","max-tx",1119558339).cljs$core$IFn$_invoke$arity$1(db),"schema":schema,"attrs":attrs__$1,"keywords":kws,"eavt":eavt,"aevt":aevt,"avet":avet};
 });
 datascript.serialize.serializable = (function datascript$serialize$serializable(var_args){
-var G__56418 = arguments.length;
-switch (G__56418) {
+var G__56734 = arguments.length;
+switch (G__56734) {
 case 1:
 return datascript.serialize.serializable.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -243,8 +243,8 @@ return datascript.serialize.serializable_impl(db,opts);
 (datascript.serialize.serializable.cljs$lang$maxFixedArity = 2);
 
 datascript.serialize.from_serializable = (function datascript$serialize$from_serializable(var_args){
-var G__56427 = arguments.length;
-switch (G__56427) {
+var G__56758 = arguments.length;
+switch (G__56758) {
 case 1:
 return datascript.serialize.from_serializable.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -263,18 +263,18 @@ throw (new Error(["Invalid arity: ",arguments.length].join("")));
 return datascript.serialize.from_serializable.cljs$core$IFn$_invoke$arity$2(from,cljs.core.PersistentArrayMap.EMPTY);
 }));
 
-(datascript.serialize.from_serializable.cljs$core$IFn$_invoke$arity$2 = (function (from,p__56428){
-var map__56429 = p__56428;
-var map__56429__$1 = cljs.core.__destructure_map(map__56429);
-var opts = map__56429__$1;
-var thaw_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__56429__$1,new cljs.core.Keyword(null,"thaw-fn","thaw-fn",-240544261),clojure.edn.read_string);
-var thaw_kw = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__56429__$1,new cljs.core.Keyword(null,"thaw-kw","thaw-kw",1076733097),datascript.serialize.thaw_kw);
+(datascript.serialize.from_serializable.cljs$core$IFn$_invoke$arity$2 = (function (from,p__56760){
+var map__56761 = p__56760;
+var map__56761__$1 = cljs.core.__destructure_map(map__56761);
+var opts = map__56761__$1;
+var thaw_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__56761__$1,new cljs.core.Keyword(null,"thaw-fn","thaw-fn",-240544261),clojure.edn.read_string);
+var thaw_kw = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__56761__$1,new cljs.core.Keyword(null,"thaw-kw","thaw-kw",1076733097),datascript.serialize.thaw_kw);
 var tx0 = datascript.serialize.dict_get(from,"tx0");
-var schema = (function (){var G__56430 = datascript.serialize.dict_get(from,"schema");
-return (thaw_fn.cljs$core$IFn$_invoke$arity$1 ? thaw_fn.cljs$core$IFn$_invoke$arity$1(G__56430) : thaw_fn.call(null,G__56430));
+var schema = (function (){var G__56762 = datascript.serialize.dict_get(from,"schema");
+return (thaw_fn.cljs$core$IFn$_invoke$arity$1 ? thaw_fn.cljs$core$IFn$_invoke$arity$1(G__56762) : thaw_fn.call(null,G__56762));
 })();
-var _ = (function (){var fexpr__56431 = new cljs.core.Var(function(){return datascript.db.validate_schema;},new cljs.core.Symbol("datascript.db","validate-schema","datascript.db/validate-schema",-783030261,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"private","private",-558947994),new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[true,new cljs.core.Symbol(null,"datascript.db","datascript.db",-444456104,null),new cljs.core.Symbol(null,"validate-schema","validate-schema",758884380,null),"datascript/db.cljc",23,1,939,939,cljs.core.list(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"schema","schema",58529736,null)], null)),null,(cljs.core.truth_(datascript.db.validate_schema)?datascript.db.validate_schema.cljs$lang$test:null)]));
-return (fexpr__56431.cljs$core$IFn$_invoke$arity$1 ? fexpr__56431.cljs$core$IFn$_invoke$arity$1(schema) : fexpr__56431.call(null,schema));
+var _ = (function (){var fexpr__56763 = new cljs.core.Var(function(){return datascript.db.validate_schema;},new cljs.core.Symbol("datascript.db","validate-schema","datascript.db/validate-schema",-783030261,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"private","private",-558947994),new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[true,new cljs.core.Symbol(null,"datascript.db","datascript.db",-444456104,null),new cljs.core.Symbol(null,"validate-schema","validate-schema",758884380,null),"datascript/db.cljc",23,1,939,939,cljs.core.list(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"schema","schema",58529736,null)], null)),null,(cljs.core.truth_(datascript.db.validate_schema)?datascript.db.validate_schema.cljs$lang$test:null)]));
+return (fexpr__56763.cljs$core$IFn$_invoke$arity$1 ? fexpr__56763.cljs$core$IFn$_invoke$arity$1(schema) : fexpr__56763.call(null,schema));
 })();
 var attrs = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2(thaw_kw,datascript.serialize.dict_get(from,"attrs"));
 var keywords = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2(thaw_kw,datascript.serialize.dict_get(from,"keywords"));
@@ -283,22 +283,22 @@ var e = datascript.serialize.array_get(arr,(0));
 var a = cljs.core.nth.cljs$core$IFn$_invoke$arity$2(attrs,datascript.serialize.array_get(arr,(1)));
 var v = datascript.serialize.array_get(arr,(2));
 var v__$1 = ((typeof v === 'number')?v:((typeof v === 'string')?v:((cljs.core.boolean_QMARK_(v))?v:(cljs.core.truth_(datascript.serialize.array_QMARK_(v))?(function (){var marker = datascript.serialize.array_get(v,(0));
-var pred__56432 = cljs.core._EQ__EQ_;
-var expr__56433 = marker;
-if(cljs.core.truth_((pred__56432.cljs$core$IFn$_invoke$arity$2 ? pred__56432.cljs$core$IFn$_invoke$arity$2((0),expr__56433) : pred__56432.call(null,(0),expr__56433)))){
+var pred__56764 = cljs.core._EQ__EQ_;
+var expr__56765 = marker;
+if(cljs.core.truth_((pred__56764.cljs$core$IFn$_invoke$arity$2 ? pred__56764.cljs$core$IFn$_invoke$arity$2((0),expr__56765) : pred__56764.call(null,(0),expr__56765)))){
 return cljs.core.nth.cljs$core$IFn$_invoke$arity$2(keywords,datascript.serialize.array_get(v,(1)));
 } else {
-if(cljs.core.truth_((pred__56432.cljs$core$IFn$_invoke$arity$2 ? pred__56432.cljs$core$IFn$_invoke$arity$2((1),expr__56433) : pred__56432.call(null,(1),expr__56433)))){
-var G__56435 = datascript.serialize.array_get(v,(1));
-return (thaw_fn.cljs$core$IFn$_invoke$arity$1 ? thaw_fn.cljs$core$IFn$_invoke$arity$1(G__56435) : thaw_fn.call(null,G__56435));
+if(cljs.core.truth_((pred__56764.cljs$core$IFn$_invoke$arity$2 ? pred__56764.cljs$core$IFn$_invoke$arity$2((1),expr__56765) : pred__56764.call(null,(1),expr__56765)))){
+var G__56768 = datascript.serialize.array_get(v,(1));
+return (thaw_fn.cljs$core$IFn$_invoke$arity$1 ? thaw_fn.cljs$core$IFn$_invoke$arity$1(G__56768) : thaw_fn.call(null,G__56768));
 } else {
-if(cljs.core.truth_((pred__56432.cljs$core$IFn$_invoke$arity$2 ? pred__56432.cljs$core$IFn$_invoke$arity$2((2),expr__56433) : pred__56432.call(null,(2),expr__56433)))){
+if(cljs.core.truth_((pred__56764.cljs$core$IFn$_invoke$arity$2 ? pred__56764.cljs$core$IFn$_invoke$arity$2((2),expr__56765) : pred__56764.call(null,(2),expr__56765)))){
 return Infinity;
 } else {
-if(cljs.core.truth_((pred__56432.cljs$core$IFn$_invoke$arity$2 ? pred__56432.cljs$core$IFn$_invoke$arity$2((3),expr__56433) : pred__56432.call(null,(3),expr__56433)))){
+if(cljs.core.truth_((pred__56764.cljs$core$IFn$_invoke$arity$2 ? pred__56764.cljs$core$IFn$_invoke$arity$2((3),expr__56765) : pred__56764.call(null,(3),expr__56765)))){
 return -Infinity;
 } else {
-if(cljs.core.truth_((pred__56432.cljs$core$IFn$_invoke$arity$2 ? pred__56432.cljs$core$IFn$_invoke$arity$2((4),expr__56433) : pred__56432.call(null,(4),expr__56433)))){
+if(cljs.core.truth_((pred__56764.cljs$core$IFn$_invoke$arity$2 ? pred__56764.cljs$core$IFn$_invoke$arity$2((4),expr__56765) : pred__56764.call(null,(4),expr__56765)))){
 return NaN;
 } else {
 throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"Unexpected value marker "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.pr_str.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([marker], 0)))+" in "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.pr_str.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([cljs.core.pr_str.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([v], 0))], 0)))),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"error","error",-978969032),new cljs.core.Keyword(null,"serialize","serialize",-69216574),new cljs.core.Keyword(null,"value","value",305978217),v], null));
@@ -312,29 +312,29 @@ throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"Unexpected value mark
 var tx = (tx0 + datascript.serialize.array_get(arr,(3)));
 return datascript.db.datom.cljs$core$IFn$_invoke$arity$4(e,a,v__$1,tx);
 }),datascript.serialize.dict_get(from,"eavt"));
-var aevt = (function (){var G__56436 = datascript.serialize.dict_get(from,"aevt");
-if((G__56436 == null)){
+var aevt = (function (){var G__56770 = datascript.serialize.dict_get(from,"aevt");
+if((G__56770 == null)){
 return null;
 } else {
-return datascript.serialize.amap((function (p1__56424_SHARP_){
-return (eavt[p1__56424_SHARP_]);
-}),G__56436);
+return datascript.serialize.amap((function (p1__56755_SHARP_){
+return (eavt[p1__56755_SHARP_]);
+}),G__56770);
 }
 })();
-var avet = (function (){var G__56437 = datascript.serialize.dict_get(from,"avet");
-if((G__56437 == null)){
+var avet = (function (){var G__56773 = datascript.serialize.dict_get(from,"avet");
+if((G__56773 == null)){
 return null;
 } else {
-return datascript.serialize.amap((function (p1__56425_SHARP_){
-return (eavt[p1__56425_SHARP_]);
-}),G__56437);
+return datascript.serialize.amap((function (p1__56756_SHARP_){
+return (eavt[p1__56756_SHARP_]);
+}),G__56773);
 }
 })();
-var settings = cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"branching-factor","branching-factor",1903198601),datascript.serialize.dict_get(from,"branching-factor"),new cljs.core.Keyword(null,"ref-type","ref-type",-1367328851),(function (){var G__56438 = datascript.serialize.dict_get(from,"ref-type");
-if((G__56438 == null)){
+var settings = cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"branching-factor","branching-factor",1903198601),datascript.serialize.dict_get(from,"branching-factor"),new cljs.core.Keyword(null,"ref-type","ref-type",-1367328851),(function (){var G__56777 = datascript.serialize.dict_get(from,"ref-type");
+if((G__56777 == null)){
 return null;
 } else {
-return cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(G__56438);
+return cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(G__56777);
 }
 })()], null),cljs.core.select_keys(opts,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"branching-factor","branching-factor",1903198601),new cljs.core.Keyword(null,"ref-type","ref-type",-1367328851)], null))], 0));
 return datascript.db.restore_db(new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"schema","schema",-1582001791),schema,new cljs.core.Keyword(null,"eavt","eavt",-666437073),me.tonsky.persistent_sorted_set.from_sorted_array.cljs$core$IFn$_invoke$arity$4(datascript.db.cmp_datoms_eavt,eavt,eavt.length,settings),new cljs.core.Keyword(null,"aevt","aevt",-585148059),me.tonsky.persistent_sorted_set.from_sorted_array.cljs$core$IFn$_invoke$arity$4(datascript.db.cmp_datoms_aevt,aevt,aevt.length,settings),new cljs.core.Keyword(null,"avet","avet",1383857032),me.tonsky.persistent_sorted_set.from_sorted_array.cljs$core$IFn$_invoke$arity$4(datascript.db.cmp_datoms_avet,avet,avet.length,settings),new cljs.core.Keyword(null,"max-eid","max-eid",2134868075),datascript.serialize.dict_get(from,"max-eid"),new cljs.core.Keyword(null,"max-tx","max-tx",1119558339),datascript.serialize.dict_get(from,"max-tx")], null));

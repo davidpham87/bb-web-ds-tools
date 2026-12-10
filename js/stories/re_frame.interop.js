@@ -43,7 +43,7 @@ $CLJS.SHADOW_ENV.setLoaded("re_frame.interop.js");
 goog.provide('re_frame.interop');
 re_frame.interop.on_load = (function re_frame$interop$on_load(listener){
 try{return goog.events.listen(self,"load",listener);
-}catch (e22972){var _ = e22972;
+}catch (e22942){var _ = e22942;
 return null;
 }});
 re_frame.interop.next_tick = goog.async.nextTick;
@@ -130,18 +130,18 @@ return Date.now();
  */
 re_frame.interop.reagent_id = (function re_frame$interop$reagent_id(reactive_val){
 if((((!((reactive_val == null))))?((((false) || ((cljs.core.PROTOCOL_SENTINEL === reactive_val.reagent$ratom$IReactiveAtom$))))?true:false):false)){
-return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1((function (){var pred__23024 = cljs.core.instance_QMARK_;
-var expr__23025 = reactive_val;
-if(cljs.core.truth_((pred__23024.cljs$core$IFn$_invoke$arity$2 ? pred__23024.cljs$core$IFn$_invoke$arity$2(reagent.ratom.RAtom,expr__23025) : pred__23024.call(null,reagent.ratom.RAtom,expr__23025)))){
+return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1((function (){var pred__22990 = cljs.core.instance_QMARK_;
+var expr__22991 = reactive_val;
+if(cljs.core.truth_((pred__22990.cljs$core$IFn$_invoke$arity$2 ? pred__22990.cljs$core$IFn$_invoke$arity$2(reagent.ratom.RAtom,expr__22991) : pred__22990.call(null,reagent.ratom.RAtom,expr__22991)))){
 return "ra";
 } else {
-if(cljs.core.truth_((pred__23024.cljs$core$IFn$_invoke$arity$2 ? pred__23024.cljs$core$IFn$_invoke$arity$2(reagent.ratom.RCursor,expr__23025) : pred__23024.call(null,reagent.ratom.RCursor,expr__23025)))){
+if(cljs.core.truth_((pred__22990.cljs$core$IFn$_invoke$arity$2 ? pred__22990.cljs$core$IFn$_invoke$arity$2(reagent.ratom.RCursor,expr__22991) : pred__22990.call(null,reagent.ratom.RCursor,expr__22991)))){
 return "rc";
 } else {
-if(cljs.core.truth_((pred__23024.cljs$core$IFn$_invoke$arity$2 ? pred__23024.cljs$core$IFn$_invoke$arity$2(reagent.ratom.Reaction,expr__23025) : pred__23024.call(null,reagent.ratom.Reaction,expr__23025)))){
+if(cljs.core.truth_((pred__22990.cljs$core$IFn$_invoke$arity$2 ? pred__22990.cljs$core$IFn$_invoke$arity$2(reagent.ratom.Reaction,expr__22991) : pred__22990.call(null,reagent.ratom.Reaction,expr__22991)))){
 return "rx";
 } else {
-if(cljs.core.truth_((pred__23024.cljs$core$IFn$_invoke$arity$2 ? pred__23024.cljs$core$IFn$_invoke$arity$2(reagent.ratom.Track,expr__23025) : pred__23024.call(null,reagent.ratom.Track,expr__23025)))){
+if(cljs.core.truth_((pred__22990.cljs$core$IFn$_invoke$arity$2 ? pred__22990.cljs$core$IFn$_invoke$arity$2(reagent.ratom.Track,expr__22991) : pred__22990.call(null,reagent.ratom.Track,expr__22991)))){
 return "tr";
 } else {
 return "other";

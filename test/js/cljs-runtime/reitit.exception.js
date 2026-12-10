@@ -3,8 +3,8 @@ import "./cljs.core.js";
 import "./clojure.string.js";
 goog.provide('reitit.exception');
 reitit.exception.fail_BANG_ = (function reitit$exception$fail_BANG_(var_args){
-var G__28017 = arguments.length;
-switch (G__28017) {
+var G__28060 = arguments.length;
+switch (G__28060) {
 case 1:
 return reitit.exception.fail_BANG_.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -41,8 +41,8 @@ reitit.exception.format_exception = (function (){var method_table__5768__auto__ 
 var prefer_table__5769__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
 var method_cache__5770__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
 var cached_hierarchy__5771__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
-var hierarchy__5772__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentArrayMap.EMPTY,new cljs.core.Keyword(null,"hierarchy","hierarchy",-1053470341),(function (){var fexpr__28026 = cljs.core.get_global_hierarchy;
-return (fexpr__28026.cljs$core$IFn$_invoke$arity$0 ? fexpr__28026.cljs$core$IFn$_invoke$arity$0() : fexpr__28026.call(null));
+var hierarchy__5772__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentArrayMap.EMPTY,new cljs.core.Keyword(null,"hierarchy","hierarchy",-1053470341),(function (){var fexpr__28067 = cljs.core.get_global_hierarchy;
+return (fexpr__28067.cljs$core$IFn$_invoke$arity$0 ? fexpr__28067.cljs$core$IFn$_invoke$arity$0() : fexpr__28067.call(null));
 })());
 return (new cljs.core.MultiFn(cljs.core.symbol.cljs$core$IFn$_invoke$arity$2("reitit.exception","format-exception"),(function (type,_,___$1){
 return type;
@@ -67,25 +67,25 @@ reitit.exception.format_exception.cljs$core$IMultiFn$_add_method$arity$3(null,ne
 var resolve_str = (function reitit$exception$resolve_str(path,route_data){
 return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1((cljs.core.truth_(new cljs.core.Keyword(null,"conflicting","conflicting",2003828416).cljs$core$IFn$_invoke$arity$1(route_data))?"   ":"-> "))+cljs.core.str.cljs$core$IFn$_invoke$arity$1(path)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.not_empty(cljs.core.select_keys(route_data,new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"conflicting","conflicting",2003828416)], null)))));
 });
-return cljs.core.apply.cljs$core$IFn$_invoke$arity$3(cljs.core.str,"Router contains conflicting route paths:\n\n",cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p__28034){
-var vec__28035 = p__28034;
-var vec__28038 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28035,(0),null);
-var path = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28038,(0),null);
-var route_data = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28038,(1),null);
-var vals = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28035,(1),null);
-return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(resolve_str(path,route_data))+"\n"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(clojure.string.join.cljs$core$IFn$_invoke$arity$2("\n",cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p__28041){
-var vec__28042 = p__28041;
-var path__$1 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28042,(0),null);
-var route_data__$1 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28042,(1),null);
+return cljs.core.apply.cljs$core$IFn$_invoke$arity$3(cljs.core.str,"Router contains conflicting route paths:\n\n",cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p__28080){
+var vec__28081 = p__28080;
+var vec__28084 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28081,(0),null);
+var path = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28084,(0),null);
+var route_data = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28084,(1),null);
+var vals = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28081,(1),null);
+return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(resolve_str(path,route_data))+"\n"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(clojure.string.join.cljs$core$IFn$_invoke$arity$2("\n",cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p__28090){
+var vec__28091 = p__28090;
+var path__$1 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28091,(0),null);
+var route_data__$1 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28091,(1),null);
 return resolve_str(path__$1,route_data__$1);
 }),vals)))+"\n\n");
 }),conflicts));
 }));
 reitit.exception.format_exception.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Keyword(null,"name-conflicts","name-conflicts",-2016386444),(function (_,___$1,conflicts){
-return cljs.core.apply.cljs$core$IFn$_invoke$arity$3(cljs.core.str,"Router contains conflicting route names:\n\n",cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p__28045){
-var vec__28046 = p__28045;
-var name = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28046,(0),null);
-var vals = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28046,(1),null);
+return cljs.core.apply.cljs$core$IFn$_invoke$arity$3(cljs.core.str,"Router contains conflicting route names:\n\n",cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p__28102){
+var vec__28103 = p__28102;
+var name = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28103,(0),null);
+var vals = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__28103,(1),null);
 return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(name)+"\n-> "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(clojure.string.join.cljs$core$IFn$_invoke$arity$2("\n-> ",cljs.core.mapv.cljs$core$IFn$_invoke$arity$2(cljs.core.first,vals)))+"\n");
 }),conflicts));
 }));

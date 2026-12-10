@@ -1,4 +1,183 @@
-/* Placeholder for future styles */
-body {
-    background-color: #0D1117;
+:root {
+  color-scheme: light dark;
+  --font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --target-size: 24px;
 }
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--bg-page, #383838);
+  color: var(--text-primary, #dcdccc);
+  line-height: 1.5;
+  text-align: start;
+  overflow-wrap: break-word;
+  accent-color: var(--border-focus, #8cd0d3);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
+code, pre, kbd, samp {
+  font-family: var(--font-mono);
+}
+
+:where(input, select, textarea) {
+  font-size: max(1rem, 1em);
+}
+
+/* Browser UI theming */
+::selection {
+  background-color: var(--bg-button-primary, #8cd0d3);
+  color: var(--text-button-primary, #2b2b2b);
+}
+
+/* Custom scrollbars */
+* {
+  scrollbar-color: var(--scrollbar-thumb, #888888) var(--scrollbar-track, #303030);
+}
+
+@supports not (scrollbar-color: auto) {
+  *::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb, #888888);
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track, #303030);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --scrollbar-thumb: CanvasText;
+    --scrollbar-track: Canvas;
+  }
+}
+
+/* Focus & Forced Colors Mode */
+:focus-visible {
+  outline: 2px solid var(--ring-focus, #8cd0d3);
+  outline-offset: 2px;
+}
+
+.xterm:focus-visible {
+  outline: 2px solid var(--ring-focus, #8cd0d3);
+  outline-offset: 2px;
+}
+
+.xterm .xterm-viewport {
+  background-color: var(--bg-page, #2b2b2b) !important;
+}
+
+@media (forced-colors: active) {
+  :focus-visible,
+  .xterm:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  button,
+  input,
+  select,
+  textarea,
+  [role="tab"],
+  [aria-current="page"] {
+    border: 1px solid ButtonBorder;
+  }
+
+  [aria-current="page"],
+  [aria-selected="true"] {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* Touch & pointer ergonomics */
+@media (hover: none) {
+  .touch-visible {
+    opacity: 1 !important;
+  }
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+/* Motion-safe landing animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-delay-1 {
+    animation: float 6s ease-in-out infinite;
+    animation-delay: 1s;
+  }
+
+  .animate-float-delay-2 {
+    animation: float 6s ease-in-out infinite;
+    animation-delay: 2s;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.5s ease-out both;
+  }
+}
+
+/* Native dialog & popover helpers */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+:is(:popover-open, .\:popover-open) {
+  display: block;
+}
+

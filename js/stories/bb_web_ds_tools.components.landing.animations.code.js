@@ -65,8 +65,8 @@ while(true){
 if((i < n__5762__auto__)){
 ctx.fillText(cljs.core.nth.cljs$core$IFn$_invoke$arity$2(lines,i),start_x,(start_y + (i * bb_web_ds_tools.components.landing.animations.code.line_h)));
 
-var G__25488 = (i + (1));
-i = G__25488;
+var G__25516 = (i + (1));
+i = G__25516;
 continue;
 } else {
 return null;
@@ -98,12 +98,12 @@ ctx.fillRect((start_x + (show_len * 8.5)),(y - (8)),(2),(16));
 } else {
 }
 
-var G__25489 = cljs.core.rest(lines);
-var G__25490 = (line_idx + (1));
-var G__25491 = (chars_left - show_len);
-lines = G__25489;
-line_idx = G__25490;
-chars_left = G__25491;
+var G__25517 = cljs.core.rest(lines);
+var G__25518 = (line_idx + (1));
+var G__25519 = (chars_left - show_len);
+lines = G__25517;
+line_idx = G__25518;
+chars_left = G__25519;
 continue;
 } else {
 return null;
@@ -114,14 +114,14 @@ break;
 bb_web_ds_tools.components.landing.animations.code.draw_highlight = (function bb_web_ds_tools$components$landing$animations$code$draw_highlight(ctx,_w,_h,_t,_phase,start_x,start_y){
 (ctx.fillStyle = "rgba(255, 255, 255, 0.2)");
 
-var n__5762__auto___25492 = cljs.core.count(bb_web_ds_tools.components.landing.animations.code.code_lines);
-var i_25493 = (0);
+var n__5762__auto___25520 = cljs.core.count(bb_web_ds_tools.components.landing.animations.code.code_lines);
+var i_25521 = (0);
 while(true){
-if((i_25493 < n__5762__auto___25492)){
-ctx.fillRect((start_x - (2)),((start_y + (i_25493 * bb_web_ds_tools.components.landing.animations.code.line_h)) - (10)),(cljs.core.count(cljs.core.nth.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.components.landing.animations.code.code_lines,i_25493)) * 8.5),(20));
+if((i_25521 < n__5762__auto___25520)){
+ctx.fillRect((start_x - (2)),((start_y + (i_25521 * bb_web_ds_tools.components.landing.animations.code.line_h)) - (10)),(cljs.core.count(cljs.core.nth.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.components.landing.animations.code.code_lines,i_25521)) * 8.5),(20));
 
-var G__25494 = (i_25493 + (1));
-i_25493 = G__25494;
+var G__25522 = (i_25521 + (1));
+i_25521 = G__25522;
 continue;
 } else {
 }
@@ -135,13 +135,31 @@ bb_web_ds_tools.components.landing.animations.code.draw_text(ctx,bb_web_ds_tools
 
 var local_t = ((phase - bb_web_ds_tools.components.landing.animations.code.type_duration) - bb_web_ds_tools.components.landing.animations.code.highlight_duration);
 var hint_alpha = Math.sin((local_t * 0.005));
-var is_mac = cljs.core.re_find(/mac/i,(function (){var or__5162__auto__ = navigator.platform;
+var is_mac = (function (){var and__5160__auto__ = (typeof navigator !== 'undefined');
+if(and__5160__auto__){
+return cljs.core.re_find(/mac/i,(function (){var or__5162__auto__ = (function (){var G__25506 = navigator;
+var G__25506__$1 = (((G__25506 == null))?null:G__25506.userAgentData);
+if((G__25506__$1 == null)){
+return null;
+} else {
+return G__25506__$1.platform;
+}
+})();
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
+var or__5162__auto____$1 = navigator.userAgent;
+if(cljs.core.truth_(or__5162__auto____$1)){
+return or__5162__auto____$1;
+} else {
 return "";
 }
+}
 })());
+} else {
+return and__5160__auto__;
+}
+})();
 var key_text = (cljs.core.truth_(is_mac)?"Cmd+Enter":"Ctrl+Enter");
 (ctx.fillStyle = new cljs.core.Keyword("portal.colors","tag","portal.colors/tag",-1829243477).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.code.zenburn));
 
@@ -166,8 +184,8 @@ while(true){
 if((i < n__5762__auto__)){
 ctx.fillText(cljs.core.nth.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.components.landing.animations.code.result_lines,i),start_x,(start_y + (((cljs.core.count(bb_web_ds_tools.components.landing.animations.code.code_lines) + (1)) + i) * bb_web_ds_tools.components.landing.animations.code.line_h)));
 
-var G__25495 = (i + (1));
-i = G__25495;
+var G__25523 = (i + (1));
+i = G__25523;
 continue;
 } else {
 return null;

@@ -82,8 +82,8 @@ return null;
  * Returns a Promise resolving to the OPFS `bb-gemma-models` directory handle.
  */
 bb_web_ds_tools.llm.model_storage.get_models_dir = (function bb_web_ds_tools$llm$model_storage$get_models_dir(var_args){
-var G__65182 = arguments.length;
-switch (G__65182) {
+var G__65294 = arguments.length;
+switch (G__65294) {
 case 0:
 return bb_web_ds_tools.llm.model_storage.get_models_dir.cljs$core$IFn$_invoke$arity$0();
 
@@ -264,15 +264,15 @@ return (0);
  * Returns a Promise resolving to `{:ok? true :filename ... :size-bytes ...}`
  * or `{:ok? false :error ...}` (after invoking `:on-complete` / `:on-error`).
  */
-bb_web_ds_tools.llm.model_storage.download_model_BANG_ = (function bb_web_ds_tools$llm$model_storage$download_model_BANG_(p__65219){
-var map__65220 = p__65219;
-var map__65220__$1 = cljs.core.__destructure_map(map__65220);
-var url = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65220__$1,new cljs.core.Keyword(null,"url","url",276297046));
-var filename = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65220__$1,new cljs.core.Keyword(null,"filename","filename",-1428840783));
-var abort_controller = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65220__$1,new cljs.core.Keyword(null,"abort-controller","abort-controller",1036109818));
-var on_progress = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65220__$1,new cljs.core.Keyword(null,"on-progress","on-progress",1196110410));
-var on_complete = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65220__$1,new cljs.core.Keyword(null,"on-complete","on-complete",-1531183971));
-var on_error = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65220__$1,new cljs.core.Keyword(null,"on-error","on-error",1728533530));
+bb_web_ds_tools.llm.model_storage.download_model_BANG_ = (function bb_web_ds_tools$llm$model_storage$download_model_BANG_(p__65330){
+var map__65331 = p__65330;
+var map__65331__$1 = cljs.core.__destructure_map(map__65331);
+var url = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65331__$1,new cljs.core.Keyword(null,"url","url",276297046));
+var filename = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65331__$1,new cljs.core.Keyword(null,"filename","filename",-1428840783));
+var abort_controller = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65331__$1,new cljs.core.Keyword(null,"abort-controller","abort-controller",1036109818));
+var on_progress = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65331__$1,new cljs.core.Keyword(null,"on-progress","on-progress",1196110410));
+var on_complete = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65331__$1,new cljs.core.Keyword(null,"on-complete","on-complete",-1531183971));
+var on_error = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65331__$1,new cljs.core.Keyword(null,"on-error","on-error",1728533530));
 var clean_url = ((typeof url === 'string')?clojure.string.trim(url):null);
 var clean_name = (((!(clojure.string.blank_QMARK_(filename))))?bb_web_ds_tools.llm.model_storage.sanitize_filename(filename):bb_web_ds_tools.llm.model_storage.filename_from_url(clean_url));
 if((!(bb_web_ds_tools.llm.model_storage.opfs_supported_QMARK_()))){
@@ -349,8 +349,8 @@ return writable.close().then((function (_){
 cljs.core.reset_BANG_(completed_QMARK_,true);
 
 if(cljs.core.truth_(on_progress)){
-var G__65235_65250 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(bb_web_ds_tools.llm.model_storage.compute_progress(cljs.core.deref(loaded_bytes),total_bytes,start_ms),new cljs.core.Keyword(null,"percent","percent",2031453817),(100));
-(on_progress.cljs$core$IFn$_invoke$arity$1 ? on_progress.cljs$core$IFn$_invoke$arity$1(G__65235_65250) : on_progress.call(null,G__65235_65250));
+var G__65343_65350 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(bb_web_ds_tools.llm.model_storage.compute_progress(cljs.core.deref(loaded_bytes),total_bytes,start_ms),new cljs.core.Keyword(null,"percent","percent",2031453817),(100));
+(on_progress.cljs$core$IFn$_invoke$arity$1 ? on_progress.cljs$core$IFn$_invoke$arity$1(G__65343_65350) : on_progress.call(null,G__65343_65350));
 } else {
 }
 
@@ -377,8 +377,8 @@ return and__5160__auto__;
 })())){
 cljs.core.reset_BANG_(last_report_ms,now);
 
-var G__65237_65251 = bb_web_ds_tools.llm.model_storage.compute_progress(new_loaded,total_bytes,start_ms);
-(on_progress.cljs$core$IFn$_invoke$arity$1 ? on_progress.cljs$core$IFn$_invoke$arity$1(G__65237_65251) : on_progress.call(null,G__65237_65251));
+var G__65345_65353 = bb_web_ds_tools.llm.model_storage.compute_progress(new_loaded,total_bytes,start_ms);
+(on_progress.cljs$core$IFn$_invoke$arity$1 ? on_progress.cljs$core$IFn$_invoke$arity$1(G__65345_65353) : on_progress.call(null,G__65345_65353));
 } else {
 }
 

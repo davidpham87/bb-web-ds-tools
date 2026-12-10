@@ -21,8 +21,8 @@ if((i === al)){
 return true;
 } else {
 if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2((a[i]),(b[i]))){
-var G__79849 = (i + (1));
-i = G__79849;
+var G__80145 = (i + (1));
+i = G__80145;
 continue;
 } else {
 return null;
@@ -83,30 +83,30 @@ shadow.arborist.fragments.make_fragment_code = (function shadow$arborist$fragmen
 return (new shadow.arborist.fragments.FragmentCode(create_fn,mount_fn,update_fn,destroy_fn,((goog.DEBUG)?debug_info:null)));
 });
 shadow.arborist.fragments.ManagedFragment = class shadow$arborist$fragments$ManagedFragment {
-  constructor(G__79840,G__79841,G__79842,G__79843) {
-var init_env_79850 = G__79840;
-var init_code_79851 = G__79841;
-var init_vals_79852 = G__79842;
-var element_ns_79853 = G__79843;
+  constructor(G__80137,G__80138,G__80139,G__80140) {
+var init_env_80146 = G__80137;
+var init_code_80147 = G__80138;
+var init_vals_80148 = G__80139;
+var element_ns_80149 = G__80140;
 var self__ = this;
 
-var element_fn_79854 = (((element_ns_79853 == null))?new cljs.core.Keyword("dom","element-fn","dom/element-fn",553675770).cljs$core$IFn$_invoke$arity$1(init_env_79850):shadow.arborist.fragments.get_element_fn(init_env_79850,element_ns_79853));
-var init_env_79855__$1 = (function (){var G__79844 = init_env_79850;
-if((!((element_ns_79853 == null)))){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$variadic(G__79844,new cljs.core.Keyword("dom","element-fn","dom/element-fn",553675770),element_fn_79854,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword("dom","svg","dom/svg",856951640),true], 0));
+var element_fn_80150 = (((element_ns_80149 == null))?new cljs.core.Keyword("dom","element-fn","dom/element-fn",553675770).cljs$core$IFn$_invoke$arity$1(init_env_80146):shadow.arborist.fragments.get_element_fn(init_env_80146,element_ns_80149));
+var init_env_80151__$1 = (function (){var G__80141 = init_env_80146;
+if((!((element_ns_80149 == null)))){
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$variadic(G__80141,new cljs.core.Keyword("dom","element-fn","dom/element-fn",553675770),element_fn_80150,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword("dom","svg","dom/svg",856951640),true], 0));
 } else {
-return G__79844;
+return G__80141;
 }
 })();
-(self__.env = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(init_env_79855__$1,new cljs.core.Keyword("shadow.arborist.fragments","fragment","shadow.arborist.fragments/fragment",-2019565475),self__));
+(self__.env = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(init_env_80151__$1,new cljs.core.Keyword("shadow.arborist.fragments","fragment","shadow.arborist.fragments/fragment",-2019565475),self__));
 
-(self__.code = init_code_79851);
+(self__.code = init_code_80147);
 
-(self__.vals = init_vals_79852);
+(self__.vals = init_vals_80148);
 
 (self__.marker = shadow.arborist.common.dom_marker.cljs$core$IFn$_invoke$arity$1(self__.env));
 
-(self__.exports = self__.code.create_fn(self__,self__.env,self__.vals,element_fn_79854));
+(self__.exports = self__.code.create_fn(self__,self__.env,self__.vals,element_fn_80150));
   }
 };
 (shadow.arborist.fragments.ManagedFragment.prototype.shadow$arborist$protocols$IManaged$ = cljs.core.PROTOCOL_SENTINEL);
@@ -153,10 +153,10 @@ return and__5160__auto__;
 (shadow.arborist.fragments.ManagedFragment.prototype.shadow$arborist$protocols$IManaged$dom_sync_BANG_$arity$2 = (function (this$,next){
 var self__ = this;
 var this$__$1 = this;
-var nvals_79856 = next.vals;
-self__.code.update_fn(this$__$1,self__.env,self__.exports,self__.vals,nvals_79856);
+var nvals_80157 = next.vals;
+self__.code.update_fn(this$__$1,self__.env,self__.exports,self__.vals,nvals_80157);
 
-(self__.vals = nvals_79856);
+(self__.vals = nvals_80157);
 
 return new cljs.core.Keyword(null,"synced","synced",-1518561120);
 }));
@@ -257,8 +257,8 @@ shadow.arborist.fragments.fragment_init_QMARK_ = (function shadow$arborist$fragm
 return (thing instanceof shadow.arborist.fragments.FragmentInit);
 });
 shadow.arborist.fragments.has_no_lazy_seqs_QMARK_ = (function shadow$arborist$fragments$has_no_lazy_seqs_QMARK_(vals){
-return cljs.core.every_QMARK_((function (p1__79847_SHARP_){
-return (!((p1__79847_SHARP_ instanceof cljs.core.LazySeq)));
+return cljs.core.every_QMARK_((function (p1__80143_SHARP_){
+return (!((p1__80143_SHARP_ instanceof cljs.core.LazySeq)));
 }),vals);
 });
 shadow.arborist.fragments.fragment_init = (function shadow$arborist$fragments$fragment_init(vals,element_ns,code){

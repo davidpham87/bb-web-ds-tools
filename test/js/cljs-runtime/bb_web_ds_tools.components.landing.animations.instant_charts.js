@@ -16,18 +16,18 @@ bb_web_ds_tools.components.landing.animations.instant_charts.draw_data = (functi
 
 (ctx.textAlign = "left");
 
-var n__5762__auto___66070 = bb_web_ds_tools.components.landing.animations.instant_charts.total_cols;
-var i_66071 = (0);
+var n__5762__auto___66212 = bb_web_ds_tools.components.landing.animations.instant_charts.total_cols;
+var i_66213 = (0);
 while(true){
-if((i_66071 < n__5762__auto___66070)){
-var x_66072 = (start_data_x + (i_66071 * bb_web_ds_tools.components.landing.animations.instant_charts.col_w));
-var y_66073 = start_data_y;
+if((i_66213 < n__5762__auto___66212)){
+var x_66214 = (start_data_x + (i_66213 * bb_web_ds_tools.components.landing.animations.instant_charts.col_w));
+var y_66215 = start_data_y;
 (ctx.fillStyle = new cljs.core.Keyword("portal.colors","tag","portal.colors/tag",-1829243477).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn));
 
-ctx.fillText(cljs.core.nth.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.components.landing.animations.instant_charts.col_names,i_66071),x_66072,y_66073);
+ctx.fillText(cljs.core.nth.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.components.landing.animations.instant_charts.col_names,i_66213),x_66214,y_66215);
 
-var G__66074 = (i_66071 + (1));
-i_66071 = G__66074;
+var G__66216 = (i_66213 + (1));
+i_66213 = G__66216;
 continue;
 } else {
 }
@@ -38,28 +38,28 @@ var n__5762__auto__ = cljs.core.count(bb_web_ds_tools.components.landing.animati
 var j = (0);
 while(true){
 if((j < n__5762__auto__)){
-var row_66075 = cljs.core.nth.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.components.landing.animations.instant_charts.data_rows,j);
-var n__5762__auto___66076__$1 = bb_web_ds_tools.components.landing.animations.instant_charts.total_cols;
-var i_66077 = (0);
+var row_66217 = cljs.core.nth.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.components.landing.animations.instant_charts.data_rows,j);
+var n__5762__auto___66218__$1 = bb_web_ds_tools.components.landing.animations.instant_charts.total_cols;
+var i_66219 = (0);
 while(true){
-if((i_66077 < n__5762__auto___66076__$1)){
-var val_66078 = cljs.core.nth.cljs$core$IFn$_invoke$arity$2(row_66075,i_66077);
-var x_66079 = (start_data_x + (i_66077 * bb_web_ds_tools.components.landing.animations.instant_charts.col_w));
-var y_66080 = (start_data_y + (((j + (1)) * bb_web_ds_tools.components.landing.animations.instant_charts.row_h) * 1.2));
+if((i_66219 < n__5762__auto___66218__$1)){
+var val_66220 = cljs.core.nth.cljs$core$IFn$_invoke$arity$2(row_66217,i_66219);
+var x_66221 = (start_data_x + (i_66219 * bb_web_ds_tools.components.landing.animations.instant_charts.col_w));
+var y_66222 = (start_data_y + (((j + (1)) * bb_web_ds_tools.components.landing.animations.instant_charts.row_h) * 1.2));
 (ctx.fillStyle = new cljs.core.Keyword("portal.colors","text","portal.colors/text",1967472969).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn));
 
-ctx.fillText((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(val_66078)),x_66079,y_66080);
+ctx.fillText((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(val_66220)),x_66221,y_66222);
 
-var G__66081 = (i_66077 + (1));
-i_66077 = G__66081;
+var G__66223 = (i_66219 + (1));
+i_66219 = G__66223;
 continue;
 } else {
 }
 break;
 }
 
-var G__66082 = (j + (1));
-j = G__66082;
+var G__66224 = (j + (1));
+j = G__66224;
 continue;
 } else {
 return null;
@@ -74,17 +74,17 @@ ctx.beginPath();
 
 ctx.moveTo((bx - (bb_web_ds_tools.components.landing.animations.instant_charts.plot_w / (2))),(by + (bb_web_ds_tools.components.landing.animations.instant_charts.plot_h / (2))));
 
-var n__5762__auto___66083 = bb_web_ds_tools.components.landing.animations.instant_charts.plot_w;
-var i_66084 = (0);
+var n__5762__auto___66225 = bb_web_ds_tools.components.landing.animations.instant_charts.plot_w;
+var i_66226 = (0);
 while(true){
-if((i_66084 < n__5762__auto___66083)){
-var x_66085 = ((bx - (bb_web_ds_tools.components.landing.animations.instant_charts.plot_w / (2))) + i_66084);
-var norm_x_66086 = ((i_66084 - (bb_web_ds_tools.components.landing.animations.instant_charts.plot_w / (2))) / (10));
-var y_66087 = ((by + (bb_web_ds_tools.components.landing.animations.instant_charts.plot_h / (2))) - ((35) * Math.exp(((-0.5 * norm_x_66086) * norm_x_66086))));
-ctx.lineTo(x_66085,y_66087);
+if((i_66226 < n__5762__auto___66225)){
+var x_66227 = ((bx - (bb_web_ds_tools.components.landing.animations.instant_charts.plot_w / (2))) + i_66226);
+var norm_x_66228 = ((i_66226 - (bb_web_ds_tools.components.landing.animations.instant_charts.plot_w / (2))) / (10));
+var y_66229 = ((by + (bb_web_ds_tools.components.landing.animations.instant_charts.plot_h / (2))) - ((35) * Math.exp(((-0.5 * norm_x_66228) * norm_x_66228))));
+ctx.lineTo(x_66227,y_66229);
 
-var G__66089 = (i_66084 + (1));
-i_66084 = G__66089;
+var G__66230 = (i_66226 + (1));
+i_66226 = G__66230;
 continue;
 } else {
 }
@@ -125,19 +125,19 @@ var n__5762__auto__ = (15);
 var i = (0);
 while(true){
 if((i < n__5762__auto__)){
-var offset_66091 = cljs.core.mod(((i * (73)) + t),(1000));
-var angle_66092 = (i * 2.4);
-var dist_66093 = ((10) + ((15) * Math.sin((angle_66092 + (t * 0.002)))));
-var x_66094 = (bx + (dist_66093 * Math.cos(angle_66092)));
-var y_66095 = (by + (dist_66093 * Math.sin(angle_66092)));
+var offset_66233 = cljs.core.mod(((i * (73)) + t),(1000));
+var angle_66234 = (i * 2.4);
+var dist_66235 = ((10) + ((15) * Math.sin((angle_66234 + (t * 0.002)))));
+var x_66236 = (bx + (dist_66235 * Math.cos(angle_66234)));
+var y_66237 = (by + (dist_66235 * Math.sin(angle_66234)));
 ctx.beginPath();
 
-ctx.arc(x_66094,y_66095,(2),(0),(Math.PI * (2)));
+ctx.arc(x_66236,y_66237,(2),(0),(Math.PI * (2)));
 
 ctx.fill();
 
-var G__66096 = (i + (1));
-i = G__66096;
+var G__66238 = (i + (1));
+i = G__66238;
 continue;
 } else {
 return null;

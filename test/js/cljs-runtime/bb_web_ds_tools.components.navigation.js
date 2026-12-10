@@ -16,54 +16,106 @@ var page = cljs.core.get.cljs$core$IFn$_invoke$arity$3(bb_web_ds_tools.component
 return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.navigation.wiki_base_url)+cljs.core.str.cljs$core$IFn$_invoke$arity$1(page));
 });
 /**
- * Renders a menu button that toggles a dropdown navigation menu.
+ * Normalizes nested tab routes to their parent nav route for aria-current matching.
+ */
+bb_web_ds_tools.components.navigation.normalize_route = (function bb_web_ds_tools$components$navigation$normalize_route(route_name){
+var G__29827 = route_name;
+var G__29827__$1 = (((G__29827 instanceof cljs.core.Keyword))?G__29827.fqn:null);
+switch (G__29827__$1) {
+case "code-tab":
+return new cljs.core.Keyword(null,"code","code",1586293142);
+
+break;
+case "malli-tab":
+return new cljs.core.Keyword(null,"malli","malli",814072082);
+
+break;
+default:
+return route_name;
+
+}
+});
+/**
+ * Closes the site navigation popover if supported by the browser.
+ */
+bb_web_ds_tools.components.navigation.hide_site_menu_BANG_ = (function bb_web_ds_tools$components$navigation$hide_site_menu_BANG_(){
+if((typeof document !== 'undefined')){
+var temp__5825__auto__ = document.getElementById("site-menu");
+if(cljs.core.truth_(temp__5825__auto__)){
+var el = temp__5825__auto__;
+if(cljs.core.truth_(el.hidePopover)){
+return el.hidePopover();
+} else {
+return null;
+}
+} else {
+return null;
+}
+} else {
+return null;
+}
+});
+/**
+ * Renders a menu button that toggles a native Popover navigation menu.
+ * 
+ *   Args:
+ *  props (map, optional): Props. Keys:
+ *    - :active-route (keyword): The current route name for aria-current.
  * 
  *   Returns:
  *  vector: A hiccup vector.
  */
-bb_web_ds_tools.components.navigation.menu_button = (function bb_web_ds_tools$components$navigation$menu_button(){
-var with_let29827 = reagent.ratom.with_let_values(new cljs.core.Keyword(null,"with-let29827","with-let29827",-1613760465));
-var temp__5829__auto___29886 = reagent.ratom._STAR_ratom_context_STAR_;
-if((temp__5829__auto___29886 == null)){
-} else {
-var c__24995__auto___29887 = temp__5829__auto___29886;
-if((with_let29827.generation === c__24995__auto___29887.ratomGeneration)){
-if(reagent.debug.has_console){
-((reagent.debug.tracking)?reagent.debug.track_console:console).error((""+"Warning: The same with-let is being used more "+"than once in the same reactive context."));
-} else {
-}
-} else {
-}
+bb_web_ds_tools.components.navigation.menu_button = (function bb_web_ds_tools$components$navigation$menu_button(var_args){
+var G__29831 = arguments.length;
+switch (G__29831) {
+case 0:
+return bb_web_ds_tools.components.navigation.menu_button.cljs$core$IFn$_invoke$arity$0();
 
-(with_let29827.generation = c__24995__auto___29887.ratomGeneration);
-}
+break;
+case 1:
+return bb_web_ds_tools.components.navigation.menu_button.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
-var init29828 = (with_let29827.length === (0));
-var open_QMARK_ = ((((init29828) || (cljs.core.not(with_let29827.hasOwnProperty((0))))))?(with_let29827[(0)] = reagent.core.atom.cljs$core$IFn$_invoke$arity$1(false)):(with_let29827[(0)]));
-var close_fn = ((((init29828) || (cljs.core.not(with_let29827.hasOwnProperty((1))))))?(with_let29827[(1)] = (function (){
-return cljs.core.reset_BANG_(open_QMARK_,false);
-})):(with_let29827[(1)]));
-var res29829 = new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"relative"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"button","button",1456579943),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"p-2 rounded hover:bg-white/10 transition-colors "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_primary)),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
-return cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$2(open_QMARK_,cljs.core.not);
-}),new cljs.core.Keyword(null,"title","title",636505583),"Menu"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"svg","svg",856789142),new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"xmlns","xmlns",-1862095571),"http://www.w3.org/2000/svg",new cljs.core.Keyword(null,"fill","fill",883462889),"none",new cljs.core.Keyword(null,"viewBox","viewBox",-469489477),"0 0 24 24",new cljs.core.Keyword(null,"stroke-width","stroke-width",716836435),"1.5",new cljs.core.Keyword(null,"stroke","stroke",1741823555),"currentColor",new cljs.core.Keyword(null,"class","class",-2030961996),"w-6 h-6"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"path","path",-188191168),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"stroke-linecap","stroke-linecap",-1201103248),"round",new cljs.core.Keyword(null,"stroke-linejoin","stroke-linejoin",-1810816406),"round",new cljs.core.Keyword(null,"d","d",1972142424),"M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"], null)], null)], null)], null),(cljs.core.truth_(cljs.core.deref(open_QMARK_))?new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"absolute left-0 top-full mt-1 w-56 rounded-md shadow-lg "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_card)+" border "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_subtle)+" z-50 py-1"),new cljs.core.Keyword(null,"on-mouse-leave","on-mouse-leave",-1864319528),close_fn], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"a","a",-2123407586),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"href","href",-793805698),reitit.frontend.easy.href.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"landing-page","landing-page",1687415187)),new cljs.core.Keyword(null,"class","class",-2030961996),(""+"block px-4 py-2 text-sm "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_primary)+" hover:bg-white/5"),new cljs.core.Keyword(null,"on-click","on-click",1632826543),close_fn], null),"Home"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"border-t "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_subtle)+" my-1")], null)], null),(function (){var iter__5649__auto__ = (function bb_web_ds_tools$components$navigation$menu_button_$_iter__29847(s__29848){
+break;
+default:
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
+
+}
+});
+
+(bb_web_ds_tools.components.navigation.menu_button.cljs$core$IFn$_invoke$arity$0 = (function (){
+return bb_web_ds_tools.components.navigation.menu_button.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
+}));
+
+(bb_web_ds_tools.components.navigation.menu_button.cljs$core$IFn$_invoke$arity$1 = (function (p__29832){
+var map__29833 = p__29832;
+var map__29833__$1 = cljs.core.__destructure_map(map__29833);
+var active_route = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29833__$1,new cljs.core.Keyword(null,"active-route","active-route",-1914333809));
+var current_route = bb_web_ds_tools.components.navigation.normalize_route(active_route);
+var home_active_QMARK_ = cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(current_route,new cljs.core.Keyword(null,"landing-page","landing-page",1687415187));
+var close_popover = (function (_){
+return bb_web_ds_tools.components.navigation.hide_site_menu_BANG_();
+});
+return new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"relative"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"button","button",1456579943),new cljs.core.PersistentArrayMap(null, 7, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"popovertarget","popovertarget",2018537531),"site-menu",new cljs.core.Keyword(null,"popovertargetaction","popovertargetaction",-1156702325),"toggle",new cljs.core.Keyword(null,"aria-controls","aria-controls",-1872379154),"site-menu",new cljs.core.Keyword(null,"aria-label","aria-label",455891514),"Menu",new cljs.core.Keyword(null,"class","class",-2030961996),(""+"p-2 min-w-6 min-h-6 rounded hover:bg-white/10 transition-colors "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_primary)+" focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"),new cljs.core.Keyword(null,"title","title",636505583),"Menu"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"svg","svg",856789142),new cljs.core.PersistentArrayMap(null, 7, [new cljs.core.Keyword(null,"xmlns","xmlns",-1862095571),"http://www.w3.org/2000/svg",new cljs.core.Keyword(null,"fill","fill",883462889),"none",new cljs.core.Keyword(null,"viewBox","viewBox",-469489477),"0 0 24 24",new cljs.core.Keyword(null,"stroke-width","stroke-width",716836435),"1.5",new cljs.core.Keyword(null,"stroke","stroke",1741823555),"currentColor",new cljs.core.Keyword(null,"aria-hidden","aria-hidden",399337029),"true",new cljs.core.Keyword(null,"class","class",-2030961996),"w-6 h-6"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"path","path",-188191168),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"stroke-linecap","stroke-linecap",-1201103248),"round",new cljs.core.Keyword(null,"stroke-linejoin","stroke-linejoin",-1810816406),"round",new cljs.core.Keyword(null,"d","d",1972142424),"M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"], null)], null)], null)], null),new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"ul","ul",-1349521403),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"id","id",-1388402092),"site-menu",new cljs.core.Keyword(null,"popover","popover",-1809582136),"auto",new cljs.core.Keyword(null,"class","class",-2030961996),(""+"m-0 top-[3.25rem] left-4 inset-auto w-56 rounded-md shadow-lg "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_card)+" border "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_subtle)+" py-1 list-none")], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"li","li",723558921),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"a","a",-2123407586),new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"href","href",-793805698),reitit.frontend.easy.href.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"landing-page","landing-page",1687415187)),new cljs.core.Keyword(null,"aria-current","aria-current",1889851611),((home_active_QMARK_)?"page":null),new cljs.core.Keyword(null,"class","class",-2030961996),(""+"block px-4 py-2 text-sm "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_primary)+" hover:bg-white/5 "+"focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(((home_active_QMARK_)?(""+"font-semibold "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_accent)):null))),new cljs.core.Keyword(null,"on-click","on-click",1632826543),close_popover], null),"Home"], null)], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"li","li",723558921),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"role","role",-736691072),"separator",new cljs.core.Keyword(null,"class","class",-2030961996),(""+"border-t "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_subtle)+" my-1")], null)], null),(function (){var iter__5649__auto__ = (function bb_web_ds_tools$components$navigation$iter__29834(s__29835){
 return (new cljs.core.LazySeq(null,(function (){
-var s__29848__$1 = s__29848;
+var s__29835__$1 = s__29835;
 while(true){
-var temp__5825__auto__ = cljs.core.seq(s__29848__$1);
+var temp__5825__auto__ = cljs.core.seq(s__29835__$1);
 if(temp__5825__auto__){
-var s__29848__$2 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(s__29848__$2)){
-var c__5647__auto__ = cljs.core.chunk_first(s__29848__$2);
+var s__29835__$2 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(s__29835__$2)){
+var c__5647__auto__ = cljs.core.chunk_first(s__29835__$2);
 var size__5648__auto__ = cljs.core.count(c__5647__auto__);
-var b__29850 = cljs.core.chunk_buffer(size__5648__auto__);
-if((function (){var i__29849 = (0);
+var b__29837 = cljs.core.chunk_buffer(size__5648__auto__);
+if((function (){var i__29836 = (0);
 while(true){
-if((i__29849 < size__5648__auto__)){
-var item = cljs.core._nth(c__5647__auto__,i__29849);
-cljs.core.chunk_append(b__29850,cljs.core.with_meta(new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"a","a",-2123407586),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"href","href",-793805698),reitit.frontend.easy.href.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"route","route",329891309).cljs$core$IFn$_invoke$arity$1(item)),new cljs.core.Keyword(null,"class","class",-2030961996),(""+"block px-4 py-2 text-sm "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_primary)+" hover:bg-white/5 flex items-center gap-2"),new cljs.core.Keyword(null,"on-click","on-click",1632826543),close_fn], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.Keyword(null,"icon","icon",1679606541).cljs$core$IFn$_invoke$arity$1(item)], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.Keyword(null,"label","label",1718410804).cljs$core$IFn$_invoke$arity$1(item)], null)], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"key","key",-1516042587),new cljs.core.Keyword(null,"route","route",329891309).cljs$core$IFn$_invoke$arity$1(item)], null)));
+if((i__29836 < size__5648__auto__)){
+var item = cljs.core._nth(c__5647__auto__,i__29836);
+cljs.core.chunk_append(b__29837,(function (){var item_active_QMARK_ = cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(current_route,new cljs.core.Keyword(null,"route","route",329891309).cljs$core$IFn$_invoke$arity$1(item));
+return cljs.core.with_meta(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"li","li",723558921),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"a","a",-2123407586),new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"href","href",-793805698),reitit.frontend.easy.href.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"route","route",329891309).cljs$core$IFn$_invoke$arity$1(item)),new cljs.core.Keyword(null,"aria-current","aria-current",1889851611),((item_active_QMARK_)?"page":null),new cljs.core.Keyword(null,"class","class",-2030961996),(""+"px-4 py-2 text-sm "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_primary)+" hover:bg-white/5 flex items-center gap-2 "+"focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(((item_active_QMARK_)?(""+"font-semibold "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_accent)):null))),new cljs.core.Keyword(null,"on-click","on-click",1632826543),close_popover], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"aria-hidden","aria-hidden",399337029),"true"], null),new cljs.core.Keyword(null,"icon","icon",1679606541).cljs$core$IFn$_invoke$arity$1(item)], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.Keyword(null,"label","label",1718410804).cljs$core$IFn$_invoke$arity$1(item)], null)], null)], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"key","key",-1516042587),new cljs.core.Keyword(null,"route","route",329891309).cljs$core$IFn$_invoke$arity$1(item)], null));
+})());
 
-var G__29890 = (i__29849 + (1));
-i__29849 = G__29890;
+var G__29844 = (i__29836 + (1));
+i__29836 = G__29844;
 continue;
 } else {
 return true;
@@ -71,13 +123,15 @@ return true;
 break;
 }
 })()){
-return cljs.core.chunk_cons(cljs.core.chunk(b__29850),bb_web_ds_tools$components$navigation$menu_button_$_iter__29847(cljs.core.chunk_rest(s__29848__$2)));
+return cljs.core.chunk_cons(cljs.core.chunk(b__29837),bb_web_ds_tools$components$navigation$iter__29834(cljs.core.chunk_rest(s__29835__$2)));
 } else {
-return cljs.core.chunk_cons(cljs.core.chunk(b__29850),null);
+return cljs.core.chunk_cons(cljs.core.chunk(b__29837),null);
 }
 } else {
-var item = cljs.core.first(s__29848__$2);
-return cljs.core.cons(cljs.core.with_meta(new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"a","a",-2123407586),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"href","href",-793805698),reitit.frontend.easy.href.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"route","route",329891309).cljs$core$IFn$_invoke$arity$1(item)),new cljs.core.Keyword(null,"class","class",-2030961996),(""+"block px-4 py-2 text-sm "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_primary)+" hover:bg-white/5 flex items-center gap-2"),new cljs.core.Keyword(null,"on-click","on-click",1632826543),close_fn], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.Keyword(null,"icon","icon",1679606541).cljs$core$IFn$_invoke$arity$1(item)], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.Keyword(null,"label","label",1718410804).cljs$core$IFn$_invoke$arity$1(item)], null)], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"key","key",-1516042587),new cljs.core.Keyword(null,"route","route",329891309).cljs$core$IFn$_invoke$arity$1(item)], null)),bb_web_ds_tools$components$navigation$menu_button_$_iter__29847(cljs.core.rest(s__29848__$2)));
+var item = cljs.core.first(s__29835__$2);
+return cljs.core.cons((function (){var item_active_QMARK_ = cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(current_route,new cljs.core.Keyword(null,"route","route",329891309).cljs$core$IFn$_invoke$arity$1(item));
+return cljs.core.with_meta(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"li","li",723558921),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"a","a",-2123407586),new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"href","href",-793805698),reitit.frontend.easy.href.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"route","route",329891309).cljs$core$IFn$_invoke$arity$1(item)),new cljs.core.Keyword(null,"aria-current","aria-current",1889851611),((item_active_QMARK_)?"page":null),new cljs.core.Keyword(null,"class","class",-2030961996),(""+"px-4 py-2 text-sm "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_primary)+" hover:bg-white/5 flex items-center gap-2 "+"focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(((item_active_QMARK_)?(""+"font-semibold "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_accent)):null))),new cljs.core.Keyword(null,"on-click","on-click",1632826543),close_popover], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"aria-hidden","aria-hidden",399337029),"true"], null),new cljs.core.Keyword(null,"icon","icon",1679606541).cljs$core$IFn$_invoke$arity$1(item)], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.Keyword(null,"label","label",1718410804).cljs$core$IFn$_invoke$arity$1(item)], null)], null)], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"key","key",-1516042587),new cljs.core.Keyword(null,"route","route",329891309).cljs$core$IFn$_invoke$arity$1(item)], null));
+})(),bb_web_ds_tools$components$navigation$iter__29834(cljs.core.rest(s__29835__$2)));
 }
 } else {
 return null;
@@ -87,9 +141,11 @@ break;
 }),null,null));
 });
 return iter__5649__auto__(bb_web_ds_tools.components.common.nav_items);
-})()], null):null)], null);
-return res29829;
-});
+})()], null)], null);
+}));
+
+(bb_web_ds_tools.components.navigation.menu_button.cljs$lang$maxFixedArity = 1);
+
 if((typeof bb_web_ds_tools !== 'undefined') && (typeof bb_web_ds_tools.components !== 'undefined') && (typeof bb_web_ds_tools.components.navigation !== 'undefined') && (typeof bb_web_ds_tools.components.navigation.top_bar_el !== 'undefined')){
 } else {
 bb_web_ds_tools.components.navigation.top_bar_el = reagent.core.atom.cljs$core$IFn$_invoke$arity$1(null);
@@ -115,14 +171,14 @@ return null;
  */
 bb_web_ds_tools.components.navigation.portal_to_top_bar = (function bb_web_ds_tools$components$navigation$portal_to_top_bar(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___29891 = arguments.length;
-var i__5898__auto___29892 = (0);
+var len__5897__auto___29846 = arguments.length;
+var i__5898__auto___29847 = (0);
 while(true){
-if((i__5898__auto___29892 < len__5897__auto___29891)){
-args__5903__auto__.push((arguments[i__5898__auto___29892]));
+if((i__5898__auto___29847 < len__5897__auto___29846)){
+args__5903__auto__.push((arguments[i__5898__auto___29847]));
 
-var G__29893 = (i__5898__auto___29892 + (1));
-i__5898__auto___29892 = G__29893;
+var G__29848 = (i__5898__auto___29847 + (1));
+i__5898__auto___29847 = G__29848;
 continue;
 } else {
 }
@@ -146,9 +202,9 @@ return null;
 (bb_web_ds_tools.components.navigation.portal_to_top_bar.cljs$lang$maxFixedArity = (0));
 
 /** @this {Function} */
-(bb_web_ds_tools.components.navigation.portal_to_top_bar.cljs$lang$applyTo = (function (seq29883){
+(bb_web_ds_tools.components.navigation.portal_to_top_bar.cljs$lang$applyTo = (function (seq29838){
 var self__5883__auto__ = this;
-return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq29883));
+return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq29838));
 }));
 
 /**
@@ -162,12 +218,12 @@ return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq
  *   Returns:
  *  vector: A hiccup vector.
  */
-bb_web_ds_tools.components.navigation.top_bar = (function bb_web_ds_tools$components$navigation$top_bar(p__29884){
-var map__29885 = p__29884;
-var map__29885__$1 = cljs.core.__destructure_map(map__29885);
-var active_label = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29885__$1,new cljs.core.Keyword(null,"active-label","active-label",1965964916));
-var active_route = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29885__$1,new cljs.core.Keyword(null,"active-route","active-route",-1914333809));
-return new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"flex items-center w-full h-12 px-4 border-b "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_main)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_toolbar))], null),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.navigation.menu_button], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"ml-4 font-bold text-lg "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_accent))], null),active_label], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex-grow h-full flex items-center justify-end",new cljs.core.Keyword(null,"ref","ref",1289896967),bb_web_ds_tools.components.navigation.set_top_bar_ref_BANG_], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.help_button,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"href","href",-793805698),bb_web_ds_tools.components.navigation.get_wiki_url(active_route),new cljs.core.Keyword(null,"title","title",636505583),"Global Help (Wiki)",new cljs.core.Keyword(null,"class","class",-2030961996),"ml-2 px-2 !py-1 opacity-50 hover:opacity-100"], null)], null)], null)], null);
+bb_web_ds_tools.components.navigation.top_bar = (function bb_web_ds_tools$components$navigation$top_bar(p__29839){
+var map__29840 = p__29839;
+var map__29840__$1 = cljs.core.__destructure_map(map__29840);
+var active_label = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29840__$1,new cljs.core.Keyword(null,"active-label","active-label",1965964916));
+var active_route = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29840__$1,new cljs.core.Keyword(null,"active-route","active-route",-1914333809));
+return new cljs.core.PersistentVector(null, 6, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"header","header",119441134),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"flex items-center w-full min-h-12 px-4 border-b "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_main)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_toolbar))], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"a","a",-2123407586),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"href","href",-793805698),"#main-content",new cljs.core.Keyword(null,"class","class",-2030961996),(""+"sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 "+"focus:px-3 focus:py-2 focus:rounded focus:outline focus:outline-2 "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_card)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_primary)+" border "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_accent))], null),"Skip to main content"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"nav","nav",719540477),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"aria-label","aria-label",455891514),"Primary"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.navigation.menu_button,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"active-route","active-route",-1914333809),active_route], null)], null)], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"h1","h1",-1896887462),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"ml-4 font-bold text-lg truncate "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_accent))], null),active_label], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex-grow h-full flex items-center justify-end",new cljs.core.Keyword(null,"ref","ref",1289896967),bb_web_ds_tools.components.navigation.set_top_bar_ref_BANG_], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.help_button,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"href","href",-793805698),bb_web_ds_tools.components.navigation.get_wiki_url(active_route),new cljs.core.Keyword(null,"title","title",636505583),"Global Help (Wiki)",new cljs.core.Keyword(null,"class","class",-2030961996),"ml-2 px-2 py-1 min-w-6 min-h-6 opacity-70 hover:opacity-100"], null)], null)], null)], null);
 });
 
 //# sourceMappingURL=bb_web_ds_tools.components.navigation.js.map

@@ -35,8 +35,8 @@ return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(all,instance);
 }),cljs.core.PersistentVector.EMPTY,cljs.core.vals(cljs.core.deref(shadow.grove.components.instances_ref)));
 });
 shadow.grove.components.debug_component_seq = (function shadow$grove$components$debug_component_seq(var_args){
-var G__80333 = arguments.length;
-switch (G__80333) {
+var G__80489 = arguments.length;
+switch (G__80489) {
 case 0:
 return shadow.grove.components.debug_component_seq.cljs$core$IFn$_invoke$arity$0();
 
@@ -66,61 +66,61 @@ return component.child_components;
 (shadow.grove.components.debug_component_seq.cljs$lang$maxFixedArity = 1);
 
 shadow.grove.components.debug_find_suspended = (function shadow$grove$components$debug_find_suspended(){
-return cljs.core.vec(cljs.core.filter.cljs$core$IFn$_invoke$arity$2((function (p1__80334_SHARP_){
-return p1__80334_SHARP_.suspended_QMARK_;
+return cljs.core.vec(cljs.core.filter.cljs$core$IFn$_invoke$arity$2((function (p1__80490_SHARP_){
+return p1__80490_SHARP_.suspended_QMARK_;
 }),shadow.grove.components.debug_component_seq.cljs$core$IFn$_invoke$arity$0()));
 });
 shadow.grove.components.get_component = (function shadow$grove$components$get_component(env){
 return new cljs.core.Keyword("shadow.grove.components","component","shadow.grove.components/component",-1606419021).cljs$core$IFn$_invoke$arity$1(env);
 });
 shadow.grove.components.mark_all_dirty_BANG_ = (function shadow$grove$components$mark_all_dirty_BANG_(){
-var seq__80335 = cljs.core.seq(cljs.core.vals(cljs.core.deref(shadow.grove.components.instances_ref)));
-var chunk__80336 = null;
-var count__80337 = (0);
-var i__80338 = (0);
+var seq__80492 = cljs.core.seq(cljs.core.vals(cljs.core.deref(shadow.grove.components.instances_ref)));
+var chunk__80493 = null;
+var count__80494 = (0);
+var i__80495 = (0);
 while(true){
-if((i__80338 < count__80337)){
-var comp = chunk__80336.cljs$core$IIndexed$_nth$arity$2(null,i__80338);
+if((i__80495 < count__80494)){
+var comp = chunk__80493.cljs$core$IIndexed$_nth$arity$2(null,i__80495);
 comp.set_render_required_BANG_();
 
 
-var G__80445 = seq__80335;
-var G__80446 = chunk__80336;
-var G__80447 = count__80337;
-var G__80448 = (i__80338 + (1));
-seq__80335 = G__80445;
-chunk__80336 = G__80446;
-count__80337 = G__80447;
-i__80338 = G__80448;
+var G__80565 = seq__80492;
+var G__80566 = chunk__80493;
+var G__80567 = count__80494;
+var G__80568 = (i__80495 + (1));
+seq__80492 = G__80565;
+chunk__80493 = G__80566;
+count__80494 = G__80567;
+i__80495 = G__80568;
 continue;
 } else {
-var temp__5825__auto__ = cljs.core.seq(seq__80335);
+var temp__5825__auto__ = cljs.core.seq(seq__80492);
 if(temp__5825__auto__){
-var seq__80335__$1 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(seq__80335__$1)){
-var c__5694__auto__ = cljs.core.chunk_first(seq__80335__$1);
-var G__80449 = cljs.core.chunk_rest(seq__80335__$1);
-var G__80450 = c__5694__auto__;
-var G__80451 = cljs.core.count(c__5694__auto__);
-var G__80452 = (0);
-seq__80335 = G__80449;
-chunk__80336 = G__80450;
-count__80337 = G__80451;
-i__80338 = G__80452;
+var seq__80492__$1 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(seq__80492__$1)){
+var c__5694__auto__ = cljs.core.chunk_first(seq__80492__$1);
+var G__80571 = cljs.core.chunk_rest(seq__80492__$1);
+var G__80572 = c__5694__auto__;
+var G__80573 = cljs.core.count(c__5694__auto__);
+var G__80574 = (0);
+seq__80492 = G__80571;
+chunk__80493 = G__80572;
+count__80494 = G__80573;
+i__80495 = G__80574;
 continue;
 } else {
-var comp = cljs.core.first(seq__80335__$1);
+var comp = cljs.core.first(seq__80492__$1);
 comp.set_render_required_BANG_();
 
 
-var G__80453 = cljs.core.next(seq__80335__$1);
-var G__80454 = null;
-var G__80455 = (0);
-var G__80456 = (0);
-seq__80335 = G__80453;
-chunk__80336 = G__80454;
-count__80337 = G__80455;
-i__80338 = G__80456;
+var G__80575 = cljs.core.next(seq__80492__$1);
+var G__80576 = null;
+var G__80577 = (0);
+var G__80578 = (0);
+seq__80492 = G__80575;
+chunk__80493 = G__80576;
+count__80494 = G__80577;
+i__80495 = G__80578;
 continue;
 }
 } else {
@@ -141,8 +141,8 @@ throw (new Error((""+"Assert failed: "+cljs.core.str.cljs$core$IFn$_invoke$arity
 
 (shadow.grove.protocols.ComponentConfig.prototype.call = (function (unused__2830__auto__){
 var self__ = this;
-var G__80340 = (arguments.length - (1));
-switch (G__80340) {
+var G__80497 = (arguments.length - (1));
+switch (G__80497) {
 case (0):
 return self__.cljs$core$IFn$_invoke$arity$0();
 
@@ -177,13 +177,13 @@ throw (new Error((""+"Invalid arity: "+cljs.core.str.cljs$core$IFn$_invoke$arity
 }
 }));
 
-(shadow.grove.protocols.ComponentConfig.prototype.apply = (function (self__,args80339){
+(shadow.grove.protocols.ComponentConfig.prototype.apply = (function (self__,args80496){
 var self____$1 = this;
-var args__2831__auto__ = cljs.core.aclone(args80339);
-return self____$1.call.apply(self____$1,[self____$1].concat((((args__2831__auto__.length > (20)))?(function (){var G__80341 = args__2831__auto__.slice((0),(20));
-G__80341.push(args__2831__auto__.slice((20)));
+var args__2831__auto__ = cljs.core.aclone(args80496);
+return self____$1.call.apply(self____$1,[self____$1].concat((((args__2831__auto__.length > (20)))?(function (){var G__80498 = args__2831__auto__.slice((0),(20));
+G__80498.push(args__2831__auto__.slice((20)));
 
-return G__80341;
+return G__80498;
 })():args__2831__auto__)));
 }));
 
@@ -260,10 +260,10 @@ while(true){
 if(((1) === (search__$1 & (1)))){
 return idx;
 } else {
-var G__80458 = (search__$1 >> (1));
-var G__80459 = (idx + (1));
-search__$1 = G__80458;
-idx = G__80459;
+var G__80582 = (search__$1 >> (1));
+var G__80583 = (idx + (1));
+search__$1 = G__80582;
+idx = G__80583;
 continue;
 }
 break;
@@ -275,10 +275,10 @@ console.error("component failed to render",component);
 return console.error(ex);
 });
 shadow.grove.components.ManagedComponent = class shadow$grove$components$ManagedComponent {
-  constructor(G__80344,G__80345,G__80346) {
-var e_80460 = G__80344;
-var c_80461 = G__80345;
-var a_80462 = G__80346;
+  constructor(G__80500,G__80501,G__80502) {
+var e_80584 = G__80500;
+var c_80585 = G__80501;
+var a_80586 = G__80502;
 var self__ = this;
 (self__.current_idx = ((0) | 0));
 
@@ -302,22 +302,22 @@ var self__ = this;
 
 (self__.work_set = (new Set()));
 
-(self__.parent_env = e_80460);
+(self__.parent_env = e_80584);
 
-(self__.config = c_80461);
+(self__.config = c_80585);
 
-(self__.args = a_80462);
+(self__.args = a_80586);
 
 (self__.scheduler = new cljs.core.Keyword("shadow.grove","scheduler","shadow.grove/scheduler",905620149).cljs$core$IFn$_invoke$arity$1(self__.parent_env));
 
 if(shadow.grove.components.DEBUG){
 (self__.child_components = (new Set()));
 
-var temp__5829__auto___80463 = new cljs.core.Keyword("shadow.grove.components","component","shadow.grove.components/component",-1606419021).cljs$core$IFn$_invoke$arity$1(self__.parent_env);
-if((temp__5829__auto___80463 == null)){
+var temp__5829__auto___80587 = new cljs.core.Keyword("shadow.grove.components","component","shadow.grove.components/component",-1606419021).cljs$core$IFn$_invoke$arity$1(self__.parent_env);
+if((temp__5829__auto___80587 == null)){
 } else {
-var parent_80464 = temp__5829__auto___80463;
-parent_80464.child_components.add(self__);
+var parent_80590 = temp__5829__auto___80587;
+parent_80590.child_components.add(self__);
 }
 } else {
 }
@@ -325,55 +325,55 @@ parent_80464.child_components.add(self__);
 (self__.component_env = cljs.core.persistent_BANG_(cljs.core.assoc_BANG_.cljs$core$IFn$_invoke$arity$3(cljs.core.assoc_BANG_.cljs$core$IFn$_invoke$arity$3(cljs.core.assoc_BANG_.cljs$core$IFn$_invoke$arity$3(cljs.core.assoc_BANG_.cljs$core$IFn$_invoke$arity$3(cljs.core.assoc_BANG_.cljs$core$IFn$_invoke$arity$3(cljs.core.assoc_BANG_.cljs$core$IFn$_invoke$arity$3(cljs.core.transient$(self__.parent_env),new cljs.core.Keyword("shadow.grove.components","depth","shadow.grove.components/depth",-20661449),shadow.grove.components.safe_inc(new cljs.core.Keyword("shadow.grove.components","depth","shadow.grove.components/depth",-20661449).cljs$core$IFn$_invoke$arity$1(self__.parent_env))),new cljs.core.Keyword("shadow.grove.components","parent","shadow.grove.components/parent",522357606),new cljs.core.Keyword("shadow.grove.components","component","shadow.grove.components/component",-1606419021).cljs$core$IFn$_invoke$arity$1(self__.parent_env)),new cljs.core.Keyword("shadow.arborist.protocols","dom-event-handler","shadow.arborist.protocols/dom-event-handler",-755471285),self__),new cljs.core.Keyword("shadow.grove.components","component","shadow.grove.components/component",-1606419021),self__),new cljs.core.Keyword("shadow.grove.components","event-target","shadow.grove.components/event-target",-649187734),self__),new cljs.core.Keyword("shadow.grove","scheduler","shadow.grove/scheduler",905620149),self__)));
 
 if(shadow.grove.components.DEBUG){
-var id_80466 = shadow.grove.runtime.next_id();
-(self__.instance_id = id_80466);
+var id_80592 = shadow.grove.runtime.next_id();
+(self__.instance_id = id_80592);
 
 shadow.grove.trace.component_create(self__);
 
-cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$4(shadow.grove.components.instances_ref,cljs.core.assoc,id_80466,self__);
+cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$4(shadow.grove.components.instances_ref,cljs.core.assoc,id_80592,self__);
 
-(self__.marker_before = (function (){var G__80347 = document.createComment((""+"component: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(self__.config.component_name)));
-(G__80347.shadow$instance = self__);
+(self__.marker_before = (function (){var G__80503 = document.createComment((""+"component: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(self__.config.component_name)));
+(G__80503.shadow$instance = self__);
 
-return G__80347;
+return G__80503;
 })());
 
-(self__.marker_after = (function (){var G__80348 = document.createComment((""+"/component: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(self__.config.component_name)));
-(G__80348.shadow$instance = self__);
+(self__.marker_after = (function (){var G__80504 = document.createComment((""+"/component: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(self__.config.component_name)));
+(G__80504.shadow$instance = self__);
 
-return G__80348;
+return G__80504;
 })());
 } else {
 }
 
-var temp__5829__auto___80467 = self__.config.refs;
-if((temp__5829__auto___80467 == null)){
+var temp__5829__auto___80593 = self__.config.refs;
+if((temp__5829__auto___80593 == null)){
 } else {
-var ref_fns_80468 = temp__5829__auto___80467;
-(self__.ref_values = (new Array(ref_fns_80468.length)));
+var ref_fns_80594 = temp__5829__auto___80593;
+(self__.ref_values = (new Array(ref_fns_80594.length)));
 
-var n__5762__auto___80469 = ref_fns_80468.length;
-var idx_80470 = (0);
+var n__5762__auto___80595 = ref_fns_80594.length;
+var idx_80596 = (0);
 while(true){
-if((idx_80470 < n__5762__auto___80469)){
-var init_80471 = (function (){var fexpr__80349 = (ref_fns_80468[idx_80470]);
-return (fexpr__80349.cljs$core$IFn$_invoke$arity$1 ? fexpr__80349.cljs$core$IFn$_invoke$arity$1(self__) : fexpr__80349.call(null,self__));
+if((idx_80596 < n__5762__auto___80595)){
+var init_80597 = (function (){var fexpr__80505 = (ref_fns_80594[idx_80596]);
+return (fexpr__80505.cljs$core$IFn$_invoke$arity$1 ? fexpr__80505.cljs$core$IFn$_invoke$arity$1(self__) : fexpr__80505.call(null,self__));
 })();
-var val_80472 = (((((!((init_80471 == null))))?((((false) || ((cljs.core.PROTOCOL_SENTINEL === init_80471.shadow$grove$protocols$IRefInit$))))?true:(((!init_80471.cljs$lang$protocol_mask$partition$))?cljs.core.native_satisfies_QMARK_(shadow.grove.protocols.IRefInit,init_80471):false)):cljs.core.native_satisfies_QMARK_(shadow.grove.protocols.IRefInit,init_80471)))?shadow.grove.protocols._ref_init(init_80471,self__.component_env):init_80471);
-(self__.ref_values[idx_80470] = val_80472);
+var val_80598 = (((((!((init_80597 == null))))?((((false) || ((cljs.core.PROTOCOL_SENTINEL === init_80597.shadow$grove$protocols$IRefInit$))))?true:(((!init_80597.cljs$lang$protocol_mask$partition$))?cljs.core.native_satisfies_QMARK_(shadow.grove.protocols.IRefInit,init_80597):false)):cljs.core.native_satisfies_QMARK_(shadow.grove.protocols.IRefInit,init_80597)))?shadow.grove.protocols._ref_init(init_80597,self__.component_env):init_80597);
+(self__.ref_values[idx_80596] = val_80598);
 
-if((((!((val_80472 == null))))?((((false) || ((cljs.core.PROTOCOL_SENTINEL === val_80472.shadow$grove$protocols$IRefRender$))))?true:(((!val_80472.cljs$lang$protocol_mask$partition$))?cljs.core.native_satisfies_QMARK_(shadow.grove.protocols.IRefRender,val_80472):false)):cljs.core.native_satisfies_QMARK_(shadow.grove.protocols.IRefRender,val_80472))){
+if((((!((val_80598 == null))))?((((false) || ((cljs.core.PROTOCOL_SENTINEL === val_80598.shadow$grove$protocols$IRefRender$))))?true:(((!val_80598.cljs$lang$protocol_mask$partition$))?cljs.core.native_satisfies_QMARK_(shadow.grove.protocols.IRefRender,val_80598):false)):cljs.core.native_satisfies_QMARK_(shadow.grove.protocols.IRefRender,val_80598))){
 if((self__.ref_render == null)){
 (self__.ref_render = []);
 } else {
 }
 
-self__.ref_render.push(val_80472);
+self__.ref_render.push(val_80598);
 } else {
 }
 
-var G__80473 = (idx_80470 + (1));
-idx_80470 = G__80473;
+var G__80599 = (idx_80596 + (1));
+idx_80596 = G__80599;
 continue;
 } else {
 }
@@ -451,8 +451,8 @@ return or__5162__auto__;
 } else {
 var old_args = self__.args;
 var new_args = next.args;
-return cljs.core.every_QMARK_((function (p1__80342_SHARP_){
-return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(cljs.core.nth.cljs$core$IFn$_invoke$arity$2(old_args,p1__80342_SHARP_),cljs.core.nth.cljs$core$IFn$_invoke$arity$2(new_args,p1__80342_SHARP_));
+return cljs.core.every_QMARK_((function (p1__80499_SHARP_){
+return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(cljs.core.nth.cljs$core$IFn$_invoke$arity$2(old_args,p1__80499_SHARP_),cljs.core.nth.cljs$core$IFn$_invoke$arity$2(new_args,p1__80499_SHARP_));
 }),stable_args);
 }
 })();
@@ -462,9 +462,9 @@ var or__5162__auto__ = (custom_check == null);
 if(or__5162__auto__){
 return or__5162__auto__;
 } else {
-var G__80352 = self__.args;
-var G__80353 = next.args;
-return (custom_check.cljs$core$IFn$_invoke$arity$2 ? custom_check.cljs$core$IFn$_invoke$arity$2(G__80352,G__80353) : custom_check.call(null,G__80352,G__80353));
+var G__80508 = self__.args;
+var G__80509 = next.args;
+return (custom_check.cljs$core$IFn$_invoke$arity$2 ? custom_check.cljs$core$IFn$_invoke$arity$2(G__80508,G__80509) : custom_check.call(null,G__80508,G__80509));
 }
 } else {
 return and__5160__auto____$2;
@@ -484,12 +484,12 @@ self__.config.check_args_fn(this$__$1,self__.args,next.args);
 
 (self__.args = next.args);
 
-var t_80474 = shadow.grove.trace.component_dom_sync(this$__$1,self__.dirty_from_args,self__.dirty_slots);
+var t_80621 = shadow.grove.trace.component_dom_sync(this$__$1,self__.dirty_from_args,self__.dirty_slots);
 this$__$1.run_own_work_BANG_();
 
 this$__$1.run_work_set_BANG_();
 
-shadow.grove.trace.component_dom_sync_done(this$__$1,t_80474);
+shadow.grove.trace.component_dom_sync_done(this$__$1,t_80621);
 
 return undefined;
 }));
@@ -502,11 +502,11 @@ this$__$1.unschedule_BANG_();
 if(shadow.grove.components.DEBUG){
 cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$3(shadow.grove.components.instances_ref,cljs.core.dissoc,this$__$1.instance_id);
 
-var temp__5829__auto___80475 = new cljs.core.Keyword("shadow.grove.components","parent","shadow.grove.components/parent",522357606).cljs$core$IFn$_invoke$arity$1(self__.component_env);
-if((temp__5829__auto___80475 == null)){
+var temp__5829__auto___80622 = new cljs.core.Keyword("shadow.grove.components","parent","shadow.grove.components/parent",522357606).cljs$core$IFn$_invoke$arity$1(self__.component_env);
+if((temp__5829__auto___80622 == null)){
 } else {
-var parent_80476 = temp__5829__auto___80475;
-parent_80476.child_components.delete(this$__$1);
+var parent_80623 = temp__5829__auto___80622;
+parent_80623.child_components.delete(this$__$1);
 }
 
 if(dom_remove_QMARK_){
@@ -526,44 +526,44 @@ if((temp__5829__auto__ == null)){
 return null;
 } else {
 var cleanup = temp__5829__auto__;
-var t_80477 = shadow.grove.trace.component_slot_cleanup(this$__$1,slot_idx);
-var G__80354_80478 = cljs.core.deref(ref);
-(cleanup.cljs$core$IFn$_invoke$arity$1 ? cleanup.cljs$core$IFn$_invoke$arity$1(G__80354_80478) : cleanup.call(null,G__80354_80478));
+var t_80624 = shadow.grove.trace.component_slot_cleanup(this$__$1,slot_idx);
+var G__80510_80625 = cljs.core.deref(ref);
+(cleanup.cljs$core$IFn$_invoke$arity$1 ? cleanup.cljs$core$IFn$_invoke$arity$1(G__80510_80625) : cleanup.call(null,G__80510_80625));
 
-shadow.grove.trace.component_slot_cleanup_done(this$__$1,slot_idx,t_80477);
+shadow.grove.trace.component_slot_cleanup_done(this$__$1,slot_idx,t_80624);
 
 return undefined;
 }
 }),null);
 
 if(cljs.core.seq(self__.after_render_cleanup)){
-var t_80479 = shadow.grove.trace.component_after_render_cleanup(this$__$1);
+var t_80630 = shadow.grove.trace.component_after_render_cleanup(this$__$1);
 self__.after_render_cleanup.cljs$core$IKVReduce$_kv_reduce$arity$3(null,(function (_,ref,callback){
 return (callback.cljs$core$IFn$_invoke$arity$0 ? callback.cljs$core$IFn$_invoke$arity$0() : callback.call(null));
 }),null);
 
-shadow.grove.trace.component_after_render_cleanup_done(this$__$1,t_80479);
+shadow.grove.trace.component_after_render_cleanup_done(this$__$1,t_80630);
 } else {
 }
 
-var t_80480 = shadow.grove.trace.component_destroy(this$__$1);
+var t_80635 = shadow.grove.trace.component_destroy(this$__$1);
 shadow.arborist.protocols.destroy_BANG_(self__.root,dom_remove_QMARK_);
 
-shadow.grove.trace.component_destroy_done(this$__$1,t_80480);
+shadow.grove.trace.component_destroy_done(this$__$1,t_80635);
 
 if((self__.ref_values == null)){
 } else {
-var idx_80483 = (self__.ref_values.length - (1));
+var idx_80636 = (self__.ref_values.length - (1));
 while(true){
-if((idx_80483 >= (0))){
-var val_80484 = (self__.ref_values[idx_80483]);
-if((((!((val_80484 == null))))?((((false) || ((cljs.core.PROTOCOL_SENTINEL === val_80484.shadow$grove$protocols$IRefDestroy$))))?true:(((!val_80484.cljs$lang$protocol_mask$partition$))?cljs.core.native_satisfies_QMARK_(shadow.grove.protocols.IRefDestroy,val_80484):false)):cljs.core.native_satisfies_QMARK_(shadow.grove.protocols.IRefDestroy,val_80484))){
-shadow.grove.protocols._ref_destroy_BANG_(val_80484);
+if((idx_80636 >= (0))){
+var val_80637 = (self__.ref_values[idx_80636]);
+if((((!((val_80637 == null))))?((((false) || ((cljs.core.PROTOCOL_SENTINEL === val_80637.shadow$grove$protocols$IRefDestroy$))))?true:(((!val_80637.cljs$lang$protocol_mask$partition$))?cljs.core.native_satisfies_QMARK_(shadow.grove.protocols.IRefDestroy,val_80637):false)):cljs.core.native_satisfies_QMARK_(shadow.grove.protocols.IRefDestroy,val_80637))){
+shadow.grove.protocols._ref_destroy_BANG_(val_80637);
 } else {
 }
 
-var G__80485 = (idx_80483 - (1));
-idx_80483 = G__80485;
+var G__80639 = (idx_80636 - (1));
+idx_80636 = G__80639;
 continue;
 } else {
 }
@@ -576,12 +576,12 @@ return undefined;
 
 (shadow.grove.components.ManagedComponent.prototype.shadow$grove$protocols$IHandleEvents$ = cljs.core.PROTOCOL_SENTINEL);
 
-(shadow.grove.components.ManagedComponent.prototype.shadow$grove$protocols$IHandleEvents$handle_event_BANG_$arity$4 = (function (this$,p__80356,e,origin){
+(shadow.grove.components.ManagedComponent.prototype.shadow$grove$protocols$IHandleEvents$handle_event_BANG_$arity$4 = (function (this$,p__80512,e,origin){
 var self__ = this;
-var map__80357 = p__80356;
-var map__80357__$1 = cljs.core.__destructure_map(map__80357);
-var ev_map = map__80357__$1;
-var ev_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80357__$1,new cljs.core.Keyword(null,"e","e",1381269198));
+var map__80513 = p__80512;
+var map__80513__$1 = cljs.core.__destructure_map(map__80513);
+var ev_map = map__80513__$1;
+var ev_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80513__$1,new cljs.core.Keyword(null,"e","e",1381269198));
 var this$__$1 = this;
 var handler = (((ev_id instanceof cljs.core.Keyword))?(function (){var or__5162__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(self__.config.events,ev_id);
 if(cljs.core.truth_(or__5162__auto__)){
@@ -645,12 +645,12 @@ return null;
 (shadow.grove.components.ManagedComponent.prototype.shadow$grove$protocols$IWork$work_BANG_$arity$1 = (function (this$){
 var self__ = this;
 var this$__$1 = this;
-var t_80490 = shadow.grove.trace.component_work(this$__$1,self__.dirty_slots);
+var t_80645 = shadow.grove.trace.component_work(this$__$1,self__.dirty_slots);
 this$__$1.run_own_work_BANG_();
 
 this$__$1.run_work_set_BANG_();
 
-shadow.grove.trace.component_work_done(this$__$1,t_80490);
+shadow.grove.trace.component_work_done(this$__$1,t_80645);
 
 return undefined;
 }));
@@ -746,56 +746,56 @@ var this$ = this;
 if((!(((self__.dirty_slots & (1 << idx)) != 0)))){
 (self__.current_idx = (self__.current_idx + (1)));
 } else {
-var slot_config_80491 = (self__.config.slots[idx]);
-var prev_val_80492 = (self__.slot_values[idx]);
-var t_80493 = shadow.grove.trace.component_run_slot(this$,idx);
-var _STAR_slot_provider_STAR__orig_val__80358_80494 = shadow.grove.runtime._STAR_slot_provider_STAR_;
-var _STAR_env_STAR__orig_val__80359_80495 = shadow.grove.runtime._STAR_env_STAR_;
-var _STAR_slot_idx_STAR__orig_val__80360_80496 = shadow.grove.runtime._STAR_slot_idx_STAR_;
-var _STAR_slot_value_STAR__orig_val__80361_80497 = shadow.grove.runtime._STAR_slot_value_STAR_;
-var _STAR_claimed_STAR__orig_val__80362_80498 = shadow.grove.runtime._STAR_claimed_STAR_;
-var _STAR_ready_STAR__orig_val__80363_80499 = shadow.grove.runtime._STAR_ready_STAR_;
-var _STAR_slot_provider_STAR__temp_val__80364_80500 = this$;
-var _STAR_env_STAR__temp_val__80365_80501 = self__.component_env;
-var _STAR_slot_idx_STAR__temp_val__80366_80502 = idx;
-var _STAR_slot_value_STAR__temp_val__80367_80503 = prev_val_80492;
-var _STAR_claimed_STAR__temp_val__80368_80504 = false;
-var _STAR_ready_STAR__temp_val__80369_80505 = true;
-(shadow.grove.runtime._STAR_slot_provider_STAR_ = _STAR_slot_provider_STAR__temp_val__80364_80500);
+var slot_config_80647 = (self__.config.slots[idx]);
+var prev_val_80648 = (self__.slot_values[idx]);
+var t_80649 = shadow.grove.trace.component_run_slot(this$,idx);
+var _STAR_slot_provider_STAR__orig_val__80514_80650 = shadow.grove.runtime._STAR_slot_provider_STAR_;
+var _STAR_env_STAR__orig_val__80515_80651 = shadow.grove.runtime._STAR_env_STAR_;
+var _STAR_slot_idx_STAR__orig_val__80516_80652 = shadow.grove.runtime._STAR_slot_idx_STAR_;
+var _STAR_slot_value_STAR__orig_val__80517_80653 = shadow.grove.runtime._STAR_slot_value_STAR_;
+var _STAR_claimed_STAR__orig_val__80518_80654 = shadow.grove.runtime._STAR_claimed_STAR_;
+var _STAR_ready_STAR__orig_val__80519_80655 = shadow.grove.runtime._STAR_ready_STAR_;
+var _STAR_slot_provider_STAR__temp_val__80520_80656 = this$;
+var _STAR_env_STAR__temp_val__80521_80657 = self__.component_env;
+var _STAR_slot_idx_STAR__temp_val__80522_80658 = idx;
+var _STAR_slot_value_STAR__temp_val__80523_80659 = prev_val_80648;
+var _STAR_claimed_STAR__temp_val__80524_80660 = false;
+var _STAR_ready_STAR__temp_val__80525_80661 = true;
+(shadow.grove.runtime._STAR_slot_provider_STAR_ = _STAR_slot_provider_STAR__temp_val__80520_80656);
 
-(shadow.grove.runtime._STAR_env_STAR_ = _STAR_env_STAR__temp_val__80365_80501);
+(shadow.grove.runtime._STAR_env_STAR_ = _STAR_env_STAR__temp_val__80521_80657);
 
-(shadow.grove.runtime._STAR_slot_idx_STAR_ = _STAR_slot_idx_STAR__temp_val__80366_80502);
+(shadow.grove.runtime._STAR_slot_idx_STAR_ = _STAR_slot_idx_STAR__temp_val__80522_80658);
 
-(shadow.grove.runtime._STAR_slot_value_STAR_ = _STAR_slot_value_STAR__temp_val__80367_80503);
+(shadow.grove.runtime._STAR_slot_value_STAR_ = _STAR_slot_value_STAR__temp_val__80523_80659);
 
-(shadow.grove.runtime._STAR_claimed_STAR_ = _STAR_claimed_STAR__temp_val__80368_80504);
+(shadow.grove.runtime._STAR_claimed_STAR_ = _STAR_claimed_STAR__temp_val__80524_80660);
 
-(shadow.grove.runtime._STAR_ready_STAR_ = _STAR_ready_STAR__temp_val__80369_80505);
+(shadow.grove.runtime._STAR_ready_STAR_ = _STAR_ready_STAR__temp_val__80525_80661);
 
-try{var val_80506 = slot_config_80491.run(this$);
+try{var val_80662 = slot_config_80647.run(this$);
 if(cljs.core.not(shadow.grove.runtime._STAR_ready_STAR_)){
 this$.suspend_BANG_(idx);
 } else {
 (self__.dirty_slots = (self__.dirty_slots & ~(1 << idx)));
 
-this$.check_slot_value_BANG_(idx,slot_config_80491,val_80506);
+this$.check_slot_value_BANG_(idx,slot_config_80647,val_80662);
 
 (self__.current_idx = (self__.current_idx + (1)));
 }
 
-shadow.grove.trace.component_run_slot_done(this$,idx,t_80493);
-}finally {(shadow.grove.runtime._STAR_ready_STAR_ = _STAR_ready_STAR__orig_val__80363_80499);
+shadow.grove.trace.component_run_slot_done(this$,idx,t_80649);
+}finally {(shadow.grove.runtime._STAR_ready_STAR_ = _STAR_ready_STAR__orig_val__80519_80655);
 
-(shadow.grove.runtime._STAR_claimed_STAR_ = _STAR_claimed_STAR__orig_val__80362_80498);
+(shadow.grove.runtime._STAR_claimed_STAR_ = _STAR_claimed_STAR__orig_val__80518_80654);
 
-(shadow.grove.runtime._STAR_slot_value_STAR_ = _STAR_slot_value_STAR__orig_val__80361_80497);
+(shadow.grove.runtime._STAR_slot_value_STAR_ = _STAR_slot_value_STAR__orig_val__80517_80653);
 
-(shadow.grove.runtime._STAR_slot_idx_STAR_ = _STAR_slot_idx_STAR__orig_val__80360_80496);
+(shadow.grove.runtime._STAR_slot_idx_STAR_ = _STAR_slot_idx_STAR__orig_val__80516_80652);
 
-(shadow.grove.runtime._STAR_env_STAR_ = _STAR_env_STAR__orig_val__80359_80495);
+(shadow.grove.runtime._STAR_env_STAR_ = _STAR_env_STAR__orig_val__80515_80651);
 
-(shadow.grove.runtime._STAR_slot_provider_STAR_ = _STAR_slot_provider_STAR__orig_val__80358_80494);
+(shadow.grove.runtime._STAR_slot_provider_STAR_ = _STAR_slot_provider_STAR__orig_val__80514_80650);
 }}
 
 return undefined;
@@ -804,18 +804,18 @@ return undefined;
 (shadow.grove.components.ManagedComponent.prototype.check_slot_value_BANG_ = (function (idx,slot_config,val){
 var self__ = this;
 var this$ = this;
-var temp__5827__auto___80507 = slot_config.check;
-if((temp__5827__auto___80507 == null)){
-var affects_80508 = slot_config.affects;
-var render_QMARK__80509 = ((self__.config.render_deps & (1 << idx)) != 0);
-if(((render_QMARK__80509) || ((affects_80508 > (0))))){
-this$.slot_check_BANG_(idx,val,affects_80508,render_QMARK__80509);
+var temp__5827__auto___80663 = slot_config.check;
+if((temp__5827__auto___80663 == null)){
+var affects_80664 = slot_config.affects;
+var render_QMARK__80665 = ((self__.config.render_deps & (1 << idx)) != 0);
+if(((render_QMARK__80665) || ((affects_80664 > (0))))){
+this$.slot_check_BANG_(idx,val,affects_80664,render_QMARK__80665);
 } else {
 (self__.slot_values[idx] = val);
 }
 } else {
-var check_80510 = temp__5827__auto___80507;
-(check_80510.cljs$core$IFn$_invoke$arity$2 ? check_80510.cljs$core$IFn$_invoke$arity$2(this$,val) : check_80510.call(null,this$,val));
+var check_80666 = temp__5827__auto___80663;
+(check_80666.cljs$core$IFn$_invoke$arity$2 ? check_80666.cljs$core$IFn$_invoke$arity$2(this$,val) : check_80666.call(null,this$,val));
 }
 
 return undefined;
@@ -891,8 +891,8 @@ continue;
 }
 break;
 }
-}catch (e80370){var e_80511 = e80370;
-shadow.grove.components.handle_error_state_BANG_(this$,e_80511);
+}catch (e80526){var e_80667 = e80526;
+shadow.grove.components.handle_error_state_BANG_(this$,e_80667);
 }
 return undefined;
 }));
@@ -900,11 +900,11 @@ return undefined;
 (shadow.grove.components.ManagedComponent.prototype.run_work_set_BANG_ = (function (){
 var self__ = this;
 var this$ = this;
-var iter_80512 = self__.work_set.values();
+var iter_80668 = self__.work_set.values();
 while(true){
-var current_80513 = iter_80512.next();
-if((!(current_80513.done))){
-current_80513.value.shadow$grove$protocols$IWork$work_BANG_$arity$1(null);
+var current_80669 = iter_80668.next();
+if((!(current_80669.done))){
+current_80669.value.shadow$grove$protocols$IWork$work_BANG_$arity$1(null);
 
 continue;
 } else {
@@ -951,15 +951,15 @@ throw (new Error((""+"Assert failed: "+"Got to render while slots are dirty"+"\n
 
 var did_render_QMARK_ = self__.needs_render_QMARK_;
 if(self__.needs_render_QMARK_){
-var t_80514 = shadow.grove.trace.component_render(this$,self__.updated_slots);
-var __80515 = (((self__.ref_render == null))?null:(function (){var n__5762__auto__ = self__.ref_render.length;
+var t_80670 = shadow.grove.trace.component_render(this$,self__.updated_slots);
+var __80671 = (((self__.ref_render == null))?null:(function (){var n__5762__auto__ = self__.ref_render.length;
 var idx = (0);
 while(true){
 if((idx < n__5762__auto__)){
 shadow.grove.protocols._ref_before_render_BANG_((self__.ref_render[idx]),self__.component_env);
 
-var G__80517 = (idx + (1));
-idx = G__80517;
+var G__80673 = (idx + (1));
+idx = G__80673;
 continue;
 } else {
 return null;
@@ -967,23 +967,23 @@ return null;
 break;
 }
 })());
-var frag_80516 = self__.config.render_fn(this$);
+var frag_80672 = self__.config.render_fn(this$);
 (self__.rendered_args = self__.args);
 
 (self__.needs_render_QMARK_ = false);
 
-shadow.arborist.protocols.update_BANG_(self__.root,frag_80516);
+shadow.arborist.protocols.update_BANG_(self__.root,frag_80672);
 
 if((self__.ref_render == null)){
 } else {
-var n__5762__auto___80518 = self__.ref_render.length;
-var idx_80519 = (0);
+var n__5762__auto___80674 = self__.ref_render.length;
+var idx_80675 = (0);
 while(true){
-if((idx_80519 < n__5762__auto___80518)){
-shadow.grove.protocols._ref_after_render_BANG_((self__.ref_render[idx_80519]),self__.component_env);
+if((idx_80675 < n__5762__auto___80674)){
+shadow.grove.protocols._ref_after_render_BANG_((self__.ref_render[idx_80675]),self__.component_env);
 
-var G__80520 = (idx_80519 + (1));
-idx_80519 = G__80520;
+var G__80676 = (idx_80675 + (1));
+idx_80675 = G__80676;
 continue;
 } else {
 }
@@ -991,7 +991,7 @@ break;
 }
 }
 
-shadow.grove.trace.component_render_done(this$,t_80514);
+shadow.grove.trace.component_render_done(this$,t_80670);
 } else {
 }
 
@@ -1016,18 +1016,18 @@ return null;
 var self__ = this;
 var this$ = this;
 self__.after_render.cljs$core$IKVReduce$_kv_reduce$arity$3(null,(function (_,key,callback){
-var temp__5829__auto___80521 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(self__.after_render_cleanup,key);
-if((temp__5829__auto___80521 == null)){
+var temp__5829__auto___80677 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(self__.after_render_cleanup,key);
+if((temp__5829__auto___80677 == null)){
 } else {
-var x_80522 = temp__5829__auto___80521;
-x_80522();
+var x_80678 = temp__5829__auto___80677;
+x_80678();
 
 (self__.after_render_cleanup = cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(self__.after_render_cleanup,key));
 }
 
-var result_80523 = (callback.cljs$core$IFn$_invoke$arity$1 ? callback.cljs$core$IFn$_invoke$arity$1(self__.component_env) : callback.call(null,self__.component_env));
-if(cljs.core.fn_QMARK_(result_80523)){
-(self__.after_render_cleanup = self__.after_render_cleanup.cljs$core$IAssociative$_assoc$arity$3(null,key,result_80523));
+var result_80679 = (callback.cljs$core$IFn$_invoke$arity$1 ? callback.cljs$core$IFn$_invoke$arity$1(self__.component_env) : callback.call(null,self__.component_env));
+if(cljs.core.fn_QMARK_(result_80679)){
+(self__.after_render_cleanup = self__.after_render_cleanup.cljs$core$IAssociative$_assoc$arity$3(null,key,result_80679));
 } else {
 }
 
@@ -1061,10 +1061,10 @@ throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2("not a component definitio
 } else {
 }
 
-var G__80382 = (new shadow.grove.components.ManagedComponent(env,config,args));
-shadow.grove.protocols.work_BANG_(G__80382);
+var G__80536 = (new shadow.grove.components.ManagedComponent(env,config,args));
+shadow.grove.protocols.work_BANG_(G__80536);
 
-return G__80382;
+return G__80536;
 });
 
 /**
@@ -1195,11 +1195,11 @@ if(cljs.core.truth_(cljs.core.array_QMARK_(slots))){
 throw (new Error("Assert failed: (array? slots)"));
 }
 
-if(cljs.core.every_QMARK_((function (p1__80389_SHARP_){
-return (p1__80389_SHARP_ instanceof shadow.grove.components.SlotConfig);
+if(cljs.core.every_QMARK_((function (p1__80543_SHARP_){
+return (p1__80543_SHARP_ instanceof shadow.grove.components.SlotConfig);
 }),slots)){
 } else {
-throw (new Error("Assert failed: (every? (fn* [p1__80389#] (instance? SlotConfig p1__80389#)) slots)"));
+throw (new Error("Assert failed: (every? (fn* [p1__80543#] (instance? SlotConfig p1__80543#)) slots)"));
 }
 
 if(cljs.core.truth_((function (){var or__5162__auto__ = (refs == null);
@@ -1304,9 +1304,9 @@ if((component instanceof shadow.grove.components.ManagedComponent)){
 throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2("only components support effects",cljs.core.PersistentArrayMap.EMPTY);
 }
 
-var G__80396_80524 = deps;
-var G__80396_80525__$1 = (((G__80396_80524 instanceof cljs.core.Keyword))?G__80396_80524.fqn:null);
-switch (G__80396_80525__$1) {
+var G__80548_80680 = deps;
+var G__80548_80681__$1 = (((G__80548_80680 instanceof cljs.core.Keyword))?G__80548_80680.fqn:null);
+switch (G__80548_80681__$1) {
 case "render":
 component.add_after_render_effect(ref,callback);
 
@@ -1325,8 +1325,8 @@ component.add_after_render_effect_once(ref,callback);
 
 break;
 default:
-var prev_deps_80527 = cljs.core.deref(ref);
-if(cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(prev_deps_80527,deps)){
+var prev_deps_80683 = cljs.core.deref(ref);
+if(cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(prev_deps_80683,deps)){
 ref.cljs$core$IReset$_reset_BANG_$arity$2(null,deps);
 
 component.add_after_render_effect_once(ref,callback);
@@ -1339,15 +1339,15 @@ return null;
 });
 shadow.grove.components.env_watch = (function shadow$grove$components$env_watch(key_to_atom,path_in_atom,default$){
 var ref = shadow.grove.runtime.claim_slot_BANG_(new cljs.core.Keyword("shadow.grove.components","env-watch","shadow.grove.components/env-watch",1903560838));
-var map__80400 = cljs.core.deref(ref);
-var map__80400__$1 = cljs.core.__destructure_map(map__80400);
-var state = map__80400__$1;
-var prev_atom = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80400__$1,new cljs.core.Keyword(null,"the-atom","the-atom",1473539112));
+var map__80549 = cljs.core.deref(ref);
+var map__80549__$1 = cljs.core.__destructure_map(map__80549);
+var state = map__80549__$1;
+var prev_atom = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80549__$1,new cljs.core.Keyword(null,"the-atom","the-atom",1473539112));
 var the_atom = cljs.core.get.cljs$core$IFn$_invoke$arity$2(shadow.grove.runtime._STAR_env_STAR_,key_to_atom);
-shadow.grove.components.set_cleanup_BANG_(ref,(function (p__80403){
-var map__80404 = p__80403;
-var map__80404__$1 = cljs.core.__destructure_map(map__80404);
-var the_atom__$1 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80404__$1,new cljs.core.Keyword(null,"the-atom","the-atom",1473539112));
+shadow.grove.components.set_cleanup_BANG_(ref,(function (p__80550){
+var map__80551 = p__80550;
+var map__80551__$1 = cljs.core.__destructure_map(map__80551);
+var the_atom__$1 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80551__$1,new cljs.core.Keyword(null,"the-atom","the-atom",1473539112));
 return cljs.core.remove_watch(the_atom__$1,ref);
 }));
 
@@ -1364,11 +1364,11 @@ cljs.core.remove_watch(prev_atom,ref);
 }
 
 cljs.core.add_watch(the_atom,ref,(function (_,___$1,old,new$){
-var map__80405 = cljs.core.deref(ref);
-var map__80405__$1 = cljs.core.__destructure_map(map__80405);
-var state__$1 = map__80405__$1;
-var path_in_atom__$1 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80405__$1,new cljs.core.Keyword(null,"path-in-atom","path-in-atom",1834195361));
-var default$__$1 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80405__$1,new cljs.core.Keyword(null,"default","default",-1987822328));
+var map__80553 = cljs.core.deref(ref);
+var map__80553__$1 = cljs.core.__destructure_map(map__80553);
+var state__$1 = map__80553__$1;
+var path_in_atom__$1 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80553__$1,new cljs.core.Keyword(null,"path-in-atom","path-in-atom",1834195361));
+var default$__$1 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80553__$1,new cljs.core.Keyword(null,"default","default",-1987822328));
 var oval = cljs.core.get_in.cljs$core$IFn$_invoke$arity$3(old,path_in_atom__$1,default$__$1);
 var nval = cljs.core.get_in.cljs$core$IFn$_invoke$arity$3(new$,path_in_atom__$1,default$__$1);
 if(cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(oval,nval)){
@@ -1387,14 +1387,14 @@ return cljs.core.get_in.cljs$core$IFn$_invoke$arity$3(cljs.core.deref(the_atom),
 });
 shadow.grove.components.atom_watch = (function shadow$grove$components$atom_watch(the_atom,access_fn){
 var ref = shadow.grove.runtime.claim_slot_BANG_(new cljs.core.Keyword("shadow.grove.components","atom-watch","shadow.grove.components/atom-watch",86007328));
-var map__80406 = cljs.core.deref(ref);
-var map__80406__$1 = cljs.core.__destructure_map(map__80406);
-var state = map__80406__$1;
-var prev_atom = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80406__$1,new cljs.core.Keyword(null,"the-atom","the-atom",1473539112));
-shadow.grove.components.set_cleanup_BANG_(ref,(function (p__80407){
-var map__80408 = p__80407;
-var map__80408__$1 = cljs.core.__destructure_map(map__80408);
-var the_atom__$1 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80408__$1,new cljs.core.Keyword(null,"the-atom","the-atom",1473539112));
+var map__80554 = cljs.core.deref(ref);
+var map__80554__$1 = cljs.core.__destructure_map(map__80554);
+var state = map__80554__$1;
+var prev_atom = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80554__$1,new cljs.core.Keyword(null,"the-atom","the-atom",1473539112));
+shadow.grove.components.set_cleanup_BANG_(ref,(function (p__80555){
+var map__80556 = p__80555;
+var map__80556__$1 = cljs.core.__destructure_map(map__80556);
+var the_atom__$1 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80556__$1,new cljs.core.Keyword(null,"the-atom","the-atom",1473539112));
 return cljs.core.remove_watch(the_atom__$1,ref);
 }));
 
@@ -1406,9 +1406,9 @@ cljs.core.remove_watch(prev_atom,ref);
 }
 
 cljs.core.add_watch(the_atom,ref,(function (_,___$1,old,new$){
-var map__80409 = cljs.core.deref(ref);
-var map__80409__$1 = cljs.core.__destructure_map(map__80409);
-var access_fn__$1 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80409__$1,new cljs.core.Keyword(null,"access-fn","access-fn",1480536140));
+var map__80557 = cljs.core.deref(ref);
+var map__80557__$1 = cljs.core.__destructure_map(map__80557);
+var access_fn__$1 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80557__$1,new cljs.core.Keyword(null,"access-fn","access-fn",1480536140));
 var oval = (access_fn__$1.cljs$core$IFn$_invoke$arity$1 ? access_fn__$1.cljs$core$IFn$_invoke$arity$1(old) : access_fn__$1.call(null,old));
 var nval = (access_fn__$1.cljs$core$IFn$_invoke$arity$1 ? access_fn__$1.cljs$core$IFn$_invoke$arity$1(new$) : access_fn__$1.call(null,new$));
 if(cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(oval,nval)){
@@ -1423,16 +1423,16 @@ cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$4(ref,cljs.core.assoc,new cljs.
 
 cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$4(ref,cljs.core.assoc,new cljs.core.Keyword(null,"access-fn","access-fn",1480536140),access_fn);
 
-var G__80413 = cljs.core.deref(the_atom);
-return (access_fn.cljs$core$IFn$_invoke$arity$1 ? access_fn.cljs$core$IFn$_invoke$arity$1(G__80413) : access_fn.call(null,G__80413));
+var G__80558 = cljs.core.deref(the_atom);
+return (access_fn.cljs$core$IFn$_invoke$arity$1 ? access_fn.cljs$core$IFn$_invoke$arity$1(G__80558) : access_fn.call(null,G__80558));
 });
 shadow.grove.components.track_change = (function shadow$grove$components$track_change(val,trigger_fn){
 var ref = shadow.grove.runtime.claim_slot_BANG_(new cljs.core.Keyword("shadow.grove.components","track-change","shadow.grove.components/track-change",50863972));
-var map__80414 = cljs.core.deref(ref);
-var map__80414__$1 = cljs.core.__destructure_map(map__80414);
-var state = map__80414__$1;
-var prev_val = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80414__$1,new cljs.core.Keyword(null,"val","val",128701612));
-var prev_result = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80414__$1,new cljs.core.Keyword(null,"result","result",1415092211));
+var map__80560 = cljs.core.deref(ref);
+var map__80560__$1 = cljs.core.__destructure_map(map__80560);
+var state = map__80560__$1;
+var prev_val = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80560__$1,new cljs.core.Keyword(null,"val","val",128701612));
+var prev_result = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80560__$1,new cljs.core.Keyword(null,"result","result",1415092211));
 if((((!((state == null)))) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(prev_val,val)))){
 return prev_result;
 } else {

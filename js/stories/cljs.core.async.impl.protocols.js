@@ -46,7 +46,7 @@ cljs.core.async.impl.protocols.MAX_QUEUE_SIZE = (1024);
  */
 cljs.core.async.impl.protocols.ReadPort = function(){};
 
-var cljs$core$async$impl$protocols$ReadPort$take_BANG_$dyn_56541 = (function (port,fn1_handler){
+var cljs$core$async$impl$protocols$ReadPort$take_BANG_$dyn_56578 = (function (port,fn1_handler){
 var x__5519__auto__ = (((port == null))?null:port);
 var m__5520__auto__ = (cljs.core.async.impl.protocols.take_BANG_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -67,7 +67,7 @@ cljs.core.async.impl.protocols.take_BANG_ = (function cljs$core$async$impl$proto
 if((((!((port == null)))) && ((!((port.cljs$core$async$impl$protocols$ReadPort$take_BANG_$arity$2 == null)))))){
 return port.cljs$core$async$impl$protocols$ReadPort$take_BANG_$arity$2(port,fn1_handler);
 } else {
-return cljs$core$async$impl$protocols$ReadPort$take_BANG_$dyn_56541(port,fn1_handler);
+return cljs$core$async$impl$protocols$ReadPort$take_BANG_$dyn_56578(port,fn1_handler);
 }
 });
 
@@ -77,7 +77,7 @@ return cljs$core$async$impl$protocols$ReadPort$take_BANG_$dyn_56541(port,fn1_han
  */
 cljs.core.async.impl.protocols.WritePort = function(){};
 
-var cljs$core$async$impl$protocols$WritePort$put_BANG_$dyn_56542 = (function (port,val,fn1_handler){
+var cljs$core$async$impl$protocols$WritePort$put_BANG_$dyn_56579 = (function (port,val,fn1_handler){
 var x__5519__auto__ = (((port == null))?null:port);
 var m__5520__auto__ = (cljs.core.async.impl.protocols.put_BANG_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -99,7 +99,7 @@ cljs.core.async.impl.protocols.put_BANG_ = (function cljs$core$async$impl$protoc
 if((((!((port == null)))) && ((!((port.cljs$core$async$impl$protocols$WritePort$put_BANG_$arity$3 == null)))))){
 return port.cljs$core$async$impl$protocols$WritePort$put_BANG_$arity$3(port,val,fn1_handler);
 } else {
-return cljs$core$async$impl$protocols$WritePort$put_BANG_$dyn_56542(port,val,fn1_handler);
+return cljs$core$async$impl$protocols$WritePort$put_BANG_$dyn_56579(port,val,fn1_handler);
 }
 });
 
@@ -109,7 +109,7 @@ return cljs$core$async$impl$protocols$WritePort$put_BANG_$dyn_56542(port,val,fn1
  */
 cljs.core.async.impl.protocols.Channel = function(){};
 
-var cljs$core$async$impl$protocols$Channel$close_BANG_$dyn_56543 = (function (chan){
+var cljs$core$async$impl$protocols$Channel$close_BANG_$dyn_56580 = (function (chan){
 var x__5519__auto__ = (((chan == null))?null:chan);
 var m__5520__auto__ = (cljs.core.async.impl.protocols.close_BANG_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -127,11 +127,11 @@ cljs.core.async.impl.protocols.close_BANG_ = (function cljs$core$async$impl$prot
 if((((!((chan == null)))) && ((!((chan.cljs$core$async$impl$protocols$Channel$close_BANG_$arity$1 == null)))))){
 return chan.cljs$core$async$impl$protocols$Channel$close_BANG_$arity$1(chan);
 } else {
-return cljs$core$async$impl$protocols$Channel$close_BANG_$dyn_56543(chan);
+return cljs$core$async$impl$protocols$Channel$close_BANG_$dyn_56580(chan);
 }
 });
 
-var cljs$core$async$impl$protocols$Channel$closed_QMARK_$dyn_56544 = (function (chan){
+var cljs$core$async$impl$protocols$Channel$closed_QMARK_$dyn_56581 = (function (chan){
 var x__5519__auto__ = (((chan == null))?null:chan);
 var m__5520__auto__ = (cljs.core.async.impl.protocols.closed_QMARK_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -149,7 +149,7 @@ cljs.core.async.impl.protocols.closed_QMARK_ = (function cljs$core$async$impl$pr
 if((((!((chan == null)))) && ((!((chan.cljs$core$async$impl$protocols$Channel$closed_QMARK_$arity$1 == null)))))){
 return chan.cljs$core$async$impl$protocols$Channel$closed_QMARK_$arity$1(chan);
 } else {
-return cljs$core$async$impl$protocols$Channel$closed_QMARK_$dyn_56544(chan);
+return cljs$core$async$impl$protocols$Channel$closed_QMARK_$dyn_56581(chan);
 }
 });
 
@@ -159,7 +159,7 @@ return cljs$core$async$impl$protocols$Channel$closed_QMARK_$dyn_56544(chan);
  */
 cljs.core.async.impl.protocols.Handler = function(){};
 
-var cljs$core$async$impl$protocols$Handler$active_QMARK_$dyn_56545 = (function (h){
+var cljs$core$async$impl$protocols$Handler$active_QMARK_$dyn_56582 = (function (h){
 var x__5519__auto__ = (((h == null))?null:h);
 var m__5520__auto__ = (cljs.core.async.impl.protocols.active_QMARK_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -180,11 +180,11 @@ cljs.core.async.impl.protocols.active_QMARK_ = (function cljs$core$async$impl$pr
 if((((!((h == null)))) && ((!((h.cljs$core$async$impl$protocols$Handler$active_QMARK_$arity$1 == null)))))){
 return h.cljs$core$async$impl$protocols$Handler$active_QMARK_$arity$1(h);
 } else {
-return cljs$core$async$impl$protocols$Handler$active_QMARK_$dyn_56545(h);
+return cljs$core$async$impl$protocols$Handler$active_QMARK_$dyn_56582(h);
 }
 });
 
-var cljs$core$async$impl$protocols$Handler$blockable_QMARK_$dyn_56546 = (function (h){
+var cljs$core$async$impl$protocols$Handler$blockable_QMARK_$dyn_56583 = (function (h){
 var x__5519__auto__ = (((h == null))?null:h);
 var m__5520__auto__ = (cljs.core.async.impl.protocols.blockable_QMARK_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -205,11 +205,11 @@ cljs.core.async.impl.protocols.blockable_QMARK_ = (function cljs$core$async$impl
 if((((!((h == null)))) && ((!((h.cljs$core$async$impl$protocols$Handler$blockable_QMARK_$arity$1 == null)))))){
 return h.cljs$core$async$impl$protocols$Handler$blockable_QMARK_$arity$1(h);
 } else {
-return cljs$core$async$impl$protocols$Handler$blockable_QMARK_$dyn_56546(h);
+return cljs$core$async$impl$protocols$Handler$blockable_QMARK_$dyn_56583(h);
 }
 });
 
-var cljs$core$async$impl$protocols$Handler$commit$dyn_56547 = (function (h){
+var cljs$core$async$impl$protocols$Handler$commit$dyn_56584 = (function (h){
 var x__5519__auto__ = (((h == null))?null:h);
 var m__5520__auto__ = (cljs.core.async.impl.protocols.commit[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -230,7 +230,7 @@ cljs.core.async.impl.protocols.commit = (function cljs$core$async$impl$protocols
 if((((!((h == null)))) && ((!((h.cljs$core$async$impl$protocols$Handler$commit$arity$1 == null)))))){
 return h.cljs$core$async$impl$protocols$Handler$commit$arity$1(h);
 } else {
-return cljs$core$async$impl$protocols$Handler$commit$dyn_56547(h);
+return cljs$core$async$impl$protocols$Handler$commit$dyn_56584(h);
 }
 });
 
@@ -240,7 +240,7 @@ return cljs$core$async$impl$protocols$Handler$commit$dyn_56547(h);
  */
 cljs.core.async.impl.protocols.Buffer = function(){};
 
-var cljs$core$async$impl$protocols$Buffer$full_QMARK_$dyn_56548 = (function (b){
+var cljs$core$async$impl$protocols$Buffer$full_QMARK_$dyn_56585 = (function (b){
 var x__5519__auto__ = (((b == null))?null:b);
 var m__5520__auto__ = (cljs.core.async.impl.protocols.full_QMARK_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -261,11 +261,11 @@ cljs.core.async.impl.protocols.full_QMARK_ = (function cljs$core$async$impl$prot
 if((((!((b == null)))) && ((!((b.cljs$core$async$impl$protocols$Buffer$full_QMARK_$arity$1 == null)))))){
 return b.cljs$core$async$impl$protocols$Buffer$full_QMARK_$arity$1(b);
 } else {
-return cljs$core$async$impl$protocols$Buffer$full_QMARK_$dyn_56548(b);
+return cljs$core$async$impl$protocols$Buffer$full_QMARK_$dyn_56585(b);
 }
 });
 
-var cljs$core$async$impl$protocols$Buffer$remove_BANG_$dyn_56549 = (function (b){
+var cljs$core$async$impl$protocols$Buffer$remove_BANG_$dyn_56586 = (function (b){
 var x__5519__auto__ = (((b == null))?null:b);
 var m__5520__auto__ = (cljs.core.async.impl.protocols.remove_BANG_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -286,11 +286,11 @@ cljs.core.async.impl.protocols.remove_BANG_ = (function cljs$core$async$impl$pro
 if((((!((b == null)))) && ((!((b.cljs$core$async$impl$protocols$Buffer$remove_BANG_$arity$1 == null)))))){
 return b.cljs$core$async$impl$protocols$Buffer$remove_BANG_$arity$1(b);
 } else {
-return cljs$core$async$impl$protocols$Buffer$remove_BANG_$dyn_56549(b);
+return cljs$core$async$impl$protocols$Buffer$remove_BANG_$dyn_56586(b);
 }
 });
 
-var cljs$core$async$impl$protocols$Buffer$add_BANG__STAR_$dyn_56550 = (function (b,itm){
+var cljs$core$async$impl$protocols$Buffer$add_BANG__STAR_$dyn_56587 = (function (b,itm){
 var x__5519__auto__ = (((b == null))?null:b);
 var m__5520__auto__ = (cljs.core.async.impl.protocols.add_BANG__STAR_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -311,11 +311,11 @@ cljs.core.async.impl.protocols.add_BANG__STAR_ = (function cljs$core$async$impl$
 if((((!((b == null)))) && ((!((b.cljs$core$async$impl$protocols$Buffer$add_BANG__STAR_$arity$2 == null)))))){
 return b.cljs$core$async$impl$protocols$Buffer$add_BANG__STAR_$arity$2(b,itm);
 } else {
-return cljs$core$async$impl$protocols$Buffer$add_BANG__STAR_$dyn_56550(b,itm);
+return cljs$core$async$impl$protocols$Buffer$add_BANG__STAR_$dyn_56587(b,itm);
 }
 });
 
-var cljs$core$async$impl$protocols$Buffer$close_buf_BANG_$dyn_56551 = (function (b){
+var cljs$core$async$impl$protocols$Buffer$close_buf_BANG_$dyn_56588 = (function (b){
 var x__5519__auto__ = (((b == null))?null:b);
 var m__5520__auto__ = (cljs.core.async.impl.protocols.close_buf_BANG_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -336,13 +336,13 @@ cljs.core.async.impl.protocols.close_buf_BANG_ = (function cljs$core$async$impl$
 if((((!((b == null)))) && ((!((b.cljs$core$async$impl$protocols$Buffer$close_buf_BANG_$arity$1 == null)))))){
 return b.cljs$core$async$impl$protocols$Buffer$close_buf_BANG_$arity$1(b);
 } else {
-return cljs$core$async$impl$protocols$Buffer$close_buf_BANG_$dyn_56551(b);
+return cljs$core$async$impl$protocols$Buffer$close_buf_BANG_$dyn_56588(b);
 }
 });
 
 cljs.core.async.impl.protocols.add_BANG_ = (function cljs$core$async$impl$protocols$add_BANG_(var_args){
-var G__56540 = arguments.length;
-switch (G__56540) {
+var G__56577 = arguments.length;
+switch (G__56577) {
 case 1:
 return cljs.core.async.impl.protocols.add_BANG_.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 

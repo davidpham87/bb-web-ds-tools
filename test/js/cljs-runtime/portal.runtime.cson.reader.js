@@ -77,10 +77,10 @@ while(true){
 if((i === n)){
 return cljs.core.persistent_BANG_(out);
 } else {
-var G__30076 = (i + (1));
-var G__30077 = cljs.core.conj_BANG_.cljs$core$IFn$_invoke$arity$2(out,(portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1(buffer) : portal.runtime.cson.reader.__GT_value.call(null,buffer)));
-i = G__30076;
-out = G__30077;
+var G__30075 = (i + (1));
+var G__30076 = cljs.core.conj_BANG_.cljs$core$IFn$_invoke$arity$2(out,(portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1(buffer) : portal.runtime.cson.reader.__GT_value.call(null,buffer)));
+i = G__30075;
+out = G__30076;
 continue;
 }
 break;
@@ -88,25 +88,25 @@ break;
 });
 portal.runtime.cson.reader.__GT_sset = (function portal$runtime$cson$reader$__GT_sset(buffer){
 var n = portal.runtime.cson.buffer.next_long(buffer);
-var values = (function (){var iter__5649__auto__ = (function portal$runtime$cson$reader$__GT_sset_$_iter__30040(s__30041){
+var values = (function (){var iter__5649__auto__ = (function portal$runtime$cson$reader$__GT_sset_$_iter__30021(s__30022){
 return (new cljs.core.LazySeq(null,(function (){
-var s__30041__$1 = s__30041;
+var s__30022__$1 = s__30022;
 while(true){
-var temp__5825__auto__ = cljs.core.seq(s__30041__$1);
+var temp__5825__auto__ = cljs.core.seq(s__30022__$1);
 if(temp__5825__auto__){
-var s__30041__$2 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(s__30041__$2)){
-var c__5647__auto__ = cljs.core.chunk_first(s__30041__$2);
+var s__30022__$2 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(s__30022__$2)){
+var c__5647__auto__ = cljs.core.chunk_first(s__30022__$2);
 var size__5648__auto__ = cljs.core.count(c__5647__auto__);
-var b__30043 = cljs.core.chunk_buffer(size__5648__auto__);
-if((function (){var i__30042 = (0);
+var b__30024 = cljs.core.chunk_buffer(size__5648__auto__);
+if((function (){var i__30023 = (0);
 while(true){
-if((i__30042 < size__5648__auto__)){
-var _ = cljs.core._nth(c__5647__auto__,i__30042);
-cljs.core.chunk_append(b__30043,(portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1(buffer) : portal.runtime.cson.reader.__GT_value.call(null,buffer)));
+if((i__30023 < size__5648__auto__)){
+var _ = cljs.core._nth(c__5647__auto__,i__30023);
+cljs.core.chunk_append(b__30024,(portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1(buffer) : portal.runtime.cson.reader.__GT_value.call(null,buffer)));
 
-var G__30080 = (i__30042 + (1));
-i__30042 = G__30080;
+var G__30092 = (i__30023 + (1));
+i__30023 = G__30092;
 continue;
 } else {
 return true;
@@ -114,13 +114,13 @@ return true;
 break;
 }
 })()){
-return cljs.core.chunk_cons(cljs.core.chunk(b__30043),portal$runtime$cson$reader$__GT_sset_$_iter__30040(cljs.core.chunk_rest(s__30041__$2)));
+return cljs.core.chunk_cons(cljs.core.chunk(b__30024),portal$runtime$cson$reader$__GT_sset_$_iter__30021(cljs.core.chunk_rest(s__30022__$2)));
 } else {
-return cljs.core.chunk_cons(cljs.core.chunk(b__30043),null);
+return cljs.core.chunk_cons(cljs.core.chunk(b__30024),null);
 }
 } else {
-var _ = cljs.core.first(s__30041__$2);
-return cljs.core.cons((portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1(buffer) : portal.runtime.cson.reader.__GT_value.call(null,buffer)),portal$runtime$cson$reader$__GT_sset_$_iter__30040(cljs.core.rest(s__30041__$2)));
+var _ = cljs.core.first(s__30022__$2);
+return cljs.core.cons((portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1(buffer) : portal.runtime.cson.reader.__GT_value.call(null,buffer)),portal$runtime$cson$reader$__GT_sset_$_iter__30021(cljs.core.rest(s__30022__$2)));
 }
 } else {
 return null;
@@ -137,8 +137,8 @@ return cljs.core.compare(cljs.core.get.cljs$core$IFn$_invoke$arity$2(order,a),cl
 })),values);
 });
 portal.runtime.cson.reader.__GT_map = (function portal$runtime$cson$reader$__GT_map(var_args){
-var G__30050 = arguments.length;
-switch (G__30050) {
+var G__30027 = arguments.length;
+switch (G__30027) {
 case 1:
 return portal.runtime.cson.reader.__GT_map.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -165,10 +165,10 @@ while(true){
 if((i === n)){
 return cljs.core.persistent_BANG_(m);
 } else {
-var G__30082 = (i + (1));
-var G__30083 = cljs.core.assoc_BANG_.cljs$core$IFn$_invoke$arity$3(m,(portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1(buffer) : portal.runtime.cson.reader.__GT_value.call(null,buffer)),(portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1(buffer) : portal.runtime.cson.reader.__GT_value.call(null,buffer)));
-i = G__30082;
-m = G__30083;
+var G__30097 = (i + (1));
+var G__30098 = cljs.core.assoc_BANG_.cljs$core$IFn$_invoke$arity$3(m,(portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1(buffer) : portal.runtime.cson.reader.__GT_value.call(null,buffer)),(portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1(buffer) : portal.runtime.cson.reader.__GT_value.call(null,buffer)));
+i = G__30097;
+m = G__30098;
 continue;
 }
 break;
@@ -179,25 +179,25 @@ break;
 
 portal.runtime.cson.reader.__GT_sorted_map = (function portal$runtime$cson$reader$__GT_sorted_map(buffer){
 var n = portal.runtime.cson.buffer.next_long(buffer);
-var pairs = (function (){var iter__5649__auto__ = (function portal$runtime$cson$reader$__GT_sorted_map_$_iter__30051(s__30052){
+var pairs = (function (){var iter__5649__auto__ = (function portal$runtime$cson$reader$__GT_sorted_map_$_iter__30032(s__30033){
 return (new cljs.core.LazySeq(null,(function (){
-var s__30052__$1 = s__30052;
+var s__30033__$1 = s__30033;
 while(true){
-var temp__5825__auto__ = cljs.core.seq(s__30052__$1);
+var temp__5825__auto__ = cljs.core.seq(s__30033__$1);
 if(temp__5825__auto__){
-var s__30052__$2 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(s__30052__$2)){
-var c__5647__auto__ = cljs.core.chunk_first(s__30052__$2);
+var s__30033__$2 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(s__30033__$2)){
+var c__5647__auto__ = cljs.core.chunk_first(s__30033__$2);
 var size__5648__auto__ = cljs.core.count(c__5647__auto__);
-var b__30054 = cljs.core.chunk_buffer(size__5648__auto__);
-if((function (){var i__30053 = (0);
+var b__30035 = cljs.core.chunk_buffer(size__5648__auto__);
+if((function (){var i__30034 = (0);
 while(true){
-if((i__30053 < size__5648__auto__)){
-var _ = cljs.core._nth(c__5647__auto__,i__30053);
-cljs.core.chunk_append(b__30054,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [(portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1(buffer) : portal.runtime.cson.reader.__GT_value.call(null,buffer)),(portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1(buffer) : portal.runtime.cson.reader.__GT_value.call(null,buffer))], null));
+if((i__30034 < size__5648__auto__)){
+var _ = cljs.core._nth(c__5647__auto__,i__30034);
+cljs.core.chunk_append(b__30035,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [(portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1(buffer) : portal.runtime.cson.reader.__GT_value.call(null,buffer)),(portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1(buffer) : portal.runtime.cson.reader.__GT_value.call(null,buffer))], null));
 
-var G__30084 = (i__30053 + (1));
-i__30053 = G__30084;
+var G__30100 = (i__30034 + (1));
+i__30034 = G__30100;
 continue;
 } else {
 return true;
@@ -205,13 +205,13 @@ return true;
 break;
 }
 })()){
-return cljs.core.chunk_cons(cljs.core.chunk(b__30054),portal$runtime$cson$reader$__GT_sorted_map_$_iter__30051(cljs.core.chunk_rest(s__30052__$2)));
+return cljs.core.chunk_cons(cljs.core.chunk(b__30035),portal$runtime$cson$reader$__GT_sorted_map_$_iter__30032(cljs.core.chunk_rest(s__30033__$2)));
 } else {
-return cljs.core.chunk_cons(cljs.core.chunk(b__30054),null);
+return cljs.core.chunk_cons(cljs.core.chunk(b__30035),null);
 }
 } else {
-var _ = cljs.core.first(s__30052__$2);
-return cljs.core.cons(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [(portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1(buffer) : portal.runtime.cson.reader.__GT_value.call(null,buffer)),(portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1(buffer) : portal.runtime.cson.reader.__GT_value.call(null,buffer))], null),portal$runtime$cson$reader$__GT_sorted_map_$_iter__30051(cljs.core.rest(s__30052__$2)));
+var _ = cljs.core.first(s__30033__$2);
+return cljs.core.cons(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [(portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1(buffer) : portal.runtime.cson.reader.__GT_value.call(null,buffer)),(portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1(buffer) : portal.runtime.cson.reader.__GT_value.call(null,buffer))], null),portal$runtime$cson$reader$__GT_sorted_map_$_iter__30032(cljs.core.rest(s__30033__$2)));
 }
 } else {
 return null;
@@ -243,8 +243,8 @@ var op = portal.runtime.cson.buffer.next_value(buffer);
 if((!(typeof op === 'string'))){
 return op;
 } else {
-return portal.runtime.cson.core.transform((function (){var G__30060 = op;
-switch (G__30060) {
+return portal.runtime.cson.core.transform((function (){var G__30044 = op;
+switch (G__30044) {
 case "s":
 return portal.runtime.cson.buffer.next_string(buffer);
 
@@ -347,17 +347,17 @@ return -Infinity;
 break;
 default:
 var handler = new cljs.core.Keyword(null,"default-handler","default-handler",-1028159207).cljs$core$IFn$_invoke$arity$2(portal.runtime.cson.core._STAR_options_STAR_,portal.runtime.cson.core.tagged_value);
-var G__30062 = op;
-var G__30063 = (portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1(buffer) : portal.runtime.cson.reader.__GT_value.call(null,buffer));
-return (handler.cljs$core$IFn$_invoke$arity$2 ? handler.cljs$core$IFn$_invoke$arity$2(G__30062,G__30063) : handler.call(null,G__30062,G__30063));
+var G__30046 = op;
+var G__30047 = (portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.cson.reader.__GT_value.cljs$core$IFn$_invoke$arity$1(buffer) : portal.runtime.cson.reader.__GT_value.call(null,buffer));
+return (handler.cljs$core$IFn$_invoke$arity$2 ? handler.cljs$core$IFn$_invoke$arity$2(G__30046,G__30047) : handler.call(null,G__30046,G__30047));
 
 }
 })());
 }
 });
 portal.runtime.cson.reader.read = (function portal$runtime$cson$reader$read(var_args){
-var G__30067 = arguments.length;
-switch (G__30067) {
+var G__30049 = arguments.length;
+switch (G__30049) {
 case 1:
 return portal.runtime.cson.reader.read.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -377,12 +377,12 @@ return portal.runtime.cson.reader.read.cljs$core$IFn$_invoke$arity$2(string,null
 }));
 
 (portal.runtime.cson.reader.read.cljs$core$IFn$_invoke$arity$2 = (function (string,options){
-var _STAR_options_STAR__orig_val__30068 = portal.runtime.cson.core._STAR_options_STAR_;
-var _STAR_options_STAR__temp_val__30069 = options;
-(portal.runtime.cson.core._STAR_options_STAR_ = _STAR_options_STAR__temp_val__30069);
+var _STAR_options_STAR__orig_val__30061 = portal.runtime.cson.core._STAR_options_STAR_;
+var _STAR_options_STAR__temp_val__30062 = options;
+(portal.runtime.cson.core._STAR_options_STAR_ = _STAR_options_STAR__temp_val__30062);
 
 try{return portal.runtime.cson.reader.__GT_value(portal.runtime.cson.buffer.__GT_reader(string));
-}finally {(portal.runtime.cson.core._STAR_options_STAR_ = _STAR_options_STAR__orig_val__30068);
+}finally {(portal.runtime.cson.core._STAR_options_STAR_ = _STAR_options_STAR__orig_val__30061);
 }}));
 
 (portal.runtime.cson.reader.read.cljs$lang$maxFixedArity = 2);

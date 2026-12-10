@@ -9,7 +9,7 @@ var orig_warn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(re_frame.loggers.get
 cljs.core.reset_BANG_(bb_web_ds_tools.test_setup.saved_warn_logger,orig_warn);
 
 return re_frame.loggers.set_loggers_BANG_(new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"warn","warn",-436710552),(function() { 
-var G__70358__delegate = function (args){
+var G__70472__delegate = function (args){
 var msg = cljs.core.first(args);
 if(((typeof msg === 'string') && (((clojure.string.includes_QMARK_(msg,"Subscribe was called outside of a reactive context")) || (clojure.string.includes_QMARK_(msg,"re-frame: Subscribe was called outside of a reactive context")))))){
 return null;
@@ -21,21 +21,21 @@ return console.warn(cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.str,
 }
 }
 };
-var G__70358 = function (var_args){
+var G__70472 = function (var_args){
 var args = null;
 if (arguments.length > 0) {
-var G__70359__i = 0, G__70359__a = new Array(arguments.length -  0);
-while (G__70359__i < G__70359__a.length) {G__70359__a[G__70359__i] = arguments[G__70359__i + 0]; ++G__70359__i;}
-  args = new cljs.core.IndexedSeq(G__70359__a,0,null);
+var G__70473__i = 0, G__70473__a = new Array(arguments.length -  0);
+while (G__70473__i < G__70473__a.length) {G__70473__a[G__70473__i] = arguments[G__70473__i + 0]; ++G__70473__i;}
+  args = new cljs.core.IndexedSeq(G__70473__a,0,null);
 } 
-return G__70358__delegate.call(this,args);};
-G__70358.cljs$lang$maxFixedArity = 0;
-G__70358.cljs$lang$applyTo = (function (arglist__70360){
-var args = cljs.core.seq(arglist__70360);
-return G__70358__delegate(args);
+return G__70472__delegate.call(this,args);};
+G__70472.cljs$lang$maxFixedArity = 0;
+G__70472.cljs$lang$applyTo = (function (arglist__70474){
+var args = cljs.core.seq(arglist__70474);
+return G__70472__delegate(args);
 });
-G__70358.cljs$core$IFn$_invoke$arity$variadic = G__70358__delegate;
-return G__70358;
+G__70472.cljs$core$IFn$_invoke$arity$variadic = G__70472__delegate;
+return G__70472;
 })()
 ], null));
 }),new cljs.core.Keyword(null,"after","after",594996914),(function (){

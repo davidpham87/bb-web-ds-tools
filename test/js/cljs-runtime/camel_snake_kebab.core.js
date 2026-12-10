@@ -37,14 +37,14 @@ goog.provide('camel_snake_kebab.core');
  */
 camel_snake_kebab.core.convert_case = (function camel_snake_kebab$core$convert_case(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43115 = arguments.length;
-var i__5898__auto___43116 = (0);
+var len__5897__auto___43169 = arguments.length;
+var i__5898__auto___43170 = (0);
 while(true){
-if((i__5898__auto___43116 < len__5897__auto___43115)){
-args__5903__auto__.push((arguments[i__5898__auto___43116]));
+if((i__5898__auto___43170 < len__5897__auto___43169)){
+args__5903__auto__.push((arguments[i__5898__auto___43170]));
 
-var G__43117 = (i__5898__auto___43116 + (1));
-i__5898__auto___43116 = G__43117;
+var G__43176 = (i__5898__auto___43170 + (1));
+i__5898__auto___43170 = G__43176;
 continue;
 } else {
 }
@@ -62,29 +62,29 @@ return cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.in
 (camel_snake_kebab.core.convert_case.cljs$lang$maxFixedArity = (4));
 
 /** @this {Function} */
-(camel_snake_kebab.core.convert_case.cljs$lang$applyTo = (function (seq43009){
-var G__43010 = cljs.core.first(seq43009);
-var seq43009__$1 = cljs.core.next(seq43009);
-var G__43011 = cljs.core.first(seq43009__$1);
-var seq43009__$2 = cljs.core.next(seq43009__$1);
-var G__43012 = cljs.core.first(seq43009__$2);
-var seq43009__$3 = cljs.core.next(seq43009__$2);
-var G__43013 = cljs.core.first(seq43009__$3);
-var seq43009__$4 = cljs.core.next(seq43009__$3);
+(camel_snake_kebab.core.convert_case.cljs$lang$applyTo = (function (seq43025){
+var G__43026 = cljs.core.first(seq43025);
+var seq43025__$1 = cljs.core.next(seq43025);
+var G__43027 = cljs.core.first(seq43025__$1);
+var seq43025__$2 = cljs.core.next(seq43025__$1);
+var G__43028 = cljs.core.first(seq43025__$2);
+var seq43025__$3 = cljs.core.next(seq43025__$2);
+var G__43029 = cljs.core.first(seq43025__$3);
+var seq43025__$4 = cljs.core.next(seq43025__$3);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43010,G__43011,G__43012,G__43013,seq43009__$4);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43026,G__43027,G__43028,G__43029,seq43025__$4);
 }));
 
 camel_snake_kebab.core.__GT_PascalCase = (function camel_snake_kebab$core$__GT_PascalCase(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43119 = arguments.length;
-var i__5898__auto___43120 = (0);
+var len__5897__auto___43198 = arguments.length;
+var i__5898__auto___43199 = (0);
 while(true){
-if((i__5898__auto___43120 < len__5897__auto___43119)){
-args__5903__auto__.push((arguments[i__5898__auto___43120]));
+if((i__5898__auto___43199 < len__5897__auto___43198)){
+args__5903__auto__.push((arguments[i__5898__auto___43199]));
 
-var G__43121 = (i__5898__auto___43120 + (1));
-i__5898__auto___43120 = G__43121;
+var G__43200 = (i__5898__auto___43199 + (1));
+i__5898__auto___43199 = G__43200;
 continue;
 } else {
 }
@@ -95,34 +95,34 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_PascalCase.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_PascalCase.cljs$core$IFn$_invoke$arity$variadic = (function (s__42974__auto__,rest__42975__auto__){
-var convert_case__42976__auto__ = (function (p1__42973__42977__auto__){
-return cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.capitalize,clojure.string.capitalize,"",p1__42973__42977__auto__,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42975__auto__], 0));
+(camel_snake_kebab.core.__GT_PascalCase.cljs$core$IFn$_invoke$arity$variadic = (function (s__42990__auto__,rest__42991__auto__){
+var convert_case__42992__auto__ = (function (p1__42989__42993__auto__){
+return cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.capitalize,clojure.string.capitalize,"",p1__42989__42993__auto__,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42991__auto__], 0));
 });
-return camel_snake_kebab.internals.alter_name.alter_name(s__42974__auto__,convert_case__42976__auto__);
+return camel_snake_kebab.internals.alter_name.alter_name(s__42990__auto__,convert_case__42992__auto__);
 }));
 
 (camel_snake_kebab.core.__GT_PascalCase.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_PascalCase.cljs$lang$applyTo = (function (seq43014){
-var G__43015 = cljs.core.first(seq43014);
-var seq43014__$1 = cljs.core.next(seq43014);
+(camel_snake_kebab.core.__GT_PascalCase.cljs$lang$applyTo = (function (seq43030){
+var G__43031 = cljs.core.first(seq43030);
+var seq43030__$1 = cljs.core.next(seq43030);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43015,seq43014__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43031,seq43030__$1);
 }));
 
 
 camel_snake_kebab.core.__GT_PascalCaseString = (function camel_snake_kebab$core$__GT_PascalCaseString(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43124 = arguments.length;
-var i__5898__auto___43125 = (0);
+var len__5897__auto___43207 = arguments.length;
+var i__5898__auto___43208 = (0);
 while(true){
-if((i__5898__auto___43125 < len__5897__auto___43124)){
-args__5903__auto__.push((arguments[i__5898__auto___43125]));
+if((i__5898__auto___43208 < len__5897__auto___43207)){
+args__5903__auto__.push((arguments[i__5898__auto___43208]));
 
-var G__43126 = (i__5898__auto___43125 + (1));
-i__5898__auto___43125 = G__43126;
+var G__43209 = (i__5898__auto___43208 + (1));
+i__5898__auto___43208 = G__43209;
 continue;
 } else {
 }
@@ -133,31 +133,31 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_PascalCaseString.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_PascalCaseString.cljs$core$IFn$_invoke$arity$variadic = (function (s__42979__auto__,rest__42980__auto__){
-return cljs.core.identity(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.capitalize,clojure.string.capitalize,"",cljs.core.name(s__42979__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42980__auto__], 0)));
+(camel_snake_kebab.core.__GT_PascalCaseString.cljs$core$IFn$_invoke$arity$variadic = (function (s__42995__auto__,rest__42996__auto__){
+return cljs.core.identity(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.capitalize,clojure.string.capitalize,"",cljs.core.name(s__42995__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42996__auto__], 0)));
 }));
 
 (camel_snake_kebab.core.__GT_PascalCaseString.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_PascalCaseString.cljs$lang$applyTo = (function (seq43018){
-var G__43019 = cljs.core.first(seq43018);
-var seq43018__$1 = cljs.core.next(seq43018);
+(camel_snake_kebab.core.__GT_PascalCaseString.cljs$lang$applyTo = (function (seq43032){
+var G__43033 = cljs.core.first(seq43032);
+var seq43032__$1 = cljs.core.next(seq43032);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43019,seq43018__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43033,seq43032__$1);
 }));
 
 
 camel_snake_kebab.core.__GT_PascalCaseSymbol = (function camel_snake_kebab$core$__GT_PascalCaseSymbol(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43133 = arguments.length;
-var i__5898__auto___43134 = (0);
+var len__5897__auto___43215 = arguments.length;
+var i__5898__auto___43216 = (0);
 while(true){
-if((i__5898__auto___43134 < len__5897__auto___43133)){
-args__5903__auto__.push((arguments[i__5898__auto___43134]));
+if((i__5898__auto___43216 < len__5897__auto___43215)){
+args__5903__auto__.push((arguments[i__5898__auto___43216]));
 
-var G__43135 = (i__5898__auto___43134 + (1));
-i__5898__auto___43134 = G__43135;
+var G__43217 = (i__5898__auto___43216 + (1));
+i__5898__auto___43216 = G__43217;
 continue;
 } else {
 }
@@ -168,31 +168,31 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_PascalCaseSymbol.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_PascalCaseSymbol.cljs$core$IFn$_invoke$arity$variadic = (function (s__42979__auto__,rest__42980__auto__){
-return cljs.core.symbol.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.capitalize,clojure.string.capitalize,"",cljs.core.name(s__42979__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42980__auto__], 0)));
+(camel_snake_kebab.core.__GT_PascalCaseSymbol.cljs$core$IFn$_invoke$arity$variadic = (function (s__42995__auto__,rest__42996__auto__){
+return cljs.core.symbol.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.capitalize,clojure.string.capitalize,"",cljs.core.name(s__42995__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42996__auto__], 0)));
 }));
 
 (camel_snake_kebab.core.__GT_PascalCaseSymbol.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_PascalCaseSymbol.cljs$lang$applyTo = (function (seq43022){
-var G__43023 = cljs.core.first(seq43022);
-var seq43022__$1 = cljs.core.next(seq43022);
+(camel_snake_kebab.core.__GT_PascalCaseSymbol.cljs$lang$applyTo = (function (seq43034){
+var G__43035 = cljs.core.first(seq43034);
+var seq43034__$1 = cljs.core.next(seq43034);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43023,seq43022__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43035,seq43034__$1);
 }));
 
 
 camel_snake_kebab.core.__GT_PascalCaseKeyword = (function camel_snake_kebab$core$__GT_PascalCaseKeyword(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43138 = arguments.length;
-var i__5898__auto___43139 = (0);
+var len__5897__auto___43255 = arguments.length;
+var i__5898__auto___43256 = (0);
 while(true){
-if((i__5898__auto___43139 < len__5897__auto___43138)){
-args__5903__auto__.push((arguments[i__5898__auto___43139]));
+if((i__5898__auto___43256 < len__5897__auto___43255)){
+args__5903__auto__.push((arguments[i__5898__auto___43256]));
 
-var G__43140 = (i__5898__auto___43139 + (1));
-i__5898__auto___43139 = G__43140;
+var G__43257 = (i__5898__auto___43256 + (1));
+i__5898__auto___43256 = G__43257;
 continue;
 } else {
 }
@@ -203,30 +203,30 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_PascalCaseKeyword.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_PascalCaseKeyword.cljs$core$IFn$_invoke$arity$variadic = (function (s__42979__auto__,rest__42980__auto__){
-return cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.capitalize,clojure.string.capitalize,"",cljs.core.name(s__42979__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42980__auto__], 0)));
+(camel_snake_kebab.core.__GT_PascalCaseKeyword.cljs$core$IFn$_invoke$arity$variadic = (function (s__42995__auto__,rest__42996__auto__){
+return cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.capitalize,clojure.string.capitalize,"",cljs.core.name(s__42995__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42996__auto__], 0)));
 }));
 
 (camel_snake_kebab.core.__GT_PascalCaseKeyword.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_PascalCaseKeyword.cljs$lang$applyTo = (function (seq43025){
-var G__43026 = cljs.core.first(seq43025);
-var seq43025__$1 = cljs.core.next(seq43025);
+(camel_snake_kebab.core.__GT_PascalCaseKeyword.cljs$lang$applyTo = (function (seq43036){
+var G__43037 = cljs.core.first(seq43036);
+var seq43036__$1 = cljs.core.next(seq43036);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43026,seq43025__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43037,seq43036__$1);
 }));
 
 camel_snake_kebab.core.__GT_Camel_Snake_Case = (function camel_snake_kebab$core$__GT_Camel_Snake_Case(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43147 = arguments.length;
-var i__5898__auto___43148 = (0);
+var len__5897__auto___43259 = arguments.length;
+var i__5898__auto___43261 = (0);
 while(true){
-if((i__5898__auto___43148 < len__5897__auto___43147)){
-args__5903__auto__.push((arguments[i__5898__auto___43148]));
+if((i__5898__auto___43261 < len__5897__auto___43259)){
+args__5903__auto__.push((arguments[i__5898__auto___43261]));
 
-var G__43149 = (i__5898__auto___43148 + (1));
-i__5898__auto___43148 = G__43149;
+var G__43262 = (i__5898__auto___43261 + (1));
+i__5898__auto___43261 = G__43262;
 continue;
 } else {
 }
@@ -237,34 +237,34 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_Camel_Snake_Case.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_Camel_Snake_Case.cljs$core$IFn$_invoke$arity$variadic = (function (s__42974__auto__,rest__42975__auto__){
-var convert_case__42976__auto__ = (function (p1__42973__42977__auto__){
-return cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.capitalize,clojure.string.capitalize,"_",p1__42973__42977__auto__,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42975__auto__], 0));
+(camel_snake_kebab.core.__GT_Camel_Snake_Case.cljs$core$IFn$_invoke$arity$variadic = (function (s__42990__auto__,rest__42991__auto__){
+var convert_case__42992__auto__ = (function (p1__42989__42993__auto__){
+return cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.capitalize,clojure.string.capitalize,"_",p1__42989__42993__auto__,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42991__auto__], 0));
 });
-return camel_snake_kebab.internals.alter_name.alter_name(s__42974__auto__,convert_case__42976__auto__);
+return camel_snake_kebab.internals.alter_name.alter_name(s__42990__auto__,convert_case__42992__auto__);
 }));
 
 (camel_snake_kebab.core.__GT_Camel_Snake_Case.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_Camel_Snake_Case.cljs$lang$applyTo = (function (seq43027){
-var G__43028 = cljs.core.first(seq43027);
-var seq43027__$1 = cljs.core.next(seq43027);
+(camel_snake_kebab.core.__GT_Camel_Snake_Case.cljs$lang$applyTo = (function (seq43041){
+var G__43042 = cljs.core.first(seq43041);
+var seq43041__$1 = cljs.core.next(seq43041);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43028,seq43027__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43042,seq43041__$1);
 }));
 
 
 camel_snake_kebab.core.__GT_Camel_Snake_Case_String = (function camel_snake_kebab$core$__GT_Camel_Snake_Case_String(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43153 = arguments.length;
-var i__5898__auto___43154 = (0);
+var len__5897__auto___43266 = arguments.length;
+var i__5898__auto___43267 = (0);
 while(true){
-if((i__5898__auto___43154 < len__5897__auto___43153)){
-args__5903__auto__.push((arguments[i__5898__auto___43154]));
+if((i__5898__auto___43267 < len__5897__auto___43266)){
+args__5903__auto__.push((arguments[i__5898__auto___43267]));
 
-var G__43155 = (i__5898__auto___43154 + (1));
-i__5898__auto___43154 = G__43155;
+var G__43268 = (i__5898__auto___43267 + (1));
+i__5898__auto___43267 = G__43268;
 continue;
 } else {
 }
@@ -275,31 +275,31 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_Camel_Snake_Case_String.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_Camel_Snake_Case_String.cljs$core$IFn$_invoke$arity$variadic = (function (s__42979__auto__,rest__42980__auto__){
-return cljs.core.identity(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.capitalize,clojure.string.capitalize,"_",cljs.core.name(s__42979__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42980__auto__], 0)));
+(camel_snake_kebab.core.__GT_Camel_Snake_Case_String.cljs$core$IFn$_invoke$arity$variadic = (function (s__42995__auto__,rest__42996__auto__){
+return cljs.core.identity(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.capitalize,clojure.string.capitalize,"_",cljs.core.name(s__42995__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42996__auto__], 0)));
 }));
 
 (camel_snake_kebab.core.__GT_Camel_Snake_Case_String.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_Camel_Snake_Case_String.cljs$lang$applyTo = (function (seq43029){
-var G__43030 = cljs.core.first(seq43029);
-var seq43029__$1 = cljs.core.next(seq43029);
+(camel_snake_kebab.core.__GT_Camel_Snake_Case_String.cljs$lang$applyTo = (function (seq43045){
+var G__43046 = cljs.core.first(seq43045);
+var seq43045__$1 = cljs.core.next(seq43045);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43030,seq43029__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43046,seq43045__$1);
 }));
 
 
 camel_snake_kebab.core.__GT_Camel_Snake_Case_Symbol = (function camel_snake_kebab$core$__GT_Camel_Snake_Case_Symbol(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43157 = arguments.length;
-var i__5898__auto___43158 = (0);
+var len__5897__auto___43272 = arguments.length;
+var i__5898__auto___43273 = (0);
 while(true){
-if((i__5898__auto___43158 < len__5897__auto___43157)){
-args__5903__auto__.push((arguments[i__5898__auto___43158]));
+if((i__5898__auto___43273 < len__5897__auto___43272)){
+args__5903__auto__.push((arguments[i__5898__auto___43273]));
 
-var G__43160 = (i__5898__auto___43158 + (1));
-i__5898__auto___43158 = G__43160;
+var G__43274 = (i__5898__auto___43273 + (1));
+i__5898__auto___43273 = G__43274;
 continue;
 } else {
 }
@@ -310,31 +310,31 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_Camel_Snake_Case_Symbol.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_Camel_Snake_Case_Symbol.cljs$core$IFn$_invoke$arity$variadic = (function (s__42979__auto__,rest__42980__auto__){
-return cljs.core.symbol.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.capitalize,clojure.string.capitalize,"_",cljs.core.name(s__42979__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42980__auto__], 0)));
+(camel_snake_kebab.core.__GT_Camel_Snake_Case_Symbol.cljs$core$IFn$_invoke$arity$variadic = (function (s__42995__auto__,rest__42996__auto__){
+return cljs.core.symbol.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.capitalize,clojure.string.capitalize,"_",cljs.core.name(s__42995__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42996__auto__], 0)));
 }));
 
 (camel_snake_kebab.core.__GT_Camel_Snake_Case_Symbol.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_Camel_Snake_Case_Symbol.cljs$lang$applyTo = (function (seq43031){
-var G__43032 = cljs.core.first(seq43031);
-var seq43031__$1 = cljs.core.next(seq43031);
+(camel_snake_kebab.core.__GT_Camel_Snake_Case_Symbol.cljs$lang$applyTo = (function (seq43047){
+var G__43048 = cljs.core.first(seq43047);
+var seq43047__$1 = cljs.core.next(seq43047);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43032,seq43031__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43048,seq43047__$1);
 }));
 
 
 camel_snake_kebab.core.__GT_Camel_Snake_Case_Keyword = (function camel_snake_kebab$core$__GT_Camel_Snake_Case_Keyword(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43161 = arguments.length;
-var i__5898__auto___43162 = (0);
+var len__5897__auto___43282 = arguments.length;
+var i__5898__auto___43283 = (0);
 while(true){
-if((i__5898__auto___43162 < len__5897__auto___43161)){
-args__5903__auto__.push((arguments[i__5898__auto___43162]));
+if((i__5898__auto___43283 < len__5897__auto___43282)){
+args__5903__auto__.push((arguments[i__5898__auto___43283]));
 
-var G__43163 = (i__5898__auto___43162 + (1));
-i__5898__auto___43162 = G__43163;
+var G__43284 = (i__5898__auto___43283 + (1));
+i__5898__auto___43283 = G__43284;
 continue;
 } else {
 }
@@ -345,30 +345,30 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_Camel_Snake_Case_Keyword.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_Camel_Snake_Case_Keyword.cljs$core$IFn$_invoke$arity$variadic = (function (s__42979__auto__,rest__42980__auto__){
-return cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.capitalize,clojure.string.capitalize,"_",cljs.core.name(s__42979__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42980__auto__], 0)));
+(camel_snake_kebab.core.__GT_Camel_Snake_Case_Keyword.cljs$core$IFn$_invoke$arity$variadic = (function (s__42995__auto__,rest__42996__auto__){
+return cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.capitalize,clojure.string.capitalize,"_",cljs.core.name(s__42995__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42996__auto__], 0)));
 }));
 
 (camel_snake_kebab.core.__GT_Camel_Snake_Case_Keyword.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_Camel_Snake_Case_Keyword.cljs$lang$applyTo = (function (seq43033){
-var G__43034 = cljs.core.first(seq43033);
-var seq43033__$1 = cljs.core.next(seq43033);
+(camel_snake_kebab.core.__GT_Camel_Snake_Case_Keyword.cljs$lang$applyTo = (function (seq43052){
+var G__43053 = cljs.core.first(seq43052);
+var seq43052__$1 = cljs.core.next(seq43052);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43034,seq43033__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43053,seq43052__$1);
 }));
 
 camel_snake_kebab.core.__GT_camelCase = (function camel_snake_kebab$core$__GT_camelCase(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43164 = arguments.length;
-var i__5898__auto___43165 = (0);
+var len__5897__auto___43291 = arguments.length;
+var i__5898__auto___43292 = (0);
 while(true){
-if((i__5898__auto___43165 < len__5897__auto___43164)){
-args__5903__auto__.push((arguments[i__5898__auto___43165]));
+if((i__5898__auto___43292 < len__5897__auto___43291)){
+args__5903__auto__.push((arguments[i__5898__auto___43292]));
 
-var G__43167 = (i__5898__auto___43165 + (1));
-i__5898__auto___43165 = G__43167;
+var G__43293 = (i__5898__auto___43292 + (1));
+i__5898__auto___43292 = G__43293;
 continue;
 } else {
 }
@@ -379,34 +379,34 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_camelCase.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_camelCase.cljs$core$IFn$_invoke$arity$variadic = (function (s__42974__auto__,rest__42975__auto__){
-var convert_case__42976__auto__ = (function (p1__42973__42977__auto__){
-return cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.lower_case,clojure.string.capitalize,"",p1__42973__42977__auto__,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42975__auto__], 0));
+(camel_snake_kebab.core.__GT_camelCase.cljs$core$IFn$_invoke$arity$variadic = (function (s__42990__auto__,rest__42991__auto__){
+var convert_case__42992__auto__ = (function (p1__42989__42993__auto__){
+return cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.lower_case,clojure.string.capitalize,"",p1__42989__42993__auto__,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42991__auto__], 0));
 });
-return camel_snake_kebab.internals.alter_name.alter_name(s__42974__auto__,convert_case__42976__auto__);
+return camel_snake_kebab.internals.alter_name.alter_name(s__42990__auto__,convert_case__42992__auto__);
 }));
 
 (camel_snake_kebab.core.__GT_camelCase.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_camelCase.cljs$lang$applyTo = (function (seq43036){
-var G__43038 = cljs.core.first(seq43036);
-var seq43036__$1 = cljs.core.next(seq43036);
+(camel_snake_kebab.core.__GT_camelCase.cljs$lang$applyTo = (function (seq43056){
+var G__43057 = cljs.core.first(seq43056);
+var seq43056__$1 = cljs.core.next(seq43056);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43038,seq43036__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43057,seq43056__$1);
 }));
 
 
 camel_snake_kebab.core.__GT_camelCaseString = (function camel_snake_kebab$core$__GT_camelCaseString(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43170 = arguments.length;
-var i__5898__auto___43171 = (0);
+var len__5897__auto___43296 = arguments.length;
+var i__5898__auto___43297 = (0);
 while(true){
-if((i__5898__auto___43171 < len__5897__auto___43170)){
-args__5903__auto__.push((arguments[i__5898__auto___43171]));
+if((i__5898__auto___43297 < len__5897__auto___43296)){
+args__5903__auto__.push((arguments[i__5898__auto___43297]));
 
-var G__43172 = (i__5898__auto___43171 + (1));
-i__5898__auto___43171 = G__43172;
+var G__43298 = (i__5898__auto___43297 + (1));
+i__5898__auto___43297 = G__43298;
 continue;
 } else {
 }
@@ -417,31 +417,31 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_camelCaseString.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_camelCaseString.cljs$core$IFn$_invoke$arity$variadic = (function (s__42979__auto__,rest__42980__auto__){
-return cljs.core.identity(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.lower_case,clojure.string.capitalize,"",cljs.core.name(s__42979__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42980__auto__], 0)));
+(camel_snake_kebab.core.__GT_camelCaseString.cljs$core$IFn$_invoke$arity$variadic = (function (s__42995__auto__,rest__42996__auto__){
+return cljs.core.identity(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.lower_case,clojure.string.capitalize,"",cljs.core.name(s__42995__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42996__auto__], 0)));
 }));
 
 (camel_snake_kebab.core.__GT_camelCaseString.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_camelCaseString.cljs$lang$applyTo = (function (seq43040){
-var G__43041 = cljs.core.first(seq43040);
-var seq43040__$1 = cljs.core.next(seq43040);
+(camel_snake_kebab.core.__GT_camelCaseString.cljs$lang$applyTo = (function (seq43066){
+var G__43067 = cljs.core.first(seq43066);
+var seq43066__$1 = cljs.core.next(seq43066);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43041,seq43040__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43067,seq43066__$1);
 }));
 
 
 camel_snake_kebab.core.__GT_camelCaseSymbol = (function camel_snake_kebab$core$__GT_camelCaseSymbol(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43173 = arguments.length;
-var i__5898__auto___43174 = (0);
+var len__5897__auto___43299 = arguments.length;
+var i__5898__auto___43300 = (0);
 while(true){
-if((i__5898__auto___43174 < len__5897__auto___43173)){
-args__5903__auto__.push((arguments[i__5898__auto___43174]));
+if((i__5898__auto___43300 < len__5897__auto___43299)){
+args__5903__auto__.push((arguments[i__5898__auto___43300]));
 
-var G__43175 = (i__5898__auto___43174 + (1));
-i__5898__auto___43174 = G__43175;
+var G__43301 = (i__5898__auto___43300 + (1));
+i__5898__auto___43300 = G__43301;
 continue;
 } else {
 }
@@ -452,31 +452,31 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_camelCaseSymbol.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_camelCaseSymbol.cljs$core$IFn$_invoke$arity$variadic = (function (s__42979__auto__,rest__42980__auto__){
-return cljs.core.symbol.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.lower_case,clojure.string.capitalize,"",cljs.core.name(s__42979__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42980__auto__], 0)));
+(camel_snake_kebab.core.__GT_camelCaseSymbol.cljs$core$IFn$_invoke$arity$variadic = (function (s__42995__auto__,rest__42996__auto__){
+return cljs.core.symbol.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.lower_case,clojure.string.capitalize,"",cljs.core.name(s__42995__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42996__auto__], 0)));
 }));
 
 (camel_snake_kebab.core.__GT_camelCaseSymbol.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_camelCaseSymbol.cljs$lang$applyTo = (function (seq43044){
-var G__43045 = cljs.core.first(seq43044);
-var seq43044__$1 = cljs.core.next(seq43044);
+(camel_snake_kebab.core.__GT_camelCaseSymbol.cljs$lang$applyTo = (function (seq43071){
+var G__43072 = cljs.core.first(seq43071);
+var seq43071__$1 = cljs.core.next(seq43071);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43045,seq43044__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43072,seq43071__$1);
 }));
 
 
 camel_snake_kebab.core.__GT_camelCaseKeyword = (function camel_snake_kebab$core$__GT_camelCaseKeyword(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43182 = arguments.length;
-var i__5898__auto___43183 = (0);
+var len__5897__auto___43341 = arguments.length;
+var i__5898__auto___43342 = (0);
 while(true){
-if((i__5898__auto___43183 < len__5897__auto___43182)){
-args__5903__auto__.push((arguments[i__5898__auto___43183]));
+if((i__5898__auto___43342 < len__5897__auto___43341)){
+args__5903__auto__.push((arguments[i__5898__auto___43342]));
 
-var G__43184 = (i__5898__auto___43183 + (1));
-i__5898__auto___43183 = G__43184;
+var G__43343 = (i__5898__auto___43342 + (1));
+i__5898__auto___43342 = G__43343;
 continue;
 } else {
 }
@@ -487,30 +487,30 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_camelCaseKeyword.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_camelCaseKeyword.cljs$core$IFn$_invoke$arity$variadic = (function (s__42979__auto__,rest__42980__auto__){
-return cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.lower_case,clojure.string.capitalize,"",cljs.core.name(s__42979__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42980__auto__], 0)));
+(camel_snake_kebab.core.__GT_camelCaseKeyword.cljs$core$IFn$_invoke$arity$variadic = (function (s__42995__auto__,rest__42996__auto__){
+return cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.lower_case,clojure.string.capitalize,"",cljs.core.name(s__42995__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42996__auto__], 0)));
 }));
 
 (camel_snake_kebab.core.__GT_camelCaseKeyword.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_camelCaseKeyword.cljs$lang$applyTo = (function (seq43048){
-var G__43049 = cljs.core.first(seq43048);
-var seq43048__$1 = cljs.core.next(seq43048);
+(camel_snake_kebab.core.__GT_camelCaseKeyword.cljs$lang$applyTo = (function (seq43073){
+var G__43074 = cljs.core.first(seq43073);
+var seq43073__$1 = cljs.core.next(seq43073);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43049,seq43048__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43074,seq43073__$1);
 }));
 
 camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE = (function camel_snake_kebab$core$__GT_SCREAMING_SNAKE_CASE(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43185 = arguments.length;
-var i__5898__auto___43186 = (0);
+var len__5897__auto___43348 = arguments.length;
+var i__5898__auto___43349 = (0);
 while(true){
-if((i__5898__auto___43186 < len__5897__auto___43185)){
-args__5903__auto__.push((arguments[i__5898__auto___43186]));
+if((i__5898__auto___43349 < len__5897__auto___43348)){
+args__5903__auto__.push((arguments[i__5898__auto___43349]));
 
-var G__43187 = (i__5898__auto___43186 + (1));
-i__5898__auto___43186 = G__43187;
+var G__43350 = (i__5898__auto___43349 + (1));
+i__5898__auto___43349 = G__43350;
 continue;
 } else {
 }
@@ -521,34 +521,34 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE.cljs$core$IFn$_invoke$arity$variadic = (function (s__42974__auto__,rest__42975__auto__){
-var convert_case__42976__auto__ = (function (p1__42973__42977__auto__){
-return cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.upper_case,clojure.string.upper_case,"_",p1__42973__42977__auto__,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42975__auto__], 0));
+(camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE.cljs$core$IFn$_invoke$arity$variadic = (function (s__42990__auto__,rest__42991__auto__){
+var convert_case__42992__auto__ = (function (p1__42989__42993__auto__){
+return cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.upper_case,clojure.string.upper_case,"_",p1__42989__42993__auto__,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42991__auto__], 0));
 });
-return camel_snake_kebab.internals.alter_name.alter_name(s__42974__auto__,convert_case__42976__auto__);
+return camel_snake_kebab.internals.alter_name.alter_name(s__42990__auto__,convert_case__42992__auto__);
 }));
 
 (camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE.cljs$lang$applyTo = (function (seq43051){
-var G__43052 = cljs.core.first(seq43051);
-var seq43051__$1 = cljs.core.next(seq43051);
+(camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE.cljs$lang$applyTo = (function (seq43077){
+var G__43078 = cljs.core.first(seq43077);
+var seq43077__$1 = cljs.core.next(seq43077);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43052,seq43051__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43078,seq43077__$1);
 }));
 
 
 camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE_STRING = (function camel_snake_kebab$core$__GT_SCREAMING_SNAKE_CASE_STRING(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43188 = arguments.length;
-var i__5898__auto___43189 = (0);
+var len__5897__auto___43353 = arguments.length;
+var i__5898__auto___43354 = (0);
 while(true){
-if((i__5898__auto___43189 < len__5897__auto___43188)){
-args__5903__auto__.push((arguments[i__5898__auto___43189]));
+if((i__5898__auto___43354 < len__5897__auto___43353)){
+args__5903__auto__.push((arguments[i__5898__auto___43354]));
 
-var G__43190 = (i__5898__auto___43189 + (1));
-i__5898__auto___43189 = G__43190;
+var G__43355 = (i__5898__auto___43354 + (1));
+i__5898__auto___43354 = G__43355;
 continue;
 } else {
 }
@@ -559,31 +559,31 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE_STRING.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE_STRING.cljs$core$IFn$_invoke$arity$variadic = (function (s__42979__auto__,rest__42980__auto__){
-return cljs.core.identity(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.upper_case,clojure.string.upper_case,"_",cljs.core.name(s__42979__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42980__auto__], 0)));
+(camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE_STRING.cljs$core$IFn$_invoke$arity$variadic = (function (s__42995__auto__,rest__42996__auto__){
+return cljs.core.identity(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.upper_case,clojure.string.upper_case,"_",cljs.core.name(s__42995__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42996__auto__], 0)));
 }));
 
 (camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE_STRING.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE_STRING.cljs$lang$applyTo = (function (seq43055){
-var G__43056 = cljs.core.first(seq43055);
-var seq43055__$1 = cljs.core.next(seq43055);
+(camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE_STRING.cljs$lang$applyTo = (function (seq43079){
+var G__43080 = cljs.core.first(seq43079);
+var seq43079__$1 = cljs.core.next(seq43079);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43056,seq43055__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43080,seq43079__$1);
 }));
 
 
 camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE_SYMBOL = (function camel_snake_kebab$core$__GT_SCREAMING_SNAKE_CASE_SYMBOL(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43191 = arguments.length;
-var i__5898__auto___43192 = (0);
+var len__5897__auto___43372 = arguments.length;
+var i__5898__auto___43373 = (0);
 while(true){
-if((i__5898__auto___43192 < len__5897__auto___43191)){
-args__5903__auto__.push((arguments[i__5898__auto___43192]));
+if((i__5898__auto___43373 < len__5897__auto___43372)){
+args__5903__auto__.push((arguments[i__5898__auto___43373]));
 
-var G__43193 = (i__5898__auto___43192 + (1));
-i__5898__auto___43192 = G__43193;
+var G__43374 = (i__5898__auto___43373 + (1));
+i__5898__auto___43373 = G__43374;
 continue;
 } else {
 }
@@ -594,31 +594,31 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE_SYMBOL.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE_SYMBOL.cljs$core$IFn$_invoke$arity$variadic = (function (s__42979__auto__,rest__42980__auto__){
-return cljs.core.symbol.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.upper_case,clojure.string.upper_case,"_",cljs.core.name(s__42979__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42980__auto__], 0)));
+(camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE_SYMBOL.cljs$core$IFn$_invoke$arity$variadic = (function (s__42995__auto__,rest__42996__auto__){
+return cljs.core.symbol.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.upper_case,clojure.string.upper_case,"_",cljs.core.name(s__42995__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42996__auto__], 0)));
 }));
 
 (camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE_SYMBOL.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE_SYMBOL.cljs$lang$applyTo = (function (seq43058){
-var G__43059 = cljs.core.first(seq43058);
-var seq43058__$1 = cljs.core.next(seq43058);
+(camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE_SYMBOL.cljs$lang$applyTo = (function (seq43083){
+var G__43084 = cljs.core.first(seq43083);
+var seq43083__$1 = cljs.core.next(seq43083);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43059,seq43058__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43084,seq43083__$1);
 }));
 
 
 camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE_KEYWORD = (function camel_snake_kebab$core$__GT_SCREAMING_SNAKE_CASE_KEYWORD(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43196 = arguments.length;
-var i__5898__auto___43197 = (0);
+var len__5897__auto___43375 = arguments.length;
+var i__5898__auto___43376 = (0);
 while(true){
-if((i__5898__auto___43197 < len__5897__auto___43196)){
-args__5903__auto__.push((arguments[i__5898__auto___43197]));
+if((i__5898__auto___43376 < len__5897__auto___43375)){
+args__5903__auto__.push((arguments[i__5898__auto___43376]));
 
-var G__43198 = (i__5898__auto___43197 + (1));
-i__5898__auto___43197 = G__43198;
+var G__43377 = (i__5898__auto___43376 + (1));
+i__5898__auto___43376 = G__43377;
 continue;
 } else {
 }
@@ -629,30 +629,30 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE_KEYWORD.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE_KEYWORD.cljs$core$IFn$_invoke$arity$variadic = (function (s__42979__auto__,rest__42980__auto__){
-return cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.upper_case,clojure.string.upper_case,"_",cljs.core.name(s__42979__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42980__auto__], 0)));
+(camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE_KEYWORD.cljs$core$IFn$_invoke$arity$variadic = (function (s__42995__auto__,rest__42996__auto__){
+return cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.upper_case,clojure.string.upper_case,"_",cljs.core.name(s__42995__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42996__auto__], 0)));
 }));
 
 (camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE_KEYWORD.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE_KEYWORD.cljs$lang$applyTo = (function (seq43062){
-var G__43063 = cljs.core.first(seq43062);
-var seq43062__$1 = cljs.core.next(seq43062);
+(camel_snake_kebab.core.__GT_SCREAMING_SNAKE_CASE_KEYWORD.cljs$lang$applyTo = (function (seq43085){
+var G__43086 = cljs.core.first(seq43085);
+var seq43085__$1 = cljs.core.next(seq43085);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43063,seq43062__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43086,seq43085__$1);
 }));
 
 camel_snake_kebab.core.__GT_snake_case = (function camel_snake_kebab$core$__GT_snake_case(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43199 = arguments.length;
-var i__5898__auto___43200 = (0);
+var len__5897__auto___43385 = arguments.length;
+var i__5898__auto___43386 = (0);
 while(true){
-if((i__5898__auto___43200 < len__5897__auto___43199)){
-args__5903__auto__.push((arguments[i__5898__auto___43200]));
+if((i__5898__auto___43386 < len__5897__auto___43385)){
+args__5903__auto__.push((arguments[i__5898__auto___43386]));
 
-var G__43201 = (i__5898__auto___43200 + (1));
-i__5898__auto___43200 = G__43201;
+var G__43387 = (i__5898__auto___43386 + (1));
+i__5898__auto___43386 = G__43387;
 continue;
 } else {
 }
@@ -663,34 +663,34 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_snake_case.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_snake_case.cljs$core$IFn$_invoke$arity$variadic = (function (s__42974__auto__,rest__42975__auto__){
-var convert_case__42976__auto__ = (function (p1__42973__42977__auto__){
-return cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.lower_case,clojure.string.lower_case,"_",p1__42973__42977__auto__,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42975__auto__], 0));
+(camel_snake_kebab.core.__GT_snake_case.cljs$core$IFn$_invoke$arity$variadic = (function (s__42990__auto__,rest__42991__auto__){
+var convert_case__42992__auto__ = (function (p1__42989__42993__auto__){
+return cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.lower_case,clojure.string.lower_case,"_",p1__42989__42993__auto__,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42991__auto__], 0));
 });
-return camel_snake_kebab.internals.alter_name.alter_name(s__42974__auto__,convert_case__42976__auto__);
+return camel_snake_kebab.internals.alter_name.alter_name(s__42990__auto__,convert_case__42992__auto__);
 }));
 
 (camel_snake_kebab.core.__GT_snake_case.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_snake_case.cljs$lang$applyTo = (function (seq43066){
-var G__43067 = cljs.core.first(seq43066);
-var seq43066__$1 = cljs.core.next(seq43066);
+(camel_snake_kebab.core.__GT_snake_case.cljs$lang$applyTo = (function (seq43090){
+var G__43091 = cljs.core.first(seq43090);
+var seq43090__$1 = cljs.core.next(seq43090);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43067,seq43066__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43091,seq43090__$1);
 }));
 
 
 camel_snake_kebab.core.__GT_snake_case_string = (function camel_snake_kebab$core$__GT_snake_case_string(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43211 = arguments.length;
-var i__5898__auto___43212 = (0);
+var len__5897__auto___43388 = arguments.length;
+var i__5898__auto___43389 = (0);
 while(true){
-if((i__5898__auto___43212 < len__5897__auto___43211)){
-args__5903__auto__.push((arguments[i__5898__auto___43212]));
+if((i__5898__auto___43389 < len__5897__auto___43388)){
+args__5903__auto__.push((arguments[i__5898__auto___43389]));
 
-var G__43213 = (i__5898__auto___43212 + (1));
-i__5898__auto___43212 = G__43213;
+var G__43390 = (i__5898__auto___43389 + (1));
+i__5898__auto___43389 = G__43390;
 continue;
 } else {
 }
@@ -701,31 +701,31 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_snake_case_string.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_snake_case_string.cljs$core$IFn$_invoke$arity$variadic = (function (s__42979__auto__,rest__42980__auto__){
-return cljs.core.identity(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.lower_case,clojure.string.lower_case,"_",cljs.core.name(s__42979__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42980__auto__], 0)));
+(camel_snake_kebab.core.__GT_snake_case_string.cljs$core$IFn$_invoke$arity$variadic = (function (s__42995__auto__,rest__42996__auto__){
+return cljs.core.identity(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.lower_case,clojure.string.lower_case,"_",cljs.core.name(s__42995__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42996__auto__], 0)));
 }));
 
 (camel_snake_kebab.core.__GT_snake_case_string.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_snake_case_string.cljs$lang$applyTo = (function (seq43070){
-var G__43071 = cljs.core.first(seq43070);
-var seq43070__$1 = cljs.core.next(seq43070);
+(camel_snake_kebab.core.__GT_snake_case_string.cljs$lang$applyTo = (function (seq43094){
+var G__43095 = cljs.core.first(seq43094);
+var seq43094__$1 = cljs.core.next(seq43094);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43071,seq43070__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43095,seq43094__$1);
 }));
 
 
 camel_snake_kebab.core.__GT_snake_case_symbol = (function camel_snake_kebab$core$__GT_snake_case_symbol(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43214 = arguments.length;
-var i__5898__auto___43215 = (0);
+var len__5897__auto___43427 = arguments.length;
+var i__5898__auto___43428 = (0);
 while(true){
-if((i__5898__auto___43215 < len__5897__auto___43214)){
-args__5903__auto__.push((arguments[i__5898__auto___43215]));
+if((i__5898__auto___43428 < len__5897__auto___43427)){
+args__5903__auto__.push((arguments[i__5898__auto___43428]));
 
-var G__43216 = (i__5898__auto___43215 + (1));
-i__5898__auto___43215 = G__43216;
+var G__43429 = (i__5898__auto___43428 + (1));
+i__5898__auto___43428 = G__43429;
 continue;
 } else {
 }
@@ -736,31 +736,31 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_snake_case_symbol.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_snake_case_symbol.cljs$core$IFn$_invoke$arity$variadic = (function (s__42979__auto__,rest__42980__auto__){
-return cljs.core.symbol.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.lower_case,clojure.string.lower_case,"_",cljs.core.name(s__42979__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42980__auto__], 0)));
+(camel_snake_kebab.core.__GT_snake_case_symbol.cljs$core$IFn$_invoke$arity$variadic = (function (s__42995__auto__,rest__42996__auto__){
+return cljs.core.symbol.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.lower_case,clojure.string.lower_case,"_",cljs.core.name(s__42995__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42996__auto__], 0)));
 }));
 
 (camel_snake_kebab.core.__GT_snake_case_symbol.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_snake_case_symbol.cljs$lang$applyTo = (function (seq43072){
-var G__43073 = cljs.core.first(seq43072);
-var seq43072__$1 = cljs.core.next(seq43072);
+(camel_snake_kebab.core.__GT_snake_case_symbol.cljs$lang$applyTo = (function (seq43096){
+var G__43097 = cljs.core.first(seq43096);
+var seq43096__$1 = cljs.core.next(seq43096);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43073,seq43072__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43097,seq43096__$1);
 }));
 
 
 camel_snake_kebab.core.__GT_snake_case_keyword = (function camel_snake_kebab$core$__GT_snake_case_keyword(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43217 = arguments.length;
-var i__5898__auto___43218 = (0);
+var len__5897__auto___43430 = arguments.length;
+var i__5898__auto___43431 = (0);
 while(true){
-if((i__5898__auto___43218 < len__5897__auto___43217)){
-args__5903__auto__.push((arguments[i__5898__auto___43218]));
+if((i__5898__auto___43431 < len__5897__auto___43430)){
+args__5903__auto__.push((arguments[i__5898__auto___43431]));
 
-var G__43219 = (i__5898__auto___43218 + (1));
-i__5898__auto___43218 = G__43219;
+var G__43432 = (i__5898__auto___43431 + (1));
+i__5898__auto___43431 = G__43432;
 continue;
 } else {
 }
@@ -771,30 +771,30 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_snake_case_keyword.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_snake_case_keyword.cljs$core$IFn$_invoke$arity$variadic = (function (s__42979__auto__,rest__42980__auto__){
-return cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.lower_case,clojure.string.lower_case,"_",cljs.core.name(s__42979__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42980__auto__], 0)));
+(camel_snake_kebab.core.__GT_snake_case_keyword.cljs$core$IFn$_invoke$arity$variadic = (function (s__42995__auto__,rest__42996__auto__){
+return cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.lower_case,clojure.string.lower_case,"_",cljs.core.name(s__42995__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42996__auto__], 0)));
 }));
 
 (camel_snake_kebab.core.__GT_snake_case_keyword.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_snake_case_keyword.cljs$lang$applyTo = (function (seq43076){
-var G__43077 = cljs.core.first(seq43076);
-var seq43076__$1 = cljs.core.next(seq43076);
+(camel_snake_kebab.core.__GT_snake_case_keyword.cljs$lang$applyTo = (function (seq43098){
+var G__43099 = cljs.core.first(seq43098);
+var seq43098__$1 = cljs.core.next(seq43098);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43077,seq43076__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43099,seq43098__$1);
 }));
 
 camel_snake_kebab.core.__GT_kebab_case = (function camel_snake_kebab$core$__GT_kebab_case(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43220 = arguments.length;
-var i__5898__auto___43221 = (0);
+var len__5897__auto___43438 = arguments.length;
+var i__5898__auto___43439 = (0);
 while(true){
-if((i__5898__auto___43221 < len__5897__auto___43220)){
-args__5903__auto__.push((arguments[i__5898__auto___43221]));
+if((i__5898__auto___43439 < len__5897__auto___43438)){
+args__5903__auto__.push((arguments[i__5898__auto___43439]));
 
-var G__43222 = (i__5898__auto___43221 + (1));
-i__5898__auto___43221 = G__43222;
+var G__43440 = (i__5898__auto___43439 + (1));
+i__5898__auto___43439 = G__43440;
 continue;
 } else {
 }
@@ -805,34 +805,34 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_kebab_case.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_kebab_case.cljs$core$IFn$_invoke$arity$variadic = (function (s__42974__auto__,rest__42975__auto__){
-var convert_case__42976__auto__ = (function (p1__42973__42977__auto__){
-return cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.lower_case,clojure.string.lower_case,"-",p1__42973__42977__auto__,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42975__auto__], 0));
+(camel_snake_kebab.core.__GT_kebab_case.cljs$core$IFn$_invoke$arity$variadic = (function (s__42990__auto__,rest__42991__auto__){
+var convert_case__42992__auto__ = (function (p1__42989__42993__auto__){
+return cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.lower_case,clojure.string.lower_case,"-",p1__42989__42993__auto__,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42991__auto__], 0));
 });
-return camel_snake_kebab.internals.alter_name.alter_name(s__42974__auto__,convert_case__42976__auto__);
+return camel_snake_kebab.internals.alter_name.alter_name(s__42990__auto__,convert_case__42992__auto__);
 }));
 
 (camel_snake_kebab.core.__GT_kebab_case.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_kebab_case.cljs$lang$applyTo = (function (seq43084){
-var G__43085 = cljs.core.first(seq43084);
-var seq43084__$1 = cljs.core.next(seq43084);
+(camel_snake_kebab.core.__GT_kebab_case.cljs$lang$applyTo = (function (seq43102){
+var G__43103 = cljs.core.first(seq43102);
+var seq43102__$1 = cljs.core.next(seq43102);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43085,seq43084__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43103,seq43102__$1);
 }));
 
 
 camel_snake_kebab.core.__GT_kebab_case_string = (function camel_snake_kebab$core$__GT_kebab_case_string(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43223 = arguments.length;
-var i__5898__auto___43224 = (0);
+var len__5897__auto___43442 = arguments.length;
+var i__5898__auto___43443 = (0);
 while(true){
-if((i__5898__auto___43224 < len__5897__auto___43223)){
-args__5903__auto__.push((arguments[i__5898__auto___43224]));
+if((i__5898__auto___43443 < len__5897__auto___43442)){
+args__5903__auto__.push((arguments[i__5898__auto___43443]));
 
-var G__43225 = (i__5898__auto___43224 + (1));
-i__5898__auto___43224 = G__43225;
+var G__43444 = (i__5898__auto___43443 + (1));
+i__5898__auto___43443 = G__43444;
 continue;
 } else {
 }
@@ -843,31 +843,31 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_kebab_case_string.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_kebab_case_string.cljs$core$IFn$_invoke$arity$variadic = (function (s__42979__auto__,rest__42980__auto__){
-return cljs.core.identity(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.lower_case,clojure.string.lower_case,"-",cljs.core.name(s__42979__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42980__auto__], 0)));
+(camel_snake_kebab.core.__GT_kebab_case_string.cljs$core$IFn$_invoke$arity$variadic = (function (s__42995__auto__,rest__42996__auto__){
+return cljs.core.identity(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.lower_case,clojure.string.lower_case,"-",cljs.core.name(s__42995__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42996__auto__], 0)));
 }));
 
 (camel_snake_kebab.core.__GT_kebab_case_string.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_kebab_case_string.cljs$lang$applyTo = (function (seq43088){
-var G__43089 = cljs.core.first(seq43088);
-var seq43088__$1 = cljs.core.next(seq43088);
+(camel_snake_kebab.core.__GT_kebab_case_string.cljs$lang$applyTo = (function (seq43107){
+var G__43108 = cljs.core.first(seq43107);
+var seq43107__$1 = cljs.core.next(seq43107);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43089,seq43088__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43108,seq43107__$1);
 }));
 
 
 camel_snake_kebab.core.__GT_kebab_case_symbol = (function camel_snake_kebab$core$__GT_kebab_case_symbol(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43226 = arguments.length;
-var i__5898__auto___43227 = (0);
+var len__5897__auto___43450 = arguments.length;
+var i__5898__auto___43451 = (0);
 while(true){
-if((i__5898__auto___43227 < len__5897__auto___43226)){
-args__5903__auto__.push((arguments[i__5898__auto___43227]));
+if((i__5898__auto___43451 < len__5897__auto___43450)){
+args__5903__auto__.push((arguments[i__5898__auto___43451]));
 
-var G__43228 = (i__5898__auto___43227 + (1));
-i__5898__auto___43227 = G__43228;
+var G__43452 = (i__5898__auto___43451 + (1));
+i__5898__auto___43451 = G__43452;
 continue;
 } else {
 }
@@ -878,31 +878,31 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_kebab_case_symbol.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_kebab_case_symbol.cljs$core$IFn$_invoke$arity$variadic = (function (s__42979__auto__,rest__42980__auto__){
-return cljs.core.symbol.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.lower_case,clojure.string.lower_case,"-",cljs.core.name(s__42979__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42980__auto__], 0)));
+(camel_snake_kebab.core.__GT_kebab_case_symbol.cljs$core$IFn$_invoke$arity$variadic = (function (s__42995__auto__,rest__42996__auto__){
+return cljs.core.symbol.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.lower_case,clojure.string.lower_case,"-",cljs.core.name(s__42995__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42996__auto__], 0)));
 }));
 
 (camel_snake_kebab.core.__GT_kebab_case_symbol.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_kebab_case_symbol.cljs$lang$applyTo = (function (seq43090){
-var G__43091 = cljs.core.first(seq43090);
-var seq43090__$1 = cljs.core.next(seq43090);
+(camel_snake_kebab.core.__GT_kebab_case_symbol.cljs$lang$applyTo = (function (seq43114){
+var G__43115 = cljs.core.first(seq43114);
+var seq43114__$1 = cljs.core.next(seq43114);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43091,seq43090__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43115,seq43114__$1);
 }));
 
 
 camel_snake_kebab.core.__GT_kebab_case_keyword = (function camel_snake_kebab$core$__GT_kebab_case_keyword(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43231 = arguments.length;
-var i__5898__auto___43232 = (0);
+var len__5897__auto___43486 = arguments.length;
+var i__5898__auto___43487 = (0);
 while(true){
-if((i__5898__auto___43232 < len__5897__auto___43231)){
-args__5903__auto__.push((arguments[i__5898__auto___43232]));
+if((i__5898__auto___43487 < len__5897__auto___43486)){
+args__5903__auto__.push((arguments[i__5898__auto___43487]));
 
-var G__43233 = (i__5898__auto___43232 + (1));
-i__5898__auto___43232 = G__43233;
+var G__43488 = (i__5898__auto___43487 + (1));
+i__5898__auto___43487 = G__43488;
 continue;
 } else {
 }
@@ -913,30 +913,30 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_kebab_case_keyword.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_kebab_case_keyword.cljs$core$IFn$_invoke$arity$variadic = (function (s__42979__auto__,rest__42980__auto__){
-return cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.lower_case,clojure.string.lower_case,"-",cljs.core.name(s__42979__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42980__auto__], 0)));
+(camel_snake_kebab.core.__GT_kebab_case_keyword.cljs$core$IFn$_invoke$arity$variadic = (function (s__42995__auto__,rest__42996__auto__){
+return cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,clojure.string.lower_case,clojure.string.lower_case,"-",cljs.core.name(s__42995__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42996__auto__], 0)));
 }));
 
 (camel_snake_kebab.core.__GT_kebab_case_keyword.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_kebab_case_keyword.cljs$lang$applyTo = (function (seq43093){
-var G__43094 = cljs.core.first(seq43093);
-var seq43093__$1 = cljs.core.next(seq43093);
+(camel_snake_kebab.core.__GT_kebab_case_keyword.cljs$lang$applyTo = (function (seq43122){
+var G__43123 = cljs.core.first(seq43122);
+var seq43122__$1 = cljs.core.next(seq43122);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43094,seq43093__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43123,seq43122__$1);
 }));
 
 camel_snake_kebab.core.__GT_HTTP_Header_Case = (function camel_snake_kebab$core$__GT_HTTP_Header_Case(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43241 = arguments.length;
-var i__5898__auto___43242 = (0);
+var len__5897__auto___43489 = arguments.length;
+var i__5898__auto___43490 = (0);
 while(true){
-if((i__5898__auto___43242 < len__5897__auto___43241)){
-args__5903__auto__.push((arguments[i__5898__auto___43242]));
+if((i__5898__auto___43490 < len__5897__auto___43489)){
+args__5903__auto__.push((arguments[i__5898__auto___43490]));
 
-var G__43243 = (i__5898__auto___43242 + (1));
-i__5898__auto___43242 = G__43243;
+var G__43491 = (i__5898__auto___43490 + (1));
+i__5898__auto___43490 = G__43491;
 continue;
 } else {
 }
@@ -947,34 +947,34 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_HTTP_Header_Case.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_HTTP_Header_Case.cljs$core$IFn$_invoke$arity$variadic = (function (s__42974__auto__,rest__42975__auto__){
-var convert_case__42976__auto__ = (function (p1__42973__42977__auto__){
-return cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,camel_snake_kebab.internals.misc.capitalize_http_header,camel_snake_kebab.internals.misc.capitalize_http_header,"-",p1__42973__42977__auto__,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42975__auto__], 0));
+(camel_snake_kebab.core.__GT_HTTP_Header_Case.cljs$core$IFn$_invoke$arity$variadic = (function (s__42990__auto__,rest__42991__auto__){
+var convert_case__42992__auto__ = (function (p1__42989__42993__auto__){
+return cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,camel_snake_kebab.internals.misc.capitalize_http_header,camel_snake_kebab.internals.misc.capitalize_http_header,"-",p1__42989__42993__auto__,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42991__auto__], 0));
 });
-return camel_snake_kebab.internals.alter_name.alter_name(s__42974__auto__,convert_case__42976__auto__);
+return camel_snake_kebab.internals.alter_name.alter_name(s__42990__auto__,convert_case__42992__auto__);
 }));
 
 (camel_snake_kebab.core.__GT_HTTP_Header_Case.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_HTTP_Header_Case.cljs$lang$applyTo = (function (seq43098){
-var G__43099 = cljs.core.first(seq43098);
-var seq43098__$1 = cljs.core.next(seq43098);
+(camel_snake_kebab.core.__GT_HTTP_Header_Case.cljs$lang$applyTo = (function (seq43132){
+var G__43133 = cljs.core.first(seq43132);
+var seq43132__$1 = cljs.core.next(seq43132);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43099,seq43098__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43133,seq43132__$1);
 }));
 
 
 camel_snake_kebab.core.__GT_HTTP_Header_Case_String = (function camel_snake_kebab$core$__GT_HTTP_Header_Case_String(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43244 = arguments.length;
-var i__5898__auto___43245 = (0);
+var len__5897__auto___43498 = arguments.length;
+var i__5898__auto___43499 = (0);
 while(true){
-if((i__5898__auto___43245 < len__5897__auto___43244)){
-args__5903__auto__.push((arguments[i__5898__auto___43245]));
+if((i__5898__auto___43499 < len__5897__auto___43498)){
+args__5903__auto__.push((arguments[i__5898__auto___43499]));
 
-var G__43247 = (i__5898__auto___43245 + (1));
-i__5898__auto___43245 = G__43247;
+var G__43500 = (i__5898__auto___43499 + (1));
+i__5898__auto___43499 = G__43500;
 continue;
 } else {
 }
@@ -985,31 +985,31 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_HTTP_Header_Case_String.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_HTTP_Header_Case_String.cljs$core$IFn$_invoke$arity$variadic = (function (s__42979__auto__,rest__42980__auto__){
-return cljs.core.identity(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,camel_snake_kebab.internals.misc.capitalize_http_header,camel_snake_kebab.internals.misc.capitalize_http_header,"-",cljs.core.name(s__42979__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42980__auto__], 0)));
+(camel_snake_kebab.core.__GT_HTTP_Header_Case_String.cljs$core$IFn$_invoke$arity$variadic = (function (s__42995__auto__,rest__42996__auto__){
+return cljs.core.identity(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,camel_snake_kebab.internals.misc.capitalize_http_header,camel_snake_kebab.internals.misc.capitalize_http_header,"-",cljs.core.name(s__42995__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42996__auto__], 0)));
 }));
 
 (camel_snake_kebab.core.__GT_HTTP_Header_Case_String.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_HTTP_Header_Case_String.cljs$lang$applyTo = (function (seq43101){
-var G__43102 = cljs.core.first(seq43101);
-var seq43101__$1 = cljs.core.next(seq43101);
+(camel_snake_kebab.core.__GT_HTTP_Header_Case_String.cljs$lang$applyTo = (function (seq43135){
+var G__43136 = cljs.core.first(seq43135);
+var seq43135__$1 = cljs.core.next(seq43135);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43102,seq43101__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43136,seq43135__$1);
 }));
 
 
 camel_snake_kebab.core.__GT_HTTP_Header_Case_Symbol = (function camel_snake_kebab$core$__GT_HTTP_Header_Case_Symbol(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43248 = arguments.length;
-var i__5898__auto___43249 = (0);
+var len__5897__auto___43501 = arguments.length;
+var i__5898__auto___43502 = (0);
 while(true){
-if((i__5898__auto___43249 < len__5897__auto___43248)){
-args__5903__auto__.push((arguments[i__5898__auto___43249]));
+if((i__5898__auto___43502 < len__5897__auto___43501)){
+args__5903__auto__.push((arguments[i__5898__auto___43502]));
 
-var G__43250 = (i__5898__auto___43249 + (1));
-i__5898__auto___43249 = G__43250;
+var G__43503 = (i__5898__auto___43502 + (1));
+i__5898__auto___43502 = G__43503;
 continue;
 } else {
 }
@@ -1020,31 +1020,31 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_HTTP_Header_Case_Symbol.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_HTTP_Header_Case_Symbol.cljs$core$IFn$_invoke$arity$variadic = (function (s__42979__auto__,rest__42980__auto__){
-return cljs.core.symbol.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,camel_snake_kebab.internals.misc.capitalize_http_header,camel_snake_kebab.internals.misc.capitalize_http_header,"-",cljs.core.name(s__42979__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42980__auto__], 0)));
+(camel_snake_kebab.core.__GT_HTTP_Header_Case_Symbol.cljs$core$IFn$_invoke$arity$variadic = (function (s__42995__auto__,rest__42996__auto__){
+return cljs.core.symbol.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,camel_snake_kebab.internals.misc.capitalize_http_header,camel_snake_kebab.internals.misc.capitalize_http_header,"-",cljs.core.name(s__42995__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42996__auto__], 0)));
 }));
 
 (camel_snake_kebab.core.__GT_HTTP_Header_Case_Symbol.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_HTTP_Header_Case_Symbol.cljs$lang$applyTo = (function (seq43105){
-var G__43106 = cljs.core.first(seq43105);
-var seq43105__$1 = cljs.core.next(seq43105);
+(camel_snake_kebab.core.__GT_HTTP_Header_Case_Symbol.cljs$lang$applyTo = (function (seq43139){
+var G__43140 = cljs.core.first(seq43139);
+var seq43139__$1 = cljs.core.next(seq43139);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43106,seq43105__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43140,seq43139__$1);
 }));
 
 
 camel_snake_kebab.core.__GT_HTTP_Header_Case_Keyword = (function camel_snake_kebab$core$__GT_HTTP_Header_Case_Keyword(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___43252 = arguments.length;
-var i__5898__auto___43253 = (0);
+var len__5897__auto___43532 = arguments.length;
+var i__5898__auto___43533 = (0);
 while(true){
-if((i__5898__auto___43253 < len__5897__auto___43252)){
-args__5903__auto__.push((arguments[i__5898__auto___43253]));
+if((i__5898__auto___43533 < len__5897__auto___43532)){
+args__5903__auto__.push((arguments[i__5898__auto___43533]));
 
-var G__43254 = (i__5898__auto___43253 + (1));
-i__5898__auto___43253 = G__43254;
+var G__43534 = (i__5898__auto___43533 + (1));
+i__5898__auto___43533 = G__43534;
 continue;
 } else {
 }
@@ -1055,18 +1055,18 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.core.__GT_HTTP_Header_Case_Keyword.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.core.__GT_HTTP_Header_Case_Keyword.cljs$core$IFn$_invoke$arity$variadic = (function (s__42979__auto__,rest__42980__auto__){
-return cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,camel_snake_kebab.internals.misc.capitalize_http_header,camel_snake_kebab.internals.misc.capitalize_http_header,"-",cljs.core.name(s__42979__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42980__auto__], 0)));
+(camel_snake_kebab.core.__GT_HTTP_Header_Case_Keyword.cljs$core$IFn$_invoke$arity$variadic = (function (s__42995__auto__,rest__42996__auto__){
+return cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(camel_snake_kebab.internals.misc.convert_case,camel_snake_kebab.internals.misc.capitalize_http_header,camel_snake_kebab.internals.misc.capitalize_http_header,"-",cljs.core.name(s__42995__auto__),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest__42996__auto__], 0)));
 }));
 
 (camel_snake_kebab.core.__GT_HTTP_Header_Case_Keyword.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(camel_snake_kebab.core.__GT_HTTP_Header_Case_Keyword.cljs$lang$applyTo = (function (seq43110){
-var G__43111 = cljs.core.first(seq43110);
-var seq43110__$1 = cljs.core.next(seq43110);
+(camel_snake_kebab.core.__GT_HTTP_Header_Case_Keyword.cljs$lang$applyTo = (function (seq43153){
+var G__43154 = cljs.core.first(seq43153);
+var seq43153__$1 = cljs.core.next(seq43153);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43111,seq43110__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__43154,seq43153__$1);
 }));
 
 

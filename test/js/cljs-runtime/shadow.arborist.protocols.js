@@ -8,7 +8,7 @@ shadow.arborist.protocols.svg_ns = "http://www.w3.org/2000/svg";
  */
 shadow.arborist.protocols.IManaged = function(){};
 
-var shadow$arborist$protocols$IManaged$supports_QMARK_$dyn_78854 = (function (this$,next){
+var shadow$arborist$protocols$IManaged$supports_QMARK_$dyn_79133 = (function (this$,next){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (shadow.arborist.protocols.supports_QMARK_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -26,11 +26,11 @@ shadow.arborist.protocols.supports_QMARK_ = (function shadow$arborist$protocols$
 if((((!((this$ == null)))) && ((!((this$.shadow$arborist$protocols$IManaged$supports_QMARK_$arity$2 == null)))))){
 return this$.shadow$arborist$protocols$IManaged$supports_QMARK_$arity$2(this$,next);
 } else {
-return shadow$arborist$protocols$IManaged$supports_QMARK_$dyn_78854(this$,next);
+return shadow$arborist$protocols$IManaged$supports_QMARK_$dyn_79133(this$,next);
 }
 });
 
-var shadow$arborist$protocols$IManaged$dom_sync_BANG_$dyn_78857 = (function (this$,next){
+var shadow$arborist$protocols$IManaged$dom_sync_BANG_$dyn_79134 = (function (this$,next){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (shadow.arborist.protocols.dom_sync_BANG_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -48,11 +48,11 @@ shadow.arborist.protocols.dom_sync_BANG_ = (function shadow$arborist$protocols$d
 if((((!((this$ == null)))) && ((!((this$.shadow$arborist$protocols$IManaged$dom_sync_BANG_$arity$2 == null)))))){
 return this$.shadow$arborist$protocols$IManaged$dom_sync_BANG_$arity$2(this$,next);
 } else {
-return shadow$arborist$protocols$IManaged$dom_sync_BANG_$dyn_78857(this$,next);
+return shadow$arborist$protocols$IManaged$dom_sync_BANG_$dyn_79134(this$,next);
 }
 });
 
-var shadow$arborist$protocols$IManaged$dom_insert$dyn_78862 = (function (this$,parent,anchor){
+var shadow$arborist$protocols$IManaged$dom_insert$dyn_79138 = (function (this$,parent,anchor){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (shadow.arborist.protocols.dom_insert[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -70,11 +70,11 @@ shadow.arborist.protocols.dom_insert = (function shadow$arborist$protocols$dom_i
 if((((!((this$ == null)))) && ((!((this$.shadow$arborist$protocols$IManaged$dom_insert$arity$3 == null)))))){
 return this$.shadow$arborist$protocols$IManaged$dom_insert$arity$3(this$,parent,anchor);
 } else {
-return shadow$arborist$protocols$IManaged$dom_insert$dyn_78862(this$,parent,anchor);
+return shadow$arborist$protocols$IManaged$dom_insert$dyn_79138(this$,parent,anchor);
 }
 });
 
-var shadow$arborist$protocols$IManaged$dom_first$dyn_78867 = (function (this$){
+var shadow$arborist$protocols$IManaged$dom_first$dyn_79140 = (function (this$){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (shadow.arborist.protocols.dom_first[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -92,11 +92,11 @@ shadow.arborist.protocols.dom_first = (function shadow$arborist$protocols$dom_fi
 if((((!((this$ == null)))) && ((!((this$.shadow$arborist$protocols$IManaged$dom_first$arity$1 == null)))))){
 return this$.shadow$arborist$protocols$IManaged$dom_first$arity$1(this$);
 } else {
-return shadow$arborist$protocols$IManaged$dom_first$dyn_78867(this$);
+return shadow$arborist$protocols$IManaged$dom_first$dyn_79140(this$);
 }
 });
 
-var shadow$arborist$protocols$IManaged$dom_entered_BANG_$dyn_78868 = (function (this$){
+var shadow$arborist$protocols$IManaged$dom_entered_BANG_$dyn_79144 = (function (this$){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (shadow.arborist.protocols.dom_entered_BANG_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -114,11 +114,11 @@ shadow.arborist.protocols.dom_entered_BANG_ = (function shadow$arborist$protocol
 if((((!((this$ == null)))) && ((!((this$.shadow$arborist$protocols$IManaged$dom_entered_BANG_$arity$1 == null)))))){
 return this$.shadow$arborist$protocols$IManaged$dom_entered_BANG_$arity$1(this$);
 } else {
-return shadow$arborist$protocols$IManaged$dom_entered_BANG_$dyn_78868(this$);
+return shadow$arborist$protocols$IManaged$dom_entered_BANG_$dyn_79144(this$);
 }
 });
 
-var shadow$arborist$protocols$IManaged$destroy_BANG_$dyn_78871 = (function (this$,dom_remove_QMARK_){
+var shadow$arborist$protocols$IManaged$destroy_BANG_$dyn_79148 = (function (this$,dom_remove_QMARK_){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (shadow.arborist.protocols.destroy_BANG_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -136,7 +136,7 @@ shadow.arborist.protocols.destroy_BANG_ = (function shadow$arborist$protocols$de
 if((((!((this$ == null)))) && ((!((this$.shadow$arborist$protocols$IManaged$destroy_BANG_$arity$2 == null)))))){
 return this$.shadow$arborist$protocols$IManaged$destroy_BANG_$arity$2(this$,dom_remove_QMARK_);
 } else {
-return shadow$arborist$protocols$IManaged$destroy_BANG_$dyn_78871(this$,dom_remove_QMARK_);
+return shadow$arborist$protocols$IManaged$destroy_BANG_$dyn_79148(this$,dom_remove_QMARK_);
 }
 });
 
@@ -146,7 +146,7 @@ return shadow$arborist$protocols$IManaged$destroy_BANG_$dyn_78871(this$,dom_remo
  */
 shadow.arborist.protocols.IDirectUpdate = function(){};
 
-var shadow$arborist$protocols$IDirectUpdate$update_BANG_$dyn_78877 = (function (this$,next){
+var shadow$arborist$protocols$IDirectUpdate$update_BANG_$dyn_79151 = (function (this$,next){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (shadow.arborist.protocols.update_BANG_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -164,7 +164,7 @@ shadow.arborist.protocols.update_BANG_ = (function shadow$arborist$protocols$upd
 if((((!((this$ == null)))) && ((!((this$.shadow$arborist$protocols$IDirectUpdate$update_BANG_$arity$2 == null)))))){
 return this$.shadow$arborist$protocols$IDirectUpdate$update_BANG_$arity$2(this$,next);
 } else {
-return shadow$arborist$protocols$IDirectUpdate$update_BANG_$dyn_78877(this$,next);
+return shadow$arborist$protocols$IDirectUpdate$update_BANG_$dyn_79151(this$,next);
 }
 });
 
@@ -174,7 +174,7 @@ return shadow$arborist$protocols$IDirectUpdate$update_BANG_$dyn_78877(this$,next
  */
 shadow.arborist.protocols.IConstruct = function(){};
 
-var shadow$arborist$protocols$IConstruct$as_managed$dyn_78881 = (function (this$,env){
+var shadow$arborist$protocols$IConstruct$as_managed$dyn_79153 = (function (this$,env){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (shadow.arborist.protocols.as_managed[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -197,7 +197,7 @@ return (meta_impl__5521__auto__.cljs$core$IFn$_invoke$arity$2 ? meta_impl__5521_
 if((((!((this$ == null)))) && ((!((this$.shadow$arborist$protocols$IConstruct$as_managed$arity$2 == null)))))){
 return this$.shadow$arborist$protocols$IConstruct$as_managed$arity$2(this$,env);
 } else {
-return shadow$arborist$protocols$IConstruct$as_managed$dyn_78881(this$,env);
+return shadow$arborist$protocols$IConstruct$as_managed$dyn_79153(this$,env);
 }
 }
 });
@@ -223,7 +223,7 @@ return and__5160__auto__;
  */
 shadow.arborist.protocols.IHandleDOMEvents = function(){};
 
-var shadow$arborist$protocols$IHandleDOMEvents$validate_dom_event_value_BANG_$dyn_78885 = (function (this$,env,event,value){
+var shadow$arborist$protocols$IHandleDOMEvents$validate_dom_event_value_BANG_$dyn_79155 = (function (this$,env,event,value){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (shadow.arborist.protocols.validate_dom_event_value_BANG_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -241,11 +241,11 @@ shadow.arborist.protocols.validate_dom_event_value_BANG_ = (function shadow$arbo
 if((((!((this$ == null)))) && ((!((this$.shadow$arborist$protocols$IHandleDOMEvents$validate_dom_event_value_BANG_$arity$4 == null)))))){
 return this$.shadow$arborist$protocols$IHandleDOMEvents$validate_dom_event_value_BANG_$arity$4(this$,env,event,value);
 } else {
-return shadow$arborist$protocols$IHandleDOMEvents$validate_dom_event_value_BANG_$dyn_78885(this$,env,event,value);
+return shadow$arborist$protocols$IHandleDOMEvents$validate_dom_event_value_BANG_$dyn_79155(this$,env,event,value);
 }
 });
 
-var shadow$arborist$protocols$IHandleDOMEvents$handle_dom_event_BANG_$dyn_78886 = (function (this$,env,event,ev_value,dom_event){
+var shadow$arborist$protocols$IHandleDOMEvents$handle_dom_event_BANG_$dyn_79159 = (function (this$,env,event,ev_value,dom_event){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (shadow.arborist.protocols.handle_dom_event_BANG_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -263,7 +263,7 @@ shadow.arborist.protocols.handle_dom_event_BANG_ = (function shadow$arborist$pro
 if((((!((this$ == null)))) && ((!((this$.shadow$arborist$protocols$IHandleDOMEvents$handle_dom_event_BANG_$arity$5 == null)))))){
 return this$.shadow$arborist$protocols$IHandleDOMEvents$handle_dom_event_BANG_$arity$5(this$,env,event,ev_value,dom_event);
 } else {
-return shadow$arborist$protocols$IHandleDOMEvents$handle_dom_event_BANG_$dyn_78886(this$,env,event,ev_value,dom_event);
+return shadow$arborist$protocols$IHandleDOMEvents$handle_dom_event_BANG_$dyn_79159(this$,env,event,ev_value,dom_event);
 }
 });
 

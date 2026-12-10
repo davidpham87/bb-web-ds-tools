@@ -6,10 +6,10 @@ import "./re_frame.loggers.js";
 import "./re_frame.trace.js";
 goog.provide('re_frame.router');
 re_frame.router.later_fns = new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"flush-dom","flush-dom",-933676816),(function (f){
-var G__27333 = (function (){
+var G__27420 = (function (){
 return (re_frame.interop.next_tick.cljs$core$IFn$_invoke$arity$1 ? re_frame.interop.next_tick.cljs$core$IFn$_invoke$arity$1(f) : re_frame.interop.next_tick.call(null,f));
 });
-return (re_frame.interop.after_render.cljs$core$IFn$_invoke$arity$1 ? re_frame.interop.after_render.cljs$core$IFn$_invoke$arity$1(G__27333) : re_frame.interop.after_render.call(null,G__27333));
+return (re_frame.interop.after_render.cljs$core$IFn$_invoke$arity$1 ? re_frame.interop.after_render.cljs$core$IFn$_invoke$arity$1(G__27420) : re_frame.interop.after_render.call(null,G__27420));
 }),new cljs.core.Keyword(null,"yield","yield",177875009),re_frame.interop.next_tick], null);
 
 /**
@@ -17,7 +17,7 @@ return (re_frame.interop.after_render.cljs$core$IFn$_invoke$arity$1 ? re_frame.i
  */
 re_frame.router.IEventQueue = function(){};
 
-var re_frame$router$IEventQueue$push$dyn_27534 = (function (this$,event){
+var re_frame$router$IEventQueue$push$dyn_27546 = (function (this$,event){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (re_frame.router.push[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -35,11 +35,11 @@ re_frame.router.push = (function re_frame$router$push(this$,event){
 if((((!((this$ == null)))) && ((!((this$.re_frame$router$IEventQueue$push$arity$2 == null)))))){
 return this$.re_frame$router$IEventQueue$push$arity$2(this$,event);
 } else {
-return re_frame$router$IEventQueue$push$dyn_27534(this$,event);
+return re_frame$router$IEventQueue$push$dyn_27546(this$,event);
 }
 });
 
-var re_frame$router$IEventQueue$add_post_event_callback$dyn_27543 = (function (this$,id,callback_fn){
+var re_frame$router$IEventQueue$add_post_event_callback$dyn_27547 = (function (this$,id,callback_fn){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (re_frame.router.add_post_event_callback[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -57,11 +57,11 @@ re_frame.router.add_post_event_callback = (function re_frame$router$add_post_eve
 if((((!((this$ == null)))) && ((!((this$.re_frame$router$IEventQueue$add_post_event_callback$arity$3 == null)))))){
 return this$.re_frame$router$IEventQueue$add_post_event_callback$arity$3(this$,id,callback_fn);
 } else {
-return re_frame$router$IEventQueue$add_post_event_callback$dyn_27543(this$,id,callback_fn);
+return re_frame$router$IEventQueue$add_post_event_callback$dyn_27547(this$,id,callback_fn);
 }
 });
 
-var re_frame$router$IEventQueue$remove_post_event_callback$dyn_27544 = (function (this$,id){
+var re_frame$router$IEventQueue$remove_post_event_callback$dyn_27548 = (function (this$,id){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (re_frame.router.remove_post_event_callback[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -79,7 +79,7 @@ re_frame.router.remove_post_event_callback = (function re_frame$router$remove_po
 if((((!((this$ == null)))) && ((!((this$.re_frame$router$IEventQueue$remove_post_event_callback$arity$2 == null)))))){
 return this$.re_frame$router$IEventQueue$remove_post_event_callback$arity$2(this$,id);
 } else {
-return re_frame$router$IEventQueue$remove_post_event_callback$dyn_27544(this$,id);
+return re_frame$router$IEventQueue$remove_post_event_callback$dyn_27548(this$,id);
 }
 });
 
@@ -105,7 +105,7 @@ return re_frame$router$IEventQueue$purge$dyn_27549(this$);
 }
 });
 
-var re_frame$router$IEventQueue$_fsm_trigger$dyn_27551 = (function (this$,trigger,arg){
+var re_frame$router$IEventQueue$_fsm_trigger$dyn_27553 = (function (this$,trigger,arg){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (re_frame.router._fsm_trigger[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -123,11 +123,11 @@ re_frame.router._fsm_trigger = (function re_frame$router$_fsm_trigger(this$,trig
 if((((!((this$ == null)))) && ((!((this$.re_frame$router$IEventQueue$_fsm_trigger$arity$3 == null)))))){
 return this$.re_frame$router$IEventQueue$_fsm_trigger$arity$3(this$,trigger,arg);
 } else {
-return re_frame$router$IEventQueue$_fsm_trigger$dyn_27551(this$,trigger,arg);
+return re_frame$router$IEventQueue$_fsm_trigger$dyn_27553(this$,trigger,arg);
 }
 });
 
-var re_frame$router$IEventQueue$_add_event$dyn_27559 = (function (this$,event){
+var re_frame$router$IEventQueue$_add_event$dyn_27555 = (function (this$,event){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (re_frame.router._add_event[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -145,11 +145,11 @@ re_frame.router._add_event = (function re_frame$router$_add_event(this$,event){
 if((((!((this$ == null)))) && ((!((this$.re_frame$router$IEventQueue$_add_event$arity$2 == null)))))){
 return this$.re_frame$router$IEventQueue$_add_event$arity$2(this$,event);
 } else {
-return re_frame$router$IEventQueue$_add_event$dyn_27559(this$,event);
+return re_frame$router$IEventQueue$_add_event$dyn_27555(this$,event);
 }
 });
 
-var re_frame$router$IEventQueue$_process_1st_event_in_queue$dyn_27560 = (function (this$){
+var re_frame$router$IEventQueue$_process_1st_event_in_queue$dyn_27557 = (function (this$){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (re_frame.router._process_1st_event_in_queue[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -167,11 +167,11 @@ re_frame.router._process_1st_event_in_queue = (function re_frame$router$_process
 if((((!((this$ == null)))) && ((!((this$.re_frame$router$IEventQueue$_process_1st_event_in_queue$arity$1 == null)))))){
 return this$.re_frame$router$IEventQueue$_process_1st_event_in_queue$arity$1(this$);
 } else {
-return re_frame$router$IEventQueue$_process_1st_event_in_queue$dyn_27560(this$);
+return re_frame$router$IEventQueue$_process_1st_event_in_queue$dyn_27557(this$);
 }
 });
 
-var re_frame$router$IEventQueue$_run_next_tick$dyn_27564 = (function (this$){
+var re_frame$router$IEventQueue$_run_next_tick$dyn_27560 = (function (this$){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (re_frame.router._run_next_tick[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -189,11 +189,11 @@ re_frame.router._run_next_tick = (function re_frame$router$_run_next_tick(this$)
 if((((!((this$ == null)))) && ((!((this$.re_frame$router$IEventQueue$_run_next_tick$arity$1 == null)))))){
 return this$.re_frame$router$IEventQueue$_run_next_tick$arity$1(this$);
 } else {
-return re_frame$router$IEventQueue$_run_next_tick$dyn_27564(this$);
+return re_frame$router$IEventQueue$_run_next_tick$dyn_27560(this$);
 }
 });
 
-var re_frame$router$IEventQueue$_run_queue$dyn_27575 = (function (this$){
+var re_frame$router$IEventQueue$_run_queue$dyn_27561 = (function (this$){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (re_frame.router._run_queue[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -211,11 +211,11 @@ re_frame.router._run_queue = (function re_frame$router$_run_queue(this$){
 if((((!((this$ == null)))) && ((!((this$.re_frame$router$IEventQueue$_run_queue$arity$1 == null)))))){
 return this$.re_frame$router$IEventQueue$_run_queue$arity$1(this$);
 } else {
-return re_frame$router$IEventQueue$_run_queue$dyn_27575(this$);
+return re_frame$router$IEventQueue$_run_queue$dyn_27561(this$);
 }
 });
 
-var re_frame$router$IEventQueue$_exception$dyn_27579 = (function (this$,ex){
+var re_frame$router$IEventQueue$_exception$dyn_27562 = (function (this$,ex){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (re_frame.router._exception[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -233,11 +233,11 @@ re_frame.router._exception = (function re_frame$router$_exception(this$,ex){
 if((((!((this$ == null)))) && ((!((this$.re_frame$router$IEventQueue$_exception$arity$2 == null)))))){
 return this$.re_frame$router$IEventQueue$_exception$arity$2(this$,ex);
 } else {
-return re_frame$router$IEventQueue$_exception$dyn_27579(this$,ex);
+return re_frame$router$IEventQueue$_exception$dyn_27562(this$,ex);
 }
 });
 
-var re_frame$router$IEventQueue$_pause$dyn_27583 = (function (this$,later_fn){
+var re_frame$router$IEventQueue$_pause$dyn_27563 = (function (this$,later_fn){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (re_frame.router._pause[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -255,11 +255,11 @@ re_frame.router._pause = (function re_frame$router$_pause(this$,later_fn){
 if((((!((this$ == null)))) && ((!((this$.re_frame$router$IEventQueue$_pause$arity$2 == null)))))){
 return this$.re_frame$router$IEventQueue$_pause$arity$2(this$,later_fn);
 } else {
-return re_frame$router$IEventQueue$_pause$dyn_27583(this$,later_fn);
+return re_frame$router$IEventQueue$_pause$dyn_27563(this$,later_fn);
 }
 });
 
-var re_frame$router$IEventQueue$_resume$dyn_27584 = (function (this$){
+var re_frame$router$IEventQueue$_resume$dyn_27564 = (function (this$){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (re_frame.router._resume[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -277,11 +277,11 @@ re_frame.router._resume = (function re_frame$router$_resume(this$){
 if((((!((this$ == null)))) && ((!((this$.re_frame$router$IEventQueue$_resume$arity$1 == null)))))){
 return this$.re_frame$router$IEventQueue$_resume$arity$1(this$);
 } else {
-return re_frame$router$IEventQueue$_resume$dyn_27584(this$);
+return re_frame$router$IEventQueue$_resume$dyn_27564(this$);
 }
 });
 
-var re_frame$router$IEventQueue$_call_post_event_callbacks$dyn_27585 = (function (this$,event){
+var re_frame$router$IEventQueue$_call_post_event_callbacks$dyn_27565 = (function (this$,event){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (re_frame.router._call_post_event_callbacks[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -299,7 +299,7 @@ re_frame.router._call_post_event_callbacks = (function re_frame$router$_call_pos
 if((((!((this$ == null)))) && ((!((this$.re_frame$router$IEventQueue$_call_post_event_callbacks$arity$2 == null)))))){
 return this$.re_frame$router$IEventQueue$_call_post_event_callbacks$arity$2(this$,event);
 } else {
-return re_frame$router$IEventQueue$_call_post_event_callbacks$dyn_27585(this$,event);
+return re_frame$router$IEventQueue$_call_post_event_callbacks$dyn_27565(this$,event);
 }
 });
 
@@ -330,8 +330,8 @@ return this$__$1.re_frame$router$IEventQueue$_fsm_trigger$arity$3(null,new cljs.
 } else {
 this$__$1.re_frame$router$IEventQueue$_process_1st_event_in_queue$arity$1(null);
 
-var G__27592 = (n - (1));
-n = G__27592;
+var G__27566 = (n - (1));
+n = G__27566;
 continue;
 }
 }
@@ -372,34 +372,34 @@ return this$__$1.re_frame$router$IEventQueue$_fsm_trigger$arity$3(null,new cljs.
 (re_frame.router.EventQueue.prototype.re_frame$router$IEventQueue$_run_next_tick$arity$1 = (function (this$){
 var self__ = this;
 var this$__$1 = this;
-var G__27421 = (function (){
+var G__27431 = (function (){
 return this$__$1.re_frame$router$IEventQueue$_fsm_trigger$arity$3(null,new cljs.core.Keyword(null,"run-queue","run-queue",-1701798027),null);
 });
-return (re_frame.interop.next_tick.cljs$core$IFn$_invoke$arity$1 ? re_frame.interop.next_tick.cljs$core$IFn$_invoke$arity$1(G__27421) : re_frame.interop.next_tick.call(null,G__27421));
+return (re_frame.interop.next_tick.cljs$core$IFn$_invoke$arity$1 ? re_frame.interop.next_tick.cljs$core$IFn$_invoke$arity$1(G__27431) : re_frame.interop.next_tick.call(null,G__27431));
 }));
 
 (re_frame.router.EventQueue.prototype.re_frame$router$IEventQueue$_fsm_trigger$arity$3 = (function (this$,trigger,arg){
 var self__ = this;
 var this$__$1 = this;
 if(re_frame.trace.is_trace_enabled_QMARK_()){
-var _STAR_current_trace_STAR__orig_val__27422 = re_frame.trace._STAR_current_trace_STAR_;
-var _STAR_current_trace_STAR__temp_val__27423 = re_frame.trace.start_trace(new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"op-type","op-type",-1636141668),new cljs.core.Keyword("re-frame.router","fsm-trigger","re-frame.router/fsm-trigger",1379787274)], null));
-(re_frame.trace._STAR_current_trace_STAR_ = _STAR_current_trace_STAR__temp_val__27423);
+var _STAR_current_trace_STAR__orig_val__27432 = re_frame.trace._STAR_current_trace_STAR_;
+var _STAR_current_trace_STAR__temp_val__27433 = re_frame.trace.start_trace(new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"op-type","op-type",-1636141668),new cljs.core.Keyword("re-frame.router","fsm-trigger","re-frame.router/fsm-trigger",1379787274)], null));
+(re_frame.trace._STAR_current_trace_STAR_ = _STAR_current_trace_STAR__temp_val__27433);
 
-try{try{var vec__27424 = (function (){var G__27427 = new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [self__.fsm_state,trigger], null);
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"idle","idle",-2007156861),new cljs.core.Keyword(null,"add-event","add-event",938429088)], null),G__27427)){
+try{try{var vec__27436 = (function (){var G__27439 = new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [self__.fsm_state,trigger], null);
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"idle","idle",-2007156861),new cljs.core.Keyword(null,"add-event","add-event",938429088)], null),G__27439)){
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"scheduled","scheduled",553898551),(function (){
 this$__$1.re_frame$router$IEventQueue$_add_event$arity$2(null,arg);
 
 return this$__$1.re_frame$router$IEventQueue$_run_next_tick$arity$1(null);
 })], null);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"running","running",1554969103),new cljs.core.Keyword(null,"exception","exception",-335277064)], null),G__27427)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"running","running",1554969103),new cljs.core.Keyword(null,"exception","exception",-335277064)], null),G__27439)){
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"idle","idle",-2007156861),(function (){
 return this$__$1.re_frame$router$IEventQueue$_exception$arity$2(null,arg);
 })], null);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"running","running",1554969103),new cljs.core.Keyword(null,"finish-run","finish-run",753148477)], null),G__27427)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"running","running",1554969103),new cljs.core.Keyword(null,"finish-run","finish-run",753148477)], null),G__27439)){
 if(cljs.core.empty_QMARK_(self__.queue)){
 return new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"idle","idle",-2007156861)], null);
 } else {
@@ -408,32 +408,32 @@ return this$__$1.re_frame$router$IEventQueue$_run_next_tick$arity$1(null);
 })], null);
 }
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"running","running",1554969103),new cljs.core.Keyword(null,"pause","pause",-2095325672)], null),G__27427)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"running","running",1554969103),new cljs.core.Keyword(null,"pause","pause",-2095325672)], null),G__27439)){
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"paused","paused",-1710376127),(function (){
 return this$__$1.re_frame$router$IEventQueue$_pause$arity$2(null,arg);
 })], null);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"paused","paused",-1710376127),new cljs.core.Keyword(null,"resume","resume",-118572261)], null),G__27427)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"paused","paused",-1710376127),new cljs.core.Keyword(null,"resume","resume",-118572261)], null),G__27439)){
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"running","running",1554969103),(function (){
 return this$__$1.re_frame$router$IEventQueue$_resume$arity$1(null);
 })], null);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"scheduled","scheduled",553898551),new cljs.core.Keyword(null,"run-queue","run-queue",-1701798027)], null),G__27427)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"scheduled","scheduled",553898551),new cljs.core.Keyword(null,"run-queue","run-queue",-1701798027)], null),G__27439)){
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"running","running",1554969103),(function (){
 return this$__$1.re_frame$router$IEventQueue$_run_queue$arity$1(null);
 })], null);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"paused","paused",-1710376127),new cljs.core.Keyword(null,"add-event","add-event",938429088)], null),G__27427)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"paused","paused",-1710376127),new cljs.core.Keyword(null,"add-event","add-event",938429088)], null),G__27439)){
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"paused","paused",-1710376127),(function (){
 return this$__$1.re_frame$router$IEventQueue$_add_event$arity$2(null,arg);
 })], null);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"running","running",1554969103),new cljs.core.Keyword(null,"add-event","add-event",938429088)], null),G__27427)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"running","running",1554969103),new cljs.core.Keyword(null,"add-event","add-event",938429088)], null),G__27439)){
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"running","running",1554969103),(function (){
 return this$__$1.re_frame$router$IEventQueue$_add_event$arity$2(null,arg);
 })], null);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"scheduled","scheduled",553898551),new cljs.core.Keyword(null,"add-event","add-event",938429088)], null),G__27427)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"scheduled","scheduled",553898551),new cljs.core.Keyword(null,"add-event","add-event",938429088)], null),G__27439)){
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"scheduled","scheduled",553898551),(function (){
 return this$__$1.re_frame$router$IEventQueue$_add_event$arity$2(null,arg);
 })], null);
@@ -450,11 +450,11 @@ throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"re-frame: router stat
 }
 }
 })();
-var new_fsm_state = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__27424,(0),null);
-var action_fn = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__27424,(1),null);
+var new_fsm_state = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__27436,(0),null);
+var action_fn = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__27436,(1),null);
 if(re_frame.trace.is_trace_enabled_QMARK_()){
-var new_trace__27080__auto___27599 = cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([cljs.core.update.cljs$core$IFn$_invoke$arity$4(re_frame.trace._STAR_current_trace_STAR_,new cljs.core.Keyword(null,"tags","tags",1771418977),cljs.core.merge,new cljs.core.Keyword(null,"tags","tags",1771418977).cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"operation","operation",-1267664310),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [self__.fsm_state,trigger], null),new cljs.core.Keyword(null,"tags","tags",1771418977),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"current-state","current-state",1048284452),self__.fsm_state,new cljs.core.Keyword(null,"new-state","new-state",-490349212),new_fsm_state], null)], null))),cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"operation","operation",-1267664310),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [self__.fsm_state,trigger], null),new cljs.core.Keyword(null,"tags","tags",1771418977),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"current-state","current-state",1048284452),self__.fsm_state,new cljs.core.Keyword(null,"new-state","new-state",-490349212),new_fsm_state], null)], null),new cljs.core.Keyword(null,"tags","tags",1771418977))], 0));
-(re_frame.trace._STAR_current_trace_STAR_ = new_trace__27080__auto___27599);
+var new_trace__27080__auto___27575 = cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([cljs.core.update.cljs$core$IFn$_invoke$arity$4(re_frame.trace._STAR_current_trace_STAR_,new cljs.core.Keyword(null,"tags","tags",1771418977),cljs.core.merge,new cljs.core.Keyword(null,"tags","tags",1771418977).cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"operation","operation",-1267664310),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [self__.fsm_state,trigger], null),new cljs.core.Keyword(null,"tags","tags",1771418977),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"current-state","current-state",1048284452),self__.fsm_state,new cljs.core.Keyword(null,"new-state","new-state",-490349212),new_fsm_state], null)], null))),cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"operation","operation",-1267664310),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [self__.fsm_state,trigger], null),new cljs.core.Keyword(null,"tags","tags",1771418977),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"current-state","current-state",1048284452),self__.fsm_state,new cljs.core.Keyword(null,"new-state","new-state",-490349212),new_fsm_state], null)], null),new cljs.core.Keyword(null,"tags","tags",1771418977))], 0));
+(re_frame.trace._STAR_current_trace_STAR_ = new_trace__27080__auto___27575);
 
 } else {
 }
@@ -467,35 +467,35 @@ return (action_fn.cljs$core$IFn$_invoke$arity$0 ? action_fn.cljs$core$IFn$_invok
 return null;
 }
 }finally {if(re_frame.trace.is_trace_enabled_QMARK_()){
-var end__27077__auto___27600 = re_frame.interop.now();
-var duration__27078__auto___27601 = (end__27077__auto___27600 - new cljs.core.Keyword(null,"start","start",-355208981).cljs$core$IFn$_invoke$arity$1(re_frame.trace._STAR_current_trace_STAR_));
-var finished__27079__auto___27602 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$variadic(re_frame.trace._STAR_current_trace_STAR_,new cljs.core.Keyword(null,"duration","duration",1444101068),duration__27078__auto___27601,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"end","end",-268185958),end__27077__auto___27600], 0));
+var end__27077__auto___27579 = re_frame.interop.now();
+var duration__27078__auto___27580 = (end__27077__auto___27579 - new cljs.core.Keyword(null,"start","start",-355208981).cljs$core$IFn$_invoke$arity$1(re_frame.trace._STAR_current_trace_STAR_));
+var finished__27079__auto___27581 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$variadic(re_frame.trace._STAR_current_trace_STAR_,new cljs.core.Keyword(null,"duration","duration",1444101068),duration__27078__auto___27580,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"end","end",-268185958),end__27077__auto___27579], 0));
 if(re_frame.trace.validate_trace_enabled_QMARK_){
-re_frame.trace.check_trace_against_schema(finished__27079__auto___27602);
+re_frame.trace.check_trace_against_schema(finished__27079__auto___27581);
 } else {
 }
 
-cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$3(re_frame.trace.traces,cljs.core.conj,finished__27079__auto___27602);
+cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$3(re_frame.trace.traces,cljs.core.conj,finished__27079__auto___27581);
 
-re_frame.trace.run_tracing_callbacks_BANG_(end__27077__auto___27600);
+re_frame.trace.run_tracing_callbacks_BANG_(end__27077__auto___27579);
 } else {
 }
-}}finally {(re_frame.trace._STAR_current_trace_STAR_ = _STAR_current_trace_STAR__orig_val__27422);
+}}finally {(re_frame.trace._STAR_current_trace_STAR_ = _STAR_current_trace_STAR__orig_val__27432);
 }} else {
-var vec__27428 = (function (){var G__27431 = new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [self__.fsm_state,trigger], null);
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"idle","idle",-2007156861),new cljs.core.Keyword(null,"add-event","add-event",938429088)], null),G__27431)){
+var vec__27440 = (function (){var G__27443 = new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [self__.fsm_state,trigger], null);
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"idle","idle",-2007156861),new cljs.core.Keyword(null,"add-event","add-event",938429088)], null),G__27443)){
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"scheduled","scheduled",553898551),(function (){
 this$__$1.re_frame$router$IEventQueue$_add_event$arity$2(null,arg);
 
 return this$__$1.re_frame$router$IEventQueue$_run_next_tick$arity$1(null);
 })], null);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"running","running",1554969103),new cljs.core.Keyword(null,"exception","exception",-335277064)], null),G__27431)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"running","running",1554969103),new cljs.core.Keyword(null,"exception","exception",-335277064)], null),G__27443)){
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"idle","idle",-2007156861),(function (){
 return this$__$1.re_frame$router$IEventQueue$_exception$arity$2(null,arg);
 })], null);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"running","running",1554969103),new cljs.core.Keyword(null,"finish-run","finish-run",753148477)], null),G__27431)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"running","running",1554969103),new cljs.core.Keyword(null,"finish-run","finish-run",753148477)], null),G__27443)){
 if(cljs.core.empty_QMARK_(self__.queue)){
 return new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"idle","idle",-2007156861)], null);
 } else {
@@ -504,32 +504,32 @@ return this$__$1.re_frame$router$IEventQueue$_run_next_tick$arity$1(null);
 })], null);
 }
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"running","running",1554969103),new cljs.core.Keyword(null,"pause","pause",-2095325672)], null),G__27431)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"running","running",1554969103),new cljs.core.Keyword(null,"pause","pause",-2095325672)], null),G__27443)){
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"paused","paused",-1710376127),(function (){
 return this$__$1.re_frame$router$IEventQueue$_pause$arity$2(null,arg);
 })], null);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"paused","paused",-1710376127),new cljs.core.Keyword(null,"resume","resume",-118572261)], null),G__27431)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"paused","paused",-1710376127),new cljs.core.Keyword(null,"resume","resume",-118572261)], null),G__27443)){
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"running","running",1554969103),(function (){
 return this$__$1.re_frame$router$IEventQueue$_resume$arity$1(null);
 })], null);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"scheduled","scheduled",553898551),new cljs.core.Keyword(null,"run-queue","run-queue",-1701798027)], null),G__27431)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"scheduled","scheduled",553898551),new cljs.core.Keyword(null,"run-queue","run-queue",-1701798027)], null),G__27443)){
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"running","running",1554969103),(function (){
 return this$__$1.re_frame$router$IEventQueue$_run_queue$arity$1(null);
 })], null);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"paused","paused",-1710376127),new cljs.core.Keyword(null,"add-event","add-event",938429088)], null),G__27431)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"paused","paused",-1710376127),new cljs.core.Keyword(null,"add-event","add-event",938429088)], null),G__27443)){
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"paused","paused",-1710376127),(function (){
 return this$__$1.re_frame$router$IEventQueue$_add_event$arity$2(null,arg);
 })], null);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"running","running",1554969103),new cljs.core.Keyword(null,"add-event","add-event",938429088)], null),G__27431)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"running","running",1554969103),new cljs.core.Keyword(null,"add-event","add-event",938429088)], null),G__27443)){
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"running","running",1554969103),(function (){
 return this$__$1.re_frame$router$IEventQueue$_add_event$arity$2(null,arg);
 })], null);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"scheduled","scheduled",553898551),new cljs.core.Keyword(null,"add-event","add-event",938429088)], null),G__27431)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"scheduled","scheduled",553898551),new cljs.core.Keyword(null,"add-event","add-event",938429088)], null),G__27443)){
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"scheduled","scheduled",553898551),(function (){
 return this$__$1.re_frame$router$IEventQueue$_add_event$arity$2(null,arg);
 })], null);
@@ -546,11 +546,11 @@ throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"re-frame: router stat
 }
 }
 })();
-var new_fsm_state = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__27428,(0),null);
-var action_fn = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__27428,(1),null);
+var new_fsm_state = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__27440,(0),null);
+var action_fn = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__27440,(1),null);
 if(re_frame.trace.is_trace_enabled_QMARK_()){
-var new_trace__27080__auto___27613 = cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([cljs.core.update.cljs$core$IFn$_invoke$arity$4(re_frame.trace._STAR_current_trace_STAR_,new cljs.core.Keyword(null,"tags","tags",1771418977),cljs.core.merge,new cljs.core.Keyword(null,"tags","tags",1771418977).cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"operation","operation",-1267664310),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [self__.fsm_state,trigger], null),new cljs.core.Keyword(null,"tags","tags",1771418977),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"current-state","current-state",1048284452),self__.fsm_state,new cljs.core.Keyword(null,"new-state","new-state",-490349212),new_fsm_state], null)], null))),cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"operation","operation",-1267664310),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [self__.fsm_state,trigger], null),new cljs.core.Keyword(null,"tags","tags",1771418977),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"current-state","current-state",1048284452),self__.fsm_state,new cljs.core.Keyword(null,"new-state","new-state",-490349212),new_fsm_state], null)], null),new cljs.core.Keyword(null,"tags","tags",1771418977))], 0));
-(re_frame.trace._STAR_current_trace_STAR_ = new_trace__27080__auto___27613);
+var new_trace__27080__auto___27588 = cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([cljs.core.update.cljs$core$IFn$_invoke$arity$4(re_frame.trace._STAR_current_trace_STAR_,new cljs.core.Keyword(null,"tags","tags",1771418977),cljs.core.merge,new cljs.core.Keyword(null,"tags","tags",1771418977).cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"operation","operation",-1267664310),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [self__.fsm_state,trigger], null),new cljs.core.Keyword(null,"tags","tags",1771418977),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"current-state","current-state",1048284452),self__.fsm_state,new cljs.core.Keyword(null,"new-state","new-state",-490349212),new_fsm_state], null)], null))),cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"operation","operation",-1267664310),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [self__.fsm_state,trigger], null),new cljs.core.Keyword(null,"tags","tags",1771418977),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"current-state","current-state",1048284452),self__.fsm_state,new cljs.core.Keyword(null,"new-state","new-state",-490349212),new_fsm_state], null)], null),new cljs.core.Keyword(null,"tags","tags",1771418977))], 0));
+(re_frame.trace._STAR_current_trace_STAR_ = new_trace__27080__auto___27588);
 
 } else {
 }
@@ -568,10 +568,10 @@ return null;
 (re_frame.router.EventQueue.prototype.re_frame$router$IEventQueue$_pause$arity$2 = (function (this$,later_fn){
 var self__ = this;
 var this$__$1 = this;
-var G__27432 = (function (){
+var G__27444 = (function (){
 return this$__$1.re_frame$router$IEventQueue$_fsm_trigger$arity$3(null,new cljs.core.Keyword(null,"resume","resume",-118572261),null);
 });
-return (later_fn.cljs$core$IFn$_invoke$arity$1 ? later_fn.cljs$core$IFn$_invoke$arity$1(G__27432) : later_fn.call(null,G__27432));
+return (later_fn.cljs$core$IFn$_invoke$arity$1 ? later_fn.cljs$core$IFn$_invoke$arity$1(G__27444) : later_fn.call(null,G__27444));
 }));
 
 (re_frame.router.EventQueue.prototype.re_frame$router$IEventQueue$add_post_event_callback$arity$3 = (function (_,id,callback_fn){
@@ -589,88 +589,88 @@ return (self__.post_event_callback_fns = cljs.core.assoc.cljs$core$IFn$_invoke$a
 var self__ = this;
 var this$__$1 = this;
 var event_v = cljs.core.peek(self__.queue);
-try{var _STAR_handling_STAR__orig_val__27434_27620 = re_frame.events._STAR_handling_STAR_;
-var _STAR_current_dispatch_id_STAR__orig_val__27435_27621 = re_frame.events._STAR_current_dispatch_id_STAR_;
-var _STAR_on_dispatch_id_STAR__orig_val__27436_27622 = re_frame.events._STAR_on_dispatch_id_STAR_;
-var _STAR_current_trace_STAR__orig_val__27437_27623 = re_frame.trace._STAR_current_trace_STAR_;
-var _STAR_handling_STAR__temp_val__27438_27624 = null;
-var _STAR_current_dispatch_id_STAR__temp_val__27439_27625 = null;
-var _STAR_on_dispatch_id_STAR__temp_val__27440_27626 = null;
-var _STAR_current_trace_STAR__temp_val__27441_27627 = null;
-(re_frame.events._STAR_handling_STAR_ = _STAR_handling_STAR__temp_val__27438_27624);
+try{var _STAR_handling_STAR__orig_val__27447_27589 = re_frame.events._STAR_handling_STAR_;
+var _STAR_current_dispatch_id_STAR__orig_val__27448_27590 = re_frame.events._STAR_current_dispatch_id_STAR_;
+var _STAR_on_dispatch_id_STAR__orig_val__27449_27591 = re_frame.events._STAR_on_dispatch_id_STAR_;
+var _STAR_current_trace_STAR__orig_val__27450_27592 = re_frame.trace._STAR_current_trace_STAR_;
+var _STAR_handling_STAR__temp_val__27451_27593 = null;
+var _STAR_current_dispatch_id_STAR__temp_val__27452_27594 = null;
+var _STAR_on_dispatch_id_STAR__temp_val__27453_27595 = null;
+var _STAR_current_trace_STAR__temp_val__27454_27596 = null;
+(re_frame.events._STAR_handling_STAR_ = _STAR_handling_STAR__temp_val__27451_27593);
 
-(re_frame.events._STAR_current_dispatch_id_STAR_ = _STAR_current_dispatch_id_STAR__temp_val__27439_27625);
+(re_frame.events._STAR_current_dispatch_id_STAR_ = _STAR_current_dispatch_id_STAR__temp_val__27452_27594);
 
-(re_frame.events._STAR_on_dispatch_id_STAR_ = _STAR_on_dispatch_id_STAR__temp_val__27440_27626);
+(re_frame.events._STAR_on_dispatch_id_STAR_ = _STAR_on_dispatch_id_STAR__temp_val__27453_27595);
 
-(re_frame.trace._STAR_current_trace_STAR_ = _STAR_current_trace_STAR__temp_val__27441_27627);
+(re_frame.trace._STAR_current_trace_STAR_ = _STAR_current_trace_STAR__temp_val__27454_27596);
 
 try{re_frame.events.handle(event_v);
-}finally {(re_frame.trace._STAR_current_trace_STAR_ = _STAR_current_trace_STAR__orig_val__27437_27623);
+}finally {(re_frame.trace._STAR_current_trace_STAR_ = _STAR_current_trace_STAR__orig_val__27450_27592);
 
-(re_frame.events._STAR_on_dispatch_id_STAR_ = _STAR_on_dispatch_id_STAR__orig_val__27436_27622);
+(re_frame.events._STAR_on_dispatch_id_STAR_ = _STAR_on_dispatch_id_STAR__orig_val__27449_27591);
 
-(re_frame.events._STAR_current_dispatch_id_STAR_ = _STAR_current_dispatch_id_STAR__orig_val__27435_27621);
+(re_frame.events._STAR_current_dispatch_id_STAR_ = _STAR_current_dispatch_id_STAR__orig_val__27448_27590);
 
-(re_frame.events._STAR_handling_STAR_ = _STAR_handling_STAR__orig_val__27434_27620);
+(re_frame.events._STAR_handling_STAR_ = _STAR_handling_STAR__orig_val__27447_27589);
 }
 (self__.queue = cljs.core.pop(self__.queue));
 
 return this$__$1.re_frame$router$IEventQueue$_call_post_event_callbacks$arity$2(null,event_v);
-}catch (e27433){var ex = e27433;
+}catch (e27445){var ex = e27445;
 return this$__$1.re_frame$router$IEventQueue$_fsm_trigger$arity$3(null,new cljs.core.Keyword(null,"exception","exception",-335277064),ex);
 }}));
 
 (re_frame.router.EventQueue.prototype.re_frame$router$IEventQueue$_call_post_event_callbacks$arity$2 = (function (_,event_v){
 var self__ = this;
 var ___$1 = this;
-var seq__27442 = cljs.core.seq(cljs.core.vals(self__.post_event_callback_fns));
-var chunk__27443 = null;
-var count__27444 = (0);
-var i__27445 = (0);
+var seq__27456 = cljs.core.seq(cljs.core.vals(self__.post_event_callback_fns));
+var chunk__27457 = null;
+var count__27458 = (0);
+var i__27459 = (0);
 while(true){
-if((i__27445 < count__27444)){
-var callback = chunk__27443.cljs$core$IIndexed$_nth$arity$2(null,i__27445);
+if((i__27459 < count__27458)){
+var callback = chunk__27457.cljs$core$IIndexed$_nth$arity$2(null,i__27459);
 (callback.cljs$core$IFn$_invoke$arity$2 ? callback.cljs$core$IFn$_invoke$arity$2(event_v,self__.queue) : callback.call(null,event_v,self__.queue));
 
 
-var G__27628 = seq__27442;
-var G__27629 = chunk__27443;
-var G__27630 = count__27444;
-var G__27631 = (i__27445 + (1));
-seq__27442 = G__27628;
-chunk__27443 = G__27629;
-count__27444 = G__27630;
-i__27445 = G__27631;
+var G__27597 = seq__27456;
+var G__27598 = chunk__27457;
+var G__27599 = count__27458;
+var G__27600 = (i__27459 + (1));
+seq__27456 = G__27597;
+chunk__27457 = G__27598;
+count__27458 = G__27599;
+i__27459 = G__27600;
 continue;
 } else {
-var temp__5825__auto__ = cljs.core.seq(seq__27442);
+var temp__5825__auto__ = cljs.core.seq(seq__27456);
 if(temp__5825__auto__){
-var seq__27442__$1 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(seq__27442__$1)){
-var c__5694__auto__ = cljs.core.chunk_first(seq__27442__$1);
-var G__27636 = cljs.core.chunk_rest(seq__27442__$1);
-var G__27637 = c__5694__auto__;
-var G__27638 = cljs.core.count(c__5694__auto__);
-var G__27639 = (0);
-seq__27442 = G__27636;
-chunk__27443 = G__27637;
-count__27444 = G__27638;
-i__27445 = G__27639;
+var seq__27456__$1 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(seq__27456__$1)){
+var c__5694__auto__ = cljs.core.chunk_first(seq__27456__$1);
+var G__27601 = cljs.core.chunk_rest(seq__27456__$1);
+var G__27602 = c__5694__auto__;
+var G__27603 = cljs.core.count(c__5694__auto__);
+var G__27604 = (0);
+seq__27456 = G__27601;
+chunk__27457 = G__27602;
+count__27458 = G__27603;
+i__27459 = G__27604;
 continue;
 } else {
-var callback = cljs.core.first(seq__27442__$1);
+var callback = cljs.core.first(seq__27456__$1);
 (callback.cljs$core$IFn$_invoke$arity$2 ? callback.cljs$core$IFn$_invoke$arity$2(event_v,self__.queue) : callback.call(null,event_v,self__.queue));
 
 
-var G__27640 = cljs.core.next(seq__27442__$1);
-var G__27641 = null;
-var G__27642 = (0);
-var G__27643 = (0);
-seq__27442 = G__27640;
-chunk__27443 = G__27641;
-count__27444 = G__27642;
-i__27445 = G__27643;
+var G__27605 = cljs.core.next(seq__27456__$1);
+var G__27606 = null;
+var G__27607 = (0);
+var G__27608 = (0);
+seq__27456 = G__27605;
+chunk__27457 = G__27606;
+count__27458 = G__27607;
+i__27459 = G__27608;
 continue;
 }
 } else {
@@ -731,8 +731,8 @@ return cljs.core.native_satisfies_QMARK_(cljs.core.IWithMeta,x);
 }
 });
 re_frame.router.inherit_event_meta = (function re_frame$router$inherit_event_meta(var_args){
-var G__27448 = arguments.length;
-switch (G__27448) {
+var G__27466 = arguments.length;
+switch (G__27466) {
 case 3:
 return re_frame.router.inherit_event_meta.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(arguments[(1)]),(arguments[(2)]));
 
@@ -758,12 +758,12 @@ return or__5162__auto__;
 } else {
 var or__5162__auto____$1 = (function (){var and__5160__auto__ = cljs.core.not(overwrite_QMARK_);
 if(and__5160__auto__){
-var G__27449 = event;
-var G__27449__$1 = (((G__27449 == null))?null:cljs.core.meta(G__27449));
-if((G__27449__$1 == null)){
+var G__27468 = event;
+var G__27468__$1 = (((G__27468 == null))?null:cljs.core.meta(G__27468));
+if((G__27468__$1 == null)){
 return null;
 } else {
-return (k.cljs$core$IFn$_invoke$arity$1 ? k.cljs$core$IFn$_invoke$arity$1(G__27449__$1) : k.call(null,G__27449__$1));
+return (k.cljs$core$IFn$_invoke$arity$1 ? k.cljs$core$IFn$_invoke$arity$1(G__27468__$1) : k.call(null,G__27468__$1));
 }
 } else {
 return and__5160__auto__;
@@ -788,12 +788,12 @@ re_frame.router.tag_with_parent_dispatch_id = (function re_frame$router$tag_with
 return re_frame.router.inherit_event_meta.cljs$core$IFn$_invoke$arity$3(event,new cljs.core.Keyword("re-frame","parent-dispatch-id","re-frame/parent-dispatch-id",-525731802),re_frame.events._STAR_current_dispatch_id_STAR_);
 });
 re_frame.router.tag_with_fx_overrides = (function re_frame$router$tag_with_fx_overrides(event){
-return re_frame.router.inherit_event_meta.cljs$core$IFn$_invoke$arity$4(event,new cljs.core.Keyword("re-frame","fx-overrides","re-frame/fx-overrides",1984520294),(function (){var G__27450 = re_frame.events._STAR_handling_STAR_;
-var G__27450__$1 = (((G__27450 == null))?null:cljs.core.meta(G__27450));
-if((G__27450__$1 == null)){
+return re_frame.router.inherit_event_meta.cljs$core$IFn$_invoke$arity$4(event,new cljs.core.Keyword("re-frame","fx-overrides","re-frame/fx-overrides",1984520294),(function (){var G__27471 = re_frame.events._STAR_handling_STAR_;
+var G__27471__$1 = (((G__27471 == null))?null:cljs.core.meta(G__27471));
+if((G__27471__$1 == null)){
 return null;
 } else {
-return new cljs.core.Keyword("re-frame","fx-overrides","re-frame/fx-overrides",1984520294).cljs$core$IFn$_invoke$arity$1(G__27450__$1);
+return new cljs.core.Keyword("re-frame","fx-overrides","re-frame/fx-overrides",1984520294).cljs$core$IFn$_invoke$arity$1(G__27471__$1);
 }
 })(),false);
 });
@@ -801,12 +801,12 @@ re_frame.router.dispatch = (function re_frame$router$dispatch(event){
 if((event == null)){
 throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2("re-frame: you called \"dispatch\" without an event vector.",cljs.core.PersistentArrayMap.EMPTY);
 } else {
-re_frame.router.event_queue.re_frame$router$IEventQueue$push$arity$2(null,(function (){var G__27451 = event;
-var G__27451__$1 = (cljs.core.truth_(re_frame.events._STAR_current_dispatch_id_STAR_)?re_frame.router.tag_with_parent_dispatch_id(G__27451):G__27451);
+re_frame.router.event_queue.re_frame$router$IEventQueue$push$arity$2(null,(function (){var G__27472 = event;
+var G__27472__$1 = (cljs.core.truth_(re_frame.events._STAR_current_dispatch_id_STAR_)?re_frame.router.tag_with_parent_dispatch_id(G__27472):G__27472);
 if(cljs.core.truth_(re_frame.events._STAR_handling_STAR_)){
-return re_frame.router.tag_with_fx_overrides(G__27451__$1);
+return re_frame.router.tag_with_fx_overrides(G__27472__$1);
 } else {
-return G__27451__$1;
+return G__27472__$1;
 }
 })());
 }
@@ -819,25 +819,25 @@ re_frame.events.handle(event_v);
 re_frame.router.event_queue.re_frame$router$IEventQueue$_call_post_event_callbacks$arity$2(null,event_v);
 
 if(re_frame.trace.is_trace_enabled_QMARK_()){
-var _STAR_current_trace_STAR__orig_val__27455_27682 = re_frame.trace._STAR_current_trace_STAR_;
-var _STAR_current_trace_STAR__temp_val__27456_27683 = re_frame.trace.start_trace(new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"op-type","op-type",-1636141668),new cljs.core.Keyword(null,"sync","sync",-624148946)], null));
-(re_frame.trace._STAR_current_trace_STAR_ = _STAR_current_trace_STAR__temp_val__27456_27683);
+var _STAR_current_trace_STAR__orig_val__27473_27613 = re_frame.trace._STAR_current_trace_STAR_;
+var _STAR_current_trace_STAR__temp_val__27474_27614 = re_frame.trace.start_trace(new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"op-type","op-type",-1636141668),new cljs.core.Keyword(null,"sync","sync",-624148946)], null));
+(re_frame.trace._STAR_current_trace_STAR_ = _STAR_current_trace_STAR__temp_val__27474_27614);
 
 try{try{}finally {if(re_frame.trace.is_trace_enabled_QMARK_()){
-var end__27077__auto___27684 = re_frame.interop.now();
-var duration__27078__auto___27685 = (end__27077__auto___27684 - new cljs.core.Keyword(null,"start","start",-355208981).cljs$core$IFn$_invoke$arity$1(re_frame.trace._STAR_current_trace_STAR_));
-var finished__27079__auto___27686 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$variadic(re_frame.trace._STAR_current_trace_STAR_,new cljs.core.Keyword(null,"duration","duration",1444101068),duration__27078__auto___27685,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"end","end",-268185958),end__27077__auto___27684], 0));
+var end__27077__auto___27615 = re_frame.interop.now();
+var duration__27078__auto___27616 = (end__27077__auto___27615 - new cljs.core.Keyword(null,"start","start",-355208981).cljs$core$IFn$_invoke$arity$1(re_frame.trace._STAR_current_trace_STAR_));
+var finished__27079__auto___27617 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$variadic(re_frame.trace._STAR_current_trace_STAR_,new cljs.core.Keyword(null,"duration","duration",1444101068),duration__27078__auto___27616,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"end","end",-268185958),end__27077__auto___27615], 0));
 if(re_frame.trace.validate_trace_enabled_QMARK_){
-re_frame.trace.check_trace_against_schema(finished__27079__auto___27686);
+re_frame.trace.check_trace_against_schema(finished__27079__auto___27617);
 } else {
 }
 
-cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$3(re_frame.trace.traces,cljs.core.conj,finished__27079__auto___27686);
+cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$3(re_frame.trace.traces,cljs.core.conj,finished__27079__auto___27617);
 
-re_frame.trace.run_tracing_callbacks_BANG_(end__27077__auto___27684);
+re_frame.trace.run_tracing_callbacks_BANG_(end__27077__auto___27615);
 } else {
 }
-}}finally {(re_frame.trace._STAR_current_trace_STAR_ = _STAR_current_trace_STAR__orig_val__27455_27682);
+}}finally {(re_frame.trace._STAR_current_trace_STAR_ = _STAR_current_trace_STAR__orig_val__27473_27613);
 }} else {
 }
 
@@ -851,8 +851,8 @@ return cljs.core.vreset_BANG_(resolve_fn,resolve);
 var done_QMARK_ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(false);
 return new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"value","value",305978217),p,new cljs.core.Keyword(null,"resolve!","resolve!",500381887),(function (v){
 if(cljs.core.compare_and_set_BANG_(done_QMARK_,false,true)){
-var fexpr__27457 = cljs.core.deref(resolve_fn);
-return (fexpr__27457.cljs$core$IFn$_invoke$arity$1 ? fexpr__27457.cljs$core$IFn$_invoke$arity$1(v) : fexpr__27457.call(null,v));
+var fexpr__27476 = cljs.core.deref(resolve_fn);
+return (fexpr__27476.cljs$core$IFn$_invoke$arity$1 ? fexpr__27476.cljs$core$IFn$_invoke$arity$1(v) : fexpr__27476.call(null,v));
 } else {
 return null;
 }
@@ -864,7 +864,7 @@ return null;
  */
 re_frame.router.ICascadeTracker = function(){};
 
-var re_frame$router$ICascadeTracker$_register_BANG_$dyn_27702 = (function (_,on_cascade){
+var re_frame$router$ICascadeTracker$_register_BANG_$dyn_27618 = (function (_,on_cascade){
 var x__5519__auto__ = (((_ == null))?null:_);
 var m__5520__auto__ = (re_frame.router._register_BANG_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -886,11 +886,11 @@ re_frame.router._register_BANG_ = (function re_frame$router$_register_BANG_(_,on
 if((((!((_ == null)))) && ((!((_.re_frame$router$ICascadeTracker$_register_BANG_$arity$2 == null)))))){
 return _.re_frame$router$ICascadeTracker$_register_BANG_$arity$2(_,on_cascade);
 } else {
-return re_frame$router$ICascadeTracker$_register_BANG_$dyn_27702(_,on_cascade);
+return re_frame$router$ICascadeTracker$_register_BANG_$dyn_27618(_,on_cascade);
 }
 });
 
-var re_frame$router$ICascadeTracker$_unregister_BANG_$dyn_27726 = (function (_){
+var re_frame$router$ICascadeTracker$_unregister_BANG_$dyn_27619 = (function (_){
 var x__5519__auto__ = (((_ == null))?null:_);
 var m__5520__auto__ = (re_frame.router._unregister_BANG_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -911,11 +911,11 @@ re_frame.router._unregister_BANG_ = (function re_frame$router$_unregister_BANG_(
 if((((!((_ == null)))) && ((!((_.re_frame$router$ICascadeTracker$_unregister_BANG_$arity$1 == null)))))){
 return _.re_frame$router$ICascadeTracker$_unregister_BANG_$arity$1(_);
 } else {
-return re_frame$router$ICascadeTracker$_unregister_BANG_$dyn_27726(_);
+return re_frame$router$ICascadeTracker$_unregister_BANG_$dyn_27619(_);
 }
 });
 
-var re_frame$router$ICascadeTracker$_after_root_dispatched_BANG_$dyn_27731 = (function (_){
+var re_frame$router$ICascadeTracker$_after_root_dispatched_BANG_$dyn_27622 = (function (_){
 var x__5519__auto__ = (((_ == null))?null:_);
 var m__5520__auto__ = (re_frame.router._after_root_dispatched_BANG_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -937,11 +937,11 @@ re_frame.router._after_root_dispatched_BANG_ = (function re_frame$router$_after_
 if((((!((_ == null)))) && ((!((_.re_frame$router$ICascadeTracker$_after_root_dispatched_BANG_$arity$1 == null)))))){
 return _.re_frame$router$ICascadeTracker$_after_root_dispatched_BANG_$arity$1(_);
 } else {
-return re_frame$router$ICascadeTracker$_after_root_dispatched_BANG_$dyn_27731(_);
+return re_frame$router$ICascadeTracker$_after_root_dispatched_BANG_$dyn_27622(_);
 }
 });
 
-var re_frame$router$ICascadeTracker$_result$dyn_27749 = (function (_,include_cascaded_QMARK_){
+var re_frame$router$ICascadeTracker$_result$dyn_27623 = (function (_,include_cascaded_QMARK_){
 var x__5519__auto__ = (((_ == null))?null:_);
 var m__5520__auto__ = (re_frame.router._result[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -963,11 +963,11 @@ re_frame.router._result = (function re_frame$router$_result(_,include_cascaded_Q
 if((((!((_ == null)))) && ((!((_.re_frame$router$ICascadeTracker$_result$arity$2 == null)))))){
 return _.re_frame$router$ICascadeTracker$_result$arity$2(_,include_cascaded_QMARK_);
 } else {
-return re_frame$router$ICascadeTracker$_result$dyn_27749(_,include_cascaded_QMARK_);
+return re_frame$router$ICascadeTracker$_result$dyn_27623(_,include_cascaded_QMARK_);
 }
 });
 
-var re_frame$router$ICascadeTracker$_captured$dyn_27782 = (function (_){
+var re_frame$router$ICascadeTracker$_captured$dyn_27624 = (function (_){
 var x__5519__auto__ = (((_ == null))?null:_);
 var m__5520__auto__ = (re_frame.router._captured[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -989,7 +989,7 @@ re_frame.router._captured = (function re_frame$router$_captured(_){
 if((((!((_ == null)))) && ((!((_.re_frame$router$ICascadeTracker$_captured$arity$1 == null)))))){
 return _.re_frame$router$ICascadeTracker$_captured$arity$1(_);
 } else {
-return re_frame$router$ICascadeTracker$_captured$dyn_27782(_);
+return re_frame$router$ICascadeTracker$_captured$dyn_27624(_);
 }
 });
 
@@ -1001,9 +1001,9 @@ return re_frame$router$ICascadeTracker$_captured$dyn_27782(_);
  */
 re_frame.router.immediate_dispatch_events = (function re_frame$router$immediate_dispatch_events(effects){
 var event_vectors = (function re_frame$router$immediate_dispatch_events_$_event_vectors(effect_key,effect_value){
-var G__27472 = effect_key;
-var G__27472__$1 = (((G__27472 instanceof cljs.core.Keyword))?G__27472.fqn:null);
-switch (G__27472__$1) {
+var G__27494 = effect_key;
+var G__27494__$1 = (((G__27494 instanceof cljs.core.Keyword))?G__27494.fqn:null);
+switch (G__27494__$1) {
 case "dispatch":
 if(cljs.core.vector_QMARK_(effect_value)){
 return new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [effect_value], null);
@@ -1022,10 +1022,10 @@ return cljs.core.PersistentVector.EMPTY;
 break;
 case "fx":
 if(cljs.core.sequential_QMARK_(effect_value)){
-return cljs.core.mapcat.cljs$core$IFn$_invoke$arity$variadic((function (p__27476){
-var vec__27477 = p__27476;
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__27477,(0),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__27477,(1),null);
+return cljs.core.mapcat.cljs$core$IFn$_invoke$arity$variadic((function (p__27496){
+var vec__27497 = p__27496;
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__27497,(0),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__27497,(1),null);
 return re_frame$router$immediate_dispatch_events_$_event_vectors(k,v);
 }),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([cljs.core.remove.cljs$core$IFn$_invoke$arity$2(cljs.core.nil_QMARK_,effect_value)], 0));
 } else {
@@ -1038,10 +1038,10 @@ return cljs.core.PersistentVector.EMPTY;
 
 }
 });
-return cljs.core.vec(cljs.core.mapcat.cljs$core$IFn$_invoke$arity$variadic((function (p__27480){
-var vec__27481 = p__27480;
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__27481,(0),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__27481,(1),null);
+return cljs.core.vec(cljs.core.mapcat.cljs$core$IFn$_invoke$arity$variadic((function (p__27501){
+var vec__27502 = p__27501;
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__27502,(0),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__27502,(1),null);
 return event_vectors(k,v);
 }),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([effects], 0)));
 });
@@ -1074,27 +1074,27 @@ re_frame.router.accept_trace_epoch = (function re_frame$router$accept_trace_epoc
 var id = new cljs.core.Keyword(null,"dispatch-id","dispatch-id",1118805678).cljs$core$IFn$_invoke$arity$1(epoch);
 var parent_id = new cljs.core.Keyword(null,"parent-dispatch-id","parent-dispatch-id",1812056977).cljs$core$IFn$_invoke$arity$1(epoch);
 var expected = cljs.core.count(re_frame.router.immediate_dispatch_events(new cljs.core.Keyword(null,"effects","effects",-282369292).cljs$core$IFn$_invoke$arity$1(epoch)));
-var G__27487 = cljs.core.update.cljs$core$IFn$_invoke$arity$4(cljs.core.update.cljs$core$IFn$_invoke$arity$4(cljs.core.update.cljs$core$IFn$_invoke$arity$4(state,new cljs.core.Keyword(null,"seen-ids","seen-ids",-1177312243),cljs.core.conj,id),new cljs.core.Keyword(null,"pending-children","pending-children",469249061),re_frame.router.decrement_pending_child,parent_id),new cljs.core.Keyword(null,"cascade-epochs","cascade-epochs",2068026941),cljs.core.conj,epoch);
-var G__27487__$1 = (((expected > (0)))?cljs.core.update_in.cljs$core$IFn$_invoke$arity$4(G__27487,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"pending-children","pending-children",469249061),id], null),cljs.core.fnil.cljs$core$IFn$_invoke$arity$2(cljs.core._PLUS_,(0)),expected):G__27487);
-return cljs.core.update.cljs$core$IFn$_invoke$arity$4(G__27487__$1,new cljs.core.Keyword(null,"cascade-ids","cascade-ids",-212936960),cljs.core.conj,id);
+var G__27508 = cljs.core.update.cljs$core$IFn$_invoke$arity$4(cljs.core.update.cljs$core$IFn$_invoke$arity$4(cljs.core.update.cljs$core$IFn$_invoke$arity$4(state,new cljs.core.Keyword(null,"seen-ids","seen-ids",-1177312243),cljs.core.conj,id),new cljs.core.Keyword(null,"pending-children","pending-children",469249061),re_frame.router.decrement_pending_child,parent_id),new cljs.core.Keyword(null,"cascade-epochs","cascade-epochs",2068026941),cljs.core.conj,epoch);
+var G__27508__$1 = (((expected > (0)))?cljs.core.update_in.cljs$core$IFn$_invoke$arity$4(G__27508,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"pending-children","pending-children",469249061),id], null),cljs.core.fnil.cljs$core$IFn$_invoke$arity$2(cljs.core._PLUS_,(0)),expected):G__27508);
+return cljs.core.update.cljs$core$IFn$_invoke$arity$4(G__27508__$1,new cljs.core.Keyword(null,"cascade-ids","cascade-ids",-212936960),cljs.core.conj,id);
 
 });
 re_frame.router.process_trace_epochs = (function re_frame$router$process_trace_epochs(root_id,changed_QMARK_,state,epochs){
 var state__$1 = cljs.core.update.cljs$core$IFn$_invoke$arity$4(state,new cljs.core.Keyword(null,"unmatched-epochs","unmatched-epochs",661963895),cljs.core.into,epochs);
 while(true){
-var map__27490 = cljs.core.group_by(((function (state__$1){
-return (function (p1__27489_SHARP_){
-return re_frame.router.trace_epoch_accepted_QMARK_(root_id,state__$1,p1__27489_SHARP_);
+var map__27510 = cljs.core.group_by(((function (state__$1){
+return (function (p1__27509_SHARP_){
+return re_frame.router.trace_epoch_accepted_QMARK_(root_id,state__$1,p1__27509_SHARP_);
 });})(state__$1))
 ,new cljs.core.Keyword(null,"unmatched-epochs","unmatched-epochs",661963895).cljs$core$IFn$_invoke$arity$1(state__$1));
-var map__27490__$1 = cljs.core.__destructure_map(map__27490);
-var accepted = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27490__$1,true);
-var pending = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27490__$1,false);
+var map__27510__$1 = cljs.core.__destructure_map(map__27510);
+var accepted = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27510__$1,true);
+var pending = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27510__$1,false);
 if(cljs.core.seq(accepted)){
 cljs.core.reset_BANG_(changed_QMARK_,true);
 
-var G__27795 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(cljs.core.reduce.cljs$core$IFn$_invoke$arity$3(re_frame.router.accept_trace_epoch,state__$1,accepted),new cljs.core.Keyword(null,"unmatched-epochs","unmatched-epochs",661963895),cljs.core.vec(pending));
-state__$1 = G__27795;
+var G__27630 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(cljs.core.reduce.cljs$core$IFn$_invoke$arity$3(re_frame.router.accept_trace_epoch,state__$1,accepted),new cljs.core.Keyword(null,"unmatched-epochs","unmatched-epochs",661963895),cljs.core.vec(pending));
+state__$1 = G__27630;
 continue;
 } else {
 return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(state__$1,new cljs.core.Keyword(null,"unmatched-epochs","unmatched-epochs",661963895),cljs.core.vec(pending));
@@ -1119,8 +1119,8 @@ var self__ = this;
 var ___$1 = this;
 return re_frame.trace.register_epoch_cb(self__.cb_key,(function (epochs){
 var changed_QMARK_ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(false);
-cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$2(self__.state,(function (p1__27493_SHARP_){
-return re_frame.router.process_trace_epochs(cljs.core.deref(self__.root_id),changed_QMARK_,p1__27493_SHARP_,epochs);
+cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$2(self__.state,(function (p1__27516_SHARP_){
+return re_frame.router.process_trace_epochs(cljs.core.deref(self__.root_id),changed_QMARK_,p1__27516_SHARP_,epochs);
 }));
 
 if(cljs.core.truth_(cljs.core.deref(changed_QMARK_))){
@@ -1157,20 +1157,20 @@ return null;
 var self__ = this;
 var ___$1 = this;
 if((!((cljs.core.deref(self__.root_id) == null)))){
-var map__27497 = cljs.core.deref(self__.state);
-var map__27497__$1 = cljs.core.__destructure_map(map__27497);
-var cascade_epochs = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27497__$1,new cljs.core.Keyword(null,"cascade-epochs","cascade-epochs",2068026941));
-var pending_children = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27497__$1,new cljs.core.Keyword(null,"pending-children","pending-children",469249061));
+var map__27519 = cljs.core.deref(self__.state);
+var map__27519__$1 = cljs.core.__destructure_map(map__27519);
+var cascade_epochs = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27519__$1,new cljs.core.Keyword(null,"cascade-epochs","cascade-epochs",2068026941));
+var pending_children = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27519__$1,new cljs.core.Keyword(null,"pending-children","pending-children",469249061));
 var eps = cascade_epochs;
-var root_ep = cljs.core.some((function (p1__27495_SHARP_){
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(cljs.core.deref(self__.root_id),new cljs.core.Keyword(null,"dispatch-id","dispatch-id",1118805678).cljs$core$IFn$_invoke$arity$1(p1__27495_SHARP_))){
-return p1__27495_SHARP_;
+var root_ep = cljs.core.some((function (p1__27517_SHARP_){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(cljs.core.deref(self__.root_id),new cljs.core.Keyword(null,"dispatch-id","dispatch-id",1118805678).cljs$core$IFn$_invoke$arity$1(p1__27517_SHARP_))){
+return p1__27517_SHARP_;
 } else {
 return null;
 }
 }),eps);
-var cascaded = cljs.core.filterv((function (p1__27496_SHARP_){
-return cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(cljs.core.deref(self__.root_id),new cljs.core.Keyword(null,"dispatch-id","dispatch-id",1118805678).cljs$core$IFn$_invoke$arity$1(p1__27496_SHARP_));
+var cascaded = cljs.core.filterv((function (p1__27518_SHARP_){
+return cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(cljs.core.deref(self__.root_id),new cljs.core.Keyword(null,"dispatch-id","dispatch-id",1118805678).cljs$core$IFn$_invoke$arity$1(p1__27518_SHARP_));
 }),eps);
 if(cljs.core.truth_((function (){var and__5160__auto__ = root_ep;
 if(cljs.core.truth_(and__5160__auto__)){
@@ -1179,11 +1179,11 @@ return cljs.core.empty_QMARK_(pending_children);
 return and__5160__auto__;
 }
 })())){
-var G__27498 = new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"ok?","ok?",447310304),true,new cljs.core.Keyword(null,"root-epoch","root-epoch",-2136185377),root_ep], null);
+var G__27520 = new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"ok?","ok?",447310304),true,new cljs.core.Keyword(null,"root-epoch","root-epoch",-2136185377),root_ep], null);
 if(cljs.core.truth_(include_cascaded_QMARK_)){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__27498,new cljs.core.Keyword(null,"cascaded-epochs","cascaded-epochs",-1926999754),cascaded);
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__27520,new cljs.core.Keyword(null,"cascaded-epochs","cascaded-epochs",-1926999754),cascaded);
 } else {
-return G__27498;
+return G__27520;
 }
 } else {
 return null;
@@ -1258,13 +1258,13 @@ var self__ = this;
 var ___$1 = this;
 var evs = cljs.core.deref(self__.cascade_events);
 if(cljs.core.seq(evs)){
-var G__27499 = new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"ok?","ok?",447310304),true,new cljs.core.Keyword(null,"root-epoch","root-epoch",-2136185377),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"event","event",301435442),cljs.core.first(evs)], null)], null);
+var G__27522 = new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"ok?","ok?",447310304),true,new cljs.core.Keyword(null,"root-epoch","root-epoch",-2136185377),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"event","event",301435442),cljs.core.first(evs)], null)], null);
 if(cljs.core.truth_(include_cascaded_QMARK_)){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__27499,new cljs.core.Keyword(null,"cascaded-epochs","cascaded-epochs",-1926999754),cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (ev){
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__27522,new cljs.core.Keyword(null,"cascaded-epochs","cascaded-epochs",-1926999754),cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (ev){
 return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"event","event",301435442),ev], null);
 }),cljs.core.rest(evs)));
 } else {
-return G__27499;
+return G__27522;
 }
 } else {
 return null;
@@ -1309,8 +1309,8 @@ return re_frame.router.__GT_PostEventTracker(re_frame.interop.new_uuid(),cljs.co
  * shape, semantics, and limitations.
  */
 re_frame.router.dispatch_and_settle = (function re_frame$router$dispatch_and_settle(var_args){
-var G__27510 = arguments.length;
-switch (G__27510) {
+var G__27529 = arguments.length;
+switch (G__27529) {
 case 1:
 return re_frame.router.dispatch_and_settle.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -1337,16 +1337,16 @@ return or__5162__auto__;
 return cljs.core.PersistentArrayMap.EMPTY;
 }
 })();
-var map__27513 = opts__$1;
-var map__27513__$1 = cljs.core.__destructure_map(map__27513);
-var timeout_ms = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__27513__$1,new cljs.core.Keyword(null,"timeout-ms","timeout-ms",754221406),(5000));
-var settle_window_ms = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__27513__$1,new cljs.core.Keyword(null,"settle-window-ms","settle-window-ms",-1199809943),(100));
-var include_cascaded_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__27513__$1,new cljs.core.Keyword(null,"include-cascaded?","include-cascaded?",1266375815),true);
+var map__27530 = opts__$1;
+var map__27530__$1 = cljs.core.__destructure_map(map__27530);
+var timeout_ms = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__27530__$1,new cljs.core.Keyword(null,"timeout-ms","timeout-ms",754221406),(5000));
+var settle_window_ms = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__27530__$1,new cljs.core.Keyword(null,"settle-window-ms","settle-window-ms",-1199809943),(100));
+var include_cascaded_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__27530__$1,new cljs.core.Keyword(null,"include-cascaded?","include-cascaded?",1266375815),true);
 var dispatch_event = ((cljs.core.contains_QMARK_(opts__$1,new cljs.core.Keyword(null,"overrides","overrides",1738628867)))?cljs.core.vary_meta.cljs$core$IFn$_invoke$arity$4(event,cljs.core.assoc,new cljs.core.Keyword("re-frame","fx-overrides","re-frame/fx-overrides",1984520294),new cljs.core.Keyword(null,"overrides","overrides",1738628867).cljs$core$IFn$_invoke$arity$1(opts__$1)):event);
-var map__27514 = re_frame.router.mk_deferred();
-var map__27514__$1 = cljs.core.__destructure_map(map__27514);
-var value = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27514__$1,new cljs.core.Keyword(null,"value","value",305978217));
-var resolve_BANG_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27514__$1,new cljs.core.Keyword(null,"resolve!","resolve!",500381887));
+var map__27531 = re_frame.router.mk_deferred();
+var map__27531__$1 = cljs.core.__destructure_map(map__27531);
+var value = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27531__$1,new cljs.core.Keyword(null,"value","value",305978217));
+var resolve_BANG_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27531__$1,new cljs.core.Keyword(null,"resolve!","resolve!",500381887));
 var root_id = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null);
 var tracker = re_frame.router.mk_tracker(root_id);
 var settle_tick = cljs.core.atom.cljs$core$IFn$_invoke$arity$1((0));
@@ -1359,53 +1359,53 @@ re_frame.router._unregister_BANG_(tracker);
 
 re_frame.interop.clear_timeout_BANG_(cljs.core.deref(overall_timer));
 
-var seq__27515_27804 = cljs.core.seq(cljs.core.deref(settle_timers));
-var chunk__27516_27805 = null;
-var count__27517_27806 = (0);
-var i__27518_27807 = (0);
+var seq__27535_27642 = cljs.core.seq(cljs.core.deref(settle_timers));
+var chunk__27536_27643 = null;
+var count__27537_27644 = (0);
+var i__27538_27645 = (0);
 while(true){
-if((i__27518_27807 < count__27517_27806)){
-var h_27808 = chunk__27516_27805.cljs$core$IIndexed$_nth$arity$2(null,i__27518_27807);
-re_frame.interop.clear_timeout_BANG_(h_27808);
+if((i__27538_27645 < count__27537_27644)){
+var h_27646 = chunk__27536_27643.cljs$core$IIndexed$_nth$arity$2(null,i__27538_27645);
+re_frame.interop.clear_timeout_BANG_(h_27646);
 
 
-var G__27809 = seq__27515_27804;
-var G__27810 = chunk__27516_27805;
-var G__27811 = count__27517_27806;
-var G__27812 = (i__27518_27807 + (1));
-seq__27515_27804 = G__27809;
-chunk__27516_27805 = G__27810;
-count__27517_27806 = G__27811;
-i__27518_27807 = G__27812;
+var G__27647 = seq__27535_27642;
+var G__27648 = chunk__27536_27643;
+var G__27649 = count__27537_27644;
+var G__27650 = (i__27538_27645 + (1));
+seq__27535_27642 = G__27647;
+chunk__27536_27643 = G__27648;
+count__27537_27644 = G__27649;
+i__27538_27645 = G__27650;
 continue;
 } else {
-var temp__5825__auto___27813 = cljs.core.seq(seq__27515_27804);
-if(temp__5825__auto___27813){
-var seq__27515_27814__$1 = temp__5825__auto___27813;
-if(cljs.core.chunked_seq_QMARK_(seq__27515_27814__$1)){
-var c__5694__auto___27815 = cljs.core.chunk_first(seq__27515_27814__$1);
-var G__27816 = cljs.core.chunk_rest(seq__27515_27814__$1);
-var G__27817 = c__5694__auto___27815;
-var G__27818 = cljs.core.count(c__5694__auto___27815);
-var G__27819 = (0);
-seq__27515_27804 = G__27816;
-chunk__27516_27805 = G__27817;
-count__27517_27806 = G__27818;
-i__27518_27807 = G__27819;
+var temp__5825__auto___27651 = cljs.core.seq(seq__27535_27642);
+if(temp__5825__auto___27651){
+var seq__27535_27652__$1 = temp__5825__auto___27651;
+if(cljs.core.chunked_seq_QMARK_(seq__27535_27652__$1)){
+var c__5694__auto___27653 = cljs.core.chunk_first(seq__27535_27652__$1);
+var G__27654 = cljs.core.chunk_rest(seq__27535_27652__$1);
+var G__27655 = c__5694__auto___27653;
+var G__27656 = cljs.core.count(c__5694__auto___27653);
+var G__27657 = (0);
+seq__27535_27642 = G__27654;
+chunk__27536_27643 = G__27655;
+count__27537_27644 = G__27656;
+i__27538_27645 = G__27657;
 continue;
 } else {
-var h_27820 = cljs.core.first(seq__27515_27814__$1);
-re_frame.interop.clear_timeout_BANG_(h_27820);
+var h_27658 = cljs.core.first(seq__27535_27652__$1);
+re_frame.interop.clear_timeout_BANG_(h_27658);
 
 
-var G__27821 = cljs.core.next(seq__27515_27814__$1);
-var G__27822 = null;
-var G__27823 = (0);
-var G__27824 = (0);
-seq__27515_27804 = G__27821;
-chunk__27516_27805 = G__27822;
-count__27517_27806 = G__27823;
-i__27518_27807 = G__27824;
+var G__27659 = cljs.core.next(seq__27535_27652__$1);
+var G__27660 = null;
+var G__27661 = (0);
+var G__27662 = (0);
+seq__27535_27642 = G__27659;
+chunk__27536_27643 = G__27660;
+count__27537_27644 = G__27661;
+i__27538_27645 = G__27662;
 continue;
 }
 } else {
@@ -1447,14 +1447,14 @@ cljs.core.reset_BANG_(overall_timer,re_frame.interop.set_timeout_BANG_((function
 return finish_BANG_(new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"ok?","ok?",447310304),false,new cljs.core.Keyword(null,"reason","reason",-2070751759),new cljs.core.Keyword(null,"timeout","timeout",-318625318),new cljs.core.Keyword(null,"event","event",301435442),event,new cljs.core.Keyword(null,"captured-epochs","captured-epochs",-610618893),re_frame.router._captured(tracker)], null));
 }),timeout_ms));
 
-var _STAR_on_dispatch_id_STAR__orig_val__27526_27830 = re_frame.events._STAR_on_dispatch_id_STAR_;
-var _STAR_on_dispatch_id_STAR__temp_val__27527_27831 = (function (p1__27506_SHARP_){
-return cljs.core.reset_BANG_(root_id,p1__27506_SHARP_);
+var _STAR_on_dispatch_id_STAR__orig_val__27540_27672 = re_frame.events._STAR_on_dispatch_id_STAR_;
+var _STAR_on_dispatch_id_STAR__temp_val__27541_27673 = (function (p1__27527_SHARP_){
+return cljs.core.reset_BANG_(root_id,p1__27527_SHARP_);
 });
-(re_frame.events._STAR_on_dispatch_id_STAR_ = _STAR_on_dispatch_id_STAR__temp_val__27527_27831);
+(re_frame.events._STAR_on_dispatch_id_STAR_ = _STAR_on_dispatch_id_STAR__temp_val__27541_27673);
 
 try{re_frame.router.dispatch_sync(dispatch_event);
-}finally {(re_frame.events._STAR_on_dispatch_id_STAR_ = _STAR_on_dispatch_id_STAR__orig_val__27526_27830);
+}finally {(re_frame.events._STAR_on_dispatch_id_STAR_ = _STAR_on_dispatch_id_STAR__orig_val__27540_27672);
 }
 re_frame.router._after_root_dispatched_BANG_(tracker);
 

@@ -58,73 +58,73 @@ var angle = (t * 0.001);
 
 ctx.fillText("{}",cx,cy);
 
-var seq__25554_25577 = cljs.core.seq(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [(0),"SELECT",new cljs.core.Keyword("portal.colors","keyword","portal.colors/keyword",-1873282591).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn)], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [(1),"FROM",new cljs.core.Keyword("portal.colors","string","portal.colors/string",-1452455936).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn)], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [(2),"WHERE",new cljs.core.Keyword("portal.colors","number","portal.colors/number",2107558552).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn)], null)], null));
-var chunk__25555_25578 = null;
-var count__25556_25579 = (0);
-var i__25557_25580 = (0);
+var seq__25569_25605 = cljs.core.seq(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [(0),"SELECT",new cljs.core.Keyword("portal.colors","keyword","portal.colors/keyword",-1873282591).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn)], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [(1),"FROM",new cljs.core.Keyword("portal.colors","string","portal.colors/string",-1452455936).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn)], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [(2),"WHERE",new cljs.core.Keyword("portal.colors","number","portal.colors/number",2107558552).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn)], null)], null));
+var chunk__25570_25606 = null;
+var count__25571_25607 = (0);
+var i__25572_25608 = (0);
 while(true){
-if((i__25557_25580 < count__25556_25579)){
-var vec__25571_25581 = chunk__25555_25578.cljs$core$IIndexed$_nth$arity$2(null,i__25557_25580);
-var i_25582 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25571_25581,(0),null);
-var text_25583 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25571_25581,(1),null);
-var color_25584 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25571_25581,(2),null);
-var theta_25585 = (angle + (i_25582 * ((Math.PI * (2)) / (3))));
-var x_25586 = (cx + (bb_web_ds_tools.components.landing.animations.honeysql.orbit_r * Math.cos(theta_25585)));
-var y_25587 = (cy + (bb_web_ds_tools.components.landing.animations.honeysql.orbit_r * Math.sin(theta_25585)));
-(ctx.fillStyle = color_25584);
+if((i__25572_25608 < count__25571_25607)){
+var vec__25586_25609 = chunk__25570_25606.cljs$core$IIndexed$_nth$arity$2(null,i__25572_25608);
+var i_25610 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25586_25609,(0),null);
+var text_25611 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25586_25609,(1),null);
+var color_25612 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25586_25609,(2),null);
+var theta_25613 = (angle + (i_25610 * ((Math.PI * (2)) / (3))));
+var x_25614 = (cx + (bb_web_ds_tools.components.landing.animations.honeysql.orbit_r * Math.cos(theta_25613)));
+var y_25615 = (cy + (bb_web_ds_tools.components.landing.animations.honeysql.orbit_r * Math.sin(theta_25613)));
+(ctx.fillStyle = color_25612);
 
 (ctx.font = "14px sans-serif");
 
-ctx.fillText(text_25583,x_25586,y_25587);
+ctx.fillText(text_25611,x_25614,y_25615);
 
 
-var G__25588 = seq__25554_25577;
-var G__25589 = chunk__25555_25578;
-var G__25590 = count__25556_25579;
-var G__25591 = (i__25557_25580 + (1));
-seq__25554_25577 = G__25588;
-chunk__25555_25578 = G__25589;
-count__25556_25579 = G__25590;
-i__25557_25580 = G__25591;
+var G__25616 = seq__25569_25605;
+var G__25617 = chunk__25570_25606;
+var G__25618 = count__25571_25607;
+var G__25619 = (i__25572_25608 + (1));
+seq__25569_25605 = G__25616;
+chunk__25570_25606 = G__25617;
+count__25571_25607 = G__25618;
+i__25572_25608 = G__25619;
 continue;
 } else {
-var temp__5825__auto___25592 = cljs.core.seq(seq__25554_25577);
-if(temp__5825__auto___25592){
-var seq__25554_25593__$1 = temp__5825__auto___25592;
-if(cljs.core.chunked_seq_QMARK_(seq__25554_25593__$1)){
-var c__5694__auto___25594 = cljs.core.chunk_first(seq__25554_25593__$1);
-var G__25595 = cljs.core.chunk_rest(seq__25554_25593__$1);
-var G__25596 = c__5694__auto___25594;
-var G__25597 = cljs.core.count(c__5694__auto___25594);
-var G__25598 = (0);
-seq__25554_25577 = G__25595;
-chunk__25555_25578 = G__25596;
-count__25556_25579 = G__25597;
-i__25557_25580 = G__25598;
+var temp__5825__auto___25620 = cljs.core.seq(seq__25569_25605);
+if(temp__5825__auto___25620){
+var seq__25569_25621__$1 = temp__5825__auto___25620;
+if(cljs.core.chunked_seq_QMARK_(seq__25569_25621__$1)){
+var c__5694__auto___25622 = cljs.core.chunk_first(seq__25569_25621__$1);
+var G__25623 = cljs.core.chunk_rest(seq__25569_25621__$1);
+var G__25624 = c__5694__auto___25622;
+var G__25625 = cljs.core.count(c__5694__auto___25622);
+var G__25626 = (0);
+seq__25569_25605 = G__25623;
+chunk__25570_25606 = G__25624;
+count__25571_25607 = G__25625;
+i__25572_25608 = G__25626;
 continue;
 } else {
-var vec__25574_25599 = cljs.core.first(seq__25554_25593__$1);
-var i_25600 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25574_25599,(0),null);
-var text_25601 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25574_25599,(1),null);
-var color_25602 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25574_25599,(2),null);
-var theta_25603 = (angle + (i_25600 * ((Math.PI * (2)) / (3))));
-var x_25604 = (cx + (bb_web_ds_tools.components.landing.animations.honeysql.orbit_r * Math.cos(theta_25603)));
-var y_25605 = (cy + (bb_web_ds_tools.components.landing.animations.honeysql.orbit_r * Math.sin(theta_25603)));
-(ctx.fillStyle = color_25602);
+var vec__25589_25627 = cljs.core.first(seq__25569_25621__$1);
+var i_25628 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25589_25627,(0),null);
+var text_25629 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25589_25627,(1),null);
+var color_25630 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25589_25627,(2),null);
+var theta_25631 = (angle + (i_25628 * ((Math.PI * (2)) / (3))));
+var x_25632 = (cx + (bb_web_ds_tools.components.landing.animations.honeysql.orbit_r * Math.cos(theta_25631)));
+var y_25633 = (cy + (bb_web_ds_tools.components.landing.animations.honeysql.orbit_r * Math.sin(theta_25631)));
+(ctx.fillStyle = color_25630);
 
 (ctx.font = "14px sans-serif");
 
-ctx.fillText(text_25601,x_25604,y_25605);
+ctx.fillText(text_25629,x_25632,y_25633);
 
 
-var G__25606 = cljs.core.next(seq__25554_25593__$1);
-var G__25607 = null;
-var G__25608 = (0);
-var G__25609 = (0);
-seq__25554_25577 = G__25606;
-chunk__25555_25578 = G__25607;
-count__25556_25579 = G__25608;
-i__25557_25580 = G__25609;
+var G__25634 = cljs.core.next(seq__25569_25621__$1);
+var G__25635 = null;
+var G__25636 = (0);
+var G__25637 = (0);
+seq__25569_25605 = G__25634;
+chunk__25570_25606 = G__25635;
+count__25571_25607 = G__25636;
+i__25572_25608 = G__25637;
 continue;
 }
 } else {
@@ -150,14 +150,14 @@ var line_h = (24);
 
 (ctx.fillStyle = new cljs.core.Keyword("portal.colors","text","portal.colors/text",1967472969).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn));
 
-var n__5762__auto___25610 = cljs.core.count(sql_lines);
-var i_25611 = (0);
+var n__5762__auto___25638 = cljs.core.count(sql_lines);
+var i_25639 = (0);
 while(true){
-if((i_25611 < n__5762__auto___25610)){
-ctx.fillText(cljs.core.nth.cljs$core$IFn$_invoke$arity$2(sql_lines,i_25611),start_x,(start_y + (i_25611 * line_h)));
+if((i_25639 < n__5762__auto___25638)){
+ctx.fillText(cljs.core.nth.cljs$core$IFn$_invoke$arity$2(sql_lines,i_25639),start_x,(start_y + (i_25639 * line_h)));
 
-var G__25612 = (i_25611 + (1));
-i_25611 = G__25612;
+var G__25640 = (i_25639 + (1));
+i_25639 = G__25640;
 continue;
 } else {
 }

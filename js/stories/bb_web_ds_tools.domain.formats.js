@@ -51,10 +51,10 @@ bb_web_ds_tools.domain.formats.formats = cljs.core.PersistentHashMap.fromArrays(
 /**
  * Derived lookup map from lowercase file extension string to format keyword.
  */
-bb_web_ds_tools.domain.formats.extension__GT_format = cljs.core.reduce_kv((function (acc,fmt_k,p__36776){
-var map__36777 = p__36776;
-var map__36777__$1 = cljs.core.__destructure_map(map__36777);
-var extensions = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36777__$1,new cljs.core.Keyword("format","extensions","format/extensions",446135389));
+bb_web_ds_tools.domain.formats.extension__GT_format = cljs.core.reduce_kv((function (acc,fmt_k,p__36673){
+var map__36674 = p__36673;
+var map__36674__$1 = cljs.core.__destructure_map(map__36674);
+var extensions = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36674__$1,new cljs.core.Keyword("format","extensions","format/extensions",446135389));
 return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (m,ext){
 return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(m,ext,fmt_k);
 }),acc,extensions);
@@ -139,8 +139,8 @@ return null;
  * Infers the format keyword from a filename or path, defaulting to `default-fmt`.
  */
 bb_web_ds_tools.domain.formats.format_from_filename = (function bb_web_ds_tools$domain$formats$format_from_filename(var_args){
-var G__36786 = arguments.length;
-switch (G__36786) {
+var G__36678 = arguments.length;
+switch (G__36678) {
 case 1:
 return bb_web_ds_tools.domain.formats.format_from_filename.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -191,9 +191,9 @@ bb_web_ds_tools.domain.formats.runtimes = new cljs.core.PersistentVector(null, 5
  * Returns the specification map from `runtimes` for `runtime-id`, or nil.
  */
 bb_web_ds_tools.domain.formats.runtime_spec = (function bb_web_ds_tools$domain$formats$runtime_spec(runtime_id){
-return cljs.core.some((function (p1__36792_SHARP_){
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("runtime","id","runtime/id",1110211164).cljs$core$IFn$_invoke$arity$1(p1__36792_SHARP_),runtime_id)){
-return p1__36792_SHARP_;
+return cljs.core.some((function (p1__36686_SHARP_){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("runtime","id","runtime/id",1110211164).cljs$core$IFn$_invoke$arity$1(p1__36686_SHARP_),runtime_id)){
+return p1__36686_SHARP_;
 } else {
 return null;
 }
@@ -229,11 +229,11 @@ return null;
 bb_web_ds_tools.domain.formats.runtime_from_monaco_lang = (function bb_web_ds_tools$domain$formats$runtime_from_monaco_lang(lang){
 if(((typeof lang === 'string') && ((!(clojure.string.blank_QMARK_(lang)))))){
 var norm = clojure.string.lower_case(clojure.string.trim(lang));
-return cljs.core.some((function (p__36804){
-var map__36805 = p__36804;
-var map__36805__$1 = cljs.core.__destructure_map(map__36805);
-var id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36805__$1,new cljs.core.Keyword("runtime","id","runtime/id",1110211164));
-var monaco_lang = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36805__$1,new cljs.core.Keyword("runtime","monaco-lang","runtime/monaco-lang",-324594253));
+return cljs.core.some((function (p__36687){
+var map__36688 = p__36687;
+var map__36688__$1 = cljs.core.__destructure_map(map__36688);
+var id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36688__$1,new cljs.core.Keyword("runtime","id","runtime/id",1110211164));
+var monaco_lang = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36688__$1,new cljs.core.Keyword("runtime","monaco-lang","runtime/monaco-lang",-324594253));
 if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(clojure.string.lower_case(monaco_lang),norm)){
 return id;
 } else {
@@ -249,8 +249,8 @@ return null;
  * Returns `{:runtime kw :source <:override|:extension|:language|:fallback> :auto-runtime kw}`.
  */
 bb_web_ds_tools.domain.formats.resolve_buffer_runtime = (function bb_web_ds_tools$domain$formats$resolve_buffer_runtime(var_args){
-var G__36809 = arguments.length;
-switch (G__36809) {
+var G__36690 = arguments.length;
+switch (G__36690) {
 case 0:
 return bb_web_ds_tools.domain.formats.resolve_buffer_runtime.cljs$core$IFn$_invoke$arity$0();
 
@@ -269,13 +269,13 @@ throw (new Error(["Invalid arity: ",arguments.length].join("")));
 return bb_web_ds_tools.domain.formats.resolve_buffer_runtime.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
 }));
 
-(bb_web_ds_tools.domain.formats.resolve_buffer_runtime.cljs$core$IFn$_invoke$arity$1 = (function (p__36816){
-var map__36820 = p__36816;
-var map__36820__$1 = cljs.core.__destructure_map(map__36820);
-var path = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36820__$1,new cljs.core.Keyword(null,"path","path",-188191168));
-var monaco_lang = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36820__$1,new cljs.core.Keyword(null,"monaco-lang","monaco-lang",-1345010485));
-var override = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36820__$1,new cljs.core.Keyword(null,"override","override",1422085626));
-var fallback = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36820__$1,new cljs.core.Keyword(null,"fallback","fallback",761637929));
+(bb_web_ds_tools.domain.formats.resolve_buffer_runtime.cljs$core$IFn$_invoke$arity$1 = (function (p__36691){
+var map__36692 = p__36691;
+var map__36692__$1 = cljs.core.__destructure_map(map__36692);
+var path = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36692__$1,new cljs.core.Keyword(null,"path","path",-188191168));
+var monaco_lang = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36692__$1,new cljs.core.Keyword(null,"monaco-lang","monaco-lang",-1345010485));
+var override = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36692__$1,new cljs.core.Keyword(null,"override","override",1422085626));
+var fallback = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36692__$1,new cljs.core.Keyword(null,"fallback","fallback",761637929));
 var ext_rt = bb_web_ds_tools.domain.formats.runtime_from_filename(path);
 var lang_rt = bb_web_ds_tools.domain.formats.runtime_from_monaco_lang(monaco_lang);
 var auto_rt = (function (){var or__5162__auto__ = ext_rt;
@@ -317,8 +317,8 @@ return new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"ru
  * `stem` does not already have an extension.
  */
 bb_web_ds_tools.domain.formats.default_file_path = (function bb_web_ds_tools$domain$formats$default_file_path(var_args){
-var G__36825 = arguments.length;
-switch (G__36825) {
+var G__36698 = arguments.length;
+switch (G__36698) {
 case 1:
 return bb_web_ds_tools.domain.formats.default_file_path.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -338,16 +338,16 @@ return bb_web_ds_tools.domain.formats.default_file_path.cljs$core$IFn$_invoke$ar
 }));
 
 (bb_web_ds_tools.domain.formats.default_file_path.cljs$core$IFn$_invoke$arity$2 = (function (runtime_id,stem){
-var map__36828 = (function (){var or__5162__auto__ = bb_web_ds_tools.domain.formats.runtime_spec(runtime_id);
+var map__36699 = (function (){var or__5162__auto__ = bb_web_ds_tools.domain.formats.runtime_spec(runtime_id);
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
 return bb_web_ds_tools.domain.formats.runtime_spec(new cljs.core.Keyword(null,"editor","editor",-989377770));
 }
 })();
-var map__36828__$1 = cljs.core.__destructure_map(map__36828);
-var default_dir = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36828__$1,new cljs.core.Keyword("runtime","default-dir","runtime/default-dir",-673883272));
-var default_ext = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36828__$1,new cljs.core.Keyword("runtime","default-ext","runtime/default-ext",1521699914));
+var map__36699__$1 = cljs.core.__destructure_map(map__36699);
+var default_dir = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36699__$1,new cljs.core.Keyword("runtime","default-dir","runtime/default-dir",-673883272));
+var default_ext = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36699__$1,new cljs.core.Keyword("runtime","default-ext","runtime/default-ext",1521699914));
 var cleaned = ((typeof stem === 'string')?clojure.string.trim(clojure.string.replace(clojure.string.trim(stem),/^\/+/,"")):null);
 var base = ((clojure.string.blank_QMARK_(cleaned))?"untitled":cleaned);
 var fname = (cljs.core.truth_(bb_web_ds_tools.domain.formats.file_extension(base))?base:(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(base)+"."+cljs.core.str.cljs$core$IFn$_invoke$arity$1(default_ext)));

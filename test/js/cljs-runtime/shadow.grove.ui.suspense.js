@@ -324,11 +324,11 @@ self__.display.shadow$arborist$protocols$IManaged$dom_entered_BANG_$arity$1(null
 } else {
 }
 
-var temp__5829__auto___80529 = new cljs.core.Keyword(null,"key","key",-1516042587).cljs$core$IFn$_invoke$arity$1(self__.opts);
-if((temp__5829__auto___80529 == null)){
+var temp__5829__auto___80704 = new cljs.core.Keyword(null,"key","key",-1516042587).cljs$core$IFn$_invoke$arity$1(self__.opts);
+if((temp__5829__auto___80704 == null)){
 } else {
-var key_80530 = temp__5829__auto___80529;
-cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$3(new cljs.core.Keyword("shadow.grove.ui.suspense","suspense-keys","shadow.grove.ui.suspense/suspense-keys",178486569).cljs$core$IFn$_invoke$arity$1(self__.parent_env),cljs.core.dissoc,key_80530);
+var key_80705 = temp__5829__auto___80704;
+cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$3(new cljs.core.Keyword("shadow.grove.ui.suspense","suspense-keys","shadow.grove.ui.suspense/suspense-keys",178486569).cljs$core$IFn$_invoke$arity$1(self__.parent_env),cljs.core.dissoc,key_80705);
 }
 
 if(cljs.core.truth_(self__.timeout)){
@@ -373,10 +373,10 @@ this.vnode = vnode;
 (shadow.grove.ui.suspense.SuspenseInit.prototype.shadow$arborist$protocols$IConstruct$as_managed$arity$2 = (function (this$,env){
 var self__ = this;
 var this$__$1 = this;
-var G__80528 = (new shadow.grove.ui.suspense.SuspenseRoot(self__.opts,self__.vnode,shadow.arborist.common.dom_marker.cljs$core$IFn$_invoke$arity$1(env),env,new cljs.core.Keyword("shadow.grove","scheduler","shadow.grove/scheduler",905620149).cljs$core$IFn$_invoke$arity$1(env),null,null,null,null,false));
-G__80528.init_BANG_();
+var G__80684 = (new shadow.grove.ui.suspense.SuspenseRoot(self__.opts,self__.vnode,shadow.arborist.common.dom_marker.cljs$core$IFn$_invoke$arity$1(env),env,new cljs.core.Keyword("shadow.grove","scheduler","shadow.grove/scheduler",905620149).cljs$core$IFn$_invoke$arity$1(env),null,null,null,null,false));
+G__80684.init_BANG_();
 
-return G__80528;
+return G__80684;
 }));
 
 (shadow.grove.ui.suspense.SuspenseInit.getBasis = (function (){

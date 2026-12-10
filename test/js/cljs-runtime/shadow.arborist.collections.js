@@ -84,99 +84,99 @@ return (next instanceof shadow.arborist.collections.SimpleCollectionInit);
 (shadow.arborist.collections.SimpleCollection.prototype.shadow$arborist$protocols$IManaged$dom_sync_BANG_$arity$2 = (function (this$,next){
 var self__ = this;
 var this$__$1 = this;
-var rfn_identical_QMARK__79862 = (self__.render_fn === next.render_fn);
-var old_coll_79863 = self__.coll;
-var new_coll_79864 = next.coll;
-if(((rfn_identical_QMARK__79862) && ((old_coll_79863 === new_coll_79864)))){
+var rfn_identical_QMARK__79807 = (self__.render_fn === next.render_fn);
+var old_coll_79808 = self__.coll;
+var new_coll_79809 = next.coll;
+if(((rfn_identical_QMARK__79807) && ((old_coll_79808 === new_coll_79809)))){
 } else {
-var dom_parent_79865 = self__.marker_after.parentNode;
-var oc_79866 = old_coll_79863.cljs$core$ICounted$_count$arity$1(null);
-var nc_79867 = new_coll_79864.cljs$core$ICounted$_count$arity$1(null);
-var max_idx_79868 = Math.min(oc_79866,nc_79867);
-if(cljs.core.truth_(dom_parent_79865)){
+var dom_parent_79810 = self__.marker_after.parentNode;
+var oc_79811 = old_coll_79808.cljs$core$ICounted$_count$arity$1(null);
+var nc_79812 = new_coll_79809.cljs$core$ICounted$_count$arity$1(null);
+var max_idx_79813 = Math.min(oc_79811,nc_79812);
+if(cljs.core.truth_(dom_parent_79810)){
 } else {
 throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2("sync while not in dom?",cljs.core.PersistentArrayMap.EMPTY);
 }
 
-(self__.coll = new_coll_79864);
+(self__.coll = new_coll_79809);
 
 (self__.render_fn = next.render_fn);
 
-var rfn_79870 = shadow.arborist.common.ifn2_wrap(self__.render_fn);
-var n__5762__auto___79871 = max_idx_79868;
-var idx_79872 = (0);
+var rfn_79818 = shadow.arborist.common.ifn2_wrap(self__.render_fn);
+var n__5762__auto___79819 = max_idx_79813;
+var idx_79820 = (0);
 while(true){
-if((idx_79872 < n__5762__auto___79871)){
-var item_79873 = (self__.items[idx_79872]);
-var managed_79874 = item_79873.managed;
-var new_data_79875 = new_coll_79864.cljs$core$IIndexed$_nth$arity$2(null,idx_79872);
-if(((rfn_identical_QMARK__79862) && ((new_data_79875 === item_79873.data)))){
+if((idx_79820 < n__5762__auto___79819)){
+var item_79821 = (self__.items[idx_79820]);
+var managed_79822 = item_79821.managed;
+var new_data_79823 = new_coll_79809.cljs$core$IIndexed$_nth$arity$2(null,idx_79820);
+if(((rfn_identical_QMARK__79807) && ((new_data_79823 === item_79821.data)))){
 } else {
-var new_rendered_79890 = rfn_79870(new_data_79875,idx_79872);
-(item_79873.data = new_data_79875);
+var new_rendered_79824 = rfn_79818(new_data_79823,idx_79820);
+(item_79821.data = new_data_79823);
 
-if(managed_79874.shadow$arborist$protocols$IManaged$supports_QMARK_$arity$2(null,new_rendered_79890)){
-managed_79874.shadow$arborist$protocols$IManaged$dom_sync_BANG_$arity$2(null,new_rendered_79890);
+if(managed_79822.shadow$arborist$protocols$IManaged$supports_QMARK_$arity$2(null,new_rendered_79824)){
+managed_79822.shadow$arborist$protocols$IManaged$dom_sync_BANG_$arity$2(null,new_rendered_79824);
 } else {
-var new_managed_79891 = shadow.arborist.common.replace_managed(self__.env,managed_79874,new_rendered_79890);
+var new_managed_79826 = shadow.arborist.common.replace_managed(self__.env,managed_79822,new_rendered_79824);
 if(self__.dom_entered_QMARK_){
-shadow.arborist.protocols.dom_entered_BANG_(new_managed_79891);
+shadow.arborist.protocols.dom_entered_BANG_(new_managed_79826);
 } else {
 }
 
-(item_79873.managed = new_managed_79891);
+(item_79821.managed = new_managed_79826);
 }
 }
 
-var G__79893 = (idx_79872 + (1));
-idx_79872 = G__79893;
+var G__79827 = (idx_79820 + (1));
+idx_79820 = G__79827;
 continue;
 } else {
 }
 break;
 }
 
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(oc_79866,nc_79867)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(oc_79811,nc_79812)){
 } else {
-if((oc_79866 > nc_79867)){
-var n__5762__auto___79894 = (oc_79866 - nc_79867);
-var idx_79895 = (0);
+if((oc_79811 > nc_79812)){
+var n__5762__auto___79830 = (oc_79811 - nc_79812);
+var idx_79831 = (0);
 while(true){
-if((idx_79895 < n__5762__auto___79894)){
-var idx_79896__$1 = (max_idx_79868 + idx_79895);
-var item_79897 = (self__.items[idx_79896__$1]);
-item_79897.managed.shadow$arborist$protocols$IManaged$destroy_BANG_$arity$2(null,true);
+if((idx_79831 < n__5762__auto___79830)){
+var idx_79835__$1 = (max_idx_79813 + idx_79831);
+var item_79836 = (self__.items[idx_79835__$1]);
+item_79836.managed.shadow$arborist$protocols$IManaged$destroy_BANG_$arity$2(null,true);
 
-var G__79898 = (idx_79895 + (1));
-idx_79895 = G__79898;
+var G__79837 = (idx_79831 + (1));
+idx_79831 = G__79837;
 continue;
 } else {
 }
 break;
 }
 
-(self__.items.length = max_idx_79868);
+(self__.items.length = max_idx_79813);
 } else {
-if((oc_79866 < nc_79867)){
-var n__5762__auto___79899 = (nc_79867 - oc_79866);
-var idx_79900 = (0);
+if((oc_79811 < nc_79812)){
+var n__5762__auto___79838 = (nc_79812 - oc_79811);
+var idx_79839 = (0);
 while(true){
-if((idx_79900 < n__5762__auto___79899)){
-var idx_79901__$1 = (max_idx_79868 + idx_79900);
-var data_79902 = new_coll_79864.cljs$core$IIndexed$_nth$arity$2(null,idx_79901__$1);
-var rendered_79903 = rfn_79870(data_79902,idx_79901__$1);
-var managed_79904 = shadow.arborist.protocols.as_managed(rendered_79903,self__.env);
-self__.items.push((new shadow.arborist.collections.SimpleItem(data_79902,managed_79904)));
+if((idx_79839 < n__5762__auto___79838)){
+var idx_79840__$1 = (max_idx_79813 + idx_79839);
+var data_79841 = new_coll_79809.cljs$core$IIndexed$_nth$arity$2(null,idx_79840__$1);
+var rendered_79842 = rfn_79818(data_79841,idx_79840__$1);
+var managed_79843 = shadow.arborist.protocols.as_managed(rendered_79842,self__.env);
+self__.items.push((new shadow.arborist.collections.SimpleItem(data_79841,managed_79843)));
 
-shadow.arborist.protocols.dom_insert(managed_79904,dom_parent_79865,self__.marker_after);
+shadow.arborist.protocols.dom_insert(managed_79843,dom_parent_79810,self__.marker_after);
 
 if(self__.dom_entered_QMARK_){
-shadow.arborist.protocols.dom_entered_BANG_(managed_79904);
+shadow.arborist.protocols.dom_entered_BANG_(managed_79843);
 } else {
 }
 
-var G__79906 = (idx_79900 + (1));
-idx_79900 = G__79906;
+var G__79845 = (idx_79839 + (1));
+idx_79839 = G__79845;
 continue;
 } else {
 }
@@ -195,12 +195,12 @@ return new cljs.core.Keyword(null,"synced","synced",-1518561120);
 var self__ = this;
 var this$__$1 = this;
 if(dom_remove_QMARK_){
-var G__79846_79907 = document.createRange();
-G__79846_79907.setStartBefore(self__.marker_before);
+var G__79609_79847 = document.createRange();
+G__79609_79847.setStartBefore(self__.marker_before);
 
-G__79846_79907.setEndAfter(self__.marker_after);
+G__79609_79847.setEndAfter(self__.marker_after);
 
-G__79846_79907.deleteContents();
+G__79609_79847.deleteContents();
 
 } else {
 }
@@ -378,18 +378,18 @@ return rfn(data,idx);
 shadow.arborist.collections.diff_item_sync_BANG_ = (function shadow$arborist$collections$diff_item_sync_BANG_(env,item,key,data,old_idx,idx,rfn,keyed_QMARK_,unchanged_QMARK_,dom_entered_QMARK_){
 if(((unchanged_QMARK_) && ((old_idx === idx)))){
 } else {
-var managed_79918 = item.managed;
-var rendered_79919 = shadow.arborist.collections.diff_render(rfn,keyed_QMARK_,data,idx,key);
-if(managed_79918.shadow$arborist$protocols$IManaged$supports_QMARK_$arity$2(null,rendered_79919)){
-managed_79918.shadow$arborist$protocols$IManaged$dom_sync_BANG_$arity$2(null,rendered_79919);
+var managed_79864 = item.managed;
+var rendered_79865 = shadow.arborist.collections.diff_render(rfn,keyed_QMARK_,data,idx,key);
+if(managed_79864.shadow$arborist$protocols$IManaged$supports_QMARK_$arity$2(null,rendered_79865)){
+managed_79864.shadow$arborist$protocols$IManaged$dom_sync_BANG_$arity$2(null,rendered_79865);
 } else {
-var new_managed_79920 = shadow.arborist.common.replace_managed(env,managed_79918,rendered_79919);
+var new_managed_79866 = shadow.arborist.common.replace_managed(env,managed_79864,rendered_79865);
 if(dom_entered_QMARK_){
-shadow.arborist.protocols.dom_entered_BANG_(new_managed_79920);
+shadow.arborist.protocols.dom_entered_BANG_(new_managed_79866);
 } else {
 }
 
-(item.managed = new_managed_79920);
+(item.managed = new_managed_79866);
 }
 }
 
@@ -422,10 +422,10 @@ while(true){
 if((i < n)){
 var v = (arr[i]);
 if((v < (0))){
-var G__79921 = (i + (1));
-var G__79922 = len;
-i = G__79921;
-len = G__79922;
+var G__79869 = (i + (1));
+var G__79870 = len;
+i = G__79869;
+len = G__79870;
 continue;
 } else {
 if((((len === (0))) || ((v > (arr[(tails[(len - (1))])]))))){
@@ -433,10 +433,10 @@ if((((len === (0))) || ((v > (arr[(tails[(len - (1))])]))))){
 
 (tails[len] = i);
 
-var G__79923 = (i + (1));
-var G__79924 = (len + (1));
-i = G__79923;
-len = G__79924;
+var G__79872 = (i + (1));
+var G__79873 = (len + (1));
+i = G__79872;
+len = G__79873;
 continue;
 } else {
 var x = (function (){var lo = (0);
@@ -445,16 +445,16 @@ while(true){
 if((lo < hi)){
 var mid = ((lo + hi) >>> (1));
 if(((arr[(tails[mid])]) < v)){
-var G__79927 = (mid + (1));
-var G__79928 = hi;
-lo = G__79927;
-hi = G__79928;
+var G__79877 = (mid + (1));
+var G__79878 = hi;
+lo = G__79877;
+hi = G__79878;
 continue;
 } else {
-var G__79929 = lo;
-var G__79930 = mid;
-lo = G__79929;
-hi = G__79930;
+var G__79880 = lo;
+var G__79881 = mid;
+lo = G__79880;
+hi = G__79881;
 continue;
 }
 } else {
@@ -467,26 +467,26 @@ break;
 
 (tails[x] = i);
 
-var G__79933 = (i + (1));
-var G__79934 = len;
-i = G__79933;
-len = G__79934;
+var G__79882 = (i + (1));
+var G__79883 = len;
+i = G__79882;
+len = G__79883;
 continue;
 
 }
 }
 } else {
 var out = (new Int32Array(len));
-var k_79935 = (len - (1));
-var j_79936 = (((len > (0)))?(tails[(len - (1))]):(-1));
+var k_79884 = (len - (1));
+var j_79885 = (((len > (0)))?(tails[(len - (1))]):(-1));
 while(true){
-if((k_79935 >= (0))){
-(out[k_79935] = j_79936);
+if((k_79884 >= (0))){
+(out[k_79884] = j_79885);
 
-var G__79937 = (k_79935 - (1));
-var G__79938 = (prev[j_79936]);
-k_79935 = G__79937;
-j_79936 = G__79938;
+var G__79886 = (k_79884 - (1));
+var G__79887 = (prev[j_79885]);
+k_79884 = G__79886;
+j_79885 = G__79887;
 continue;
 } else {
 }
@@ -511,65 +511,65 @@ var next_same = (new Int32Array(om));
 var sources = (new Int32Array(nm)).fill((-1));
 var matched = (new Uint8Array(nm));
 var used = (new Uint8Array(om));
-var k_79940 = (om - (1));
+var k_79888 = (om - (1));
 while(true){
-if((k_79940 >= (0))){
-var lkey_79941 = shadow.arborist.collections.diff_lookup_key(equiv_QMARK_,(old_items[(os + k_79940)]).key);
-var head_79942 = lookup.get(lkey_79941);
-(next_same[k_79940] = (((void 0 === head_79942))?(-1):head_79942));
+if((k_79888 >= (0))){
+var lkey_79889 = shadow.arborist.collections.diff_lookup_key(equiv_QMARK_,(old_items[(os + k_79888)]).key);
+var head_79890 = lookup.get(lkey_79889);
+(next_same[k_79888] = (((void 0 === head_79890))?(-1):head_79890));
 
-lookup.set(lkey_79941,k_79940);
+lookup.set(lkey_79889,k_79888);
 
-var G__79945 = (k_79940 - (1));
-k_79940 = G__79945;
+var G__79891 = (k_79888 - (1));
+k_79888 = G__79891;
 continue;
 } else {
 }
 break;
 }
 
-var n__5762__auto___79946 = nm;
-var j_79947 = (0);
+var n__5762__auto___79892 = nm;
+var j_79893 = (0);
 while(true){
-if((j_79947 < n__5762__auto___79946)){
-var key_79948 = shadow.arborist.collections.diff_new_key(kfn,new_keys,new_coll,(ns + j_79947));
-var lkey_79949 = shadow.arborist.collections.diff_lookup_key(equiv_QMARK_,key_79948);
-var head_79950 = lookup.get(lkey_79949);
-if((void 0 === head_79950)){
+if((j_79893 < n__5762__auto___79892)){
+var key_79894 = shadow.arborist.collections.diff_new_key(kfn,new_keys,new_coll,(ns + j_79893));
+var lkey_79895 = shadow.arborist.collections.diff_lookup_key(equiv_QMARK_,key_79894);
+var head_79896 = lookup.get(lkey_79895);
+if((void 0 === head_79896)){
 } else {
-var k_79953 = (((!(equiv_QMARK_)))?(function (){var nxt = (next_same[head_79950]);
+var k_79898 = (((!(equiv_QMARK_)))?(function (){var nxt = (next_same[head_79896]);
 if((nxt < (0))){
-lookup.delete(lkey_79949);
+lookup.delete(lkey_79895);
 } else {
-lookup.set(lkey_79949,nxt);
+lookup.set(lkey_79895,nxt);
 }
 
-return head_79950;
+return head_79896;
 })():(function (){var prev = (-1);
-var k_79953 = head_79950;
+var k_79898 = head_79896;
 while(true){
-if((k_79953 < (0))){
+if((k_79898 < (0))){
 return (-1);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(key_79948,(old_items[(os + k_79953)]).key)){
-var nxt = (next_same[k_79953]);
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(key_79894,(old_items[(os + k_79898)]).key)){
+var nxt = (next_same[k_79898]);
 if((!((prev < (0))))){
 (next_same[prev] = nxt);
 } else {
 if((nxt < (0))){
-lookup.delete(lkey_79949);
+lookup.delete(lkey_79895);
 } else {
-lookup.set(lkey_79949,nxt);
+lookup.set(lkey_79895,nxt);
 
 }
 }
 
-return k_79953;
+return k_79898;
 } else {
-var G__79955 = k_79953;
-var G__79956 = (next_same[k_79953]);
-prev = G__79955;
-k_79953 = G__79956;
+var G__79901 = k_79898;
+var G__79902 = (next_same[k_79898]);
+prev = G__79901;
+k_79898 = G__79902;
 continue;
 
 }
@@ -577,18 +577,18 @@ continue;
 break;
 }
 })());
-if((k_79953 < (0))){
+if((k_79898 < (0))){
 } else {
-(sources[j_79947] = k_79953);
+(sources[j_79893] = k_79898);
 
-(matched[j_79947] = (1));
+(matched[j_79893] = (1));
 
-(used[k_79953] = (1));
+(used[k_79898] = (1));
 }
 }
 
-var G__79957 = (j_79947 + (1));
-j_79947 = G__79957;
+var G__79903 = (j_79893 + (1));
+j_79893 = G__79903;
 continue;
 } else {
 }
@@ -597,32 +597,32 @@ break;
 
 if(keyed_QMARK_){
 } else {
-var j_79958 = (0);
-var k_79959 = (0);
+var j_79905 = (0);
+var k_79906 = (0);
 while(true){
-if((((j_79958 < nm)) && ((k_79959 < om)))){
-if((!(((sources[j_79958]) < (0))))){
-var G__79962 = (j_79958 + (1));
-var G__79963 = k_79959;
-j_79958 = G__79962;
-k_79959 = G__79963;
+if((((j_79905 < nm)) && ((k_79906 < om)))){
+if((!(((sources[j_79905]) < (0))))){
+var G__79907 = (j_79905 + (1));
+var G__79908 = k_79906;
+j_79905 = G__79907;
+k_79906 = G__79908;
 continue;
 } else {
-if(((1) === (used[k_79959]))){
-var G__79964 = j_79958;
-var G__79965 = (k_79959 + (1));
-j_79958 = G__79964;
-k_79959 = G__79965;
+if(((1) === (used[k_79906]))){
+var G__79911 = j_79905;
+var G__79912 = (k_79906 + (1));
+j_79905 = G__79911;
+k_79906 = G__79912;
 continue;
 } else {
-(sources[j_79958] = k_79959);
+(sources[j_79905] = k_79906);
 
-(used[k_79959] = (1));
+(used[k_79906] = (1));
 
-var G__79966 = (j_79958 + (1));
-var G__79967 = (k_79959 + (1));
-j_79958 = G__79966;
-k_79959 = G__79967;
+var G__79913 = (j_79905 + (1));
+var G__79914 = (k_79906 + (1));
+j_79905 = G__79913;
+k_79906 = G__79914;
 continue;
 
 }
@@ -633,17 +633,17 @@ break;
 }
 }
 
-var n__5762__auto___79969 = om;
-var k_79971 = (0);
+var n__5762__auto___79915 = om;
+var k_79916 = (0);
 while(true){
-if((k_79971 < n__5762__auto___79969)){
-if(((used[k_79971]) === (0))){
-(old_items[(os + k_79971)]).managed.shadow$arborist$protocols$IManaged$destroy_BANG_$arity$2(null,true);
+if((k_79916 < n__5762__auto___79915)){
+if(((used[k_79916]) === (0))){
+(old_items[(os + k_79916)]).managed.shadow$arborist$protocols$IManaged$destroy_BANG_$arity$2(null,true);
 } else {
 }
 
-var G__79972 = (k_79971 + (1));
-k_79971 = G__79972;
+var G__79917 = (k_79916 + (1));
+k_79916 = G__79917;
 continue;
 } else {
 }
@@ -656,19 +656,19 @@ while(true){
 if((j < nm)){
 var k = (sources[j]);
 if((k < (0))){
-var G__79973 = (j + (1));
-var G__79974 = max_k;
-j = G__79973;
-max_k = G__79974;
+var G__79918 = (j + (1));
+var G__79919 = max_k;
+j = G__79918;
+max_k = G__79919;
 continue;
 } else {
 if((k < max_k)){
 return true;
 } else {
-var G__79975 = (j + (1));
-var G__79976 = k;
-j = G__79975;
-max_k = G__79976;
+var G__79920 = (j + (1));
+var G__79921 = k;
+j = G__79920;
+max_k = G__79921;
 continue;
 
 }
@@ -700,12 +700,12 @@ managed.shadow$arborist$protocols$IManaged$dom_entered_BANG_$arity$1(null);
 
 (new_items[idx] = (new shadow.arborist.collections.DiffItem(key,data,managed)));
 
-var G__79980 = (j - (1));
-var G__79981 = managed.shadow$arborist$protocols$IManaged$dom_first$arity$1(null);
-var G__79982 = stay_pos;
-j = G__79980;
-anchor = G__79981;
-stay_pos = G__79982;
+var G__79926 = (j - (1));
+var G__79927 = managed.shadow$arborist$protocols$IManaged$dom_first$arity$1(null);
+var G__79928 = stay_pos;
+j = G__79926;
+anchor = G__79927;
+stay_pos = G__79928;
 continue;
 } else {
 var item = (old_items[(os + k)]);
@@ -720,12 +720,12 @@ managed.shadow$arborist$protocols$IManaged$dom_insert$arity$3(null,dom_parent,an
 
 (new_items[idx] = item);
 
-var G__79985 = (j - (1));
-var G__79986 = managed.shadow$arborist$protocols$IManaged$dom_first$arity$1(null);
-var G__79987 = ((stays_QMARK_)?(stay_pos - (1)):stay_pos);
-j = G__79985;
-anchor = G__79986;
-stay_pos = G__79987;
+var G__79932 = (j - (1));
+var G__79933 = managed.shadow$arborist$protocols$IManaged$dom_first$arity$1(null);
+var G__79934 = ((stays_QMARK_)?(stay_pos - (1)):stay_pos);
+j = G__79932;
+anchor = G__79933;
+stay_pos = G__79934;
 continue;
 }
 } else {
@@ -788,286 +788,286 @@ return (((next instanceof shadow.arborist.collections.DiffCollectionInit)) && ((
 (shadow.arborist.collections.DiffCollection.prototype.shadow$arborist$protocols$IManaged$dom_sync_BANG_$arity$2 = (function (this$,next){
 var self__ = this;
 var this$__$1 = this;
-var rfn_identical_QMARK__79988 = (self__.render_fn === next.render_fn);
-var old_coll_79989 = self__.coll;
-var new_coll_79990 = next.coll;
-if(((rfn_identical_QMARK__79988) && ((old_coll_79989 === new_coll_79990)))){
+var rfn_identical_QMARK__79935 = (self__.render_fn === next.render_fn);
+var old_coll_79936 = self__.coll;
+var new_coll_79937 = next.coll;
+if(((rfn_identical_QMARK__79935) && ((old_coll_79936 === new_coll_79937)))){
 } else {
-var dom_parent_79991 = self__.marker_after.parentNode;
-if(cljs.core.truth_(dom_parent_79991)){
+var dom_parent_79939 = self__.marker_after.parentNode;
+if(cljs.core.truth_(dom_parent_79939)){
 } else {
 throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2("sync while not in dom?",cljs.core.PersistentArrayMap.EMPTY);
 }
 
-(self__.coll = new_coll_79990);
+(self__.coll = new_coll_79937);
 
 (self__.render_fn = next.render_fn);
 
 (self__.key_fn = next.key_fn);
 
-var keyed_QMARK__79992 = (!((self__.key_fn == null)));
-var by_value_QMARK__79993 = next.by_value_QMARK_;
-var equiv_QMARK__79994 = (function (){var or__5162__auto__ = keyed_QMARK__79992;
+var keyed_QMARK__79941 = (!((self__.key_fn == null)));
+var by_value_QMARK__79942 = next.by_value_QMARK_;
+var equiv_QMARK__79943 = (function (){var or__5162__auto__ = keyed_QMARK__79941;
 if(or__5162__auto__){
 return or__5162__auto__;
 } else {
-return by_value_QMARK__79993;
+return by_value_QMARK__79942;
 }
 })();
-var skip_equiv_QMARK__79995 = (function (){var and__5160__auto__ = by_value_QMARK__79993;
+var skip_equiv_QMARK__79944 = (function (){var and__5160__auto__ = by_value_QMARK__79942;
 if(cljs.core.truth_(and__5160__auto__)){
-return (!(keyed_QMARK__79992));
+return (!(keyed_QMARK__79941));
 } else {
 return and__5160__auto__;
 }
 })();
-var rfn_79996 = ((keyed_QMARK__79992)?shadow.arborist.common.ifn3_wrap(self__.render_fn):shadow.arborist.common.ifn2_wrap(self__.render_fn));
-var kfn_79997 = ((keyed_QMARK__79992)?shadow.arborist.common.ifn1_wrap(self__.key_fn):null);
-var old_items_79998 = self__.items;
-var nc_79999 = new_coll_79990.cljs$core$ICounted$_count$arity$1(null);
-var new_items_80000 = (new Array(nc_79999));
-var new_keys_80001 = ((keyed_QMARK__79992)?(new Array(nc_79999)):null);
-var os_80002 = (0);
-var oe_80003 = (old_items_79998.length - (1));
-var ns_80004 = (0);
-var ne_80005 = (nc_79999 - (1));
+var rfn_79945 = ((keyed_QMARK__79941)?shadow.arborist.common.ifn3_wrap(self__.render_fn):shadow.arborist.common.ifn2_wrap(self__.render_fn));
+var kfn_79946 = ((keyed_QMARK__79941)?shadow.arborist.common.ifn1_wrap(self__.key_fn):null);
+var old_items_79947 = self__.items;
+var nc_79948 = new_coll_79937.cljs$core$ICounted$_count$arity$1(null);
+var new_items_79949 = (new Array(nc_79948));
+var new_keys_79950 = ((keyed_QMARK__79941)?(new Array(nc_79948)):null);
+var os_79951 = (0);
+var oe_79952 = (old_items_79947.length - (1));
+var ns_79953 = (0);
+var ne_79954 = (nc_79948 - (1));
 while(true){
-var h_80006 = (function (){var h_80006 = (0);
+var h_79955 = (function (){var h_79955 = (0);
 while(true){
-var o = (os_80002 + h_80006);
-var n = (ns_80004 + h_80006);
-if((((o <= oe_80003)) && ((n <= ne_80005)))){
-var item = (old_items_79998[o]);
-var data = new_coll_79990.cljs$core$IIndexed$_nth$arity$2(null,n);
+var o = (os_79951 + h_79955);
+var n = (ns_79953 + h_79955);
+if((((o <= oe_79952)) && ((n <= ne_79954)))){
+var item = (old_items_79947[o]);
+var data = new_coll_79937.cljs$core$IIndexed$_nth$arity$2(null,n);
 if((item.data === data)){
-if(((rfn_identical_QMARK__79988) && ((o === n)))){
+if(((rfn_identical_QMARK__79935) && ((o === n)))){
 } else {
-shadow.arborist.collections.diff_item_sync_BANG_(self__.env,item,item.key,data,o,n,rfn_79996,keyed_QMARK__79992,false,self__.dom_entered_QMARK_);
+shadow.arborist.collections.diff_item_sync_BANG_(self__.env,item,item.key,data,o,n,rfn_79945,keyed_QMARK__79941,false,self__.dom_entered_QMARK_);
 }
 
-(new_items_80000[n] = item);
+(new_items_79949[n] = item);
 
-var G__80012 = (h_80006 + (1));
-h_80006 = G__80012;
+var G__79961 = (h_79955 + (1));
+h_79955 = G__79961;
 continue;
 } else {
-if(cljs.core.truth_((function (){var and__5160__auto__ = equiv_QMARK__79994;
+if(cljs.core.truth_((function (){var and__5160__auto__ = equiv_QMARK__79943;
 if(cljs.core.truth_(and__5160__auto__)){
-return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(item.key,((keyed_QMARK__79992)?shadow.arborist.collections.diff_new_key(kfn_79997,new_keys_80001,new_coll_79990,n):data));
+return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(item.key,((keyed_QMARK__79941)?shadow.arborist.collections.diff_new_key(kfn_79946,new_keys_79950,new_coll_79937,n):data));
 } else {
 return and__5160__auto__;
 }
 })())){
-shadow.arborist.collections.diff_item_sync_BANG_(self__.env,item,((keyed_QMARK__79992)?shadow.arborist.collections.diff_new_key(kfn_79997,new_keys_80001,new_coll_79990,n):data),data,o,n,rfn_79996,keyed_QMARK__79992,(function (){var and__5160__auto__ = rfn_identical_QMARK__79988;
+shadow.arborist.collections.diff_item_sync_BANG_(self__.env,item,((keyed_QMARK__79941)?shadow.arborist.collections.diff_new_key(kfn_79946,new_keys_79950,new_coll_79937,n):data),data,o,n,rfn_79945,keyed_QMARK__79941,(function (){var and__5160__auto__ = rfn_identical_QMARK__79935;
 if(and__5160__auto__){
-return skip_equiv_QMARK__79995;
+return skip_equiv_QMARK__79944;
 } else {
 return and__5160__auto__;
 }
 })(),self__.dom_entered_QMARK_);
 
-(new_items_80000[n] = item);
+(new_items_79949[n] = item);
 
-var G__80013 = (h_80006 + (1));
-h_80006 = G__80013;
+var G__79963 = (h_79955 + (1));
+h_79955 = G__79963;
 continue;
 } else {
-return h_80006;
+return h_79955;
 
 }
 }
 } else {
-return h_80006;
+return h_79955;
 }
 break;
 }
 })();
-var os_80007__$1 = (os_80002 + h_80006);
-var ns_80008__$1 = (ns_80004 + h_80006);
-var t_80009 = (function (){var t_80009 = (0);
+var os_79956__$1 = (os_79951 + h_79955);
+var ns_79957__$1 = (ns_79953 + h_79955);
+var t_79958 = (function (){var t_79958 = (0);
 while(true){
-var o = (oe_80003 - t_80009);
-var n = (ne_80005 - t_80009);
-if((((o >= os_80007__$1)) && ((n >= ns_80008__$1)))){
-var item = (old_items_79998[o]);
-var data = new_coll_79990.cljs$core$IIndexed$_nth$arity$2(null,n);
+var o = (oe_79952 - t_79958);
+var n = (ne_79954 - t_79958);
+if((((o >= os_79956__$1)) && ((n >= ns_79957__$1)))){
+var item = (old_items_79947[o]);
+var data = new_coll_79937.cljs$core$IIndexed$_nth$arity$2(null,n);
 if((item.data === data)){
-if(((rfn_identical_QMARK__79988) && ((o === n)))){
+if(((rfn_identical_QMARK__79935) && ((o === n)))){
 } else {
-shadow.arborist.collections.diff_item_sync_BANG_(self__.env,item,item.key,data,o,n,rfn_79996,keyed_QMARK__79992,false,self__.dom_entered_QMARK_);
+shadow.arborist.collections.diff_item_sync_BANG_(self__.env,item,item.key,data,o,n,rfn_79945,keyed_QMARK__79941,false,self__.dom_entered_QMARK_);
 }
 
-(new_items_80000[n] = item);
+(new_items_79949[n] = item);
 
-var G__80014 = (t_80009 + (1));
-t_80009 = G__80014;
+var G__79964 = (t_79958 + (1));
+t_79958 = G__79964;
 continue;
 } else {
-if(cljs.core.truth_((function (){var and__5160__auto__ = equiv_QMARK__79994;
+if(cljs.core.truth_((function (){var and__5160__auto__ = equiv_QMARK__79943;
 if(cljs.core.truth_(and__5160__auto__)){
-return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(item.key,((keyed_QMARK__79992)?shadow.arborist.collections.diff_new_key(kfn_79997,new_keys_80001,new_coll_79990,n):data));
+return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(item.key,((keyed_QMARK__79941)?shadow.arborist.collections.diff_new_key(kfn_79946,new_keys_79950,new_coll_79937,n):data));
 } else {
 return and__5160__auto__;
 }
 })())){
-shadow.arborist.collections.diff_item_sync_BANG_(self__.env,item,((keyed_QMARK__79992)?shadow.arborist.collections.diff_new_key(kfn_79997,new_keys_80001,new_coll_79990,n):data),data,o,n,rfn_79996,keyed_QMARK__79992,(function (){var and__5160__auto__ = rfn_identical_QMARK__79988;
+shadow.arborist.collections.diff_item_sync_BANG_(self__.env,item,((keyed_QMARK__79941)?shadow.arborist.collections.diff_new_key(kfn_79946,new_keys_79950,new_coll_79937,n):data),data,o,n,rfn_79945,keyed_QMARK__79941,(function (){var and__5160__auto__ = rfn_identical_QMARK__79935;
 if(and__5160__auto__){
-return skip_equiv_QMARK__79995;
+return skip_equiv_QMARK__79944;
 } else {
 return and__5160__auto__;
 }
 })(),self__.dom_entered_QMARK_);
 
-(new_items_80000[n] = item);
+(new_items_79949[n] = item);
 
-var G__80015 = (t_80009 + (1));
-t_80009 = G__80015;
+var G__79966 = (t_79958 + (1));
+t_79958 = G__79966;
 continue;
 } else {
-return t_80009;
+return t_79958;
 
 }
 }
 } else {
-return t_80009;
+return t_79958;
 }
 break;
 }
 })();
-var oe_80010__$1 = (oe_80003 - t_80009);
-var ne_80011__$1 = (ne_80005 - t_80009);
-if((os_80007__$1 > oe_80010__$1)){
-var anchor_80016 = shadow.arborist.collections.diff_anchor(new_items_80000,ne_80011__$1,self__.marker_after);
-var idx_80017 = ns_80008__$1;
+var oe_79959__$1 = (oe_79952 - t_79958);
+var ne_79960__$1 = (ne_79954 - t_79958);
+if((os_79956__$1 > oe_79959__$1)){
+var anchor_79967 = shadow.arborist.collections.diff_anchor(new_items_79949,ne_79960__$1,self__.marker_after);
+var idx_79968 = ns_79957__$1;
 while(true){
-if((idx_80017 <= ne_80011__$1)){
-var data_80018 = new_coll_79990.cljs$core$IIndexed$_nth$arity$2(null,idx_80017);
-var key_80019 = shadow.arborist.collections.diff_new_key(kfn_79997,new_keys_80001,new_coll_79990,idx_80017);
-var managed_80020 = shadow.arborist.protocols.as_managed(shadow.arborist.collections.diff_render(rfn_79996,keyed_QMARK__79992,data_80018,idx_80017,key_80019),self__.env);
-managed_80020.shadow$arborist$protocols$IManaged$dom_insert$arity$3(null,dom_parent_79991,anchor_80016);
+if((idx_79968 <= ne_79960__$1)){
+var data_79971 = new_coll_79937.cljs$core$IIndexed$_nth$arity$2(null,idx_79968);
+var key_79972 = shadow.arborist.collections.diff_new_key(kfn_79946,new_keys_79950,new_coll_79937,idx_79968);
+var managed_79973 = shadow.arborist.protocols.as_managed(shadow.arborist.collections.diff_render(rfn_79945,keyed_QMARK__79941,data_79971,idx_79968,key_79972),self__.env);
+managed_79973.shadow$arborist$protocols$IManaged$dom_insert$arity$3(null,dom_parent_79939,anchor_79967);
 
 if(self__.dom_entered_QMARK_){
-managed_80020.shadow$arborist$protocols$IManaged$dom_entered_BANG_$arity$1(null);
+managed_79973.shadow$arborist$protocols$IManaged$dom_entered_BANG_$arity$1(null);
 } else {
 }
 
-(new_items_80000[idx_80017] = (new shadow.arborist.collections.DiffItem(key_80019,data_80018,managed_80020)));
+(new_items_79949[idx_79968] = (new shadow.arborist.collections.DiffItem(key_79972,data_79971,managed_79973)));
 
-var G__80021 = (idx_80017 + (1));
-idx_80017 = G__80021;
+var G__79974 = (idx_79968 + (1));
+idx_79968 = G__79974;
 continue;
 } else {
 }
 break;
 }
 } else {
-if((ns_80008__$1 > ne_80011__$1)){
-var idx_80022 = os_80007__$1;
+if((ns_79957__$1 > ne_79960__$1)){
+var idx_79975 = os_79956__$1;
 while(true){
-if((idx_80022 <= oe_80010__$1)){
-(old_items_79998[idx_80022]).managed.shadow$arborist$protocols$IManaged$destroy_BANG_$arity$2(null,true);
+if((idx_79975 <= oe_79959__$1)){
+(old_items_79947[idx_79975]).managed.shadow$arborist$protocols$IManaged$destroy_BANG_$arity$2(null,true);
 
-var G__80023 = (idx_80022 + (1));
-idx_80022 = G__80023;
+var G__79976 = (idx_79975 + (1));
+idx_79975 = G__79976;
 continue;
 } else {
 }
 break;
 }
 } else {
-var os_item_80024 = (old_items_79998[os_80007__$1]);
-var oe_item_80025 = (old_items_79998[oe_80010__$1]);
-if(shadow.arborist.collections.diff_match_QMARK_(equiv_QMARK__79994,kfn_79997,new_keys_80001,os_item_80024,new_coll_79990,ne_80011__$1)){
-var data_80026 = new_coll_79990.cljs$core$IIndexed$_nth$arity$2(null,ne_80011__$1);
-shadow.arborist.collections.diff_item_sync_BANG_(self__.env,os_item_80024,shadow.arborist.collections.diff_new_key(kfn_79997,new_keys_80001,new_coll_79990,ne_80011__$1),data_80026,os_80007__$1,ne_80011__$1,rfn_79996,keyed_QMARK__79992,(function (){var and__5160__auto__ = rfn_identical_QMARK__79988;
+var os_item_79977 = (old_items_79947[os_79956__$1]);
+var oe_item_79978 = (old_items_79947[oe_79959__$1]);
+if(shadow.arborist.collections.diff_match_QMARK_(equiv_QMARK__79943,kfn_79946,new_keys_79950,os_item_79977,new_coll_79937,ne_79960__$1)){
+var data_79980 = new_coll_79937.cljs$core$IIndexed$_nth$arity$2(null,ne_79960__$1);
+shadow.arborist.collections.diff_item_sync_BANG_(self__.env,os_item_79977,shadow.arborist.collections.diff_new_key(kfn_79946,new_keys_79950,new_coll_79937,ne_79960__$1),data_79980,os_79956__$1,ne_79960__$1,rfn_79945,keyed_QMARK__79941,(function (){var and__5160__auto__ = rfn_identical_QMARK__79935;
 if(and__5160__auto__){
-var or__5162__auto__ = skip_equiv_QMARK__79995;
+var or__5162__auto__ = skip_equiv_QMARK__79944;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
-return (data_80026 === os_item_80024.data);
+return (data_79980 === os_item_79977.data);
 }
 } else {
 return and__5160__auto__;
 }
 })(),self__.dom_entered_QMARK_);
 
-os_item_80024.managed.shadow$arborist$protocols$IManaged$dom_insert$arity$3(null,dom_parent_79991,shadow.arborist.collections.diff_anchor(new_items_80000,ne_80011__$1,self__.marker_after));
+os_item_79977.managed.shadow$arborist$protocols$IManaged$dom_insert$arity$3(null,dom_parent_79939,shadow.arborist.collections.diff_anchor(new_items_79949,ne_79960__$1,self__.marker_after));
 
-(new_items_80000[ne_80011__$1] = os_item_80024);
+(new_items_79949[ne_79960__$1] = os_item_79977);
 
-var G__80027 = (os_80007__$1 + (1));
-var G__80028 = oe_80010__$1;
-var G__80029 = ns_80008__$1;
-var G__80030 = (ne_80011__$1 - (1));
-os_80002 = G__80027;
-oe_80003 = G__80028;
-ns_80004 = G__80029;
-ne_80005 = G__80030;
+var G__79983 = (os_79956__$1 + (1));
+var G__79984 = oe_79959__$1;
+var G__79985 = ns_79957__$1;
+var G__79986 = (ne_79960__$1 - (1));
+os_79951 = G__79983;
+oe_79952 = G__79984;
+ns_79953 = G__79985;
+ne_79954 = G__79986;
 continue;
 } else {
-if(shadow.arborist.collections.diff_match_QMARK_(equiv_QMARK__79994,kfn_79997,new_keys_80001,oe_item_80025,new_coll_79990,ns_80008__$1)){
-var data_80031 = new_coll_79990.cljs$core$IIndexed$_nth$arity$2(null,ns_80008__$1);
-shadow.arborist.collections.diff_item_sync_BANG_(self__.env,oe_item_80025,shadow.arborist.collections.diff_new_key(kfn_79997,new_keys_80001,new_coll_79990,ns_80008__$1),data_80031,oe_80010__$1,ns_80008__$1,rfn_79996,keyed_QMARK__79992,(function (){var and__5160__auto__ = rfn_identical_QMARK__79988;
+if(shadow.arborist.collections.diff_match_QMARK_(equiv_QMARK__79943,kfn_79946,new_keys_79950,oe_item_79978,new_coll_79937,ns_79957__$1)){
+var data_79987 = new_coll_79937.cljs$core$IIndexed$_nth$arity$2(null,ns_79957__$1);
+shadow.arborist.collections.diff_item_sync_BANG_(self__.env,oe_item_79978,shadow.arborist.collections.diff_new_key(kfn_79946,new_keys_79950,new_coll_79937,ns_79957__$1),data_79987,oe_79959__$1,ns_79957__$1,rfn_79945,keyed_QMARK__79941,(function (){var and__5160__auto__ = rfn_identical_QMARK__79935;
 if(and__5160__auto__){
-var or__5162__auto__ = skip_equiv_QMARK__79995;
+var or__5162__auto__ = skip_equiv_QMARK__79944;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
-return (data_80031 === oe_item_80025.data);
+return (data_79987 === oe_item_79978.data);
 }
 } else {
 return and__5160__auto__;
 }
 })(),self__.dom_entered_QMARK_);
 
-oe_item_80025.managed.shadow$arborist$protocols$IManaged$dom_insert$arity$3(null,dom_parent_79991,os_item_80024.managed.shadow$arborist$protocols$IManaged$dom_first$arity$1(null));
+oe_item_79978.managed.shadow$arborist$protocols$IManaged$dom_insert$arity$3(null,dom_parent_79939,os_item_79977.managed.shadow$arborist$protocols$IManaged$dom_first$arity$1(null));
 
-(new_items_80000[ns_80008__$1] = oe_item_80025);
+(new_items_79949[ns_79957__$1] = oe_item_79978);
 
-var G__80032 = os_80007__$1;
-var G__80033 = (oe_80010__$1 - (1));
-var G__80034 = (ns_80008__$1 + (1));
-var G__80035 = ne_80011__$1;
-os_80002 = G__80032;
-oe_80003 = G__80033;
-ns_80004 = G__80034;
-ne_80005 = G__80035;
+var G__79991 = os_79956__$1;
+var G__79992 = (oe_79959__$1 - (1));
+var G__79993 = (ns_79957__$1 + (1));
+var G__79994 = ne_79960__$1;
+os_79951 = G__79991;
+oe_79952 = G__79992;
+ns_79953 = G__79993;
+ne_79954 = G__79994;
 continue;
 } else {
-if((((!(keyed_QMARK__79992))) && ((((((os_80007__$1 === oe_80010__$1)) && ((ns_80008__$1 === ne_80011__$1)))) || ((((os_80007__$1 < oe_80010__$1)) && ((((ns_80008__$1 < ne_80011__$1)) && (shadow.arborist.collections.diff_match_QMARK_(equiv_QMARK__79994,kfn_79997,new_keys_80001,(old_items_79998[(os_80007__$1 + (1))]),new_coll_79990,(ns_80008__$1 + (1)))))))))))){
-var data_80036 = new_coll_79990.cljs$core$IIndexed$_nth$arity$2(null,ns_80008__$1);
-shadow.arborist.collections.diff_item_sync_BANG_(self__.env,os_item_80024,data_80036,data_80036,os_80007__$1,ns_80008__$1,rfn_79996,false,false,self__.dom_entered_QMARK_);
+if((((!(keyed_QMARK__79941))) && ((((((os_79956__$1 === oe_79959__$1)) && ((ns_79957__$1 === ne_79960__$1)))) || ((((os_79956__$1 < oe_79959__$1)) && ((((ns_79957__$1 < ne_79960__$1)) && (shadow.arborist.collections.diff_match_QMARK_(equiv_QMARK__79943,kfn_79946,new_keys_79950,(old_items_79947[(os_79956__$1 + (1))]),new_coll_79937,(ns_79957__$1 + (1)))))))))))){
+var data_79995 = new_coll_79937.cljs$core$IIndexed$_nth$arity$2(null,ns_79957__$1);
+shadow.arborist.collections.diff_item_sync_BANG_(self__.env,os_item_79977,data_79995,data_79995,os_79956__$1,ns_79957__$1,rfn_79945,false,false,self__.dom_entered_QMARK_);
 
-(new_items_80000[ns_80008__$1] = os_item_80024);
+(new_items_79949[ns_79957__$1] = os_item_79977);
 
-var G__80037 = (os_80007__$1 + (1));
-var G__80038 = oe_80010__$1;
-var G__80039 = (ns_80008__$1 + (1));
-var G__80040 = ne_80011__$1;
-os_80002 = G__80037;
-oe_80003 = G__80038;
-ns_80004 = G__80039;
-ne_80005 = G__80040;
+var G__79996 = (os_79956__$1 + (1));
+var G__79997 = oe_79959__$1;
+var G__79998 = (ns_79957__$1 + (1));
+var G__79999 = ne_79960__$1;
+os_79951 = G__79996;
+oe_79952 = G__79997;
+ns_79953 = G__79998;
+ne_79954 = G__79999;
 continue;
 } else {
-if((((!(keyed_QMARK__79992))) && ((((os_80007__$1 < oe_80010__$1)) && ((((ns_80008__$1 < ne_80011__$1)) && (shadow.arborist.collections.diff_match_QMARK_(equiv_QMARK__79994,kfn_79997,new_keys_80001,(old_items_79998[(oe_80010__$1 - (1))]),new_coll_79990,(ne_80011__$1 - (1)))))))))){
-var data_80042 = new_coll_79990.cljs$core$IIndexed$_nth$arity$2(null,ne_80011__$1);
-shadow.arborist.collections.diff_item_sync_BANG_(self__.env,oe_item_80025,data_80042,data_80042,oe_80010__$1,ne_80011__$1,rfn_79996,false,false,self__.dom_entered_QMARK_);
+if((((!(keyed_QMARK__79941))) && ((((os_79956__$1 < oe_79959__$1)) && ((((ns_79957__$1 < ne_79960__$1)) && (shadow.arborist.collections.diff_match_QMARK_(equiv_QMARK__79943,kfn_79946,new_keys_79950,(old_items_79947[(oe_79959__$1 - (1))]),new_coll_79937,(ne_79960__$1 - (1)))))))))){
+var data_80001 = new_coll_79937.cljs$core$IIndexed$_nth$arity$2(null,ne_79960__$1);
+shadow.arborist.collections.diff_item_sync_BANG_(self__.env,oe_item_79978,data_80001,data_80001,oe_79959__$1,ne_79960__$1,rfn_79945,false,false,self__.dom_entered_QMARK_);
 
-(new_items_80000[ne_80011__$1] = oe_item_80025);
+(new_items_79949[ne_79960__$1] = oe_item_79978);
 
-var G__80044 = os_80007__$1;
-var G__80045 = (oe_80010__$1 - (1));
-var G__80046 = ns_80008__$1;
-var G__80047 = (ne_80011__$1 - (1));
-os_80002 = G__80044;
-oe_80003 = G__80045;
-ns_80004 = G__80046;
-ne_80005 = G__80047;
+var G__80002 = os_79956__$1;
+var G__80003 = (oe_79959__$1 - (1));
+var G__80004 = ns_79957__$1;
+var G__80005 = (ne_79960__$1 - (1));
+os_79951 = G__80002;
+oe_79952 = G__80003;
+ns_79953 = G__80004;
+ne_79954 = G__80005;
 continue;
 } else {
-shadow.arborist.collections.diff_sync_range_BANG_(self__.env,dom_parent_79991,self__.marker_after,old_items_79998,new_coll_79990,new_items_80000,os_80007__$1,oe_80010__$1,ns_80008__$1,ne_80011__$1,rfn_79996,kfn_79997,new_keys_80001,equiv_QMARK__79994,keyed_QMARK__79992,skip_equiv_QMARK__79995,rfn_identical_QMARK__79988,self__.dom_entered_QMARK_);
+shadow.arborist.collections.diff_sync_range_BANG_(self__.env,dom_parent_79939,self__.marker_after,old_items_79947,new_coll_79937,new_items_79949,os_79956__$1,oe_79959__$1,ns_79957__$1,ne_79960__$1,rfn_79945,kfn_79946,new_keys_79950,equiv_QMARK__79943,keyed_QMARK__79941,skip_equiv_QMARK__79944,rfn_identical_QMARK__79935,self__.dom_entered_QMARK_);
 
 }
 }
@@ -1079,7 +1079,7 @@ shadow.arborist.collections.diff_sync_range_BANG_(self__.env,dom_parent_79991,se
 break;
 }
 
-(self__.items = new_items_80000);
+(self__.items = new_items_79949);
 }
 
 return new cljs.core.Keyword(null,"synced","synced",-1518561120);
@@ -1089,12 +1089,12 @@ return new cljs.core.Keyword(null,"synced","synced",-1518561120);
 var self__ = this;
 var this$__$1 = this;
 if(dom_remove_QMARK_){
-var G__79857_80048 = document.createRange();
-G__79857_80048.setStartBefore(self__.marker_before);
+var G__79741_80006 = document.createRange();
+G__79741_80006.setStartBefore(self__.marker_before);
 
-G__79857_80048.setEndAfter(self__.marker_after);
+G__79741_80006.setEndAfter(self__.marker_after);
 
-G__79857_80048.deleteContents();
+G__79741_80006.deleteContents();
 
 } else {
 }

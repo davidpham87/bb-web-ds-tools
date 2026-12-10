@@ -93,8 +93,8 @@ if((typeof portal !== 'undefined') && (typeof portal.runtime !== 'undefined') &&
 portal.runtime.id = cljs.core.atom.cljs$core$IFn$_invoke$arity$1((0));
 }
 portal.runtime.next_id = (function portal$runtime$next_id(var_args){
-var G__50135 = arguments.length;
-switch (G__50135) {
+var G__50187 = arguments.length;
+switch (G__50187) {
 case 0:
 return portal.runtime.next_id.cljs$core$IFn$_invoke$arity$0();
 
@@ -113,86 +113,86 @@ throw (new Error(["Invalid arity: ",arguments.length].join("")));
 return cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$2(portal.runtime.id,cljs.core.inc);
 }));
 
-(portal.runtime.next_id.cljs$core$IFn$_invoke$arity$1 = (function (p__50138){
-var map__50139 = p__50138;
-var map__50139__$1 = cljs.core.__destructure_map(map__50139);
-var id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50139__$1,new cljs.core.Keyword(null,"id","id",-1388402092));
+(portal.runtime.next_id.cljs$core$IFn$_invoke$arity$1 = (function (p__50189){
+var map__50190 = p__50189;
+var map__50190__$1 = cljs.core.__destructure_map(map__50190);
+var id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50190__$1,new cljs.core.Keyword(null,"id","id",-1388402092));
 return cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$2(id,cljs.core.inc);
 }));
 
 (portal.runtime.next_id.cljs$lang$maxFixedArity = 1);
 
 portal.runtime.get_session = (function portal$runtime$get_session(session_id){
-return cljs.core.update.cljs$core$IFn$_invoke$arity$3(cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(cljs.core.get.cljs$core$IFn$_invoke$arity$2(cljs.core.deref(portal.runtime.sessions),session_id),new cljs.core.Keyword(null,"session-id","session-id",-1147060351),session_id),new cljs.core.Keyword(null,"options","options",99638489),(function (p1__50140_SHARP_){
-return cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([cljs.core.deref(portal.runtime.default_options),p1__50140_SHARP_], 0));
+return cljs.core.update.cljs$core$IFn$_invoke$arity$3(cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(cljs.core.get.cljs$core$IFn$_invoke$arity$2(cljs.core.deref(portal.runtime.sessions),session_id),new cljs.core.Keyword(null,"session-id","session-id",-1147060351),session_id),new cljs.core.Keyword(null,"options","options",99638489),(function (p1__50193_SHARP_){
+return cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([cljs.core.deref(portal.runtime.default_options),p1__50193_SHARP_], 0));
 }));
 });
-portal.runtime.open_session = (function portal$runtime$open_session(p__50143){
-var map__50144 = p__50143;
-var map__50144__$1 = cljs.core.__destructure_map(map__50144);
-var session = map__50144__$1;
-var session_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50144__$1,new cljs.core.Keyword(null,"session-id","session-id",-1147060351));
+portal.runtime.open_session = (function portal$runtime$open_session(p__50196){
+var map__50197 = p__50196;
+var map__50197__$1 = cljs.core.__destructure_map(map__50197);
+var session = map__50197__$1;
+var session_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50197__$1,new cljs.core.Keyword(null,"session-id","session-id",-1147060351));
 return cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([portal.runtime.get_session(session_id),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"id","id",-1388402092),cljs.core.atom.cljs$core$IFn$_invoke$arity$1((0)),new cljs.core.Keyword(null,"value-cache","value-cache",-844944621),cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY),new cljs.core.Keyword(null,"watch-registry","watch-registry",1089587936),cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentHashSet.EMPTY)], null),session], 0));
 });
 portal.runtime.close_session = (function portal$runtime$close_session(session_id){
 return cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$3(portal.runtime.sessions,cljs.core.dissoc,session_id);
 });
-portal.runtime.reset_session = (function portal$runtime$reset_session(p__50145){
-var map__50146 = p__50145;
-var map__50146__$1 = cljs.core.__destructure_map(map__50146);
-var session = map__50146__$1;
-var session_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50146__$1,new cljs.core.Keyword(null,"session-id","session-id",-1147060351));
-var value_cache = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50146__$1,new cljs.core.Keyword(null,"value-cache","value-cache",-844944621));
-var watch_registry = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50146__$1,new cljs.core.Keyword(null,"watch-registry","watch-registry",1089587936));
+portal.runtime.reset_session = (function portal$runtime$reset_session(p__50198){
+var map__50199 = p__50198;
+var map__50199__$1 = cljs.core.__destructure_map(map__50199);
+var session = map__50199__$1;
+var session_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50199__$1,new cljs.core.Keyword(null,"session-id","session-id",-1147060351));
+var value_cache = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50199__$1,new cljs.core.Keyword(null,"value-cache","value-cache",-844944621));
+var watch_registry = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50199__$1,new cljs.core.Keyword(null,"watch-registry","watch-registry",1089587936));
 cljs.core.reset_BANG_(value_cache,cljs.core.PersistentArrayMap.EMPTY);
 
-var seq__50147_50263 = cljs.core.seq(cljs.core.deref(watch_registry));
-var chunk__50148_50264 = null;
-var count__50149_50265 = (0);
-var i__50150_50266 = (0);
+var seq__50200_50310 = cljs.core.seq(cljs.core.deref(watch_registry));
+var chunk__50201_50311 = null;
+var count__50202_50312 = (0);
+var i__50203_50313 = (0);
 while(true){
-if((i__50150_50266 < count__50149_50265)){
-var a_50267 = chunk__50148_50264.cljs$core$IIndexed$_nth$arity$2(null,i__50150_50266);
-cljs.core.remove_watch(a_50267,session_id);
+if((i__50203_50313 < count__50202_50312)){
+var a_50314 = chunk__50201_50311.cljs$core$IIndexed$_nth$arity$2(null,i__50203_50313);
+cljs.core.remove_watch(a_50314,session_id);
 
 
-var G__50268 = seq__50147_50263;
-var G__50269 = chunk__50148_50264;
-var G__50270 = count__50149_50265;
-var G__50271 = (i__50150_50266 + (1));
-seq__50147_50263 = G__50268;
-chunk__50148_50264 = G__50269;
-count__50149_50265 = G__50270;
-i__50150_50266 = G__50271;
+var G__50315 = seq__50200_50310;
+var G__50316 = chunk__50201_50311;
+var G__50317 = count__50202_50312;
+var G__50318 = (i__50203_50313 + (1));
+seq__50200_50310 = G__50315;
+chunk__50201_50311 = G__50316;
+count__50202_50312 = G__50317;
+i__50203_50313 = G__50318;
 continue;
 } else {
-var temp__5825__auto___50272 = cljs.core.seq(seq__50147_50263);
-if(temp__5825__auto___50272){
-var seq__50147_50273__$1 = temp__5825__auto___50272;
-if(cljs.core.chunked_seq_QMARK_(seq__50147_50273__$1)){
-var c__5694__auto___50274 = cljs.core.chunk_first(seq__50147_50273__$1);
-var G__50275 = cljs.core.chunk_rest(seq__50147_50273__$1);
-var G__50276 = c__5694__auto___50274;
-var G__50277 = cljs.core.count(c__5694__auto___50274);
-var G__50278 = (0);
-seq__50147_50263 = G__50275;
-chunk__50148_50264 = G__50276;
-count__50149_50265 = G__50277;
-i__50150_50266 = G__50278;
+var temp__5825__auto___50319 = cljs.core.seq(seq__50200_50310);
+if(temp__5825__auto___50319){
+var seq__50200_50320__$1 = temp__5825__auto___50319;
+if(cljs.core.chunked_seq_QMARK_(seq__50200_50320__$1)){
+var c__5694__auto___50322 = cljs.core.chunk_first(seq__50200_50320__$1);
+var G__50323 = cljs.core.chunk_rest(seq__50200_50320__$1);
+var G__50324 = c__5694__auto___50322;
+var G__50325 = cljs.core.count(c__5694__auto___50322);
+var G__50326 = (0);
+seq__50200_50310 = G__50323;
+chunk__50201_50311 = G__50324;
+count__50202_50312 = G__50325;
+i__50203_50313 = G__50326;
 continue;
 } else {
-var a_50279 = cljs.core.first(seq__50147_50273__$1);
-cljs.core.remove_watch(a_50279,session_id);
+var a_50327 = cljs.core.first(seq__50200_50320__$1);
+cljs.core.remove_watch(a_50327,session_id);
 
 
-var G__50280 = cljs.core.next(seq__50147_50273__$1);
-var G__50281 = null;
-var G__50282 = (0);
-var G__50283 = (0);
-seq__50147_50263 = G__50280;
-chunk__50148_50264 = G__50281;
-count__50149_50265 = G__50282;
-i__50150_50266 = G__50283;
+var G__50328 = cljs.core.next(seq__50200_50320__$1);
+var G__50329 = null;
+var G__50330 = (0);
+var G__50331 = (0);
+seq__50200_50310 = G__50328;
+chunk__50201_50311 = G__50329;
+count__50202_50312 = G__50330;
+i__50203_50313 = G__50331;
 continue;
 }
 } else {
@@ -221,7 +221,7 @@ return true;
 } else {
 return and__5160__auto__;
 }
-}catch (e50151){var _ = e50151;
+}catch (e50206){var _ = e50206;
 return false;
 }});
 portal.runtime.can_meta_QMARK_ = (function portal$runtime$can_meta_QMARK_(value){
@@ -239,25 +239,25 @@ portal.runtime.hash_PLUS_ = (function portal$runtime$hash_PLUS_(x){
 if(cljs.core.map_QMARK_(x)){
 return cljs.core.reduce_kv((function (out,k,v){
 return ((out + (portal.runtime.hash_PLUS_.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.hash_PLUS_.cljs$core$IFn$_invoke$arity$1(k) : portal.runtime.hash_PLUS_.call(null,k))) + (portal.runtime.hash_PLUS_.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.hash_PLUS_.cljs$core$IFn$_invoke$arity$1(v) : portal.runtime.hash_PLUS_.call(null,v)));
-}),(((1) + ((cljs.core.sorted_QMARK_(x))?(1):(0))) + (function (){var G__50157 = cljs.core.meta(x);
-return (portal.runtime.hash_PLUS_.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.hash_PLUS_.cljs$core$IFn$_invoke$arity$1(G__50157) : portal.runtime.hash_PLUS_.call(null,G__50157));
+}),(((1) + ((cljs.core.sorted_QMARK_(x))?(1):(0))) + (function (){var G__50208 = cljs.core.meta(x);
+return (portal.runtime.hash_PLUS_.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.hash_PLUS_.cljs$core$IFn$_invoke$arity$1(G__50208) : portal.runtime.hash_PLUS_.call(null,G__50208));
 })()),x);
 } else {
 if(cljs.core.coll_QMARK_(x)){
 return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (out,v){
 return (out + (portal.runtime.hash_PLUS_.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.hash_PLUS_.cljs$core$IFn$_invoke$arity$1(v) : portal.runtime.hash_PLUS_.call(null,v)));
 }),(((cljs.core.list_QMARK_(x))?(3):((cljs.core.set_QMARK_(x))?((cljs.core.sorted_QMARK_(x))?(4):(5)):((cljs.core.vector_QMARK_(x))?(6):(7)
-))) + (function (){var G__50159 = cljs.core.meta(x);
-return (portal.runtime.hash_PLUS_.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.hash_PLUS_.cljs$core$IFn$_invoke$arity$1(G__50159) : portal.runtime.hash_PLUS_.call(null,G__50159));
+))) + (function (){var G__50209 = cljs.core.meta(x);
+return (portal.runtime.hash_PLUS_.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.hash_PLUS_.cljs$core$IFn$_invoke$arity$1(G__50209) : portal.runtime.hash_PLUS_.call(null,G__50209));
 })()),x);
 } else {
-var G__50161 = (cljs.core.hash(x) + cljs.core.hash(cljs.core.type(x)));
+var G__50210 = (cljs.core.hash(x) + cljs.core.hash(cljs.core.type(x)));
 if(portal.runtime.can_meta_QMARK_(x)){
-return (G__50161 + (function (){var G__50163 = cljs.core.meta(x);
-return (portal.runtime.hash_PLUS_.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.hash_PLUS_.cljs$core$IFn$_invoke$arity$1(G__50163) : portal.runtime.hash_PLUS_.call(null,G__50163));
+return (G__50210 + (function (){var G__50211 = cljs.core.meta(x);
+return (portal.runtime.hash_PLUS_.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.hash_PLUS_.cljs$core$IFn$_invoke$arity$1(G__50211) : portal.runtime.hash_PLUS_.call(null,G__50211));
 })());
 } else {
-return G__50161;
+return G__50210;
 }
 
 }
@@ -292,9 +292,9 @@ portal.runtime.notify = (function portal$runtime$notify(session_id,a){
 var temp__5825__auto__ = cljs.core.deref(portal.runtime.request);
 if(cljs.core.truth_(temp__5825__auto__)){
 var request = temp__5825__auto__;
-var G__50166 = session_id;
-var G__50167 = new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"op","op",-1882987955),new cljs.core.Keyword("portal.rpc","invalidate","portal.rpc/invalidate",718224599),new cljs.core.Keyword(null,"atom","atom",-397043653),a], null);
-return (request.cljs$core$IFn$_invoke$arity$2 ? request.cljs$core$IFn$_invoke$arity$2(G__50166,G__50167) : request.call(null,G__50166,G__50167));
+var G__50213 = session_id;
+var G__50214 = new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"op","op",-1882987955),new cljs.core.Keyword("portal.rpc","invalidate","portal.rpc/invalidate",718224599),new cljs.core.Keyword(null,"atom","atom",-397043653),a], null);
+return (request.cljs$core$IFn$_invoke$arity$2 ? request.cljs$core$IFn$_invoke$arity$2(G__50213,G__50214) : request.call(null,G__50213,G__50214));
 } else {
 return null;
 }
@@ -313,10 +313,10 @@ return null;
 }
 });
 portal.runtime.watch_atom = (function portal$runtime$watch_atom(a){
-var map__50168 = portal.runtime._STAR_session_STAR_;
-var map__50168__$1 = cljs.core.__destructure_map(map__50168);
-var session_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50168__$1,new cljs.core.Keyword(null,"session-id","session-id",-1147060351));
-var watch_registry = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50168__$1,new cljs.core.Keyword(null,"watch-registry","watch-registry",1089587936));
+var map__50215 = portal.runtime._STAR_session_STAR_;
+var map__50215__$1 = cljs.core.__destructure_map(map__50215);
+var session_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50215__$1,new cljs.core.Keyword(null,"session-id","session-id",-1147060351));
+var watch_registry = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50215__$1,new cljs.core.Keyword(null,"watch-registry","watch-registry",1089587936));
 if(cljs.core.contains_QMARK_(cljs.core.deref(watch_registry),a)){
 return null;
 } else {
@@ -336,10 +336,10 @@ return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(atoms,a);
  */
 portal.runtime.toggle_watch = (function portal$runtime$toggle_watch(a){
 if(portal.runtime.atom_QMARK_(a)){
-var map__50169 = portal.runtime._STAR_session_STAR_;
-var map__50169__$1 = cljs.core.__destructure_map(map__50169);
-var session_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50169__$1,new cljs.core.Keyword(null,"session-id","session-id",-1147060351));
-var watch_registry = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50169__$1,new cljs.core.Keyword(null,"watch-registry","watch-registry",1089587936));
+var map__50216 = portal.runtime._STAR_session_STAR_;
+var map__50216__$1 = cljs.core.__destructure_map(map__50216);
+var session_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50216__$1,new cljs.core.Keyword(null,"session-id","session-id",-1147060351));
+var watch_registry = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50216__$1,new cljs.core.Keyword(null,"watch-registry","watch-registry",1089587936));
 if(cljs.core.contains_QMARK_(cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$2(watch_registry,(function (atoms){
 if(cljs.core.contains_QMARK_(atoms,a)){
 cljs.core.remove_watch(a,session_id);
@@ -381,11 +381,11 @@ return cache;
 var id = portal.runtime.next_id.cljs$core$IFn$_invoke$arity$1(portal.runtime._STAR_session_STAR_);
 cljs.core.reset_BANG_(out,id);
 
-var G__50174 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(cache,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"id","id",-1388402092),id], null),value);
+var G__50217 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(cache,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"id","id",-1388402092),id], null),value);
 if(cljs.core.truth_(k)){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__50174,k,id);
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__50217,k,id);
 } else {
-return G__50174;
+return G__50217;
 }
 }
 }));
@@ -419,7 +419,7 @@ return cljs.core.pr_str.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.
 } else {
 return (""+"#object "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.pr_str.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [cljs.core.type(value),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"val","val",128701612),new cljs.core.Keyword("portal.runtime","elided","portal.runtime/elided",-869783975)], null)], null)], 0))));
 }
-}catch (e50181){var _ = e50181;
+}catch (e50221){var _ = e50221;
 return (""+"#object ["+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.pr_str.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([cljs.core.type(value)], 0)))+" unprintable]");
 }});
 portal.runtime.to_object = (function portal$runtime$to_object(buffer,value,tag,rep){
@@ -437,18 +437,18 @@ portal.runtime.watch_atom(value);
 } else {
 }
 
-return portal.runtime.cson.writer.tag(buffer,"object",(function (){var G__50182 = cljs.core.with_meta(new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"tag","tag",-1290361223),tag,new cljs.core.Keyword(null,"id","id",-1388402092),portal.runtime.value__GT_id(value),new cljs.core.Keyword(null,"type","type",1174270348),cljs.core.pr_str.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([cljs.core.type(value)], 0)),new cljs.core.Keyword(null,"pr-str","pr-str",587523624),portal.runtime.pr_str_SINGLEQUOTE_(value),new cljs.core.Keyword(null,"protocols","protocols",-5615896),(function (){var G__50183 = cljs.core.with_meta(cljs.core.PersistentHashSet.EMPTY,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword("portal.runtime","no-cache","portal.runtime/no-cache",-631302980),true], null));
+return portal.runtime.cson.writer.tag(buffer,"object",(function (){var G__50222 = cljs.core.with_meta(new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"tag","tag",-1290361223),tag,new cljs.core.Keyword(null,"id","id",-1388402092),portal.runtime.value__GT_id(value),new cljs.core.Keyword(null,"type","type",1174270348),cljs.core.pr_str.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([cljs.core.type(value)], 0)),new cljs.core.Keyword(null,"pr-str","pr-str",587523624),portal.runtime.pr_str_SINGLEQUOTE_(value),new cljs.core.Keyword(null,"protocols","protocols",-5615896),(function (){var G__50223 = cljs.core.with_meta(cljs.core.PersistentHashSet.EMPTY,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword("portal.runtime","no-cache","portal.runtime/no-cache",-631302980),true], null));
 if(portal.runtime.atom_QMARK_(value)){
-return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(G__50183,new cljs.core.Keyword(null,"IAtom","IAtom",1243301457));
+return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(G__50223,new cljs.core.Keyword(null,"IAtom","IAtom",1243301457));
 } else {
-return G__50183;
+return G__50223;
 }
 })()], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword("portal.runtime","no-cache","portal.runtime/no-cache",-631302980),true], null));
-var G__50182__$1 = (cljs.core.truth_(m)?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__50182,new cljs.core.Keyword(null,"meta","meta",1499536964),m):G__50182);
+var G__50222__$1 = (cljs.core.truth_(m)?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__50222,new cljs.core.Keyword(null,"meta","meta",1499536964),m):G__50222);
 if(cljs.core.truth_(rep)){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__50182__$1,new cljs.core.Keyword(null,"rep","rep",-1226820564),rep);
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__50222__$1,new cljs.core.Keyword(null,"rep","rep",-1226820564),rep);
 } else {
-return G__50182__$1;
+return G__50222__$1;
 }
 })());
 }
@@ -456,7 +456,7 @@ return G__50182__$1;
 });
 portal.runtime.has_QMARK_ = (function portal$runtime$has_QMARK_(m,k){
 try{return (k.cljs$core$IFn$_invoke$arity$1 ? k.cljs$core$IFn$_invoke$arity$1(m) : k.call(null,m));
-}catch (e50184){var _e = e50184;
+}catch (e50229){var _e = e50229;
 return null;
 }});
 portal.runtime.no_cache = (function portal$runtime$no_cache(value){
@@ -506,11 +506,11 @@ if(cljs.core.truth_(temp__5823__auto__)){
 var id = temp__5823__auto__;
 return portal.runtime.cson.core.tagged_value("ref",id);
 } else {
-return cljs.core.vary_meta.cljs$core$IFn$_invoke$arity$3(value,cljs.core.merge,(function (){var G__50185 = new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword("portal.runtime","id","portal.runtime/id",1768418782),portal.runtime.value__GT_id(value)], null);
+return cljs.core.vary_meta.cljs$core$IFn$_invoke$arity$3(value,cljs.core.merge,(function (){var G__50230 = new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword("portal.runtime","id","portal.runtime/id",1768418782),portal.runtime.value__GT_id(value)], null);
 if(cljs.core.record_QMARK_(value)){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__50185,new cljs.core.Keyword("portal.runtime","type","portal.runtime/type",36635890),cljs.core.type(value));
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__50230,new cljs.core.Keyword("portal.runtime","type","portal.runtime/type",36635890),cljs.core.type(value));
 } else {
-return G__50185;
+return G__50230;
 }
 })());
 }
@@ -518,10 +518,10 @@ return G__50185;
 });
 portal.runtime.aliases = new cljs.core.PersistentArrayMap(null, 1, ["cljs.core","clojure.core"], null);
 portal.runtime.var__GT_name = (function portal$runtime$var__GT_name(var$){
-var map__50186 = cljs.core.meta(var$);
-var map__50186__$1 = cljs.core.__destructure_map(map__50186);
-var name = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50186__$1,new cljs.core.Keyword(null,"name","name",1843675177));
-var ns = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50186__$1,new cljs.core.Keyword(null,"ns","ns",441598760));
+var map__50232 = cljs.core.meta(var$);
+var map__50232__$1 = cljs.core.__destructure_map(map__50232);
+var name = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50232__$1,new cljs.core.Keyword(null,"name","name",1843675177));
+var ns = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50232__$1,new cljs.core.Keyword(null,"ns","ns",441598760));
 var ns__$1 = (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(ns));
 if(cljs.core.not(name)){
 return new cljs.core.Symbol("portal.runtime","var-unnamed","portal.runtime/var-unnamed",745172497,null);
@@ -537,23 +537,23 @@ return cljs.core.vary_meta.cljs$core$IFn$_invoke$arity$4(portal.runtime.cson.cor
 }
 });
 portal.runtime.write = (function portal$runtime$write(value,session){
-var _STAR_session_STAR__orig_val__50187 = portal.runtime._STAR_session_STAR_;
-var _STAR_session_STAR__temp_val__50188 = session;
-(portal.runtime._STAR_session_STAR_ = _STAR_session_STAR__temp_val__50188);
+var _STAR_session_STAR__orig_val__50233 = portal.runtime._STAR_session_STAR_;
+var _STAR_session_STAR__temp_val__50234 = session;
+(portal.runtime._STAR_session_STAR_ = _STAR_session_STAR__temp_val__50234);
 
 try{return portal.runtime.cson.writer.write.cljs$core$IFn$_invoke$arity$2(value,cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([session,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"transform","transform",1381301764),cljs.core.comp.cljs$core$IFn$_invoke$arity$2(portal.runtime.id_var,portal.runtime.id_coll),new cljs.core.Keyword(null,"to-object","to-object",37050231),portal.runtime.to_object,new cljs.core.Keyword(null,"default-handler","default-handler",-1028159207),(function (buffer,value__$1){
 return portal.runtime.to_object(buffer,value__$1,new cljs.core.Keyword(null,"object","object",1474613949),null);
 })], null)], 0)));
-}finally {(portal.runtime._STAR_session_STAR_ = _STAR_session_STAR__orig_val__50187);
+}finally {(portal.runtime._STAR_session_STAR_ = _STAR_session_STAR__orig_val__50233);
 }});
 portal.runtime.read = (function portal$runtime$read(string,session){
-var _STAR_session_STAR__orig_val__50189 = portal.runtime._STAR_session_STAR_;
-var _STAR_session_STAR__temp_val__50190 = session;
-(portal.runtime._STAR_session_STAR_ = _STAR_session_STAR__temp_val__50190);
+var _STAR_session_STAR__orig_val__50235 = portal.runtime._STAR_session_STAR_;
+var _STAR_session_STAR__temp_val__50236 = session;
+(portal.runtime._STAR_session_STAR_ = _STAR_session_STAR__temp_val__50236);
 
 try{return portal.runtime.cson.reader.read.cljs$core$IFn$_invoke$arity$2(string,cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([session,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"default-handler","default-handler",-1028159207),(function (op,value){
-var G__50191 = op;
-switch (G__50191) {
+var G__50241 = op;
+switch (G__50241) {
 case "ref":
 return portal.runtime.id__GT_value(value);
 
@@ -563,7 +563,7 @@ return portal.runtime.cson.core.tagged_value(op,value);
 
 }
 })], null)], 0)));
-}finally {(portal.runtime._STAR_session_STAR_ = _STAR_session_STAR__orig_val__50189);
+}finally {(portal.runtime._STAR_session_STAR_ = _STAR_session_STAR__orig_val__50235);
 }});
 if((typeof portal !== 'undefined') && (typeof portal.runtime !== 'undefined') && (typeof portal.runtime.tap_list !== 'undefined')){
 } else {
@@ -571,61 +571,61 @@ portal.runtime.tap_list = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core
 }
 portal.runtime.realize_value_BANG_ = (function portal$runtime$realize_value_BANG_(x){
 if(cljs.core.map_QMARK_(x)){
-var seq__50192 = cljs.core.seq(x);
-var chunk__50193 = null;
-var count__50194 = (0);
-var i__50195 = (0);
+var seq__50242 = cljs.core.seq(x);
+var chunk__50243 = null;
+var count__50244 = (0);
+var i__50245 = (0);
 while(true){
-if((i__50195 < count__50194)){
-var vec__50202 = chunk__50193.cljs$core$IIndexed$_nth$arity$2(null,i__50195);
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__50202,(0),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__50202,(1),null);
+if((i__50245 < count__50244)){
+var vec__50252 = chunk__50243.cljs$core$IIndexed$_nth$arity$2(null,i__50245);
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__50252,(0),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__50252,(1),null);
 (portal.runtime.realize_value_BANG_.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.realize_value_BANG_.cljs$core$IFn$_invoke$arity$1(k) : portal.runtime.realize_value_BANG_.call(null,k));
 
 (portal.runtime.realize_value_BANG_.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.realize_value_BANG_.cljs$core$IFn$_invoke$arity$1(v) : portal.runtime.realize_value_BANG_.call(null,v));
 
 
-var G__50305 = seq__50192;
-var G__50306 = chunk__50193;
-var G__50307 = count__50194;
-var G__50308 = (i__50195 + (1));
-seq__50192 = G__50305;
-chunk__50193 = G__50306;
-count__50194 = G__50307;
-i__50195 = G__50308;
+var G__50340 = seq__50242;
+var G__50341 = chunk__50243;
+var G__50342 = count__50244;
+var G__50343 = (i__50245 + (1));
+seq__50242 = G__50340;
+chunk__50243 = G__50341;
+count__50244 = G__50342;
+i__50245 = G__50343;
 continue;
 } else {
-var temp__5825__auto__ = cljs.core.seq(seq__50192);
+var temp__5825__auto__ = cljs.core.seq(seq__50242);
 if(temp__5825__auto__){
-var seq__50192__$1 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(seq__50192__$1)){
-var c__5694__auto__ = cljs.core.chunk_first(seq__50192__$1);
-var G__50309 = cljs.core.chunk_rest(seq__50192__$1);
-var G__50310 = c__5694__auto__;
-var G__50311 = cljs.core.count(c__5694__auto__);
-var G__50312 = (0);
-seq__50192 = G__50309;
-chunk__50193 = G__50310;
-count__50194 = G__50311;
-i__50195 = G__50312;
+var seq__50242__$1 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(seq__50242__$1)){
+var c__5694__auto__ = cljs.core.chunk_first(seq__50242__$1);
+var G__50344 = cljs.core.chunk_rest(seq__50242__$1);
+var G__50345 = c__5694__auto__;
+var G__50346 = cljs.core.count(c__5694__auto__);
+var G__50347 = (0);
+seq__50242 = G__50344;
+chunk__50243 = G__50345;
+count__50244 = G__50346;
+i__50245 = G__50347;
 continue;
 } else {
-var vec__50205 = cljs.core.first(seq__50192__$1);
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__50205,(0),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__50205,(1),null);
+var vec__50255 = cljs.core.first(seq__50242__$1);
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__50255,(0),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__50255,(1),null);
 (portal.runtime.realize_value_BANG_.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.realize_value_BANG_.cljs$core$IFn$_invoke$arity$1(k) : portal.runtime.realize_value_BANG_.call(null,k));
 
 (portal.runtime.realize_value_BANG_.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.realize_value_BANG_.cljs$core$IFn$_invoke$arity$1(v) : portal.runtime.realize_value_BANG_.call(null,v));
 
 
-var G__50313 = cljs.core.next(seq__50192__$1);
-var G__50314 = null;
-var G__50315 = (0);
-var G__50316 = (0);
-seq__50192 = G__50313;
-chunk__50193 = G__50314;
-count__50194 = G__50315;
-i__50195 = G__50316;
+var G__50348 = cljs.core.next(seq__50242__$1);
+var G__50349 = null;
+var G__50350 = (0);
+var G__50351 = (0);
+seq__50242 = G__50348;
+chunk__50243 = G__50349;
+count__50244 = G__50350;
+i__50245 = G__50351;
 continue;
 }
 } else {
@@ -636,53 +636,53 @@ break;
 }
 } else {
 if(cljs.core.coll_QMARK_(x)){
-var seq__50208 = cljs.core.seq(cljs.core.take.cljs$core$IFn$_invoke$arity$2((100000),x));
-var chunk__50209 = null;
-var count__50210 = (0);
-var i__50211 = (0);
+var seq__50258 = cljs.core.seq(cljs.core.take.cljs$core$IFn$_invoke$arity$2((100000),x));
+var chunk__50259 = null;
+var count__50260 = (0);
+var i__50261 = (0);
 while(true){
-if((i__50211 < count__50210)){
-var v = chunk__50209.cljs$core$IIndexed$_nth$arity$2(null,i__50211);
+if((i__50261 < count__50260)){
+var v = chunk__50259.cljs$core$IIndexed$_nth$arity$2(null,i__50261);
 (portal.runtime.realize_value_BANG_.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.realize_value_BANG_.cljs$core$IFn$_invoke$arity$1(v) : portal.runtime.realize_value_BANG_.call(null,v));
 
 
-var G__50317 = seq__50208;
-var G__50318 = chunk__50209;
-var G__50319 = count__50210;
-var G__50320 = (i__50211 + (1));
-seq__50208 = G__50317;
-chunk__50209 = G__50318;
-count__50210 = G__50319;
-i__50211 = G__50320;
+var G__50352 = seq__50258;
+var G__50353 = chunk__50259;
+var G__50354 = count__50260;
+var G__50355 = (i__50261 + (1));
+seq__50258 = G__50352;
+chunk__50259 = G__50353;
+count__50260 = G__50354;
+i__50261 = G__50355;
 continue;
 } else {
-var temp__5825__auto__ = cljs.core.seq(seq__50208);
+var temp__5825__auto__ = cljs.core.seq(seq__50258);
 if(temp__5825__auto__){
-var seq__50208__$1 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(seq__50208__$1)){
-var c__5694__auto__ = cljs.core.chunk_first(seq__50208__$1);
-var G__50321 = cljs.core.chunk_rest(seq__50208__$1);
-var G__50322 = c__5694__auto__;
-var G__50323 = cljs.core.count(c__5694__auto__);
-var G__50324 = (0);
-seq__50208 = G__50321;
-chunk__50209 = G__50322;
-count__50210 = G__50323;
-i__50211 = G__50324;
+var seq__50258__$1 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(seq__50258__$1)){
+var c__5694__auto__ = cljs.core.chunk_first(seq__50258__$1);
+var G__50356 = cljs.core.chunk_rest(seq__50258__$1);
+var G__50357 = c__5694__auto__;
+var G__50358 = cljs.core.count(c__5694__auto__);
+var G__50359 = (0);
+seq__50258 = G__50356;
+chunk__50259 = G__50357;
+count__50260 = G__50358;
+i__50261 = G__50359;
 continue;
 } else {
-var v = cljs.core.first(seq__50208__$1);
+var v = cljs.core.first(seq__50258__$1);
 (portal.runtime.realize_value_BANG_.cljs$core$IFn$_invoke$arity$1 ? portal.runtime.realize_value_BANG_.cljs$core$IFn$_invoke$arity$1(v) : portal.runtime.realize_value_BANG_.call(null,v));
 
 
-var G__50325 = cljs.core.next(seq__50208__$1);
-var G__50326 = null;
-var G__50327 = (0);
-var G__50328 = (0);
-seq__50208 = G__50325;
-chunk__50209 = G__50326;
-count__50210 = G__50327;
-i__50211 = G__50328;
+var G__50360 = cljs.core.next(seq__50258__$1);
+var G__50361 = null;
+var G__50362 = (0);
+var G__50363 = (0);
+seq__50258 = G__50360;
+chunk__50259 = G__50361;
+count__50260 = G__50362;
+i__50261 = G__50363;
 continue;
 }
 } else {
@@ -706,21 +706,21 @@ portal.runtime.update_value = (function portal$runtime$update_value(new_value){
 try{portal.runtime.realize_value_BANG_(new_value);
 
 return cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$3(portal.runtime.tap_list,cljs.core.conj,new_value);
-}catch (e50212){var e = e50212;
+}catch (e50263){var e = e50263;
 return cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$3(portal.runtime.tap_list,cljs.core.conj,portal.runtime.error__GT_data(cljs.core.ex_info.cljs$core$IFn$_invoke$arity$3("Failed to receive value.",new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"value-type","value-type",576005757),cljs.core.type(new_value)], null),e)));
 }});
 portal.runtime.runtime_keymap = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.with_meta(cljs.core.PersistentArrayMap.EMPTY,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword("portal.runtime","no-cache","portal.runtime/no-cache",-631302980),true], null)));
 portal.runtime.get_options = (function portal$runtime$get_options(){
-var map__50213 = portal.runtime._STAR_session_STAR_;
-var map__50213__$1 = cljs.core.__destructure_map(map__50213);
-var options = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50213__$1,new cljs.core.Keyword(null,"options","options",99638489));
-var watch_registry = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50213__$1,new cljs.core.Keyword(null,"watch-registry","watch-registry",1089587936));
+var map__50264 = portal.runtime._STAR_session_STAR_;
+var map__50264__$1 = cljs.core.__destructure_map(map__50264);
+var options = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50264__$1,new cljs.core.Keyword(null,"options","options",99638489));
+var watch_registry = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50264__$1,new cljs.core.Keyword(null,"watch-registry","watch-registry",1089587936));
 return cljs.core.with_meta(cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.PersistentArrayMap(null, 7, [new cljs.core.Keyword(null,"name","name",1843675177),((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"dev","dev",1010022654),new cljs.core.Keyword(null,"mode","mode",654403691).cljs$core$IFn$_invoke$arity$1(options)))?"portal-dev":"portal"),new cljs.core.Keyword(null,"version","version",425292698),"0.69.2",new cljs.core.Keyword(null,"runtime","runtime",-1331573996),portal.runtime.runtime(),new cljs.core.Keyword(null,"platform","platform",-1086422114),(((typeof window !== 'undefined'))?"web":(((typeof process !== 'undefined'))?"node":(((typeof PLANCK_VERSION !== 'undefined'))?"planck":"web"
 ))),new cljs.core.Keyword(null,"value","value",305978217),portal.runtime.tap_list,new cljs.core.Keyword(null,"keymap","keymap",-499605268),portal.runtime.runtime_keymap,new cljs.core.Keyword(null,"watch-registry","watch-registry",1089587936),watch_registry], null),options], 0)),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword("portal.runtime","no-cache","portal.runtime/no-cache",-631302980),true], null));
 });
 portal.runtime.clear_values = (function portal$runtime$clear_values(var_args){
-var G__50215 = arguments.length;
-switch (G__50215) {
+var G__50266 = arguments.length;
+switch (G__50266) {
 case 0:
 return portal.runtime.clear_values.cljs$core$IFn$_invoke$arity$0();
 
@@ -740,72 +740,72 @@ return portal.runtime.clear_values.cljs$core$IFn$_invoke$arity$2(null,cljs.core.
 }));
 
 (portal.runtime.clear_values.cljs$core$IFn$_invoke$arity$2 = (function (_request,done){
-var temp__5825__auto___50330 = portal.runtime._STAR_session_STAR_;
-if(cljs.core.truth_(temp__5825__auto___50330)){
-var map__50216_50331 = temp__5825__auto___50330;
-var map__50216_50332__$1 = cljs.core.__destructure_map(map__50216_50331);
-var session_id_50333 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50216_50332__$1,new cljs.core.Keyword(null,"session-id","session-id",-1147060351));
-var value_cache_50334 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50216_50332__$1,new cljs.core.Keyword(null,"value-cache","value-cache",-844944621));
-var watch_registry_50335 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50216_50332__$1,new cljs.core.Keyword(null,"watch-registry","watch-registry",1089587936));
-var value_50336 = new cljs.core.Keyword(null,"value","value",305978217).cljs$core$IFn$_invoke$arity$1(portal.runtime.get_options());
-if(portal.runtime.atom_QMARK_(value_50336)){
-cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$2(value_50336,cljs.core.empty);
+var temp__5825__auto___50365 = portal.runtime._STAR_session_STAR_;
+if(cljs.core.truth_(temp__5825__auto___50365)){
+var map__50267_50366 = temp__5825__auto___50365;
+var map__50267_50367__$1 = cljs.core.__destructure_map(map__50267_50366);
+var session_id_50368 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50267_50367__$1,new cljs.core.Keyword(null,"session-id","session-id",-1147060351));
+var value_cache_50369 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50267_50367__$1,new cljs.core.Keyword(null,"value-cache","value-cache",-844944621));
+var watch_registry_50370 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50267_50367__$1,new cljs.core.Keyword(null,"watch-registry","watch-registry",1089587936));
+var value_50371 = new cljs.core.Keyword(null,"value","value",305978217).cljs$core$IFn$_invoke$arity$1(portal.runtime.get_options());
+if(portal.runtime.atom_QMARK_(value_50371)){
+cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$2(value_50371,cljs.core.empty);
 } else {
 }
 
-if(cljs.core.truth_(value_cache_50334)){
-cljs.core.reset_BANG_(value_cache_50334,cljs.core.PersistentArrayMap.EMPTY);
+if(cljs.core.truth_(value_cache_50369)){
+cljs.core.reset_BANG_(value_cache_50369,cljs.core.PersistentArrayMap.EMPTY);
 } else {
 }
 
-if(cljs.core.truth_(watch_registry_50335)){
-var seq__50217_50337 = cljs.core.seq(cljs.core.deref(watch_registry_50335));
-var chunk__50218_50338 = null;
-var count__50219_50339 = (0);
-var i__50220_50340 = (0);
+if(cljs.core.truth_(watch_registry_50370)){
+var seq__50268_50372 = cljs.core.seq(cljs.core.deref(watch_registry_50370));
+var chunk__50269_50373 = null;
+var count__50270_50374 = (0);
+var i__50271_50375 = (0);
 while(true){
-if((i__50220_50340 < count__50219_50339)){
-var a_50341 = chunk__50218_50338.cljs$core$IIndexed$_nth$arity$2(null,i__50220_50340);
-cljs.core.remove_watch(a_50341,session_id_50333);
+if((i__50271_50375 < count__50270_50374)){
+var a_50376 = chunk__50269_50373.cljs$core$IIndexed$_nth$arity$2(null,i__50271_50375);
+cljs.core.remove_watch(a_50376,session_id_50368);
 
 
-var G__50342 = seq__50217_50337;
-var G__50343 = chunk__50218_50338;
-var G__50344 = count__50219_50339;
-var G__50345 = (i__50220_50340 + (1));
-seq__50217_50337 = G__50342;
-chunk__50218_50338 = G__50343;
-count__50219_50339 = G__50344;
-i__50220_50340 = G__50345;
+var G__50377 = seq__50268_50372;
+var G__50378 = chunk__50269_50373;
+var G__50379 = count__50270_50374;
+var G__50380 = (i__50271_50375 + (1));
+seq__50268_50372 = G__50377;
+chunk__50269_50373 = G__50378;
+count__50270_50374 = G__50379;
+i__50271_50375 = G__50380;
 continue;
 } else {
-var temp__5825__auto___50346__$1 = cljs.core.seq(seq__50217_50337);
-if(temp__5825__auto___50346__$1){
-var seq__50217_50347__$1 = temp__5825__auto___50346__$1;
-if(cljs.core.chunked_seq_QMARK_(seq__50217_50347__$1)){
-var c__5694__auto___50348 = cljs.core.chunk_first(seq__50217_50347__$1);
-var G__50349 = cljs.core.chunk_rest(seq__50217_50347__$1);
-var G__50350 = c__5694__auto___50348;
-var G__50351 = cljs.core.count(c__5694__auto___50348);
-var G__50352 = (0);
-seq__50217_50337 = G__50349;
-chunk__50218_50338 = G__50350;
-count__50219_50339 = G__50351;
-i__50220_50340 = G__50352;
+var temp__5825__auto___50381__$1 = cljs.core.seq(seq__50268_50372);
+if(temp__5825__auto___50381__$1){
+var seq__50268_50382__$1 = temp__5825__auto___50381__$1;
+if(cljs.core.chunked_seq_QMARK_(seq__50268_50382__$1)){
+var c__5694__auto___50383 = cljs.core.chunk_first(seq__50268_50382__$1);
+var G__50384 = cljs.core.chunk_rest(seq__50268_50382__$1);
+var G__50385 = c__5694__auto___50383;
+var G__50386 = cljs.core.count(c__5694__auto___50383);
+var G__50387 = (0);
+seq__50268_50372 = G__50384;
+chunk__50269_50373 = G__50385;
+count__50270_50374 = G__50386;
+i__50271_50375 = G__50387;
 continue;
 } else {
-var a_50353 = cljs.core.first(seq__50217_50347__$1);
-cljs.core.remove_watch(a_50353,session_id_50333);
+var a_50388 = cljs.core.first(seq__50268_50382__$1);
+cljs.core.remove_watch(a_50388,session_id_50368);
 
 
-var G__50354 = cljs.core.next(seq__50217_50347__$1);
-var G__50355 = null;
-var G__50356 = (0);
-var G__50357 = (0);
-seq__50217_50337 = G__50354;
-chunk__50218_50338 = G__50355;
-count__50219_50339 = G__50356;
-i__50220_50340 = G__50357;
+var G__50389 = cljs.core.next(seq__50268_50382__$1);
+var G__50390 = null;
+var G__50391 = (0);
+var G__50392 = (0);
+seq__50268_50372 = G__50389;
+chunk__50269_50373 = G__50390;
+count__50270_50374 = G__50391;
+i__50271_50375 = G__50392;
 continue;
 }
 } else {
@@ -814,7 +814,7 @@ continue;
 break;
 }
 
-cljs.core.reset_BANG_(watch_registry_50335,cljs.core.PersistentHashSet.EMPTY);
+cljs.core.reset_BANG_(watch_registry_50370,cljs.core.PersistentHashSet.EMPTY);
 } else {
 }
 } else {
@@ -829,11 +829,11 @@ return (done.cljs$core$IFn$_invoke$arity$1 ? done.cljs$core$IFn$_invoke$arity$1(
 
 portal.runtime.cache_evict = (function portal$runtime$cache_evict(id){
 var value = portal.runtime.id__GT_value(id);
-var map__50221 = portal.runtime._STAR_session_STAR_;
-var map__50221__$1 = cljs.core.__destructure_map(map__50221);
-var session_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50221__$1,new cljs.core.Keyword(null,"session-id","session-id",-1147060351));
-var value_cache = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50221__$1,new cljs.core.Keyword(null,"value-cache","value-cache",-844944621));
-var watch_registry = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50221__$1,new cljs.core.Keyword(null,"watch-registry","watch-registry",1089587936));
+var map__50272 = portal.runtime._STAR_session_STAR_;
+var map__50272__$1 = cljs.core.__destructure_map(map__50272);
+var session_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50272__$1,new cljs.core.Keyword(null,"session-id","session-id",-1147060351));
+var value_cache = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50272__$1,new cljs.core.Keyword(null,"value-cache","value-cache",-844944621));
+var watch_registry = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50272__$1,new cljs.core.Keyword(null,"watch-registry","watch-registry",1089587936));
 if(portal.runtime.atom_QMARK_(value)){
 cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$3(watch_registry,cljs.core.disj,value);
 
@@ -846,8 +846,8 @@ cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$4(value_cache,cljs.core.dissoc,
 return null;
 });
 portal.runtime.update_selected = (function portal$runtime$update_selected(var_args){
-var G__50223 = arguments.length;
-switch (G__50223) {
+var G__50274 = arguments.length;
+switch (G__50274) {
 case 1:
 return portal.runtime.update_selected.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -885,13 +885,13 @@ return out;
 var temp__5823__auto__ = new cljs.core.Keyword(null,"predicate","predicate",-1742501860).cljs$core$IFn$_invoke$arity$1(m);
 if(cljs.core.truth_(temp__5823__auto__)){
 var predicate = temp__5823__auto__;
-try{var G__50225 = out;
+try{var G__50276 = out;
 if(cljs.core.truth_((predicate.cljs$core$IFn$_invoke$arity$1 ? predicate.cljs$core$IFn$_invoke$arity$1(v) : predicate.call(null,v)))){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__50225,name,result);
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__50276,name,result);
 } else {
-return G__50225;
+return G__50276;
 }
-}catch (e50224){var _ex = e50224;
+}catch (e50275){var _ex = e50275;
 return out;
 }} else {
 return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(out,name,result);
@@ -912,39 +912,39 @@ return cljs.core.select_keys(cljs.core.meta(f),new cljs.core.PersistentVector(nu
 return null;
 }
 });
-portal.runtime.invoke = (function portal$runtime$invoke(p__50226,done){
-var map__50227 = p__50226;
-var map__50227__$1 = cljs.core.__destructure_map(map__50227);
-var f = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50227__$1,new cljs.core.Keyword(null,"f","f",-1597136552));
-var args = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50227__$1,new cljs.core.Keyword(null,"args","args",1315556576));
+portal.runtime.invoke = (function portal$runtime$invoke(p__50277,done){
+var map__50278 = p__50277;
+var map__50278__$1 = cljs.core.__destructure_map(map__50278);
+var f = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50278__$1,new cljs.core.Keyword(null,"f","f",-1597136552));
+var args = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50278__$1,new cljs.core.Keyword(null,"args","args",1315556576));
 var session = portal.runtime._STAR_session_STAR_;
 var f__$1 = (((f instanceof cljs.core.Symbol))?portal.runtime.get_function(f):f);
 return Promise.resolve(null).then((function (){
-return Promise.resolve(Promise.resolve((function (){var _STAR_session_STAR__orig_val__50228 = portal.runtime._STAR_session_STAR_;
-var _STAR_session_STAR__temp_val__50229 = session;
-(portal.runtime._STAR_session_STAR_ = _STAR_session_STAR__temp_val__50229);
+return Promise.resolve(Promise.resolve((function (){var _STAR_session_STAR__orig_val__50279 = portal.runtime._STAR_session_STAR_;
+var _STAR_session_STAR__temp_val__50280 = session;
+(portal.runtime._STAR_session_STAR_ = _STAR_session_STAR__temp_val__50280);
 
 try{return cljs.core.apply.cljs$core$IFn$_invoke$arity$2(f__$1,args);
-}finally {(portal.runtime._STAR_session_STAR_ = _STAR_session_STAR__orig_val__50228);
+}finally {(portal.runtime._STAR_session_STAR_ = _STAR_session_STAR__orig_val__50279);
 }})()).then((function (return$){
 return Promise.resolve(null).then((function (){
-return Promise.resolve((function (){var G__50230 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(portal.runtime.source_info(f__$1),new cljs.core.Keyword(null,"return","return",-1891502105),return$);
-return (done.cljs$core$IFn$_invoke$arity$1 ? done.cljs$core$IFn$_invoke$arity$1(G__50230) : done.call(null,G__50230));
+return Promise.resolve((function (){var G__50281 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(portal.runtime.source_info(f__$1),new cljs.core.Keyword(null,"return","return",-1891502105),return$);
+return (done.cljs$core$IFn$_invoke$arity$1 ? done.cljs$core$IFn$_invoke$arity$1(G__50281) : done.call(null,G__50281));
 })());
 }));
 })));
 })).catch((function (e){
 return Promise.resolve(null).then((function (){
-return Promise.resolve((function (){var G__50232 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(portal.runtime.source_info(f__$1),new cljs.core.Keyword(null,"error","error",-978969032),cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(clojure.datafy.datafy(cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2(cljs.core.ex_message(e),new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword("portal.runtime","function","portal.runtime/function",-993796991),f__$1,new cljs.core.Keyword("portal.runtime","args","portal.runtime/args",-1707404986),args,new cljs.core.Keyword("portal.runtime","found?","portal.runtime/found?",2080719246),(!((f__$1 == null))),new cljs.core.Keyword("portal.runtime","data","portal.runtime/data",907180777),cljs.core.ex_data(e)], null))),new cljs.core.Keyword(null,"runtime","runtime",-1331573996),portal.runtime.runtime()));
-return (done.cljs$core$IFn$_invoke$arity$1 ? done.cljs$core$IFn$_invoke$arity$1(G__50232) : done.call(null,G__50232));
+return Promise.resolve((function (){var G__50282 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(portal.runtime.source_info(f__$1),new cljs.core.Keyword(null,"error","error",-978969032),cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(clojure.datafy.datafy(cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2(cljs.core.ex_message(e),new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword("portal.runtime","function","portal.runtime/function",-993796991),f__$1,new cljs.core.Keyword("portal.runtime","args","portal.runtime/args",-1707404986),args,new cljs.core.Keyword("portal.runtime","found?","portal.runtime/found?",2080719246),(!((f__$1 == null))),new cljs.core.Keyword("portal.runtime","data","portal.runtime/data",907180777),cljs.core.ex_data(e)], null))),new cljs.core.Keyword(null,"runtime","runtime",-1331573996),portal.runtime.runtime()));
+return (done.cljs$core$IFn$_invoke$arity$1 ? done.cljs$core$IFn$_invoke$arity$1(G__50282) : done.call(null,G__50282));
 })());
 }));
 }));
 });
 portal.runtime.ops = new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword("portal.rpc","invoke","portal.rpc/invoke",1414499084),new cljs.core.Var(function(){return portal.runtime.invoke;},new cljs.core.Symbol("portal.runtime","invoke","portal.runtime/invoke",-498714524,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[cljs.core.with_meta(new cljs.core.Symbol(null,"portal.runtime","portal.runtime",1572197736,null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"no-doc","no-doc",1559921891),true], null)),new cljs.core.Symbol(null,"invoke","invoke",-1508508610,null),"portal/runtime.cljc",13,1,547,547,cljs.core.list(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"keys","keys",1068423698),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"f","f",43394975,null),new cljs.core.Symbol(null,"args","args",-1338879193,null)], null)], null),new cljs.core.Symbol(null,"done","done",750687339,null)], null)),null,(cljs.core.truth_(portal.runtime.invoke)?portal.runtime.invoke.cljs$lang$test:null)]))], null);
 portal.runtime.register_BANG_ = (function portal$runtime$register_BANG_(var_args){
-var G__50235 = arguments.length;
-switch (G__50235) {
+var G__50284 = arguments.length;
+switch (G__50284) {
 case 1:
 return portal.runtime.register_BANG_.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -972,53 +972,53 @@ return or__5162__auto__;
 return portal.runtime.var__GT_name(var$);
 }
 })();
-var seq__50236_50360 = cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"shortcuts","shortcuts",1717107810).cljs$core$IFn$_invoke$arity$1(m),new cljs.core.Keyword(null,"shortcuts","shortcuts",1717107810).cljs$core$IFn$_invoke$arity$1(opts)));
-var chunk__50237_50361 = null;
-var count__50238_50362 = (0);
-var i__50239_50363 = (0);
+var seq__50285_50396 = cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"shortcuts","shortcuts",1717107810).cljs$core$IFn$_invoke$arity$1(m),new cljs.core.Keyword(null,"shortcuts","shortcuts",1717107810).cljs$core$IFn$_invoke$arity$1(opts)));
+var chunk__50286_50397 = null;
+var count__50287_50398 = (0);
+var i__50288_50399 = (0);
 while(true){
-if((i__50239_50363 < count__50238_50362)){
-var shortcut_50364 = chunk__50237_50361.cljs$core$IIndexed$_nth$arity$2(null,i__50239_50363);
-cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$4(portal.runtime.runtime_keymap,cljs.core.assoc,shortcut_50364,name);
+if((i__50288_50399 < count__50287_50398)){
+var shortcut_50400 = chunk__50286_50397.cljs$core$IIndexed$_nth$arity$2(null,i__50288_50399);
+cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$4(portal.runtime.runtime_keymap,cljs.core.assoc,shortcut_50400,name);
 
 
-var G__50365 = seq__50236_50360;
-var G__50366 = chunk__50237_50361;
-var G__50367 = count__50238_50362;
-var G__50368 = (i__50239_50363 + (1));
-seq__50236_50360 = G__50365;
-chunk__50237_50361 = G__50366;
-count__50238_50362 = G__50367;
-i__50239_50363 = G__50368;
+var G__50401 = seq__50285_50396;
+var G__50402 = chunk__50286_50397;
+var G__50403 = count__50287_50398;
+var G__50404 = (i__50288_50399 + (1));
+seq__50285_50396 = G__50401;
+chunk__50286_50397 = G__50402;
+count__50287_50398 = G__50403;
+i__50288_50399 = G__50404;
 continue;
 } else {
-var temp__5825__auto___50369 = cljs.core.seq(seq__50236_50360);
-if(temp__5825__auto___50369){
-var seq__50236_50370__$1 = temp__5825__auto___50369;
-if(cljs.core.chunked_seq_QMARK_(seq__50236_50370__$1)){
-var c__5694__auto___50371 = cljs.core.chunk_first(seq__50236_50370__$1);
-var G__50372 = cljs.core.chunk_rest(seq__50236_50370__$1);
-var G__50373 = c__5694__auto___50371;
-var G__50374 = cljs.core.count(c__5694__auto___50371);
-var G__50375 = (0);
-seq__50236_50360 = G__50372;
-chunk__50237_50361 = G__50373;
-count__50238_50362 = G__50374;
-i__50239_50363 = G__50375;
+var temp__5825__auto___50405 = cljs.core.seq(seq__50285_50396);
+if(temp__5825__auto___50405){
+var seq__50285_50406__$1 = temp__5825__auto___50405;
+if(cljs.core.chunked_seq_QMARK_(seq__50285_50406__$1)){
+var c__5694__auto___50407 = cljs.core.chunk_first(seq__50285_50406__$1);
+var G__50408 = cljs.core.chunk_rest(seq__50285_50406__$1);
+var G__50409 = c__5694__auto___50407;
+var G__50410 = cljs.core.count(c__5694__auto___50407);
+var G__50411 = (0);
+seq__50285_50396 = G__50408;
+chunk__50286_50397 = G__50409;
+count__50287_50398 = G__50410;
+i__50288_50399 = G__50411;
 continue;
 } else {
-var shortcut_50376 = cljs.core.first(seq__50236_50370__$1);
-cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$4(portal.runtime.runtime_keymap,cljs.core.assoc,shortcut_50376,name);
+var shortcut_50412 = cljs.core.first(seq__50285_50406__$1);
+cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$4(portal.runtime.runtime_keymap,cljs.core.assoc,shortcut_50412,name);
 
 
-var G__50377 = cljs.core.next(seq__50236_50370__$1);
-var G__50378 = null;
-var G__50379 = (0);
-var G__50380 = (0);
-seq__50236_50360 = G__50377;
-chunk__50237_50361 = G__50378;
-count__50238_50362 = G__50379;
-i__50239_50363 = G__50380;
+var G__50413 = cljs.core.next(seq__50285_50406__$1);
+var G__50414 = null;
+var G__50415 = (0);
+var G__50416 = (0);
+seq__50285_50396 = G__50413;
+chunk__50286_50397 = G__50414;
+count__50287_50398 = G__50415;
+i__50288_50399 = G__50416;
 continue;
 }
 } else {
@@ -1032,53 +1032,53 @@ return cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$4(portal.runtime.registr
 
 (portal.runtime.register_BANG_.cljs$lang$maxFixedArity = 2);
 
-var seq__50240_50381 = cljs.core.seq(new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Var(function(){return portal.runtime.ping;},new cljs.core.Symbol("portal.runtime","ping","portal.runtime/ping",-1301457895,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"private","private",-558947994),new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[true,cljs.core.with_meta(new cljs.core.Symbol(null,"portal.runtime","portal.runtime",1572197736,null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"no-doc","no-doc",1559921891),true], null)),new cljs.core.Symbol(null,"ping","ping",-29583257,null),"portal/runtime.cljc",12,1,538,538,cljs.core.list(cljs.core.PersistentVector.EMPTY),null,(cljs.core.truth_(portal.runtime.ping)?portal.runtime.ping.cljs$lang$test:null)])),new cljs.core.Var(function(){return portal.runtime.cache_evict;},new cljs.core.Symbol("portal.runtime","cache-evict","portal.runtime/cache-evict",-228220051,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"private","private",-558947994),new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[true,cljs.core.with_meta(new cljs.core.Symbol(null,"portal.runtime","portal.runtime",1572197736,null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"no-doc","no-doc",1559921891),true], null)),new cljs.core.Symbol(null,"cache-evict","cache-evict",1043785499,null),"portal/runtime.cljc",19,1,497,497,cljs.core.list(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"id","id",252129435,null)], null)),null,(cljs.core.truth_(portal.runtime.cache_evict)?portal.runtime.cache_evict.cljs$lang$test:null)])),new cljs.core.Var(function(){return portal.runtime.get_options;},new cljs.core.Symbol("portal.runtime","get-options","portal.runtime/get-options",-355075714,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"private","private",-558947994),new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[true,cljs.core.with_meta(new cljs.core.Symbol(null,"portal.runtime","portal.runtime",1572197736,null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"no-doc","no-doc",1559921891),true], null)),new cljs.core.Symbol(null,"get-options","get-options",652557604,null),"portal/runtime.cljc",19,1,454,454,cljs.core.list(cljs.core.PersistentVector.EMPTY),null,(cljs.core.truth_(portal.runtime.get_options)?portal.runtime.get_options.cljs$lang$test:null)])),new cljs.core.Var(function(){return portal.runtime.get_functions;},new cljs.core.Symbol("portal.runtime","get-functions","portal.runtime/get-functions",-62603721,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"private","private",-558947994),new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[true,cljs.core.with_meta(new cljs.core.Symbol(null,"portal.runtime","portal.runtime",1572197736,null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"no-doc","no-doc",1559921891),true], null)),new cljs.core.Symbol(null,"get-functions","get-functions",940964841,null),"portal/runtime.cljc",21,1,517,517,cljs.core.list(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"v","v",1661996586,null)], null)),null,(cljs.core.truth_(portal.runtime.get_functions)?portal.runtime.get_functions.cljs$lang$test:null)])),new cljs.core.Var(function(){return cljs.core.type;},new cljs.core.Symbol("cljs.core","type","cljs.core/type",-821761154,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[new cljs.core.Symbol(null,"cljs.core","cljs.core",770546058,null),new cljs.core.Symbol(null,"type","type",-1480165421,null),"cljs/core.cljs",11,1,346,346,cljs.core.list(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"x","x",-555367584,null)], null)),"Return x's constructor.",(cljs.core.truth_(cljs.core.type)?cljs.core.type.cljs$lang$test:null)]))], null));
-var chunk__50241_50382 = null;
-var count__50242_50383 = (0);
-var i__50243_50384 = (0);
+var seq__50289_50417 = cljs.core.seq(new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Var(function(){return portal.runtime.ping;},new cljs.core.Symbol("portal.runtime","ping","portal.runtime/ping",-1301457895,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"private","private",-558947994),new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[true,cljs.core.with_meta(new cljs.core.Symbol(null,"portal.runtime","portal.runtime",1572197736,null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"no-doc","no-doc",1559921891),true], null)),new cljs.core.Symbol(null,"ping","ping",-29583257,null),"portal/runtime.cljc",12,1,538,538,cljs.core.list(cljs.core.PersistentVector.EMPTY),null,(cljs.core.truth_(portal.runtime.ping)?portal.runtime.ping.cljs$lang$test:null)])),new cljs.core.Var(function(){return portal.runtime.cache_evict;},new cljs.core.Symbol("portal.runtime","cache-evict","portal.runtime/cache-evict",-228220051,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"private","private",-558947994),new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[true,cljs.core.with_meta(new cljs.core.Symbol(null,"portal.runtime","portal.runtime",1572197736,null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"no-doc","no-doc",1559921891),true], null)),new cljs.core.Symbol(null,"cache-evict","cache-evict",1043785499,null),"portal/runtime.cljc",19,1,497,497,cljs.core.list(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"id","id",252129435,null)], null)),null,(cljs.core.truth_(portal.runtime.cache_evict)?portal.runtime.cache_evict.cljs$lang$test:null)])),new cljs.core.Var(function(){return portal.runtime.get_options;},new cljs.core.Symbol("portal.runtime","get-options","portal.runtime/get-options",-355075714,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"private","private",-558947994),new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[true,cljs.core.with_meta(new cljs.core.Symbol(null,"portal.runtime","portal.runtime",1572197736,null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"no-doc","no-doc",1559921891),true], null)),new cljs.core.Symbol(null,"get-options","get-options",652557604,null),"portal/runtime.cljc",19,1,454,454,cljs.core.list(cljs.core.PersistentVector.EMPTY),null,(cljs.core.truth_(portal.runtime.get_options)?portal.runtime.get_options.cljs$lang$test:null)])),new cljs.core.Var(function(){return portal.runtime.get_functions;},new cljs.core.Symbol("portal.runtime","get-functions","portal.runtime/get-functions",-62603721,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"private","private",-558947994),new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[true,cljs.core.with_meta(new cljs.core.Symbol(null,"portal.runtime","portal.runtime",1572197736,null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"no-doc","no-doc",1559921891),true], null)),new cljs.core.Symbol(null,"get-functions","get-functions",940964841,null),"portal/runtime.cljc",21,1,517,517,cljs.core.list(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"v","v",1661996586,null)], null)),null,(cljs.core.truth_(portal.runtime.get_functions)?portal.runtime.get_functions.cljs$lang$test:null)])),new cljs.core.Var(function(){return cljs.core.type;},new cljs.core.Symbol("cljs.core","type","cljs.core/type",-821761154,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[new cljs.core.Symbol(null,"cljs.core","cljs.core",770546058,null),new cljs.core.Symbol(null,"type","type",-1480165421,null),"cljs/core.cljs",11,1,346,346,cljs.core.list(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"x","x",-555367584,null)], null)),"Return x's constructor.",(cljs.core.truth_(cljs.core.type)?cljs.core.type.cljs$lang$test:null)]))], null));
+var chunk__50290_50418 = null;
+var count__50291_50419 = (0);
+var i__50292_50420 = (0);
 while(true){
-if((i__50243_50384 < count__50242_50383)){
-var var_50385 = chunk__50241_50382.cljs$core$IIndexed$_nth$arity$2(null,i__50243_50384);
-portal.runtime.register_BANG_.cljs$core$IFn$_invoke$arity$1(var_50385);
+if((i__50292_50420 < count__50291_50419)){
+var var_50421 = chunk__50290_50418.cljs$core$IIndexed$_nth$arity$2(null,i__50292_50420);
+portal.runtime.register_BANG_.cljs$core$IFn$_invoke$arity$1(var_50421);
 
 
-var G__50386 = seq__50240_50381;
-var G__50387 = chunk__50241_50382;
-var G__50388 = count__50242_50383;
-var G__50389 = (i__50243_50384 + (1));
-seq__50240_50381 = G__50386;
-chunk__50241_50382 = G__50387;
-count__50242_50383 = G__50388;
-i__50243_50384 = G__50389;
+var G__50422 = seq__50289_50417;
+var G__50423 = chunk__50290_50418;
+var G__50424 = count__50291_50419;
+var G__50425 = (i__50292_50420 + (1));
+seq__50289_50417 = G__50422;
+chunk__50290_50418 = G__50423;
+count__50291_50419 = G__50424;
+i__50292_50420 = G__50425;
 continue;
 } else {
-var temp__5825__auto___50390 = cljs.core.seq(seq__50240_50381);
-if(temp__5825__auto___50390){
-var seq__50240_50391__$1 = temp__5825__auto___50390;
-if(cljs.core.chunked_seq_QMARK_(seq__50240_50391__$1)){
-var c__5694__auto___50392 = cljs.core.chunk_first(seq__50240_50391__$1);
-var G__50393 = cljs.core.chunk_rest(seq__50240_50391__$1);
-var G__50394 = c__5694__auto___50392;
-var G__50395 = cljs.core.count(c__5694__auto___50392);
-var G__50396 = (0);
-seq__50240_50381 = G__50393;
-chunk__50241_50382 = G__50394;
-count__50242_50383 = G__50395;
-i__50243_50384 = G__50396;
+var temp__5825__auto___50426 = cljs.core.seq(seq__50289_50417);
+if(temp__5825__auto___50426){
+var seq__50289_50427__$1 = temp__5825__auto___50426;
+if(cljs.core.chunked_seq_QMARK_(seq__50289_50427__$1)){
+var c__5694__auto___50428 = cljs.core.chunk_first(seq__50289_50427__$1);
+var G__50429 = cljs.core.chunk_rest(seq__50289_50427__$1);
+var G__50430 = c__5694__auto___50428;
+var G__50431 = cljs.core.count(c__5694__auto___50428);
+var G__50432 = (0);
+seq__50289_50417 = G__50429;
+chunk__50290_50418 = G__50430;
+count__50291_50419 = G__50431;
+i__50292_50420 = G__50432;
 continue;
 } else {
-var var_50397 = cljs.core.first(seq__50240_50391__$1);
-portal.runtime.register_BANG_.cljs$core$IFn$_invoke$arity$1(var_50397);
+var var_50433 = cljs.core.first(seq__50289_50427__$1);
+portal.runtime.register_BANG_.cljs$core$IFn$_invoke$arity$1(var_50433);
 
 
-var G__50398 = cljs.core.next(seq__50240_50391__$1);
-var G__50399 = null;
-var G__50400 = (0);
-var G__50401 = (0);
-seq__50240_50381 = G__50398;
-chunk__50241_50382 = G__50399;
-count__50242_50383 = G__50400;
-i__50243_50384 = G__50401;
+var G__50434 = cljs.core.next(seq__50289_50427__$1);
+var G__50435 = null;
+var G__50436 = (0);
+var G__50437 = (0);
+seq__50289_50417 = G__50434;
+chunk__50290_50418 = G__50435;
+count__50291_50419 = G__50436;
+i__50292_50420 = G__50437;
 continue;
 }
 } else {
@@ -1086,57 +1086,57 @@ continue;
 }
 break;
 }
-var seq__50244_50402 = cljs.core.seq(cljs.core.PersistentArrayMap.createAsIfByAssoc([new cljs.core.Var(function(){return cljs.core.pr_str;},new cljs.core.Symbol("cljs.core","pr-str","cljs.core/pr-str",-552799478,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"top-fn","top-fn",-2056129173),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[new cljs.core.Symbol(null,"cljs.core","cljs.core",770546058,null),new cljs.core.Symbol(null,"pr-str","pr-str",-2066912145,null),"cljs/core.cljs",13,new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"variadic?","variadic?",584179762),true,new cljs.core.Keyword(null,"fixed-arity","fixed-arity",1586445869),(0),new cljs.core.Keyword(null,"max-fixed-arity","max-fixed-arity",-690205543),(0),new cljs.core.Keyword(null,"method-params","method-params",-980792179),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [cljs.core.list(new cljs.core.Symbol(null,"objs","objs",-170194107,null))], null),new cljs.core.Keyword(null,"arglists","arglists",1661989754),cljs.core.list(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"&","&",-2144855648,null),new cljs.core.Symbol(null,"objs","objs",-170194107,null)], null)),new cljs.core.Keyword(null,"arglists-meta","arglists-meta",1944829838),cljs.core.list(null)], null),1,10597,10597,cljs.core.list(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"&","&",-2144855648,null),new cljs.core.Symbol(null,"objs","objs",-170194107,null)], null)),"pr to a string, returning it. Fundamental entrypoint to IPrintWithWriter.",(cljs.core.truth_(cljs.core.pr_str)?cljs.core.pr_str.cljs$lang$test:null)])),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Symbol("clojure.core","pr-str","clojure.core/pr-str",-718141196,null)], null),new cljs.core.Var(function(){return cljs.core.deref;},new cljs.core.Symbol("cljs.core","deref","cljs.core/deref",1901963335,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[new cljs.core.Symbol(null,"cljs.core","cljs.core",770546058,null),new cljs.core.Symbol(null,"deref","deref",1494944732,null),"cljs/core.cljs",12,1,1536,1536,cljs.core.list(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"o","o",290524299,null)], null)),"Also reader macro: @var/@atom/@delay. Returns the\n   most-recently-committed value of ref. When applied to a var\n   or atom, returns its current state. When applied to a delay, forces\n   it if not already forced. See also - realized?.",(cljs.core.truth_(cljs.core.deref)?cljs.core.deref.cljs$lang$test:null)])),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Symbol("clojure.core","deref","clojure.core/deref",188719157,null),new cljs.core.Keyword(null,"predicate","predicate",-1742501860),portal.runtime.deref_QMARK_], null),new cljs.core.Var(function(){return cljs.core.meta;},new cljs.core.Symbol("cljs.core","meta","cljs.core/meta",-748218346,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[new cljs.core.Symbol(null,"cljs.core","cljs.core",770546058,null),new cljs.core.Symbol(null,"meta","meta",-1154898805,null),"cljs/core.cljs",11,1,2173,2173,cljs.core.list(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"o","o",290524299,null)], null)),"Returns the metadata of obj, returns nil if there is no metadata.",(cljs.core.truth_(cljs.core.meta)?cljs.core.meta.cljs$lang$test:null)])),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"predicate","predicate",-1742501860),portal.runtime.can_meta_QMARK_], null),new cljs.core.Var(function(){return portal.runtime.update_selected;},new cljs.core.Symbol("portal.runtime","update-selected","portal.runtime/update-selected",713792101,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"top-fn","top-fn",-2056129173),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[cljs.core.with_meta(new cljs.core.Symbol(null,"portal.runtime","portal.runtime",1572197736,null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"no-doc","no-doc",1559921891),true], null)),new cljs.core.Symbol(null,"update-selected","update-selected",-161784109,null),"portal/runtime.cljc",22,new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"variadic?","variadic?",584179762),false,new cljs.core.Keyword(null,"fixed-arity","fixed-arity",1586445869),2,new cljs.core.Keyword(null,"max-fixed-arity","max-fixed-arity",-690205543),2,new cljs.core.Keyword(null,"method-params","method-params",-980792179),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"value","value",1946509744,null)], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"session-id","session-id",493471176,null),new cljs.core.Symbol(null,"value","value",1946509744,null)], null)], null),new cljs.core.Keyword(null,"arglists","arglists",1661989754),cljs.core.list(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"value","value",1946509744,null)], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"session-id","session-id",493471176,null),new cljs.core.Symbol(null,"value","value",1946509744,null)], null)),new cljs.core.Keyword(null,"arglists-meta","arglists-meta",1944829838),cljs.core.list(null,null)], null),1,508,508,cljs.core.list(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"value","value",1946509744,null)], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"session-id","session-id",493471176,null),new cljs.core.Symbol(null,"value","value",1946509744,null)], null)),null,(cljs.core.truth_(portal.runtime.update_selected)?portal.runtime.update_selected.cljs$lang$test:null)])),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"private","private",-558947994),true], null),new cljs.core.Var(function(){return portal.runtime.clear_values;},new cljs.core.Symbol("portal.runtime","clear-values","portal.runtime/clear-values",1961286450,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"top-fn","top-fn",-2056129173),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[cljs.core.with_meta(new cljs.core.Symbol(null,"portal.runtime","portal.runtime",1572197736,null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"no-doc","no-doc",1559921891),true], null)),new cljs.core.Symbol(null,"clear-values","clear-values",-1328446232,null),"portal/runtime.cljc",19,new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"variadic?","variadic?",584179762),false,new cljs.core.Keyword(null,"fixed-arity","fixed-arity",1586445869),2,new cljs.core.Keyword(null,"max-fixed-arity","max-fixed-arity",-690205543),2,new cljs.core.Keyword(null,"method-params","method-params",-980792179),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [cljs.core.PersistentVector.EMPTY,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"_request","_request",682265813,null),new cljs.core.Symbol(null,"done","done",750687339,null)], null)], null),new cljs.core.Keyword(null,"arglists","arglists",1661989754),cljs.core.list(cljs.core.PersistentVector.EMPTY,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"_request","_request",682265813,null),new cljs.core.Symbol(null,"done","done",750687339,null)], null)),new cljs.core.Keyword(null,"arglists-meta","arglists-meta",1944829838),cljs.core.list(null,null)], null),1,482,482,cljs.core.list(cljs.core.PersistentVector.EMPTY,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"_request","_request",682265813,null),new cljs.core.Symbol(null,"done","done",750687339,null)], null)),null,(cljs.core.truth_(portal.runtime.clear_values)?portal.runtime.clear_values.cljs$lang$test:null)])),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"private","private",-558947994),true], null),new cljs.core.Var(function(){return clojure.datafy.nav;},new cljs.core.Symbol("clojure.datafy","nav","clojure.datafy/nav",1600156429,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[new cljs.core.Symbol(null,"clojure.datafy","clojure.datafy",-1781078910,null),new cljs.core.Symbol(null,"nav","nav",-1934895292,null),"clojure/datafy.cljs",10,1,31,31,cljs.core.list(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"coll","coll",-1006698606,null),new cljs.core.Symbol(null,"k","k",-505765866,null),new cljs.core.Symbol(null,"v","v",1661996586,null)], null)),"Returns (possibly transformed) v in the context of coll and k (a\n  key/index or nil). Callers should attempt to provide the key/index\n  context k for Indexed/Associative/ILookup colls if possible, but not\n  to fabricate one e.g. for sequences (pass nil). nav will return the\n  value of clojure.core.protocols/nav.",(cljs.core.truth_(clojure.datafy.nav)?clojure.datafy.nav.cljs$lang$test:null)])),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Symbol("clojure.datafy","nav","clojure.datafy/nav",1600156429,null),new cljs.core.Keyword(null,"private","private",-558947994),true,new cljs.core.Keyword(null,"shortcuts","shortcuts",1717107810),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 1, ["enter",null], null), null)], null)], null),new cljs.core.Var(function(){return clojure.datafy.datafy;},new cljs.core.Symbol("clojure.datafy","datafy","clojure.datafy/datafy",-459340080,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[new cljs.core.Symbol(null,"clojure.datafy","clojure.datafy",-1781078910,null),new cljs.core.Symbol(null,"datafy","datafy",-1790598647,null),"clojure/datafy.cljs",13,1,14,14,cljs.core.list(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"x","x",-555367584,null)], null)),"Attempts to return x as data.\n  datafy will return the value of clojure.protocols/datafy. If\n  the value has been transformed and the result supports\n  metadata, :clojure.datafy/obj will be set on the metadata to the\n  original value of x.",(cljs.core.truth_(clojure.datafy.datafy)?clojure.datafy.datafy.cljs$lang$test:null)])),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Symbol("clojure.datafy","datafy","clojure.datafy/datafy",-459340080,null),new cljs.core.Keyword(null,"shortcuts","shortcuts",1717107810),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 2, ["shift",null,"enter",null], null), null)], null)], null),new cljs.core.Var(function(){return portal.runtime.toggle_watch;},new cljs.core.Symbol("portal.runtime","toggle-watch","portal.runtime/toggle-watch",1647096761,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"private","private",-558947994),new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"command","command",-894540724),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[true,cljs.core.with_meta(new cljs.core.Symbol(null,"portal.runtime","portal.runtime",1572197736,null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"no-doc","no-doc",1559921891),true], null)),new cljs.core.Symbol(null,"toggle-watch","toggle-watch",509308931,null),"portal/runtime.cljc",20,true,1,216,216,cljs.core.list(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"a","a",-482876059,null)], null)),"Toggle watching an atom for a given Portal session.",(cljs.core.truth_(portal.runtime.toggle_watch)?portal.runtime.toggle_watch.cljs$lang$test:null)])),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"private","private",-558947994),false,new cljs.core.Keyword(null,"predicate","predicate",-1742501860),portal.runtime.atom_QMARK_,new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Symbol("portal.api","toggle-watch","portal.api/toggle-watch",778447483,null)], null)]));
-var chunk__50245_50403 = null;
-var count__50246_50404 = (0);
-var i__50247_50405 = (0);
+var seq__50293_50438 = cljs.core.seq(cljs.core.PersistentArrayMap.createAsIfByAssoc([new cljs.core.Var(function(){return cljs.core.pr_str;},new cljs.core.Symbol("cljs.core","pr-str","cljs.core/pr-str",-552799478,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"top-fn","top-fn",-2056129173),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[new cljs.core.Symbol(null,"cljs.core","cljs.core",770546058,null),new cljs.core.Symbol(null,"pr-str","pr-str",-2066912145,null),"cljs/core.cljs",13,new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"variadic?","variadic?",584179762),true,new cljs.core.Keyword(null,"fixed-arity","fixed-arity",1586445869),(0),new cljs.core.Keyword(null,"max-fixed-arity","max-fixed-arity",-690205543),(0),new cljs.core.Keyword(null,"method-params","method-params",-980792179),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [cljs.core.list(new cljs.core.Symbol(null,"objs","objs",-170194107,null))], null),new cljs.core.Keyword(null,"arglists","arglists",1661989754),cljs.core.list(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"&","&",-2144855648,null),new cljs.core.Symbol(null,"objs","objs",-170194107,null)], null)),new cljs.core.Keyword(null,"arglists-meta","arglists-meta",1944829838),cljs.core.list(null)], null),1,10597,10597,cljs.core.list(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"&","&",-2144855648,null),new cljs.core.Symbol(null,"objs","objs",-170194107,null)], null)),"pr to a string, returning it. Fundamental entrypoint to IPrintWithWriter.",(cljs.core.truth_(cljs.core.pr_str)?cljs.core.pr_str.cljs$lang$test:null)])),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Symbol("clojure.core","pr-str","clojure.core/pr-str",-718141196,null)], null),new cljs.core.Var(function(){return cljs.core.deref;},new cljs.core.Symbol("cljs.core","deref","cljs.core/deref",1901963335,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[new cljs.core.Symbol(null,"cljs.core","cljs.core",770546058,null),new cljs.core.Symbol(null,"deref","deref",1494944732,null),"cljs/core.cljs",12,1,1536,1536,cljs.core.list(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"o","o",290524299,null)], null)),"Also reader macro: @var/@atom/@delay. Returns the\n   most-recently-committed value of ref. When applied to a var\n   or atom, returns its current state. When applied to a delay, forces\n   it if not already forced. See also - realized?.",(cljs.core.truth_(cljs.core.deref)?cljs.core.deref.cljs$lang$test:null)])),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Symbol("clojure.core","deref","clojure.core/deref",188719157,null),new cljs.core.Keyword(null,"predicate","predicate",-1742501860),portal.runtime.deref_QMARK_], null),new cljs.core.Var(function(){return cljs.core.meta;},new cljs.core.Symbol("cljs.core","meta","cljs.core/meta",-748218346,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[new cljs.core.Symbol(null,"cljs.core","cljs.core",770546058,null),new cljs.core.Symbol(null,"meta","meta",-1154898805,null),"cljs/core.cljs",11,1,2173,2173,cljs.core.list(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"o","o",290524299,null)], null)),"Returns the metadata of obj, returns nil if there is no metadata.",(cljs.core.truth_(cljs.core.meta)?cljs.core.meta.cljs$lang$test:null)])),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"predicate","predicate",-1742501860),portal.runtime.can_meta_QMARK_], null),new cljs.core.Var(function(){return portal.runtime.update_selected;},new cljs.core.Symbol("portal.runtime","update-selected","portal.runtime/update-selected",713792101,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"top-fn","top-fn",-2056129173),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[cljs.core.with_meta(new cljs.core.Symbol(null,"portal.runtime","portal.runtime",1572197736,null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"no-doc","no-doc",1559921891),true], null)),new cljs.core.Symbol(null,"update-selected","update-selected",-161784109,null),"portal/runtime.cljc",22,new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"variadic?","variadic?",584179762),false,new cljs.core.Keyword(null,"fixed-arity","fixed-arity",1586445869),2,new cljs.core.Keyword(null,"max-fixed-arity","max-fixed-arity",-690205543),2,new cljs.core.Keyword(null,"method-params","method-params",-980792179),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"value","value",1946509744,null)], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"session-id","session-id",493471176,null),new cljs.core.Symbol(null,"value","value",1946509744,null)], null)], null),new cljs.core.Keyword(null,"arglists","arglists",1661989754),cljs.core.list(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"value","value",1946509744,null)], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"session-id","session-id",493471176,null),new cljs.core.Symbol(null,"value","value",1946509744,null)], null)),new cljs.core.Keyword(null,"arglists-meta","arglists-meta",1944829838),cljs.core.list(null,null)], null),1,508,508,cljs.core.list(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"value","value",1946509744,null)], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"session-id","session-id",493471176,null),new cljs.core.Symbol(null,"value","value",1946509744,null)], null)),null,(cljs.core.truth_(portal.runtime.update_selected)?portal.runtime.update_selected.cljs$lang$test:null)])),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"private","private",-558947994),true], null),new cljs.core.Var(function(){return portal.runtime.clear_values;},new cljs.core.Symbol("portal.runtime","clear-values","portal.runtime/clear-values",1961286450,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"top-fn","top-fn",-2056129173),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[cljs.core.with_meta(new cljs.core.Symbol(null,"portal.runtime","portal.runtime",1572197736,null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"no-doc","no-doc",1559921891),true], null)),new cljs.core.Symbol(null,"clear-values","clear-values",-1328446232,null),"portal/runtime.cljc",19,new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"variadic?","variadic?",584179762),false,new cljs.core.Keyword(null,"fixed-arity","fixed-arity",1586445869),2,new cljs.core.Keyword(null,"max-fixed-arity","max-fixed-arity",-690205543),2,new cljs.core.Keyword(null,"method-params","method-params",-980792179),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [cljs.core.PersistentVector.EMPTY,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"_request","_request",682265813,null),new cljs.core.Symbol(null,"done","done",750687339,null)], null)], null),new cljs.core.Keyword(null,"arglists","arglists",1661989754),cljs.core.list(cljs.core.PersistentVector.EMPTY,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"_request","_request",682265813,null),new cljs.core.Symbol(null,"done","done",750687339,null)], null)),new cljs.core.Keyword(null,"arglists-meta","arglists-meta",1944829838),cljs.core.list(null,null)], null),1,482,482,cljs.core.list(cljs.core.PersistentVector.EMPTY,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"_request","_request",682265813,null),new cljs.core.Symbol(null,"done","done",750687339,null)], null)),null,(cljs.core.truth_(portal.runtime.clear_values)?portal.runtime.clear_values.cljs$lang$test:null)])),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"private","private",-558947994),true], null),new cljs.core.Var(function(){return clojure.datafy.nav;},new cljs.core.Symbol("clojure.datafy","nav","clojure.datafy/nav",1600156429,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[new cljs.core.Symbol(null,"clojure.datafy","clojure.datafy",-1781078910,null),new cljs.core.Symbol(null,"nav","nav",-1934895292,null),"clojure/datafy.cljs",10,1,31,31,cljs.core.list(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"coll","coll",-1006698606,null),new cljs.core.Symbol(null,"k","k",-505765866,null),new cljs.core.Symbol(null,"v","v",1661996586,null)], null)),"Returns (possibly transformed) v in the context of coll and k (a\n  key/index or nil). Callers should attempt to provide the key/index\n  context k for Indexed/Associative/ILookup colls if possible, but not\n  to fabricate one e.g. for sequences (pass nil). nav will return the\n  value of clojure.core.protocols/nav.",(cljs.core.truth_(clojure.datafy.nav)?clojure.datafy.nav.cljs$lang$test:null)])),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Symbol("clojure.datafy","nav","clojure.datafy/nav",1600156429,null),new cljs.core.Keyword(null,"private","private",-558947994),true,new cljs.core.Keyword(null,"shortcuts","shortcuts",1717107810),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 1, ["enter",null], null), null)], null)], null),new cljs.core.Var(function(){return clojure.datafy.datafy;},new cljs.core.Symbol("clojure.datafy","datafy","clojure.datafy/datafy",-459340080,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[new cljs.core.Symbol(null,"clojure.datafy","clojure.datafy",-1781078910,null),new cljs.core.Symbol(null,"datafy","datafy",-1790598647,null),"clojure/datafy.cljs",13,1,14,14,cljs.core.list(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"x","x",-555367584,null)], null)),"Attempts to return x as data.\n  datafy will return the value of clojure.protocols/datafy. If\n  the value has been transformed and the result supports\n  metadata, :clojure.datafy/obj will be set on the metadata to the\n  original value of x.",(cljs.core.truth_(clojure.datafy.datafy)?clojure.datafy.datafy.cljs$lang$test:null)])),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Symbol("clojure.datafy","datafy","clojure.datafy/datafy",-459340080,null),new cljs.core.Keyword(null,"shortcuts","shortcuts",1717107810),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 2, ["shift",null,"enter",null], null), null)], null)], null),new cljs.core.Var(function(){return portal.runtime.toggle_watch;},new cljs.core.Symbol("portal.runtime","toggle-watch","portal.runtime/toggle-watch",1647096761,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"private","private",-558947994),new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"command","command",-894540724),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"arglists","arglists",1661989754),new cljs.core.Keyword(null,"doc","doc",1913296891),new cljs.core.Keyword(null,"test","test",577538877)],[true,cljs.core.with_meta(new cljs.core.Symbol(null,"portal.runtime","portal.runtime",1572197736,null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"no-doc","no-doc",1559921891),true], null)),new cljs.core.Symbol(null,"toggle-watch","toggle-watch",509308931,null),"portal/runtime.cljc",20,true,1,216,216,cljs.core.list(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"a","a",-482876059,null)], null)),"Toggle watching an atom for a given Portal session.",(cljs.core.truth_(portal.runtime.toggle_watch)?portal.runtime.toggle_watch.cljs$lang$test:null)])),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"private","private",-558947994),false,new cljs.core.Keyword(null,"predicate","predicate",-1742501860),portal.runtime.atom_QMARK_,new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Symbol("portal.api","toggle-watch","portal.api/toggle-watch",778447483,null)], null)]));
+var chunk__50294_50439 = null;
+var count__50295_50440 = (0);
+var i__50296_50441 = (0);
 while(true){
-if((i__50247_50405 < count__50246_50404)){
-var vec__50254_50406 = chunk__50245_50403.cljs$core$IIndexed$_nth$arity$2(null,i__50247_50405);
-var var_50407 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__50254_50406,(0),null);
-var opts_50408 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__50254_50406,(1),null);
-portal.runtime.register_BANG_.cljs$core$IFn$_invoke$arity$2(var_50407,opts_50408);
+if((i__50296_50441 < count__50295_50440)){
+var vec__50303_50442 = chunk__50294_50439.cljs$core$IIndexed$_nth$arity$2(null,i__50296_50441);
+var var_50443 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__50303_50442,(0),null);
+var opts_50444 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__50303_50442,(1),null);
+portal.runtime.register_BANG_.cljs$core$IFn$_invoke$arity$2(var_50443,opts_50444);
 
 
-var G__50409 = seq__50244_50402;
-var G__50410 = chunk__50245_50403;
-var G__50411 = count__50246_50404;
-var G__50412 = (i__50247_50405 + (1));
-seq__50244_50402 = G__50409;
-chunk__50245_50403 = G__50410;
-count__50246_50404 = G__50411;
-i__50247_50405 = G__50412;
+var G__50445 = seq__50293_50438;
+var G__50446 = chunk__50294_50439;
+var G__50447 = count__50295_50440;
+var G__50448 = (i__50296_50441 + (1));
+seq__50293_50438 = G__50445;
+chunk__50294_50439 = G__50446;
+count__50295_50440 = G__50447;
+i__50296_50441 = G__50448;
 continue;
 } else {
-var temp__5825__auto___50413 = cljs.core.seq(seq__50244_50402);
-if(temp__5825__auto___50413){
-var seq__50244_50414__$1 = temp__5825__auto___50413;
-if(cljs.core.chunked_seq_QMARK_(seq__50244_50414__$1)){
-var c__5694__auto___50415 = cljs.core.chunk_first(seq__50244_50414__$1);
-var G__50416 = cljs.core.chunk_rest(seq__50244_50414__$1);
-var G__50417 = c__5694__auto___50415;
-var G__50418 = cljs.core.count(c__5694__auto___50415);
-var G__50419 = (0);
-seq__50244_50402 = G__50416;
-chunk__50245_50403 = G__50417;
-count__50246_50404 = G__50418;
-i__50247_50405 = G__50419;
+var temp__5825__auto___50449 = cljs.core.seq(seq__50293_50438);
+if(temp__5825__auto___50449){
+var seq__50293_50450__$1 = temp__5825__auto___50449;
+if(cljs.core.chunked_seq_QMARK_(seq__50293_50450__$1)){
+var c__5694__auto___50451 = cljs.core.chunk_first(seq__50293_50450__$1);
+var G__50452 = cljs.core.chunk_rest(seq__50293_50450__$1);
+var G__50453 = c__5694__auto___50451;
+var G__50454 = cljs.core.count(c__5694__auto___50451);
+var G__50455 = (0);
+seq__50293_50438 = G__50452;
+chunk__50294_50439 = G__50453;
+count__50295_50440 = G__50454;
+i__50296_50441 = G__50455;
 continue;
 } else {
-var vec__50257_50420 = cljs.core.first(seq__50244_50414__$1);
-var var_50421 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__50257_50420,(0),null);
-var opts_50422 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__50257_50420,(1),null);
-portal.runtime.register_BANG_.cljs$core$IFn$_invoke$arity$2(var_50421,opts_50422);
+var vec__50306_50456 = cljs.core.first(seq__50293_50450__$1);
+var var_50457 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__50306_50456,(0),null);
+var opts_50458 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__50306_50456,(1),null);
+portal.runtime.register_BANG_.cljs$core$IFn$_invoke$arity$2(var_50457,opts_50458);
 
 
-var G__50423 = cljs.core.next(seq__50244_50414__$1);
-var G__50424 = null;
-var G__50425 = (0);
-var G__50426 = (0);
-seq__50244_50402 = G__50423;
-chunk__50245_50403 = G__50424;
-count__50246_50404 = G__50425;
-i__50247_50405 = G__50426;
+var G__50459 = cljs.core.next(seq__50293_50450__$1);
+var G__50460 = null;
+var G__50461 = (0);
+var G__50462 = (0);
+seq__50293_50438 = G__50459;
+chunk__50294_50439 = G__50460;
+count__50295_50440 = G__50461;
+i__50296_50441 = G__50462;
 continue;
 }
 } else {

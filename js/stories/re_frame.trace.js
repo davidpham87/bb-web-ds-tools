@@ -106,11 +106,11 @@ return (re_frame.trace.validate_trace_enabled_QMARK_ = cljs.core.boolean$(enable
 re_frame.trace.check_trace_against_schema = (function re_frame$trace$check_trace_against_schema(trace){
 var temp__5825__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(re_frame.trace.tag_schema,new cljs.core.Keyword(null,"op-type","op-type",-1636141668).cljs$core$IFn$_invoke$arity$1(trace));
 if(cljs.core.truth_(temp__5825__auto__)){
-var map__24085 = temp__5825__auto__;
-var map__24085__$1 = cljs.core.__destructure_map(map__24085);
-var required = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__24085__$1,new cljs.core.Keyword(null,"required","required",1807647006));
-var optional = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__24085__$1,new cljs.core.Keyword(null,"optional","optional",2053951509));
-var doc = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__24085__$1,new cljs.core.Keyword(null,"doc","doc",1913296891));
+var map__23899 = temp__5825__auto__;
+var map__23899__$1 = cljs.core.__destructure_map(map__23899);
+var required = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__23899__$1,new cljs.core.Keyword(null,"required","required",1807647006));
+var optional = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__23899__$1,new cljs.core.Keyword(null,"optional","optional",2053951509));
+var doc = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__23899__$1,new cljs.core.Keyword(null,"doc","doc",1913296891));
 var tags = (function (){var or__5162__auto__ = new cljs.core.Keyword(null,"tags","tags",1771418977).cljs$core$IFn$_invoke$arity$1(trace);
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
@@ -208,13 +208,13 @@ return null;
 re_frame.trace.next_id = (function re_frame$trace$next_id(){
 return cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$2(re_frame.trace.id,cljs.core.inc);
 });
-re_frame.trace.start_trace = (function re_frame$trace$start_trace(p__24100){
-var map__24101 = p__24100;
-var map__24101__$1 = cljs.core.__destructure_map(map__24101);
-var operation = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__24101__$1,new cljs.core.Keyword(null,"operation","operation",-1267664310));
-var op_type = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__24101__$1,new cljs.core.Keyword(null,"op-type","op-type",-1636141668));
-var tags = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__24101__$1,new cljs.core.Keyword(null,"tags","tags",1771418977));
-var child_of = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__24101__$1,new cljs.core.Keyword(null,"child-of","child-of",-903376662));
+re_frame.trace.start_trace = (function re_frame$trace$start_trace(p__23904){
+var map__23905 = p__23904;
+var map__23905__$1 = cljs.core.__destructure_map(map__23905);
+var operation = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__23905__$1,new cljs.core.Keyword(null,"operation","operation",-1267664310));
+var op_type = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__23905__$1,new cljs.core.Keyword(null,"op-type","op-type",-1636141668));
+var tags = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__23905__$1,new cljs.core.Keyword(null,"tags","tags",1771418977));
+var child_of = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__23905__$1,new cljs.core.Keyword(null,"child-of","child-of",-903376662));
 return new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"id","id",-1388402092),re_frame.trace.next_id(),new cljs.core.Keyword(null,"operation","operation",-1267664310),operation,new cljs.core.Keyword(null,"op-type","op-type",-1636141668),op_type,new cljs.core.Keyword(null,"tags","tags",1771418977),tags,new cljs.core.Keyword(null,"child-of","child-of",-903376662),(function (){var or__5162__auto__ = child_of;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
@@ -251,8 +251,8 @@ return goog.functions.debounce(f,interval);
  */
 re_frame.trace.assemble_epochs = (function re_frame$trace$assemble_epochs(batch){
 var by_parent = cljs.core.group_by(new cljs.core.Keyword(null,"child-of","child-of",-903376662),batch);
-var events = cljs.core.filter.cljs$core$IFn$_invoke$arity$2((function (p1__24105_SHARP_){
-return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"event","event",301435442),new cljs.core.Keyword(null,"op-type","op-type",-1636141668).cljs$core$IFn$_invoke$arity$1(p1__24105_SHARP_));
+var events = cljs.core.filter.cljs$core$IFn$_invoke$arity$2((function (p1__23906_SHARP_){
+return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"event","event",301435442),new cljs.core.Keyword(null,"op-type","op-type",-1636141668).cljs$core$IFn$_invoke$arity$1(p1__23906_SHARP_));
 }),batch);
 return cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (event_tr){
 var event_id = new cljs.core.Keyword(null,"id","id",-1388402092).cljs$core$IFn$_invoke$arity$1(event_tr);
@@ -263,62 +263,62 @@ return cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword("event","or
 }),events);
 });
 re_frame.trace.schedule_debounce = re_frame.trace.debounce((function re_frame$trace$tracing_cb_debounced(){
-var batch_24186 = cljs.core.deref(re_frame.trace.traces);
-var seq__24107_24187 = cljs.core.seq(cljs.core.deref(re_frame.trace.trace_cbs));
-var chunk__24108_24188 = null;
-var count__24109_24189 = (0);
-var i__24110_24190 = (0);
+var batch_24001 = cljs.core.deref(re_frame.trace.traces);
+var seq__23908_24002 = cljs.core.seq(cljs.core.deref(re_frame.trace.trace_cbs));
+var chunk__23909_24003 = null;
+var count__23910_24004 = (0);
+var i__23911_24005 = (0);
 while(true){
-if((i__24110_24190 < count__24109_24189)){
-var vec__24120_24191 = chunk__24108_24188.cljs$core$IIndexed$_nth$arity$2(null,i__24110_24190);
-var k_24192 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__24120_24191,(0),null);
-var cb_24193 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__24120_24191,(1),null);
-try{(cb_24193.cljs$core$IFn$_invoke$arity$1 ? cb_24193.cljs$core$IFn$_invoke$arity$1(batch_24186) : cb_24193.call(null,batch_24186));
-}catch (e24124){var e_24194 = e24124;
-re_frame.loggers.console.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword(null,"error","error",-978969032),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2(["Error thrown from trace cb",k_24192,"while storing",batch_24186,e_24194], 0));
+if((i__23911_24005 < count__23910_24004)){
+var vec__23920_24006 = chunk__23909_24003.cljs$core$IIndexed$_nth$arity$2(null,i__23911_24005);
+var k_24007 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__23920_24006,(0),null);
+var cb_24008 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__23920_24006,(1),null);
+try{(cb_24008.cljs$core$IFn$_invoke$arity$1 ? cb_24008.cljs$core$IFn$_invoke$arity$1(batch_24001) : cb_24008.call(null,batch_24001));
+}catch (e23923){var e_24009 = e23923;
+re_frame.loggers.console.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword(null,"error","error",-978969032),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2(["Error thrown from trace cb",k_24007,"while storing",batch_24001,e_24009], 0));
 }
 
-var G__24195 = seq__24107_24187;
-var G__24196 = chunk__24108_24188;
-var G__24197 = count__24109_24189;
-var G__24198 = (i__24110_24190 + (1));
-seq__24107_24187 = G__24195;
-chunk__24108_24188 = G__24196;
-count__24109_24189 = G__24197;
-i__24110_24190 = G__24198;
+var G__24011 = seq__23908_24002;
+var G__24012 = chunk__23909_24003;
+var G__24013 = count__23910_24004;
+var G__24014 = (i__23911_24005 + (1));
+seq__23908_24002 = G__24011;
+chunk__23909_24003 = G__24012;
+count__23910_24004 = G__24013;
+i__23911_24005 = G__24014;
 continue;
 } else {
-var temp__5825__auto___24199 = cljs.core.seq(seq__24107_24187);
-if(temp__5825__auto___24199){
-var seq__24107_24200__$1 = temp__5825__auto___24199;
-if(cljs.core.chunked_seq_QMARK_(seq__24107_24200__$1)){
-var c__5694__auto___24201 = cljs.core.chunk_first(seq__24107_24200__$1);
-var G__24202 = cljs.core.chunk_rest(seq__24107_24200__$1);
-var G__24203 = c__5694__auto___24201;
-var G__24204 = cljs.core.count(c__5694__auto___24201);
-var G__24205 = (0);
-seq__24107_24187 = G__24202;
-chunk__24108_24188 = G__24203;
-count__24109_24189 = G__24204;
-i__24110_24190 = G__24205;
+var temp__5825__auto___24017 = cljs.core.seq(seq__23908_24002);
+if(temp__5825__auto___24017){
+var seq__23908_24018__$1 = temp__5825__auto___24017;
+if(cljs.core.chunked_seq_QMARK_(seq__23908_24018__$1)){
+var c__5694__auto___24019 = cljs.core.chunk_first(seq__23908_24018__$1);
+var G__24020 = cljs.core.chunk_rest(seq__23908_24018__$1);
+var G__24021 = c__5694__auto___24019;
+var G__24022 = cljs.core.count(c__5694__auto___24019);
+var G__24023 = (0);
+seq__23908_24002 = G__24020;
+chunk__23909_24003 = G__24021;
+count__23910_24004 = G__24022;
+i__23911_24005 = G__24023;
 continue;
 } else {
-var vec__24128_24206 = cljs.core.first(seq__24107_24200__$1);
-var k_24207 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__24128_24206,(0),null);
-var cb_24208 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__24128_24206,(1),null);
-try{(cb_24208.cljs$core$IFn$_invoke$arity$1 ? cb_24208.cljs$core$IFn$_invoke$arity$1(batch_24186) : cb_24208.call(null,batch_24186));
-}catch (e24131){var e_24209 = e24131;
-re_frame.loggers.console.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword(null,"error","error",-978969032),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2(["Error thrown from trace cb",k_24207,"while storing",batch_24186,e_24209], 0));
+var vec__23924_24024 = cljs.core.first(seq__23908_24018__$1);
+var k_24026 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__23924_24024,(0),null);
+var cb_24027 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__23924_24024,(1),null);
+try{(cb_24027.cljs$core$IFn$_invoke$arity$1 ? cb_24027.cljs$core$IFn$_invoke$arity$1(batch_24001) : cb_24027.call(null,batch_24001));
+}catch (e23927){var e_24028 = e23927;
+re_frame.loggers.console.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword(null,"error","error",-978969032),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2(["Error thrown from trace cb",k_24026,"while storing",batch_24001,e_24028], 0));
 }
 
-var G__24210 = cljs.core.next(seq__24107_24200__$1);
-var G__24211 = null;
-var G__24212 = (0);
-var G__24213 = (0);
-seq__24107_24187 = G__24210;
-chunk__24108_24188 = G__24211;
-count__24109_24189 = G__24212;
-i__24110_24190 = G__24213;
+var G__24029 = cljs.core.next(seq__23908_24018__$1);
+var G__24030 = null;
+var G__24031 = (0);
+var G__24032 = (0);
+seq__23908_24002 = G__24029;
+chunk__23909_24003 = G__24030;
+count__23910_24004 = G__24031;
+i__23911_24005 = G__24032;
 continue;
 }
 } else {
@@ -328,62 +328,62 @@ break;
 }
 
 if(cljs.core.seq(cljs.core.deref(re_frame.trace.epoch_cbs))){
-var epochs_24214 = re_frame.trace.assemble_epochs(batch_24186);
-var seq__24135_24215 = cljs.core.seq(cljs.core.deref(re_frame.trace.epoch_cbs));
-var chunk__24136_24216 = null;
-var count__24137_24217 = (0);
-var i__24138_24218 = (0);
+var epochs_24033 = re_frame.trace.assemble_epochs(batch_24001);
+var seq__23932_24034 = cljs.core.seq(cljs.core.deref(re_frame.trace.epoch_cbs));
+var chunk__23933_24035 = null;
+var count__23934_24036 = (0);
+var i__23935_24037 = (0);
 while(true){
-if((i__24138_24218 < count__24137_24217)){
-var vec__24155_24219 = chunk__24136_24216.cljs$core$IIndexed$_nth$arity$2(null,i__24138_24218);
-var k_24220 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__24155_24219,(0),null);
-var cb_24221 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__24155_24219,(1),null);
-try{(cb_24221.cljs$core$IFn$_invoke$arity$1 ? cb_24221.cljs$core$IFn$_invoke$arity$1(epochs_24214) : cb_24221.call(null,epochs_24214));
-}catch (e24158){var e_24222 = e24158;
-re_frame.loggers.console.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword(null,"error","error",-978969032),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2(["Error thrown from epoch cb",k_24220,"while delivering",cljs.core.count(epochs_24214),"epoch(s)",e_24222], 0));
+if((i__23935_24037 < count__23934_24036)){
+var vec__23954_24038 = chunk__23933_24035.cljs$core$IIndexed$_nth$arity$2(null,i__23935_24037);
+var k_24039 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__23954_24038,(0),null);
+var cb_24040 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__23954_24038,(1),null);
+try{(cb_24040.cljs$core$IFn$_invoke$arity$1 ? cb_24040.cljs$core$IFn$_invoke$arity$1(epochs_24033) : cb_24040.call(null,epochs_24033));
+}catch (e23957){var e_24041 = e23957;
+re_frame.loggers.console.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword(null,"error","error",-978969032),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2(["Error thrown from epoch cb",k_24039,"while delivering",cljs.core.count(epochs_24033),"epoch(s)",e_24041], 0));
 }
 
-var G__24223 = seq__24135_24215;
-var G__24224 = chunk__24136_24216;
-var G__24225 = count__24137_24217;
-var G__24226 = (i__24138_24218 + (1));
-seq__24135_24215 = G__24223;
-chunk__24136_24216 = G__24224;
-count__24137_24217 = G__24225;
-i__24138_24218 = G__24226;
+var G__24042 = seq__23932_24034;
+var G__24043 = chunk__23933_24035;
+var G__24044 = count__23934_24036;
+var G__24045 = (i__23935_24037 + (1));
+seq__23932_24034 = G__24042;
+chunk__23933_24035 = G__24043;
+count__23934_24036 = G__24044;
+i__23935_24037 = G__24045;
 continue;
 } else {
-var temp__5825__auto___24227 = cljs.core.seq(seq__24135_24215);
-if(temp__5825__auto___24227){
-var seq__24135_24228__$1 = temp__5825__auto___24227;
-if(cljs.core.chunked_seq_QMARK_(seq__24135_24228__$1)){
-var c__5694__auto___24229 = cljs.core.chunk_first(seq__24135_24228__$1);
-var G__24230 = cljs.core.chunk_rest(seq__24135_24228__$1);
-var G__24231 = c__5694__auto___24229;
-var G__24232 = cljs.core.count(c__5694__auto___24229);
-var G__24233 = (0);
-seq__24135_24215 = G__24230;
-chunk__24136_24216 = G__24231;
-count__24137_24217 = G__24232;
-i__24138_24218 = G__24233;
+var temp__5825__auto___24046 = cljs.core.seq(seq__23932_24034);
+if(temp__5825__auto___24046){
+var seq__23932_24047__$1 = temp__5825__auto___24046;
+if(cljs.core.chunked_seq_QMARK_(seq__23932_24047__$1)){
+var c__5694__auto___24048 = cljs.core.chunk_first(seq__23932_24047__$1);
+var G__24049 = cljs.core.chunk_rest(seq__23932_24047__$1);
+var G__24050 = c__5694__auto___24048;
+var G__24051 = cljs.core.count(c__5694__auto___24048);
+var G__24052 = (0);
+seq__23932_24034 = G__24049;
+chunk__23933_24035 = G__24050;
+count__23934_24036 = G__24051;
+i__23935_24037 = G__24052;
 continue;
 } else {
-var vec__24162_24234 = cljs.core.first(seq__24135_24228__$1);
-var k_24235 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__24162_24234,(0),null);
-var cb_24236 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__24162_24234,(1),null);
-try{(cb_24236.cljs$core$IFn$_invoke$arity$1 ? cb_24236.cljs$core$IFn$_invoke$arity$1(epochs_24214) : cb_24236.call(null,epochs_24214));
-}catch (e24167){var e_24237 = e24167;
-re_frame.loggers.console.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword(null,"error","error",-978969032),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2(["Error thrown from epoch cb",k_24235,"while delivering",cljs.core.count(epochs_24214),"epoch(s)",e_24237], 0));
+var vec__23958_24053 = cljs.core.first(seq__23932_24047__$1);
+var k_24054 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__23958_24053,(0),null);
+var cb_24055 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__23958_24053,(1),null);
+try{(cb_24055.cljs$core$IFn$_invoke$arity$1 ? cb_24055.cljs$core$IFn$_invoke$arity$1(epochs_24033) : cb_24055.call(null,epochs_24033));
+}catch (e23961){var e_24056 = e23961;
+re_frame.loggers.console.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword(null,"error","error",-978969032),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2(["Error thrown from epoch cb",k_24054,"while delivering",cljs.core.count(epochs_24033),"epoch(s)",e_24056], 0));
 }
 
-var G__24238 = cljs.core.next(seq__24135_24228__$1);
-var G__24239 = null;
-var G__24240 = (0);
-var G__24241 = (0);
-seq__24135_24215 = G__24238;
-chunk__24136_24216 = G__24239;
-count__24137_24217 = G__24240;
-i__24138_24218 = G__24241;
+var G__24061 = cljs.core.next(seq__23932_24047__$1);
+var G__24062 = null;
+var G__24063 = (0);
+var G__24064 = (0);
+seq__23932_24034 = G__24061;
+chunk__23933_24035 = G__24062;
+count__23934_24036 = G__24063;
+i__23935_24037 = G__24064;
 continue;
 }
 } else {

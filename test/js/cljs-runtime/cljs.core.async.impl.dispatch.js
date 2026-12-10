@@ -12,16 +12,16 @@ cljs.core.async.impl.dispatch.process_messages = (function cljs$core$async$impl$
 
 (cljs.core.async.impl.dispatch.queued_QMARK_ = false);
 
-var count_49673 = (0);
+var count_49771 = (0);
 while(true){
-var m_49674 = cljs.core.async.impl.dispatch.tasks.pop();
-if((m_49674 == null)){
+var m_49772 = cljs.core.async.impl.dispatch.tasks.pop();
+if((m_49772 == null)){
 } else {
-(m_49674.cljs$core$IFn$_invoke$arity$0 ? m_49674.cljs$core$IFn$_invoke$arity$0() : m_49674.call(null));
+(m_49772.cljs$core$IFn$_invoke$arity$0 ? m_49772.cljs$core$IFn$_invoke$arity$0() : m_49772.call(null));
 
-if((count_49673 < cljs.core.async.impl.dispatch.TASK_BATCH_SIZE)){
-var G__49675 = (count_49673 + (1));
-count_49673 = G__49675;
+if((count_49771 < cljs.core.async.impl.dispatch.TASK_BATCH_SIZE)){
+var G__49774 = (count_49771 + (1));
+count_49771 = G__49774;
 continue;
 } else {
 }

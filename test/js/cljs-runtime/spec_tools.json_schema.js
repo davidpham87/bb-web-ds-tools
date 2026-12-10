@@ -30,15 +30,15 @@ spec_tools.json_schema.accept_spec = (function (){var method_table__5768__auto__
 var prefer_table__5769__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
 var method_cache__5770__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
 var cached_hierarchy__5771__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
-var hierarchy__5772__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$3(new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"default","default",-1987822328),new cljs.core.Keyword("spec-tools.json-schema","default","spec-tools.json-schema/default",-2093938695)], null),new cljs.core.Keyword(null,"hierarchy","hierarchy",-1053470341),(function (){var fexpr__70071 = cljs.core.get_global_hierarchy;
-return (fexpr__70071.cljs$core$IFn$_invoke$arity$0 ? fexpr__70071.cljs$core$IFn$_invoke$arity$0() : fexpr__70071.call(null));
+var hierarchy__5772__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$3(new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"default","default",-1987822328),new cljs.core.Keyword("spec-tools.json-schema","default","spec-tools.json-schema/default",-2093938695)], null),new cljs.core.Keyword(null,"hierarchy","hierarchy",-1053470341),(function (){var fexpr__70202 = cljs.core.get_global_hierarchy;
+return (fexpr__70202.cljs$core$IFn$_invoke$arity$0 ? fexpr__70202.cljs$core$IFn$_invoke$arity$0() : fexpr__70202.call(null));
 })());
 return (new cljs.core.MultiFn(cljs.core.symbol.cljs$core$IFn$_invoke$arity$2("spec-tools.json-schema","accept-spec"),spec_tools.json_schema.spec_dispatch,new cljs.core.Keyword("spec-tools.json-schema","default","spec-tools.json-schema/default",-2093938695),hierarchy__5772__auto__,method_table__5768__auto__,prefer_table__5769__auto__,method_cache__5770__auto__,cached_hierarchy__5771__auto__));
 })();
 }
 spec_tools.json_schema.transform = (function spec_tools$json_schema$transform(var_args){
-var G__70073 = arguments.length;
-switch (G__70073) {
+var G__70204 = arguments.length;
+switch (G__70204) {
 case 1:
 return spec_tools.json_schema.transform.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -221,9 +221,9 @@ return schema;
 });
 spec_tools.json_schema.key_group_mapping = new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Symbol(null,"or","or",1876275696,null),new cljs.core.Keyword(null,"anyOf","anyOf",-1046092155),new cljs.core.Symbol(null,"and","and",668631710,null),new cljs.core.Keyword(null,"allOf","allOf",857821143)], null);
 spec_tools.json_schema.simplify_allOf_anyOf = (function spec_tools$json_schema$simplify_allOf_anyOf(expr){
-var vec__70095 = cljs.core.first(expr);
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70095,(0),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70095,(1),null);
+var vec__70232 = cljs.core.first(expr);
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70232,(0),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70232,(1),null);
 if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2((1),cljs.core.count(v))){
 return cljs.core.first(v);
 } else {
@@ -241,8 +241,8 @@ return expr;
  */
 spec_tools.json_schema.parse_required1 = (function spec_tools$json_schema$parse_required1(name_fn,x){
 if(cljs.core.list_QMARK_(x)){
-var k = (function (){var or__5162__auto__ = (function (){var G__70099 = cljs.core.first(x);
-return (spec_tools.json_schema.key_group_mapping.cljs$core$IFn$_invoke$arity$1 ? spec_tools.json_schema.key_group_mapping.cljs$core$IFn$_invoke$arity$1(G__70099) : spec_tools.json_schema.key_group_mapping.call(null,G__70099));
+var k = (function (){var or__5162__auto__ = (function (){var G__70240 = cljs.core.first(x);
+return (spec_tools.json_schema.key_group_mapping.cljs$core$IFn$_invoke$arity$1 ? spec_tools.json_schema.key_group_mapping.cljs$core$IFn$_invoke$arity$1(G__70240) : spec_tools.json_schema.key_group_mapping.call(null,G__70240));
 })();
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
@@ -260,20 +260,20 @@ spec_tools.json_schema.parse_req_STAR_ = cljs.core.partial.cljs$core$IFn$_invoke
 spec_tools.json_schema.parse_req_un_STAR_ = cljs.core.partial.cljs$core$IFn$_invoke$arity$2(spec_tools.json_schema.parse_required1,cljs.core.name);
 spec_tools.json_schema.accept_spec.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Symbol("clojure.spec.alpha","keys","clojure.spec.alpha/keys",-90227326,null),(function (_,spec,children,options){
 var form = spec_tools.impl.extract_form(spec);
-var map__70100 = spec_tools.impl.parse_keys(form);
-var map__70100__$1 = cljs.core.__destructure_map(map__70100);
-var req = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70100__$1,new cljs.core.Keyword(null,"req","req",-326448303));
-var req_un = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70100__$1,new cljs.core.Keyword(null,"req-un","req-un",1074571008));
-var opt = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70100__$1,new cljs.core.Keyword(null,"opt","opt",-794706369));
-var opt_un = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70100__$1,new cljs.core.Keyword(null,"opt-un","opt-un",883442496));
+var map__70242 = spec_tools.impl.parse_keys(form);
+var map__70242__$1 = cljs.core.__destructure_map(map__70242);
+var req = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70242__$1,new cljs.core.Keyword(null,"req","req",-326448303));
+var req_un = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70242__$1,new cljs.core.Keyword(null,"req-un","req-un",1074571008));
+var opt = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70242__$1,new cljs.core.Keyword(null,"opt","opt",-794706369));
+var opt_un = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70242__$1,new cljs.core.Keyword(null,"opt-un","opt-un",883442496));
 var names_un = cljs.core.map.cljs$core$IFn$_invoke$arity$2(cljs.core.name,cljs.core.concat.cljs$core$IFn$_invoke$arity$2(req_un,opt_un));
 var names = cljs.core.map.cljs$core$IFn$_invoke$arity$2(spec_tools.impl.qualified_name,cljs.core.concat.cljs$core$IFn$_invoke$arity$2(req,opt));
-var m = (function (){var G__70101 = form;
-var G__70101__$1 = (((G__70101 == null))?null:cljs.core.rest(G__70101));
-if((G__70101__$1 == null)){
+var m = (function (){var G__70243 = form;
+var G__70243__$1 = (((G__70243 == null))?null:cljs.core.rest(G__70243));
+if((G__70243__$1 == null)){
 return null;
 } else {
-return cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.hash_map,G__70101__$1);
+return cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.hash_map,G__70243__$1);
 }
 })();
 var required = cljs.core.map.cljs$core$IFn$_invoke$arity$2(spec_tools.json_schema.parse_req_STAR_,new cljs.core.Keyword(null,"req","req",-326448303).cljs$core$IFn$_invoke$arity$1(m));
@@ -301,12 +301,12 @@ return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"an
 }));
 spec_tools.json_schema.accept_spec.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Symbol("clojure.spec.alpha","every","clojure.spec.alpha/every",-1327408778,null),(function (_,spec,children,options){
 var form = spec_tools.impl.extract_form(spec);
-var map__70118 = spec_tools.parse.parse_spec.cljs$core$IFn$_invoke$arity$1(form);
-var map__70118__$1 = cljs.core.__destructure_map(map__70118);
-var type = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70118__$1,new cljs.core.Keyword(null,"type","type",1174270348));
-var G__70119 = type;
-var G__70119__$1 = (((G__70119 instanceof cljs.core.Keyword))?G__70119.fqn:null);
-switch (G__70119__$1) {
+var map__70248 = spec_tools.parse.parse_spec.cljs$core$IFn$_invoke$arity$1(form);
+var map__70248__$1 = cljs.core.__destructure_map(map__70248);
+var type = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70248__$1,new cljs.core.Keyword(null,"type","type",1174270348));
+var G__70249 = type;
+var G__70249__$1 = (((G__70249 instanceof cljs.core.Keyword))?G__70249.fqn:null);
+switch (G__70249__$1) {
 case "map":
 return spec_tools.json_schema.maybe_with_title(new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"type","type",1174270348),"object",new cljs.core.Keyword(null,"additionalProperties","additionalProperties",-1203767392),spec_tools.impl.unwrap(children)], null),spec,options);
 
@@ -320,7 +320,7 @@ return new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"ty
 
 break;
 default:
-throw (new Error((""+"No matching clause: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(G__70119__$1))));
+throw (new Error((""+"No matching clause: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(G__70249__$1))));
 
 }
 }));
@@ -358,21 +358,21 @@ spec_tools.json_schema.accept_spec.cljs$core$IMultiFn$_add_method$arity$3(null,n
 return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"oneOf","oneOf",1209080187),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [spec_tools.impl.unwrap(children),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"type","type",1174270348),"null"], null)], null)], null);
 }));
 spec_tools.json_schema.accept_spec.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Symbol("clojure.spec.alpha","int-in-range?","clojure.spec.alpha/int-in-range?",1543841882,null),(function (_,spec,___$1,___$2){
-var vec__70139 = spec_tools.impl.strip_fn_if_needed(spec);
-var ___$3 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70139,(0),null);
-var minimum = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70139,(1),null);
-var maximum = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70139,(2),null);
-var ___$4 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70139,(3),null);
+var vec__70255 = spec_tools.impl.strip_fn_if_needed(spec);
+var ___$3 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70255,(0),null);
+var minimum = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70255,(1),null);
+var maximum = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70255,(2),null);
+var ___$4 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70255,(3),null);
 return new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"minimum","minimum",-1621006059),minimum,new cljs.core.Keyword(null,"maximum","maximum",573880714),maximum], null);
 }));
 spec_tools.json_schema.accept_spec.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Keyword("spec-tools.visitor","spec","spec-tools.visitor/spec",1770325200),(function (_,spec,children,___$1){
-var vec__70146 = spec_tools.impl.extract_form(spec);
-var ___$2 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70146,(0),null);
-var data = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70146,(1),null);
+var vec__70258 = spec_tools.impl.extract_form(spec);
+var ___$2 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70258,(0),null);
+var data = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70258,(1),null);
 var name = spec_tools.core.spec_name(spec);
 var synthetic_QMARK_ = new cljs.core.Keyword("spec-tools.core","synthetic?","spec-tools.core/synthetic?",-2118167094).cljs$core$IFn$_invoke$arity$1(spec_tools.core.get_spec(spec));
 var json_schema_meta = spec_tools.impl.unlift_keys(data,"json-schema");
-var extra_info = (function (){var G__70150 = cljs.core.select_keys(data,new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"description","description",-1428560544)], null));
+var extra_info = (function (){var G__70261 = cljs.core.select_keys(data,new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"description","description",-1428560544)], null));
 if(cljs.core.truth_((function (){var and__5160__auto__ = name;
 if(cljs.core.truth_(and__5160__auto__)){
 return cljs.core.not(synthetic_QMARK_);
@@ -380,9 +380,9 @@ return cljs.core.not(synthetic_QMARK_);
 return and__5160__auto__;
 }
 })())){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__70150,new cljs.core.Keyword(null,"title","title",636505583),spec_tools.impl.qualified_name(name));
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__70261,new cljs.core.Keyword(null,"title","title",636505583),spec_tools.impl.qualified_name(name));
 } else {
-return G__70150;
+return G__70261;
 }
 })();
 var or__5162__auto__ = new cljs.core.Keyword(null,"json-schema","json-schema",389191695).cljs$core$IFn$_invoke$arity$1(data);

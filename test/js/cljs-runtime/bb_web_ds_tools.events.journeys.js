@@ -16,10 +16,10 @@ var total = cljs.core.reduce.cljs$core$IFn$_invoke$arity$2(cljs.core._PLUS_,cljs
 if((total === (0))){
 return weights;
 } else {
-return cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p__73489){
-var vec__73490 = p__73489;
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73490,(0),null);
-var w = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73490,(1),null);
+return cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p__73590){
+var vec__73591 = p__73590;
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73591,(0),null);
+var w = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73591,(1),null);
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [k,bb_web_ds_tools.events.journeys.round_2((w / total))], null);
 }),weights));
 }
@@ -105,17 +105,17 @@ var opts = cljs.core.seq(weights);
 var acc = (0);
 while(true){
 if(cljs.core.seq(opts)){
-var vec__73514 = cljs.core.first(opts);
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73514,(0),null);
-var w = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73514,(1),null);
+var vec__73606 = cljs.core.first(opts);
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73606,(0),null);
+var w = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73606,(1),null);
 var acc__$1 = (acc + w);
 if((r < acc__$1)){
 return k;
 } else {
-var G__73548 = cljs.core.rest(opts);
-var G__73549 = acc__$1;
-opts = G__73548;
-acc = G__73549;
+var G__73641 = cljs.core.rest(opts);
+var G__73642 = acc__$1;
+opts = G__73641;
+acc = G__73642;
 continue;
 }
 } else {
@@ -134,8 +134,8 @@ break;
  *     :max-steps (int) - Limit the sequence (default: infinity).
  */
 bb_web_ds_tools.events.journeys.generate_journey = (function bb_web_ds_tools$events$journeys$generate_journey(var_args){
-var G__73519 = arguments.length;
-switch (G__73519) {
+var G__73612 = arguments.length;
+switch (G__73612) {
 case 2:
 return bb_web_ds_tools.events.journeys.generate_journey.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -154,11 +154,11 @@ throw (new Error(["Invalid arity: ",arguments.length].join("")));
 return bb_web_ds_tools.events.journeys.generate_journey.cljs$core$IFn$_invoke$arity$3(fsm,events,cljs.core.PersistentArrayMap.EMPTY);
 }));
 
-(bb_web_ds_tools.events.journeys.generate_journey.cljs$core$IFn$_invoke$arity$3 = (function (fsm,events,p__73521){
-var map__73522 = p__73521;
-var map__73522__$1 = cljs.core.__destructure_map(map__73522);
-var start_event = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__73522__$1,new cljs.core.Keyword(null,"start-event","start-event",1795223119));
-var max_steps = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__73522__$1,new cljs.core.Keyword(null,"max-steps","max-steps",1553604741));
+(bb_web_ds_tools.events.journeys.generate_journey.cljs$core$IFn$_invoke$arity$3 = (function (fsm,events,p__73614){
+var map__73615 = p__73614;
+var map__73615__$1 = cljs.core.__destructure_map(map__73615);
+var start_event = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__73615__$1,new cljs.core.Keyword(null,"start-event","start-event",1795223119));
+var max_steps = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__73615__$1,new cljs.core.Keyword(null,"max-steps","max-steps",1553604741));
 var start = (function (){var or__5162__auto__ = start_event;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
@@ -172,10 +172,10 @@ if((((max_steps == null)) || ((steps_taken < max_steps)))){
 var args = malli.generator.generate.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"args-gen","args-gen",305577864).cljs$core$IFn$_invoke$arity$1(cljs.core.get.cljs$core$IFn$_invoke$arity$2(events,current_event)));
 var new_route = ((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(current_event,bb_web_ds_tools.events.journeys.nav_event))?cljs.core.first(args):current_route);
 var candidates_map = cljs.core.get.cljs$core$IFn$_invoke$arity$2(fsm,current_event);
-var valid_entries = cljs.core.filter.cljs$core$IFn$_invoke$arity$2((function (p__73524){
-var vec__73525 = p__73524;
-var evt = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73525,(0),null);
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73525,(1),null);
+var valid_entries = cljs.core.filter.cljs$core$IFn$_invoke$arity$2((function (p__73618){
+var vec__73619 = p__73618;
+var evt = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73619,(0),null);
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73619,(1),null);
 var evt_route = new cljs.core.Keyword(null,"route","route",329891309).cljs$core$IFn$_invoke$arity$1(cljs.core.get.cljs$core$IFn$_invoke$arity$2(events,evt));
 return ((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(evt,bb_web_ds_tools.events.journeys.nav_event)) || (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(evt_route,new cljs.core.Keyword(null,"global","global",93595047))) || (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(evt_route,new_route)))));
 }),candidates_map);

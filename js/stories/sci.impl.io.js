@@ -48,8 +48,8 @@ goog.provide('sci.impl.io');
  * create a dynamic var with clojure.core :ns meta
  */
 sci.impl.io.core_dynamic_var = (function sci$impl$io$core_dynamic_var(var_args){
-var G__45507 = arguments.length;
-switch (G__45507) {
+var G__45529 = arguments.length;
+switch (G__45529) {
 case 1:
 return sci.impl.io.core_dynamic_var.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -82,55 +82,55 @@ return sci.impl.utils.dynamic_var.cljs$core$IFn$_invoke$arity$3(name,init_val,cl
 
 (sci.impl.io.core_dynamic_var.cljs$lang$maxFixedArity = 3);
 
-sci.impl.io.in$ = (function (){var _STAR_ctx_STAR__orig_val__45509 = sci.ctx_store._STAR_ctx_STAR_;
-var _STAR_ctx_STAR__temp_val__45510 = new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"unrestricted","unrestricted",556818995),true], null);
-(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__temp_val__45510);
+sci.impl.io.in$ = (function (){var _STAR_ctx_STAR__orig_val__45530 = sci.ctx_store._STAR_ctx_STAR_;
+var _STAR_ctx_STAR__temp_val__45531 = new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"unrestricted","unrestricted",556818995),true], null);
+(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__temp_val__45531);
 
-try{var G__45511 = sci.impl.io.core_dynamic_var.cljs$core$IFn$_invoke$arity$1(new cljs.core.Symbol(null,"*in*","*in*",1130010229,null));
-sci.impl.vars.unbind(G__45511);
+try{var G__45532 = sci.impl.io.core_dynamic_var.cljs$core$IFn$_invoke$arity$1(new cljs.core.Symbol(null,"*in*","*in*",1130010229,null));
+sci.impl.vars.unbind(G__45532);
 
-return G__45511;
-}finally {(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__orig_val__45509);
+return G__45532;
+}finally {(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__orig_val__45530);
 }})();
-sci.impl.io.out = (function (){var _STAR_ctx_STAR__orig_val__45512 = sci.ctx_store._STAR_ctx_STAR_;
-var _STAR_ctx_STAR__temp_val__45513 = new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"unrestricted","unrestricted",556818995),true], null);
-(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__temp_val__45513);
+sci.impl.io.out = (function (){var _STAR_ctx_STAR__orig_val__45533 = sci.ctx_store._STAR_ctx_STAR_;
+var _STAR_ctx_STAR__temp_val__45534 = new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"unrestricted","unrestricted",556818995),true], null);
+(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__temp_val__45534);
 
-try{var G__45538 = sci.impl.io.core_dynamic_var.cljs$core$IFn$_invoke$arity$1(new cljs.core.Symbol(null,"*out*","*out*",1277591796,null));
+try{var G__45535 = sci.impl.io.core_dynamic_var.cljs$core$IFn$_invoke$arity$1(new cljs.core.Symbol(null,"*out*","*out*",1277591796,null));
+sci.impl.vars.unbind(G__45535);
+
+return G__45535;
+}finally {(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__orig_val__45533);
+}})();
+sci.impl.io.err = (function (){var _STAR_ctx_STAR__orig_val__45536 = sci.ctx_store._STAR_ctx_STAR_;
+var _STAR_ctx_STAR__temp_val__45537 = new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"unrestricted","unrestricted",556818995),true], null);
+(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__temp_val__45537);
+
+try{var G__45538 = sci.impl.io.core_dynamic_var.cljs$core$IFn$_invoke$arity$1(new cljs.core.Symbol(null,"*err*","*err*",2070937226,null));
 sci.impl.vars.unbind(G__45538);
 
 return G__45538;
-}finally {(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__orig_val__45512);
+}finally {(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__orig_val__45536);
 }})();
-sci.impl.io.err = (function (){var _STAR_ctx_STAR__orig_val__45544 = sci.ctx_store._STAR_ctx_STAR_;
-var _STAR_ctx_STAR__temp_val__45545 = new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"unrestricted","unrestricted",556818995),true], null);
-(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__temp_val__45545);
+sci.impl.io.print_fn = (function (){var _STAR_ctx_STAR__orig_val__45539 = sci.ctx_store._STAR_ctx_STAR_;
+var _STAR_ctx_STAR__temp_val__45540 = new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"unrestricted","unrestricted",556818995),true], null);
+(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__temp_val__45540);
 
-try{var G__45551 = sci.impl.io.core_dynamic_var.cljs$core$IFn$_invoke$arity$1(new cljs.core.Symbol(null,"*err*","*err*",2070937226,null));
-sci.impl.vars.unbind(G__45551);
+try{var G__45541 = sci.impl.io.core_dynamic_var.cljs$core$IFn$_invoke$arity$1(new cljs.core.Symbol(null,"*print-fn*","*print-fn*",138509853,null));
+sci.impl.vars.unbind(G__45541);
 
-return G__45551;
-}finally {(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__orig_val__45544);
+return G__45541;
+}finally {(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__orig_val__45539);
 }})();
-sci.impl.io.print_fn = (function (){var _STAR_ctx_STAR__orig_val__45552 = sci.ctx_store._STAR_ctx_STAR_;
-var _STAR_ctx_STAR__temp_val__45553 = new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"unrestricted","unrestricted",556818995),true], null);
-(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__temp_val__45553);
+sci.impl.io.print_err_fn = (function (){var _STAR_ctx_STAR__orig_val__45542 = sci.ctx_store._STAR_ctx_STAR_;
+var _STAR_ctx_STAR__temp_val__45543 = new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"unrestricted","unrestricted",556818995),true], null);
+(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__temp_val__45543);
 
-try{var G__45554 = sci.impl.io.core_dynamic_var.cljs$core$IFn$_invoke$arity$1(new cljs.core.Symbol(null,"*print-fn*","*print-fn*",138509853,null));
-sci.impl.vars.unbind(G__45554);
+try{var G__45544 = sci.impl.io.core_dynamic_var.cljs$core$IFn$_invoke$arity$1(new cljs.core.Symbol(null,"*print-err-fn*","*print-err-fn*",1241679298,null));
+sci.impl.vars.unbind(G__45544);
 
-return G__45554;
-}finally {(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__orig_val__45552);
-}})();
-sci.impl.io.print_err_fn = (function (){var _STAR_ctx_STAR__orig_val__45555 = sci.ctx_store._STAR_ctx_STAR_;
-var _STAR_ctx_STAR__temp_val__45556 = new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"unrestricted","unrestricted",556818995),true], null);
-(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__temp_val__45556);
-
-try{var G__45557 = sci.impl.io.core_dynamic_var.cljs$core$IFn$_invoke$arity$1(new cljs.core.Symbol(null,"*print-err-fn*","*print-err-fn*",1241679298,null));
-sci.impl.vars.unbind(G__45557);
-
-return G__45557;
-}finally {(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__orig_val__45555);
+return G__45544;
+}finally {(sci.ctx_store._STAR_ctx_STAR_ = _STAR_ctx_STAR__orig_val__45542);
 }})();
 sci.impl.io.print_meta = sci.lang.__GT_Var(cljs.core._STAR_print_meta_STAR_,new cljs.core.Symbol(null,"*print-meta*","*print-meta*",-919406644,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword("sci","built-in","sci/built-in",1244659599),new cljs.core.Keyword(null,"dynamic","dynamic",704819571),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"tag","tag",-1290361223),new cljs.core.Keyword(null,"doc","doc",1913296891)],[sci.impl.utils.clojure_core_ns,new cljs.core.Symbol(null,"*print-meta*","*print-meta*",-919406644,null),"cljs/core.cljs",3,true,true,134,new cljs.core.Symbol(null,"any","any",-948528346,null),"If set to logical true, when printing an object, its metadata will also\n  be printed in a form that can be read back by the reader.\n\n  Defaults to false."]),false,null,null,sci.impl.utils.clojure_core_ns);
 sci.impl.io.print_length = sci.lang.__GT_Var(cljs.core._STAR_print_length_STAR_,new cljs.core.Symbol(null,"*print-length*","*print-length*",-687693654,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword("sci","built-in","sci/built-in",1244659599),new cljs.core.Keyword(null,"dynamic","dynamic",704819571),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"tag","tag",-1290361223),new cljs.core.Keyword(null,"doc","doc",1913296891)],[sci.impl.utils.clojure_core_ns,new cljs.core.Symbol(null,"*print-length*","*print-length*",-687693654,null),"cljs/core.cljs",3,true,true,162,new cljs.core.Symbol(null,"any","any",-948528346,null),"*print-length* controls how many items of each collection the\n  printer will print. If it is bound to logical false, there is no\n  limit. Otherwise, it must be bound to an integer indicating the maximum\n  number of items of each collection to print. If a collection contains\n  more items, the printer will print items up to the limit followed by\n  '...' to represent the remaining items. The root binding is nil\n  indicating no limit."]),false,null,null,sci.impl.utils.clojure_core_ns);
@@ -141,23 +141,23 @@ sci.impl.io.print_readably = sci.lang.__GT_Var(cljs.core._STAR_print_readably_ST
 sci.impl.io.print_dup_var = sci.lang.__GT_Var(cljs.core._STAR_print_dup_STAR_,new cljs.core.Symbol(null,"*print-dup*","*print-dup*",103854877,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword("sci","built-in","sci/built-in",1244659599),new cljs.core.Keyword(null,"dynamic","dynamic",704819571),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"tag","tag",-1290361223),new cljs.core.Keyword(null,"doc","doc",1913296891)],[sci.impl.utils.clojure_core_ns,new cljs.core.Symbol(null,"*print-dup*","*print-dup*",103854877,null),"cljs/core.cljs",3,true,true,142,new cljs.core.Symbol(null,"any","any",-948528346,null),"When set to logical true, objects will be printed in a way that preserves\n  their type when read in later.\n\n  Defaults to false."]),false,null,null,sci.impl.utils.clojure_core_ns);
 sci.impl.io.print_newline = sci.lang.__GT_Var(cljs.core._STAR_print_newline_STAR_,new cljs.core.Symbol(null,"*print-newline*","*print-newline*",1478078956,null),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"ns","ns",441598760),new cljs.core.Keyword(null,"name","name",1843675177),new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword("sci","built-in","sci/built-in",1244659599),new cljs.core.Keyword(null,"dynamic","dynamic",704819571),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"tag","tag",-1290361223),new cljs.core.Keyword(null,"doc","doc",1913296891)],[sci.impl.utils.clojure_core_ns,new cljs.core.Symbol(null,"*print-newline*","*print-newline*",1478078956,null),"cljs/core.cljs",3,true,true,118,new cljs.core.Symbol(null,"any","any",-948528346,null),"When set to logical false will drop newlines from printing calls.\n  This is to work around the implicit newlines emitted by standard JavaScript\n  console objects."]),false,null,null,sci.impl.utils.clojure_core_ns);
 sci.impl.io.string_print = (function sci$impl$io$string_print(x){
-var _STAR_print_fn_STAR__orig_val__45578 = cljs.core._STAR_print_fn_STAR_;
-var _STAR_print_fn_STAR__temp_val__45579 = cljs.core.deref(sci.impl.io.print_fn);
-(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__temp_val__45579);
+var _STAR_print_fn_STAR__orig_val__45558 = cljs.core._STAR_print_fn_STAR_;
+var _STAR_print_fn_STAR__temp_val__45559 = cljs.core.deref(sci.impl.io.print_fn);
+(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__temp_val__45559);
 
 try{return cljs.core.string_print(x);
-}finally {(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__orig_val__45578);
+}finally {(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__orig_val__45558);
 }});
 sci.impl.io.pr = (function sci$impl$io$pr(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___45887 = arguments.length;
-var i__5898__auto___45889 = (0);
+var len__5897__auto___45800 = arguments.length;
+var i__5898__auto___45801 = (0);
 while(true){
-if((i__5898__auto___45889 < len__5897__auto___45887)){
-args__5903__auto__.push((arguments[i__5898__auto___45889]));
+if((i__5898__auto___45801 < len__5897__auto___45800)){
+args__5903__auto__.push((arguments[i__5898__auto___45801]));
 
-var G__45890 = (i__5898__auto___45889 + (1));
-i__5898__auto___45889 = G__45890;
+var G__45802 = (i__5898__auto___45801 + (1));
+i__5898__auto___45801 = G__45802;
 continue;
 } else {
 }
@@ -169,88 +169,88 @@ return sci.impl.io.pr.cljs$core$IFn$_invoke$arity$variadic(argseq__5904__auto__)
 });
 
 (sci.impl.io.pr.cljs$core$IFn$_invoke$arity$variadic = (function (objs){
-var _STAR_print_fn_STAR__orig_val__45582 = cljs.core._STAR_print_fn_STAR_;
-var _STAR_print_length_STAR__orig_val__45583 = cljs.core._STAR_print_length_STAR_;
-var _STAR_print_level_STAR__orig_val__45584 = cljs.core._STAR_print_level_STAR_;
-var _STAR_print_meta_STAR__orig_val__45585 = cljs.core._STAR_print_meta_STAR_;
-var _STAR_print_namespace_maps_STAR__orig_val__45586 = cljs.core._STAR_print_namespace_maps_STAR_;
-var _STAR_print_readably_STAR__orig_val__45587 = cljs.core._STAR_print_readably_STAR_;
-var _STAR_print_newline_STAR__orig_val__45588 = cljs.core._STAR_print_newline_STAR_;
-var _STAR_print_dup_STAR__orig_val__45589 = cljs.core._STAR_print_dup_STAR_;
-var _STAR_print_fn_STAR__temp_val__45590 = cljs.core.deref(sci.impl.io.print_fn);
-var _STAR_print_length_STAR__temp_val__45591 = cljs.core.deref(sci.impl.io.print_length);
-var _STAR_print_level_STAR__temp_val__45592 = cljs.core.deref(sci.impl.io.print_level);
-var _STAR_print_meta_STAR__temp_val__45593 = cljs.core.deref(sci.impl.io.print_meta);
-var _STAR_print_namespace_maps_STAR__temp_val__45594 = cljs.core.deref(sci.impl.io.print_namespace_maps);
-var _STAR_print_readably_STAR__temp_val__45595 = cljs.core.deref(sci.impl.io.print_readably);
-var _STAR_print_newline_STAR__temp_val__45596 = cljs.core.deref(sci.impl.io.print_newline);
-var _STAR_print_dup_STAR__temp_val__45597 = cljs.core.deref(sci.impl.io.print_dup_var);
-(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__temp_val__45590);
+var _STAR_print_fn_STAR__orig_val__45573 = cljs.core._STAR_print_fn_STAR_;
+var _STAR_print_length_STAR__orig_val__45574 = cljs.core._STAR_print_length_STAR_;
+var _STAR_print_level_STAR__orig_val__45575 = cljs.core._STAR_print_level_STAR_;
+var _STAR_print_meta_STAR__orig_val__45576 = cljs.core._STAR_print_meta_STAR_;
+var _STAR_print_namespace_maps_STAR__orig_val__45577 = cljs.core._STAR_print_namespace_maps_STAR_;
+var _STAR_print_readably_STAR__orig_val__45578 = cljs.core._STAR_print_readably_STAR_;
+var _STAR_print_newline_STAR__orig_val__45579 = cljs.core._STAR_print_newline_STAR_;
+var _STAR_print_dup_STAR__orig_val__45580 = cljs.core._STAR_print_dup_STAR_;
+var _STAR_print_fn_STAR__temp_val__45581 = cljs.core.deref(sci.impl.io.print_fn);
+var _STAR_print_length_STAR__temp_val__45582 = cljs.core.deref(sci.impl.io.print_length);
+var _STAR_print_level_STAR__temp_val__45583 = cljs.core.deref(sci.impl.io.print_level);
+var _STAR_print_meta_STAR__temp_val__45584 = cljs.core.deref(sci.impl.io.print_meta);
+var _STAR_print_namespace_maps_STAR__temp_val__45585 = cljs.core.deref(sci.impl.io.print_namespace_maps);
+var _STAR_print_readably_STAR__temp_val__45586 = cljs.core.deref(sci.impl.io.print_readably);
+var _STAR_print_newline_STAR__temp_val__45587 = cljs.core.deref(sci.impl.io.print_newline);
+var _STAR_print_dup_STAR__temp_val__45588 = cljs.core.deref(sci.impl.io.print_dup_var);
+(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__temp_val__45581);
 
-(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__temp_val__45591);
+(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__temp_val__45582);
 
-(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__temp_val__45592);
+(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__temp_val__45583);
 
-(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__temp_val__45593);
+(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__temp_val__45584);
 
-(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__temp_val__45594);
+(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__temp_val__45585);
 
-(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__temp_val__45595);
+(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__temp_val__45586);
 
-(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__temp_val__45596);
+(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__temp_val__45587);
 
-(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__temp_val__45597);
+(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__temp_val__45588);
 
 try{return cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.pr,objs);
-}finally {(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__orig_val__45589);
+}finally {(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__orig_val__45580);
 
-(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__orig_val__45588);
+(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__orig_val__45579);
 
-(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__orig_val__45587);
+(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__orig_val__45578);
 
-(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__orig_val__45586);
+(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__orig_val__45577);
 
-(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__orig_val__45585);
+(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__orig_val__45576);
 
-(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__orig_val__45584);
+(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__orig_val__45575);
 
-(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__orig_val__45583);
+(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__orig_val__45574);
 
-(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__orig_val__45582);
+(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__orig_val__45573);
 }}));
 
 (sci.impl.io.pr.cljs$lang$maxFixedArity = (0));
 
 /** @this {Function} */
-(sci.impl.io.pr.cljs$lang$applyTo = (function (seq45581){
+(sci.impl.io.pr.cljs$lang$applyTo = (function (seq45560){
 var self__5883__auto__ = this;
-return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq45581));
+return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq45560));
 }));
 
 sci.impl.io.flush = (function sci$impl$io$flush(){
 return null;
 });
 sci.impl.io.newline = (function sci$impl$io$newline(){
-var _STAR_print_fn_STAR__orig_val__45609 = cljs.core._STAR_print_fn_STAR_;
-var _STAR_print_fn_STAR__temp_val__45610 = cljs.core.deref(sci.impl.io.print_fn);
-(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__temp_val__45610);
+var _STAR_print_fn_STAR__orig_val__45611 = cljs.core._STAR_print_fn_STAR_;
+var _STAR_print_fn_STAR__temp_val__45612 = cljs.core.deref(sci.impl.io.print_fn);
+(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__temp_val__45612);
 
 try{return cljs.core.newline.cljs$core$IFn$_invoke$arity$0();
-}finally {(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__orig_val__45609);
+}finally {(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__orig_val__45611);
 }});
 /**
  * pr to a string, returning it
  */
 sci.impl.io.pr_str = (function sci$impl$io$pr_str(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___45914 = arguments.length;
-var i__5898__auto___45915 = (0);
+var len__5897__auto___45803 = arguments.length;
+var i__5898__auto___45804 = (0);
 while(true){
-if((i__5898__auto___45915 < len__5897__auto___45914)){
-args__5903__auto__.push((arguments[i__5898__auto___45915]));
+if((i__5898__auto___45804 < len__5897__auto___45803)){
+args__5903__auto__.push((arguments[i__5898__auto___45804]));
 
-var G__45916 = (i__5898__auto___45915 + (1));
-i__5898__auto___45915 = G__45916;
+var G__45806 = (i__5898__auto___45804 + (1));
+i__5898__auto___45804 = G__45806;
 continue;
 } else {
 }
@@ -262,68 +262,68 @@ return sci.impl.io.pr_str.cljs$core$IFn$_invoke$arity$variadic(argseq__5904__aut
 });
 
 (sci.impl.io.pr_str.cljs$core$IFn$_invoke$arity$variadic = (function (objs){
-var _STAR_print_length_STAR__orig_val__45612 = cljs.core._STAR_print_length_STAR_;
-var _STAR_print_level_STAR__orig_val__45613 = cljs.core._STAR_print_level_STAR_;
-var _STAR_print_meta_STAR__orig_val__45614 = cljs.core._STAR_print_meta_STAR_;
-var _STAR_print_namespace_maps_STAR__orig_val__45615 = cljs.core._STAR_print_namespace_maps_STAR_;
-var _STAR_print_readably_STAR__orig_val__45616 = cljs.core._STAR_print_readably_STAR_;
-var _STAR_print_newline_STAR__orig_val__45617 = cljs.core._STAR_print_newline_STAR_;
-var _STAR_print_dup_STAR__orig_val__45618 = cljs.core._STAR_print_dup_STAR_;
-var _STAR_print_length_STAR__temp_val__45619 = cljs.core.deref(sci.impl.io.print_length);
-var _STAR_print_level_STAR__temp_val__45620 = cljs.core.deref(sci.impl.io.print_level);
-var _STAR_print_meta_STAR__temp_val__45621 = cljs.core.deref(sci.impl.io.print_meta);
-var _STAR_print_namespace_maps_STAR__temp_val__45622 = cljs.core.deref(sci.impl.io.print_namespace_maps);
-var _STAR_print_readably_STAR__temp_val__45623 = cljs.core.deref(sci.impl.io.print_readably);
-var _STAR_print_newline_STAR__temp_val__45624 = cljs.core.deref(sci.impl.io.print_newline);
-var _STAR_print_dup_STAR__temp_val__45625 = cljs.core.deref(sci.impl.io.print_dup_var);
-(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__temp_val__45619);
+var _STAR_print_length_STAR__orig_val__45639 = cljs.core._STAR_print_length_STAR_;
+var _STAR_print_level_STAR__orig_val__45640 = cljs.core._STAR_print_level_STAR_;
+var _STAR_print_meta_STAR__orig_val__45641 = cljs.core._STAR_print_meta_STAR_;
+var _STAR_print_namespace_maps_STAR__orig_val__45642 = cljs.core._STAR_print_namespace_maps_STAR_;
+var _STAR_print_readably_STAR__orig_val__45643 = cljs.core._STAR_print_readably_STAR_;
+var _STAR_print_newline_STAR__orig_val__45644 = cljs.core._STAR_print_newline_STAR_;
+var _STAR_print_dup_STAR__orig_val__45645 = cljs.core._STAR_print_dup_STAR_;
+var _STAR_print_length_STAR__temp_val__45646 = cljs.core.deref(sci.impl.io.print_length);
+var _STAR_print_level_STAR__temp_val__45647 = cljs.core.deref(sci.impl.io.print_level);
+var _STAR_print_meta_STAR__temp_val__45648 = cljs.core.deref(sci.impl.io.print_meta);
+var _STAR_print_namespace_maps_STAR__temp_val__45649 = cljs.core.deref(sci.impl.io.print_namespace_maps);
+var _STAR_print_readably_STAR__temp_val__45650 = cljs.core.deref(sci.impl.io.print_readably);
+var _STAR_print_newline_STAR__temp_val__45651 = cljs.core.deref(sci.impl.io.print_newline);
+var _STAR_print_dup_STAR__temp_val__45652 = cljs.core.deref(sci.impl.io.print_dup_var);
+(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__temp_val__45646);
 
-(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__temp_val__45620);
+(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__temp_val__45647);
 
-(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__temp_val__45621);
+(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__temp_val__45648);
 
-(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__temp_val__45622);
+(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__temp_val__45649);
 
-(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__temp_val__45623);
+(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__temp_val__45650);
 
-(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__temp_val__45624);
+(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__temp_val__45651);
 
-(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__temp_val__45625);
+(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__temp_val__45652);
 
 try{return cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.pr_str,objs);
-}finally {(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__orig_val__45618);
+}finally {(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__orig_val__45645);
 
-(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__orig_val__45617);
+(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__orig_val__45644);
 
-(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__orig_val__45616);
+(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__orig_val__45643);
 
-(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__orig_val__45615);
+(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__orig_val__45642);
 
-(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__orig_val__45614);
+(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__orig_val__45641);
 
-(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__orig_val__45613);
+(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__orig_val__45640);
 
-(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__orig_val__45612);
+(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__orig_val__45639);
 }}));
 
 (sci.impl.io.pr_str.cljs$lang$maxFixedArity = (0));
 
 /** @this {Function} */
-(sci.impl.io.pr_str.cljs$lang$applyTo = (function (seq45611){
+(sci.impl.io.pr_str.cljs$lang$applyTo = (function (seq45634){
 var self__5883__auto__ = this;
-return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq45611));
+return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq45634));
 }));
 
 sci.impl.io.prn = (function sci$impl$io$prn(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___45919 = arguments.length;
-var i__5898__auto___45920 = (0);
+var len__5897__auto___45807 = arguments.length;
+var i__5898__auto___45808 = (0);
 while(true){
-if((i__5898__auto___45920 < len__5897__auto___45919)){
-args__5903__auto__.push((arguments[i__5898__auto___45920]));
+if((i__5898__auto___45808 < len__5897__auto___45807)){
+args__5903__auto__.push((arguments[i__5898__auto___45808]));
 
-var G__45921 = (i__5898__auto___45920 + (1));
-i__5898__auto___45920 = G__45921;
+var G__45809 = (i__5898__auto___45808 + (1));
+i__5898__auto___45808 = G__45809;
 continue;
 } else {
 }
@@ -335,62 +335,62 @@ return sci.impl.io.prn.cljs$core$IFn$_invoke$arity$variadic(argseq__5904__auto__
 });
 
 (sci.impl.io.prn.cljs$core$IFn$_invoke$arity$variadic = (function (objs){
-var _STAR_print_fn_STAR__orig_val__45641 = cljs.core._STAR_print_fn_STAR_;
-var _STAR_print_length_STAR__orig_val__45642 = cljs.core._STAR_print_length_STAR_;
-var _STAR_print_level_STAR__orig_val__45643 = cljs.core._STAR_print_level_STAR_;
-var _STAR_print_meta_STAR__orig_val__45644 = cljs.core._STAR_print_meta_STAR_;
-var _STAR_print_namespace_maps_STAR__orig_val__45645 = cljs.core._STAR_print_namespace_maps_STAR_;
-var _STAR_print_readably_STAR__orig_val__45646 = cljs.core._STAR_print_readably_STAR_;
-var _STAR_print_newline_STAR__orig_val__45647 = cljs.core._STAR_print_newline_STAR_;
-var _STAR_print_dup_STAR__orig_val__45648 = cljs.core._STAR_print_dup_STAR_;
-var _STAR_print_fn_STAR__temp_val__45649 = cljs.core.deref(sci.impl.io.print_fn);
-var _STAR_print_length_STAR__temp_val__45650 = cljs.core.deref(sci.impl.io.print_length);
-var _STAR_print_level_STAR__temp_val__45651 = cljs.core.deref(sci.impl.io.print_level);
-var _STAR_print_meta_STAR__temp_val__45652 = cljs.core.deref(sci.impl.io.print_meta);
-var _STAR_print_namespace_maps_STAR__temp_val__45653 = cljs.core.deref(sci.impl.io.print_namespace_maps);
-var _STAR_print_readably_STAR__temp_val__45654 = cljs.core.deref(sci.impl.io.print_readably);
-var _STAR_print_newline_STAR__temp_val__45655 = cljs.core.deref(sci.impl.io.print_newline);
-var _STAR_print_dup_STAR__temp_val__45656 = cljs.core.deref(sci.impl.io.print_dup_var);
-(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__temp_val__45649);
+var _STAR_print_fn_STAR__orig_val__45665 = cljs.core._STAR_print_fn_STAR_;
+var _STAR_print_length_STAR__orig_val__45666 = cljs.core._STAR_print_length_STAR_;
+var _STAR_print_level_STAR__orig_val__45667 = cljs.core._STAR_print_level_STAR_;
+var _STAR_print_meta_STAR__orig_val__45668 = cljs.core._STAR_print_meta_STAR_;
+var _STAR_print_namespace_maps_STAR__orig_val__45669 = cljs.core._STAR_print_namespace_maps_STAR_;
+var _STAR_print_readably_STAR__orig_val__45670 = cljs.core._STAR_print_readably_STAR_;
+var _STAR_print_newline_STAR__orig_val__45671 = cljs.core._STAR_print_newline_STAR_;
+var _STAR_print_dup_STAR__orig_val__45672 = cljs.core._STAR_print_dup_STAR_;
+var _STAR_print_fn_STAR__temp_val__45673 = cljs.core.deref(sci.impl.io.print_fn);
+var _STAR_print_length_STAR__temp_val__45674 = cljs.core.deref(sci.impl.io.print_length);
+var _STAR_print_level_STAR__temp_val__45675 = cljs.core.deref(sci.impl.io.print_level);
+var _STAR_print_meta_STAR__temp_val__45676 = cljs.core.deref(sci.impl.io.print_meta);
+var _STAR_print_namespace_maps_STAR__temp_val__45677 = cljs.core.deref(sci.impl.io.print_namespace_maps);
+var _STAR_print_readably_STAR__temp_val__45678 = cljs.core.deref(sci.impl.io.print_readably);
+var _STAR_print_newline_STAR__temp_val__45679 = cljs.core.deref(sci.impl.io.print_newline);
+var _STAR_print_dup_STAR__temp_val__45680 = cljs.core.deref(sci.impl.io.print_dup_var);
+(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__temp_val__45673);
 
-(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__temp_val__45650);
+(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__temp_val__45674);
 
-(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__temp_val__45651);
+(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__temp_val__45675);
 
-(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__temp_val__45652);
+(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__temp_val__45676);
 
-(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__temp_val__45653);
+(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__temp_val__45677);
 
-(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__temp_val__45654);
+(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__temp_val__45678);
 
-(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__temp_val__45655);
+(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__temp_val__45679);
 
-(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__temp_val__45656);
+(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__temp_val__45680);
 
 try{return cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.prn,objs);
-}finally {(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__orig_val__45648);
+}finally {(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__orig_val__45672);
 
-(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__orig_val__45647);
+(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__orig_val__45671);
 
-(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__orig_val__45646);
+(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__orig_val__45670);
 
-(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__orig_val__45645);
+(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__orig_val__45669);
 
-(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__orig_val__45644);
+(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__orig_val__45668);
 
-(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__orig_val__45643);
+(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__orig_val__45667);
 
-(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__orig_val__45642);
+(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__orig_val__45666);
 
-(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__orig_val__45641);
+(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__orig_val__45665);
 }}));
 
 (sci.impl.io.prn.cljs$lang$maxFixedArity = (0));
 
 /** @this {Function} */
-(sci.impl.io.prn.cljs$lang$applyTo = (function (seq45640){
+(sci.impl.io.prn.cljs$lang$applyTo = (function (seq45653){
 var self__5883__auto__ = this;
-return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq45640));
+return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq45653));
 }));
 
 /**
@@ -398,14 +398,14 @@ return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq
  */
 sci.impl.io.prn_str = (function sci$impl$io$prn_str(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___45924 = arguments.length;
-var i__5898__auto___45925 = (0);
+var len__5897__auto___45810 = arguments.length;
+var i__5898__auto___45812 = (0);
 while(true){
-if((i__5898__auto___45925 < len__5897__auto___45924)){
-args__5903__auto__.push((arguments[i__5898__auto___45925]));
+if((i__5898__auto___45812 < len__5897__auto___45810)){
+args__5903__auto__.push((arguments[i__5898__auto___45812]));
 
-var G__45926 = (i__5898__auto___45925 + (1));
-i__5898__auto___45925 = G__45926;
+var G__45813 = (i__5898__auto___45812 + (1));
+i__5898__auto___45812 = G__45813;
 continue;
 } else {
 }
@@ -417,68 +417,68 @@ return sci.impl.io.prn_str.cljs$core$IFn$_invoke$arity$variadic(argseq__5904__au
 });
 
 (sci.impl.io.prn_str.cljs$core$IFn$_invoke$arity$variadic = (function (objs){
-var _STAR_print_length_STAR__orig_val__45668 = cljs.core._STAR_print_length_STAR_;
-var _STAR_print_level_STAR__orig_val__45669 = cljs.core._STAR_print_level_STAR_;
-var _STAR_print_meta_STAR__orig_val__45670 = cljs.core._STAR_print_meta_STAR_;
-var _STAR_print_namespace_maps_STAR__orig_val__45671 = cljs.core._STAR_print_namespace_maps_STAR_;
-var _STAR_print_readably_STAR__orig_val__45672 = cljs.core._STAR_print_readably_STAR_;
-var _STAR_print_newline_STAR__orig_val__45673 = cljs.core._STAR_print_newline_STAR_;
-var _STAR_print_dup_STAR__orig_val__45674 = cljs.core._STAR_print_dup_STAR_;
-var _STAR_print_length_STAR__temp_val__45675 = cljs.core.deref(sci.impl.io.print_length);
-var _STAR_print_level_STAR__temp_val__45676 = cljs.core.deref(sci.impl.io.print_level);
-var _STAR_print_meta_STAR__temp_val__45677 = cljs.core.deref(sci.impl.io.print_meta);
-var _STAR_print_namespace_maps_STAR__temp_val__45678 = cljs.core.deref(sci.impl.io.print_namespace_maps);
-var _STAR_print_readably_STAR__temp_val__45679 = cljs.core.deref(sci.impl.io.print_readably);
-var _STAR_print_newline_STAR__temp_val__45680 = cljs.core.deref(sci.impl.io.print_newline);
-var _STAR_print_dup_STAR__temp_val__45681 = cljs.core.deref(sci.impl.io.print_dup_var);
-(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__temp_val__45675);
+var _STAR_print_length_STAR__orig_val__45685 = cljs.core._STAR_print_length_STAR_;
+var _STAR_print_level_STAR__orig_val__45686 = cljs.core._STAR_print_level_STAR_;
+var _STAR_print_meta_STAR__orig_val__45687 = cljs.core._STAR_print_meta_STAR_;
+var _STAR_print_namespace_maps_STAR__orig_val__45688 = cljs.core._STAR_print_namespace_maps_STAR_;
+var _STAR_print_readably_STAR__orig_val__45689 = cljs.core._STAR_print_readably_STAR_;
+var _STAR_print_newline_STAR__orig_val__45690 = cljs.core._STAR_print_newline_STAR_;
+var _STAR_print_dup_STAR__orig_val__45691 = cljs.core._STAR_print_dup_STAR_;
+var _STAR_print_length_STAR__temp_val__45692 = cljs.core.deref(sci.impl.io.print_length);
+var _STAR_print_level_STAR__temp_val__45693 = cljs.core.deref(sci.impl.io.print_level);
+var _STAR_print_meta_STAR__temp_val__45694 = cljs.core.deref(sci.impl.io.print_meta);
+var _STAR_print_namespace_maps_STAR__temp_val__45695 = cljs.core.deref(sci.impl.io.print_namespace_maps);
+var _STAR_print_readably_STAR__temp_val__45696 = cljs.core.deref(sci.impl.io.print_readably);
+var _STAR_print_newline_STAR__temp_val__45697 = cljs.core.deref(sci.impl.io.print_newline);
+var _STAR_print_dup_STAR__temp_val__45698 = cljs.core.deref(sci.impl.io.print_dup_var);
+(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__temp_val__45692);
 
-(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__temp_val__45676);
+(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__temp_val__45693);
 
-(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__temp_val__45677);
+(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__temp_val__45694);
 
-(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__temp_val__45678);
+(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__temp_val__45695);
 
-(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__temp_val__45679);
+(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__temp_val__45696);
 
-(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__temp_val__45680);
+(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__temp_val__45697);
 
-(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__temp_val__45681);
+(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__temp_val__45698);
 
 try{return cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.prn_str,objs);
-}finally {(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__orig_val__45674);
+}finally {(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__orig_val__45691);
 
-(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__orig_val__45673);
+(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__orig_val__45690);
 
-(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__orig_val__45672);
+(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__orig_val__45689);
 
-(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__orig_val__45671);
+(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__orig_val__45688);
 
-(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__orig_val__45670);
+(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__orig_val__45687);
 
-(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__orig_val__45669);
+(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__orig_val__45686);
 
-(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__orig_val__45668);
+(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__orig_val__45685);
 }}));
 
 (sci.impl.io.prn_str.cljs$lang$maxFixedArity = (0));
 
 /** @this {Function} */
-(sci.impl.io.prn_str.cljs$lang$applyTo = (function (seq45657){
+(sci.impl.io.prn_str.cljs$lang$applyTo = (function (seq45684){
 var self__5883__auto__ = this;
-return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq45657));
+return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq45684));
 }));
 
 sci.impl.io.print = (function sci$impl$io$print(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___45940 = arguments.length;
-var i__5898__auto___45941 = (0);
+var len__5897__auto___45815 = arguments.length;
+var i__5898__auto___45816 = (0);
 while(true){
-if((i__5898__auto___45941 < len__5897__auto___45940)){
-args__5903__auto__.push((arguments[i__5898__auto___45941]));
+if((i__5898__auto___45816 < len__5897__auto___45815)){
+args__5903__auto__.push((arguments[i__5898__auto___45816]));
 
-var G__45942 = (i__5898__auto___45941 + (1));
-i__5898__auto___45941 = G__45942;
+var G__45817 = (i__5898__auto___45816 + (1));
+i__5898__auto___45816 = G__45817;
 continue;
 } else {
 }
@@ -490,56 +490,56 @@ return sci.impl.io.print.cljs$core$IFn$_invoke$arity$variadic(argseq__5904__auto
 });
 
 (sci.impl.io.print.cljs$core$IFn$_invoke$arity$variadic = (function (objs){
-var _STAR_print_fn_STAR__orig_val__45699 = cljs.core._STAR_print_fn_STAR_;
-var _STAR_print_length_STAR__orig_val__45700 = cljs.core._STAR_print_length_STAR_;
-var _STAR_print_level_STAR__orig_val__45701 = cljs.core._STAR_print_level_STAR_;
-var _STAR_print_namespace_maps_STAR__orig_val__45702 = cljs.core._STAR_print_namespace_maps_STAR_;
-var _STAR_print_readably_STAR__orig_val__45703 = cljs.core._STAR_print_readably_STAR_;
-var _STAR_print_newline_STAR__orig_val__45704 = cljs.core._STAR_print_newline_STAR_;
-var _STAR_print_dup_STAR__orig_val__45705 = cljs.core._STAR_print_dup_STAR_;
-var _STAR_print_fn_STAR__temp_val__45706 = cljs.core.deref(sci.impl.io.print_fn);
-var _STAR_print_length_STAR__temp_val__45707 = cljs.core.deref(sci.impl.io.print_length);
-var _STAR_print_level_STAR__temp_val__45708 = cljs.core.deref(sci.impl.io.print_level);
-var _STAR_print_namespace_maps_STAR__temp_val__45709 = cljs.core.deref(sci.impl.io.print_namespace_maps);
-var _STAR_print_readably_STAR__temp_val__45710 = null;
-var _STAR_print_newline_STAR__temp_val__45711 = cljs.core.deref(sci.impl.io.print_newline);
-var _STAR_print_dup_STAR__temp_val__45712 = cljs.core.deref(sci.impl.io.print_dup_var);
-(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__temp_val__45706);
+var _STAR_print_fn_STAR__orig_val__45701 = cljs.core._STAR_print_fn_STAR_;
+var _STAR_print_length_STAR__orig_val__45702 = cljs.core._STAR_print_length_STAR_;
+var _STAR_print_level_STAR__orig_val__45703 = cljs.core._STAR_print_level_STAR_;
+var _STAR_print_namespace_maps_STAR__orig_val__45704 = cljs.core._STAR_print_namespace_maps_STAR_;
+var _STAR_print_readably_STAR__orig_val__45705 = cljs.core._STAR_print_readably_STAR_;
+var _STAR_print_newline_STAR__orig_val__45706 = cljs.core._STAR_print_newline_STAR_;
+var _STAR_print_dup_STAR__orig_val__45707 = cljs.core._STAR_print_dup_STAR_;
+var _STAR_print_fn_STAR__temp_val__45708 = cljs.core.deref(sci.impl.io.print_fn);
+var _STAR_print_length_STAR__temp_val__45709 = cljs.core.deref(sci.impl.io.print_length);
+var _STAR_print_level_STAR__temp_val__45710 = cljs.core.deref(sci.impl.io.print_level);
+var _STAR_print_namespace_maps_STAR__temp_val__45711 = cljs.core.deref(sci.impl.io.print_namespace_maps);
+var _STAR_print_readably_STAR__temp_val__45712 = null;
+var _STAR_print_newline_STAR__temp_val__45713 = cljs.core.deref(sci.impl.io.print_newline);
+var _STAR_print_dup_STAR__temp_val__45714 = cljs.core.deref(sci.impl.io.print_dup_var);
+(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__temp_val__45708);
 
-(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__temp_val__45707);
+(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__temp_val__45709);
 
-(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__temp_val__45708);
+(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__temp_val__45710);
 
-(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__temp_val__45709);
+(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__temp_val__45711);
 
-(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__temp_val__45710);
+(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__temp_val__45712);
 
-(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__temp_val__45711);
+(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__temp_val__45713);
 
-(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__temp_val__45712);
+(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__temp_val__45714);
 
 try{return cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.print,objs);
-}finally {(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__orig_val__45705);
+}finally {(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__orig_val__45707);
 
-(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__orig_val__45704);
+(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__orig_val__45706);
 
-(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__orig_val__45703);
+(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__orig_val__45705);
 
-(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__orig_val__45702);
+(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__orig_val__45704);
 
-(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__orig_val__45701);
+(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__orig_val__45703);
 
-(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__orig_val__45700);
+(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__orig_val__45702);
 
-(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__orig_val__45699);
+(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__orig_val__45701);
 }}));
 
 (sci.impl.io.print.cljs$lang$maxFixedArity = (0));
 
 /** @this {Function} */
-(sci.impl.io.print.cljs$lang$applyTo = (function (seq45690){
+(sci.impl.io.print.cljs$lang$applyTo = (function (seq45700){
 var self__5883__auto__ = this;
-return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq45690));
+return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq45700));
 }));
 
 /**
@@ -547,14 +547,14 @@ return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq
  */
 sci.impl.io.print_str = (function sci$impl$io$print_str(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___45943 = arguments.length;
-var i__5898__auto___45944 = (0);
+var len__5897__auto___45819 = arguments.length;
+var i__5898__auto___45820 = (0);
 while(true){
-if((i__5898__auto___45944 < len__5897__auto___45943)){
-args__5903__auto__.push((arguments[i__5898__auto___45944]));
+if((i__5898__auto___45820 < len__5897__auto___45819)){
+args__5903__auto__.push((arguments[i__5898__auto___45820]));
 
-var G__45945 = (i__5898__auto___45944 + (1));
-i__5898__auto___45944 = G__45945;
+var G__45821 = (i__5898__auto___45820 + (1));
+i__5898__auto___45820 = G__45821;
 continue;
 } else {
 }
@@ -566,68 +566,68 @@ return sci.impl.io.print_str.cljs$core$IFn$_invoke$arity$variadic(argseq__5904__
 });
 
 (sci.impl.io.print_str.cljs$core$IFn$_invoke$arity$variadic = (function (objs){
-var _STAR_print_length_STAR__orig_val__45740 = cljs.core._STAR_print_length_STAR_;
-var _STAR_print_level_STAR__orig_val__45741 = cljs.core._STAR_print_level_STAR_;
-var _STAR_print_meta_STAR__orig_val__45742 = cljs.core._STAR_print_meta_STAR_;
-var _STAR_print_namespace_maps_STAR__orig_val__45743 = cljs.core._STAR_print_namespace_maps_STAR_;
-var _STAR_print_readably_STAR__orig_val__45744 = cljs.core._STAR_print_readably_STAR_;
-var _STAR_print_newline_STAR__orig_val__45745 = cljs.core._STAR_print_newline_STAR_;
-var _STAR_print_dup_STAR__orig_val__45746 = cljs.core._STAR_print_dup_STAR_;
-var _STAR_print_length_STAR__temp_val__45747 = cljs.core.deref(sci.impl.io.print_length);
-var _STAR_print_level_STAR__temp_val__45748 = cljs.core.deref(sci.impl.io.print_level);
-var _STAR_print_meta_STAR__temp_val__45749 = cljs.core.deref(sci.impl.io.print_meta);
-var _STAR_print_namespace_maps_STAR__temp_val__45750 = cljs.core.deref(sci.impl.io.print_namespace_maps);
-var _STAR_print_readably_STAR__temp_val__45751 = cljs.core.deref(sci.impl.io.print_readably);
-var _STAR_print_newline_STAR__temp_val__45752 = cljs.core.deref(sci.impl.io.print_newline);
-var _STAR_print_dup_STAR__temp_val__45753 = cljs.core.deref(sci.impl.io.print_dup_var);
-(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__temp_val__45747);
+var _STAR_print_length_STAR__orig_val__45724 = cljs.core._STAR_print_length_STAR_;
+var _STAR_print_level_STAR__orig_val__45725 = cljs.core._STAR_print_level_STAR_;
+var _STAR_print_meta_STAR__orig_val__45726 = cljs.core._STAR_print_meta_STAR_;
+var _STAR_print_namespace_maps_STAR__orig_val__45727 = cljs.core._STAR_print_namespace_maps_STAR_;
+var _STAR_print_readably_STAR__orig_val__45728 = cljs.core._STAR_print_readably_STAR_;
+var _STAR_print_newline_STAR__orig_val__45729 = cljs.core._STAR_print_newline_STAR_;
+var _STAR_print_dup_STAR__orig_val__45730 = cljs.core._STAR_print_dup_STAR_;
+var _STAR_print_length_STAR__temp_val__45731 = cljs.core.deref(sci.impl.io.print_length);
+var _STAR_print_level_STAR__temp_val__45732 = cljs.core.deref(sci.impl.io.print_level);
+var _STAR_print_meta_STAR__temp_val__45733 = cljs.core.deref(sci.impl.io.print_meta);
+var _STAR_print_namespace_maps_STAR__temp_val__45734 = cljs.core.deref(sci.impl.io.print_namespace_maps);
+var _STAR_print_readably_STAR__temp_val__45735 = cljs.core.deref(sci.impl.io.print_readably);
+var _STAR_print_newline_STAR__temp_val__45736 = cljs.core.deref(sci.impl.io.print_newline);
+var _STAR_print_dup_STAR__temp_val__45737 = cljs.core.deref(sci.impl.io.print_dup_var);
+(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__temp_val__45731);
 
-(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__temp_val__45748);
+(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__temp_val__45732);
 
-(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__temp_val__45749);
+(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__temp_val__45733);
 
-(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__temp_val__45750);
+(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__temp_val__45734);
 
-(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__temp_val__45751);
+(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__temp_val__45735);
 
-(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__temp_val__45752);
+(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__temp_val__45736);
 
-(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__temp_val__45753);
+(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__temp_val__45737);
 
 try{return cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.print_str,objs);
-}finally {(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__orig_val__45746);
+}finally {(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__orig_val__45730);
 
-(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__orig_val__45745);
+(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__orig_val__45729);
 
-(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__orig_val__45744);
+(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__orig_val__45728);
 
-(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__orig_val__45743);
+(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__orig_val__45727);
 
-(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__orig_val__45742);
+(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__orig_val__45726);
 
-(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__orig_val__45741);
+(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__orig_val__45725);
 
-(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__orig_val__45740);
+(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__orig_val__45724);
 }}));
 
 (sci.impl.io.print_str.cljs$lang$maxFixedArity = (0));
 
 /** @this {Function} */
-(sci.impl.io.print_str.cljs$lang$applyTo = (function (seq45735){
+(sci.impl.io.print_str.cljs$lang$applyTo = (function (seq45720){
 var self__5883__auto__ = this;
-return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq45735));
+return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq45720));
 }));
 
 sci.impl.io.println = (function sci$impl$io$println(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___45953 = arguments.length;
-var i__5898__auto___45954 = (0);
+var len__5897__auto___45822 = arguments.length;
+var i__5898__auto___45823 = (0);
 while(true){
-if((i__5898__auto___45954 < len__5897__auto___45953)){
-args__5903__auto__.push((arguments[i__5898__auto___45954]));
+if((i__5898__auto___45823 < len__5897__auto___45822)){
+args__5903__auto__.push((arguments[i__5898__auto___45823]));
 
-var G__45955 = (i__5898__auto___45954 + (1));
-i__5898__auto___45954 = G__45955;
+var G__45824 = (i__5898__auto___45823 + (1));
+i__5898__auto___45823 = G__45824;
 continue;
 } else {
 }
@@ -639,62 +639,62 @@ return sci.impl.io.println.cljs$core$IFn$_invoke$arity$variadic(argseq__5904__au
 });
 
 (sci.impl.io.println.cljs$core$IFn$_invoke$arity$variadic = (function (objs){
-var _STAR_print_fn_STAR__orig_val__45772 = cljs.core._STAR_print_fn_STAR_;
-var _STAR_print_length_STAR__orig_val__45773 = cljs.core._STAR_print_length_STAR_;
-var _STAR_print_level_STAR__orig_val__45774 = cljs.core._STAR_print_level_STAR_;
-var _STAR_print_meta_STAR__orig_val__45775 = cljs.core._STAR_print_meta_STAR_;
-var _STAR_print_namespace_maps_STAR__orig_val__45776 = cljs.core._STAR_print_namespace_maps_STAR_;
-var _STAR_print_readably_STAR__orig_val__45777 = cljs.core._STAR_print_readably_STAR_;
-var _STAR_print_newline_STAR__orig_val__45778 = cljs.core._STAR_print_newline_STAR_;
-var _STAR_print_dup_STAR__orig_val__45779 = cljs.core._STAR_print_dup_STAR_;
-var _STAR_print_fn_STAR__temp_val__45780 = cljs.core.deref(sci.impl.io.print_fn);
-var _STAR_print_length_STAR__temp_val__45781 = cljs.core.deref(sci.impl.io.print_length);
-var _STAR_print_level_STAR__temp_val__45782 = cljs.core.deref(sci.impl.io.print_level);
-var _STAR_print_meta_STAR__temp_val__45783 = cljs.core.deref(sci.impl.io.print_meta);
-var _STAR_print_namespace_maps_STAR__temp_val__45784 = cljs.core.deref(sci.impl.io.print_namespace_maps);
-var _STAR_print_readably_STAR__temp_val__45785 = cljs.core.deref(sci.impl.io.print_readably);
-var _STAR_print_newline_STAR__temp_val__45786 = cljs.core.deref(sci.impl.io.print_newline);
-var _STAR_print_dup_STAR__temp_val__45787 = cljs.core.deref(sci.impl.io.print_dup_var);
-(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__temp_val__45780);
+var _STAR_print_fn_STAR__orig_val__45741 = cljs.core._STAR_print_fn_STAR_;
+var _STAR_print_length_STAR__orig_val__45742 = cljs.core._STAR_print_length_STAR_;
+var _STAR_print_level_STAR__orig_val__45743 = cljs.core._STAR_print_level_STAR_;
+var _STAR_print_meta_STAR__orig_val__45744 = cljs.core._STAR_print_meta_STAR_;
+var _STAR_print_namespace_maps_STAR__orig_val__45745 = cljs.core._STAR_print_namespace_maps_STAR_;
+var _STAR_print_readably_STAR__orig_val__45746 = cljs.core._STAR_print_readably_STAR_;
+var _STAR_print_newline_STAR__orig_val__45747 = cljs.core._STAR_print_newline_STAR_;
+var _STAR_print_dup_STAR__orig_val__45748 = cljs.core._STAR_print_dup_STAR_;
+var _STAR_print_fn_STAR__temp_val__45749 = cljs.core.deref(sci.impl.io.print_fn);
+var _STAR_print_length_STAR__temp_val__45750 = cljs.core.deref(sci.impl.io.print_length);
+var _STAR_print_level_STAR__temp_val__45751 = cljs.core.deref(sci.impl.io.print_level);
+var _STAR_print_meta_STAR__temp_val__45752 = cljs.core.deref(sci.impl.io.print_meta);
+var _STAR_print_namespace_maps_STAR__temp_val__45753 = cljs.core.deref(sci.impl.io.print_namespace_maps);
+var _STAR_print_readably_STAR__temp_val__45754 = cljs.core.deref(sci.impl.io.print_readably);
+var _STAR_print_newline_STAR__temp_val__45755 = cljs.core.deref(sci.impl.io.print_newline);
+var _STAR_print_dup_STAR__temp_val__45756 = cljs.core.deref(sci.impl.io.print_dup_var);
+(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__temp_val__45749);
 
-(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__temp_val__45781);
+(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__temp_val__45750);
 
-(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__temp_val__45782);
+(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__temp_val__45751);
 
-(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__temp_val__45783);
+(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__temp_val__45752);
 
-(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__temp_val__45784);
+(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__temp_val__45753);
 
-(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__temp_val__45785);
+(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__temp_val__45754);
 
-(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__temp_val__45786);
+(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__temp_val__45755);
 
-(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__temp_val__45787);
+(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__temp_val__45756);
 
 try{return cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.println,objs);
-}finally {(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__orig_val__45779);
+}finally {(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__orig_val__45748);
 
-(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__orig_val__45778);
+(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__orig_val__45747);
 
-(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__orig_val__45777);
+(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__orig_val__45746);
 
-(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__orig_val__45776);
+(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__orig_val__45745);
 
-(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__orig_val__45775);
+(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__orig_val__45744);
 
-(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__orig_val__45774);
+(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__orig_val__45743);
 
-(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__orig_val__45773);
+(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__orig_val__45742);
 
-(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__orig_val__45772);
+(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__orig_val__45741);
 }}));
 
 (sci.impl.io.println.cljs$lang$maxFixedArity = (0));
 
 /** @this {Function} */
-(sci.impl.io.println.cljs$lang$applyTo = (function (seq45764){
+(sci.impl.io.println.cljs$lang$applyTo = (function (seq45740){
 var self__5883__auto__ = this;
-return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq45764));
+return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq45740));
 }));
 
 /**
@@ -702,14 +702,14 @@ return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq
  */
 sci.impl.io.println_str = (function sci$impl$io$println_str(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___45958 = arguments.length;
-var i__5898__auto___45959 = (0);
+var len__5897__auto___45825 = arguments.length;
+var i__5898__auto___45826 = (0);
 while(true){
-if((i__5898__auto___45959 < len__5897__auto___45958)){
-args__5903__auto__.push((arguments[i__5898__auto___45959]));
+if((i__5898__auto___45826 < len__5897__auto___45825)){
+args__5903__auto__.push((arguments[i__5898__auto___45826]));
 
-var G__45960 = (i__5898__auto___45959 + (1));
-i__5898__auto___45959 = G__45960;
+var G__45827 = (i__5898__auto___45826 + (1));
+i__5898__auto___45826 = G__45827;
 continue;
 } else {
 }
@@ -721,68 +721,68 @@ return sci.impl.io.println_str.cljs$core$IFn$_invoke$arity$variadic(argseq__5904
 });
 
 (sci.impl.io.println_str.cljs$core$IFn$_invoke$arity$variadic = (function (objs){
-var _STAR_print_length_STAR__orig_val__45835 = cljs.core._STAR_print_length_STAR_;
-var _STAR_print_level_STAR__orig_val__45836 = cljs.core._STAR_print_level_STAR_;
-var _STAR_print_meta_STAR__orig_val__45837 = cljs.core._STAR_print_meta_STAR_;
-var _STAR_print_namespace_maps_STAR__orig_val__45838 = cljs.core._STAR_print_namespace_maps_STAR_;
-var _STAR_print_readably_STAR__orig_val__45839 = cljs.core._STAR_print_readably_STAR_;
-var _STAR_print_newline_STAR__orig_val__45840 = cljs.core._STAR_print_newline_STAR_;
-var _STAR_print_dup_STAR__orig_val__45841 = cljs.core._STAR_print_dup_STAR_;
-var _STAR_print_length_STAR__temp_val__45842 = cljs.core.deref(sci.impl.io.print_length);
-var _STAR_print_level_STAR__temp_val__45843 = cljs.core.deref(sci.impl.io.print_level);
-var _STAR_print_meta_STAR__temp_val__45844 = cljs.core.deref(sci.impl.io.print_meta);
-var _STAR_print_namespace_maps_STAR__temp_val__45845 = cljs.core.deref(sci.impl.io.print_namespace_maps);
-var _STAR_print_readably_STAR__temp_val__45846 = cljs.core.deref(sci.impl.io.print_readably);
-var _STAR_print_newline_STAR__temp_val__45847 = cljs.core.deref(sci.impl.io.print_newline);
-var _STAR_print_dup_STAR__temp_val__45848 = cljs.core.deref(sci.impl.io.print_dup_var);
-(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__temp_val__45842);
+var _STAR_print_length_STAR__orig_val__45760 = cljs.core._STAR_print_length_STAR_;
+var _STAR_print_level_STAR__orig_val__45761 = cljs.core._STAR_print_level_STAR_;
+var _STAR_print_meta_STAR__orig_val__45762 = cljs.core._STAR_print_meta_STAR_;
+var _STAR_print_namespace_maps_STAR__orig_val__45763 = cljs.core._STAR_print_namespace_maps_STAR_;
+var _STAR_print_readably_STAR__orig_val__45764 = cljs.core._STAR_print_readably_STAR_;
+var _STAR_print_newline_STAR__orig_val__45765 = cljs.core._STAR_print_newline_STAR_;
+var _STAR_print_dup_STAR__orig_val__45766 = cljs.core._STAR_print_dup_STAR_;
+var _STAR_print_length_STAR__temp_val__45767 = cljs.core.deref(sci.impl.io.print_length);
+var _STAR_print_level_STAR__temp_val__45768 = cljs.core.deref(sci.impl.io.print_level);
+var _STAR_print_meta_STAR__temp_val__45769 = cljs.core.deref(sci.impl.io.print_meta);
+var _STAR_print_namespace_maps_STAR__temp_val__45770 = cljs.core.deref(sci.impl.io.print_namespace_maps);
+var _STAR_print_readably_STAR__temp_val__45771 = cljs.core.deref(sci.impl.io.print_readably);
+var _STAR_print_newline_STAR__temp_val__45772 = cljs.core.deref(sci.impl.io.print_newline);
+var _STAR_print_dup_STAR__temp_val__45773 = cljs.core.deref(sci.impl.io.print_dup_var);
+(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__temp_val__45767);
 
-(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__temp_val__45843);
+(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__temp_val__45768);
 
-(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__temp_val__45844);
+(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__temp_val__45769);
 
-(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__temp_val__45845);
+(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__temp_val__45770);
 
-(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__temp_val__45846);
+(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__temp_val__45771);
 
-(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__temp_val__45847);
+(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__temp_val__45772);
 
-(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__temp_val__45848);
+(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__temp_val__45773);
 
 try{return cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.println_str,objs);
-}finally {(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__orig_val__45841);
+}finally {(cljs.core._STAR_print_dup_STAR_ = _STAR_print_dup_STAR__orig_val__45766);
 
-(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__orig_val__45840);
+(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__orig_val__45765);
 
-(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__orig_val__45839);
+(cljs.core._STAR_print_readably_STAR_ = _STAR_print_readably_STAR__orig_val__45764);
 
-(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__orig_val__45838);
+(cljs.core._STAR_print_namespace_maps_STAR_ = _STAR_print_namespace_maps_STAR__orig_val__45763);
 
-(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__orig_val__45837);
+(cljs.core._STAR_print_meta_STAR_ = _STAR_print_meta_STAR__orig_val__45762);
 
-(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__orig_val__45836);
+(cljs.core._STAR_print_level_STAR_ = _STAR_print_level_STAR__orig_val__45761);
 
-(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__orig_val__45835);
+(cljs.core._STAR_print_length_STAR_ = _STAR_print_length_STAR__orig_val__45760);
 }}));
 
 (sci.impl.io.println_str.cljs$lang$maxFixedArity = (0));
 
 /** @this {Function} */
-(sci.impl.io.println_str.cljs$lang$applyTo = (function (seq45830){
+(sci.impl.io.println_str.cljs$lang$applyTo = (function (seq45759){
 var self__5883__auto__ = this;
-return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq45830));
+return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq45759));
 }));
 
 sci.impl.io.with_out_str = (function sci$impl$io$with_out_str(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___45963 = arguments.length;
-var i__5898__auto___45964 = (0);
+var len__5897__auto___45830 = arguments.length;
+var i__5898__auto___45831 = (0);
 while(true){
-if((i__5898__auto___45964 < len__5897__auto___45963)){
-args__5903__auto__.push((arguments[i__5898__auto___45964]));
+if((i__5898__auto___45831 < len__5897__auto___45830)){
+args__5903__auto__.push((arguments[i__5898__auto___45831]));
 
-var G__45965 = (i__5898__auto___45964 + (1));
-i__5898__auto___45964 = G__45965;
+var G__45832 = (i__5898__auto___45831 + (1));
+i__5898__auto___45831 = G__45832;
 continue;
 } else {
 }
@@ -794,19 +794,19 @@ return sci.impl.io.with_out_str.cljs$core$IFn$_invoke$arity$variadic((arguments[
 });
 
 (sci.impl.io.with_out_str.cljs$core$IFn$_invoke$arity$variadic = (function (_,___$1,body){
-return cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$variadic((new cljs.core.List(null,new cljs.core.Symbol("cljs.core","let","cljs.core/let",-308701135,null),null,(1),null)),(new cljs.core.List(null,cljs.core.vec(cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$2((new cljs.core.List(null,new cljs.core.Symbol(null,"s__45855__auto__","s__45855__auto__",-1507975523,null),null,(1),null)),(new cljs.core.List(null,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$2((new cljs.core.List(null,new cljs.core.Symbol(null,"new","new",-444906321,null),null,(1),null)),(new cljs.core.List(null,new cljs.core.Symbol(null,"goog.string.StringBuffer","goog.string.StringBuffer",-1220229842,null),null,(1),null))))),null,(1),null)))))),null,(1),null)),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([(new cljs.core.List(null,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$variadic((new cljs.core.List(null,new cljs.core.Symbol("cljs.core","binding","cljs.core/binding",2050379843,null),null,(1),null)),(new cljs.core.List(null,cljs.core.vec(cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$variadic((new cljs.core.List(null,new cljs.core.Symbol("cljs.core","*print-newline*","cljs.core/*print-newline*",6231625,null),null,(1),null)),(new cljs.core.List(null,true,null,(1),null)),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([(new cljs.core.List(null,new cljs.core.Symbol("cljs.core","*print-fn*","cljs.core/*print-fn*",1342365176,null),null,(1),null)),(new cljs.core.List(null,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$variadic((new cljs.core.List(null,new cljs.core.Symbol("cljs.core","fn","cljs.core/fn",-1065745098,null),null,(1),null)),(new cljs.core.List(null,cljs.core.vec(cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$1((new cljs.core.List(null,new cljs.core.Symbol(null,"x__45856__auto__","x__45856__auto__",-154738953,null),null,(1),null)))))),null,(1),null)),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([(new cljs.core.List(null,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$variadic((new cljs.core.List(null,new cljs.core.Symbol(null,".",".",1975675962,null),null,(1),null)),(new cljs.core.List(null,new cljs.core.Symbol(null,"s__45855__auto__","s__45855__auto__",-1507975523,null),null,(1),null)),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([(new cljs.core.List(null,sci.impl.utils.allowed_append,null,(1),null)),(new cljs.core.List(null,new cljs.core.Symbol(null,"x__45856__auto__","x__45856__auto__",-154738953,null),null,(1),null))], 0)))),null,(1),null))], 0)))),null,(1),null))], 0))))),null,(1),null)),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([body,(new cljs.core.List(null,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$2((new cljs.core.List(null,new cljs.core.Symbol("cljs.core","str","cljs.core/str",-1971828991,null),null,(1),null)),(new cljs.core.List(null,new cljs.core.Symbol(null,"s__45855__auto__","s__45855__auto__",-1507975523,null),null,(1),null))))),null,(1),null))], 0)))),null,(1),null))], 0))));
+return cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$variadic((new cljs.core.List(null,new cljs.core.Symbol("cljs.core","let","cljs.core/let",-308701135,null),null,(1),null)),(new cljs.core.List(null,cljs.core.vec(cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$2((new cljs.core.List(null,new cljs.core.Symbol(null,"s__45775__auto__","s__45775__auto__",1563777340,null),null,(1),null)),(new cljs.core.List(null,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$2((new cljs.core.List(null,new cljs.core.Symbol(null,"new","new",-444906321,null),null,(1),null)),(new cljs.core.List(null,new cljs.core.Symbol(null,"goog.string.StringBuffer","goog.string.StringBuffer",-1220229842,null),null,(1),null))))),null,(1),null)))))),null,(1),null)),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([(new cljs.core.List(null,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$variadic((new cljs.core.List(null,new cljs.core.Symbol("cljs.core","binding","cljs.core/binding",2050379843,null),null,(1),null)),(new cljs.core.List(null,cljs.core.vec(cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$variadic((new cljs.core.List(null,new cljs.core.Symbol("cljs.core","*print-newline*","cljs.core/*print-newline*",6231625,null),null,(1),null)),(new cljs.core.List(null,true,null,(1),null)),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([(new cljs.core.List(null,new cljs.core.Symbol("cljs.core","*print-fn*","cljs.core/*print-fn*",1342365176,null),null,(1),null)),(new cljs.core.List(null,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$variadic((new cljs.core.List(null,new cljs.core.Symbol("cljs.core","fn","cljs.core/fn",-1065745098,null),null,(1),null)),(new cljs.core.List(null,cljs.core.vec(cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$1((new cljs.core.List(null,new cljs.core.Symbol(null,"x__45776__auto__","x__45776__auto__",-1532555428,null),null,(1),null)))))),null,(1),null)),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([(new cljs.core.List(null,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$variadic((new cljs.core.List(null,new cljs.core.Symbol(null,".",".",1975675962,null),null,(1),null)),(new cljs.core.List(null,new cljs.core.Symbol(null,"s__45775__auto__","s__45775__auto__",1563777340,null),null,(1),null)),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([(new cljs.core.List(null,sci.impl.utils.allowed_append,null,(1),null)),(new cljs.core.List(null,new cljs.core.Symbol(null,"x__45776__auto__","x__45776__auto__",-1532555428,null),null,(1),null))], 0)))),null,(1),null))], 0)))),null,(1),null))], 0))))),null,(1),null)),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([body,(new cljs.core.List(null,cljs.core.sequence.cljs$core$IFn$_invoke$arity$1(cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$2((new cljs.core.List(null,new cljs.core.Symbol("cljs.core","str","cljs.core/str",-1971828991,null),null,(1),null)),(new cljs.core.List(null,new cljs.core.Symbol(null,"s__45775__auto__","s__45775__auto__",1563777340,null),null,(1),null))))),null,(1),null))], 0)))),null,(1),null))], 0))));
 }));
 
 (sci.impl.io.with_out_str.cljs$lang$maxFixedArity = (2));
 
 /** @this {Function} */
-(sci.impl.io.with_out_str.cljs$lang$applyTo = (function (seq45857){
-var G__45858 = cljs.core.first(seq45857);
-var seq45857__$1 = cljs.core.next(seq45857);
-var G__45859 = cljs.core.first(seq45857__$1);
-var seq45857__$2 = cljs.core.next(seq45857__$1);
+(sci.impl.io.with_out_str.cljs$lang$applyTo = (function (seq45778){
+var G__45779 = cljs.core.first(seq45778);
+var seq45778__$1 = cljs.core.next(seq45778);
+var G__45780 = cljs.core.first(seq45778__$1);
+var seq45778__$2 = cljs.core.next(seq45778__$1);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__45858,G__45859,seq45857__$2);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__45779,G__45780,seq45778__$2);
 }));
 
 

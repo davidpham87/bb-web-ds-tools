@@ -41,110 +41,110 @@ bb_web_ds_tools.events.journeys_test.generate_journey_test.cljs$lang$test = (fun
 cljs.test.update_current_env_BANG_.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"testing-contexts","testing-contexts",-1485646523)], null),cljs.core.conj,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2(["Generates a valid sequence of events"], 0));
 
 try{var journey = cljs.core.take.cljs$core$IFn$_invoke$arity$2((50),bb_web_ds_tools.events.journeys.generate_journey.cljs$core$IFn$_invoke$arity$3(bb_web_ds_tools.events.journeys.fsm,bb_web_ds_tools.events.journeys.events,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"max-steps","max-steps",1553604741),(100)], null)));
-try{var values__2380__auto___73867 = (new cljs.core.List(null,journey,null,(1),null));
-var result__2381__auto___73868 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.seq,values__2380__auto___73867);
-if(cljs.core.truth_(result__2381__auto___73868)){
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",24,new cljs.core.Keyword(null,"pass","pass",1574159993),11,72,cljs.core.list(new cljs.core.Symbol(null,"seq","seq",-177272256,null),new cljs.core.Symbol(null,"journey","journey",1837693097,null)),72,cljs.core.cons(new cljs.core.Symbol(null,"seq","seq",-177272256,null),values__2380__auto___73867),"Journey should not be empty"]));
+try{var values__2380__auto___74042 = (new cljs.core.List(null,journey,null,(1),null));
+var result__2381__auto___74043 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.seq,values__2380__auto___74042);
+if(cljs.core.truth_(result__2381__auto___74043)){
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",24,new cljs.core.Keyword(null,"pass","pass",1574159993),11,72,cljs.core.list(new cljs.core.Symbol(null,"seq","seq",-177272256,null),new cljs.core.Symbol(null,"journey","journey",1837693097,null)),72,cljs.core.cons(new cljs.core.Symbol(null,"seq","seq",-177272256,null),values__2380__auto___74042),"Journey should not be empty"]));
 } else {
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",24,new cljs.core.Keyword(null,"fail","fail",1706214930),11,72,cljs.core.list(new cljs.core.Symbol(null,"seq","seq",-177272256,null),new cljs.core.Symbol(null,"journey","journey",1837693097,null)),72,(new cljs.core.List(null,new cljs.core.Symbol(null,"not","not",1044554643,null),(new cljs.core.List(null,cljs.core.cons(new cljs.core.Symbol(null,"seq","seq",-177272256,null),values__2380__auto___73867),null,(1),null)),(2),null)),"Journey should not be empty"]));
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",24,new cljs.core.Keyword(null,"fail","fail",1706214930),11,72,cljs.core.list(new cljs.core.Symbol(null,"seq","seq",-177272256,null),new cljs.core.Symbol(null,"journey","journey",1837693097,null)),72,(new cljs.core.List(null,new cljs.core.Symbol(null,"not","not",1044554643,null),(new cljs.core.List(null,cljs.core.cons(new cljs.core.Symbol(null,"seq","seq",-177272256,null),values__2380__auto___74042),null,(1),null)),(2),null)),"Journey should not be empty"]));
 }
 
-}catch (e73559){var t__2431__auto___73871 = e73559;
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",24,new cljs.core.Keyword(null,"error","error",-978969032),11,72,cljs.core.list(new cljs.core.Symbol(null,"seq","seq",-177272256,null),new cljs.core.Symbol(null,"journey","journey",1837693097,null)),72,t__2431__auto___73871,"Journey should not be empty"]));
+}catch (e73644){var t__2431__auto___74046 = e73644;
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",24,new cljs.core.Keyword(null,"error","error",-978969032),11,72,cljs.core.list(new cljs.core.Symbol(null,"seq","seq",-177272256,null),new cljs.core.Symbol(null,"journey","journey",1837693097,null)),72,t__2431__auto___74046,"Journey should not be empty"]));
 }
-var seq__73561 = cljs.core.seq(journey);
-var chunk__73562 = null;
-var count__73563 = (0);
-var i__73564 = (0);
+var seq__73647 = cljs.core.seq(journey);
+var chunk__73648 = null;
+var count__73649 = (0);
+var i__73650 = (0);
 while(true){
-if((i__73564 < count__73563)){
-var vec__73586 = chunk__73562.cljs$core$IIndexed$_nth$arity$2(null,i__73564);
-var event = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73586,(0),null);
-var args = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73586,(1),null);
-var event_def_73875 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.events.journeys.events,event);
-var args_schema_73876 = new cljs.core.Keyword(null,"args-gen","args-gen",305577864).cljs$core$IFn$_invoke$arity$1(event_def_73875);
-try{var value__2384__auto___73877 = event_def_73875;
-if(cljs.core.truth_(value__2384__auto___73877)){
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",24,new cljs.core.Keyword(null,"pass","pass",1574159993),15,76,new cljs.core.Symbol(null,"event-def","event-def",758693980,null),76,value__2384__auto___73877,(""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should exist in definitions")]));
+if((i__73650 < count__73649)){
+var vec__73699 = chunk__73648.cljs$core$IIndexed$_nth$arity$2(null,i__73650);
+var event = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73699,(0),null);
+var args = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73699,(1),null);
+var event_def_74051 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.events.journeys.events,event);
+var args_schema_74052 = new cljs.core.Keyword(null,"args-gen","args-gen",305577864).cljs$core$IFn$_invoke$arity$1(event_def_74051);
+try{var value__2384__auto___74053 = event_def_74051;
+if(cljs.core.truth_(value__2384__auto___74053)){
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",24,new cljs.core.Keyword(null,"pass","pass",1574159993),15,76,new cljs.core.Symbol(null,"event-def","event-def",758693980,null),76,value__2384__auto___74053,(""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should exist in definitions")]));
 } else {
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",24,new cljs.core.Keyword(null,"fail","fail",1706214930),15,76,new cljs.core.Symbol(null,"event-def","event-def",758693980,null),76,value__2384__auto___73877,(""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should exist in definitions")]));
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",24,new cljs.core.Keyword(null,"fail","fail",1706214930),15,76,new cljs.core.Symbol(null,"event-def","event-def",758693980,null),76,value__2384__auto___74053,(""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should exist in definitions")]));
 }
 
-}catch (e73590){var t__2431__auto___73878 = e73590;
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",24,new cljs.core.Keyword(null,"error","error",-978969032),15,76,new cljs.core.Symbol(null,"event-def","event-def",758693980,null),76,t__2431__auto___73878,(""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should exist in definitions")]));
+}catch (e73702){var t__2431__auto___74055 = e73702;
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",24,new cljs.core.Keyword(null,"error","error",-978969032),15,76,new cljs.core.Symbol(null,"event-def","event-def",758693980,null),76,t__2431__auto___74055,(""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should exist in definitions")]));
 }
-try{var values__2380__auto___73880 = (new cljs.core.List(null,args_schema_73876,(new cljs.core.List(null,args,null,(1),null)),(2),null));
-var result__2381__auto___73881 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(malli.core.validate,values__2380__auto___73880);
-if(cljs.core.truth_(result__2381__auto___73881)){
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",44,new cljs.core.Keyword(null,"pass","pass",1574159993),15,77,cljs.core.list(new cljs.core.Symbol("m","validate","m/validate",1439230545,null),new cljs.core.Symbol(null,"args-schema","args-schema",-549939071,null),new cljs.core.Symbol(null,"args","args",-1338879193,null)),77,cljs.core.cons(new cljs.core.Symbol("m","validate","m/validate",1439230545,null),values__2380__auto___73880),(""+"Args for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should match schema")]));
+try{var values__2380__auto___74079 = (new cljs.core.List(null,args_schema_74052,(new cljs.core.List(null,args,null,(1),null)),(2),null));
+var result__2381__auto___74080 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(malli.core.validate,values__2380__auto___74079);
+if(cljs.core.truth_(result__2381__auto___74080)){
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",44,new cljs.core.Keyword(null,"pass","pass",1574159993),15,77,cljs.core.list(new cljs.core.Symbol("m","validate","m/validate",1439230545,null),new cljs.core.Symbol(null,"args-schema","args-schema",-549939071,null),new cljs.core.Symbol(null,"args","args",-1338879193,null)),77,cljs.core.cons(new cljs.core.Symbol("m","validate","m/validate",1439230545,null),values__2380__auto___74079),(""+"Args for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should match schema")]));
 } else {
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",44,new cljs.core.Keyword(null,"fail","fail",1706214930),15,77,cljs.core.list(new cljs.core.Symbol("m","validate","m/validate",1439230545,null),new cljs.core.Symbol(null,"args-schema","args-schema",-549939071,null),new cljs.core.Symbol(null,"args","args",-1338879193,null)),77,(new cljs.core.List(null,new cljs.core.Symbol(null,"not","not",1044554643,null),(new cljs.core.List(null,cljs.core.cons(new cljs.core.Symbol("m","validate","m/validate",1439230545,null),values__2380__auto___73880),null,(1),null)),(2),null)),(""+"Args for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should match schema")]));
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",44,new cljs.core.Keyword(null,"fail","fail",1706214930),15,77,cljs.core.list(new cljs.core.Symbol("m","validate","m/validate",1439230545,null),new cljs.core.Symbol(null,"args-schema","args-schema",-549939071,null),new cljs.core.Symbol(null,"args","args",-1338879193,null)),77,(new cljs.core.List(null,new cljs.core.Symbol(null,"not","not",1044554643,null),(new cljs.core.List(null,cljs.core.cons(new cljs.core.Symbol("m","validate","m/validate",1439230545,null),values__2380__auto___74079),null,(1),null)),(2),null)),(""+"Args for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should match schema")]));
 }
 
-}catch (e73591){var t__2431__auto___73884 = e73591;
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",44,new cljs.core.Keyword(null,"error","error",-978969032),15,77,cljs.core.list(new cljs.core.Symbol("m","validate","m/validate",1439230545,null),new cljs.core.Symbol(null,"args-schema","args-schema",-549939071,null),new cljs.core.Symbol(null,"args","args",-1338879193,null)),77,t__2431__auto___73884,(""+"Args for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should match schema")]));
+}catch (e73703){var t__2431__auto___74085 = e73703;
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",44,new cljs.core.Keyword(null,"error","error",-978969032),15,77,cljs.core.list(new cljs.core.Symbol("m","validate","m/validate",1439230545,null),new cljs.core.Symbol(null,"args-schema","args-schema",-549939071,null),new cljs.core.Symbol(null,"args","args",-1338879193,null)),77,t__2431__auto___74085,(""+"Args for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should match schema")]));
 }
 
-var G__73886 = seq__73561;
-var G__73887 = chunk__73562;
-var G__73888 = count__73563;
-var G__73889 = (i__73564 + (1));
-seq__73561 = G__73886;
-chunk__73562 = G__73887;
-count__73563 = G__73888;
-i__73564 = G__73889;
+var G__74088 = seq__73647;
+var G__74089 = chunk__73648;
+var G__74090 = count__73649;
+var G__74091 = (i__73650 + (1));
+seq__73647 = G__74088;
+chunk__73648 = G__74089;
+count__73649 = G__74090;
+i__73650 = G__74091;
 continue;
 } else {
-var temp__5825__auto__ = cljs.core.seq(seq__73561);
+var temp__5825__auto__ = cljs.core.seq(seq__73647);
 if(temp__5825__auto__){
-var seq__73561__$1 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(seq__73561__$1)){
-var c__5694__auto__ = cljs.core.chunk_first(seq__73561__$1);
-var G__73890 = cljs.core.chunk_rest(seq__73561__$1);
-var G__73891 = c__5694__auto__;
-var G__73892 = cljs.core.count(c__5694__auto__);
-var G__73893 = (0);
-seq__73561 = G__73890;
-chunk__73562 = G__73891;
-count__73563 = G__73892;
-i__73564 = G__73893;
+var seq__73647__$1 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(seq__73647__$1)){
+var c__5694__auto__ = cljs.core.chunk_first(seq__73647__$1);
+var G__74104 = cljs.core.chunk_rest(seq__73647__$1);
+var G__74105 = c__5694__auto__;
+var G__74106 = cljs.core.count(c__5694__auto__);
+var G__74107 = (0);
+seq__73647 = G__74104;
+chunk__73648 = G__74105;
+count__73649 = G__74106;
+i__73650 = G__74107;
 continue;
 } else {
-var vec__73596 = cljs.core.first(seq__73561__$1);
-var event = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73596,(0),null);
-var args = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73596,(1),null);
-var event_def_73894 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.events.journeys.events,event);
-var args_schema_73895 = new cljs.core.Keyword(null,"args-gen","args-gen",305577864).cljs$core$IFn$_invoke$arity$1(event_def_73894);
-try{var value__2384__auto___73896 = event_def_73894;
-if(cljs.core.truth_(value__2384__auto___73896)){
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",24,new cljs.core.Keyword(null,"pass","pass",1574159993),15,76,new cljs.core.Symbol(null,"event-def","event-def",758693980,null),76,value__2384__auto___73896,(""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should exist in definitions")]));
+var vec__73705 = cljs.core.first(seq__73647__$1);
+var event = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73705,(0),null);
+var args = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73705,(1),null);
+var event_def_74108 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.events.journeys.events,event);
+var args_schema_74109 = new cljs.core.Keyword(null,"args-gen","args-gen",305577864).cljs$core$IFn$_invoke$arity$1(event_def_74108);
+try{var value__2384__auto___74110 = event_def_74108;
+if(cljs.core.truth_(value__2384__auto___74110)){
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",24,new cljs.core.Keyword(null,"pass","pass",1574159993),15,76,new cljs.core.Symbol(null,"event-def","event-def",758693980,null),76,value__2384__auto___74110,(""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should exist in definitions")]));
 } else {
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",24,new cljs.core.Keyword(null,"fail","fail",1706214930),15,76,new cljs.core.Symbol(null,"event-def","event-def",758693980,null),76,value__2384__auto___73896,(""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should exist in definitions")]));
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",24,new cljs.core.Keyword(null,"fail","fail",1706214930),15,76,new cljs.core.Symbol(null,"event-def","event-def",758693980,null),76,value__2384__auto___74110,(""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should exist in definitions")]));
 }
 
-}catch (e73599){var t__2431__auto___73897 = e73599;
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",24,new cljs.core.Keyword(null,"error","error",-978969032),15,76,new cljs.core.Symbol(null,"event-def","event-def",758693980,null),76,t__2431__auto___73897,(""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should exist in definitions")]));
+}catch (e73708){var t__2431__auto___74115 = e73708;
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",24,new cljs.core.Keyword(null,"error","error",-978969032),15,76,new cljs.core.Symbol(null,"event-def","event-def",758693980,null),76,t__2431__auto___74115,(""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should exist in definitions")]));
 }
-try{var values__2380__auto___73898 = (new cljs.core.List(null,args_schema_73895,(new cljs.core.List(null,args,null,(1),null)),(2),null));
-var result__2381__auto___73899 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(malli.core.validate,values__2380__auto___73898);
-if(cljs.core.truth_(result__2381__auto___73899)){
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",44,new cljs.core.Keyword(null,"pass","pass",1574159993),15,77,cljs.core.list(new cljs.core.Symbol("m","validate","m/validate",1439230545,null),new cljs.core.Symbol(null,"args-schema","args-schema",-549939071,null),new cljs.core.Symbol(null,"args","args",-1338879193,null)),77,cljs.core.cons(new cljs.core.Symbol("m","validate","m/validate",1439230545,null),values__2380__auto___73898),(""+"Args for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should match schema")]));
+try{var values__2380__auto___74116 = (new cljs.core.List(null,args_schema_74109,(new cljs.core.List(null,args,null,(1),null)),(2),null));
+var result__2381__auto___74117 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(malli.core.validate,values__2380__auto___74116);
+if(cljs.core.truth_(result__2381__auto___74117)){
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",44,new cljs.core.Keyword(null,"pass","pass",1574159993),15,77,cljs.core.list(new cljs.core.Symbol("m","validate","m/validate",1439230545,null),new cljs.core.Symbol(null,"args-schema","args-schema",-549939071,null),new cljs.core.Symbol(null,"args","args",-1338879193,null)),77,cljs.core.cons(new cljs.core.Symbol("m","validate","m/validate",1439230545,null),values__2380__auto___74116),(""+"Args for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should match schema")]));
 } else {
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",44,new cljs.core.Keyword(null,"fail","fail",1706214930),15,77,cljs.core.list(new cljs.core.Symbol("m","validate","m/validate",1439230545,null),new cljs.core.Symbol(null,"args-schema","args-schema",-549939071,null),new cljs.core.Symbol(null,"args","args",-1338879193,null)),77,(new cljs.core.List(null,new cljs.core.Symbol(null,"not","not",1044554643,null),(new cljs.core.List(null,cljs.core.cons(new cljs.core.Symbol("m","validate","m/validate",1439230545,null),values__2380__auto___73898),null,(1),null)),(2),null)),(""+"Args for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should match schema")]));
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",44,new cljs.core.Keyword(null,"fail","fail",1706214930),15,77,cljs.core.list(new cljs.core.Symbol("m","validate","m/validate",1439230545,null),new cljs.core.Symbol(null,"args-schema","args-schema",-549939071,null),new cljs.core.Symbol(null,"args","args",-1338879193,null)),77,(new cljs.core.List(null,new cljs.core.Symbol(null,"not","not",1044554643,null),(new cljs.core.List(null,cljs.core.cons(new cljs.core.Symbol("m","validate","m/validate",1439230545,null),values__2380__auto___74116),null,(1),null)),(2),null)),(""+"Args for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should match schema")]));
 }
 
-}catch (e73604){var t__2431__auto___73902 = e73604;
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",44,new cljs.core.Keyword(null,"error","error",-978969032),15,77,cljs.core.list(new cljs.core.Symbol("m","validate","m/validate",1439230545,null),new cljs.core.Symbol(null,"args-schema","args-schema",-549939071,null),new cljs.core.Symbol(null,"args","args",-1338879193,null)),77,t__2431__auto___73902,(""+"Args for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should match schema")]));
+}catch (e73710){var t__2431__auto___74121 = e73710;
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",44,new cljs.core.Keyword(null,"error","error",-978969032),15,77,cljs.core.list(new cljs.core.Symbol("m","validate","m/validate",1439230545,null),new cljs.core.Symbol(null,"args-schema","args-schema",-549939071,null),new cljs.core.Symbol(null,"args","args",-1338879193,null)),77,t__2431__auto___74121,(""+"Args for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should match schema")]));
 }
 
-var G__73906 = cljs.core.next(seq__73561__$1);
-var G__73907 = null;
-var G__73908 = (0);
-var G__73909 = (0);
-seq__73561 = G__73906;
-chunk__73562 = G__73907;
-count__73563 = G__73908;
-i__73564 = G__73909;
+var G__74123 = cljs.core.next(seq__73647__$1);
+var G__74124 = null;
+var G__74125 = (0);
+var G__74126 = (0);
+seq__73647 = G__74123;
+chunk__73648 = G__74124;
+count__73649 = G__74125;
+i__73650 = G__74126;
 continue;
 }
 } else {
@@ -163,154 +163,154 @@ return cljs.test.test_var(bb_web_ds_tools.events.journeys_test.fsm_structure_tes
 bb_web_ds_tools.events.journeys_test.fsm_structure_test.cljs$lang$test = (function (){
 cljs.test.update_current_env_BANG_.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"testing-contexts","testing-contexts",-1485646523)], null),cljs.core.conj,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2(["FSM is fully connected and normalized"], 0));
 
-try{try{var values__2380__auto___73912 = (new cljs.core.List(null,bb_web_ds_tools.events.journeys.fsm,null,(1),null));
-var result__2381__auto___73913 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.map_QMARK_,values__2380__auto___73912);
-if(cljs.core.truth_(result__2381__auto___73913)){
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",23,new cljs.core.Keyword(null,"pass","pass",1574159993),9,81,cljs.core.list(new cljs.core.Symbol(null,"map?","map?",-1780568534,null),new cljs.core.Symbol("sut","fsm","sut/fsm",-1716365273,null)),81,cljs.core.cons(new cljs.core.Symbol(null,"map?","map?",-1780568534,null),values__2380__auto___73912),null]));
+try{try{var values__2380__auto___74130 = (new cljs.core.List(null,bb_web_ds_tools.events.journeys.fsm,null,(1),null));
+var result__2381__auto___74131 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.map_QMARK_,values__2380__auto___74130);
+if(cljs.core.truth_(result__2381__auto___74131)){
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",23,new cljs.core.Keyword(null,"pass","pass",1574159993),9,81,cljs.core.list(new cljs.core.Symbol(null,"map?","map?",-1780568534,null),new cljs.core.Symbol("sut","fsm","sut/fsm",-1716365273,null)),81,cljs.core.cons(new cljs.core.Symbol(null,"map?","map?",-1780568534,null),values__2380__auto___74130),null]));
 } else {
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",23,new cljs.core.Keyword(null,"fail","fail",1706214930),9,81,cljs.core.list(new cljs.core.Symbol(null,"map?","map?",-1780568534,null),new cljs.core.Symbol("sut","fsm","sut/fsm",-1716365273,null)),81,(new cljs.core.List(null,new cljs.core.Symbol(null,"not","not",1044554643,null),(new cljs.core.List(null,cljs.core.cons(new cljs.core.Symbol(null,"map?","map?",-1780568534,null),values__2380__auto___73912),null,(1),null)),(2),null)),null]));
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",23,new cljs.core.Keyword(null,"fail","fail",1706214930),9,81,cljs.core.list(new cljs.core.Symbol(null,"map?","map?",-1780568534,null),new cljs.core.Symbol("sut","fsm","sut/fsm",-1716365273,null)),81,(new cljs.core.List(null,new cljs.core.Symbol(null,"not","not",1044554643,null),(new cljs.core.List(null,cljs.core.cons(new cljs.core.Symbol(null,"map?","map?",-1780568534,null),values__2380__auto___74130),null,(1),null)),(2),null)),null]));
 }
 
-}catch (e73614){var t__2431__auto___73916 = e73614;
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",23,new cljs.core.Keyword(null,"error","error",-978969032),9,81,cljs.core.list(new cljs.core.Symbol(null,"map?","map?",-1780568534,null),new cljs.core.Symbol("sut","fsm","sut/fsm",-1716365273,null)),81,t__2431__auto___73916,null]));
+}catch (e73713){var t__2431__auto___74151 = e73713;
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",23,new cljs.core.Keyword(null,"error","error",-978969032),9,81,cljs.core.list(new cljs.core.Symbol(null,"map?","map?",-1780568534,null),new cljs.core.Symbol("sut","fsm","sut/fsm",-1716365273,null)),81,t__2431__auto___74151,null]));
 }
-var seq__73618 = cljs.core.seq(bb_web_ds_tools.events.journeys.fsm);
-var chunk__73619 = null;
-var count__73620 = (0);
-var i__73621 = (0);
+var seq__73719 = cljs.core.seq(bb_web_ds_tools.events.journeys.fsm);
+var chunk__73720 = null;
+var count__73721 = (0);
+var i__73722 = (0);
 while(true){
-if((i__73621 < count__73620)){
-var vec__73663 = chunk__73619.cljs$core$IIndexed$_nth$arity$2(null,i__73621);
-var event = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73663,(0),null);
-var transitions = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73663,(1),null);
-try{var values__2380__auto___73919 = (new cljs.core.List(null,bb_web_ds_tools.events.journeys.events,(new cljs.core.List(null,event,null,(1),null)),(2),null));
-var result__2381__auto___73921 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.contains_QMARK_,values__2380__auto___73919);
-if(cljs.core.truth_(result__2381__auto___73921)){
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",39,new cljs.core.Keyword(null,"pass","pass",1574159993),11,83,cljs.core.list(new cljs.core.Symbol(null,"contains?","contains?",-1676812576,null),new cljs.core.Symbol("sut","events","sut/events",-860949874,null),new cljs.core.Symbol(null,"event","event",1941966969,null)),83,cljs.core.cons(new cljs.core.Symbol(null,"contains?","contains?",-1676812576,null),values__2380__auto___73919),(""+"FSM node "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should be a valid event")]));
+if((i__73722 < count__73721)){
+var vec__73758 = chunk__73720.cljs$core$IIndexed$_nth$arity$2(null,i__73722);
+var event = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73758,(0),null);
+var transitions = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73758,(1),null);
+try{var values__2380__auto___74152 = (new cljs.core.List(null,bb_web_ds_tools.events.journeys.events,(new cljs.core.List(null,event,null,(1),null)),(2),null));
+var result__2381__auto___74153 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.contains_QMARK_,values__2380__auto___74152);
+if(cljs.core.truth_(result__2381__auto___74153)){
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",39,new cljs.core.Keyword(null,"pass","pass",1574159993),11,83,cljs.core.list(new cljs.core.Symbol(null,"contains?","contains?",-1676812576,null),new cljs.core.Symbol("sut","events","sut/events",-860949874,null),new cljs.core.Symbol(null,"event","event",1941966969,null)),83,cljs.core.cons(new cljs.core.Symbol(null,"contains?","contains?",-1676812576,null),values__2380__auto___74152),(""+"FSM node "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should be a valid event")]));
 } else {
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",39,new cljs.core.Keyword(null,"fail","fail",1706214930),11,83,cljs.core.list(new cljs.core.Symbol(null,"contains?","contains?",-1676812576,null),new cljs.core.Symbol("sut","events","sut/events",-860949874,null),new cljs.core.Symbol(null,"event","event",1941966969,null)),83,(new cljs.core.List(null,new cljs.core.Symbol(null,"not","not",1044554643,null),(new cljs.core.List(null,cljs.core.cons(new cljs.core.Symbol(null,"contains?","contains?",-1676812576,null),values__2380__auto___73919),null,(1),null)),(2),null)),(""+"FSM node "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should be a valid event")]));
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",39,new cljs.core.Keyword(null,"fail","fail",1706214930),11,83,cljs.core.list(new cljs.core.Symbol(null,"contains?","contains?",-1676812576,null),new cljs.core.Symbol("sut","events","sut/events",-860949874,null),new cljs.core.Symbol(null,"event","event",1941966969,null)),83,(new cljs.core.List(null,new cljs.core.Symbol(null,"not","not",1044554643,null),(new cljs.core.List(null,cljs.core.cons(new cljs.core.Symbol(null,"contains?","contains?",-1676812576,null),values__2380__auto___74152),null,(1),null)),(2),null)),(""+"FSM node "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should be a valid event")]));
 }
 
-}catch (e73667){var t__2431__auto___73923 = e73667;
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",39,new cljs.core.Keyword(null,"error","error",-978969032),11,83,cljs.core.list(new cljs.core.Symbol(null,"contains?","contains?",-1676812576,null),new cljs.core.Symbol("sut","events","sut/events",-860949874,null),new cljs.core.Symbol(null,"event","event",1941966969,null)),83,t__2431__auto___73923,(""+"FSM node "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should be a valid event")]));
+}catch (e73761){var t__2431__auto___74157 = e73761;
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",39,new cljs.core.Keyword(null,"error","error",-978969032),11,83,cljs.core.list(new cljs.core.Symbol(null,"contains?","contains?",-1676812576,null),new cljs.core.Symbol("sut","events","sut/events",-860949874,null),new cljs.core.Symbol(null,"event","event",1941966969,null)),83,t__2431__auto___74157,(""+"FSM node "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should be a valid event")]));
 }
-try{var values__2380__auto___73926 = (new cljs.core.List(null,cljs.core.empty_QMARK_(transitions),null,(1),null));
-var result__2381__auto___73927 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.not,values__2380__auto___73926);
-if(cljs.core.truth_(result__2381__auto___73927)){
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",37,new cljs.core.Keyword(null,"pass","pass",1574159993),11,84,cljs.core.list(new cljs.core.Symbol(null,"not","not",1044554643,null),cljs.core.list(new cljs.core.Symbol(null,"empty?","empty?",76408555,null),new cljs.core.Symbol(null,"transitions","transitions",-405684594,null))),84,cljs.core.cons(new cljs.core.Symbol(null,"not","not",1044554643,null),values__2380__auto___73926),(""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should have transitions")]));
+try{var values__2380__auto___74160 = (new cljs.core.List(null,cljs.core.empty_QMARK_(transitions),null,(1),null));
+var result__2381__auto___74161 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.not,values__2380__auto___74160);
+if(cljs.core.truth_(result__2381__auto___74161)){
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",37,new cljs.core.Keyword(null,"pass","pass",1574159993),11,84,cljs.core.list(new cljs.core.Symbol(null,"not","not",1044554643,null),cljs.core.list(new cljs.core.Symbol(null,"empty?","empty?",76408555,null),new cljs.core.Symbol(null,"transitions","transitions",-405684594,null))),84,cljs.core.cons(new cljs.core.Symbol(null,"not","not",1044554643,null),values__2380__auto___74160),(""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should have transitions")]));
 } else {
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",37,new cljs.core.Keyword(null,"fail","fail",1706214930),11,84,cljs.core.list(new cljs.core.Symbol(null,"not","not",1044554643,null),cljs.core.list(new cljs.core.Symbol(null,"empty?","empty?",76408555,null),new cljs.core.Symbol(null,"transitions","transitions",-405684594,null))),84,(new cljs.core.List(null,new cljs.core.Symbol(null,"not","not",1044554643,null),(new cljs.core.List(null,cljs.core.cons(new cljs.core.Symbol(null,"not","not",1044554643,null),values__2380__auto___73926),null,(1),null)),(2),null)),(""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should have transitions")]));
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",37,new cljs.core.Keyword(null,"fail","fail",1706214930),11,84,cljs.core.list(new cljs.core.Symbol(null,"not","not",1044554643,null),cljs.core.list(new cljs.core.Symbol(null,"empty?","empty?",76408555,null),new cljs.core.Symbol(null,"transitions","transitions",-405684594,null))),84,(new cljs.core.List(null,new cljs.core.Symbol(null,"not","not",1044554643,null),(new cljs.core.List(null,cljs.core.cons(new cljs.core.Symbol(null,"not","not",1044554643,null),values__2380__auto___74160),null,(1),null)),(2),null)),(""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should have transitions")]));
 }
 
-}catch (e73671){var t__2431__auto___73929 = e73671;
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",37,new cljs.core.Keyword(null,"error","error",-978969032),11,84,cljs.core.list(new cljs.core.Symbol(null,"not","not",1044554643,null),cljs.core.list(new cljs.core.Symbol(null,"empty?","empty?",76408555,null),new cljs.core.Symbol(null,"transitions","transitions",-405684594,null))),84,t__2431__auto___73929,(""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should have transitions")]));
+}catch (e73766){var t__2431__auto___74171 = e73766;
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",37,new cljs.core.Keyword(null,"error","error",-978969032),11,84,cljs.core.list(new cljs.core.Symbol(null,"not","not",1044554643,null),cljs.core.list(new cljs.core.Symbol(null,"empty?","empty?",76408555,null),new cljs.core.Symbol(null,"transitions","transitions",-405684594,null))),84,t__2431__auto___74171,(""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should have transitions")]));
 }
-var total_prob_73932 = cljs.core.reduce.cljs$core$IFn$_invoke$arity$2(cljs.core._PLUS_,cljs.core.vals(transitions));
-try{var values__2380__auto___73933 = (new cljs.core.List(null,total_prob_73932,(new cljs.core.List(null,0.9,null,(1),null)),(2),null));
-var result__2381__auto___73934 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core._GT_,values__2380__auto___73933);
-if(cljs.core.truth_(result__2381__auto___73934)){
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",32,new cljs.core.Keyword(null,"pass","pass",1574159993),13,87,cljs.core.list(new cljs.core.Symbol(null,">",">",1085014381,null),new cljs.core.Symbol(null,"total-prob","total-prob",1947777906,null),0.9),87,cljs.core.cons(new cljs.core.Symbol(null,">",">",1085014381,null),values__2380__auto___73933),(""+"Probabilities for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should sum to ~1.0")]));
+var total_prob_74172 = cljs.core.reduce.cljs$core$IFn$_invoke$arity$2(cljs.core._PLUS_,cljs.core.vals(transitions));
+try{var values__2380__auto___74173 = (new cljs.core.List(null,total_prob_74172,(new cljs.core.List(null,0.9,null,(1),null)),(2),null));
+var result__2381__auto___74174 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core._GT_,values__2380__auto___74173);
+if(cljs.core.truth_(result__2381__auto___74174)){
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",32,new cljs.core.Keyword(null,"pass","pass",1574159993),13,87,cljs.core.list(new cljs.core.Symbol(null,">",">",1085014381,null),new cljs.core.Symbol(null,"total-prob","total-prob",1947777906,null),0.9),87,cljs.core.cons(new cljs.core.Symbol(null,">",">",1085014381,null),values__2380__auto___74173),(""+"Probabilities for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should sum to ~1.0")]));
 } else {
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",32,new cljs.core.Keyword(null,"fail","fail",1706214930),13,87,cljs.core.list(new cljs.core.Symbol(null,">",">",1085014381,null),new cljs.core.Symbol(null,"total-prob","total-prob",1947777906,null),0.9),87,(new cljs.core.List(null,new cljs.core.Symbol(null,"not","not",1044554643,null),(new cljs.core.List(null,cljs.core.cons(new cljs.core.Symbol(null,">",">",1085014381,null),values__2380__auto___73933),null,(1),null)),(2),null)),(""+"Probabilities for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should sum to ~1.0")]));
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",32,new cljs.core.Keyword(null,"fail","fail",1706214930),13,87,cljs.core.list(new cljs.core.Symbol(null,">",">",1085014381,null),new cljs.core.Symbol(null,"total-prob","total-prob",1947777906,null),0.9),87,(new cljs.core.List(null,new cljs.core.Symbol(null,"not","not",1044554643,null),(new cljs.core.List(null,cljs.core.cons(new cljs.core.Symbol(null,">",">",1085014381,null),values__2380__auto___74173),null,(1),null)),(2),null)),(""+"Probabilities for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should sum to ~1.0")]));
 }
 
-}catch (e73677){var t__2431__auto___73938 = e73677;
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",32,new cljs.core.Keyword(null,"error","error",-978969032),13,87,cljs.core.list(new cljs.core.Symbol(null,">",">",1085014381,null),new cljs.core.Symbol(null,"total-prob","total-prob",1947777906,null),0.9),87,t__2431__auto___73938,(""+"Probabilities for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should sum to ~1.0")]));
+}catch (e73771){var t__2431__auto___74179 = e73771;
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",32,new cljs.core.Keyword(null,"error","error",-978969032),13,87,cljs.core.list(new cljs.core.Symbol(null,">",">",1085014381,null),new cljs.core.Symbol(null,"total-prob","total-prob",1947777906,null),0.9),87,t__2431__auto___74179,(""+"Probabilities for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should sum to ~1.0")]));
 }
-try{var values__2380__auto___73939 = (new cljs.core.List(null,total_prob_73932,(new cljs.core.List(null,1.1,null,(1),null)),(2),null));
-var result__2381__auto___73940 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core._LT_,values__2380__auto___73939);
-if(cljs.core.truth_(result__2381__auto___73940)){
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",32,new cljs.core.Keyword(null,"pass","pass",1574159993),13,88,cljs.core.list(new cljs.core.Symbol(null,"<","<",993667236,null),new cljs.core.Symbol(null,"total-prob","total-prob",1947777906,null),1.1),88,cljs.core.cons(new cljs.core.Symbol(null,"<","<",993667236,null),values__2380__auto___73939),(""+"Probabilities for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should sum to ~1.0")]));
+try{var values__2380__auto___74180 = (new cljs.core.List(null,total_prob_74172,(new cljs.core.List(null,1.1,null,(1),null)),(2),null));
+var result__2381__auto___74181 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core._LT_,values__2380__auto___74180);
+if(cljs.core.truth_(result__2381__auto___74181)){
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",32,new cljs.core.Keyword(null,"pass","pass",1574159993),13,88,cljs.core.list(new cljs.core.Symbol(null,"<","<",993667236,null),new cljs.core.Symbol(null,"total-prob","total-prob",1947777906,null),1.1),88,cljs.core.cons(new cljs.core.Symbol(null,"<","<",993667236,null),values__2380__auto___74180),(""+"Probabilities for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should sum to ~1.0")]));
 } else {
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",32,new cljs.core.Keyword(null,"fail","fail",1706214930),13,88,cljs.core.list(new cljs.core.Symbol(null,"<","<",993667236,null),new cljs.core.Symbol(null,"total-prob","total-prob",1947777906,null),1.1),88,(new cljs.core.List(null,new cljs.core.Symbol(null,"not","not",1044554643,null),(new cljs.core.List(null,cljs.core.cons(new cljs.core.Symbol(null,"<","<",993667236,null),values__2380__auto___73939),null,(1),null)),(2),null)),(""+"Probabilities for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should sum to ~1.0")]));
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",32,new cljs.core.Keyword(null,"fail","fail",1706214930),13,88,cljs.core.list(new cljs.core.Symbol(null,"<","<",993667236,null),new cljs.core.Symbol(null,"total-prob","total-prob",1947777906,null),1.1),88,(new cljs.core.List(null,new cljs.core.Symbol(null,"not","not",1044554643,null),(new cljs.core.List(null,cljs.core.cons(new cljs.core.Symbol(null,"<","<",993667236,null),values__2380__auto___74180),null,(1),null)),(2),null)),(""+"Probabilities for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should sum to ~1.0")]));
 }
 
-}catch (e73681){var t__2431__auto___73944 = e73681;
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",32,new cljs.core.Keyword(null,"error","error",-978969032),13,88,cljs.core.list(new cljs.core.Symbol(null,"<","<",993667236,null),new cljs.core.Symbol(null,"total-prob","total-prob",1947777906,null),1.1),88,t__2431__auto___73944,(""+"Probabilities for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should sum to ~1.0")]));
+}catch (e73774){var t__2431__auto___74186 = e73774;
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",32,new cljs.core.Keyword(null,"error","error",-978969032),13,88,cljs.core.list(new cljs.core.Symbol(null,"<","<",993667236,null),new cljs.core.Symbol(null,"total-prob","total-prob",1947777906,null),1.1),88,t__2431__auto___74186,(""+"Probabilities for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should sum to ~1.0")]));
 }
 
-var G__73945 = seq__73618;
-var G__73946 = chunk__73619;
-var G__73947 = count__73620;
-var G__73948 = (i__73621 + (1));
-seq__73618 = G__73945;
-chunk__73619 = G__73946;
-count__73620 = G__73947;
-i__73621 = G__73948;
+var G__74188 = seq__73719;
+var G__74189 = chunk__73720;
+var G__74190 = count__73721;
+var G__74191 = (i__73722 + (1));
+seq__73719 = G__74188;
+chunk__73720 = G__74189;
+count__73721 = G__74190;
+i__73722 = G__74191;
 continue;
 } else {
-var temp__5825__auto__ = cljs.core.seq(seq__73618);
+var temp__5825__auto__ = cljs.core.seq(seq__73719);
 if(temp__5825__auto__){
-var seq__73618__$1 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(seq__73618__$1)){
-var c__5694__auto__ = cljs.core.chunk_first(seq__73618__$1);
-var G__73949 = cljs.core.chunk_rest(seq__73618__$1);
-var G__73950 = c__5694__auto__;
-var G__73951 = cljs.core.count(c__5694__auto__);
-var G__73952 = (0);
-seq__73618 = G__73949;
-chunk__73619 = G__73950;
-count__73620 = G__73951;
-i__73621 = G__73952;
+var seq__73719__$1 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(seq__73719__$1)){
+var c__5694__auto__ = cljs.core.chunk_first(seq__73719__$1);
+var G__74194 = cljs.core.chunk_rest(seq__73719__$1);
+var G__74195 = c__5694__auto__;
+var G__74196 = cljs.core.count(c__5694__auto__);
+var G__74197 = (0);
+seq__73719 = G__74194;
+chunk__73720 = G__74195;
+count__73721 = G__74196;
+i__73722 = G__74197;
 continue;
 } else {
-var vec__73685 = cljs.core.first(seq__73618__$1);
-var event = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73685,(0),null);
-var transitions = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73685,(1),null);
-try{var values__2380__auto___73954 = (new cljs.core.List(null,bb_web_ds_tools.events.journeys.events,(new cljs.core.List(null,event,null,(1),null)),(2),null));
-var result__2381__auto___73955 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.contains_QMARK_,values__2380__auto___73954);
-if(cljs.core.truth_(result__2381__auto___73955)){
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",39,new cljs.core.Keyword(null,"pass","pass",1574159993),11,83,cljs.core.list(new cljs.core.Symbol(null,"contains?","contains?",-1676812576,null),new cljs.core.Symbol("sut","events","sut/events",-860949874,null),new cljs.core.Symbol(null,"event","event",1941966969,null)),83,cljs.core.cons(new cljs.core.Symbol(null,"contains?","contains?",-1676812576,null),values__2380__auto___73954),(""+"FSM node "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should be a valid event")]));
+var vec__73782 = cljs.core.first(seq__73719__$1);
+var event = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73782,(0),null);
+var transitions = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73782,(1),null);
+try{var values__2380__auto___74199 = (new cljs.core.List(null,bb_web_ds_tools.events.journeys.events,(new cljs.core.List(null,event,null,(1),null)),(2),null));
+var result__2381__auto___74200 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.contains_QMARK_,values__2380__auto___74199);
+if(cljs.core.truth_(result__2381__auto___74200)){
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",39,new cljs.core.Keyword(null,"pass","pass",1574159993),11,83,cljs.core.list(new cljs.core.Symbol(null,"contains?","contains?",-1676812576,null),new cljs.core.Symbol("sut","events","sut/events",-860949874,null),new cljs.core.Symbol(null,"event","event",1941966969,null)),83,cljs.core.cons(new cljs.core.Symbol(null,"contains?","contains?",-1676812576,null),values__2380__auto___74199),(""+"FSM node "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should be a valid event")]));
 } else {
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",39,new cljs.core.Keyword(null,"fail","fail",1706214930),11,83,cljs.core.list(new cljs.core.Symbol(null,"contains?","contains?",-1676812576,null),new cljs.core.Symbol("sut","events","sut/events",-860949874,null),new cljs.core.Symbol(null,"event","event",1941966969,null)),83,(new cljs.core.List(null,new cljs.core.Symbol(null,"not","not",1044554643,null),(new cljs.core.List(null,cljs.core.cons(new cljs.core.Symbol(null,"contains?","contains?",-1676812576,null),values__2380__auto___73954),null,(1),null)),(2),null)),(""+"FSM node "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should be a valid event")]));
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",39,new cljs.core.Keyword(null,"fail","fail",1706214930),11,83,cljs.core.list(new cljs.core.Symbol(null,"contains?","contains?",-1676812576,null),new cljs.core.Symbol("sut","events","sut/events",-860949874,null),new cljs.core.Symbol(null,"event","event",1941966969,null)),83,(new cljs.core.List(null,new cljs.core.Symbol(null,"not","not",1044554643,null),(new cljs.core.List(null,cljs.core.cons(new cljs.core.Symbol(null,"contains?","contains?",-1676812576,null),values__2380__auto___74199),null,(1),null)),(2),null)),(""+"FSM node "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should be a valid event")]));
 }
 
-}catch (e73689){var t__2431__auto___73958 = e73689;
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",39,new cljs.core.Keyword(null,"error","error",-978969032),11,83,cljs.core.list(new cljs.core.Symbol(null,"contains?","contains?",-1676812576,null),new cljs.core.Symbol("sut","events","sut/events",-860949874,null),new cljs.core.Symbol(null,"event","event",1941966969,null)),83,t__2431__auto___73958,(""+"FSM node "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should be a valid event")]));
+}catch (e73785){var t__2431__auto___74218 = e73785;
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",39,new cljs.core.Keyword(null,"error","error",-978969032),11,83,cljs.core.list(new cljs.core.Symbol(null,"contains?","contains?",-1676812576,null),new cljs.core.Symbol("sut","events","sut/events",-860949874,null),new cljs.core.Symbol(null,"event","event",1941966969,null)),83,t__2431__auto___74218,(""+"FSM node "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should be a valid event")]));
 }
-try{var values__2380__auto___73962 = (new cljs.core.List(null,cljs.core.empty_QMARK_(transitions),null,(1),null));
-var result__2381__auto___73963 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.not,values__2380__auto___73962);
-if(cljs.core.truth_(result__2381__auto___73963)){
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",37,new cljs.core.Keyword(null,"pass","pass",1574159993),11,84,cljs.core.list(new cljs.core.Symbol(null,"not","not",1044554643,null),cljs.core.list(new cljs.core.Symbol(null,"empty?","empty?",76408555,null),new cljs.core.Symbol(null,"transitions","transitions",-405684594,null))),84,cljs.core.cons(new cljs.core.Symbol(null,"not","not",1044554643,null),values__2380__auto___73962),(""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should have transitions")]));
+try{var values__2380__auto___74219 = (new cljs.core.List(null,cljs.core.empty_QMARK_(transitions),null,(1),null));
+var result__2381__auto___74220 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.not,values__2380__auto___74219);
+if(cljs.core.truth_(result__2381__auto___74220)){
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",37,new cljs.core.Keyword(null,"pass","pass",1574159993),11,84,cljs.core.list(new cljs.core.Symbol(null,"not","not",1044554643,null),cljs.core.list(new cljs.core.Symbol(null,"empty?","empty?",76408555,null),new cljs.core.Symbol(null,"transitions","transitions",-405684594,null))),84,cljs.core.cons(new cljs.core.Symbol(null,"not","not",1044554643,null),values__2380__auto___74219),(""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should have transitions")]));
 } else {
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",37,new cljs.core.Keyword(null,"fail","fail",1706214930),11,84,cljs.core.list(new cljs.core.Symbol(null,"not","not",1044554643,null),cljs.core.list(new cljs.core.Symbol(null,"empty?","empty?",76408555,null),new cljs.core.Symbol(null,"transitions","transitions",-405684594,null))),84,(new cljs.core.List(null,new cljs.core.Symbol(null,"not","not",1044554643,null),(new cljs.core.List(null,cljs.core.cons(new cljs.core.Symbol(null,"not","not",1044554643,null),values__2380__auto___73962),null,(1),null)),(2),null)),(""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should have transitions")]));
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",37,new cljs.core.Keyword(null,"fail","fail",1706214930),11,84,cljs.core.list(new cljs.core.Symbol(null,"not","not",1044554643,null),cljs.core.list(new cljs.core.Symbol(null,"empty?","empty?",76408555,null),new cljs.core.Symbol(null,"transitions","transitions",-405684594,null))),84,(new cljs.core.List(null,new cljs.core.Symbol(null,"not","not",1044554643,null),(new cljs.core.List(null,cljs.core.cons(new cljs.core.Symbol(null,"not","not",1044554643,null),values__2380__auto___74219),null,(1),null)),(2),null)),(""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should have transitions")]));
 }
 
-}catch (e73693){var t__2431__auto___73965 = e73693;
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",37,new cljs.core.Keyword(null,"error","error",-978969032),11,84,cljs.core.list(new cljs.core.Symbol(null,"not","not",1044554643,null),cljs.core.list(new cljs.core.Symbol(null,"empty?","empty?",76408555,null),new cljs.core.Symbol(null,"transitions","transitions",-405684594,null))),84,t__2431__auto___73965,(""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should have transitions")]));
+}catch (e73788){var t__2431__auto___74225 = e73788;
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",37,new cljs.core.Keyword(null,"error","error",-978969032),11,84,cljs.core.list(new cljs.core.Symbol(null,"not","not",1044554643,null),cljs.core.list(new cljs.core.Symbol(null,"empty?","empty?",76408555,null),new cljs.core.Symbol(null,"transitions","transitions",-405684594,null))),84,t__2431__auto___74225,(""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should have transitions")]));
 }
-var total_prob_73968 = cljs.core.reduce.cljs$core$IFn$_invoke$arity$2(cljs.core._PLUS_,cljs.core.vals(transitions));
-try{var values__2380__auto___73969 = (new cljs.core.List(null,total_prob_73968,(new cljs.core.List(null,0.9,null,(1),null)),(2),null));
-var result__2381__auto___73970 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core._GT_,values__2380__auto___73969);
-if(cljs.core.truth_(result__2381__auto___73970)){
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",32,new cljs.core.Keyword(null,"pass","pass",1574159993),13,87,cljs.core.list(new cljs.core.Symbol(null,">",">",1085014381,null),new cljs.core.Symbol(null,"total-prob","total-prob",1947777906,null),0.9),87,cljs.core.cons(new cljs.core.Symbol(null,">",">",1085014381,null),values__2380__auto___73969),(""+"Probabilities for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should sum to ~1.0")]));
+var total_prob_74226 = cljs.core.reduce.cljs$core$IFn$_invoke$arity$2(cljs.core._PLUS_,cljs.core.vals(transitions));
+try{var values__2380__auto___74228 = (new cljs.core.List(null,total_prob_74226,(new cljs.core.List(null,0.9,null,(1),null)),(2),null));
+var result__2381__auto___74229 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core._GT_,values__2380__auto___74228);
+if(cljs.core.truth_(result__2381__auto___74229)){
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",32,new cljs.core.Keyword(null,"pass","pass",1574159993),13,87,cljs.core.list(new cljs.core.Symbol(null,">",">",1085014381,null),new cljs.core.Symbol(null,"total-prob","total-prob",1947777906,null),0.9),87,cljs.core.cons(new cljs.core.Symbol(null,">",">",1085014381,null),values__2380__auto___74228),(""+"Probabilities for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should sum to ~1.0")]));
 } else {
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",32,new cljs.core.Keyword(null,"fail","fail",1706214930),13,87,cljs.core.list(new cljs.core.Symbol(null,">",">",1085014381,null),new cljs.core.Symbol(null,"total-prob","total-prob",1947777906,null),0.9),87,(new cljs.core.List(null,new cljs.core.Symbol(null,"not","not",1044554643,null),(new cljs.core.List(null,cljs.core.cons(new cljs.core.Symbol(null,">",">",1085014381,null),values__2380__auto___73969),null,(1),null)),(2),null)),(""+"Probabilities for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should sum to ~1.0")]));
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",32,new cljs.core.Keyword(null,"fail","fail",1706214930),13,87,cljs.core.list(new cljs.core.Symbol(null,">",">",1085014381,null),new cljs.core.Symbol(null,"total-prob","total-prob",1947777906,null),0.9),87,(new cljs.core.List(null,new cljs.core.Symbol(null,"not","not",1044554643,null),(new cljs.core.List(null,cljs.core.cons(new cljs.core.Symbol(null,">",">",1085014381,null),values__2380__auto___74228),null,(1),null)),(2),null)),(""+"Probabilities for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should sum to ~1.0")]));
 }
 
-}catch (e73699){var t__2431__auto___73974 = e73699;
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",32,new cljs.core.Keyword(null,"error","error",-978969032),13,87,cljs.core.list(new cljs.core.Symbol(null,">",">",1085014381,null),new cljs.core.Symbol(null,"total-prob","total-prob",1947777906,null),0.9),87,t__2431__auto___73974,(""+"Probabilities for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should sum to ~1.0")]));
+}catch (e73793){var t__2431__auto___74233 = e73793;
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",32,new cljs.core.Keyword(null,"error","error",-978969032),13,87,cljs.core.list(new cljs.core.Symbol(null,">",">",1085014381,null),new cljs.core.Symbol(null,"total-prob","total-prob",1947777906,null),0.9),87,t__2431__auto___74233,(""+"Probabilities for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should sum to ~1.0")]));
 }
-try{var values__2380__auto___73975 = (new cljs.core.List(null,total_prob_73968,(new cljs.core.List(null,1.1,null,(1),null)),(2),null));
-var result__2381__auto___73976 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core._LT_,values__2380__auto___73975);
-if(cljs.core.truth_(result__2381__auto___73976)){
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",32,new cljs.core.Keyword(null,"pass","pass",1574159993),13,88,cljs.core.list(new cljs.core.Symbol(null,"<","<",993667236,null),new cljs.core.Symbol(null,"total-prob","total-prob",1947777906,null),1.1),88,cljs.core.cons(new cljs.core.Symbol(null,"<","<",993667236,null),values__2380__auto___73975),(""+"Probabilities for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should sum to ~1.0")]));
+try{var values__2380__auto___74235 = (new cljs.core.List(null,total_prob_74226,(new cljs.core.List(null,1.1,null,(1),null)),(2),null));
+var result__2381__auto___74236 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core._LT_,values__2380__auto___74235);
+if(cljs.core.truth_(result__2381__auto___74236)){
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",32,new cljs.core.Keyword(null,"pass","pass",1574159993),13,88,cljs.core.list(new cljs.core.Symbol(null,"<","<",993667236,null),new cljs.core.Symbol(null,"total-prob","total-prob",1947777906,null),1.1),88,cljs.core.cons(new cljs.core.Symbol(null,"<","<",993667236,null),values__2380__auto___74235),(""+"Probabilities for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should sum to ~1.0")]));
 } else {
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",32,new cljs.core.Keyword(null,"fail","fail",1706214930),13,88,cljs.core.list(new cljs.core.Symbol(null,"<","<",993667236,null),new cljs.core.Symbol(null,"total-prob","total-prob",1947777906,null),1.1),88,(new cljs.core.List(null,new cljs.core.Symbol(null,"not","not",1044554643,null),(new cljs.core.List(null,cljs.core.cons(new cljs.core.Symbol(null,"<","<",993667236,null),values__2380__auto___73975),null,(1),null)),(2),null)),(""+"Probabilities for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should sum to ~1.0")]));
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",32,new cljs.core.Keyword(null,"fail","fail",1706214930),13,88,cljs.core.list(new cljs.core.Symbol(null,"<","<",993667236,null),new cljs.core.Symbol(null,"total-prob","total-prob",1947777906,null),1.1),88,(new cljs.core.List(null,new cljs.core.Symbol(null,"not","not",1044554643,null),(new cljs.core.List(null,cljs.core.cons(new cljs.core.Symbol(null,"<","<",993667236,null),values__2380__auto___74235),null,(1),null)),(2),null)),(""+"Probabilities for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should sum to ~1.0")]));
 }
 
-}catch (e73703){var t__2431__auto___73980 = e73703;
-cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",32,new cljs.core.Keyword(null,"error","error",-978969032),13,88,cljs.core.list(new cljs.core.Symbol(null,"<","<",993667236,null),new cljs.core.Symbol(null,"total-prob","total-prob",1947777906,null),1.1),88,t__2431__auto___73980,(""+"Probabilities for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should sum to ~1.0")]));
+}catch (e73801){var t__2431__auto___74256 = e73801;
+cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",32,new cljs.core.Keyword(null,"error","error",-978969032),13,88,cljs.core.list(new cljs.core.Symbol(null,"<","<",993667236,null),new cljs.core.Symbol(null,"total-prob","total-prob",1947777906,null),1.1),88,t__2431__auto___74256,(""+"Probabilities for "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event)+" should sum to ~1.0")]));
 }
 
-var G__73981 = cljs.core.next(seq__73618__$1);
-var G__73982 = null;
-var G__73983 = (0);
-var G__73984 = (0);
-seq__73618 = G__73981;
-chunk__73619 = G__73982;
-count__73620 = G__73983;
-i__73621 = G__73984;
+var G__74258 = cljs.core.next(seq__73719__$1);
+var G__74259 = null;
+var G__74260 = (0);
+var G__74261 = (0);
+seq__73719 = G__74258;
+chunk__73720 = G__74259;
+count__73721 = G__74260;
+i__73722 = G__74261;
 continue;
 }
 } else {
@@ -402,108 +402,108 @@ re_frame.core.reg_fx(new cljs.core.Keyword("bb-web-ds-tools.views.datasets","fet
 return null;
 }));
 
-try{var seq__73723_73994 = cljs.core.seq(cljs.core.map_indexed.cljs$core$IFn$_invoke$arity$2(cljs.core.vector,journey));
-var chunk__73724_73995 = null;
-var count__73725_73996 = (0);
-var i__73726_73997 = (0);
+try{var seq__73814_74298 = cljs.core.seq(cljs.core.map_indexed.cljs$core$IFn$_invoke$arity$2(cljs.core.vector,journey));
+var chunk__73815_74299 = null;
+var count__73816_74300 = (0);
+var i__73817_74301 = (0);
 while(true){
-if((i__73726_73997 < count__73725_73996)){
-var vec__73787_73999 = chunk__73724_73995.cljs$core$IIndexed$_nth$arity$2(null,i__73726_73997);
-var i_74000 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73787_73999,(0),null);
-var vec__73790_74001 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73787_73999,(1),null);
-var event_74003 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73790_74001,(0),null);
-var args_74005 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73790_74001,(1),null);
-try{re_frame.core.dispatch(cljs.core.into.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [event_74003], null),args_74005));
+if((i__73817_74301 < count__73816_74300)){
+var vec__73874_74302 = chunk__73815_74299.cljs$core$IIndexed$_nth$arity$2(null,i__73817_74301);
+var i_74303 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73874_74302,(0),null);
+var vec__73877_74304 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73874_74302,(1),null);
+var event_74305 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73877_74304,(0),null);
+var args_74306 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73877_74304,(1),null);
+try{re_frame.core.dispatch(cljs.core.into.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [event_74305], null),args_74306));
 
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(event_74003,new cljs.core.Keyword("bb-web-ds-tools.core","navigate","bb-web-ds-tools.core/navigate",-787989557))){
-var vec__73795_74006 = args_74005;
-var route_name_74007 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73795_74006,(0),null);
-var params_74008 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73795_74006,(1),null);
-var query_74009 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73795_74006,(2),null);
-re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.core","navigated","bb-web-ds-tools.core/navigated",386373854),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"data","data",-232669377),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"name","name",1843675177),route_name_74007], null),new cljs.core.Keyword(null,"path-params","path-params",-48130597),params_74008,new cljs.core.Keyword(null,"query-params","query-params",900640534),query_74009], null)], null));
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(event_74305,new cljs.core.Keyword("bb-web-ds-tools.core","navigate","bb-web-ds-tools.core/navigate",-787989557))){
+var vec__73884_74309 = args_74306;
+var route_name_74310 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73884_74309,(0),null);
+var params_74311 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73884_74309,(1),null);
+var query_74312 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73884_74309,(2),null);
+re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.core","navigated","bb-web-ds-tools.core/navigated",386373854),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"data","data",-232669377),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"name","name",1843675177),route_name_74310], null),new cljs.core.Keyword(null,"path-params","path-params",-48130597),params_74311,new cljs.core.Keyword(null,"query-params","query-params",900640534),query_74312], null)], null));
 } else {
 }
 
-var current_route_match_74011 = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.core","current-route","bb-web-ds-tools.core/current-route",-183395378)], null)));
-var current_route_name_74012 = cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(current_route_match_74011,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"data","data",-232669377),new cljs.core.Keyword(null,"name","name",1843675177)], null));
-var event_def_74013 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.events.journeys.events,event_74003);
-var expected_route_74014 = new cljs.core.Keyword(null,"route","route",329891309).cljs$core$IFn$_invoke$arity$1(event_def_74013);
-if(cljs.core.truth_((function (){var and__5160__auto__ = expected_route_74014;
+var current_route_match_74315 = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.core","current-route","bb-web-ds-tools.core/current-route",-183395378)], null)));
+var current_route_name_74316 = cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(current_route_match_74315,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"data","data",-232669377),new cljs.core.Keyword(null,"name","name",1843675177)], null));
+var event_def_74317 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.events.journeys.events,event_74305);
+var expected_route_74318 = new cljs.core.Keyword(null,"route","route",329891309).cljs$core$IFn$_invoke$arity$1(event_def_74317);
+if(cljs.core.truth_((function (){var and__5160__auto__ = expected_route_74318;
 if(cljs.core.truth_(and__5160__auto__)){
-return cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(expected_route_74014,new cljs.core.Keyword(null,"global","global",93595047));
+return cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(expected_route_74318,new cljs.core.Keyword(null,"global","global",93595047));
 } else {
 return and__5160__auto__;
 }
 })())){
-if(cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(expected_route_74014,current_route_name_74012)){
-throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event_74003)+" expects route "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(expected_route_74014)+" but got "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(current_route_name_74012)),cljs.core.PersistentArrayMap.EMPTY);
+if(cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(expected_route_74318,current_route_name_74316)){
+throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event_74305)+" expects route "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(expected_route_74318)+" but got "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(current_route_name_74316)),cljs.core.PersistentArrayMap.EMPTY);
 } else {
 }
 } else {
 }
 
-var temp__5825__auto___74018 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.events.journeys_test.view_subscriptions,current_route_name_74012);
-if(cljs.core.truth_(temp__5825__auto___74018)){
-var subs_74019 = temp__5825__auto___74018;
-var seq__73800_74020 = cljs.core.seq(subs_74019);
-var chunk__73801_74021 = null;
-var count__73802_74022 = (0);
-var i__73803_74023 = (0);
+var temp__5825__auto___74319 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.events.journeys_test.view_subscriptions,current_route_name_74316);
+if(cljs.core.truth_(temp__5825__auto___74319)){
+var subs_74321 = temp__5825__auto___74319;
+var seq__73907_74322 = cljs.core.seq(subs_74321);
+var chunk__73908_74323 = null;
+var count__73909_74324 = (0);
+var i__73910_74325 = (0);
 while(true){
-if((i__73803_74023 < count__73802_74022)){
-var sub_74024 = chunk__73801_74021.cljs$core$IIndexed$_nth$arity$2(null,i__73803_74023);
-try{var val_74026 = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [sub_74024], null)));
-if((val_74026 == null)){
-throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"Subscription "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sub_74024)+" should return a value for route "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(current_route_name_74012)),cljs.core.PersistentArrayMap.EMPTY);
+if((i__73910_74325 < count__73909_74324)){
+var sub_74326 = chunk__73908_74323.cljs$core$IIndexed$_nth$arity$2(null,i__73910_74325);
+try{var val_74327 = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [sub_74326], null)));
+if((val_74327 == null)){
+throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"Subscription "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sub_74326)+" should return a value for route "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(current_route_name_74316)),cljs.core.PersistentArrayMap.EMPTY);
 } else {
 }
-}catch (e73813){var e_74027 = e73813;
-throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$3((""+"Error checking subscription "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sub_74024)+" at route "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(current_route_name_74012)),cljs.core.PersistentArrayMap.EMPTY,e_74027);
-}
-
-var G__74028 = seq__73800_74020;
-var G__74029 = chunk__73801_74021;
-var G__74030 = count__73802_74022;
-var G__74031 = (i__73803_74023 + (1));
-seq__73800_74020 = G__74028;
-chunk__73801_74021 = G__74029;
-count__73802_74022 = G__74030;
-i__73803_74023 = G__74031;
-continue;
-} else {
-var temp__5825__auto___74034__$1 = cljs.core.seq(seq__73800_74020);
-if(temp__5825__auto___74034__$1){
-var seq__73800_74035__$1 = temp__5825__auto___74034__$1;
-if(cljs.core.chunked_seq_QMARK_(seq__73800_74035__$1)){
-var c__5694__auto___74036 = cljs.core.chunk_first(seq__73800_74035__$1);
-var G__74037 = cljs.core.chunk_rest(seq__73800_74035__$1);
-var G__74038 = c__5694__auto___74036;
-var G__74039 = cljs.core.count(c__5694__auto___74036);
-var G__74040 = (0);
-seq__73800_74020 = G__74037;
-chunk__73801_74021 = G__74038;
-count__73802_74022 = G__74039;
-i__73803_74023 = G__74040;
-continue;
-} else {
-var sub_74041 = cljs.core.first(seq__73800_74035__$1);
-try{var val_74042 = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [sub_74041], null)));
-if((val_74042 == null)){
-throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"Subscription "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sub_74041)+" should return a value for route "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(current_route_name_74012)),cljs.core.PersistentArrayMap.EMPTY);
-} else {
-}
-}catch (e73816){var e_74043 = e73816;
-throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$3((""+"Error checking subscription "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sub_74041)+" at route "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(current_route_name_74012)),cljs.core.PersistentArrayMap.EMPTY,e_74043);
+}catch (e73921){var e_74328 = e73921;
+throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$3((""+"Error checking subscription "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sub_74326)+" at route "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(current_route_name_74316)),cljs.core.PersistentArrayMap.EMPTY,e_74328);
 }
 
-var G__74044 = cljs.core.next(seq__73800_74035__$1);
-var G__74045 = null;
-var G__74046 = (0);
-var G__74047 = (0);
-seq__73800_74020 = G__74044;
-chunk__73801_74021 = G__74045;
-count__73802_74022 = G__74046;
-i__73803_74023 = G__74047;
+var G__74329 = seq__73907_74322;
+var G__74330 = chunk__73908_74323;
+var G__74331 = count__73909_74324;
+var G__74332 = (i__73910_74325 + (1));
+seq__73907_74322 = G__74329;
+chunk__73908_74323 = G__74330;
+count__73909_74324 = G__74331;
+i__73910_74325 = G__74332;
+continue;
+} else {
+var temp__5825__auto___74333__$1 = cljs.core.seq(seq__73907_74322);
+if(temp__5825__auto___74333__$1){
+var seq__73907_74334__$1 = temp__5825__auto___74333__$1;
+if(cljs.core.chunked_seq_QMARK_(seq__73907_74334__$1)){
+var c__5694__auto___74335 = cljs.core.chunk_first(seq__73907_74334__$1);
+var G__74336 = cljs.core.chunk_rest(seq__73907_74334__$1);
+var G__74337 = c__5694__auto___74335;
+var G__74338 = cljs.core.count(c__5694__auto___74335);
+var G__74339 = (0);
+seq__73907_74322 = G__74336;
+chunk__73908_74323 = G__74337;
+count__73909_74324 = G__74338;
+i__73910_74325 = G__74339;
+continue;
+} else {
+var sub_74342 = cljs.core.first(seq__73907_74334__$1);
+try{var val_74343 = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [sub_74342], null)));
+if((val_74343 == null)){
+throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"Subscription "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sub_74342)+" should return a value for route "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(current_route_name_74316)),cljs.core.PersistentArrayMap.EMPTY);
+} else {
+}
+}catch (e73939){var e_74344 = e73939;
+throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$3((""+"Error checking subscription "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sub_74342)+" at route "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(current_route_name_74316)),cljs.core.PersistentArrayMap.EMPTY,e_74344);
+}
+
+var G__74345 = cljs.core.next(seq__73907_74334__$1);
+var G__74346 = null;
+var G__74347 = (0);
+var G__74348 = (0);
+seq__73907_74322 = G__74345;
+chunk__73908_74323 = G__74346;
+count__73909_74324 = G__74347;
+i__73910_74325 = G__74348;
 continue;
 }
 } else {
@@ -513,131 +513,131 @@ break;
 }
 } else {
 }
-}catch (e73793){var e_74049 = e73793;
-throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$3((""+"Error at step "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(i_74000)+": "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event_74003)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(args_74005)),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"step","step",1288888124),i_74000,new cljs.core.Keyword(null,"event","event",301435442),event_74003,new cljs.core.Keyword(null,"args","args",1315556576),args_74005], null),e_74049);
+}catch (e73883){var e_74349 = e73883;
+throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$3((""+"Error at step "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(i_74303)+": "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event_74305)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(args_74306)),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"step","step",1288888124),i_74303,new cljs.core.Keyword(null,"event","event",301435442),event_74305,new cljs.core.Keyword(null,"args","args",1315556576),args_74306], null),e_74349);
 }
 
-var G__74052 = seq__73723_73994;
-var G__74053 = chunk__73724_73995;
-var G__74054 = count__73725_73996;
-var G__74055 = (i__73726_73997 + (1));
-seq__73723_73994 = G__74052;
-chunk__73724_73995 = G__74053;
-count__73725_73996 = G__74054;
-i__73726_73997 = G__74055;
+var G__74350 = seq__73814_74298;
+var G__74351 = chunk__73815_74299;
+var G__74352 = count__73816_74300;
+var G__74353 = (i__73817_74301 + (1));
+seq__73814_74298 = G__74350;
+chunk__73815_74299 = G__74351;
+count__73816_74300 = G__74352;
+i__73817_74301 = G__74353;
 continue;
 } else {
-var temp__5825__auto___74056 = cljs.core.seq(seq__73723_73994);
-if(temp__5825__auto___74056){
-var seq__73723_74057__$1 = temp__5825__auto___74056;
-if(cljs.core.chunked_seq_QMARK_(seq__73723_74057__$1)){
-var c__5694__auto___74058 = cljs.core.chunk_first(seq__73723_74057__$1);
-var G__74059 = cljs.core.chunk_rest(seq__73723_74057__$1);
-var G__74060 = c__5694__auto___74058;
-var G__74061 = cljs.core.count(c__5694__auto___74058);
-var G__74062 = (0);
-seq__73723_73994 = G__74059;
-chunk__73724_73995 = G__74060;
-count__73725_73996 = G__74061;
-i__73726_73997 = G__74062;
+var temp__5825__auto___74354 = cljs.core.seq(seq__73814_74298);
+if(temp__5825__auto___74354){
+var seq__73814_74355__$1 = temp__5825__auto___74354;
+if(cljs.core.chunked_seq_QMARK_(seq__73814_74355__$1)){
+var c__5694__auto___74357 = cljs.core.chunk_first(seq__73814_74355__$1);
+var G__74358 = cljs.core.chunk_rest(seq__73814_74355__$1);
+var G__74359 = c__5694__auto___74357;
+var G__74360 = cljs.core.count(c__5694__auto___74357);
+var G__74361 = (0);
+seq__73814_74298 = G__74358;
+chunk__73815_74299 = G__74359;
+count__73816_74300 = G__74360;
+i__73817_74301 = G__74361;
 continue;
 } else {
-var vec__73821_74065 = cljs.core.first(seq__73723_74057__$1);
-var i_74066 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73821_74065,(0),null);
-var vec__73824_74067 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73821_74065,(1),null);
-var event_74068 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73824_74067,(0),null);
-var args_74069 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73824_74067,(1),null);
-try{re_frame.core.dispatch(cljs.core.into.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [event_74068], null),args_74069));
+var vec__73945_74362 = cljs.core.first(seq__73814_74355__$1);
+var i_74363 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73945_74362,(0),null);
+var vec__73948_74364 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73945_74362,(1),null);
+var event_74365 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73948_74364,(0),null);
+var args_74366 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73948_74364,(1),null);
+try{re_frame.core.dispatch(cljs.core.into.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [event_74365], null),args_74366));
 
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(event_74068,new cljs.core.Keyword("bb-web-ds-tools.core","navigate","bb-web-ds-tools.core/navigate",-787989557))){
-var vec__73830_74071 = args_74069;
-var route_name_74072 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73830_74071,(0),null);
-var params_74073 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73830_74071,(1),null);
-var query_74074 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73830_74071,(2),null);
-re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.core","navigated","bb-web-ds-tools.core/navigated",386373854),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"data","data",-232669377),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"name","name",1843675177),route_name_74072], null),new cljs.core.Keyword(null,"path-params","path-params",-48130597),params_74073,new cljs.core.Keyword(null,"query-params","query-params",900640534),query_74074], null)], null));
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(event_74365,new cljs.core.Keyword("bb-web-ds-tools.core","navigate","bb-web-ds-tools.core/navigate",-787989557))){
+var vec__73954_74368 = args_74366;
+var route_name_74369 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73954_74368,(0),null);
+var params_74370 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73954_74368,(1),null);
+var query_74371 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__73954_74368,(2),null);
+re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.core","navigated","bb-web-ds-tools.core/navigated",386373854),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"data","data",-232669377),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"name","name",1843675177),route_name_74369], null),new cljs.core.Keyword(null,"path-params","path-params",-48130597),params_74370,new cljs.core.Keyword(null,"query-params","query-params",900640534),query_74371], null)], null));
 } else {
 }
 
-var current_route_match_74078 = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.core","current-route","bb-web-ds-tools.core/current-route",-183395378)], null)));
-var current_route_name_74079 = cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(current_route_match_74078,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"data","data",-232669377),new cljs.core.Keyword(null,"name","name",1843675177)], null));
-var event_def_74080 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.events.journeys.events,event_74068);
-var expected_route_74081 = new cljs.core.Keyword(null,"route","route",329891309).cljs$core$IFn$_invoke$arity$1(event_def_74080);
-if(cljs.core.truth_((function (){var and__5160__auto__ = expected_route_74081;
+var current_route_match_74378 = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.core","current-route","bb-web-ds-tools.core/current-route",-183395378)], null)));
+var current_route_name_74379 = cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(current_route_match_74378,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"data","data",-232669377),new cljs.core.Keyword(null,"name","name",1843675177)], null));
+var event_def_74380 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.events.journeys.events,event_74365);
+var expected_route_74381 = new cljs.core.Keyword(null,"route","route",329891309).cljs$core$IFn$_invoke$arity$1(event_def_74380);
+if(cljs.core.truth_((function (){var and__5160__auto__ = expected_route_74381;
 if(cljs.core.truth_(and__5160__auto__)){
-return cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(expected_route_74081,new cljs.core.Keyword(null,"global","global",93595047));
+return cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(expected_route_74381,new cljs.core.Keyword(null,"global","global",93595047));
 } else {
 return and__5160__auto__;
 }
 })())){
-if(cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(expected_route_74081,current_route_name_74079)){
-throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event_74068)+" expects route "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(expected_route_74081)+" but got "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(current_route_name_74079)),cljs.core.PersistentArrayMap.EMPTY);
+if(cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(expected_route_74381,current_route_name_74379)){
+throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"Event "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event_74365)+" expects route "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(expected_route_74381)+" but got "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(current_route_name_74379)),cljs.core.PersistentArrayMap.EMPTY);
 } else {
 }
 } else {
 }
 
-var temp__5825__auto___74085__$1 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.events.journeys_test.view_subscriptions,current_route_name_74079);
-if(cljs.core.truth_(temp__5825__auto___74085__$1)){
-var subs_74086 = temp__5825__auto___74085__$1;
-var seq__73836_74089 = cljs.core.seq(subs_74086);
-var chunk__73837_74090 = null;
-var count__73838_74091 = (0);
-var i__73839_74092 = (0);
+var temp__5825__auto___74383__$1 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.events.journeys_test.view_subscriptions,current_route_name_74379);
+if(cljs.core.truth_(temp__5825__auto___74383__$1)){
+var subs_74384 = temp__5825__auto___74383__$1;
+var seq__73965_74385 = cljs.core.seq(subs_74384);
+var chunk__73966_74386 = null;
+var count__73967_74387 = (0);
+var i__73968_74388 = (0);
 while(true){
-if((i__73839_74092 < count__73838_74091)){
-var sub_74094 = chunk__73837_74090.cljs$core$IIndexed$_nth$arity$2(null,i__73839_74092);
-try{var val_74095 = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [sub_74094], null)));
-if((val_74095 == null)){
-throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"Subscription "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sub_74094)+" should return a value for route "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(current_route_name_74079)),cljs.core.PersistentArrayMap.EMPTY);
+if((i__73968_74388 < count__73967_74387)){
+var sub_74390 = chunk__73966_74386.cljs$core$IIndexed$_nth$arity$2(null,i__73968_74388);
+try{var val_74392 = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [sub_74390], null)));
+if((val_74392 == null)){
+throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"Subscription "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sub_74390)+" should return a value for route "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(current_route_name_74379)),cljs.core.PersistentArrayMap.EMPTY);
 } else {
 }
-}catch (e73848){var e_74098 = e73848;
-throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$3((""+"Error checking subscription "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sub_74094)+" at route "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(current_route_name_74079)),cljs.core.PersistentArrayMap.EMPTY,e_74098);
-}
-
-var G__74099 = seq__73836_74089;
-var G__74100 = chunk__73837_74090;
-var G__74101 = count__73838_74091;
-var G__74102 = (i__73839_74092 + (1));
-seq__73836_74089 = G__74099;
-chunk__73837_74090 = G__74100;
-count__73838_74091 = G__74101;
-i__73839_74092 = G__74102;
-continue;
-} else {
-var temp__5825__auto___74103__$2 = cljs.core.seq(seq__73836_74089);
-if(temp__5825__auto___74103__$2){
-var seq__73836_74104__$1 = temp__5825__auto___74103__$2;
-if(cljs.core.chunked_seq_QMARK_(seq__73836_74104__$1)){
-var c__5694__auto___74106 = cljs.core.chunk_first(seq__73836_74104__$1);
-var G__74107 = cljs.core.chunk_rest(seq__73836_74104__$1);
-var G__74108 = c__5694__auto___74106;
-var G__74109 = cljs.core.count(c__5694__auto___74106);
-var G__74110 = (0);
-seq__73836_74089 = G__74107;
-chunk__73837_74090 = G__74108;
-count__73838_74091 = G__74109;
-i__73839_74092 = G__74110;
-continue;
-} else {
-var sub_74111 = cljs.core.first(seq__73836_74104__$1);
-try{var val_74112 = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [sub_74111], null)));
-if((val_74112 == null)){
-throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"Subscription "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sub_74111)+" should return a value for route "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(current_route_name_74079)),cljs.core.PersistentArrayMap.EMPTY);
-} else {
-}
-}catch (e73852){var e_74116 = e73852;
-throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$3((""+"Error checking subscription "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sub_74111)+" at route "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(current_route_name_74079)),cljs.core.PersistentArrayMap.EMPTY,e_74116);
+}catch (e73994){var e_74393 = e73994;
+throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$3((""+"Error checking subscription "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sub_74390)+" at route "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(current_route_name_74379)),cljs.core.PersistentArrayMap.EMPTY,e_74393);
 }
 
-var G__74117 = cljs.core.next(seq__73836_74104__$1);
-var G__74118 = null;
-var G__74119 = (0);
-var G__74120 = (0);
-seq__73836_74089 = G__74117;
-chunk__73837_74090 = G__74118;
-count__73838_74091 = G__74119;
-i__73839_74092 = G__74120;
+var G__74394 = seq__73965_74385;
+var G__74395 = chunk__73966_74386;
+var G__74396 = count__73967_74387;
+var G__74397 = (i__73968_74388 + (1));
+seq__73965_74385 = G__74394;
+chunk__73966_74386 = G__74395;
+count__73967_74387 = G__74396;
+i__73968_74388 = G__74397;
+continue;
+} else {
+var temp__5825__auto___74400__$2 = cljs.core.seq(seq__73965_74385);
+if(temp__5825__auto___74400__$2){
+var seq__73965_74401__$1 = temp__5825__auto___74400__$2;
+if(cljs.core.chunked_seq_QMARK_(seq__73965_74401__$1)){
+var c__5694__auto___74402 = cljs.core.chunk_first(seq__73965_74401__$1);
+var G__74403 = cljs.core.chunk_rest(seq__73965_74401__$1);
+var G__74404 = c__5694__auto___74402;
+var G__74405 = cljs.core.count(c__5694__auto___74402);
+var G__74406 = (0);
+seq__73965_74385 = G__74403;
+chunk__73966_74386 = G__74404;
+count__73967_74387 = G__74405;
+i__73968_74388 = G__74406;
+continue;
+} else {
+var sub_74407 = cljs.core.first(seq__73965_74401__$1);
+try{var val_74408 = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [sub_74407], null)));
+if((val_74408 == null)){
+throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"Subscription "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sub_74407)+" should return a value for route "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(current_route_name_74379)),cljs.core.PersistentArrayMap.EMPTY);
+} else {
+}
+}catch (e73996){var e_74409 = e73996;
+throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$3((""+"Error checking subscription "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sub_74407)+" at route "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(current_route_name_74379)),cljs.core.PersistentArrayMap.EMPTY,e_74409);
+}
+
+var G__74410 = cljs.core.next(seq__73965_74401__$1);
+var G__74411 = null;
+var G__74412 = (0);
+var G__74413 = (0);
+seq__73965_74385 = G__74410;
+chunk__73966_74386 = G__74411;
+count__73967_74387 = G__74412;
+i__73968_74388 = G__74413;
 continue;
 }
 } else {
@@ -647,18 +647,18 @@ break;
 }
 } else {
 }
-}catch (e73827){var e_74121 = e73827;
-throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$3((""+"Error at step "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(i_74066)+": "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event_74068)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(args_74069)),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"step","step",1288888124),i_74066,new cljs.core.Keyword(null,"event","event",301435442),event_74068,new cljs.core.Keyword(null,"args","args",1315556576),args_74069], null),e_74121);
+}catch (e73953){var e_74414 = e73953;
+throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$3((""+"Error at step "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(i_74363)+": "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event_74365)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(args_74366)),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"step","step",1288888124),i_74363,new cljs.core.Keyword(null,"event","event",301435442),event_74365,new cljs.core.Keyword(null,"args","args",1315556576),args_74366], null),e_74414);
 }
 
-var G__74124 = cljs.core.next(seq__73723_74057__$1);
-var G__74125 = null;
-var G__74126 = (0);
-var G__74127 = (0);
-seq__73723_73994 = G__74124;
-chunk__73724_73995 = G__74125;
-count__73725_73996 = G__74126;
-i__73726_73997 = G__74127;
+var G__74415 = cljs.core.next(seq__73814_74355__$1);
+var G__74416 = null;
+var G__74417 = (0);
+var G__74418 = (0);
+seq__73814_74298 = G__74415;
+chunk__73815_74299 = G__74416;
+count__73816_74300 = G__74417;
+i__73817_74301 = G__74418;
 continue;
 }
 } else {
@@ -668,7 +668,7 @@ break;
 }
 
 return true;
-}catch (e73722){var e = e73722;
+}catch (e73812){var e = e73812;
 cljs.core.println.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2(["Failed journey execution:"], 0));
 
 cljs.core.println.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2(["Last event:",cljs.core.last(journey)], 0));
@@ -689,7 +689,7 @@ cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core
 }
 
 return value__2384__auto__;
-}catch (e73856){var t__2431__auto__ = e73856;
+}catch (e74015){var t__2431__auto__ = e74015;
 return cljs.test.report.call(null,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword(null,"end-column","end-column",1425389514),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"column","column",2078222095),new cljs.core.Keyword(null,"line","line",212345235),new cljs.core.Keyword(null,"expected","expected",1583670997),new cljs.core.Keyword(null,"end-line","end-line",1837326455),new cljs.core.Keyword(null,"actual","actual",107306363),new cljs.core.Keyword(null,"message","message",-406056002)],["bb_web_ds_tools/events/journeys_test.cljs",27,new cljs.core.Keyword(null,"error","error",-978969032),11,186,cljs.core.list(new cljs.core.Keyword(null,"result","result",1415092211),new cljs.core.Symbol(null,"result","result",-1239343558,null)),186,t__2431__auto__,(""+"Generative test failed: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.pr_str.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"shrunk","shrunk",-2041664412).cljs$core$IFn$_invoke$arity$1(result)], 0))))]));
 }}finally {cljs.test.update_current_env_BANG_(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"testing-contexts","testing-contexts",-1485646523)], null),cljs.core.rest);
 }});

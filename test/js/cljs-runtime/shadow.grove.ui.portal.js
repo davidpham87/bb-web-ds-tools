@@ -84,10 +84,10 @@ this.body = body;
 (shadow.grove.ui.portal.PortalSeed.prototype.shadow$arborist$protocols$IConstruct$as_managed$arity$2 = (function (this$,env){
 var self__ = this;
 var this$__$1 = this;
-return (new shadow.grove.ui.portal.PortalNode(env,self__.ref_node,(function (){var G__80343 = shadow.arborist.common.managed_root(env);
-G__80343.shadow$arborist$protocols$IDirectUpdate$update_BANG_$arity$2(null,self__.body);
+return (new shadow.grove.ui.portal.PortalNode(env,self__.ref_node,(function (){var G__80491 = shadow.arborist.common.managed_root(env);
+G__80491.shadow$arborist$protocols$IDirectUpdate$update_BANG_$arity$2(null,self__.body);
 
-return G__80343;
+return G__80491;
 })()));
 }));
 

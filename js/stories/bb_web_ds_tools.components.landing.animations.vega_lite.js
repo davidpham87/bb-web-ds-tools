@@ -70,12 +70,12 @@ var n__5762__auto__ = (3);
 var i = (0);
 while(true){
 if((i < n__5762__auto__)){
-var h_25613 = ((50) + (i * (30)));
-var x_25614 = (start_x + (i * (bar_w + gap)));
-ctx.fillRect(x_25614,(cy - (h_25613 - (50))),bar_w,h_25613);
+var h_25641 = ((50) + (i * (30)));
+var x_25642 = (start_x + (i * (bar_w + gap)));
+ctx.fillRect(x_25642,(cy - (h_25641 - (50))),bar_w,h_25641);
 
-var G__25615 = (i + (1));
-i = G__25615;
+var G__25643 = (i + (1));
+i = G__25643;
 continue;
 } else {
 return null;
@@ -96,22 +96,22 @@ var alpha = (((local_t > (1500)))?(1.0 - ((local_t - (1500)) / (500))):1.0);
 
 ctx.beginPath();
 
-var points_25621 = (10);
-var step_25622 = (w / points_25621);
-var n__5762__auto___25623 = points_25621;
-var i_25624 = (0);
+var points_25644 = (10);
+var step_25645 = (w / points_25644);
+var n__5762__auto___25646 = points_25644;
+var i_25647 = (0);
 while(true){
-if((i_25624 < n__5762__auto___25623)){
-var x_25625 = (i_25624 * step_25622);
-var y_25626 = (cy + ((60) * Math.sin((i_25624 * 0.8))));
-if((i_25624 === (0))){
-ctx.moveTo(x_25625,y_25626);
+if((i_25647 < n__5762__auto___25646)){
+var x_25648 = (i_25647 * step_25645);
+var y_25649 = (cy + ((60) * Math.sin((i_25647 * 0.8))));
+if((i_25647 === (0))){
+ctx.moveTo(x_25648,y_25649);
 } else {
-ctx.lineTo(x_25625,y_25626);
+ctx.lineTo(x_25648,y_25649);
 }
 
-var G__25627 = (i_25624 + (1));
-i_25624 = G__25627;
+var G__25650 = (i_25647 + (1));
+i_25647 = G__25650;
 continue;
 } else {
 }
@@ -132,16 +132,16 @@ var n__5762__auto__ = (20);
 var i = (0);
 while(true){
 if((i < n__5762__auto__)){
-var x_25628 = ((cljs.core.mod((i * (123)),w)) + (- (w / (2))));
-var y_25629 = ((cljs.core.mod((i * (456)),h)) + (- (h / (2))));
+var x_25651 = ((cljs.core.mod((i * (123)),w)) + (- (w / (2))));
+var y_25652 = ((cljs.core.mod((i * (456)),h)) + (- (h / (2))));
 ctx.beginPath();
 
 ctx.arc((cx + (Math.cos(i) * (i * (5)))),(cy + (Math.sin(i) * (i * (3)))),(5),(0),(Math.PI * (2)));
 
 ctx.fill();
 
-var G__25630 = (i + (1));
-i = G__25630;
+var G__25653 = (i + (1));
+i = G__25653;
 continue;
 } else {
 return null;

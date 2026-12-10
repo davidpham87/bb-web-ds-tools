@@ -46,7 +46,7 @@ goog.provide('cljs.tools.reader.reader_types');
  */
 cljs.tools.reader.reader_types.Reader = function(){};
 
-var cljs$tools$reader$reader_types$Reader$read_char$dyn_35837 = (function (reader){
+var cljs$tools$reader$reader_types$Reader$read_char$dyn_35704 = (function (reader){
 var x__5519__auto__ = (((reader == null))?null:reader);
 var m__5520__auto__ = (cljs.tools.reader.reader_types.read_char[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -67,11 +67,11 @@ cljs.tools.reader.reader_types.read_char = (function cljs$tools$reader$reader_ty
 if((((!((reader == null)))) && ((!((reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1 == null)))))){
 return reader.cljs$tools$reader$reader_types$Reader$read_char$arity$1(reader);
 } else {
-return cljs$tools$reader$reader_types$Reader$read_char$dyn_35837(reader);
+return cljs$tools$reader$reader_types$Reader$read_char$dyn_35704(reader);
 }
 });
 
-var cljs$tools$reader$reader_types$Reader$peek_char$dyn_35838 = (function (reader){
+var cljs$tools$reader$reader_types$Reader$peek_char$dyn_35705 = (function (reader){
 var x__5519__auto__ = (((reader == null))?null:reader);
 var m__5520__auto__ = (cljs.tools.reader.reader_types.peek_char[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -92,7 +92,7 @@ cljs.tools.reader.reader_types.peek_char = (function cljs$tools$reader$reader_ty
 if((((!((reader == null)))) && ((!((reader.cljs$tools$reader$reader_types$Reader$peek_char$arity$1 == null)))))){
 return reader.cljs$tools$reader$reader_types$Reader$peek_char$arity$1(reader);
 } else {
-return cljs$tools$reader$reader_types$Reader$peek_char$dyn_35838(reader);
+return cljs$tools$reader$reader_types$Reader$peek_char$dyn_35705(reader);
 }
 });
 
@@ -102,7 +102,7 @@ return cljs$tools$reader$reader_types$Reader$peek_char$dyn_35838(reader);
  */
 cljs.tools.reader.reader_types.IPushbackReader = function(){};
 
-var cljs$tools$reader$reader_types$IPushbackReader$unread$dyn_35839 = (function (reader,ch){
+var cljs$tools$reader$reader_types$IPushbackReader$unread$dyn_35706 = (function (reader,ch){
 var x__5519__auto__ = (((reader == null))?null:reader);
 var m__5520__auto__ = (cljs.tools.reader.reader_types.unread[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -123,7 +123,7 @@ cljs.tools.reader.reader_types.unread = (function cljs$tools$reader$reader_types
 if((((!((reader == null)))) && ((!((reader.cljs$tools$reader$reader_types$IPushbackReader$unread$arity$2 == null)))))){
 return reader.cljs$tools$reader$reader_types$IPushbackReader$unread$arity$2(reader,ch);
 } else {
-return cljs$tools$reader$reader_types$IPushbackReader$unread$dyn_35839(reader,ch);
+return cljs$tools$reader$reader_types$IPushbackReader$unread$dyn_35706(reader,ch);
 }
 });
 
@@ -133,7 +133,7 @@ return cljs$tools$reader$reader_types$IPushbackReader$unread$dyn_35839(reader,ch
  */
 cljs.tools.reader.reader_types.IndexingReader = function(){};
 
-var cljs$tools$reader$reader_types$IndexingReader$get_line_number$dyn_35840 = (function (reader){
+var cljs$tools$reader$reader_types$IndexingReader$get_line_number$dyn_35707 = (function (reader){
 var x__5519__auto__ = (((reader == null))?null:reader);
 var m__5520__auto__ = (cljs.tools.reader.reader_types.get_line_number[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -154,11 +154,11 @@ cljs.tools.reader.reader_types.get_line_number = (function cljs$tools$reader$rea
 if((((!((reader == null)))) && ((!((reader.cljs$tools$reader$reader_types$IndexingReader$get_line_number$arity$1 == null)))))){
 return reader.cljs$tools$reader$reader_types$IndexingReader$get_line_number$arity$1(reader);
 } else {
-return cljs$tools$reader$reader_types$IndexingReader$get_line_number$dyn_35840(reader);
+return cljs$tools$reader$reader_types$IndexingReader$get_line_number$dyn_35707(reader);
 }
 });
 
-var cljs$tools$reader$reader_types$IndexingReader$get_column_number$dyn_35841 = (function (reader){
+var cljs$tools$reader$reader_types$IndexingReader$get_column_number$dyn_35708 = (function (reader){
 var x__5519__auto__ = (((reader == null))?null:reader);
 var m__5520__auto__ = (cljs.tools.reader.reader_types.get_column_number[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -179,11 +179,11 @@ cljs.tools.reader.reader_types.get_column_number = (function cljs$tools$reader$r
 if((((!((reader == null)))) && ((!((reader.cljs$tools$reader$reader_types$IndexingReader$get_column_number$arity$1 == null)))))){
 return reader.cljs$tools$reader$reader_types$IndexingReader$get_column_number$arity$1(reader);
 } else {
-return cljs$tools$reader$reader_types$IndexingReader$get_column_number$dyn_35841(reader);
+return cljs$tools$reader$reader_types$IndexingReader$get_column_number$dyn_35708(reader);
 }
 });
 
-var cljs$tools$reader$reader_types$IndexingReader$get_file_name$dyn_35842 = (function (reader){
+var cljs$tools$reader$reader_types$IndexingReader$get_file_name$dyn_35712 = (function (reader){
 var x__5519__auto__ = (((reader == null))?null:reader);
 var m__5520__auto__ = (cljs.tools.reader.reader_types.get_file_name[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -204,7 +204,7 @@ cljs.tools.reader.reader_types.get_file_name = (function cljs$tools$reader$reade
 if((((!((reader == null)))) && ((!((reader.cljs$tools$reader$reader_types$IndexingReader$get_file_name$arity$1 == null)))))){
 return reader.cljs$tools$reader$reader_types$IndexingReader$get_file_name$arity$1(reader);
 } else {
-return cljs$tools$reader$reader_types$IndexingReader$get_file_name$dyn_35842(reader);
+return cljs$tools$reader$reader_types$IndexingReader$get_file_name$dyn_35712(reader);
 }
 });
 
@@ -699,8 +699,8 @@ return (new cljs.tools.reader.reader_types.StringReader(s,cljs.core.count(s),(0)
  * Creates a PushbackReader from a given string
  */
 cljs.tools.reader.reader_types.string_push_back_reader = (function cljs$tools$reader$reader_types$string_push_back_reader(var_args){
-var G__35798 = arguments.length;
-switch (G__35798) {
+var G__35684 = arguments.length;
+switch (G__35684) {
 case 1:
 return cljs.tools.reader.reader_types.string_push_back_reader.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -732,8 +732,8 @@ return (new cljs.tools.reader.reader_types.PushbackReader((new cljs.tools.reader
  * Creates an IndexingPushbackReader from a given string or PushbackReader
  */
 cljs.tools.reader.reader_types.indexing_push_back_reader = (function cljs$tools$reader$reader_types$indexing_push_back_reader(var_args){
-var G__35800 = arguments.length;
-switch (G__35800) {
+var G__35688 = arguments.length;
+switch (G__35688) {
 case 1:
 return cljs.tools.reader.reader_types.indexing_push_back_reader.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -770,8 +770,8 @@ return (new cljs.tools.reader.reader_types.IndexingPushbackReader(((typeof s_or_
  * Creates a SourceLoggingPushbackReader from a given string or PushbackReader
  */
 cljs.tools.reader.reader_types.source_logging_push_back_reader = (function cljs$tools$reader$reader_types$source_logging_push_back_reader(var_args){
-var G__35824 = arguments.length;
-switch (G__35824) {
+var G__35694 = arguments.length;
+switch (G__35694) {
 case 1:
 return cljs.tools.reader.reader_types.source_logging_push_back_reader.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -814,10 +814,10 @@ while(true){
 if(cljs.tools.reader.impl.utils.newline_QMARK_(c)){
 return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(s));
 } else {
-var G__35853 = rdr.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
-var G__35854 = s.append(c);
-c = G__35853;
-s = G__35854;
+var G__35766 = rdr.cljs$tools$reader$reader_types$Reader$read_char$arity$1(null);
+var G__35767 = s.append(c);
+c = G__35766;
+s = G__35767;
 continue;
 }
 break;

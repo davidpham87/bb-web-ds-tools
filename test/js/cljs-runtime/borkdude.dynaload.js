@@ -32,8 +32,8 @@ return x;
 (borkdude.dynaload.LazyVar.prototype.call = (function (unused__2830__auto__){
 var self__ = this;
 var self__ = this;
-var G__43630 = (arguments.length - (1));
-switch (G__43630) {
+var G__43862 = (arguments.length - (1));
+switch (G__43862) {
 case (0):
 return self__.cljs$core$IFn$_invoke$arity$0();
 
@@ -128,162 +128,162 @@ throw (new Error((""+"Invalid arity: "+cljs.core.str.cljs$core$IFn$_invoke$arity
 }
 }));
 
-(borkdude.dynaload.LazyVar.prototype.apply = (function (self__,args43628){
+(borkdude.dynaload.LazyVar.prototype.apply = (function (self__,args43861){
 var self__ = this;
 var self____$1 = this;
-var args__2831__auto__ = cljs.core.aclone(args43628);
-return self____$1.call.apply(self____$1,[self____$1].concat((((args__2831__auto__.length > (20)))?(function (){var G__43648 = args__2831__auto__.slice((0),(20));
-G__43648.push(args__2831__auto__.slice((20)));
+var args__2831__auto__ = cljs.core.aclone(args43861);
+return self____$1.call.apply(self____$1,[self____$1].concat((((args__2831__auto__.length > (20)))?(function (){var G__43863 = args__2831__auto__.slice((0),(20));
+G__43863.push(args__2831__auto__.slice((20)));
 
-return G__43648;
+return G__43863;
 })():args__2831__auto__)));
 }));
 
 (borkdude.dynaload.LazyVar.prototype.cljs$core$IFn$_invoke$arity$0 = (function (){
 var self__ = this;
 var this$ = this;
-var fexpr__43651 = cljs.core.deref(this$);
-return (fexpr__43651.cljs$core$IFn$_invoke$arity$0 ? fexpr__43651.cljs$core$IFn$_invoke$arity$0() : fexpr__43651.call(null));
+var fexpr__43864 = cljs.core.deref(this$);
+return (fexpr__43864.cljs$core$IFn$_invoke$arity$0 ? fexpr__43864.cljs$core$IFn$_invoke$arity$0() : fexpr__43864.call(null));
 }));
 
 (borkdude.dynaload.LazyVar.prototype.cljs$core$IFn$_invoke$arity$1 = (function (a){
 var self__ = this;
 var this$ = this;
-var fexpr__43652 = cljs.core.deref(this$);
-return (fexpr__43652.cljs$core$IFn$_invoke$arity$1 ? fexpr__43652.cljs$core$IFn$_invoke$arity$1(a) : fexpr__43652.call(null,a));
+var fexpr__43865 = cljs.core.deref(this$);
+return (fexpr__43865.cljs$core$IFn$_invoke$arity$1 ? fexpr__43865.cljs$core$IFn$_invoke$arity$1(a) : fexpr__43865.call(null,a));
 }));
 
 (borkdude.dynaload.LazyVar.prototype.cljs$core$IFn$_invoke$arity$2 = (function (a,b){
 var self__ = this;
 var this$ = this;
-var fexpr__43653 = cljs.core.deref(this$);
-return (fexpr__43653.cljs$core$IFn$_invoke$arity$2 ? fexpr__43653.cljs$core$IFn$_invoke$arity$2(a,b) : fexpr__43653.call(null,a,b));
+var fexpr__43866 = cljs.core.deref(this$);
+return (fexpr__43866.cljs$core$IFn$_invoke$arity$2 ? fexpr__43866.cljs$core$IFn$_invoke$arity$2(a,b) : fexpr__43866.call(null,a,b));
 }));
 
 (borkdude.dynaload.LazyVar.prototype.cljs$core$IFn$_invoke$arity$3 = (function (a,b,c){
 var self__ = this;
 var this$ = this;
-var fexpr__43654 = cljs.core.deref(this$);
-return (fexpr__43654.cljs$core$IFn$_invoke$arity$3 ? fexpr__43654.cljs$core$IFn$_invoke$arity$3(a,b,c) : fexpr__43654.call(null,a,b,c));
+var fexpr__43867 = cljs.core.deref(this$);
+return (fexpr__43867.cljs$core$IFn$_invoke$arity$3 ? fexpr__43867.cljs$core$IFn$_invoke$arity$3(a,b,c) : fexpr__43867.call(null,a,b,c));
 }));
 
 (borkdude.dynaload.LazyVar.prototype.cljs$core$IFn$_invoke$arity$4 = (function (a,b,c,d){
 var self__ = this;
 var this$ = this;
-var fexpr__43655 = cljs.core.deref(this$);
-return (fexpr__43655.cljs$core$IFn$_invoke$arity$4 ? fexpr__43655.cljs$core$IFn$_invoke$arity$4(a,b,c,d) : fexpr__43655.call(null,a,b,c,d));
+var fexpr__43868 = cljs.core.deref(this$);
+return (fexpr__43868.cljs$core$IFn$_invoke$arity$4 ? fexpr__43868.cljs$core$IFn$_invoke$arity$4(a,b,c,d) : fexpr__43868.call(null,a,b,c,d));
 }));
 
 (borkdude.dynaload.LazyVar.prototype.cljs$core$IFn$_invoke$arity$5 = (function (a,b,c,d,e){
 var self__ = this;
 var this$ = this;
-var fexpr__43656 = cljs.core.deref(this$);
-return (fexpr__43656.cljs$core$IFn$_invoke$arity$5 ? fexpr__43656.cljs$core$IFn$_invoke$arity$5(a,b,c,d,e) : fexpr__43656.call(null,a,b,c,d,e));
+var fexpr__43869 = cljs.core.deref(this$);
+return (fexpr__43869.cljs$core$IFn$_invoke$arity$5 ? fexpr__43869.cljs$core$IFn$_invoke$arity$5(a,b,c,d,e) : fexpr__43869.call(null,a,b,c,d,e));
 }));
 
 (borkdude.dynaload.LazyVar.prototype.cljs$core$IFn$_invoke$arity$6 = (function (a,b,c,d,e,f__$1){
 var self__ = this;
 var this$ = this;
-var fexpr__43657 = cljs.core.deref(this$);
-return (fexpr__43657.cljs$core$IFn$_invoke$arity$6 ? fexpr__43657.cljs$core$IFn$_invoke$arity$6(a,b,c,d,e,f__$1) : fexpr__43657.call(null,a,b,c,d,e,f__$1));
+var fexpr__43870 = cljs.core.deref(this$);
+return (fexpr__43870.cljs$core$IFn$_invoke$arity$6 ? fexpr__43870.cljs$core$IFn$_invoke$arity$6(a,b,c,d,e,f__$1) : fexpr__43870.call(null,a,b,c,d,e,f__$1));
 }));
 
 (borkdude.dynaload.LazyVar.prototype.cljs$core$IFn$_invoke$arity$7 = (function (a,b,c,d,e,f__$1,g){
 var self__ = this;
 var this$ = this;
-var fexpr__43658 = cljs.core.deref(this$);
-return (fexpr__43658.cljs$core$IFn$_invoke$arity$7 ? fexpr__43658.cljs$core$IFn$_invoke$arity$7(a,b,c,d,e,f__$1,g) : fexpr__43658.call(null,a,b,c,d,e,f__$1,g));
+var fexpr__43871 = cljs.core.deref(this$);
+return (fexpr__43871.cljs$core$IFn$_invoke$arity$7 ? fexpr__43871.cljs$core$IFn$_invoke$arity$7(a,b,c,d,e,f__$1,g) : fexpr__43871.call(null,a,b,c,d,e,f__$1,g));
 }));
 
 (borkdude.dynaload.LazyVar.prototype.cljs$core$IFn$_invoke$arity$8 = (function (a,b,c,d,e,f__$1,g,h){
 var self__ = this;
 var this$ = this;
-var fexpr__43659 = cljs.core.deref(this$);
-return (fexpr__43659.cljs$core$IFn$_invoke$arity$8 ? fexpr__43659.cljs$core$IFn$_invoke$arity$8(a,b,c,d,e,f__$1,g,h) : fexpr__43659.call(null,a,b,c,d,e,f__$1,g,h));
+var fexpr__43872 = cljs.core.deref(this$);
+return (fexpr__43872.cljs$core$IFn$_invoke$arity$8 ? fexpr__43872.cljs$core$IFn$_invoke$arity$8(a,b,c,d,e,f__$1,g,h) : fexpr__43872.call(null,a,b,c,d,e,f__$1,g,h));
 }));
 
 (borkdude.dynaload.LazyVar.prototype.cljs$core$IFn$_invoke$arity$9 = (function (a,b,c,d,e,f__$1,g,h,i){
 var self__ = this;
 var this$ = this;
-var fexpr__43660 = cljs.core.deref(this$);
-return (fexpr__43660.cljs$core$IFn$_invoke$arity$9 ? fexpr__43660.cljs$core$IFn$_invoke$arity$9(a,b,c,d,e,f__$1,g,h,i) : fexpr__43660.call(null,a,b,c,d,e,f__$1,g,h,i));
+var fexpr__43873 = cljs.core.deref(this$);
+return (fexpr__43873.cljs$core$IFn$_invoke$arity$9 ? fexpr__43873.cljs$core$IFn$_invoke$arity$9(a,b,c,d,e,f__$1,g,h,i) : fexpr__43873.call(null,a,b,c,d,e,f__$1,g,h,i));
 }));
 
 (borkdude.dynaload.LazyVar.prototype.cljs$core$IFn$_invoke$arity$10 = (function (a,b,c,d,e,f__$1,g,h,i,j){
 var self__ = this;
 var this$ = this;
-var fexpr__43661 = cljs.core.deref(this$);
-return (fexpr__43661.cljs$core$IFn$_invoke$arity$10 ? fexpr__43661.cljs$core$IFn$_invoke$arity$10(a,b,c,d,e,f__$1,g,h,i,j) : fexpr__43661.call(null,a,b,c,d,e,f__$1,g,h,i,j));
+var fexpr__43874 = cljs.core.deref(this$);
+return (fexpr__43874.cljs$core$IFn$_invoke$arity$10 ? fexpr__43874.cljs$core$IFn$_invoke$arity$10(a,b,c,d,e,f__$1,g,h,i,j) : fexpr__43874.call(null,a,b,c,d,e,f__$1,g,h,i,j));
 }));
 
 (borkdude.dynaload.LazyVar.prototype.cljs$core$IFn$_invoke$arity$11 = (function (a,b,c,d,e,f__$1,g,h,i,j,k){
 var self__ = this;
 var this$ = this;
-var fexpr__43662 = cljs.core.deref(this$);
-return (fexpr__43662.cljs$core$IFn$_invoke$arity$11 ? fexpr__43662.cljs$core$IFn$_invoke$arity$11(a,b,c,d,e,f__$1,g,h,i,j,k) : fexpr__43662.call(null,a,b,c,d,e,f__$1,g,h,i,j,k));
+var fexpr__43875 = cljs.core.deref(this$);
+return (fexpr__43875.cljs$core$IFn$_invoke$arity$11 ? fexpr__43875.cljs$core$IFn$_invoke$arity$11(a,b,c,d,e,f__$1,g,h,i,j,k) : fexpr__43875.call(null,a,b,c,d,e,f__$1,g,h,i,j,k));
 }));
 
 (borkdude.dynaload.LazyVar.prototype.cljs$core$IFn$_invoke$arity$12 = (function (a,b,c,d,e,f__$1,g,h,i,j,k,l){
 var self__ = this;
 var this$ = this;
-var fexpr__43668 = cljs.core.deref(this$);
-return (fexpr__43668.cljs$core$IFn$_invoke$arity$12 ? fexpr__43668.cljs$core$IFn$_invoke$arity$12(a,b,c,d,e,f__$1,g,h,i,j,k,l) : fexpr__43668.call(null,a,b,c,d,e,f__$1,g,h,i,j,k,l));
+var fexpr__43876 = cljs.core.deref(this$);
+return (fexpr__43876.cljs$core$IFn$_invoke$arity$12 ? fexpr__43876.cljs$core$IFn$_invoke$arity$12(a,b,c,d,e,f__$1,g,h,i,j,k,l) : fexpr__43876.call(null,a,b,c,d,e,f__$1,g,h,i,j,k,l));
 }));
 
 (borkdude.dynaload.LazyVar.prototype.cljs$core$IFn$_invoke$arity$13 = (function (a,b,c,d,e,f__$1,g,h,i,j,k,l,m){
 var self__ = this;
 var this$ = this;
-var fexpr__43669 = cljs.core.deref(this$);
-return (fexpr__43669.cljs$core$IFn$_invoke$arity$13 ? fexpr__43669.cljs$core$IFn$_invoke$arity$13(a,b,c,d,e,f__$1,g,h,i,j,k,l,m) : fexpr__43669.call(null,a,b,c,d,e,f__$1,g,h,i,j,k,l,m));
+var fexpr__43877 = cljs.core.deref(this$);
+return (fexpr__43877.cljs$core$IFn$_invoke$arity$13 ? fexpr__43877.cljs$core$IFn$_invoke$arity$13(a,b,c,d,e,f__$1,g,h,i,j,k,l,m) : fexpr__43877.call(null,a,b,c,d,e,f__$1,g,h,i,j,k,l,m));
 }));
 
 (borkdude.dynaload.LazyVar.prototype.cljs$core$IFn$_invoke$arity$14 = (function (a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n){
 var self__ = this;
 var this$ = this;
-var fexpr__43670 = cljs.core.deref(this$);
-return (fexpr__43670.cljs$core$IFn$_invoke$arity$14 ? fexpr__43670.cljs$core$IFn$_invoke$arity$14(a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n) : fexpr__43670.call(null,a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n));
+var fexpr__43878 = cljs.core.deref(this$);
+return (fexpr__43878.cljs$core$IFn$_invoke$arity$14 ? fexpr__43878.cljs$core$IFn$_invoke$arity$14(a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n) : fexpr__43878.call(null,a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n));
 }));
 
 (borkdude.dynaload.LazyVar.prototype.cljs$core$IFn$_invoke$arity$15 = (function (a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o){
 var self__ = this;
 var this$ = this;
-var fexpr__43676 = cljs.core.deref(this$);
-return (fexpr__43676.cljs$core$IFn$_invoke$arity$15 ? fexpr__43676.cljs$core$IFn$_invoke$arity$15(a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o) : fexpr__43676.call(null,a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o));
+var fexpr__43879 = cljs.core.deref(this$);
+return (fexpr__43879.cljs$core$IFn$_invoke$arity$15 ? fexpr__43879.cljs$core$IFn$_invoke$arity$15(a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o) : fexpr__43879.call(null,a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o));
 }));
 
 (borkdude.dynaload.LazyVar.prototype.cljs$core$IFn$_invoke$arity$16 = (function (a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p){
 var self__ = this;
 var this$ = this;
-var fexpr__43677 = cljs.core.deref(this$);
-return (fexpr__43677.cljs$core$IFn$_invoke$arity$16 ? fexpr__43677.cljs$core$IFn$_invoke$arity$16(a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p) : fexpr__43677.call(null,a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p));
+var fexpr__43880 = cljs.core.deref(this$);
+return (fexpr__43880.cljs$core$IFn$_invoke$arity$16 ? fexpr__43880.cljs$core$IFn$_invoke$arity$16(a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p) : fexpr__43880.call(null,a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p));
 }));
 
 (borkdude.dynaload.LazyVar.prototype.cljs$core$IFn$_invoke$arity$17 = (function (a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p,q){
 var self__ = this;
 var this$ = this;
-var fexpr__43683 = cljs.core.deref(this$);
-return (fexpr__43683.cljs$core$IFn$_invoke$arity$17 ? fexpr__43683.cljs$core$IFn$_invoke$arity$17(a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p,q) : fexpr__43683.call(null,a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p,q));
+var fexpr__43881 = cljs.core.deref(this$);
+return (fexpr__43881.cljs$core$IFn$_invoke$arity$17 ? fexpr__43881.cljs$core$IFn$_invoke$arity$17(a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p,q) : fexpr__43881.call(null,a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p,q));
 }));
 
 (borkdude.dynaload.LazyVar.prototype.cljs$core$IFn$_invoke$arity$18 = (function (a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p,q,r){
 var self__ = this;
 var this$ = this;
-var fexpr__43684 = cljs.core.deref(this$);
-return (fexpr__43684.cljs$core$IFn$_invoke$arity$18 ? fexpr__43684.cljs$core$IFn$_invoke$arity$18(a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p,q,r) : fexpr__43684.call(null,a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p,q,r));
+var fexpr__43882 = cljs.core.deref(this$);
+return (fexpr__43882.cljs$core$IFn$_invoke$arity$18 ? fexpr__43882.cljs$core$IFn$_invoke$arity$18(a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p,q,r) : fexpr__43882.call(null,a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p,q,r));
 }));
 
 (borkdude.dynaload.LazyVar.prototype.cljs$core$IFn$_invoke$arity$19 = (function (a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p,q,r,s){
 var self__ = this;
 var this$ = this;
-var fexpr__43685 = cljs.core.deref(this$);
-return (fexpr__43685.cljs$core$IFn$_invoke$arity$19 ? fexpr__43685.cljs$core$IFn$_invoke$arity$19(a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p,q,r,s) : fexpr__43685.call(null,a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p,q,r,s));
+var fexpr__43883 = cljs.core.deref(this$);
+return (fexpr__43883.cljs$core$IFn$_invoke$arity$19 ? fexpr__43883.cljs$core$IFn$_invoke$arity$19(a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p,q,r,s) : fexpr__43883.call(null,a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p,q,r,s));
 }));
 
 (borkdude.dynaload.LazyVar.prototype.cljs$core$IFn$_invoke$arity$20 = (function (a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p,q,r,s,t){
 var self__ = this;
 var this$ = this;
-var fexpr__43691 = cljs.core.deref(this$);
-return (fexpr__43691.cljs$core$IFn$_invoke$arity$20 ? fexpr__43691.cljs$core$IFn$_invoke$arity$20(a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p,q,r,s,t) : fexpr__43691.call(null,a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p,q,r,s,t));
+var fexpr__43884 = cljs.core.deref(this$);
+return (fexpr__43884.cljs$core$IFn$_invoke$arity$20 ? fexpr__43884.cljs$core$IFn$_invoke$arity$20(a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p,q,r,s,t) : fexpr__43884.call(null,a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p,q,r,s,t));
 }));
 
 (borkdude.dynaload.LazyVar.prototype.cljs$core$IFn$_invoke$arity$21 = (function (a,b,c,d,e,f__$1,g,h,i,j,k,l,m,n,o,p,q,r,s,t,rest){

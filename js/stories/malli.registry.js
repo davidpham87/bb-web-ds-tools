@@ -55,7 +55,7 @@ malli.registry.type = goog.define("malli.registry.type","default");
  */
 malli.registry.Registry = function(){};
 
-var malli$registry$Registry$_schema$dyn_27723 = (function (this$,type){
+var malli$registry$Registry$_schema$dyn_27555 = (function (this$,type){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (malli.registry._schema[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -76,11 +76,11 @@ malli.registry._schema = (function malli$registry$_schema(this$,type){
 if((((!((this$ == null)))) && ((!((this$.malli$registry$Registry$_schema$arity$2 == null)))))){
 return this$.malli$registry$Registry$_schema$arity$2(this$,type);
 } else {
-return malli$registry$Registry$_schema$dyn_27723(this$,type);
+return malli$registry$Registry$_schema$dyn_27555(this$,type);
 }
 });
 
-var malli$registry$Registry$_schemas$dyn_27729 = (function (this$){
+var malli$registry$Registry$_schemas$dyn_27560 = (function (this$){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (malli.registry._schemas[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -101,7 +101,7 @@ malli.registry._schemas = (function malli$registry$_schemas(this$){
 if((((!((this$ == null)))) && ((!((this$.malli$registry$Registry$_schemas$arity$1 == null)))))){
 return this$.malli$registry$Registry$_schemas$arity$1(this$);
 } else {
-return malli$registry$Registry$_schemas$dyn_27729(this$);
+return malli$registry$Registry$_schemas$dyn_27560(this$);
 }
 });
 
@@ -123,62 +123,62 @@ return false;
  * @implements {cljs.core.IMeta}
  * @implements {cljs.core.IWithMeta}
 */
-malli.registry.t_malli$registry27461 = (function (m,fm,meta27462){
+malli.registry.t_malli$registry27477 = (function (m,fm,meta27478){
 this.m = m;
 this.fm = fm;
-this.meta27462 = meta27462;
+this.meta27478 = meta27478;
 this.cljs$lang$protocol_mask$partition0$ = 393216;
 this.cljs$lang$protocol_mask$partition1$ = 0;
 });
-(malli.registry.t_malli$registry27461.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_27463,meta27462__$1){
+(malli.registry.t_malli$registry27477.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_27479,meta27478__$1){
 var self__ = this;
-var _27463__$1 = this;
-return (new malli.registry.t_malli$registry27461(self__.m,self__.fm,meta27462__$1));
+var _27479__$1 = this;
+return (new malli.registry.t_malli$registry27477(self__.m,self__.fm,meta27478__$1));
 }));
 
-(malli.registry.t_malli$registry27461.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_27463){
+(malli.registry.t_malli$registry27477.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_27479){
 var self__ = this;
-var _27463__$1 = this;
-return self__.meta27462;
+var _27479__$1 = this;
+return self__.meta27478;
 }));
 
-(malli.registry.t_malli$registry27461.prototype.malli$registry$Registry$ = cljs.core.PROTOCOL_SENTINEL);
+(malli.registry.t_malli$registry27477.prototype.malli$registry$Registry$ = cljs.core.PROTOCOL_SENTINEL);
 
-(malli.registry.t_malli$registry27461.prototype.malli$registry$Registry$_schema$arity$2 = (function (_,type){
+(malli.registry.t_malli$registry27477.prototype.malli$registry$Registry$_schema$arity$2 = (function (_,type){
 var self__ = this;
 var ___$1 = this;
 return self__.fm.get(type);
 }));
 
-(malli.registry.t_malli$registry27461.prototype.malli$registry$Registry$_schemas$arity$1 = (function (_){
+(malli.registry.t_malli$registry27477.prototype.malli$registry$Registry$_schemas$arity$1 = (function (_){
 var self__ = this;
 var ___$1 = this;
 return self__.m;
 }));
 
-(malli.registry.t_malli$registry27461.getBasis = (function (){
-return new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"m","m",-1021758608,null),new cljs.core.Symbol(null,"fm","fm",-1190690268,null),new cljs.core.Symbol(null,"meta27462","meta27462",-516584178,null)], null);
+(malli.registry.t_malli$registry27477.getBasis = (function (){
+return new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"m","m",-1021758608,null),new cljs.core.Symbol(null,"fm","fm",-1190690268,null),new cljs.core.Symbol(null,"meta27478","meta27478",1948864285,null)], null);
 }));
 
-(malli.registry.t_malli$registry27461.cljs$lang$type = true);
+(malli.registry.t_malli$registry27477.cljs$lang$type = true);
 
-(malli.registry.t_malli$registry27461.cljs$lang$ctorStr = "malli.registry/t_malli$registry27461");
+(malli.registry.t_malli$registry27477.cljs$lang$ctorStr = "malli.registry/t_malli$registry27477");
 
-(malli.registry.t_malli$registry27461.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
-return cljs.core._write(writer__5456__auto__,"malli.registry/t_malli$registry27461");
+(malli.registry.t_malli$registry27477.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
+return cljs.core._write(writer__5456__auto__,"malli.registry/t_malli$registry27477");
 }));
 
 /**
- * Positional factory function for malli.registry/t_malli$registry27461.
+ * Positional factory function for malli.registry/t_malli$registry27477.
  */
-malli.registry.__GT_t_malli$registry27461 = (function malli$registry$__GT_t_malli$registry27461(m,fm,meta27462){
-return (new malli.registry.t_malli$registry27461(m,fm,meta27462));
+malli.registry.__GT_t_malli$registry27477 = (function malli$registry$__GT_t_malli$registry27477(m,fm,meta27478){
+return (new malli.registry.t_malli$registry27477(m,fm,meta27478));
 });
 
 
 malli.registry.fast_registry = (function malli$registry$fast_registry(m){
 var fm = m;
-return (new malli.registry.t_malli$registry27461(m,fm,cljs.core.PersistentArrayMap.EMPTY));
+return (new malli.registry.t_malli$registry27477(m,fm,cljs.core.PersistentArrayMap.EMPTY));
 });
 
 /**
@@ -187,60 +187,60 @@ return (new malli.registry.t_malli$registry27461(m,fm,cljs.core.PersistentArrayM
  * @implements {cljs.core.IMeta}
  * @implements {cljs.core.IWithMeta}
 */
-malli.registry.t_malli$registry27494 = (function (m,meta27495){
+malli.registry.t_malli$registry27480 = (function (m,meta27481){
 this.m = m;
-this.meta27495 = meta27495;
+this.meta27481 = meta27481;
 this.cljs$lang$protocol_mask$partition0$ = 393216;
 this.cljs$lang$protocol_mask$partition1$ = 0;
 });
-(malli.registry.t_malli$registry27494.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_27496,meta27495__$1){
+(malli.registry.t_malli$registry27480.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_27482,meta27481__$1){
 var self__ = this;
-var _27496__$1 = this;
-return (new malli.registry.t_malli$registry27494(self__.m,meta27495__$1));
+var _27482__$1 = this;
+return (new malli.registry.t_malli$registry27480(self__.m,meta27481__$1));
 }));
 
-(malli.registry.t_malli$registry27494.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_27496){
+(malli.registry.t_malli$registry27480.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_27482){
 var self__ = this;
-var _27496__$1 = this;
-return self__.meta27495;
+var _27482__$1 = this;
+return self__.meta27481;
 }));
 
-(malli.registry.t_malli$registry27494.prototype.malli$registry$Registry$ = cljs.core.PROTOCOL_SENTINEL);
+(malli.registry.t_malli$registry27480.prototype.malli$registry$Registry$ = cljs.core.PROTOCOL_SENTINEL);
 
-(malli.registry.t_malli$registry27494.prototype.malli$registry$Registry$_schema$arity$2 = (function (_,type){
+(malli.registry.t_malli$registry27480.prototype.malli$registry$Registry$_schema$arity$2 = (function (_,type){
 var self__ = this;
 var ___$1 = this;
 return (self__.m.cljs$core$IFn$_invoke$arity$1 ? self__.m.cljs$core$IFn$_invoke$arity$1(type) : self__.m.call(null,type));
 }));
 
-(malli.registry.t_malli$registry27494.prototype.malli$registry$Registry$_schemas$arity$1 = (function (_){
+(malli.registry.t_malli$registry27480.prototype.malli$registry$Registry$_schemas$arity$1 = (function (_){
 var self__ = this;
 var ___$1 = this;
 return self__.m;
 }));
 
-(malli.registry.t_malli$registry27494.getBasis = (function (){
-return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"m","m",-1021758608,null),new cljs.core.Symbol(null,"meta27495","meta27495",1161993616,null)], null);
+(malli.registry.t_malli$registry27480.getBasis = (function (){
+return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"m","m",-1021758608,null),new cljs.core.Symbol(null,"meta27481","meta27481",-880582490,null)], null);
 }));
 
-(malli.registry.t_malli$registry27494.cljs$lang$type = true);
+(malli.registry.t_malli$registry27480.cljs$lang$type = true);
 
-(malli.registry.t_malli$registry27494.cljs$lang$ctorStr = "malli.registry/t_malli$registry27494");
+(malli.registry.t_malli$registry27480.cljs$lang$ctorStr = "malli.registry/t_malli$registry27480");
 
-(malli.registry.t_malli$registry27494.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
-return cljs.core._write(writer__5456__auto__,"malli.registry/t_malli$registry27494");
+(malli.registry.t_malli$registry27480.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
+return cljs.core._write(writer__5456__auto__,"malli.registry/t_malli$registry27480");
 }));
 
 /**
- * Positional factory function for malli.registry/t_malli$registry27494.
+ * Positional factory function for malli.registry/t_malli$registry27480.
  */
-malli.registry.__GT_t_malli$registry27494 = (function malli$registry$__GT_t_malli$registry27494(m,meta27495){
-return (new malli.registry.t_malli$registry27494(m,meta27495));
+malli.registry.__GT_t_malli$registry27480 = (function malli$registry$__GT_t_malli$registry27480(m,meta27481){
+return (new malli.registry.t_malli$registry27480(m,meta27481));
 });
 
 
 malli.registry.simple_registry = (function malli$registry$simple_registry(m){
-return (new malli.registry.t_malli$registry27494(m,cljs.core.PersistentArrayMap.EMPTY));
+return (new malli.registry.t_malli$registry27480(m,cljs.core.PersistentArrayMap.EMPTY));
 });
 malli.registry.registry = (function malli$registry$registry(_QMARK_registry){
 if((_QMARK_registry == null)){
@@ -276,59 +276,59 @@ throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2("can't set default registr
  * @implements {cljs.core.IMeta}
  * @implements {cljs.core.IWithMeta}
 */
-malli.registry.t_malli$registry27541 = (function (meta27542){
-this.meta27542 = meta27542;
+malli.registry.t_malli$registry27484 = (function (meta27485){
+this.meta27485 = meta27485;
 this.cljs$lang$protocol_mask$partition0$ = 393216;
 this.cljs$lang$protocol_mask$partition1$ = 0;
 });
-(malli.registry.t_malli$registry27541.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_27543,meta27542__$1){
+(malli.registry.t_malli$registry27484.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_27486,meta27485__$1){
 var self__ = this;
-var _27543__$1 = this;
-return (new malli.registry.t_malli$registry27541(meta27542__$1));
+var _27486__$1 = this;
+return (new malli.registry.t_malli$registry27484(meta27485__$1));
 }));
 
-(malli.registry.t_malli$registry27541.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_27543){
+(malli.registry.t_malli$registry27484.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_27486){
 var self__ = this;
-var _27543__$1 = this;
-return self__.meta27542;
+var _27486__$1 = this;
+return self__.meta27485;
 }));
 
-(malli.registry.t_malli$registry27541.prototype.malli$registry$Registry$ = cljs.core.PROTOCOL_SENTINEL);
+(malli.registry.t_malli$registry27484.prototype.malli$registry$Registry$ = cljs.core.PROTOCOL_SENTINEL);
 
-(malli.registry.t_malli$registry27541.prototype.malli$registry$Registry$_schema$arity$2 = (function (_,type){
+(malli.registry.t_malli$registry27484.prototype.malli$registry$Registry$_schema$arity$2 = (function (_,type){
 var self__ = this;
 var ___$1 = this;
 return malli.registry._schema(cljs.core.deref(malli.registry.registry_STAR_),type);
 }));
 
-(malli.registry.t_malli$registry27541.prototype.malli$registry$Registry$_schemas$arity$1 = (function (_){
+(malli.registry.t_malli$registry27484.prototype.malli$registry$Registry$_schemas$arity$1 = (function (_){
 var self__ = this;
 var ___$1 = this;
 return malli.registry._schemas(cljs.core.deref(malli.registry.registry_STAR_));
 }));
 
-(malli.registry.t_malli$registry27541.getBasis = (function (){
-return new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"meta27542","meta27542",1485151297,null)], null);
+(malli.registry.t_malli$registry27484.getBasis = (function (){
+return new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"meta27485","meta27485",-317065790,null)], null);
 }));
 
-(malli.registry.t_malli$registry27541.cljs$lang$type = true);
+(malli.registry.t_malli$registry27484.cljs$lang$type = true);
 
-(malli.registry.t_malli$registry27541.cljs$lang$ctorStr = "malli.registry/t_malli$registry27541");
+(malli.registry.t_malli$registry27484.cljs$lang$ctorStr = "malli.registry/t_malli$registry27484");
 
-(malli.registry.t_malli$registry27541.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
-return cljs.core._write(writer__5456__auto__,"malli.registry/t_malli$registry27541");
+(malli.registry.t_malli$registry27484.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
+return cljs.core._write(writer__5456__auto__,"malli.registry/t_malli$registry27484");
 }));
 
 /**
- * Positional factory function for malli.registry/t_malli$registry27541.
+ * Positional factory function for malli.registry/t_malli$registry27484.
  */
-malli.registry.__GT_t_malli$registry27541 = (function malli$registry$__GT_t_malli$registry27541(meta27542){
-return (new malli.registry.t_malli$registry27541(meta27542));
+malli.registry.__GT_t_malli$registry27484 = (function malli$registry$__GT_t_malli$registry27484(meta27485){
+return (new malli.registry.t_malli$registry27484(meta27485));
 });
 
 
 malli.registry.custom_default_registry = (function malli$registry$custom_default_registry(){
-return (new malli.registry.t_malli$registry27541(cljs.core.PersistentArrayMap.EMPTY));
+return (new malli.registry.t_malli$registry27484(cljs.core.PersistentArrayMap.EMPTY));
 });
 
 /**
@@ -337,71 +337,71 @@ return (new malli.registry.t_malli$registry27541(cljs.core.PersistentArrayMap.EM
  * @implements {cljs.core.IMeta}
  * @implements {cljs.core.IWithMeta}
 */
-malli.registry.t_malli$registry27583 = (function (_QMARK_registries,registries,meta27584){
+malli.registry.t_malli$registry27497 = (function (_QMARK_registries,registries,meta27498){
 this._QMARK_registries = _QMARK_registries;
 this.registries = registries;
-this.meta27584 = meta27584;
+this.meta27498 = meta27498;
 this.cljs$lang$protocol_mask$partition0$ = 393216;
 this.cljs$lang$protocol_mask$partition1$ = 0;
 });
-(malli.registry.t_malli$registry27583.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_27585,meta27584__$1){
+(malli.registry.t_malli$registry27497.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_27499,meta27498__$1){
 var self__ = this;
-var _27585__$1 = this;
-return (new malli.registry.t_malli$registry27583(self__._QMARK_registries,self__.registries,meta27584__$1));
+var _27499__$1 = this;
+return (new malli.registry.t_malli$registry27497(self__._QMARK_registries,self__.registries,meta27498__$1));
 }));
 
-(malli.registry.t_malli$registry27583.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_27585){
+(malli.registry.t_malli$registry27497.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_27499){
 var self__ = this;
-var _27585__$1 = this;
-return self__.meta27584;
+var _27499__$1 = this;
+return self__.meta27498;
 }));
 
-(malli.registry.t_malli$registry27583.prototype.malli$registry$Registry$ = cljs.core.PROTOCOL_SENTINEL);
+(malli.registry.t_malli$registry27497.prototype.malli$registry$Registry$ = cljs.core.PROTOCOL_SENTINEL);
 
-(malli.registry.t_malli$registry27583.prototype.malli$registry$Registry$_schema$arity$2 = (function (_,type){
+(malli.registry.t_malli$registry27497.prototype.malli$registry$Registry$_schema$arity$2 = (function (_,type){
 var self__ = this;
 var ___$1 = this;
-return cljs.core.some((function (p1__27581_SHARP_){
-return malli.registry._schema(p1__27581_SHARP_,type);
+return cljs.core.some((function (p1__27495_SHARP_){
+return malli.registry._schema(p1__27495_SHARP_,type);
 }),self__.registries);
 }));
 
-(malli.registry.t_malli$registry27583.prototype.malli$registry$Registry$_schemas$arity$1 = (function (_){
+(malli.registry.t_malli$registry27497.prototype.malli$registry$Registry$_schemas$arity$1 = (function (_){
 var self__ = this;
 var ___$1 = this;
 return cljs.core.reduce.cljs$core$IFn$_invoke$arity$2(cljs.core.merge,cljs.core.map.cljs$core$IFn$_invoke$arity$2(malli.registry._schemas,cljs.core.reverse(self__.registries)));
 }));
 
-(malli.registry.t_malli$registry27583.getBasis = (function (){
-return new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"?registries","?registries",2135368100,null),new cljs.core.Symbol(null,"registries","registries",-1366064418,null),new cljs.core.Symbol(null,"meta27584","meta27584",-465156089,null)], null);
+(malli.registry.t_malli$registry27497.getBasis = (function (){
+return new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"?registries","?registries",2135368100,null),new cljs.core.Symbol(null,"registries","registries",-1366064418,null),new cljs.core.Symbol(null,"meta27498","meta27498",483976062,null)], null);
 }));
 
-(malli.registry.t_malli$registry27583.cljs$lang$type = true);
+(malli.registry.t_malli$registry27497.cljs$lang$type = true);
 
-(malli.registry.t_malli$registry27583.cljs$lang$ctorStr = "malli.registry/t_malli$registry27583");
+(malli.registry.t_malli$registry27497.cljs$lang$ctorStr = "malli.registry/t_malli$registry27497");
 
-(malli.registry.t_malli$registry27583.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
-return cljs.core._write(writer__5456__auto__,"malli.registry/t_malli$registry27583");
+(malli.registry.t_malli$registry27497.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
+return cljs.core._write(writer__5456__auto__,"malli.registry/t_malli$registry27497");
 }));
 
 /**
- * Positional factory function for malli.registry/t_malli$registry27583.
+ * Positional factory function for malli.registry/t_malli$registry27497.
  */
-malli.registry.__GT_t_malli$registry27583 = (function malli$registry$__GT_t_malli$registry27583(_QMARK_registries,registries,meta27584){
-return (new malli.registry.t_malli$registry27583(_QMARK_registries,registries,meta27584));
+malli.registry.__GT_t_malli$registry27497 = (function malli$registry$__GT_t_malli$registry27497(_QMARK_registries,registries,meta27498){
+return (new malli.registry.t_malli$registry27497(_QMARK_registries,registries,meta27498));
 });
 
 
 malli.registry.composite_registry = (function malli$registry$composite_registry(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___27737 = arguments.length;
-var i__5898__auto___27738 = (0);
+var len__5897__auto___27567 = arguments.length;
+var i__5898__auto___27568 = (0);
 while(true){
-if((i__5898__auto___27738 < len__5897__auto___27737)){
-args__5903__auto__.push((arguments[i__5898__auto___27738]));
+if((i__5898__auto___27568 < len__5897__auto___27567)){
+args__5903__auto__.push((arguments[i__5898__auto___27568]));
 
-var G__27744 = (i__5898__auto___27738 + (1));
-i__5898__auto___27738 = G__27744;
+var G__27569 = (i__5898__auto___27568 + (1));
+i__5898__auto___27568 = G__27569;
 continue;
 } else {
 }
@@ -414,15 +414,15 @@ return malli.registry.composite_registry.cljs$core$IFn$_invoke$arity$variadic(ar
 
 (malli.registry.composite_registry.cljs$core$IFn$_invoke$arity$variadic = (function (_QMARK_registries){
 var registries = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2(malli.registry.registry,_QMARK_registries);
-return (new malli.registry.t_malli$registry27583(_QMARK_registries,registries,cljs.core.PersistentArrayMap.EMPTY));
+return (new malli.registry.t_malli$registry27497(_QMARK_registries,registries,cljs.core.PersistentArrayMap.EMPTY));
 }));
 
 (malli.registry.composite_registry.cljs$lang$maxFixedArity = (0));
 
 /** @this {Function} */
-(malli.registry.composite_registry.cljs$lang$applyTo = (function (seq27582){
+(malli.registry.composite_registry.cljs$lang$applyTo = (function (seq27496){
 var self__5883__auto__ = this;
-return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq27582));
+return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq27496));
 }));
 
 
@@ -432,60 +432,60 @@ return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq
  * @implements {cljs.core.IMeta}
  * @implements {cljs.core.IWithMeta}
 */
-malli.registry.t_malli$registry27611 = (function (db,meta27612){
+malli.registry.t_malli$registry27507 = (function (db,meta27508){
 this.db = db;
-this.meta27612 = meta27612;
+this.meta27508 = meta27508;
 this.cljs$lang$protocol_mask$partition0$ = 393216;
 this.cljs$lang$protocol_mask$partition1$ = 0;
 });
-(malli.registry.t_malli$registry27611.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_27613,meta27612__$1){
+(malli.registry.t_malli$registry27507.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_27509,meta27508__$1){
 var self__ = this;
-var _27613__$1 = this;
-return (new malli.registry.t_malli$registry27611(self__.db,meta27612__$1));
+var _27509__$1 = this;
+return (new malli.registry.t_malli$registry27507(self__.db,meta27508__$1));
 }));
 
-(malli.registry.t_malli$registry27611.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_27613){
+(malli.registry.t_malli$registry27507.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_27509){
 var self__ = this;
-var _27613__$1 = this;
-return self__.meta27612;
+var _27509__$1 = this;
+return self__.meta27508;
 }));
 
-(malli.registry.t_malli$registry27611.prototype.malli$registry$Registry$ = cljs.core.PROTOCOL_SENTINEL);
+(malli.registry.t_malli$registry27507.prototype.malli$registry$Registry$ = cljs.core.PROTOCOL_SENTINEL);
 
-(malli.registry.t_malli$registry27611.prototype.malli$registry$Registry$_schema$arity$2 = (function (_,type){
+(malli.registry.t_malli$registry27507.prototype.malli$registry$Registry$_schema$arity$2 = (function (_,type){
 var self__ = this;
 var ___$1 = this;
 return malli.registry._schema(malli.registry.registry(cljs.core.deref(self__.db)),type);
 }));
 
-(malli.registry.t_malli$registry27611.prototype.malli$registry$Registry$_schemas$arity$1 = (function (_){
+(malli.registry.t_malli$registry27507.prototype.malli$registry$Registry$_schemas$arity$1 = (function (_){
 var self__ = this;
 var ___$1 = this;
 return malli.registry._schemas(malli.registry.registry(cljs.core.deref(self__.db)));
 }));
 
-(malli.registry.t_malli$registry27611.getBasis = (function (){
-return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"db","db",-1661185010,null),new cljs.core.Symbol(null,"meta27612","meta27612",2004162582,null)], null);
+(malli.registry.t_malli$registry27507.getBasis = (function (){
+return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"db","db",-1661185010,null),new cljs.core.Symbol(null,"meta27508","meta27508",1028825785,null)], null);
 }));
 
-(malli.registry.t_malli$registry27611.cljs$lang$type = true);
+(malli.registry.t_malli$registry27507.cljs$lang$type = true);
 
-(malli.registry.t_malli$registry27611.cljs$lang$ctorStr = "malli.registry/t_malli$registry27611");
+(malli.registry.t_malli$registry27507.cljs$lang$ctorStr = "malli.registry/t_malli$registry27507");
 
-(malli.registry.t_malli$registry27611.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
-return cljs.core._write(writer__5456__auto__,"malli.registry/t_malli$registry27611");
+(malli.registry.t_malli$registry27507.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
+return cljs.core._write(writer__5456__auto__,"malli.registry/t_malli$registry27507");
 }));
 
 /**
- * Positional factory function for malli.registry/t_malli$registry27611.
+ * Positional factory function for malli.registry/t_malli$registry27507.
  */
-malli.registry.__GT_t_malli$registry27611 = (function malli$registry$__GT_t_malli$registry27611(db,meta27612){
-return (new malli.registry.t_malli$registry27611(db,meta27612));
+malli.registry.__GT_t_malli$registry27507 = (function malli$registry$__GT_t_malli$registry27507(db,meta27508){
+return (new malli.registry.t_malli$registry27507(db,meta27508));
 });
 
 
 malli.registry.mutable_registry = (function malli$registry$mutable_registry(db){
-return (new malli.registry.t_malli$registry27611(db,cljs.core.PersistentArrayMap.EMPTY));
+return (new malli.registry.t_malli$registry27507(db,cljs.core.PersistentArrayMap.EMPTY));
 });
 
 /**
@@ -494,26 +494,26 @@ return (new malli.registry.t_malli$registry27611(db,cljs.core.PersistentArrayMap
  * @implements {cljs.core.IMeta}
  * @implements {cljs.core.IWithMeta}
 */
-malli.registry.t_malli$registry27641 = (function (meta27642){
-this.meta27642 = meta27642;
+malli.registry.t_malli$registry27514 = (function (meta27515){
+this.meta27515 = meta27515;
 this.cljs$lang$protocol_mask$partition0$ = 393216;
 this.cljs$lang$protocol_mask$partition1$ = 0;
 });
-(malli.registry.t_malli$registry27641.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_27643,meta27642__$1){
+(malli.registry.t_malli$registry27514.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_27516,meta27515__$1){
 var self__ = this;
-var _27643__$1 = this;
-return (new malli.registry.t_malli$registry27641(meta27642__$1));
+var _27516__$1 = this;
+return (new malli.registry.t_malli$registry27514(meta27515__$1));
 }));
 
-(malli.registry.t_malli$registry27641.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_27643){
+(malli.registry.t_malli$registry27514.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_27516){
 var self__ = this;
-var _27643__$1 = this;
-return self__.meta27642;
+var _27516__$1 = this;
+return self__.meta27515;
 }));
 
-(malli.registry.t_malli$registry27641.prototype.malli$registry$Registry$ = cljs.core.PROTOCOL_SENTINEL);
+(malli.registry.t_malli$registry27514.prototype.malli$registry$Registry$ = cljs.core.PROTOCOL_SENTINEL);
 
-(malli.registry.t_malli$registry27641.prototype.malli$registry$Registry$_schema$arity$2 = (function (_,type){
+(malli.registry.t_malli$registry27514.prototype.malli$registry$Registry$_schema$arity$2 = (function (_,type){
 var self__ = this;
 var ___$1 = this;
 if(cljs.core.var_QMARK_(type)){
@@ -523,34 +523,34 @@ return null;
 }
 }));
 
-(malli.registry.t_malli$registry27641.prototype.malli$registry$Registry$_schemas$arity$1 = (function (_){
+(malli.registry.t_malli$registry27514.prototype.malli$registry$Registry$_schemas$arity$1 = (function (_){
 var self__ = this;
 var ___$1 = this;
 return null;
 }));
 
-(malli.registry.t_malli$registry27641.getBasis = (function (){
-return new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"meta27642","meta27642",818023349,null)], null);
+(malli.registry.t_malli$registry27514.getBasis = (function (){
+return new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"meta27515","meta27515",1590567897,null)], null);
 }));
 
-(malli.registry.t_malli$registry27641.cljs$lang$type = true);
+(malli.registry.t_malli$registry27514.cljs$lang$type = true);
 
-(malli.registry.t_malli$registry27641.cljs$lang$ctorStr = "malli.registry/t_malli$registry27641");
+(malli.registry.t_malli$registry27514.cljs$lang$ctorStr = "malli.registry/t_malli$registry27514");
 
-(malli.registry.t_malli$registry27641.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
-return cljs.core._write(writer__5456__auto__,"malli.registry/t_malli$registry27641");
+(malli.registry.t_malli$registry27514.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
+return cljs.core._write(writer__5456__auto__,"malli.registry/t_malli$registry27514");
 }));
 
 /**
- * Positional factory function for malli.registry/t_malli$registry27641.
+ * Positional factory function for malli.registry/t_malli$registry27514.
  */
-malli.registry.__GT_t_malli$registry27641 = (function malli$registry$__GT_t_malli$registry27641(meta27642){
-return (new malli.registry.t_malli$registry27641(meta27642));
+malli.registry.__GT_t_malli$registry27514 = (function malli$registry$__GT_t_malli$registry27514(meta27515){
+return (new malli.registry.t_malli$registry27514(meta27515));
 });
 
 
 malli.registry.var_registry = (function malli$registry$var_registry(){
-return (new malli.registry.t_malli$registry27641(cljs.core.PersistentArrayMap.EMPTY));
+return (new malli.registry.t_malli$registry27514(cljs.core.PersistentArrayMap.EMPTY));
 });
 malli.registry._STAR_registry_STAR_ = cljs.core.PersistentArrayMap.EMPTY;
 
@@ -560,59 +560,59 @@ malli.registry._STAR_registry_STAR_ = cljs.core.PersistentArrayMap.EMPTY;
  * @implements {cljs.core.IMeta}
  * @implements {cljs.core.IWithMeta}
 */
-malli.registry.t_malli$registry27675 = (function (meta27676){
-this.meta27676 = meta27676;
+malli.registry.t_malli$registry27518 = (function (meta27519){
+this.meta27519 = meta27519;
 this.cljs$lang$protocol_mask$partition0$ = 393216;
 this.cljs$lang$protocol_mask$partition1$ = 0;
 });
-(malli.registry.t_malli$registry27675.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_27677,meta27676__$1){
+(malli.registry.t_malli$registry27518.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_27520,meta27519__$1){
 var self__ = this;
-var _27677__$1 = this;
-return (new malli.registry.t_malli$registry27675(meta27676__$1));
+var _27520__$1 = this;
+return (new malli.registry.t_malli$registry27518(meta27519__$1));
 }));
 
-(malli.registry.t_malli$registry27675.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_27677){
+(malli.registry.t_malli$registry27518.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_27520){
 var self__ = this;
-var _27677__$1 = this;
-return self__.meta27676;
+var _27520__$1 = this;
+return self__.meta27519;
 }));
 
-(malli.registry.t_malli$registry27675.prototype.malli$registry$Registry$ = cljs.core.PROTOCOL_SENTINEL);
+(malli.registry.t_malli$registry27518.prototype.malli$registry$Registry$ = cljs.core.PROTOCOL_SENTINEL);
 
-(malli.registry.t_malli$registry27675.prototype.malli$registry$Registry$_schema$arity$2 = (function (_,type){
+(malli.registry.t_malli$registry27518.prototype.malli$registry$Registry$_schema$arity$2 = (function (_,type){
 var self__ = this;
 var ___$1 = this;
 return malli.registry._schema(malli.registry.registry(malli.registry._STAR_registry_STAR_),type);
 }));
 
-(malli.registry.t_malli$registry27675.prototype.malli$registry$Registry$_schemas$arity$1 = (function (_){
+(malli.registry.t_malli$registry27518.prototype.malli$registry$Registry$_schemas$arity$1 = (function (_){
 var self__ = this;
 var ___$1 = this;
 return malli.registry._schemas(malli.registry.registry(malli.registry._STAR_registry_STAR_));
 }));
 
-(malli.registry.t_malli$registry27675.getBasis = (function (){
-return new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"meta27676","meta27676",-1335868220,null)], null);
+(malli.registry.t_malli$registry27518.getBasis = (function (){
+return new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"meta27519","meta27519",-259988865,null)], null);
 }));
 
-(malli.registry.t_malli$registry27675.cljs$lang$type = true);
+(malli.registry.t_malli$registry27518.cljs$lang$type = true);
 
-(malli.registry.t_malli$registry27675.cljs$lang$ctorStr = "malli.registry/t_malli$registry27675");
+(malli.registry.t_malli$registry27518.cljs$lang$ctorStr = "malli.registry/t_malli$registry27518");
 
-(malli.registry.t_malli$registry27675.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
-return cljs.core._write(writer__5456__auto__,"malli.registry/t_malli$registry27675");
+(malli.registry.t_malli$registry27518.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
+return cljs.core._write(writer__5456__auto__,"malli.registry/t_malli$registry27518");
 }));
 
 /**
- * Positional factory function for malli.registry/t_malli$registry27675.
+ * Positional factory function for malli.registry/t_malli$registry27518.
  */
-malli.registry.__GT_t_malli$registry27675 = (function malli$registry$__GT_t_malli$registry27675(meta27676){
-return (new malli.registry.t_malli$registry27675(meta27676));
+malli.registry.__GT_t_malli$registry27518 = (function malli$registry$__GT_t_malli$registry27518(meta27519){
+return (new malli.registry.t_malli$registry27518(meta27519));
 });
 
 
 malli.registry.dynamic_registry = (function malli$registry$dynamic_registry(){
-return (new malli.registry.t_malli$registry27675(cljs.core.PersistentArrayMap.EMPTY));
+return (new malli.registry.t_malli$registry27518(cljs.core.PersistentArrayMap.EMPTY));
 });
 
 /**
@@ -621,41 +621,41 @@ return (new malli.registry.t_malli$registry27675(cljs.core.PersistentArrayMap.EM
  * @implements {cljs.core.IMeta}
  * @implements {cljs.core.IWithMeta}
 */
-malli.registry.t_malli$registry27688 = (function (default_registry,provider,cache_STAR_,registry_STAR_,meta27689){
+malli.registry.t_malli$registry27526 = (function (default_registry,provider,cache_STAR_,registry_STAR_,meta27527){
 this.default_registry = default_registry;
 this.provider = provider;
 this.cache_STAR_ = cache_STAR_;
 this.registry_STAR_ = registry_STAR_;
-this.meta27689 = meta27689;
+this.meta27527 = meta27527;
 this.cljs$lang$protocol_mask$partition0$ = 393216;
 this.cljs$lang$protocol_mask$partition1$ = 0;
 });
-(malli.registry.t_malli$registry27688.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_27690,meta27689__$1){
+(malli.registry.t_malli$registry27526.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_27528,meta27527__$1){
 var self__ = this;
-var _27690__$1 = this;
-return (new malli.registry.t_malli$registry27688(self__.default_registry,self__.provider,self__.cache_STAR_,self__.registry_STAR_,meta27689__$1));
+var _27528__$1 = this;
+return (new malli.registry.t_malli$registry27526(self__.default_registry,self__.provider,self__.cache_STAR_,self__.registry_STAR_,meta27527__$1));
 }));
 
-(malli.registry.t_malli$registry27688.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_27690){
+(malli.registry.t_malli$registry27526.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_27528){
 var self__ = this;
-var _27690__$1 = this;
-return self__.meta27689;
+var _27528__$1 = this;
+return self__.meta27527;
 }));
 
-(malli.registry.t_malli$registry27688.prototype.malli$registry$Registry$ = cljs.core.PROTOCOL_SENTINEL);
+(malli.registry.t_malli$registry27526.prototype.malli$registry$Registry$ = cljs.core.PROTOCOL_SENTINEL);
 
-(malli.registry.t_malli$registry27688.prototype.malli$registry$Registry$_schema$arity$2 = (function (_,name){
+(malli.registry.t_malli$registry27526.prototype.malli$registry$Registry$_schema$arity$2 = (function (_,name){
 var self__ = this;
 var ___$1 = this;
-var or__5162__auto__ = (function (){var fexpr__27710 = cljs.core.deref(self__.cache_STAR_);
-return (fexpr__27710.cljs$core$IFn$_invoke$arity$1 ? fexpr__27710.cljs$core$IFn$_invoke$arity$1(name) : fexpr__27710.call(null,name));
+var or__5162__auto__ = (function (){var fexpr__27538 = cljs.core.deref(self__.cache_STAR_);
+return (fexpr__27538.cljs$core$IFn$_invoke$arity$1 ? fexpr__27538.cljs$core$IFn$_invoke$arity$1(name) : fexpr__27538.call(null,name));
 })();
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
-var temp__5825__auto__ = (function (){var G__27711 = name;
-var G__27712 = cljs.core.deref(self__.registry_STAR_);
-return (self__.provider.cljs$core$IFn$_invoke$arity$2 ? self__.provider.cljs$core$IFn$_invoke$arity$2(G__27711,G__27712) : self__.provider.call(null,G__27711,G__27712));
+var temp__5825__auto__ = (function (){var G__27539 = name;
+var G__27540 = cljs.core.deref(self__.registry_STAR_);
+return (self__.provider.cljs$core$IFn$_invoke$arity$2 ? self__.provider.cljs$core$IFn$_invoke$arity$2(G__27539,G__27540) : self__.provider.call(null,G__27539,G__27540));
 })();
 if(cljs.core.truth_(temp__5825__auto__)){
 var schema = temp__5825__auto__;
@@ -668,36 +668,36 @@ return null;
 }
 }));
 
-(malli.registry.t_malli$registry27688.prototype.malli$registry$Registry$_schemas$arity$1 = (function (_){
+(malli.registry.t_malli$registry27526.prototype.malli$registry$Registry$_schemas$arity$1 = (function (_){
 var self__ = this;
 var ___$1 = this;
 return cljs.core.deref(self__.cache_STAR_);
 }));
 
-(malli.registry.t_malli$registry27688.getBasis = (function (){
-return new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"default-registry","default-registry",732204441,null),new cljs.core.Symbol(null,"provider","provider",1338474627,null),new cljs.core.Symbol(null,"cache*","cache*",-548597526,null),new cljs.core.Symbol(null,"registry*","registry*",-268031273,null),new cljs.core.Symbol(null,"meta27689","meta27689",483704059,null)], null);
+(malli.registry.t_malli$registry27526.getBasis = (function (){
+return new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"default-registry","default-registry",732204441,null),new cljs.core.Symbol(null,"provider","provider",1338474627,null),new cljs.core.Symbol(null,"cache*","cache*",-548597526,null),new cljs.core.Symbol(null,"registry*","registry*",-268031273,null),new cljs.core.Symbol(null,"meta27527","meta27527",-1648243439,null)], null);
 }));
 
-(malli.registry.t_malli$registry27688.cljs$lang$type = true);
+(malli.registry.t_malli$registry27526.cljs$lang$type = true);
 
-(malli.registry.t_malli$registry27688.cljs$lang$ctorStr = "malli.registry/t_malli$registry27688");
+(malli.registry.t_malli$registry27526.cljs$lang$ctorStr = "malli.registry/t_malli$registry27526");
 
-(malli.registry.t_malli$registry27688.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
-return cljs.core._write(writer__5456__auto__,"malli.registry/t_malli$registry27688");
+(malli.registry.t_malli$registry27526.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
+return cljs.core._write(writer__5456__auto__,"malli.registry/t_malli$registry27526");
 }));
 
 /**
- * Positional factory function for malli.registry/t_malli$registry27688.
+ * Positional factory function for malli.registry/t_malli$registry27526.
  */
-malli.registry.__GT_t_malli$registry27688 = (function malli$registry$__GT_t_malli$registry27688(default_registry,provider,cache_STAR_,registry_STAR_,meta27689){
-return (new malli.registry.t_malli$registry27688(default_registry,provider,cache_STAR_,registry_STAR_,meta27689));
+malli.registry.__GT_t_malli$registry27526 = (function malli$registry$__GT_t_malli$registry27526(default_registry,provider,cache_STAR_,registry_STAR_,meta27527){
+return (new malli.registry.t_malli$registry27526(default_registry,provider,cache_STAR_,registry_STAR_,meta27527));
 });
 
 
 malli.registry.lazy_registry = (function malli$registry$lazy_registry(default_registry,provider){
 var cache_STAR_ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
 var registry_STAR_ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(default_registry);
-return cljs.core.reset_BANG_(registry_STAR_,malli.registry.composite_registry.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([default_registry,(new malli.registry.t_malli$registry27688(default_registry,provider,cache_STAR_,registry_STAR_,cljs.core.PersistentArrayMap.EMPTY))], 0)));
+return cljs.core.reset_BANG_(registry_STAR_,malli.registry.composite_registry.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([default_registry,(new malli.registry.t_malli$registry27526(default_registry,provider,cache_STAR_,registry_STAR_,cljs.core.PersistentArrayMap.EMPTY))], 0)));
 });
 /**
  * finds a schema from a registry

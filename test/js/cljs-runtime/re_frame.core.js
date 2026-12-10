@@ -173,8 +173,8 @@ return re_frame.router.dispatch_sync(cljs.core.vary_meta.cljs$core$IFn$_invoke$a
  * and the v1 limitations around async effects.
  */
 re_frame.core.dispatch_and_settle = (function re_frame$core$dispatch_and_settle(var_args){
-var G__27829 = arguments.length;
-switch (G__27829) {
+var G__27827 = arguments.length;
+switch (G__27827) {
 case 1:
 return re_frame.core.dispatch_and_settle.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -235,8 +235,8 @@ return re_frame.events.register(id,new cljs.core.PersistentVector(null, 6, 5, cl
  *   
  */
 re_frame.core.reg_event_db = (function re_frame$core$reg_event_db(var_args){
-var G__27833 = arguments.length;
-switch (G__27833) {
+var G__27830 = arguments.length;
+switch (G__27830) {
 case 2:
 return re_frame.core.reg_event_db.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -294,8 +294,8 @@ return re_frame.core._reg_event(id,interceptors,re_frame.std_interceptors.db_han
  *   
  */
 re_frame.core.reg_event_fx = (function re_frame$core$reg_event_fx(var_args){
-var G__27835 = arguments.length;
-switch (G__27835) {
+var G__27832 = arguments.length;
+switch (G__27832) {
 case 2:
 return re_frame.core.reg_event_fx.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -350,8 +350,8 @@ return re_frame.core._reg_event(id,interceptors,re_frame.std_interceptors.fx_han
  *   
  */
 re_frame.core.reg_event_ctx = (function re_frame$core$reg_event_ctx(var_args){
-var G__27837 = arguments.length;
-switch (G__27837) {
+var G__27834 = arguments.length;
+switch (G__27834) {
 case 2:
 return re_frame.core.reg_event_ctx.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -386,8 +386,8 @@ return re_frame.core._reg_event(id,interceptors,re_frame.std_interceptors.ctx_ha
  *   console if it finds no matching registration.
  */
 re_frame.core.clear_event = (function re_frame$core$clear_event(var_args){
-var G__27839 = arguments.length;
-switch (G__27839) {
+var G__27836 = arguments.length;
+switch (G__27836) {
 case 0:
 return re_frame.core.clear_event.cljs$core$IFn$_invoke$arity$0();
 
@@ -664,14 +664,14 @@ return re_frame.registrar.clear_handlers.cljs$core$IFn$_invoke$arity$2(re_frame.
  */
 re_frame.core.reg_sub = (function re_frame$core$reg_sub(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___27889 = arguments.length;
-var i__5898__auto___27890 = (0);
+var len__5897__auto___27886 = arguments.length;
+var i__5898__auto___27887 = (0);
 while(true){
-if((i__5898__auto___27890 < len__5897__auto___27889)){
-args__5903__auto__.push((arguments[i__5898__auto___27890]));
+if((i__5898__auto___27887 < len__5897__auto___27886)){
+args__5903__auto__.push((arguments[i__5898__auto___27887]));
 
-var G__27891 = (i__5898__auto___27890 + (1));
-i__5898__auto___27890 = G__27891;
+var G__27888 = (i__5898__auto___27887 + (1));
+i__5898__auto___27887 = G__27888;
 continue;
 } else {
 }
@@ -1169,14 +1169,14 @@ re_frame.core.debug = re_frame.std_interceptors.debug;
  */
 re_frame.core.path = (function re_frame$core$path(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___27901 = arguments.length;
-var i__5898__auto___27902 = (0);
+var len__5897__auto___27905 = arguments.length;
+var i__5898__auto___27906 = (0);
 while(true){
-if((i__5898__auto___27902 < len__5897__auto___27901)){
-args__5903__auto__.push((arguments[i__5898__auto___27902]));
+if((i__5898__auto___27906 < len__5897__auto___27905)){
+args__5903__auto__.push((arguments[i__5898__auto___27906]));
 
-var G__27903 = (i__5898__auto___27902 + (1));
-i__5898__auto___27902 = G__27903;
+var G__27907 = (i__5898__auto___27906 + (1));
+i__5898__auto___27906 = G__27907;
 continue;
 } else {
 }
@@ -1360,14 +1360,14 @@ return re_frame.std_interceptors.after(f);
  */
 re_frame.core.on_changes = (function re_frame$core$on_changes(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___27906 = arguments.length;
-var i__5898__auto___27907 = (0);
+var len__5897__auto___27908 = arguments.length;
+var i__5898__auto___27909 = (0);
 while(true){
-if((i__5898__auto___27907 < len__5897__auto___27906)){
-args__5903__auto__.push((arguments[i__5898__auto___27907]));
+if((i__5898__auto___27909 < len__5897__auto___27908)){
+args__5903__auto__.push((arguments[i__5898__auto___27909]));
 
-var G__27908 = (i__5898__auto___27907 + (1));
-i__5898__auto___27907 = G__27908;
+var G__27910 = (i__5898__auto___27909 + (1));
+i__5898__auto___27909 = G__27910;
 continue;
 } else {
 }
@@ -1490,14 +1490,14 @@ return re_frame.settings.clear_global_interceptors.cljs$core$IFn$_invoke$arity$1
  */
 re_frame.core.__GT_interceptor = (function re_frame$core$__GT_interceptor(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___27912 = arguments.length;
-var i__5898__auto___27913 = (0);
+var len__5897__auto___27918 = arguments.length;
+var i__5898__auto___27919 = (0);
 while(true){
-if((i__5898__auto___27913 < len__5897__auto___27912)){
-args__5903__auto__.push((arguments[i__5898__auto___27913]));
+if((i__5898__auto___27919 < len__5897__auto___27918)){
+args__5903__auto__.push((arguments[i__5898__auto___27919]));
 
-var G__27914 = (i__5898__auto___27913 + (1));
-i__5898__auto___27913 = G__27914;
+var G__27920 = (i__5898__auto___27919 + (1));
+i__5898__auto___27919 = G__27920;
 continue;
 } else {
 }
@@ -1686,14 +1686,14 @@ return re_frame.loggers.set_loggers_BANG_(new_loggers);
  */
 re_frame.core.console = (function re_frame$core$console(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___27917 = arguments.length;
-var i__5898__auto___27918 = (0);
+var len__5897__auto___27927 = arguments.length;
+var i__5898__auto___27928 = (0);
 while(true){
-if((i__5898__auto___27918 < len__5897__auto___27917)){
-args__5903__auto__.push((arguments[i__5898__auto___27918]));
+if((i__5898__auto___27928 < len__5897__auto___27927)){
+args__5903__auto__.push((arguments[i__5898__auto___27928]));
 
-var G__27919 = (i__5898__auto___27918 + (1));
-i__5898__auto___27918 = G__27919;
+var G__27929 = (i__5898__auto___27928 + (1));
+i__5898__auto___27928 = G__27929;
 continue;
 } else {
 }
@@ -1764,55 +1764,55 @@ var handlers = cljs.core.deref(re_frame.registrar.kind__GT_id__GT_handler);
 var app_db = cljs.core.deref(re_frame.db.app_db);
 var subs_cache = cljs.core.deref(re_frame.subs.query__GT_reaction);
 return (function (){
-var original_subs_27924 = cljs.core.set(cljs.core.vals(subs_cache));
-var current_subs_27925 = cljs.core.set(cljs.core.vals(cljs.core.deref(re_frame.subs.query__GT_reaction)));
-var seq__27867_27926 = cljs.core.seq(clojure.set.difference.cljs$core$IFn$_invoke$arity$2(current_subs_27925,original_subs_27924));
-var chunk__27868_27927 = null;
-var count__27869_27928 = (0);
-var i__27870_27929 = (0);
+var original_subs_27933 = cljs.core.set(cljs.core.vals(subs_cache));
+var current_subs_27934 = cljs.core.set(cljs.core.vals(cljs.core.deref(re_frame.subs.query__GT_reaction)));
+var seq__27867_27935 = cljs.core.seq(clojure.set.difference.cljs$core$IFn$_invoke$arity$2(current_subs_27934,original_subs_27933));
+var chunk__27868_27936 = null;
+var count__27869_27937 = (0);
+var i__27870_27938 = (0);
 while(true){
-if((i__27870_27929 < count__27869_27928)){
-var sub_27930 = chunk__27868_27927.cljs$core$IIndexed$_nth$arity$2(null,i__27870_27929);
-re_frame.interop.dispose_BANG_(sub_27930);
+if((i__27870_27938 < count__27869_27937)){
+var sub_27939 = chunk__27868_27936.cljs$core$IIndexed$_nth$arity$2(null,i__27870_27938);
+re_frame.interop.dispose_BANG_(sub_27939);
 
 
-var G__27931 = seq__27867_27926;
-var G__27932 = chunk__27868_27927;
-var G__27933 = count__27869_27928;
-var G__27934 = (i__27870_27929 + (1));
-seq__27867_27926 = G__27931;
-chunk__27868_27927 = G__27932;
-count__27869_27928 = G__27933;
-i__27870_27929 = G__27934;
+var G__27940 = seq__27867_27935;
+var G__27941 = chunk__27868_27936;
+var G__27942 = count__27869_27937;
+var G__27943 = (i__27870_27938 + (1));
+seq__27867_27935 = G__27940;
+chunk__27868_27936 = G__27941;
+count__27869_27937 = G__27942;
+i__27870_27938 = G__27943;
 continue;
 } else {
-var temp__5825__auto___27935 = cljs.core.seq(seq__27867_27926);
-if(temp__5825__auto___27935){
-var seq__27867_27936__$1 = temp__5825__auto___27935;
-if(cljs.core.chunked_seq_QMARK_(seq__27867_27936__$1)){
-var c__5694__auto___27937 = cljs.core.chunk_first(seq__27867_27936__$1);
-var G__27938 = cljs.core.chunk_rest(seq__27867_27936__$1);
-var G__27939 = c__5694__auto___27937;
-var G__27940 = cljs.core.count(c__5694__auto___27937);
-var G__27941 = (0);
-seq__27867_27926 = G__27938;
-chunk__27868_27927 = G__27939;
-count__27869_27928 = G__27940;
-i__27870_27929 = G__27941;
+var temp__5825__auto___27944 = cljs.core.seq(seq__27867_27935);
+if(temp__5825__auto___27944){
+var seq__27867_27945__$1 = temp__5825__auto___27944;
+if(cljs.core.chunked_seq_QMARK_(seq__27867_27945__$1)){
+var c__5694__auto___27946 = cljs.core.chunk_first(seq__27867_27945__$1);
+var G__27947 = cljs.core.chunk_rest(seq__27867_27945__$1);
+var G__27948 = c__5694__auto___27946;
+var G__27949 = cljs.core.count(c__5694__auto___27946);
+var G__27950 = (0);
+seq__27867_27935 = G__27947;
+chunk__27868_27936 = G__27948;
+count__27869_27937 = G__27949;
+i__27870_27938 = G__27950;
 continue;
 } else {
-var sub_27944 = cljs.core.first(seq__27867_27936__$1);
-re_frame.interop.dispose_BANG_(sub_27944);
+var sub_27951 = cljs.core.first(seq__27867_27945__$1);
+re_frame.interop.dispose_BANG_(sub_27951);
 
 
-var G__27945 = cljs.core.next(seq__27867_27936__$1);
-var G__27946 = null;
-var G__27947 = (0);
-var G__27948 = (0);
-seq__27867_27926 = G__27945;
-chunk__27868_27927 = G__27946;
-count__27869_27928 = G__27947;
-i__27870_27929 = G__27948;
+var G__27952 = cljs.core.next(seq__27867_27945__$1);
+var G__27953 = null;
+var G__27954 = (0);
+var G__27955 = (0);
+seq__27867_27935 = G__27952;
+chunk__27868_27936 = G__27953;
+count__27869_27937 = G__27954;
+i__27870_27938 = G__27955;
 continue;
 }
 } else {
@@ -1903,14 +1903,14 @@ re_frame.core.version = re_frame.config.version;
  */
 re_frame.core.register_handler = (function re_frame$core$register_handler(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___27952 = arguments.length;
-var i__5898__auto___27953 = (0);
+var len__5897__auto___27961 = arguments.length;
+var i__5898__auto___27962 = (0);
 while(true){
-if((i__5898__auto___27953 < len__5897__auto___27952)){
-args__5903__auto__.push((arguments[i__5898__auto___27953]));
+if((i__5898__auto___27962 < len__5897__auto___27961)){
+args__5903__auto__.push((arguments[i__5898__auto___27962]));
 
-var G__27954 = (i__5898__auto___27953 + (1));
-i__5898__auto___27953 = G__27954;
+var G__27963 = (i__5898__auto___27962 + (1));
+i__5898__auto___27962 = G__27963;
 continue;
 } else {
 }
@@ -1940,14 +1940,14 @@ return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq
  */
 re_frame.core.register_sub = (function re_frame$core$register_sub(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___27956 = arguments.length;
-var i__5898__auto___27957 = (0);
+var len__5897__auto___27966 = arguments.length;
+var i__5898__auto___27967 = (0);
 while(true){
-if((i__5898__auto___27957 < len__5897__auto___27956)){
-args__5903__auto__.push((arguments[i__5898__auto___27957]));
+if((i__5898__auto___27967 < len__5897__auto___27966)){
+args__5903__auto__.push((arguments[i__5898__auto___27967]));
 
-var G__27958 = (i__5898__auto___27957 + (1));
-i__5898__auto___27957 = G__27958;
+var G__27968 = (i__5898__auto___27967 + (1));
+i__5898__auto___27967 = G__27968;
 continue;
 } else {
 }

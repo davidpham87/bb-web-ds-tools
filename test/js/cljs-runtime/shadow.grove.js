@@ -28,11 +28,11 @@ return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(x,y);
 }
 });
 shadow.grove.dev_log_handler = null;
-shadow.grove.dispatch_up_BANG_ = (function shadow$grove$dispatch_up_BANG_(p__80870,ev_map){
-var map__80871 = p__80870;
-var map__80871__$1 = cljs.core.__destructure_map(map__80871);
-var env = map__80871__$1;
-var parent = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80871__$1,new cljs.core.Keyword("shadow.grove.components","parent","shadow.grove.components/parent",522357606));
+shadow.grove.dispatch_up_BANG_ = (function shadow$grove$dispatch_up_BANG_(p__80895,ev_map){
+var map__80897 = p__80895;
+var map__80897__$1 = cljs.core.__destructure_map(map__80897);
+var env = map__80897__$1;
+var parent = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80897__$1,new cljs.core.Keyword("shadow.grove.components","parent","shadow.grove.components/parent",522357606));
 if(cljs.core.map_QMARK_(env)){
 } else {
 throw (new Error("Assert failed: (map? env)"));
@@ -51,8 +51,8 @@ throw (new Error("Assert failed: (qualified-keyword? (:e ev-map))"));
 return parent.shadow$grove$protocols$IHandleEvents$handle_event_BANG_$arity$4(null,ev_map,null,env);
 });
 shadow.grove.suspend_BANG_ = (function shadow$grove$suspend_BANG_(var_args){
-var G__80873 = arguments.length;
-switch (G__80873) {
+var G__80904 = arguments.length;
+switch (G__80904) {
 case 0:
 return shadow.grove.suspend_BANG_.cljs$core$IFn$_invoke$arity$0();
 
@@ -86,14 +86,14 @@ return default_return;
 
 shadow.grove.query = (function shadow$grove$query(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___81092 = arguments.length;
-var i__5898__auto___81093 = (0);
+var len__5897__auto___81155 = arguments.length;
+var i__5898__auto___81156 = (0);
 while(true){
-if((i__5898__auto___81093 < len__5897__auto___81092)){
-args__5903__auto__.push((arguments[i__5898__auto___81093]));
+if((i__5898__auto___81156 < len__5897__auto___81155)){
+args__5903__auto__.push((arguments[i__5898__auto___81156]));
 
-var G__81094 = (i__5898__auto___81093 + (1));
-i__5898__auto___81093 = G__81094;
+var G__81157 = (i__5898__auto___81156 + (1));
+i__5898__auto___81156 = G__81157;
 continue;
 } else {
 }
@@ -111,11 +111,11 @@ return shadow.grove.impl.slot_query(args,query_fn);
 (shadow.grove.query.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(shadow.grove.query.cljs$lang$applyTo = (function (seq80874){
-var G__80875 = cljs.core.first(seq80874);
-var seq80874__$1 = cljs.core.next(seq80874);
+(shadow.grove.query.cljs$lang$applyTo = (function (seq80908){
+var G__80909 = cljs.core.first(seq80908);
+var seq80908__$1 = cljs.core.next(seq80908);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__80875,seq80874__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__80909,seq80908__$1);
 }));
 
 shadow.grove.kv_lookups = (function shadow$grove$kv_lookups(kv_table,keys){
@@ -124,8 +124,8 @@ return cljs.core.select_keys(cljs.core.get.cljs$core$IFn$_invoke$arity$2(env,kv_
 }));
 });
 shadow.grove.kv_lookup = (function shadow$grove$kv_lookup(var_args){
-var G__80884 = arguments.length;
-switch (G__80884) {
+var G__80915 = arguments.length;
+switch (G__80915) {
 case 1:
 return shadow.grove.kv_lookup.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -136,14 +136,14 @@ return shadow.grove.kv_lookup.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(ar
 break;
 default:
 var args_arr__5922__auto__ = [];
-var len__5897__auto___81103 = arguments.length;
-var i__5898__auto___81104 = (0);
+var len__5897__auto___81159 = arguments.length;
+var i__5898__auto___81160 = (0);
 while(true){
-if((i__5898__auto___81104 < len__5897__auto___81103)){
-args_arr__5922__auto__.push((arguments[i__5898__auto___81104]));
+if((i__5898__auto___81160 < len__5897__auto___81159)){
+args_arr__5922__auto__.push((arguments[i__5898__auto___81160]));
 
-var G__81105 = (i__5898__auto___81104 + (1));
-i__5898__auto___81104 = G__81105;
+var G__81161 = (i__5898__auto___81160 + (1));
+i__5898__auto___81160 = G__81161;
 continue;
 } else {
 }
@@ -169,20 +169,20 @@ return cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(shadow.grove.kv_lookup.clj
 }));
 
 /** @this {Function} */
-(shadow.grove.kv_lookup.cljs$lang$applyTo = (function (seq80881){
-var G__80882 = cljs.core.first(seq80881);
-var seq80881__$1 = cljs.core.next(seq80881);
-var G__80883 = cljs.core.first(seq80881__$1);
-var seq80881__$2 = cljs.core.next(seq80881__$1);
+(shadow.grove.kv_lookup.cljs$lang$applyTo = (function (seq80912){
+var G__80913 = cljs.core.first(seq80912);
+var seq80912__$1 = cljs.core.next(seq80912);
+var G__80914 = cljs.core.first(seq80912__$1);
+var seq80912__$2 = cljs.core.next(seq80912__$1);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__80882,G__80883,seq80881__$2);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__80913,G__80914,seq80912__$2);
 }));
 
 (shadow.grove.kv_lookup.cljs$lang$maxFixedArity = (2));
 
 shadow.grove.use_state = (function shadow$grove$use_state(var_args){
-var G__80895 = arguments.length;
-switch (G__80895) {
+var G__80926 = arguments.length;
+switch (G__80926) {
 case 0:
 return shadow.grove.use_state.cljs$core$IFn$_invoke$arity$0();
 
@@ -232,14 +232,14 @@ return shadow.grove.impl.slot_state(init_state,merge_fn);
 
 shadow.grove.swap_state_BANG_ = (function shadow$grove$swap_state_BANG_(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___81108 = arguments.length;
-var i__5898__auto___81109 = (0);
+var len__5897__auto___81163 = arguments.length;
+var i__5898__auto___81164 = (0);
 while(true){
-if((i__5898__auto___81109 < len__5897__auto___81108)){
-args__5903__auto__.push((arguments[i__5898__auto___81109]));
+if((i__5898__auto___81164 < len__5897__auto___81163)){
+args__5903__auto__.push((arguments[i__5898__auto___81164]));
 
-var G__81110 = (i__5898__auto___81109 + (1));
-i__5898__auto___81109 = G__81110;
+var G__81165 = (i__5898__auto___81164 + (1));
+i__5898__auto___81164 = G__81165;
 continue;
 } else {
 }
@@ -265,13 +265,13 @@ return cljs.core.apply.cljs$core$IFn$_invoke$arity$3(update_fn,state__$1,args);
 (shadow.grove.swap_state_BANG_.cljs$lang$maxFixedArity = (2));
 
 /** @this {Function} */
-(shadow.grove.swap_state_BANG_.cljs$lang$applyTo = (function (seq80906){
-var G__80907 = cljs.core.first(seq80906);
-var seq80906__$1 = cljs.core.next(seq80906);
-var G__80908 = cljs.core.first(seq80906__$1);
-var seq80906__$2 = cljs.core.next(seq80906__$1);
+(shadow.grove.swap_state_BANG_.cljs$lang$applyTo = (function (seq80934){
+var G__80939 = cljs.core.first(seq80934);
+var seq80934__$1 = cljs.core.next(seq80934);
+var G__80940 = cljs.core.first(seq80934__$1);
+var seq80934__$2 = cljs.core.next(seq80934__$1);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__80907,G__80908,seq80906__$2);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__80939,G__80940,seq80934__$2);
 }));
 
 shadow.grove.run = (function shadow$grove$run(env,other_tx){
@@ -281,14 +281,14 @@ if(cljs.core.truth_(process_fn)){
 throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2("invalid run call, expected a deftx result",new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"other-tx","other-tx",337309802),other_tx], null));
 }
 
-var G__80909 = cljs.core.update.cljs$core$IFn$_invoke$arity$4(env,new cljs.core.Keyword("shadow.grove","chain","shadow.grove/chain",1593290992),shadow.grove.vec_conj,other_tx);
-var G__80910 = other_tx;
-var G__80911 = new cljs.core.Keyword("shadow.grove","dom-event","shadow.grove/dom-event",719017637).cljs$core$IFn$_invoke$arity$1(env);
-return (process_fn.cljs$core$IFn$_invoke$arity$3 ? process_fn.cljs$core$IFn$_invoke$arity$3(G__80909,G__80910,G__80911) : process_fn.call(null,G__80909,G__80910,G__80911));
+var G__80957 = cljs.core.update.cljs$core$IFn$_invoke$arity$4(env,new cljs.core.Keyword("shadow.grove","chain","shadow.grove/chain",1593290992),shadow.grove.vec_conj,other_tx);
+var G__80958 = other_tx;
+var G__80959 = new cljs.core.Keyword("shadow.grove","dom-event","shadow.grove/dom-event",719017637).cljs$core$IFn$_invoke$arity$1(env);
+return (process_fn.cljs$core$IFn$_invoke$arity$3 ? process_fn.cljs$core$IFn$_invoke$arity$3(G__80957,G__80958,G__80959) : process_fn.call(null,G__80957,G__80958,G__80959));
 });
 shadow.grove.run_tx = (function shadow$grove$run_tx(var_args){
-var G__80914 = arguments.length;
-switch (G__80914) {
+var G__80961 = arguments.length;
+switch (G__80961) {
 case 2:
 return shadow.grove.run_tx.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -303,19 +303,19 @@ throw (new Error(["Invalid arity: ",arguments.length].join("")));
 }
 });
 
-(shadow.grove.run_tx.cljs$core$IFn$_invoke$arity$2 = (function (p__80919,tx){
-var map__80920 = p__80919;
-var map__80920__$1 = cljs.core.__destructure_map(map__80920);
-var env = map__80920__$1;
-var runtime_ref = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80920__$1,new cljs.core.Keyword("shadow.grove","runtime-ref","shadow.grove/runtime-ref",555646968));
+(shadow.grove.run_tx.cljs$core$IFn$_invoke$arity$2 = (function (p__80962,tx){
+var map__80963 = p__80962;
+var map__80963__$1 = cljs.core.__destructure_map(map__80963);
+var env = map__80963__$1;
+var runtime_ref = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80963__$1,new cljs.core.Keyword("shadow.grove","runtime-ref","shadow.grove/runtime-ref",555646968));
 return shadow.grove.impl.process_event(runtime_ref,tx,null,env);
 }));
 
-(shadow.grove.run_tx.cljs$core$IFn$_invoke$arity$3 = (function (p__80922,tx,dom_event){
-var map__80923 = p__80922;
-var map__80923__$1 = cljs.core.__destructure_map(map__80923);
-var env = map__80923__$1;
-var runtime_ref = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80923__$1,new cljs.core.Keyword("shadow.grove","runtime-ref","shadow.grove/runtime-ref",555646968));
+(shadow.grove.run_tx.cljs$core$IFn$_invoke$arity$3 = (function (p__80964,tx,dom_event){
+var map__80965 = p__80964;
+var map__80965__$1 = cljs.core.__destructure_map(map__80965);
+var env = map__80965__$1;
+var runtime_ref = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80965__$1,new cljs.core.Keyword("shadow.grove","runtime-ref","shadow.grove/runtime-ref",555646968));
 return shadow.grove.impl.process_event(runtime_ref,tx,dom_event,env);
 }));
 
@@ -327,9 +327,9 @@ if(cljs.core.truth_(shadow.grove.runtime.ref_QMARK_(runtime_ref))){
 throw (new Error((""+"Assert failed: "+"expected runtime ref?"+"\n"+"(rt/ref? runtime-ref)")));
 }
 
-var map__80928 = cljs.core.deref(runtime_ref);
-var map__80928__$1 = cljs.core.__destructure_map(map__80928);
-var scheduler = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80928__$1,new cljs.core.Keyword("shadow.grove","scheduler","shadow.grove/scheduler",905620149));
+var map__80967 = cljs.core.deref(runtime_ref);
+var map__80967__$1 = cljs.core.__destructure_map(map__80967);
+var scheduler = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__80967__$1,new cljs.core.Keyword("shadow.grove","scheduler","shadow.grove/scheduler",905620149));
 var tx__$1 = ((cljs.core.fn_QMARK_(tx))?cljs.core.with_meta(new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"e","e",1381269198),new cljs.core.Keyword("shadow.grove","fn!","shadow.grove/fn!",-745132315)], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword("shadow.grove","tx","shadow.grove/tx",-1105384755),tx], null)):((((cljs.core.map_QMARK_(tx)) && ((new cljs.core.Keyword(null,"e","e",1381269198).cljs$core$IFn$_invoke$arity$1(tx) instanceof cljs.core.Keyword))))?tx:(function (){throw (new Error("run-tx! only accepts functions or maps as tx argument"))})()
 ));
 return shadow.grove.impl.process_event(runtime_ref,tx__$1,null,null);
@@ -355,8 +355,8 @@ return null;
  * (watch the-atom (fn [old new] ...))
  */
 shadow.grove.watch = (function shadow$grove$watch(var_args){
-var G__80950 = arguments.length;
-switch (G__80950) {
+var G__80991 = arguments.length;
+switch (G__80991) {
 case 1:
 return shadow.grove.watch.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -398,8 +398,8 @@ return shadow.grove.components.atom_watch(watchable,path_or_fn);
 (shadow.grove.watch.cljs$lang$maxFixedArity = 2);
 
 shadow.grove.env_watch = (function shadow$grove$env_watch(var_args){
-var G__80965 = arguments.length;
-switch (G__80965) {
+var G__81028 = arguments.length;
+switch (G__81028) {
 case 1:
 return shadow.grove.env_watch.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -511,8 +511,8 @@ throw (new Error("Assert failed: (fn? callback)"));
 return shadow.grove.components.slot_effect(new cljs.core.Keyword(null,"mount","mount",-1560582470),callback);
 });
 shadow.grove.portal = (function shadow$grove$portal(var_args){
-var G__80977 = arguments.length;
-switch (G__80977) {
+var G__81045 = arguments.length;
+switch (G__81045) {
 case 1:
 return shadow.grove.portal.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -679,9 +679,9 @@ return null;
 (shadow.grove.RootScheduler.prototype.microtask_start = (function (trigger){
 var self__ = this;
 var this$ = this;
-var t_81131 = shadow.grove.trace.run_microtask(this$,trigger);
+var t_81174 = shadow.grove.trace.run_microtask(this$,trigger);
 try{this$.process_work_BANG_(trigger);
-}finally {shadow.grove.trace.run_microtask_done(this$,trigger,t_81131);
+}finally {shadow.grove.trace.run_microtask_done(this$,trigger,t_81174);
 }
 return undefined;
 }));
@@ -689,12 +689,12 @@ return undefined;
 (shadow.grove.RootScheduler.prototype.process_work_BANG_ = (function (trigger){
 var self__ = this;
 var this$ = this;
-var t_81132 = shadow.grove.trace.run_work(this$,trigger);
-try{var iter_81133 = self__.work_set.values();
+var t_81175 = shadow.grove.trace.run_work(this$,trigger);
+try{var iter_81176 = self__.work_set.values();
 while(true){
-var current_81134 = iter_81133.next();
-if((!(current_81134.done))){
-current_81134.value.shadow$grove$protocols$IWork$work_BANG_$arity$1(null);
+var current_81177 = iter_81176.next();
+if((!(current_81177.done))){
+current_81177.value.shadow$grove$protocols$IWork$work_BANG_$arity$1(null);
 
 continue;
 } else {
@@ -703,7 +703,7 @@ break;
 }
 
 undefined;
-}finally {shadow.grove.trace.run_work_done(this$,trigger,t_81132);
+}finally {shadow.grove.trace.run_work_done(this$,trigger,t_81175);
 
 (self__.update_pending_QMARK_ = false);
 }
@@ -739,14 +739,14 @@ return cljs.core.vary_meta.cljs$core$IFn$_invoke$arity$4(v,cljs.core.assoc,new c
 if((v__$1 == null)){
 return v__$1;
 } else {
-var fk_reference = (function (){var G__81005 = cljs.core.meta(table__$1);
-var G__81005__$1 = (((G__81005 == null))?null:new cljs.core.Keyword("shadow.grove.kv","config","shadow.grove.kv/config",-623442541).cljs$core$IFn$_invoke$arity$1(G__81005));
-var G__81005__$2 = (((G__81005__$1 == null))?null:new cljs.core.Keyword(null,"attrs","attrs",-2090668713).cljs$core$IFn$_invoke$arity$1(G__81005__$1));
-var G__81005__$3 = (((G__81005__$2 == null))?null:cljs.core.get.cljs$core$IFn$_invoke$arity$2(G__81005__$2,k));
-if((G__81005__$3 == null)){
+var fk_reference = (function (){var G__81058 = cljs.core.meta(table__$1);
+var G__81058__$1 = (((G__81058 == null))?null:new cljs.core.Keyword("shadow.grove.kv","config","shadow.grove.kv/config",-623442541).cljs$core$IFn$_invoke$arity$1(G__81058));
+var G__81058__$2 = (((G__81058__$1 == null))?null:new cljs.core.Keyword(null,"attrs","attrs",-2090668713).cljs$core$IFn$_invoke$arity$1(G__81058__$1));
+var G__81058__$3 = (((G__81058__$2 == null))?null:cljs.core.get.cljs$core$IFn$_invoke$arity$2(G__81058__$2,k));
+if((G__81058__$3 == null)){
 return null;
 } else {
-return new cljs.core.Keyword(null,"references","references",882562509).cljs$core$IFn$_invoke$arity$1(G__81005__$3);
+return new cljs.core.Keyword(null,"references","references",882562509).cljs$core$IFn$_invoke$arity$1(G__81058__$3);
 }
 })();
 if(cljs.core.not(fk_reference)){
@@ -777,22 +777,22 @@ console.error(ex);
 
 return new cljs.core.Keyword("shadow.grove","failed!","shadow.grove/failed!",605318681);
 }),root_scheduler,app_id,new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [shadow.grove.impl.kv_interceptor], null)]));
-cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$variadic(rt_ref,cljs.core.update,new cljs.core.Keyword("shadow.grove","fx-config","shadow.grove/fx-config",1659378758),cljs.core.merge,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword("shadow.grove","timeout","shadow.grove/timeout",1187972639),(function (env,p__81019){
-var map__81020 = p__81019;
-var map__81020__$1 = cljs.core.__destructure_map(map__81020);
-var timeout_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__81020__$1,new cljs.core.Keyword(null,"timeout-id","timeout-id",-1230045451));
-var timeout = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__81020__$1,new cljs.core.Keyword(null,"timeout","timeout",-318625318));
-var ev = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__81020__$1,new cljs.core.Keyword(null,"ev","ev",-406827324));
+cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$variadic(rt_ref,cljs.core.update,new cljs.core.Keyword("shadow.grove","fx-config","shadow.grove/fx-config",1659378758),cljs.core.merge,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword("shadow.grove","timeout","shadow.grove/timeout",1187972639),(function (env,p__81063){
+var map__81064 = p__81063;
+var map__81064__$1 = cljs.core.__destructure_map(map__81064);
+var timeout_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__81064__$1,new cljs.core.Keyword(null,"timeout-id","timeout-id",-1230045451));
+var timeout = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__81064__$1,new cljs.core.Keyword(null,"timeout","timeout",-318625318));
+var ev = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__81064__$1,new cljs.core.Keyword(null,"ev","ev",-406827324));
 var tid = setTimeout((function (){
 cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$variadic(rt_ref,cljs.core.update,new cljs.core.Keyword("shadow.grove","timeouts","shadow.grove/timeouts",-1977783386),cljs.core.dissoc,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([timeout_id], 0));
 
 return shadow.grove.run_tx_BANG_(rt_ref,ev);
 }),timeout);
 return cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$variadic(rt_ref,cljs.core.update,new cljs.core.Keyword("shadow.grove","timeouts","shadow.grove/timeouts",-1977783386),cljs.core.assoc,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([timeout_id,tid], 0));
-}),new cljs.core.Keyword("shadow.grove","timeout-clear","shadow.grove/timeout-clear",-731688173),(function (env,p__81021){
-var map__81022 = p__81021;
-var map__81022__$1 = cljs.core.__destructure_map(map__81022);
-var timeout_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__81022__$1,new cljs.core.Keyword(null,"timeout-id","timeout-id",-1230045451));
+}),new cljs.core.Keyword("shadow.grove","timeout-clear","shadow.grove/timeout-clear",-731688173),(function (env,p__81065){
+var map__81066 = p__81065;
+var map__81066__$1 = cljs.core.__destructure_map(map__81066);
+var timeout_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__81066__$1,new cljs.core.Keyword(null,"timeout-id","timeout-id",-1230045451));
 var temp__5829__auto__ = cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(cljs.core.deref(rt_ref),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("shadow.grove","timeouts","shadow.grove/timeouts",-1977783386),timeout_id], null));
 if((temp__5829__auto__ == null)){
 return null;
@@ -826,8 +826,8 @@ throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2("invalid app-id",new cljs.
 }
 });
 shadow.grove.reg_event = (function shadow$grove$reg_event(var_args){
-var G__81024 = arguments.length;
-switch (G__81024) {
+var G__81081 = arguments.length;
+switch (G__81081) {
 case 2:
 return shadow.grove.reg_event.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -875,9 +875,9 @@ return rt_ref;
 });
 shadow.grove.add_animation_callbacks = (function shadow$grove$add_animation_callbacks(anim,callbacks){
 cljs.core.reduce_kv((function (_,key,val){
-var G__81034 = key;
-var G__81034__$1 = (((G__81034 instanceof cljs.core.Keyword))?G__81034.fqn:null);
-switch (G__81034__$1) {
+var G__81091 = key;
+var G__81091__$1 = (((G__81091 instanceof cljs.core.Keyword))?G__81091.fqn:null);
+switch (G__81091__$1) {
 case "on-finish":
 return anim.addEventListener("finish",val);
 
@@ -902,8 +902,8 @@ return anim;
  * helper for Element.animate Web Animations API, saves manually repeating clj->js
  */
 shadow.grove.animate = (function shadow$grove$animate(var_args){
-var G__81037 = arguments.length;
-switch (G__81037) {
+var G__81097 = arguments.length;
+switch (G__81097) {
 case 3:
 return shadow.grove.animate.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(arguments[(1)]),(arguments[(2)]));
 
@@ -923,10 +923,10 @@ return shadow.grove.animate.cljs$core$IFn$_invoke$arity$4(node,keyframes,options
 }));
 
 (shadow.grove.animate.cljs$core$IFn$_invoke$arity$4 = (function (node,keyframes,options,callbacks){
-var G__81038 = node.animate(cljs.core.clj__GT_js(keyframes),cljs.core.clj__GT_js(options));
-shadow.grove.add_animation_callbacks(G__81038,callbacks);
+var G__81099 = node.animate(cljs.core.clj__GT_js(keyframes),cljs.core.clj__GT_js(options));
+shadow.grove.add_animation_callbacks(G__81099,callbacks);
 
-return G__81038;
+return G__81099;
 }));
 
 (shadow.grove.animate.cljs$lang$maxFixedArity = 4);
@@ -945,8 +945,8 @@ this.cljs$lang$protocol_mask$partition1$ = 0;
 (shadow.grove.PreparedAnimation.prototype.call = (function (unused__2830__auto__){
 var self__ = this;
 var self__ = this;
-var G__81042 = (arguments.length - (1));
-switch (G__81042) {
+var G__81113 = (arguments.length - (1));
+switch (G__81113) {
 case (1):
 return self__.cljs$core$IFn$_invoke$arity$1((arguments[(1)]));
 
@@ -961,14 +961,14 @@ throw (new Error((""+"Invalid arity: "+cljs.core.str.cljs$core$IFn$_invoke$arity
 }
 }));
 
-(shadow.grove.PreparedAnimation.prototype.apply = (function (self__,args81041){
+(shadow.grove.PreparedAnimation.prototype.apply = (function (self__,args81112){
 var self__ = this;
 var self____$1 = this;
-var args__2831__auto__ = cljs.core.aclone(args81041);
-return self____$1.call.apply(self____$1,[self____$1].concat((((args__2831__auto__.length > (20)))?(function (){var G__81046 = args__2831__auto__.slice((0),(20));
-G__81046.push(args__2831__auto__.slice((20)));
+var args__2831__auto__ = cljs.core.aclone(args81112);
+return self____$1.call.apply(self____$1,[self____$1].concat((((args__2831__auto__.length > (20)))?(function (){var G__81122 = args__2831__auto__.slice((0),(20));
+G__81122.push(args__2831__auto__.slice((20)));
 
-return G__81046;
+return G__81122;
 })():args__2831__auto__)));
 }));
 
@@ -981,10 +981,10 @@ return node.animate(self__.keyframes,self__.options);
 (shadow.grove.PreparedAnimation.prototype.cljs$core$IFn$_invoke$arity$2 = (function (node,callbacks){
 var self__ = this;
 var this$ = this;
-var G__81050 = node.animate(self__.keyframes,self__.options);
-shadow.grove.add_animation_callbacks(G__81050,callbacks);
+var G__81127 = node.animate(self__.keyframes,self__.options);
+shadow.grove.add_animation_callbacks(G__81127,callbacks);
 
-return G__81050;
+return G__81127;
 }));
 
 (shadow.grove.PreparedAnimation.getBasis = (function (){
@@ -1017,8 +1017,8 @@ return null;
 }
 });
 shadow.grove.add_kv_table = (function shadow$grove$add_kv_table(var_args){
-var G__81056 = arguments.length;
-switch (G__81056) {
+var G__81140 = arguments.length;
+switch (G__81140) {
 case 3:
 return shadow.grove.add_kv_table.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(arguments[(1)]),(arguments[(2)]));
 

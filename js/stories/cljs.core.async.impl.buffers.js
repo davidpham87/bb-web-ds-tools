@@ -46,8 +46,8 @@ while(true){
 if((cnt < len)){
 (dest[(dest_start + cnt)] = (src[(src_start + cnt)]));
 
-var G__56555 = (cnt + (1));
-cnt = G__56555;
+var G__56590 = (cnt + (1));
+cnt = G__56590;
 continue;
 } else {
 return null;
@@ -150,14 +150,14 @@ var n__5762__auto__ = self__.length;
 var x = (0);
 while(true){
 if((x < n__5762__auto__)){
-var v_56556 = this$.pop();
-if((keep_QMARK_.cljs$core$IFn$_invoke$arity$1 ? keep_QMARK_.cljs$core$IFn$_invoke$arity$1(v_56556) : keep_QMARK_.call(null,v_56556))){
-this$.unshift(v_56556);
+var v_56591 = this$.pop();
+if((keep_QMARK_.cljs$core$IFn$_invoke$arity$1 ? keep_QMARK_.cljs$core$IFn$_invoke$arity$1(v_56591) : keep_QMARK_.call(null,v_56591))){
+this$.unshift(v_56591);
 } else {
 }
 
-var G__56557 = (x + (1));
-x = G__56557;
+var G__56592 = (x + (1));
+x = G__56592;
 continue;
 } else {
 return null;

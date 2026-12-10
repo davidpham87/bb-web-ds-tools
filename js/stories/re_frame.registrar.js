@@ -48,8 +48,8 @@ if((typeof re_frame !== 'undefined') && (typeof re_frame.registrar !== 'undefine
 re_frame.registrar.kind__GT_id__GT_handler = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
 }
 re_frame.registrar.get_handler = (function re_frame$registrar$get_handler(var_args){
-var G__23145 = arguments.length;
-switch (G__23145) {
+var G__23147 = arguments.length;
+switch (G__23147) {
 case 1:
 return re_frame.registrar.get_handler.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -127,20 +127,20 @@ return handler_fn;
  * via the macros, not by calling this directly.
  */
 re_frame.registrar._decorate_handler_meta_BANG_ = (function re_frame$registrar$_decorate_handler_meta_BANG_(kind,id,src_meta){
-var temp__5825__auto___23165 = re_frame.registrar.get_handler.cljs$core$IFn$_invoke$arity$2(kind,id);
-if(cljs.core.truth_(temp__5825__auto___23165)){
-var handler_23166 = temp__5825__auto___23165;
-try{var chain_or_fn_23167 = ((((cljs.core.seq_QMARK_(handler_23166)) && ((!(cljs.core.vector_QMARK_(handler_23166))))))?cljs.core.vec(handler_23166):handler_23166);
-cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$4(re_frame.registrar.kind__GT_id__GT_handler,cljs.core.assoc_in,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [kind,id], null),cljs.core.with_meta(chain_or_fn_23167,src_meta));
-}catch (e23150){var __23170 = e23150;
+var temp__5825__auto___23208 = re_frame.registrar.get_handler.cljs$core$IFn$_invoke$arity$2(kind,id);
+if(cljs.core.truth_(temp__5825__auto___23208)){
+var handler_23209 = temp__5825__auto___23208;
+try{var chain_or_fn_23210 = ((((cljs.core.seq_QMARK_(handler_23209)) && ((!(cljs.core.vector_QMARK_(handler_23209))))))?cljs.core.vec(handler_23209):handler_23209);
+cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$4(re_frame.registrar.kind__GT_id__GT_handler,cljs.core.assoc_in,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [kind,id], null),cljs.core.with_meta(chain_or_fn_23210,src_meta));
+}catch (e23161){var __23211 = e23161;
 }} else {
 }
 
 return null;
 });
 re_frame.registrar.clear_handlers = (function re_frame$registrar$clear_handlers(var_args){
-var G__23155 = arguments.length;
-switch (G__23155) {
+var G__23166 = arguments.length;
+switch (G__23166) {
 case 0:
 return re_frame.registrar.clear_handlers.cljs$core$IFn$_invoke$arity$0();
 

@@ -75,18 +75,18 @@ var this__5469__auto____$1 = this;
 return this__5469__auto____$1.cljs$core$ILookup$_lookup$arity$3(null,k__5470__auto__,null);
 }));
 
-(clojure.test.check.properties.ErrorResult.prototype.cljs$core$ILookup$_lookup$arity$3 = (function (this__5471__auto__,k34661,else__5472__auto__){
+(clojure.test.check.properties.ErrorResult.prototype.cljs$core$ILookup$_lookup$arity$3 = (function (this__5471__auto__,k34309,else__5472__auto__){
 var self__ = this;
 var this__5471__auto____$1 = this;
-var G__34671 = k34661;
-var G__34671__$1 = (((G__34671 instanceof cljs.core.Keyword))?G__34671.fqn:null);
-switch (G__34671__$1) {
+var G__34313 = k34309;
+var G__34313__$1 = (((G__34313 instanceof cljs.core.Keyword))?G__34313.fqn:null);
+switch (G__34313__$1) {
 case "error":
 return self__.error;
 
 break;
 default:
-return cljs.core.get.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k34661,else__5472__auto__);
+return cljs.core.get.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k34309,else__5472__auto__);
 
 }
 }));
@@ -94,10 +94,10 @@ return cljs.core.get.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k34661,else__
 (clojure.test.check.properties.ErrorResult.prototype.cljs$core$IKVReduce$_kv_reduce$arity$3 = (function (this__5489__auto__,f__5490__auto__,init__5491__auto__){
 var self__ = this;
 var this__5489__auto____$1 = this;
-return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (ret__5492__auto__,p__34674){
-var vec__34678 = p__34674;
-var k__5493__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__34678,(0),null);
-var v__5494__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__34678,(1),null);
+return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (ret__5492__auto__,p__34314){
+var vec__34315 = p__34314;
+var k__5493__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__34315,(0),null);
+var v__5494__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__34315,(1),null);
 return (f__5490__auto__.cljs$core$IFn$_invoke$arity$3 ? f__5490__auto__.cljs$core$IFn$_invoke$arity$3(ret__5492__auto__,k__5493__auto__,v__5494__auto__) : f__5490__auto__.call(null,ret__5492__auto__,k__5493__auto__,v__5494__auto__));
 }),init__5491__auto__,this__5489__auto____$1);
 }));
@@ -111,10 +111,10 @@ return cljs.core.pr_sequential_writer(writer__5485__auto__,cljs.core.pr_writer,"
 return cljs.core.pr_sequential_writer(writer__5485__auto__,pr_pair__5487__auto__,"#clojure.test.check.properties.ErrorResult{",", ","}",opts__5486__auto__,cljs.core.concat.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"error","error",-978969032),self__.error],null))], null),self__.__extmap));
 }));
 
-(clojure.test.check.properties.ErrorResult.prototype.cljs$core$IIterable$_iterator$arity$1 = (function (G__34660){
+(clojure.test.check.properties.ErrorResult.prototype.cljs$core$IIterable$_iterator$arity$1 = (function (G__34308){
 var self__ = this;
-var G__34660__$1 = this;
-return (new cljs.core.RecordIter((0),G__34660__$1,1,new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"error","error",-978969032)], null),(cljs.core.truth_(self__.__extmap)?cljs.core._iterator(self__.__extmap):cljs.core.nil_iter())));
+var G__34308__$1 = this;
+return (new cljs.core.RecordIter((0),G__34308__$1,1,new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"error","error",-978969032)], null),(cljs.core.truth_(self__.__extmap)?cljs.core._iterator(self__.__extmap):cljs.core.nil_iter())));
 }));
 
 (clojure.test.check.properties.ErrorResult.prototype.cljs$core$IMeta$_meta$arity$1 = (function (this__5467__auto__){
@@ -165,10 +165,10 @@ var ___$1 = this;
 return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword("clojure.test.check.properties","error","clojure.test.check.properties/error",483933635),self__.error], null);
 }));
 
-(clojure.test.check.properties.ErrorResult.prototype.cljs$core$IEquiv$_equiv$arity$2 = (function (this34662,other34663){
+(clojure.test.check.properties.ErrorResult.prototype.cljs$core$IEquiv$_equiv$arity$2 = (function (this34310,other34311){
 var self__ = this;
-var this34662__$1 = this;
-return (((!((other34663 == null)))) && ((((this34662__$1.constructor === other34663.constructor)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this34662__$1.error,other34663.error)) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this34662__$1.__extmap,other34663.__extmap)))))));
+var this34310__$1 = this;
+return (((!((other34311 == null)))) && ((((this34310__$1.constructor === other34311.constructor)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this34310__$1.error,other34311.error)) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this34310__$1.__extmap,other34311.__extmap)))))));
 }));
 
 (clojure.test.check.properties.ErrorResult.prototype.cljs$core$IMap$_dissoc$arity$2 = (function (this__5479__auto__,k__5480__auto__){
@@ -181,31 +181,31 @@ return (new clojure.test.check.properties.ErrorResult(self__.error,self__.__meta
 }
 }));
 
-(clojure.test.check.properties.ErrorResult.prototype.cljs$core$IAssociative$_contains_key_QMARK_$arity$2 = (function (this__5476__auto__,k34661){
+(clojure.test.check.properties.ErrorResult.prototype.cljs$core$IAssociative$_contains_key_QMARK_$arity$2 = (function (this__5476__auto__,k34309){
 var self__ = this;
 var this__5476__auto____$1 = this;
-var G__34699 = k34661;
-var G__34699__$1 = (((G__34699 instanceof cljs.core.Keyword))?G__34699.fqn:null);
-switch (G__34699__$1) {
+var G__34321 = k34309;
+var G__34321__$1 = (((G__34321 instanceof cljs.core.Keyword))?G__34321.fqn:null);
+switch (G__34321__$1) {
 case "error":
 return true;
 
 break;
 default:
-return cljs.core.contains_QMARK_(self__.__extmap,k34661);
+return cljs.core.contains_QMARK_(self__.__extmap,k34309);
 
 }
 }));
 
-(clojure.test.check.properties.ErrorResult.prototype.cljs$core$IAssociative$_assoc$arity$3 = (function (this__5477__auto__,k__5478__auto__,G__34660){
+(clojure.test.check.properties.ErrorResult.prototype.cljs$core$IAssociative$_assoc$arity$3 = (function (this__5477__auto__,k__5478__auto__,G__34308){
 var self__ = this;
 var this__5477__auto____$1 = this;
-var pred__34705 = cljs.core.keyword_identical_QMARK_;
-var expr__34706 = k__5478__auto__;
-if(cljs.core.truth_((pred__34705.cljs$core$IFn$_invoke$arity$2 ? pred__34705.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"error","error",-978969032),expr__34706) : pred__34705.call(null,new cljs.core.Keyword(null,"error","error",-978969032),expr__34706)))){
-return (new clojure.test.check.properties.ErrorResult(G__34660,self__.__meta,self__.__extmap,null));
+var pred__34326 = cljs.core.keyword_identical_QMARK_;
+var expr__34327 = k__5478__auto__;
+if(cljs.core.truth_((pred__34326.cljs$core$IFn$_invoke$arity$2 ? pred__34326.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"error","error",-978969032),expr__34327) : pred__34326.call(null,new cljs.core.Keyword(null,"error","error",-978969032),expr__34327)))){
+return (new clojure.test.check.properties.ErrorResult(G__34308,self__.__meta,self__.__extmap,null));
 } else {
-return (new clojure.test.check.properties.ErrorResult(self__.error,self__.__meta,cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k__5478__auto__,G__34660),null));
+return (new clojure.test.check.properties.ErrorResult(self__.error,self__.__meta,cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k__5478__auto__,G__34308),null));
 }
 }));
 
@@ -215,10 +215,10 @@ var this__5482__auto____$1 = this;
 return cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [(new cljs.core.MapEntry(new cljs.core.Keyword(null,"error","error",-978969032),self__.error,null))], null),self__.__extmap));
 }));
 
-(clojure.test.check.properties.ErrorResult.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (this__5468__auto__,G__34660){
+(clojure.test.check.properties.ErrorResult.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (this__5468__auto__,G__34308){
 var self__ = this;
 var this__5468__auto____$1 = this;
-return (new clojure.test.check.properties.ErrorResult(self__.error,G__34660,self__.__extmap,self__.__hash));
+return (new clojure.test.check.properties.ErrorResult(self__.error,G__34308,self__.__extmap,self__.__hash));
 }));
 
 (clojure.test.check.properties.ErrorResult.prototype.cljs$core$ICollection$_conj$arity$2 = (function (this__5474__auto__,entry__5475__auto__){
@@ -255,15 +255,15 @@ return (new clojure.test.check.properties.ErrorResult(error,null,null,null));
 /**
  * Factory function for clojure.test.check.properties/ErrorResult, taking a map of keywords to field values.
  */
-clojure.test.check.properties.map__GT_ErrorResult = (function clojure$test$check$properties$map__GT_ErrorResult(G__34665){
-var extmap__5511__auto__ = (function (){var G__34719 = cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(G__34665,new cljs.core.Keyword(null,"error","error",-978969032));
-if(cljs.core.record_QMARK_(G__34665)){
-return cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,G__34719);
+clojure.test.check.properties.map__GT_ErrorResult = (function clojure$test$check$properties$map__GT_ErrorResult(G__34312){
+var extmap__5511__auto__ = (function (){var G__34331 = cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(G__34312,new cljs.core.Keyword(null,"error","error",-978969032));
+if(cljs.core.record_QMARK_(G__34312)){
+return cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,G__34331);
 } else {
-return G__34719;
+return G__34331;
 }
 })();
-return (new clojure.test.check.properties.ErrorResult(new cljs.core.Keyword(null,"error","error",-978969032).cljs$core$IFn$_invoke$arity$1(G__34665),null,cljs.core.not_empty(extmap__5511__auto__),null));
+return (new clojure.test.check.properties.ErrorResult(new cljs.core.Keyword(null,"error","error",-978969032).cljs$core$IFn$_invoke$arity$1(G__34312),null,cljs.core.not_empty(extmap__5511__auto__),null));
 });
 
 clojure.test.check.properties.exception_QMARK_ = (function clojure$test$check$properties$exception_QMARK_(x){
@@ -277,7 +277,7 @@ throw ret;
 } else {
 return ret;
 }
-}catch (e34730){var ex = e34730;
+}catch (e34332){var ex = e34332;
 return clojure.test.check.properties.__GT_ErrorResult(ex);
 }})();
 return new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"result","result",1415092211),result,new cljs.core.Keyword(null,"function","function",-2127255473),function$,new cljs.core.Keyword(null,"args","args",1315556576),args], null);

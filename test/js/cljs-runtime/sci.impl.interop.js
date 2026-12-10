@@ -12,8 +12,8 @@ if((temp__5827__auto__ == null)){
 throw (new Error((""+"Could not find instance method: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(method_name))));
 } else {
 var method = temp__5827__auto__;
-var args__$1 = args.map((function (p1__33100_SHARP_){
-return sci.impl.types.eval(p1__33100_SHARP_,ctx,bindings);
+var args__$1 = args.map((function (p1__33117_SHARP_){
+return sci.impl.types.eval(p1__33117_SHARP_,ctx,bindings);
 }));
 return Reflect.apply(method,obj,args__$1);
 }
@@ -27,10 +27,10 @@ var cur__$1 = cur;
 var i = (0);
 while(true){
 if((i < parts.length)){
-var G__33142 = (cur__$1[(parts[i])]);
-var G__33143 = (i + (1));
-cur__$1 = G__33142;
-i = G__33143;
+var G__33144 = (cur__$1[(parts[i])]);
+var G__33145 = (i + (1));
+cur__$1 = G__33144;
+i = G__33145;
 continue;
 } else {
 return cur__$1;
@@ -52,13 +52,13 @@ return sci.impl.interop.get_static_fields(obj,parts);
 }
 });
 sci.impl.interop.invoke_js_constructor_STAR_ = (function sci$impl$interop$invoke_js_constructor_STAR_(ctx,bindings,constructor$,args){
-return Reflect.construct(constructor$,args.map((function (p1__33116_SHARP_){
-return sci.impl.types.eval(p1__33116_SHARP_,ctx,bindings);
+return Reflect.construct(constructor$,args.map((function (p1__33123_SHARP_){
+return sci.impl.types.eval(p1__33123_SHARP_,ctx,bindings);
 })));
 });
 sci.impl.interop.invoke_static_method = (function sci$impl$interop$invoke_static_method(ctx,bindings,class$,method,args){
-return Reflect.apply(method,class$,args.map((function (p1__33117_SHARP_){
-return sci.impl.types.eval(p1__33117_SHARP_,ctx,bindings);
+return Reflect.apply(method,class$,args.map((function (p1__33124_SHARP_){
+return sci.impl.types.eval(p1__33124_SHARP_,ctx,bindings);
 })));
 });
 sci.impl.interop.fully_qualify_class = (function sci$impl$interop$fully_qualify_class(ctx,sym){
@@ -91,9 +91,9 @@ var cnn = sci.impl.utils.current_ns_name();
 var imports = cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(env,new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"namespaces","namespaces",-1444157469),cnn,new cljs.core.Keyword(null,"imports","imports",-1249933394)], null));
 var temp__5823__auto__ = cljs.core.find(imports,sym);
 if(cljs.core.truth_(temp__5823__auto__)){
-var vec__33122 = temp__5823__auto__;
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__33122,(0),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__33122,(1),null);
+var vec__33133 = temp__5823__auto__;
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__33133,(0),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__33133,(1),null);
 return v;
 } else {
 return cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(env,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"imports","imports",-1249933394),sym], null));
@@ -155,9 +155,9 @@ var cnn = sci.impl.utils.current_ns_name();
 var imports = cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(env,new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"namespaces","namespaces",-1444157469),cnn,new cljs.core.Keyword(null,"imports","imports",-1249933394)], null));
 var temp__5823__auto__ = cljs.core.find(imports,sym);
 if(cljs.core.truth_(temp__5823__auto__)){
-var vec__33138 = temp__5823__auto__;
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__33138,(0),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__33138,(1),null);
+var vec__33140 = temp__5823__auto__;
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__33140,(0),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__33140,(1),null);
 return cljs.core.get.cljs$core$IFn$_invoke$arity$2(class__GT_opts,v);
 } else {
 var temp__5825__auto__ = cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(env,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"imports","imports",-1249933394),sym], null));

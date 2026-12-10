@@ -112,18 +112,18 @@ return target(e);
 });
 });
 shadow.arborist.attributes.maybe_wrap_ev_fn = (function shadow$arborist$attributes$maybe_wrap_ev_fn(ev_fn,m,ev_opts){
-var map__79375 = m;
-var map__79375__$1 = cljs.core.__destructure_map(map__79375);
-var capture = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__79375__$1,new cljs.core.Keyword("e","capture","e/capture",-677031226));
-var signal = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__79375__$1,new cljs.core.Keyword("e","signal","e/signal",-1984951554));
-var prevent_default = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__79375__$1,new cljs.core.Keyword("e","prevent-default","e/prevent-default",813416704));
-var rate_limit = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__79375__$1,new cljs.core.Keyword("e","rate-limit","e/rate-limit",1748081857));
-var debounce = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__79375__$1,new cljs.core.Keyword("e","debounce","e/debounce",-871550403));
-var stop_BANG_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__79375__$1,new cljs.core.Keyword("e","stop!","e/stop!",726634536));
-var passive = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__79375__$1,new cljs.core.Keyword("e","passive","e/passive",252884107));
-var stop = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__79375__$1,new cljs.core.Keyword("e","stop","e/stop",-2140915081));
-var once = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__79375__$1,new cljs.core.Keyword("e","once","e/once",-262568708));
-var throttle = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__79375__$1,new cljs.core.Keyword("e","throttle","e/throttle",-1860340685));
+var map__79530 = m;
+var map__79530__$1 = cljs.core.__destructure_map(map__79530);
+var capture = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__79530__$1,new cljs.core.Keyword("e","capture","e/capture",-677031226));
+var signal = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__79530__$1,new cljs.core.Keyword("e","signal","e/signal",-1984951554));
+var prevent_default = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__79530__$1,new cljs.core.Keyword("e","prevent-default","e/prevent-default",813416704));
+var rate_limit = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__79530__$1,new cljs.core.Keyword("e","rate-limit","e/rate-limit",1748081857));
+var debounce = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__79530__$1,new cljs.core.Keyword("e","debounce","e/debounce",-871550403));
+var stop_BANG_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__79530__$1,new cljs.core.Keyword("e","stop!","e/stop!",726634536));
+var passive = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__79530__$1,new cljs.core.Keyword("e","passive","e/passive",252884107));
+var stop = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__79530__$1,new cljs.core.Keyword("e","stop","e/stop",-2140915081));
+var once = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__79530__$1,new cljs.core.Keyword("e","once","e/once",-262568708));
+var throttle = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__79530__$1,new cljs.core.Keyword("e","throttle","e/throttle",-1860340685));
 if(cljs.core.truth_(once)){
 (ev_opts["once"] = true);
 } else {
@@ -144,16 +144,16 @@ if(cljs.core.truth_(signal)){
 } else {
 }
 
-var G__79382 = ev_fn;
-var G__79382__$1 = (cljs.core.truth_(debounce)?goog.functions.debounce(G__79382,debounce):G__79382);
-var G__79382__$2 = (cljs.core.truth_(throttle)?goog.functions.throttle(G__79382__$1,throttle):G__79382__$1);
-var G__79382__$3 = (cljs.core.truth_(rate_limit)?goog.functions.rateLimit(G__79382__$2,rate_limit):G__79382__$2);
-var G__79382__$4 = (cljs.core.truth_(prevent_default)?shadow.arborist.attributes.wrap_prevent_default(G__79382__$3):G__79382__$3);
-var G__79382__$5 = (cljs.core.truth_(stop)?shadow.arborist.attributes.wrap_stop(G__79382__$4):G__79382__$4);
+var G__79531 = ev_fn;
+var G__79531__$1 = (cljs.core.truth_(debounce)?goog.functions.debounce(G__79531,debounce):G__79531);
+var G__79531__$2 = (cljs.core.truth_(throttle)?goog.functions.throttle(G__79531__$1,throttle):G__79531__$1);
+var G__79531__$3 = (cljs.core.truth_(rate_limit)?goog.functions.rateLimit(G__79531__$2,rate_limit):G__79531__$2);
+var G__79531__$4 = (cljs.core.truth_(prevent_default)?shadow.arborist.attributes.wrap_prevent_default(G__79531__$3):G__79531__$3);
+var G__79531__$5 = (cljs.core.truth_(stop)?shadow.arborist.attributes.wrap_stop(G__79531__$4):G__79531__$4);
 if(cljs.core.truth_(stop_BANG_)){
-return shadow.arborist.attributes.wrap_stop_BANG_(G__79382__$5);
+return shadow.arborist.attributes.wrap_stop_BANG_(G__79531__$5);
 } else {
-return G__79382__$5;
+return G__79531__$5;
 }
 });
 shadow.arborist.attributes.make_attr_handler = (function shadow$arborist$attributes$make_attr_handler(key){
@@ -176,10 +176,10 @@ if(clojure.string.starts_with_QMARK_(prop_name,"on-")){
 var event = cljs.core.subs.cljs$core$IFn$_invoke$arity$2(prop_name,(3));
 var ev_key = (""+"__shadow$"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(event));
 return (function (env,node,oval,nval){
-var temp__5825__auto___79414 = (node[ev_key]);
-if(cljs.core.truth_(temp__5825__auto___79414)){
-var ev_fn_79415 = temp__5825__auto___79414;
-node.removeEventListener(event,ev_fn_79415);
+var temp__5825__auto___79616 = (node[ev_key]);
+if(cljs.core.truth_(temp__5825__auto___79616)){
+var ev_fn_79617 = temp__5825__auto___79616;
+node.removeEventListener(event,ev_fn_79617);
 } else {
 }
 

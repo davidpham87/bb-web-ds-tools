@@ -7,7 +7,7 @@ goog.provide('honey.sql.protocols');
  */
 honey.sql.protocols.InlineValue = function(){};
 
-var honey$sql$protocols$InlineValue$sqlize$dyn_62437 = (function (this$){
+var honey$sql$protocols$InlineValue$sqlize$dyn_62546 = (function (this$){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (honey.sql.protocols.sqlize[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -33,7 +33,7 @@ return (meta_impl__5521__auto__.cljs$core$IFn$_invoke$arity$1 ? meta_impl__5521_
 if((((!((this$ == null)))) && ((!((this$.honey$sql$protocols$InlineValue$sqlize$arity$1 == null)))))){
 return this$.honey$sql$protocols$InlineValue$sqlize$arity$1(this$);
 } else {
-return honey$sql$protocols$InlineValue$sqlize$dyn_62437(this$);
+return honey$sql$protocols$InlineValue$sqlize$dyn_62546(this$);
 }
 }
 });

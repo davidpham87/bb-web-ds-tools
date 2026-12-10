@@ -15,8 +15,8 @@ me.tonsky.persistent_sorted_set.min_len = (me.tonsky.persistent_sorted_set.max_l
 me.tonsky.persistent_sorted_set.avg_len = ((me.tonsky.persistent_sorted_set.max_len + me.tonsky.persistent_sorted_set.min_len) >>> (1));
 me.tonsky.persistent_sorted_set.max_safe_level = Math.floor(((31) / (5)));
 me.tonsky.persistent_sorted_set.bit_mask = (me.tonsky.persistent_sorted_set.max_len - (1));
-me.tonsky.persistent_sorted_set.factors = me.tonsky.persistent_sorted_set.arrays.into_array(cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p1__51671_SHARP_){
-return Math.pow((2),p1__51671_SHARP_);
+me.tonsky.persistent_sorted_set.factors = me.tonsky.persistent_sorted_set.arrays.into_array(cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p1__51631_SHARP_){
+return Math.pow((2),p1__51631_SHARP_);
 }),cljs.core.range.cljs$core$IFn$_invoke$arity$3((0),(52),(5))));
 me.tonsky.persistent_sorted_set.empty_path = (0);
 me.tonsky.persistent_sorted_set.path_get = (function me$tonsky$persistent_sorted_set$path_get(path,level){
@@ -63,10 +63,10 @@ var res = cljs.core.List.EMPTY;
 var path__$1 = path;
 while(true){
 if(cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(path__$1,(0))){
-var G__52137 = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(res,cljs.core.mod(path__$1,me.tonsky.persistent_sorted_set.max_len));
-var G__52138 = Math.floor((path__$1 / me.tonsky.persistent_sorted_set.max_len));
-res = G__52137;
-path__$1 = G__52138;
+var G__52267 = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(res,cljs.core.mod(path__$1,me.tonsky.persistent_sorted_set.max_len));
+var G__52268 = Math.floor((path__$1 / me.tonsky.persistent_sorted_set.max_len));
+res = G__52267;
+path__$1 = G__52268;
 continue;
 } else {
 return cljs.core.vec(res);
@@ -82,16 +82,16 @@ if((l <= r__$1)){
 var m = ((l + r__$1) >>> (1));
 var mk = (arr[m]);
 if(((cmp.cljs$core$IFn$_invoke$arity$2 ? cmp.cljs$core$IFn$_invoke$arity$2(mk,k) : cmp.call(null,mk,k)) < (0))){
-var G__52139 = (m + (1));
-var G__52140 = r__$1;
-l = G__52139;
-r__$1 = G__52140;
+var G__52271 = (m + (1));
+var G__52272 = r__$1;
+l = G__52271;
+r__$1 = G__52272;
 continue;
 } else {
-var G__52141 = l;
-var G__52142 = (m - (1));
-l = G__52141;
-r__$1 = G__52142;
+var G__52273 = l;
+var G__52274 = (m - (1));
+l = G__52273;
+r__$1 = G__52274;
 continue;
 }
 } else {
@@ -108,16 +108,16 @@ if((l <= r__$1)){
 var m = ((l + r__$1) >>> (1));
 var mk = (arr[m]);
 if(((cmp.cljs$core$IFn$_invoke$arity$2 ? cmp.cljs$core$IFn$_invoke$arity$2(mk,k) : cmp.call(null,mk,k)) > (0))){
-var G__52143 = l;
-var G__52144 = (m - (1));
-l = G__52143;
-r__$1 = G__52144;
+var G__52278 = l;
+var G__52279 = (m - (1));
+l = G__52278;
+r__$1 = G__52279;
 continue;
 } else {
-var G__52145 = (m + (1));
-var G__52146 = r__$1;
-l = G__52145;
-r__$1 = G__52146;
+var G__52281 = (m + (1));
+var G__52282 = r__$1;
+l = G__52281;
+r__$1 = G__52282;
 continue;
 }
 } else {
@@ -129,9 +129,9 @@ break;
 me.tonsky.persistent_sorted_set.lookup_exact = (function me$tonsky$persistent_sorted_set$lookup_exact(cmp,arr,key){
 var arr_l = arr.length;
 var idx = me.tonsky.persistent_sorted_set.binary_search_l(cmp,arr,(arr_l - (1)),key);
-if((((idx < arr_l)) && (((0) === (function (){var G__51692 = (arr[idx]);
-var G__51693 = key;
-return (cmp.cljs$core$IFn$_invoke$arity$2 ? cmp.cljs$core$IFn$_invoke$arity$2(G__51692,G__51693) : cmp.call(null,G__51692,G__51693));
+if((((idx < arr_l)) && (((0) === (function (){var G__51697 = (arr[idx]);
+var G__51698 = key;
+return (cmp.cljs$core$IFn$_invoke$arity$2 ? cmp.cljs$core$IFn$_invoke$arity$2(G__51697,G__51698) : cmp.call(null,G__51697,G__51698));
 })())))){
 return idx;
 } else {
@@ -153,45 +153,45 @@ var l1 = (splice_from - cut_from);
 var l2 = (cut_to - splice_to);
 var l1xs = (l1 + xs_l);
 var new_arr = me.tonsky.persistent_sorted_set.arrays.make_array(((l1 + xs_l) + l2));
-var l__51497__auto___52147 = (splice_from - cut_from);
-var n__5762__auto___52148 = l__51497__auto___52147;
-var i__51498__auto___52149 = (0);
+var l__51505__auto___52293 = (splice_from - cut_from);
+var n__5762__auto___52295 = l__51505__auto___52293;
+var i__51506__auto___52296 = (0);
 while(true){
-if((i__51498__auto___52149 < n__5762__auto___52148)){
-(new_arr[(i__51498__auto___52149 + (0))] = (arr[(i__51498__auto___52149 + cut_from)]));
+if((i__51506__auto___52296 < n__5762__auto___52295)){
+(new_arr[(i__51506__auto___52296 + (0))] = (arr[(i__51506__auto___52296 + cut_from)]));
 
-var G__52150 = (i__51498__auto___52149 + (1));
-i__51498__auto___52149 = G__52150;
+var G__52299 = (i__51506__auto___52296 + (1));
+i__51506__auto___52296 = G__52299;
 continue;
 } else {
 }
 break;
 }
 
-var l__51497__auto___52152 = (xs_l - (0));
-var n__5762__auto___52153 = l__51497__auto___52152;
-var i__51498__auto___52155 = (0);
+var l__51505__auto___52301 = (xs_l - (0));
+var n__5762__auto___52303 = l__51505__auto___52301;
+var i__51506__auto___52305 = (0);
 while(true){
-if((i__51498__auto___52155 < n__5762__auto___52153)){
-(new_arr[(i__51498__auto___52155 + l1)] = (xs[(i__51498__auto___52155 + (0))]));
+if((i__51506__auto___52305 < n__5762__auto___52303)){
+(new_arr[(i__51506__auto___52305 + l1)] = (xs[(i__51506__auto___52305 + (0))]));
 
-var G__52156 = (i__51498__auto___52155 + (1));
-i__51498__auto___52155 = G__52156;
+var G__52306 = (i__51506__auto___52305 + (1));
+i__51506__auto___52305 = G__52306;
 continue;
 } else {
 }
 break;
 }
 
-var l__51497__auto___52157 = (cut_to - splice_to);
-var n__5762__auto___52158 = l__51497__auto___52157;
-var i__51498__auto___52159 = (0);
+var l__51505__auto___52308 = (cut_to - splice_to);
+var n__5762__auto___52310 = l__51505__auto___52308;
+var i__51506__auto___52311 = (0);
 while(true){
-if((i__51498__auto___52159 < n__5762__auto___52158)){
-(new_arr[(i__51498__auto___52159 + l1xs)] = (arr[(i__51498__auto___52159 + splice_to)]));
+if((i__51506__auto___52311 < n__5762__auto___52310)){
+(new_arr[(i__51506__auto___52311 + l1xs)] = (arr[(i__51506__auto___52311 + splice_to)]));
 
-var G__52160 = (i__51498__auto___52159 + (1));
-i__51498__auto___52159 = G__52160;
+var G__52312 = (i__51506__auto___52311 + (1));
+i__51506__auto___52311 = G__52312;
 continue;
 } else {
 }
@@ -215,90 +215,90 @@ var r2_l = (total_l - r1_l);
 var r1 = me.tonsky.persistent_sorted_set.arrays.make_array(r1_l);
 var r2 = me.tonsky.persistent_sorted_set.arrays.make_array(r2_l);
 if((a1_l <= r1_l)){
-var l__51497__auto___52161 = (a1_l - (0));
-var n__5762__auto___52162 = l__51497__auto___52161;
-var i__51498__auto___52163 = (0);
+var l__51505__auto___52315 = (a1_l - (0));
+var n__5762__auto___52317 = l__51505__auto___52315;
+var i__51506__auto___52318 = (0);
 while(true){
-if((i__51498__auto___52163 < n__5762__auto___52162)){
-(r1[(i__51498__auto___52163 + (0))] = (a1[(i__51498__auto___52163 + (0))]));
+if((i__51506__auto___52318 < n__5762__auto___52317)){
+(r1[(i__51506__auto___52318 + (0))] = (a1[(i__51506__auto___52318 + (0))]));
 
-var G__52164 = (i__51498__auto___52163 + (1));
-i__51498__auto___52163 = G__52164;
+var G__52319 = (i__51506__auto___52318 + (1));
+i__51506__auto___52318 = G__52319;
 continue;
 } else {
 }
 break;
 }
 
-var l__51497__auto___52165 = ((r1_l - a1_l) - (0));
-var n__5762__auto___52166 = l__51497__auto___52165;
-var i__51498__auto___52167 = (0);
+var l__51505__auto___52320 = ((r1_l - a1_l) - (0));
+var n__5762__auto___52322 = l__51505__auto___52320;
+var i__51506__auto___52323 = (0);
 while(true){
-if((i__51498__auto___52167 < n__5762__auto___52166)){
-(r1[(i__51498__auto___52167 + a1_l)] = (a2[(i__51498__auto___52167 + (0))]));
+if((i__51506__auto___52323 < n__5762__auto___52322)){
+(r1[(i__51506__auto___52323 + a1_l)] = (a2[(i__51506__auto___52323 + (0))]));
 
-var G__52168 = (i__51498__auto___52167 + (1));
-i__51498__auto___52167 = G__52168;
+var G__52324 = (i__51506__auto___52323 + (1));
+i__51506__auto___52323 = G__52324;
 continue;
 } else {
 }
 break;
 }
 
-var l__51497__auto___52169 = (a2_l - (r1_l - a1_l));
-var n__5762__auto___52170 = l__51497__auto___52169;
-var i__51498__auto___52171 = (0);
+var l__51505__auto___52325 = (a2_l - (r1_l - a1_l));
+var n__5762__auto___52326 = l__51505__auto___52325;
+var i__51506__auto___52327 = (0);
 while(true){
-if((i__51498__auto___52171 < n__5762__auto___52170)){
-(r2[(i__51498__auto___52171 + (0))] = (a2[(i__51498__auto___52171 + (r1_l - a1_l))]));
+if((i__51506__auto___52327 < n__5762__auto___52326)){
+(r2[(i__51506__auto___52327 + (0))] = (a2[(i__51506__auto___52327 + (r1_l - a1_l))]));
 
-var G__52172 = (i__51498__auto___52171 + (1));
-i__51498__auto___52171 = G__52172;
+var G__52329 = (i__51506__auto___52327 + (1));
+i__51506__auto___52327 = G__52329;
 continue;
 } else {
 }
 break;
 }
 } else {
-var l__51497__auto___52173 = (r1_l - (0));
-var n__5762__auto___52174 = l__51497__auto___52173;
-var i__51498__auto___52175 = (0);
+var l__51505__auto___52330 = (r1_l - (0));
+var n__5762__auto___52331 = l__51505__auto___52330;
+var i__51506__auto___52332 = (0);
 while(true){
-if((i__51498__auto___52175 < n__5762__auto___52174)){
-(r1[(i__51498__auto___52175 + (0))] = (a1[(i__51498__auto___52175 + (0))]));
+if((i__51506__auto___52332 < n__5762__auto___52331)){
+(r1[(i__51506__auto___52332 + (0))] = (a1[(i__51506__auto___52332 + (0))]));
 
-var G__52176 = (i__51498__auto___52175 + (1));
-i__51498__auto___52175 = G__52176;
+var G__52333 = (i__51506__auto___52332 + (1));
+i__51506__auto___52332 = G__52333;
 continue;
 } else {
 }
 break;
 }
 
-var l__51497__auto___52177 = (a1_l - r1_l);
-var n__5762__auto___52178 = l__51497__auto___52177;
-var i__51498__auto___52179 = (0);
+var l__51505__auto___52334 = (a1_l - r1_l);
+var n__5762__auto___52336 = l__51505__auto___52334;
+var i__51506__auto___52337 = (0);
 while(true){
-if((i__51498__auto___52179 < n__5762__auto___52178)){
-(r2[(i__51498__auto___52179 + (0))] = (a1[(i__51498__auto___52179 + r1_l)]));
+if((i__51506__auto___52337 < n__5762__auto___52336)){
+(r2[(i__51506__auto___52337 + (0))] = (a1[(i__51506__auto___52337 + r1_l)]));
 
-var G__52180 = (i__51498__auto___52179 + (1));
-i__51498__auto___52179 = G__52180;
+var G__52338 = (i__51506__auto___52337 + (1));
+i__51506__auto___52337 = G__52338;
 continue;
 } else {
 }
 break;
 }
 
-var l__51497__auto___52181 = (a2_l - (0));
-var n__5762__auto___52182 = l__51497__auto___52181;
-var i__51498__auto___52183 = (0);
+var l__51505__auto___52339 = (a2_l - (0));
+var n__5762__auto___52340 = l__51505__auto___52339;
+var i__51506__auto___52341 = (0);
 while(true){
-if((i__51498__auto___52183 < n__5762__auto___52182)){
-(r2[(i__51498__auto___52183 + (a1_l - r1_l))] = (a2[(i__51498__auto___52183 + (0))]));
+if((i__51506__auto___52341 < n__5762__auto___52340)){
+(r2[(i__51506__auto___52341 + (a1_l - r1_l))] = (a2[(i__51506__auto___52341 + (0))]));
 
-var G__52184 = (i__51498__auto___52183 + (1));
-i__51498__auto___52183 = G__52184;
+var G__52344 = (i__51506__auto___52341 + (1));
+i__51506__auto___52341 = G__52344;
 continue;
 } else {
 }
@@ -317,14 +317,14 @@ while(true){
 if((i === len)){
 return true;
 } else {
-if((!(((0) === (function (){var G__51707 = (a1[(i + a1_from)]);
-var G__51708 = (a2[(i + a2_from)]);
-return (cmp.cljs$core$IFn$_invoke$arity$2 ? cmp.cljs$core$IFn$_invoke$arity$2(G__51707,G__51708) : cmp.call(null,G__51707,G__51708));
+if((!(((0) === (function (){var G__51755 = (a1[(i + a1_from)]);
+var G__51756 = (a2[(i + a2_from)]);
+return (cmp.cljs$core$IFn$_invoke$arity$2 ? cmp.cljs$core$IFn$_invoke$arity$2(G__51755,G__51756) : cmp.call(null,G__51755,G__51756));
 })())))){
 return false;
 } else {
-var G__52185 = (i + (1));
-i = G__52185;
+var G__52347 = (i + (1));
+i = G__52347;
 continue;
 
 }
@@ -346,8 +346,8 @@ return me.tonsky.persistent_sorted_set.splice(arr,from,to,new_arr);
  * Drop non-nil references and return array of arguments
  */
 me.tonsky.persistent_sorted_set.return_array = (function me$tonsky$persistent_sorted_set$return_array(var_args){
-var G__51711 = arguments.length;
-switch (G__51711) {
+var G__51758 = arguments.length;
+switch (G__51758) {
 case 1:
 return me.tonsky.persistent_sorted_set.return_array.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -418,7 +418,7 @@ return [a3];
  */
 me.tonsky.persistent_sorted_set.INode = function(){};
 
-var me$tonsky$persistent_sorted_set$INode$node_lim_key$dyn_52192 = (function (_){
+var me$tonsky$persistent_sorted_set$INode$node_lim_key$dyn_52353 = (function (_){
 var x__5519__auto__ = (((_ == null))?null:_);
 var m__5520__auto__ = (me.tonsky.persistent_sorted_set.node_lim_key[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -436,11 +436,11 @@ me.tonsky.persistent_sorted_set.node_lim_key = (function me$tonsky$persistent_so
 if((((!((_ == null)))) && ((!((_.me$tonsky$persistent_sorted_set$INode$node_lim_key$arity$1 == null)))))){
 return _.me$tonsky$persistent_sorted_set$INode$node_lim_key$arity$1(_);
 } else {
-return me$tonsky$persistent_sorted_set$INode$node_lim_key$dyn_52192(_);
+return me$tonsky$persistent_sorted_set$INode$node_lim_key$dyn_52353(_);
 }
 });
 
-var me$tonsky$persistent_sorted_set$INode$node_len$dyn_52196 = (function (_){
+var me$tonsky$persistent_sorted_set$INode$node_len$dyn_52358 = (function (_){
 var x__5519__auto__ = (((_ == null))?null:_);
 var m__5520__auto__ = (me.tonsky.persistent_sorted_set.node_len[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -458,11 +458,11 @@ me.tonsky.persistent_sorted_set.node_len = (function me$tonsky$persistent_sorted
 if((((!((_ == null)))) && ((!((_.me$tonsky$persistent_sorted_set$INode$node_len$arity$1 == null)))))){
 return _.me$tonsky$persistent_sorted_set$INode$node_len$arity$1(_);
 } else {
-return me$tonsky$persistent_sorted_set$INode$node_len$dyn_52196(_);
+return me$tonsky$persistent_sorted_set$INode$node_len$dyn_52358(_);
 }
 });
 
-var me$tonsky$persistent_sorted_set$INode$node_merge$dyn_52198 = (function (_,next){
+var me$tonsky$persistent_sorted_set$INode$node_merge$dyn_52363 = (function (_,next){
 var x__5519__auto__ = (((_ == null))?null:_);
 var m__5520__auto__ = (me.tonsky.persistent_sorted_set.node_merge[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -480,11 +480,11 @@ me.tonsky.persistent_sorted_set.node_merge = (function me$tonsky$persistent_sort
 if((((!((_ == null)))) && ((!((_.me$tonsky$persistent_sorted_set$INode$node_merge$arity$2 == null)))))){
 return _.me$tonsky$persistent_sorted_set$INode$node_merge$arity$2(_,next);
 } else {
-return me$tonsky$persistent_sorted_set$INode$node_merge$dyn_52198(_,next);
+return me$tonsky$persistent_sorted_set$INode$node_merge$dyn_52363(_,next);
 }
 });
 
-var me$tonsky$persistent_sorted_set$INode$node_merge_n_split$dyn_52199 = (function (_,next){
+var me$tonsky$persistent_sorted_set$INode$node_merge_n_split$dyn_52369 = (function (_,next){
 var x__5519__auto__ = (((_ == null))?null:_);
 var m__5520__auto__ = (me.tonsky.persistent_sorted_set.node_merge_n_split[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -502,11 +502,11 @@ me.tonsky.persistent_sorted_set.node_merge_n_split = (function me$tonsky$persist
 if((((!((_ == null)))) && ((!((_.me$tonsky$persistent_sorted_set$INode$node_merge_n_split$arity$2 == null)))))){
 return _.me$tonsky$persistent_sorted_set$INode$node_merge_n_split$arity$2(_,next);
 } else {
-return me$tonsky$persistent_sorted_set$INode$node_merge_n_split$dyn_52199(_,next);
+return me$tonsky$persistent_sorted_set$INode$node_merge_n_split$dyn_52369(_,next);
 }
 });
 
-var me$tonsky$persistent_sorted_set$INode$node_lookup$dyn_52200 = (function (_,cmp,key){
+var me$tonsky$persistent_sorted_set$INode$node_lookup$dyn_52370 = (function (_,cmp,key){
 var x__5519__auto__ = (((_ == null))?null:_);
 var m__5520__auto__ = (me.tonsky.persistent_sorted_set.node_lookup[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -524,11 +524,11 @@ me.tonsky.persistent_sorted_set.node_lookup = (function me$tonsky$persistent_sor
 if((((!((_ == null)))) && ((!((_.me$tonsky$persistent_sorted_set$INode$node_lookup$arity$3 == null)))))){
 return _.me$tonsky$persistent_sorted_set$INode$node_lookup$arity$3(_,cmp,key);
 } else {
-return me$tonsky$persistent_sorted_set$INode$node_lookup$dyn_52200(_,cmp,key);
+return me$tonsky$persistent_sorted_set$INode$node_lookup$dyn_52370(_,cmp,key);
 }
 });
 
-var me$tonsky$persistent_sorted_set$INode$node_conj$dyn_52201 = (function (_,cmp,key){
+var me$tonsky$persistent_sorted_set$INode$node_conj$dyn_52371 = (function (_,cmp,key){
 var x__5519__auto__ = (((_ == null))?null:_);
 var m__5520__auto__ = (me.tonsky.persistent_sorted_set.node_conj[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -546,11 +546,11 @@ me.tonsky.persistent_sorted_set.node_conj = (function me$tonsky$persistent_sorte
 if((((!((_ == null)))) && ((!((_.me$tonsky$persistent_sorted_set$INode$node_conj$arity$3 == null)))))){
 return _.me$tonsky$persistent_sorted_set$INode$node_conj$arity$3(_,cmp,key);
 } else {
-return me$tonsky$persistent_sorted_set$INode$node_conj$dyn_52201(_,cmp,key);
+return me$tonsky$persistent_sorted_set$INode$node_conj$dyn_52371(_,cmp,key);
 }
 });
 
-var me$tonsky$persistent_sorted_set$INode$node_disj$dyn_52204 = (function (_,cmp,key,root_QMARK_,left,right){
+var me$tonsky$persistent_sorted_set$INode$node_disj$dyn_52372 = (function (_,cmp,key,root_QMARK_,left,right){
 var x__5519__auto__ = (((_ == null))?null:_);
 var m__5520__auto__ = (me.tonsky.persistent_sorted_set.node_disj[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -568,7 +568,7 @@ me.tonsky.persistent_sorted_set.node_disj = (function me$tonsky$persistent_sorte
 if((((!((_ == null)))) && ((!((_.me$tonsky$persistent_sorted_set$INode$node_disj$arity$6 == null)))))){
 return _.me$tonsky$persistent_sorted_set$INode$node_disj$arity$6(_,cmp,key,root_QMARK_,left,right);
 } else {
-return me$tonsky$persistent_sorted_set$INode$node_disj$dyn_52204(_,cmp,key,root_QMARK_,left,right);
+return me$tonsky$persistent_sorted_set$INode$node_disj$dyn_52372(_,cmp,key,root_QMARK_,left,right);
 }
 });
 
@@ -630,8 +630,8 @@ this.pointers = pointers;
 (me.tonsky.persistent_sorted_set.Node.prototype.me$tonsky$persistent_sorted_set$INode$node_lim_key$arity$1 = (function (_){
 var self__ = this;
 var ___$1 = this;
-var arr__51548__auto__ = self__.keys;
-return (arr__51548__auto__[(arr__51548__auto__.length - (1))]);
+var arr__51538__auto__ = self__.keys;
+return (arr__51538__auto__[(arr__51538__auto__.length - (1))]);
 }));
 
 (me.tonsky.persistent_sorted_set.Node.prototype.me$tonsky$persistent_sorted_set$INode$node_len$arity$1 = (function (_){
@@ -739,8 +739,8 @@ this.keys = keys;
 (me.tonsky.persistent_sorted_set.Leaf.prototype.me$tonsky$persistent_sorted_set$INode$node_lim_key$arity$1 = (function (_){
 var self__ = this;
 var ___$1 = this;
-var arr__51548__auto__ = self__.keys;
-return (arr__51548__auto__[(arr__51548__auto__.length - (1))]);
+var arr__51538__auto__ = self__.keys;
+return (arr__51538__auto__[(arr__51538__auto__.length - (1))]);
 }));
 
 (me.tonsky.persistent_sorted_set.Leaf.prototype.me$tonsky$persistent_sorted_set$INode$node_len$arity$1 = (function (_){
@@ -778,9 +778,9 @@ var self__ = this;
 var ___$1 = this;
 var idx = me.tonsky.persistent_sorted_set.binary_search_l(cmp,self__.keys,(self__.keys.length - (1)),key);
 var keys_l = self__.keys.length;
-if((((idx < keys_l)) && (((0) === (function (){var G__51820 = key;
-var G__51821 = (self__.keys[idx]);
-return (cmp.cljs$core$IFn$_invoke$arity$2 ? cmp.cljs$core$IFn$_invoke$arity$2(G__51820,G__51821) : cmp.call(null,G__51820,G__51821));
+if((((idx < keys_l)) && (((0) === (function (){var G__51862 = key;
+var G__51863 = (self__.keys[idx]);
+return (cmp.cljs$core$IFn$_invoke$arity$2 ? cmp.cljs$core$IFn$_invoke$arity$2(G__51862,G__51863) : cmp.call(null,G__51862,G__51863));
 })())))){
 return null;
 } else {
@@ -934,8 +934,8 @@ return h__5272__auto____$1;
 (me.tonsky.persistent_sorted_set.BTSet.prototype.cljs$core$IEquiv$_equiv$arity$2 = (function (this$,other){
 var self__ = this;
 var this$__$1 = this;
-return ((cljs.core.set_QMARK_(other)) && ((((self__.cnt === cljs.core.count(other))) && (cljs.core.every_QMARK_((function (p1__51835_SHARP_){
-return cljs.core.contains_QMARK_(this$__$1,p1__51835_SHARP_);
+return ((cljs.core.set_QMARK_(other)) && ((((self__.cnt === cljs.core.count(other))) && (cljs.core.every_QMARK_((function (p1__51893_SHARP_){
+return cljs.core.contains_QMARK_(this$__$1,p1__51893_SHARP_);
 }),other)))));
 }));
 
@@ -1020,8 +1020,8 @@ return (me.tonsky.persistent_sorted_set.conj.cljs$core$IFn$_invoke$arity$3 ? me.
 (me.tonsky.persistent_sorted_set.BTSet.prototype.call = (function (unused__2830__auto__){
 var self__ = this;
 var self__ = this;
-var G__51866 = (arguments.length - (1));
-switch (G__51866) {
+var G__51918 = (arguments.length - (1));
+switch (G__51918) {
 case (1):
 return self__.cljs$core$IFn$_invoke$arity$1((arguments[(1)]));
 
@@ -1036,14 +1036,14 @@ throw (new Error((""+"Invalid arity: "+cljs.core.str.cljs$core$IFn$_invoke$arity
 }
 }));
 
-(me.tonsky.persistent_sorted_set.BTSet.prototype.apply = (function (self__,args51848){
+(me.tonsky.persistent_sorted_set.BTSet.prototype.apply = (function (self__,args51900){
 var self__ = this;
 var self____$1 = this;
-var args__2831__auto__ = cljs.core.aclone(args51848);
-return self____$1.call.apply(self____$1,[self____$1].concat((((args__2831__auto__.length > (20)))?(function (){var G__51868 = args__2831__auto__.slice((0),(20));
-G__51868.push(args__2831__auto__.slice((20)));
+var args__2831__auto__ = cljs.core.aclone(args51900);
+return self____$1.call.apply(self____$1,[self____$1].concat((((args__2831__auto__.length > (20)))?(function (){var G__51919 = args__2831__auto__.slice((0),(20));
+G__51919.push(args__2831__auto__.slice((20)));
 
-return G__51868;
+return G__51919;
 })():args__2831__auto__)));
 }));
 
@@ -1083,10 +1083,10 @@ var level = set.shift;
 var node = set.root;
 while(true){
 if((level > (0))){
-var G__52213 = (level - (1));
-var G__52214 = (node.pointers[me.tonsky.persistent_sorted_set.path_get(path,level)]);
-level = G__52213;
-node = G__52214;
+var G__52493 = (level - (1));
+var G__52494 = (node.pointers[me.tonsky.persistent_sorted_set.path_get(path,level)]);
+level = G__52493;
+node = G__52494;
 continue;
 } else {
 return node.keys;
@@ -1100,10 +1100,10 @@ return (new me.tonsky.persistent_sorted_set.BTSet(root,shift,cnt,set.comparator,
 me.tonsky.persistent_sorted_set._next_path = (function me$tonsky$persistent_sorted_set$_next_path(node,path,level){
 var idx = me.tonsky.persistent_sorted_set.path_get(path,level);
 if((level > (0))){
-var sub_path = (function (){var G__51871 = (node.pointers[idx]);
-var G__51872 = path;
-var G__51873 = (level - (1));
-return (me.tonsky.persistent_sorted_set._next_path.cljs$core$IFn$_invoke$arity$3 ? me.tonsky.persistent_sorted_set._next_path.cljs$core$IFn$_invoke$arity$3(G__51871,G__51872,G__51873) : me.tonsky.persistent_sorted_set._next_path.call(null,G__51871,G__51872,G__51873));
+var sub_path = (function (){var G__51920 = (node.pointers[idx]);
+var G__51921 = path;
+var G__51922 = (level - (1));
+return (me.tonsky.persistent_sorted_set._next_path.cljs$core$IFn$_invoke$arity$3 ? me.tonsky.persistent_sorted_set._next_path.cljs$core$IFn$_invoke$arity$3(G__51920,G__51921,G__51922) : me.tonsky.persistent_sorted_set._next_path.call(null,G__51920,G__51921,G__51922));
 })();
 if((sub_path == null)){
 if(((idx + (1)) < node.pointers.length)){
@@ -1131,14 +1131,14 @@ var path__$1 = path;
 var level__$1 = level;
 while(true){
 if((level__$1 > (0))){
-var G__52223 = (function (){var arr__51548__auto__ = node__$1.pointers;
-return (arr__51548__auto__[(arr__51548__auto__.length - (1))]);
+var G__52507 = (function (){var arr__51538__auto__ = node__$1.pointers;
+return (arr__51538__auto__[(arr__51538__auto__.length - (1))]);
 })();
-var G__52224 = me.tonsky.persistent_sorted_set.path_set(path__$1,level__$1,(node__$1.pointers.length - (1)));
-var G__52225 = (level__$1 - (1));
-node__$1 = G__52223;
-path__$1 = G__52224;
-level__$1 = G__52225;
+var G__52508 = me.tonsky.persistent_sorted_set.path_set(path__$1,level__$1,(node__$1.pointers.length - (1)));
+var G__52509 = (level__$1 - (1));
+node__$1 = G__52507;
+path__$1 = G__52508;
+level__$1 = G__52509;
 continue;
 } else {
 return me.tonsky.persistent_sorted_set.path_set(path__$1,(0),(node__$1.keys.length - (1)));
@@ -1173,10 +1173,10 @@ return me.tonsky.persistent_sorted_set.path_set((0),(0),(idx - (1)));
 if((idx >= me.tonsky.persistent_sorted_set.node_len(node))){
 return me.tonsky.persistent_sorted_set._rpath(node,path,level);
 } else {
-var path_SINGLEQUOTE_ = (function (){var G__51874 = (node.pointers[idx]);
-var G__51875 = path;
-var G__51876 = (level - (1));
-return (me.tonsky.persistent_sorted_set._prev_path.cljs$core$IFn$_invoke$arity$3 ? me.tonsky.persistent_sorted_set._prev_path.cljs$core$IFn$_invoke$arity$3(G__51874,G__51875,G__51876) : me.tonsky.persistent_sorted_set._prev_path.call(null,G__51874,G__51875,G__51876));
+var path_SINGLEQUOTE_ = (function (){var G__51926 = (node.pointers[idx]);
+var G__51927 = path;
+var G__51928 = (level - (1));
+return (me.tonsky.persistent_sorted_set._prev_path.cljs$core$IFn$_invoke$arity$3 ? me.tonsky.persistent_sorted_set._prev_path.cljs$core$IFn$_invoke$arity$3(G__51926,G__51927,G__51928) : me.tonsky.persistent_sorted_set._prev_path.call(null,G__51926,G__51927,G__51928));
 })();
 if((!((path_SINGLEQUOTE_ == null)))){
 return me.tonsky.persistent_sorted_set.path_set(path_SINGLEQUOTE_,level,idx);
@@ -1290,17 +1290,17 @@ var val = start;
 var n = self__.off;
 while(true){
 if((n < self__.end)){
-var val_SINGLEQUOTE_ = (function (){var G__51877 = val;
-var G__51878 = (self__.arr[n]);
-return (f.cljs$core$IFn$_invoke$arity$2 ? f.cljs$core$IFn$_invoke$arity$2(G__51877,G__51878) : f.call(null,G__51877,G__51878));
+var val_SINGLEQUOTE_ = (function (){var G__51955 = val;
+var G__51956 = (self__.arr[n]);
+return (f.cljs$core$IFn$_invoke$arity$2 ? f.cljs$core$IFn$_invoke$arity$2(G__51955,G__51956) : f.call(null,G__51955,G__51956));
 })();
 if(cljs.core.reduced_QMARK_(val_SINGLEQUOTE_)){
 return cljs.core.deref(val_SINGLEQUOTE_);
 } else {
-var G__52286 = val_SINGLEQUOTE_;
-var G__52287 = (n + (1));
-val = G__52286;
-n = G__52287;
+var G__52533 = val_SINGLEQUOTE_;
+var G__52534 = (n + (1));
+val = G__52533;
+n = G__52534;
 continue;
 }
 } else {
@@ -1335,7 +1335,7 @@ return (new me.tonsky.persistent_sorted_set.Chunk(arr,off,end));
  */
 me.tonsky.persistent_sorted_set.IIter = function(){};
 
-var me$tonsky$persistent_sorted_set$IIter$_copy$dyn_52288 = (function (this$,left,right){
+var me$tonsky$persistent_sorted_set$IIter$_copy$dyn_52541 = (function (this$,left,right){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (me.tonsky.persistent_sorted_set._copy[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -1353,7 +1353,7 @@ me.tonsky.persistent_sorted_set._copy = (function me$tonsky$persistent_sorted_se
 if((((!((this$ == null)))) && ((!((this$.me$tonsky$persistent_sorted_set$IIter$_copy$arity$3 == null)))))){
 return this$.me$tonsky$persistent_sorted_set$IIter$_copy$arity$3(this$,left,right);
 } else {
-return me$tonsky$persistent_sorted_set$IIter$_copy$dyn_52288(this$,left,right);
+return me$tonsky$persistent_sorted_set$IIter$_copy$dyn_52541(this$,left,right);
 }
 });
 
@@ -1363,9 +1363,9 @@ return me$tonsky$persistent_sorted_set$IIter$_copy$dyn_52288(this$,left,right);
  */
 me.tonsky.persistent_sorted_set.ISeek = function(){};
 
-var me$tonsky$persistent_sorted_set$ISeek$_seek$dyn_52289 = (function() {
-var G__52290 = null;
-var G__52290__2 = (function (this$,key){
+var me$tonsky$persistent_sorted_set$ISeek$_seek$dyn_52547 = (function() {
+var G__52549 = null;
+var G__52549__2 = (function (this$,key){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (me.tonsky.persistent_sorted_set._seek[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -1379,7 +1379,7 @@ throw cljs.core.missing_protocol("ISeek.-seek",this$);
 }
 }
 });
-var G__52290__3 = (function (this$,key,comparator){
+var G__52549__3 = (function (this$,key,comparator){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (me.tonsky.persistent_sorted_set._seek[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -1393,23 +1393,23 @@ throw cljs.core.missing_protocol("ISeek.-seek",this$);
 }
 }
 });
-G__52290 = function(this$,key,comparator){
+G__52549 = function(this$,key,comparator){
 switch(arguments.length){
 case 2:
-return G__52290__2.call(this,this$,key);
+return G__52549__2.call(this,this$,key);
 case 3:
-return G__52290__3.call(this,this$,key,comparator);
+return G__52549__3.call(this,this$,key,comparator);
 }
 throw(new Error('Invalid arity: ' + arguments.length));
 };
-G__52290.cljs$core$IFn$_invoke$arity$2 = G__52290__2;
-G__52290.cljs$core$IFn$_invoke$arity$3 = G__52290__3;
-return G__52290;
+G__52549.cljs$core$IFn$_invoke$arity$2 = G__52549__2;
+G__52549.cljs$core$IFn$_invoke$arity$3 = G__52549__3;
+return G__52549;
 })()
 ;
 me.tonsky.persistent_sorted_set._seek = (function me$tonsky$persistent_sorted_set$_seek(var_args){
-var G__51883 = arguments.length;
-switch (G__51883) {
+var G__52021 = arguments.length;
+switch (G__52021) {
 case 2:
 return me.tonsky.persistent_sorted_set._seek.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -1428,7 +1428,7 @@ throw (new Error(["Invalid arity: ",arguments.length].join("")));
 if((((!((this$ == null)))) && ((!((this$.me$tonsky$persistent_sorted_set$ISeek$_seek$arity$2 == null)))))){
 return this$.me$tonsky$persistent_sorted_set$ISeek$_seek$arity$2(this$,key);
 } else {
-return me$tonsky$persistent_sorted_set$ISeek$_seek$dyn_52289(this$,key);
+return me$tonsky$persistent_sorted_set$ISeek$_seek$dyn_52547(this$,key);
 }
 }));
 
@@ -1436,7 +1436,7 @@ return me$tonsky$persistent_sorted_set$ISeek$_seek$dyn_52289(this$,key);
 if((((!((this$ == null)))) && ((!((this$.me$tonsky$persistent_sorted_set$ISeek$_seek$arity$3 == null)))))){
 return this$.me$tonsky$persistent_sorted_set$ISeek$_seek$arity$3(this$,key,comparator);
 } else {
-return me$tonsky$persistent_sorted_set$ISeek$_seek$dyn_52289(this$,key,comparator);
+return me$tonsky$persistent_sorted_set$ISeek$_seek$dyn_52547(this$,key,comparator);
 }
 }));
 
@@ -1489,9 +1489,9 @@ var this$__$1 = this;
 if((key == null)){
 throw (new Error("seek can't be called with a nil key!"));
 } else {
-if(cljs.core.nat_int_QMARK_((function (){var G__51919 = (self__.keys[self__.idx]);
-var G__51920 = key;
-return (cmp.cljs$core$IFn$_invoke$arity$2 ? cmp.cljs$core$IFn$_invoke$arity$2(G__51919,G__51920) : cmp.call(null,G__51919,G__51920));
+if(cljs.core.nat_int_QMARK_((function (){var G__52067 = (self__.keys[self__.idx]);
+var G__52068 = key;
+return (cmp.cljs$core$IFn$_invoke$arity$2 ? cmp.cljs$core$IFn$_invoke$arity$2(G__52067,G__52068) : cmp.call(null,G__52067,G__52068));
 })())){
 return this$__$1;
 } else {
@@ -1541,10 +1541,10 @@ return null;
 var self__ = this;
 var this$__$1 = this;
 if(cljs.core.truth_(self__.keys)){
-var G__51932 = self__.set;
-var G__51933 = me.tonsky.persistent_sorted_set.prev_path(self__.set,self__.left);
-var G__51934 = me.tonsky.persistent_sorted_set.prev_path(self__.set,self__.right);
-return (me.tonsky.persistent_sorted_set.riter.cljs$core$IFn$_invoke$arity$3 ? me.tonsky.persistent_sorted_set.riter.cljs$core$IFn$_invoke$arity$3(G__51932,G__51933,G__51934) : me.tonsky.persistent_sorted_set.riter.call(null,G__51932,G__51933,G__51934));
+var G__52073 = self__.set;
+var G__52074 = me.tonsky.persistent_sorted_set.prev_path(self__.set,self__.left);
+var G__52075 = me.tonsky.persistent_sorted_set.prev_path(self__.set,self__.right);
+return (me.tonsky.persistent_sorted_set.riter.cljs$core$IFn$_invoke$arity$3 ? me.tonsky.persistent_sorted_set.riter.cljs$core$IFn$_invoke$arity$3(G__52073,G__52074,G__52075) : me.tonsky.persistent_sorted_set.riter.call(null,G__52073,G__52074,G__52075));
 } else {
 return null;
 }
@@ -1584,9 +1584,9 @@ while(true){
 if((keys__$1 == null)){
 return acc;
 } else {
-var new_acc = (function (){var G__51968 = acc;
-var G__51969 = (keys__$1[idx__$1]);
-return (f.cljs$core$IFn$_invoke$arity$2 ? f.cljs$core$IFn$_invoke$arity$2(G__51968,G__51969) : f.call(null,G__51968,G__51969));
+var new_acc = (function (){var G__52080 = acc;
+var G__52081 = (keys__$1[idx__$1]);
+return (f.cljs$core$IFn$_invoke$arity$2 ? f.cljs$core$IFn$_invoke$arity$2(G__52080,G__52081) : f.call(null,G__52080,G__52081));
 })();
 if(cljs.core.reduced_QMARK_(new_acc)){
 return cljs.core.deref(new_acc);
@@ -1594,14 +1594,14 @@ return cljs.core.deref(new_acc);
 if(((idx__$1 + (1)) < keys__$1.length)){
 var left_SINGLEQUOTE_ = me.tonsky.persistent_sorted_set.path_inc(left__$1);
 if(me.tonsky.persistent_sorted_set.path_lt(left_SINGLEQUOTE_,self__.right)){
-var G__52302 = left_SINGLEQUOTE_;
-var G__52303 = keys__$1;
-var G__52304 = (idx__$1 + (1));
-var G__52305 = new_acc;
-left__$1 = G__52302;
-keys__$1 = G__52303;
-idx__$1 = G__52304;
-acc = G__52305;
+var G__52589 = left_SINGLEQUOTE_;
+var G__52590 = keys__$1;
+var G__52591 = (idx__$1 + (1));
+var G__52592 = new_acc;
+left__$1 = G__52589;
+keys__$1 = G__52590;
+idx__$1 = G__52591;
+acc = G__52592;
 continue;
 } else {
 return new_acc;
@@ -1609,14 +1609,14 @@ return new_acc;
 } else {
 var left_SINGLEQUOTE_ = me.tonsky.persistent_sorted_set.next_path(self__.set,left__$1);
 if(me.tonsky.persistent_sorted_set.path_lt(left_SINGLEQUOTE_,self__.right)){
-var G__52306 = left_SINGLEQUOTE_;
-var G__52307 = me.tonsky.persistent_sorted_set.keys_for(self__.set,left_SINGLEQUOTE_);
-var G__52308 = me.tonsky.persistent_sorted_set.path_get(left_SINGLEQUOTE_,(0));
-var G__52309 = new_acc;
-left__$1 = G__52306;
-keys__$1 = G__52307;
-idx__$1 = G__52308;
-acc = G__52309;
+var G__52594 = left_SINGLEQUOTE_;
+var G__52595 = me.tonsky.persistent_sorted_set.keys_for(self__.set,left_SINGLEQUOTE_);
+var G__52596 = me.tonsky.persistent_sorted_set.path_get(left_SINGLEQUOTE_,(0));
+var G__52597 = new_acc;
+left__$1 = G__52594;
+keys__$1 = G__52595;
+idx__$1 = G__52596;
+acc = G__52597;
 continue;
 } else {
 return new_acc;
@@ -1762,9 +1762,9 @@ var this$__$1 = this;
 if((key == null)){
 throw (new Error("seek can't be called with a nil key!"));
 } else {
-if(cljs.core.nat_int_QMARK_((function (){var G__52023 = key;
-var G__52024 = (self__.keys[self__.idx]);
-return (cmp.cljs$core$IFn$_invoke$arity$2 ? cmp.cljs$core$IFn$_invoke$arity$2(G__52023,G__52024) : cmp.call(null,G__52023,G__52024));
+if(cljs.core.nat_int_QMARK_((function (){var G__52105 = key;
+var G__52106 = (self__.keys[self__.idx]);
+return (cmp.cljs$core$IFn$_invoke$arity$2 ? cmp.cljs$core$IFn$_invoke$arity$2(G__52105,G__52106) : cmp.call(null,G__52105,G__52106));
 })())){
 return this$__$1;
 } else {
@@ -1891,11 +1891,11 @@ var idx_l = me.tonsky.persistent_sorted_set.path_get(left,level);
 var idx_r = me.tonsky.persistent_sorted_set.path_get(right,level);
 if((level > (0))){
 if((idx_l === idx_r)){
-var G__52037 = (node.pointers[idx_l]);
-var G__52038 = left;
-var G__52039 = right;
-var G__52040 = (level - (1));
-return (me.tonsky.persistent_sorted_set._distance.cljs$core$IFn$_invoke$arity$4 ? me.tonsky.persistent_sorted_set._distance.cljs$core$IFn$_invoke$arity$4(G__52037,G__52038,G__52039,G__52040) : me.tonsky.persistent_sorted_set._distance.call(null,G__52037,G__52038,G__52039,G__52040));
+var G__52124 = (node.pointers[idx_l]);
+var G__52125 = left;
+var G__52126 = right;
+var G__52127 = (level - (1));
+return (me.tonsky.persistent_sorted_set._distance.cljs$core$IFn$_invoke$arity$4 ? me.tonsky.persistent_sorted_set._distance.cljs$core$IFn$_invoke$arity$4(G__52124,G__52125,G__52126,G__52127) : me.tonsky.persistent_sorted_set._distance.call(null,G__52124,G__52125,G__52126,G__52127));
 } else {
 var level__$1 = level;
 var res = (idx_r - idx_l);
@@ -1903,10 +1903,10 @@ while(true){
 if(((0) === level__$1)){
 return res;
 } else {
-var G__52329 = (level__$1 - (1));
-var G__52330 = (res * me.tonsky.persistent_sorted_set.avg_len);
-level__$1 = G__52329;
-res = G__52330;
+var G__52617 = (level__$1 - (1));
+var G__52618 = (res * me.tonsky.persistent_sorted_set.avg_len);
+level__$1 = G__52617;
+res = G__52618;
 continue;
 }
 break;
@@ -1959,12 +1959,12 @@ return me.tonsky.persistent_sorted_set.path_set(path,(0),idx);
 } else {
 var keys = node.keys;
 var idx = me.tonsky.persistent_sorted_set.binary_search_l(comparator,keys,(keys_l - (2)),key);
-var G__52335 = (node.pointers[idx]);
-var G__52336 = me.tonsky.persistent_sorted_set.path_set(path,level,idx);
-var G__52337 = (level - (1));
-node = G__52335;
-path = G__52336;
-level = G__52337;
+var G__52624 = (node.pointers[idx]);
+var G__52625 = me.tonsky.persistent_sorted_set.path_set(path,level,idx);
+var G__52626 = (level - (1));
+node = G__52624;
+path = G__52625;
+level = G__52626;
 continue;
 }
 break;
@@ -1994,12 +1994,12 @@ return res;
 var keys = node.keys;
 var idx = me.tonsky.persistent_sorted_set.binary_search_r(comparator,keys,(keys_l - (2)),key);
 var res = me.tonsky.persistent_sorted_set.path_set(path,level,idx);
-var G__52342 = (node.pointers[idx]);
-var G__52343 = res;
-var G__52344 = (level - (1));
-node = G__52342;
-path = G__52343;
-level = G__52344;
+var G__52641 = (node.pointers[idx]);
+var G__52643 = res;
+var G__52644 = (level - (1));
+node = G__52641;
+path = G__52643;
+level = G__52644;
 continue;
 }
 break;
@@ -2022,15 +2022,15 @@ return null;
 });
 me.tonsky.persistent_sorted_set.arr_map_inplace = (function me$tonsky$persistent_sorted_set$arr_map_inplace(f,arr){
 var len = arr.length;
-var i_52347 = (0);
+var i_52672 = (0);
 while(true){
-if((i_52347 < len)){
-(arr[i_52347] = (function (){var G__52057 = (arr[i_52347]);
-return (f.cljs$core$IFn$_invoke$arity$1 ? f.cljs$core$IFn$_invoke$arity$1(G__52057) : f.call(null,G__52057));
+if((i_52672 < len)){
+(arr[i_52672] = (function (){var G__52148 = (arr[i_52672]);
+return (f.cljs$core$IFn$_invoke$arity$1 ? f.cljs$core$IFn$_invoke$arity$1(G__52148) : f.call(null,G__52148));
 })());
 
-var G__52350 = (i_52347 + (1));
-i_52347 = G__52350;
+var G__52673 = (i_52672 + (1));
+i_52672 = G__52673;
 continue;
 } else {
 }
@@ -2048,24 +2048,24 @@ var chunk_len = me.tonsky.persistent_sorted_set.avg_len;
 var len = arr.length;
 var acc = cljs.core.transient$(cljs.core.PersistentVector.EMPTY);
 if((len > (0))){
-var pos_52351 = (0);
+var pos_52676 = (0);
 while(true){
-var rest_52352 = (len - pos_52351);
-if((rest_52352 <= max_len)){
-cljs.core.conj_BANG_.cljs$core$IFn$_invoke$arity$2(acc,arr.slice(pos_52351));
+var rest_52677 = (len - pos_52676);
+if((rest_52677 <= max_len)){
+cljs.core.conj_BANG_.cljs$core$IFn$_invoke$arity$2(acc,arr.slice(pos_52676));
 } else {
-if((rest_52352 >= (chunk_len + min_len))){
-cljs.core.conj_BANG_.cljs$core$IFn$_invoke$arity$2(acc,arr.slice(pos_52351,(pos_52351 + chunk_len)));
+if((rest_52677 >= (chunk_len + min_len))){
+cljs.core.conj_BANG_.cljs$core$IFn$_invoke$arity$2(acc,arr.slice(pos_52676,(pos_52676 + chunk_len)));
 
-var G__52354 = (pos_52351 + chunk_len);
-pos_52351 = G__52354;
+var G__52678 = (pos_52676 + chunk_len);
+pos_52676 = G__52678;
 continue;
 } else {
-var piece_len_52355 = (rest_52352 >>> (1));
-cljs.core.conj_BANG_.cljs$core$IFn$_invoke$arity$2(acc,arr.slice(pos_52351,(pos_52351 + piece_len_52355)));
+var piece_len_52679 = (rest_52677 >>> (1));
+cljs.core.conj_BANG_.cljs$core$IFn$_invoke$arity$2(acc,arr.slice(pos_52676,(pos_52676 + piece_len_52679)));
 
-var G__52356 = (pos_52351 + piece_len_52355);
-pos_52351 = G__52356;
+var G__52680 = (pos_52676 + piece_len_52679);
+pos_52676 = G__52680;
 continue;
 
 }
@@ -2092,10 +2092,10 @@ var e = (arr[i]);
 if(((0) === (cmp.cljs$core$IFn$_invoke$arity$2 ? cmp.cljs$core$IFn$_invoke$arity$2(e,p) : cmp.call(null,e,p)))){
 return false;
 } else {
-var G__52360 = (i + (1));
-var G__52361 = e;
-i = G__52360;
-p = G__52361;
+var G__52686 = (i + (1));
+var G__52687 = e;
+i = G__52686;
+p = G__52687;
 continue;
 }
 }
@@ -2121,20 +2121,20 @@ return cljs.core.into_array.cljs$core$IFn$_invoke$arity$1(cljs.core.persistent_B
 } else {
 var e = (arr[i]);
 if(((0) === (cmp.cljs$core$IFn$_invoke$arity$2 ? cmp.cljs$core$IFn$_invoke$arity$2(e,p) : cmp.call(null,e,p)))){
-var G__52363 = acc;
-var G__52364 = (i + (1));
-var G__52365 = e;
-acc = G__52363;
-i = G__52364;
-p = G__52365;
+var G__52689 = acc;
+var G__52690 = (i + (1));
+var G__52691 = e;
+acc = G__52689;
+i = G__52690;
+p = G__52691;
 continue;
 } else {
-var G__52366 = cljs.core.conj_BANG_.cljs$core$IFn$_invoke$arity$2(acc,e);
-var G__52367 = (i + (1));
-var G__52368 = e;
-acc = G__52366;
-i = G__52367;
-p = G__52368;
+var G__52692 = cljs.core.conj_BANG_.cljs$core$IFn$_invoke$arity$2(acc,e);
+var G__52693 = (i + (1));
+var G__52694 = e;
+acc = G__52692;
+i = G__52693;
+p = G__52694;
 continue;
 }
 }
@@ -2180,8 +2180,8 @@ return me.tonsky.persistent_sorted_set.alter_btset(set,new_root,set.shift,(set.c
  * Optionally pass in comparator that will override the one that set uses. Supports efficient [[clojure.core/rseq]].
  */
 me.tonsky.persistent_sorted_set.slice = (function me$tonsky$persistent_sorted_set$slice(var_args){
-var G__52082 = arguments.length;
-switch (G__52082) {
+var G__52166 = arguments.length;
+switch (G__52166) {
 case 3:
 return me.tonsky.persistent_sorted_set.slice.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(arguments[(1)]),(arguments[(2)]));
 
@@ -2212,8 +2212,8 @@ return me.tonsky.persistent_sorted_set._slice(set,key_from,key_to,comparator);
  * Optionally pass in comparator that will override the one that set uses. Supports efficient [[clojure.core/rseq]].
  */
 me.tonsky.persistent_sorted_set.rslice = (function me$tonsky$persistent_sorted_set$rslice(var_args){
-var G__52085 = arguments.length;
-switch (G__52085) {
+var G__52168 = arguments.length;
+switch (G__52168) {
 case 2:
 return me.tonsky.persistent_sorted_set.rslice.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -2233,29 +2233,29 @@ throw (new Error(["Invalid arity: ",arguments.length].join("")));
 });
 
 (me.tonsky.persistent_sorted_set.rslice.cljs$core$IFn$_invoke$arity$2 = (function (set,key){
-var G__52087 = me.tonsky.persistent_sorted_set._slice(set,key,key,set.comparator);
-if((G__52087 == null)){
+var G__52169 = me.tonsky.persistent_sorted_set._slice(set,key,key,set.comparator);
+if((G__52169 == null)){
 return null;
 } else {
-return cljs.core.rseq(G__52087);
+return cljs.core.rseq(G__52169);
 }
 }));
 
 (me.tonsky.persistent_sorted_set.rslice.cljs$core$IFn$_invoke$arity$3 = (function (set,key_from,key_to){
-var G__52090 = me.tonsky.persistent_sorted_set._slice(set,key_to,key_from,set.comparator);
-if((G__52090 == null)){
+var G__52170 = me.tonsky.persistent_sorted_set._slice(set,key_to,key_from,set.comparator);
+if((G__52170 == null)){
 return null;
 } else {
-return cljs.core.rseq(G__52090);
+return cljs.core.rseq(G__52170);
 }
 }));
 
 (me.tonsky.persistent_sorted_set.rslice.cljs$core$IFn$_invoke$arity$4 = (function (set,key_from,key_to,comparator){
-var G__52091 = me.tonsky.persistent_sorted_set._slice(set,key_to,key_from,comparator);
-if((G__52091 == null)){
+var G__52171 = me.tonsky.persistent_sorted_set._slice(set,key_to,key_from,comparator);
+if((G__52171 == null)){
 return null;
 } else {
-return cljs.core.rseq(G__52091);
+return cljs.core.rseq(G__52171);
 }
 }));
 
@@ -2267,8 +2267,8 @@ return cljs.core.rseq(G__52091);
  *   Optionally pass in comparator that will override the one that set uses.
  */
 me.tonsky.persistent_sorted_set.seek = (function me$tonsky$persistent_sorted_set$seek(var_args){
-var G__52096 = arguments.length;
-switch (G__52096) {
+var G__52173 = arguments.length;
+switch (G__52173) {
 case 2:
 return me.tonsky.persistent_sorted_set.seek.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -2297,8 +2297,8 @@ return me.tonsky.persistent_sorted_set._seek(seq,to,cmp);
  * Fast path to create a set if you already have a sorted array of elements on your hands.
  */
 me.tonsky.persistent_sorted_set.from_sorted_array = (function me$tonsky$persistent_sorted_set$from_sorted_array(var_args){
-var G__52105 = arguments.length;
-switch (G__52105) {
+var G__52177 = arguments.length;
+switch (G__52177) {
 case 2:
 return me.tonsky.persistent_sorted_set.from_sorted_array.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -2326,14 +2326,14 @@ return me.tonsky.persistent_sorted_set.from_sorted_array.cljs$core$IFn$_invoke$a
 }));
 
 (me.tonsky.persistent_sorted_set.from_sorted_array.cljs$core$IFn$_invoke$arity$4 = (function (cmp,arr,_len,_opts){
-var leaves = me.tonsky.persistent_sorted_set.arr_map_inplace((function (p1__52100_SHARP_){
-return (new me.tonsky.persistent_sorted_set.Leaf(p1__52100_SHARP_));
+var leaves = me.tonsky.persistent_sorted_set.arr_map_inplace((function (p1__52174_SHARP_){
+return (new me.tonsky.persistent_sorted_set.Leaf(p1__52174_SHARP_));
 }),me.tonsky.persistent_sorted_set.arr_partition_approx(me.tonsky.persistent_sorted_set.min_len,me.tonsky.persistent_sorted_set.max_len,arr));
 var current_level = leaves;
 var shift = (0);
 while(true){
-var G__52112 = cljs.core.count(current_level);
-switch (G__52112) {
+var G__52178 = cljs.core.count(current_level);
+switch (G__52178) {
 case (0):
 return (new me.tonsky.persistent_sorted_set.BTSet((new me.tonsky.persistent_sorted_set.Leaf([])),(0),(0),cmp,null,null));
 
@@ -2343,14 +2343,14 @@ return (new me.tonsky.persistent_sorted_set.BTSet(cljs.core.first(current_level)
 
 break;
 default:
-var G__52382 = me.tonsky.persistent_sorted_set.arr_map_inplace(((function (current_level,shift,G__52112,leaves){
-return (function (p1__52102_SHARP_){
-return (new me.tonsky.persistent_sorted_set.Node(me.tonsky.persistent_sorted_set.arrays.amap(me.tonsky.persistent_sorted_set.node_lim_key,p1__52102_SHARP_),p1__52102_SHARP_));
-});})(current_level,shift,G__52112,leaves))
+var G__52725 = me.tonsky.persistent_sorted_set.arr_map_inplace(((function (current_level,shift,G__52178,leaves){
+return (function (p1__52175_SHARP_){
+return (new me.tonsky.persistent_sorted_set.Node(me.tonsky.persistent_sorted_set.arrays.amap(me.tonsky.persistent_sorted_set.node_lim_key,p1__52175_SHARP_),p1__52175_SHARP_));
+});})(current_level,shift,G__52178,leaves))
 ,me.tonsky.persistent_sorted_set.arr_partition_approx(me.tonsky.persistent_sorted_set.min_len,me.tonsky.persistent_sorted_set.max_len,current_level));
-var G__52383 = (shift + (1));
-current_level = G__52382;
-shift = G__52383;
+var G__52726 = (shift + (1));
+current_level = G__52725;
+shift = G__52726;
 continue;
 
 }
@@ -2380,22 +2380,22 @@ return cljs.core.compare;
 })(),new cljs.core.Keyword(null,"meta","meta",1499536964).cljs$core$IFn$_invoke$arity$1(opts),null));
 });
 me.tonsky.persistent_sorted_set.sorted_set_by = (function me$tonsky$persistent_sorted_set$sorted_set_by(var_args){
-var G__52124 = arguments.length;
-switch (G__52124) {
+var G__52188 = arguments.length;
+switch (G__52188) {
 case 1:
 return me.tonsky.persistent_sorted_set.sorted_set_by.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
 break;
 default:
 var args_arr__5922__auto__ = [];
-var len__5897__auto___52385 = arguments.length;
-var i__5898__auto___52386 = (0);
+var len__5897__auto___52737 = arguments.length;
+var i__5898__auto___52742 = (0);
 while(true){
-if((i__5898__auto___52386 < len__5897__auto___52385)){
-args_arr__5922__auto__.push((arguments[i__5898__auto___52386]));
+if((i__5898__auto___52742 < len__5897__auto___52737)){
+args_arr__5922__auto__.push((arguments[i__5898__auto___52742]));
 
-var G__52387 = (i__5898__auto___52386 + (1));
-i__5898__auto___52386 = G__52387;
+var G__52743 = (i__5898__auto___52742 + (1));
+i__5898__auto___52742 = G__52743;
 continue;
 } else {
 }
@@ -2417,32 +2417,32 @@ return me.tonsky.persistent_sorted_set.from_sequential(cmp,keys);
 }));
 
 /** @this {Function} */
-(me.tonsky.persistent_sorted_set.sorted_set_by.cljs$lang$applyTo = (function (seq52122){
-var G__52123 = cljs.core.first(seq52122);
-var seq52122__$1 = cljs.core.next(seq52122);
+(me.tonsky.persistent_sorted_set.sorted_set_by.cljs$lang$applyTo = (function (seq52185){
+var G__52186 = cljs.core.first(seq52185);
+var seq52185__$1 = cljs.core.next(seq52185);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__52123,seq52122__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__52186,seq52185__$1);
 }));
 
 (me.tonsky.persistent_sorted_set.sorted_set_by.cljs$lang$maxFixedArity = (1));
 
 me.tonsky.persistent_sorted_set.sorted_set = (function me$tonsky$persistent_sorted_set$sorted_set(var_args){
-var G__52133 = arguments.length;
-switch (G__52133) {
+var G__52194 = arguments.length;
+switch (G__52194) {
 case 0:
 return me.tonsky.persistent_sorted_set.sorted_set.cljs$core$IFn$_invoke$arity$0();
 
 break;
 default:
 var args_arr__5922__auto__ = [];
-var len__5897__auto___52389 = arguments.length;
-var i__5898__auto___52390 = (0);
+var len__5897__auto___52752 = arguments.length;
+var i__5898__auto___52753 = (0);
 while(true){
-if((i__5898__auto___52390 < len__5897__auto___52389)){
-args_arr__5922__auto__.push((arguments[i__5898__auto___52390]));
+if((i__5898__auto___52753 < len__5897__auto___52752)){
+args_arr__5922__auto__.push((arguments[i__5898__auto___52753]));
 
-var G__52391 = (i__5898__auto___52390 + (1));
-i__5898__auto___52390 = G__52391;
+var G__52754 = (i__5898__auto___52753 + (1));
+i__5898__auto___52753 = G__52754;
 continue;
 } else {
 }
@@ -2464,9 +2464,9 @@ return me.tonsky.persistent_sorted_set.from_sequential(cljs.core.compare,keys);
 }));
 
 /** @this {Function} */
-(me.tonsky.persistent_sorted_set.sorted_set.cljs$lang$applyTo = (function (seq52132){
+(me.tonsky.persistent_sorted_set.sorted_set.cljs$lang$applyTo = (function (seq52193){
 var self__5883__auto__ = this;
-return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq52132));
+return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq52193));
 }));
 
 (me.tonsky.persistent_sorted_set.sorted_set.cljs$lang$maxFixedArity = (0));

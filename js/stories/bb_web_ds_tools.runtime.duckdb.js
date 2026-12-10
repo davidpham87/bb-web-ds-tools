@@ -126,22 +126,22 @@ return (""+"'"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(clojure.string.replac
  * Builds `{:data-sql ... :count-sql ...}` for server/WASM-side filtering,
  * sorting, and pagination.
  */
-bb_web_ds_tools.runtime.duckdb.build_page_query = (function bb_web_ds_tools$runtime$duckdb$build_page_query(p__59719){
-var map__59720 = p__59719;
-var map__59720__$1 = cljs.core.__destructure_map(map__59720);
-var table = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59720__$1,new cljs.core.Keyword(null,"table","table",-564943036));
-var columns = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59720__$1,new cljs.core.Keyword(null,"columns","columns",1998437288));
-var filters = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59720__$1,new cljs.core.Keyword(null,"filters","filters",974726919));
-var sort_col = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59720__$1,new cljs.core.Keyword(null,"sort-col","sort-col",-718754882));
-var sort_dir = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59720__$1,new cljs.core.Keyword(null,"sort-dir","sort-dir",35994757));
-var page = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59720__$1,new cljs.core.Keyword(null,"page","page",849072397));
-var rows_per_page = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59720__$1,new cljs.core.Keyword(null,"rows-per-page","rows-per-page",249655959));
+bb_web_ds_tools.runtime.duckdb.build_page_query = (function bb_web_ds_tools$runtime$duckdb$build_page_query(p__59731){
+var map__59732 = p__59731;
+var map__59732__$1 = cljs.core.__destructure_map(map__59732);
+var table = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59732__$1,new cljs.core.Keyword(null,"table","table",-564943036));
+var columns = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59732__$1,new cljs.core.Keyword(null,"columns","columns",1998437288));
+var filters = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59732__$1,new cljs.core.Keyword(null,"filters","filters",974726919));
+var sort_col = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59732__$1,new cljs.core.Keyword(null,"sort-col","sort-col",-718754882));
+var sort_dir = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59732__$1,new cljs.core.Keyword(null,"sort-dir","sort-dir",35994757));
+var page = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59732__$1,new cljs.core.Keyword(null,"page","page",849072397));
+var rows_per_page = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59732__$1,new cljs.core.Keyword(null,"rows-per-page","rows-per-page",249655959));
 var quoted_table = bb_web_ds_tools.runtime.duckdb.quote_ident(bb_web_ds_tools.runtime.duckdb.sanitize_table_name(table));
 var select_cols = ((cljs.core.seq(columns))?clojure.string.join.cljs$core$IFn$_invoke$arity$2(", ",cljs.core.map.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.runtime.duckdb.quote_ident,columns)):"*");
-var where_parts = cljs.core.keep.cljs$core$IFn$_invoke$arity$2((function (p__59722){
-var vec__59723 = p__59722;
-var col = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59723,(0),null);
-var val = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59723,(1),null);
+var where_parts = cljs.core.keep.cljs$core$IFn$_invoke$arity$2((function (p__59734){
+var vec__59735 = p__59734;
+var col = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59735,(0),null);
+var val = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59735,(1),null);
 var v = (((!((val == null))))?(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(val)):null);
 if(cljs.core.truth_((function (){var and__5160__auto__ = v;
 if(cljs.core.truth_(and__5160__auto__)){
@@ -222,13 +222,13 @@ if(cljs.core.truth_(ArrayBuffer.isView(v))){
 return cljs.core.mapv.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj,cljs.core.array_seq.cljs$core$IFn$_invoke$arity$1(Array.from(v)));
 } else {
 if(cljs.core.fn_QMARK_((v["toJSON"]))){
-var G__59772 = cljs.core.js_invoke(v,"toJSON");
-return (bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$1 ? bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$1(G__59772) : bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.call(null,G__59772));
+var G__59759 = cljs.core.js_invoke(v,"toJSON");
+return (bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$1 ? bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$1(G__59759) : bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.call(null,G__59759));
 } else {
 if(cljs.core.object_QMARK_(v)){
 return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (acc,k){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(acc,cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(k),(function (){var G__59776 = (v[k]);
-return (bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$1 ? bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$1(G__59776) : bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.call(null,G__59776));
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(acc,cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(k),(function (){var G__59764 = (v[k]);
+return (bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$1 ? bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$1(G__59764) : bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.call(null,G__59764));
 })());
 }),cljs.core.PersistentArrayMap.EMPTY,Object.keys(v));
 } else {
@@ -307,7 +307,7 @@ cljs.core.reset_BANG_(bb_web_ds_tools.runtime.duckdb.worker_object_url,null);
 
 if((((typeof URL !== 'undefined')) && (cljs.core.fn_QMARK_(bb_web_ds_tools.runtime.duckdb.goog$module$goog$object.get(URL,"revokeObjectURL"))))){
 try{return URL.revokeObjectURL(url);
-}catch (e59804){var _ = e59804;
+}catch (e59779){var _ = e59779;
 return null;
 }} else {
 return null;
@@ -349,8 +349,8 @@ return (new ConsoleLogger(warn_level));
  * and `:skip-instantiate?` for testing or custom hosting.
  */
 bb_web_ds_tools.runtime.duckdb.init_BANG_ = (function bb_web_ds_tools$runtime$duckdb$init_BANG_(var_args){
-var G__59908 = arguments.length;
-switch (G__59908) {
+var G__59792 = arguments.length;
+switch (G__59792) {
 case 0:
 return bb_web_ds_tools.runtime.duckdb.init_BANG_.cljs$core$IFn$_invoke$arity$0();
 
@@ -420,7 +420,7 @@ return and__5160__auto__;
 }
 })())){
 try{cljs.core.js_invoke(worker,"terminate");
-}catch (e59951){var __60074 = e59951;
+}catch (e59806){var __59972 = e59806;
 }} else {
 }
 
@@ -449,10 +449,10 @@ return p;
  * Executes a SQL query on DuckDB-WASM and resolves to an `arrow-table->result` map.
  */
 bb_web_ds_tools.runtime.duckdb.query_BANG_ = (function bb_web_ds_tools$runtime$duckdb$query_BANG_(sql){
-return bb_web_ds_tools.runtime.duckdb.init_BANG_.cljs$core$IFn$_invoke$arity$0().then((function (p__59956){
-var map__59957 = p__59956;
-var map__59957__$1 = cljs.core.__destructure_map(map__59957);
-var conn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59957__$1,new cljs.core.Keyword(null,"conn","conn",278309663));
+return bb_web_ds_tools.runtime.duckdb.init_BANG_.cljs$core$IFn$_invoke$arity$0().then((function (p__59810){
+var map__59811 = p__59810;
+var map__59811__$1 = cljs.core.__destructure_map(map__59811);
+var conn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59811__$1,new cljs.core.Keyword(null,"conn","conn",278309663));
 var t0 = bb_web_ds_tools.runtime.duckdb.now_ms();
 return cljs.core.js_invoke.cljs$core$IFn$_invoke$arity$variadic(conn,"query",cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([sql], 0)).then((function (table){
 return bb_web_ds_tools.runtime.duckdb.arrow_table__GT_result(table,(bb_web_ds_tools.runtime.duckdb.now_ms() - t0));
@@ -464,11 +464,11 @@ var safe_name = bb_web_ds_tools.runtime.duckdb.sanitize_table_name(table_name);
 var fname = (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(safe_name)+"."+cljs.core.str.cljs$core$IFn$_invoke$arity$1(ext));
 var quoted_t = bb_web_ds_tools.runtime.duckdb.quote_ident(safe_name);
 var t0 = bb_web_ds_tools.runtime.duckdb.now_ms();
-return bb_web_ds_tools.runtime.duckdb.init_BANG_.cljs$core$IFn$_invoke$arity$0().then((function (p__59960){
-var map__59961 = p__59960;
-var map__59961__$1 = cljs.core.__destructure_map(map__59961);
-var db = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59961__$1,new cljs.core.Keyword(null,"db","db",993250759));
-var conn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59961__$1,new cljs.core.Keyword(null,"conn","conn",278309663));
+return bb_web_ds_tools.runtime.duckdb.init_BANG_.cljs$core$IFn$_invoke$arity$0().then((function (p__59815){
+var map__59816 = p__59815;
+var map__59816__$1 = cljs.core.__destructure_map(map__59816);
+var db = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59816__$1,new cljs.core.Keyword(null,"db","db",993250759));
+var conn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59816__$1,new cljs.core.Keyword(null,"conn","conn",278309663));
 return cljs.core.js_invoke.cljs$core$IFn$_invoke$arity$variadic(db,"registerFileText",cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([fname,(function (){var or__5162__auto__ = text;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
@@ -533,8 +533,8 @@ return "[]";
  * Strips `:_uuid`, serializes CLJS row maps to JSON, and registers them in DuckDB.
  */
 bb_web_ds_tools.runtime.duckdb.register_rows_BANG_ = (function bb_web_ds_tools$runtime$duckdb$register_rows_BANG_(table_name,rows){
-var clean_rows = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__59971_SHARP_){
-return cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(p1__59971_SHARP_,new cljs.core.Keyword(null,"_uuid","_uuid",797900280));
+var clean_rows = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__59821_SHARP_){
+return cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(p1__59821_SHARP_,new cljs.core.Keyword(null,"_uuid","_uuid",797900280));
 }),(function (){var or__5162__auto__ = rows;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
@@ -559,10 +559,10 @@ return bb_web_ds_tools.runtime.duckdb.register_json_BANG_(table_name,JSON.string
  * `{:page-data :total-rows :columns :elapsed-ms}`.
  */
 bb_web_ds_tools.runtime.duckdb.query_page_BANG_ = (function bb_web_ds_tools$runtime$duckdb$query_page_BANG_(opts){
-var map__59972 = bb_web_ds_tools.runtime.duckdb.build_page_query(opts);
-var map__59972__$1 = cljs.core.__destructure_map(map__59972);
-var data_sql = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59972__$1,new cljs.core.Keyword(null,"data-sql","data-sql",1472239065));
-var count_sql = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59972__$1,new cljs.core.Keyword(null,"count-sql","count-sql",-574031723));
+var map__59836 = bb_web_ds_tools.runtime.duckdb.build_page_query(opts);
+var map__59836__$1 = cljs.core.__destructure_map(map__59836);
+var data_sql = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59836__$1,new cljs.core.Keyword(null,"data-sql","data-sql",1472239065));
+var count_sql = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59836__$1,new cljs.core.Keyword(null,"count-sql","count-sql",-574031723));
 var t0 = bb_web_ds_tools.runtime.duckdb.now_ms();
 return bb_web_ds_tools.runtime.duckdb.query_BANG_(count_sql).then((function (count_res){
 var first_row = cljs.core.first(new cljs.core.Keyword(null,"rows","rows",850049680).cljs$core$IFn$_invoke$arity$1(count_res));
@@ -594,10 +594,10 @@ return bb_web_ds_tools.runtime.duckdb.query_BANG_((""+"SUMMARIZE "+cljs.core.str
  * into DuckDB-WASM.
  */
 bb_web_ds_tools.runtime.duckdb.sync_datasets_BANG_ = (function bb_web_ds_tools$runtime$duckdb$sync_datasets_BANG_(datasets_map){
-var entries = cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentVector.EMPTY,cljs.core.keep.cljs$core$IFn$_invoke$arity$1((function (p__59973){
-var vec__59974 = p__59973;
-var id = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59974,(0),null);
-var ds = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59974,(1),null);
+var entries = cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentVector.EMPTY,cljs.core.keep.cljs$core$IFn$_invoke$arity$1((function (p__59851){
+var vec__59852 = p__59851;
+var id = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59852,(0),null);
+var ds = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59852,(1),null);
 if(((cljs.core.map_QMARK_(ds)) && (((cljs.core.sequential_QMARK_(new cljs.core.Keyword(null,"data","data",-232669377).cljs$core$IFn$_invoke$arity$1(ds))) && (cljs.core.seq(new cljs.core.Keyword(null,"data","data",-232669377).cljs$core$IFn$_invoke$arity$1(ds))))))){
 var tname = (((!(clojure.string.blank_QMARK_((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1((function (){var or__5162__auto__ = new cljs.core.Keyword(null,"name","name",1843675177).cljs$core$IFn$_invoke$arity$1(ds);
 if(cljs.core.truth_(or__5162__auto__)){
@@ -618,10 +618,10 @@ return cljs.core.PersistentArrayMap.EMPTY;
 }
 })());
 return bb_web_ds_tools.runtime.duckdb.init_BANG_.cljs$core$IFn$_invoke$arity$0().then((function (_){
-return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (p,p__59977){
-var vec__59979 = p__59977;
-var tname = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59979,(0),null);
-var rows = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59979,(1),null);
+return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (p,p__59860){
+var vec__59861 = p__59860;
+var tname = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59861,(0),null);
+var rows = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59861,(1),null);
 return p.then((function (acc){
 return bb_web_ds_tools.runtime.duckdb.register_rows_BANG_(tname,rows).then((function (info){
 return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(acc,info);
@@ -635,11 +635,11 @@ return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(acc,info);
  * revokes any lingering Blob URL, and resets state to `:idle`.
  */
 bb_web_ds_tools.runtime.duckdb.terminate_BANG_ = (function bb_web_ds_tools$runtime$duckdb$terminate_BANG_(){
-var map__59985 = cljs.core.deref(bb_web_ds_tools.runtime.duckdb.state);
-var map__59985__$1 = cljs.core.__destructure_map(map__59985);
-var conn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59985__$1,new cljs.core.Keyword(null,"conn","conn",278309663));
-var db = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59985__$1,new cljs.core.Keyword(null,"db","db",993250759));
-var worker = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59985__$1,new cljs.core.Keyword(null,"worker","worker",938239996));
+var map__59867 = cljs.core.deref(bb_web_ds_tools.runtime.duckdb.state);
+var map__59867__$1 = cljs.core.__destructure_map(map__59867);
+var conn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59867__$1,new cljs.core.Keyword(null,"conn","conn",278309663));
+var db = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59867__$1,new cljs.core.Keyword(null,"db","db",993250759));
+var worker = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59867__$1,new cljs.core.Keyword(null,"worker","worker",938239996));
 cljs.core.reset_BANG_(bb_web_ds_tools.runtime.duckdb.pending_init,null);
 
 bb_web_ds_tools.runtime.duckdb.revoke_worker_url_BANG_();
@@ -675,7 +675,7 @@ return and__5160__auto__;
 }
 })())){
 try{cljs.core.js_invoke(worker,"terminate");
-}catch (e59993){var __60100__$1 = e59993;
+}catch (e59874){var __60047__$1 = e59874;
 }} else {
 }
 

@@ -8,8 +8,8 @@ goog.provide('honey.sql.util');
  *   reverts back to `clojure.core/str`.
  */
 honey.sql.util.str = (function honey$sql$util$str(var_args){
-var G__62461 = arguments.length;
-switch (G__62461) {
+var G__62561 = arguments.length;
+switch (G__62561) {
 case 0:
 return honey.sql.util.str.cljs$core$IFn$_invoke$arity$0();
 
@@ -36,14 +36,14 @@ return honey.sql.util.str.cljs$core$IFn$_invoke$arity$5((arguments[(0)]),(argume
 break;
 default:
 var args_arr__5922__auto__ = [];
-var len__5897__auto___62471 = arguments.length;
-var i__5898__auto___62472 = (0);
+var len__5897__auto___62569 = arguments.length;
+var i__5898__auto___62570 = (0);
 while(true){
-if((i__5898__auto___62472 < len__5897__auto___62471)){
-args_arr__5922__auto__.push((arguments[i__5898__auto___62472]));
+if((i__5898__auto___62570 < len__5897__auto___62569)){
+args_arr__5922__auto__.push((arguments[i__5898__auto___62570]));
 
-var G__62474 = (i__5898__auto___62472 + (1));
-i__5898__auto___62472 = G__62474;
+var G__62571 = (i__5898__auto___62570 + (1));
+i__5898__auto___62570 = G__62571;
 continue;
 } else {
 }
@@ -85,19 +85,19 @@ return cljs.core.apply.cljs$core$IFn$_invoke$arity$variadic(cljs.core.str,a,b,c,
 }));
 
 /** @this {Function} */
-(honey.sql.util.str.cljs$lang$applyTo = (function (seq62455){
-var G__62456 = cljs.core.first(seq62455);
-var seq62455__$1 = cljs.core.next(seq62455);
-var G__62457 = cljs.core.first(seq62455__$1);
-var seq62455__$2 = cljs.core.next(seq62455__$1);
-var G__62458 = cljs.core.first(seq62455__$2);
-var seq62455__$3 = cljs.core.next(seq62455__$2);
-var G__62459 = cljs.core.first(seq62455__$3);
-var seq62455__$4 = cljs.core.next(seq62455__$3);
-var G__62460 = cljs.core.first(seq62455__$4);
-var seq62455__$5 = cljs.core.next(seq62455__$4);
+(honey.sql.util.str.cljs$lang$applyTo = (function (seq62555){
+var G__62556 = cljs.core.first(seq62555);
+var seq62555__$1 = cljs.core.next(seq62555);
+var G__62557 = cljs.core.first(seq62555__$1);
+var seq62555__$2 = cljs.core.next(seq62555__$1);
+var G__62558 = cljs.core.first(seq62555__$2);
+var seq62555__$3 = cljs.core.next(seq62555__$2);
+var G__62559 = cljs.core.first(seq62555__$3);
+var seq62555__$4 = cljs.core.next(seq62555__$3);
+var G__62560 = cljs.core.first(seq62555__$4);
+var seq62555__$5 = cljs.core.next(seq62555__$4);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__62456,G__62457,G__62458,G__62459,G__62460,seq62455__$5);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__62556,G__62557,G__62558,G__62559,G__62560,seq62555__$5);
 }));
 
 (honey.sql.util.str.cljs$lang$maxFixedArity = (5));
@@ -109,8 +109,8 @@ return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__62456,G__62457
  *   platforms.
  */
 honey.sql.util.join = (function honey$sql$util$join(var_args){
-var G__62465 = arguments.length;
-switch (G__62465) {
+var G__62565 = arguments.length;
+switch (G__62565) {
 case 2:
 return honey.sql.util.join.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -154,10 +154,10 @@ return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(res,cljs.core.subs.cljs$core
 } else {
 var sep_idx = temp__5827__auto__;
 var sep_idx__$1 = cljs.core.long$(sep_idx);
-var G__62477 = (sep_idx__$1 + (1));
-var G__62478 = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(res,cljs.core.subs.cljs$core$IFn$_invoke$arity$3(s,start,sep_idx__$1));
-start = G__62477;
-res = G__62478;
+var G__62575 = (sep_idx__$1 + (1));
+var G__62576 = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(res,cljs.core.subs.cljs$core$IFn$_invoke$arity$3(s,start,sep_idx__$1));
+start = G__62575;
+res = G__62576;
 continue;
 }
 break;
@@ -168,8 +168,8 @@ break;
  *   Doesn't support `xform`.
  */
 honey.sql.util.into_STAR_ = (function honey$sql$util$into_STAR_(var_args){
-var G__62467 = arguments.length;
-switch (G__62467) {
+var G__62567 = arguments.length;
+switch (G__62567) {
 case 2:
 return honey.sql.util.into_STAR_.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 

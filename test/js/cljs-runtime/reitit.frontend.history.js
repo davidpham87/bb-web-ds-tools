@@ -11,7 +11,7 @@ goog.provide('reitit.frontend.history');
  */
 reitit.frontend.history.History = function(){};
 
-var reitit$frontend$history$History$_init$dyn_29791 = (function (this$){
+var reitit$frontend$history$History$_init$dyn_29794 = (function (this$){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (reitit.frontend.history._init[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -32,11 +32,11 @@ reitit.frontend.history._init = (function reitit$frontend$history$_init(this$){
 if((((!((this$ == null)))) && ((!((this$.reitit$frontend$history$History$_init$arity$1 == null)))))){
 return this$.reitit$frontend$history$History$_init$arity$1(this$);
 } else {
-return reitit$frontend$history$History$_init$dyn_29791(this$);
+return reitit$frontend$history$History$_init$dyn_29794(this$);
 }
 });
 
-var reitit$frontend$history$History$_stop$dyn_29792 = (function (this$){
+var reitit$frontend$history$History$_stop$dyn_29795 = (function (this$){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (reitit.frontend.history._stop[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -57,11 +57,11 @@ reitit.frontend.history._stop = (function reitit$frontend$history$_stop(this$){
 if((((!((this$ == null)))) && ((!((this$.reitit$frontend$history$History$_stop$arity$1 == null)))))){
 return this$.reitit$frontend$history$History$_stop$arity$1(this$);
 } else {
-return reitit$frontend$history$History$_stop$dyn_29792(this$);
+return reitit$frontend$history$History$_stop$dyn_29795(this$);
 }
 });
 
-var reitit$frontend$history$History$_on_navigate$dyn_29793 = (function (this$,path){
+var reitit$frontend$history$History$_on_navigate$dyn_29796 = (function (this$,path){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (reitit.frontend.history._on_navigate[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -82,11 +82,11 @@ reitit.frontend.history._on_navigate = (function reitit$frontend$history$_on_nav
 if((((!((this$ == null)))) && ((!((this$.reitit$frontend$history$History$_on_navigate$arity$2 == null)))))){
 return this$.reitit$frontend$history$History$_on_navigate$arity$2(this$,path);
 } else {
-return reitit$frontend$history$History$_on_navigate$dyn_29793(this$,path);
+return reitit$frontend$history$History$_on_navigate$dyn_29796(this$,path);
 }
 });
 
-var reitit$frontend$history$History$_get_path$dyn_29794 = (function (this$){
+var reitit$frontend$history$History$_get_path$dyn_29797 = (function (this$){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (reitit.frontend.history._get_path[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -107,11 +107,11 @@ reitit.frontend.history._get_path = (function reitit$frontend$history$_get_path(
 if((((!((this$ == null)))) && ((!((this$.reitit$frontend$history$History$_get_path$arity$1 == null)))))){
 return this$.reitit$frontend$history$History$_get_path$arity$1(this$);
 } else {
-return reitit$frontend$history$History$_get_path$dyn_29794(this$);
+return reitit$frontend$history$History$_get_path$dyn_29797(this$);
 }
 });
 
-var reitit$frontend$history$History$_href$dyn_29795 = (function (this$,path){
+var reitit$frontend$history$History$_href$dyn_29798 = (function (this$,path){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (reitit.frontend.history._href[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -132,7 +132,7 @@ reitit.frontend.history._href = (function reitit$frontend$history$_href(this$,pa
 if((((!((this$ == null)))) && ((!((this$.reitit$frontend$history$History$_href$arity$2 == null)))))){
 return this$.reitit$frontend$history$History$_href$arity$2(this$,path);
 } else {
-return reitit$frontend$history$History$_href$dyn_29795(this$,path);
+return reitit$frontend$history$History$_href$dyn_29798(this$,path);
 }
 });
 
@@ -174,12 +174,12 @@ var this__5469__auto____$1 = this;
 return this__5469__auto____$1.cljs$core$ILookup$_lookup$arity$3(null,k__5470__auto__,null);
 }));
 
-(reitit.frontend.history.FragmentHistory.prototype.cljs$core$ILookup$_lookup$arity$3 = (function (this__5471__auto__,k29708,else__5472__auto__){
+(reitit.frontend.history.FragmentHistory.prototype.cljs$core$ILookup$_lookup$arity$3 = (function (this__5471__auto__,k29706,else__5472__auto__){
 var self__ = this;
 var this__5471__auto____$1 = this;
-var G__29713 = k29708;
-var G__29713__$1 = (((G__29713 instanceof cljs.core.Keyword))?G__29713.fqn:null);
-switch (G__29713__$1) {
+var G__29715 = k29706;
+var G__29715__$1 = (((G__29715 instanceof cljs.core.Keyword))?G__29715.fqn:null);
+switch (G__29715__$1) {
 case "on-navigate":
 return self__.on_navigate;
 
@@ -201,7 +201,7 @@ return self__.last_fragment;
 
 break;
 default:
-return cljs.core.get.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k29708,else__5472__auto__);
+return cljs.core.get.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k29706,else__5472__auto__);
 
 }
 }));
@@ -209,10 +209,10 @@ return cljs.core.get.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k29708,else__
 (reitit.frontend.history.FragmentHistory.prototype.cljs$core$IKVReduce$_kv_reduce$arity$3 = (function (this__5489__auto__,f__5490__auto__,init__5491__auto__){
 var self__ = this;
 var this__5489__auto____$1 = this;
-return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (ret__5492__auto__,p__29714){
-var vec__29715 = p__29714;
-var k__5493__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29715,(0),null);
-var v__5494__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29715,(1),null);
+return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (ret__5492__auto__,p__29716){
+var vec__29717 = p__29716;
+var k__5493__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29717,(0),null);
+var v__5494__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29717,(1),null);
 return (f__5490__auto__.cljs$core$IFn$_invoke$arity$3 ? f__5490__auto__.cljs$core$IFn$_invoke$arity$3(ret__5492__auto__,k__5493__auto__,v__5494__auto__) : f__5490__auto__.call(null,ret__5492__auto__,k__5493__auto__,v__5494__auto__));
 }),init__5491__auto__,this__5489__auto____$1);
 }));
@@ -226,10 +226,10 @@ return cljs.core.pr_sequential_writer(writer__5485__auto__,cljs.core.pr_writer,"
 return cljs.core.pr_sequential_writer(writer__5485__auto__,pr_pair__5487__auto__,"#reitit.frontend.history.FragmentHistory{",", ","}",opts__5486__auto__,cljs.core.concat.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"on-navigate","on-navigate",-297227908),self__.on_navigate],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"router","router",1091916230),self__.router],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"popstate-listener","popstate-listener",806944472),self__.popstate_listener],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"hashchange-listener","hashchange-listener",-1234988801),self__.hashchange_listener],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"last-fragment","last-fragment",-919830173),self__.last_fragment],null))], null),self__.__extmap));
 }));
 
-(reitit.frontend.history.FragmentHistory.prototype.cljs$core$IIterable$_iterator$arity$1 = (function (G__29707){
+(reitit.frontend.history.FragmentHistory.prototype.cljs$core$IIterable$_iterator$arity$1 = (function (G__29705){
 var self__ = this;
-var G__29707__$1 = this;
-return (new cljs.core.RecordIter((0),G__29707__$1,5,new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"on-navigate","on-navigate",-297227908),new cljs.core.Keyword(null,"router","router",1091916230),new cljs.core.Keyword(null,"popstate-listener","popstate-listener",806944472),new cljs.core.Keyword(null,"hashchange-listener","hashchange-listener",-1234988801),new cljs.core.Keyword(null,"last-fragment","last-fragment",-919830173)], null),(cljs.core.truth_(self__.__extmap)?cljs.core._iterator(self__.__extmap):cljs.core.nil_iter())));
+var G__29705__$1 = this;
+return (new cljs.core.RecordIter((0),G__29705__$1,5,new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"on-navigate","on-navigate",-297227908),new cljs.core.Keyword(null,"router","router",1091916230),new cljs.core.Keyword(null,"popstate-listener","popstate-listener",806944472),new cljs.core.Keyword(null,"hashchange-listener","hashchange-listener",-1234988801),new cljs.core.Keyword(null,"last-fragment","last-fragment",-919830173)], null),(cljs.core.truth_(self__.__extmap)?cljs.core._iterator(self__.__extmap):cljs.core.nil_iter())));
 }));
 
 (reitit.frontend.history.FragmentHistory.prototype.cljs$core$IMeta$_meta$arity$1 = (function (this__5467__auto__){
@@ -266,10 +266,10 @@ return h__5272__auto____$1;
 }
 }));
 
-(reitit.frontend.history.FragmentHistory.prototype.cljs$core$IEquiv$_equiv$arity$2 = (function (this29709,other29710){
+(reitit.frontend.history.FragmentHistory.prototype.cljs$core$IEquiv$_equiv$arity$2 = (function (this29707,other29708){
 var self__ = this;
-var this29709__$1 = this;
-return (((!((other29710 == null)))) && ((((this29709__$1.constructor === other29710.constructor)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this29709__$1.on_navigate,other29710.on_navigate)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this29709__$1.router,other29710.router)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this29709__$1.popstate_listener,other29710.popstate_listener)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this29709__$1.hashchange_listener,other29710.hashchange_listener)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this29709__$1.last_fragment,other29710.last_fragment)) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this29709__$1.__extmap,other29710.__extmap)))))))))))))));
+var this29707__$1 = this;
+return (((!((other29708 == null)))) && ((((this29707__$1.constructor === other29708.constructor)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this29707__$1.on_navigate,other29708.on_navigate)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this29707__$1.router,other29708.router)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this29707__$1.popstate_listener,other29708.popstate_listener)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this29707__$1.hashchange_listener,other29708.hashchange_listener)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this29707__$1.last_fragment,other29708.last_fragment)) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this29707__$1.__extmap,other29708.__extmap)))))))))))))));
 }));
 
 (reitit.frontend.history.FragmentHistory.prototype.reitit$frontend$history$History$ = cljs.core.PROTOCOL_SENTINEL);
@@ -308,9 +308,9 @@ var self__ = this;
 var this$__$1 = this;
 cljs.core.reset_BANG_(self__.last_fragment,path);
 
-var G__29718 = reitit.frontend.match_by_path.cljs$core$IFn$_invoke$arity$3(self__.router,path,this$__$1);
-var G__29719 = this$__$1;
-return (self__.on_navigate.cljs$core$IFn$_invoke$arity$2 ? self__.on_navigate.cljs$core$IFn$_invoke$arity$2(G__29718,G__29719) : self__.on_navigate.call(null,G__29718,G__29719));
+var G__29721 = reitit.frontend.match_by_path.cljs$core$IFn$_invoke$arity$3(self__.router,path,this$__$1);
+var G__29722 = this$__$1;
+return (self__.on_navigate.cljs$core$IFn$_invoke$arity$2 ? self__.on_navigate.cljs$core$IFn$_invoke$arity$2(G__29721,G__29722) : self__.on_navigate.call(null,G__29721,G__29722));
 }));
 
 (reitit.frontend.history.FragmentHistory.prototype.reitit$frontend$history$History$_get_path$arity$1 = (function (this$){
@@ -344,12 +344,12 @@ return (new reitit.frontend.history.FragmentHistory(self__.on_navigate,self__.ro
 }
 }));
 
-(reitit.frontend.history.FragmentHistory.prototype.cljs$core$IAssociative$_contains_key_QMARK_$arity$2 = (function (this__5476__auto__,k29708){
+(reitit.frontend.history.FragmentHistory.prototype.cljs$core$IAssociative$_contains_key_QMARK_$arity$2 = (function (this__5476__auto__,k29706){
 var self__ = this;
 var this__5476__auto____$1 = this;
-var G__29720 = k29708;
-var G__29720__$1 = (((G__29720 instanceof cljs.core.Keyword))?G__29720.fqn:null);
-switch (G__29720__$1) {
+var G__29723 = k29706;
+var G__29723__$1 = (((G__29723 instanceof cljs.core.Keyword))?G__29723.fqn:null);
+switch (G__29723__$1) {
 case "on-navigate":
 case "router":
 case "popstate-listener":
@@ -359,32 +359,32 @@ return true;
 
 break;
 default:
-return cljs.core.contains_QMARK_(self__.__extmap,k29708);
+return cljs.core.contains_QMARK_(self__.__extmap,k29706);
 
 }
 }));
 
-(reitit.frontend.history.FragmentHistory.prototype.cljs$core$IAssociative$_assoc$arity$3 = (function (this__5477__auto__,k__5478__auto__,G__29707){
+(reitit.frontend.history.FragmentHistory.prototype.cljs$core$IAssociative$_assoc$arity$3 = (function (this__5477__auto__,k__5478__auto__,G__29705){
 var self__ = this;
 var this__5477__auto____$1 = this;
-var pred__29721 = cljs.core.keyword_identical_QMARK_;
-var expr__29722 = k__5478__auto__;
-if(cljs.core.truth_((pred__29721.cljs$core$IFn$_invoke$arity$2 ? pred__29721.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"on-navigate","on-navigate",-297227908),expr__29722) : pred__29721.call(null,new cljs.core.Keyword(null,"on-navigate","on-navigate",-297227908),expr__29722)))){
-return (new reitit.frontend.history.FragmentHistory(G__29707,self__.router,self__.popstate_listener,self__.hashchange_listener,self__.last_fragment,self__.__meta,self__.__extmap,null));
+var pred__29724 = cljs.core.keyword_identical_QMARK_;
+var expr__29725 = k__5478__auto__;
+if(cljs.core.truth_((pred__29724.cljs$core$IFn$_invoke$arity$2 ? pred__29724.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"on-navigate","on-navigate",-297227908),expr__29725) : pred__29724.call(null,new cljs.core.Keyword(null,"on-navigate","on-navigate",-297227908),expr__29725)))){
+return (new reitit.frontend.history.FragmentHistory(G__29705,self__.router,self__.popstate_listener,self__.hashchange_listener,self__.last_fragment,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__29721.cljs$core$IFn$_invoke$arity$2 ? pred__29721.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"router","router",1091916230),expr__29722) : pred__29721.call(null,new cljs.core.Keyword(null,"router","router",1091916230),expr__29722)))){
-return (new reitit.frontend.history.FragmentHistory(self__.on_navigate,G__29707,self__.popstate_listener,self__.hashchange_listener,self__.last_fragment,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__29724.cljs$core$IFn$_invoke$arity$2 ? pred__29724.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"router","router",1091916230),expr__29725) : pred__29724.call(null,new cljs.core.Keyword(null,"router","router",1091916230),expr__29725)))){
+return (new reitit.frontend.history.FragmentHistory(self__.on_navigate,G__29705,self__.popstate_listener,self__.hashchange_listener,self__.last_fragment,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__29721.cljs$core$IFn$_invoke$arity$2 ? pred__29721.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"popstate-listener","popstate-listener",806944472),expr__29722) : pred__29721.call(null,new cljs.core.Keyword(null,"popstate-listener","popstate-listener",806944472),expr__29722)))){
-return (new reitit.frontend.history.FragmentHistory(self__.on_navigate,self__.router,G__29707,self__.hashchange_listener,self__.last_fragment,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__29724.cljs$core$IFn$_invoke$arity$2 ? pred__29724.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"popstate-listener","popstate-listener",806944472),expr__29725) : pred__29724.call(null,new cljs.core.Keyword(null,"popstate-listener","popstate-listener",806944472),expr__29725)))){
+return (new reitit.frontend.history.FragmentHistory(self__.on_navigate,self__.router,G__29705,self__.hashchange_listener,self__.last_fragment,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__29721.cljs$core$IFn$_invoke$arity$2 ? pred__29721.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"hashchange-listener","hashchange-listener",-1234988801),expr__29722) : pred__29721.call(null,new cljs.core.Keyword(null,"hashchange-listener","hashchange-listener",-1234988801),expr__29722)))){
-return (new reitit.frontend.history.FragmentHistory(self__.on_navigate,self__.router,self__.popstate_listener,G__29707,self__.last_fragment,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__29724.cljs$core$IFn$_invoke$arity$2 ? pred__29724.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"hashchange-listener","hashchange-listener",-1234988801),expr__29725) : pred__29724.call(null,new cljs.core.Keyword(null,"hashchange-listener","hashchange-listener",-1234988801),expr__29725)))){
+return (new reitit.frontend.history.FragmentHistory(self__.on_navigate,self__.router,self__.popstate_listener,G__29705,self__.last_fragment,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__29721.cljs$core$IFn$_invoke$arity$2 ? pred__29721.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"last-fragment","last-fragment",-919830173),expr__29722) : pred__29721.call(null,new cljs.core.Keyword(null,"last-fragment","last-fragment",-919830173),expr__29722)))){
-return (new reitit.frontend.history.FragmentHistory(self__.on_navigate,self__.router,self__.popstate_listener,self__.hashchange_listener,G__29707,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__29724.cljs$core$IFn$_invoke$arity$2 ? pred__29724.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"last-fragment","last-fragment",-919830173),expr__29725) : pred__29724.call(null,new cljs.core.Keyword(null,"last-fragment","last-fragment",-919830173),expr__29725)))){
+return (new reitit.frontend.history.FragmentHistory(self__.on_navigate,self__.router,self__.popstate_listener,self__.hashchange_listener,G__29705,self__.__meta,self__.__extmap,null));
 } else {
-return (new reitit.frontend.history.FragmentHistory(self__.on_navigate,self__.router,self__.popstate_listener,self__.hashchange_listener,self__.last_fragment,self__.__meta,cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k__5478__auto__,G__29707),null));
+return (new reitit.frontend.history.FragmentHistory(self__.on_navigate,self__.router,self__.popstate_listener,self__.hashchange_listener,self__.last_fragment,self__.__meta,cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k__5478__auto__,G__29705),null));
 }
 }
 }
@@ -398,10 +398,10 @@ var this__5482__auto____$1 = this;
 return cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [(new cljs.core.MapEntry(new cljs.core.Keyword(null,"on-navigate","on-navigate",-297227908),self__.on_navigate,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"router","router",1091916230),self__.router,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"popstate-listener","popstate-listener",806944472),self__.popstate_listener,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"hashchange-listener","hashchange-listener",-1234988801),self__.hashchange_listener,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"last-fragment","last-fragment",-919830173),self__.last_fragment,null))], null),self__.__extmap));
 }));
 
-(reitit.frontend.history.FragmentHistory.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (this__5468__auto__,G__29707){
+(reitit.frontend.history.FragmentHistory.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (this__5468__auto__,G__29705){
 var self__ = this;
 var this__5468__auto____$1 = this;
-return (new reitit.frontend.history.FragmentHistory(self__.on_navigate,self__.router,self__.popstate_listener,self__.hashchange_listener,self__.last_fragment,G__29707,self__.__extmap,self__.__hash));
+return (new reitit.frontend.history.FragmentHistory(self__.on_navigate,self__.router,self__.popstate_listener,self__.hashchange_listener,self__.last_fragment,G__29705,self__.__extmap,self__.__hash));
 }));
 
 (reitit.frontend.history.FragmentHistory.prototype.cljs$core$ICollection$_conj$arity$2 = (function (this__5474__auto__,entry__5475__auto__){
@@ -438,15 +438,15 @@ return (new reitit.frontend.history.FragmentHistory(on_navigate,router,popstate_
 /**
  * Factory function for reitit.frontend.history/FragmentHistory, taking a map of keywords to field values.
  */
-reitit.frontend.history.map__GT_FragmentHistory = (function reitit$frontend$history$map__GT_FragmentHistory(G__29711){
-var extmap__5511__auto__ = (function (){var G__29724 = cljs.core.dissoc.cljs$core$IFn$_invoke$arity$variadic(G__29711,new cljs.core.Keyword(null,"on-navigate","on-navigate",-297227908),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"router","router",1091916230),new cljs.core.Keyword(null,"popstate-listener","popstate-listener",806944472),new cljs.core.Keyword(null,"hashchange-listener","hashchange-listener",-1234988801),new cljs.core.Keyword(null,"last-fragment","last-fragment",-919830173)], 0));
-if(cljs.core.record_QMARK_(G__29711)){
-return cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,G__29724);
+reitit.frontend.history.map__GT_FragmentHistory = (function reitit$frontend$history$map__GT_FragmentHistory(G__29713){
+var extmap__5511__auto__ = (function (){var G__29727 = cljs.core.dissoc.cljs$core$IFn$_invoke$arity$variadic(G__29713,new cljs.core.Keyword(null,"on-navigate","on-navigate",-297227908),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"router","router",1091916230),new cljs.core.Keyword(null,"popstate-listener","popstate-listener",806944472),new cljs.core.Keyword(null,"hashchange-listener","hashchange-listener",-1234988801),new cljs.core.Keyword(null,"last-fragment","last-fragment",-919830173)], 0));
+if(cljs.core.record_QMARK_(G__29713)){
+return cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,G__29727);
 } else {
-return G__29724;
+return G__29727;
 }
 })();
-return (new reitit.frontend.history.FragmentHistory(new cljs.core.Keyword(null,"on-navigate","on-navigate",-297227908).cljs$core$IFn$_invoke$arity$1(G__29711),new cljs.core.Keyword(null,"router","router",1091916230).cljs$core$IFn$_invoke$arity$1(G__29711),new cljs.core.Keyword(null,"popstate-listener","popstate-listener",806944472).cljs$core$IFn$_invoke$arity$1(G__29711),new cljs.core.Keyword(null,"hashchange-listener","hashchange-listener",-1234988801).cljs$core$IFn$_invoke$arity$1(G__29711),new cljs.core.Keyword(null,"last-fragment","last-fragment",-919830173).cljs$core$IFn$_invoke$arity$1(G__29711),null,cljs.core.not_empty(extmap__5511__auto__),null));
+return (new reitit.frontend.history.FragmentHistory(new cljs.core.Keyword(null,"on-navigate","on-navigate",-297227908).cljs$core$IFn$_invoke$arity$1(G__29713),new cljs.core.Keyword(null,"router","router",1091916230).cljs$core$IFn$_invoke$arity$1(G__29713),new cljs.core.Keyword(null,"popstate-listener","popstate-listener",806944472).cljs$core$IFn$_invoke$arity$1(G__29713),new cljs.core.Keyword(null,"hashchange-listener","hashchange-listener",-1234988801).cljs$core$IFn$_invoke$arity$1(G__29713),new cljs.core.Keyword(null,"last-fragment","last-fragment",-919830173).cljs$core$IFn$_invoke$arity$1(G__29713),null,cljs.core.not_empty(extmap__5511__auto__),null));
 });
 
 reitit.frontend.history.closest_by_tag = (function reitit$frontend$history$closest_by_tag(el,tag){
@@ -457,8 +457,8 @@ if(cljs.core.truth_(el__$1)){
 if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(tag__$1,el__$1.nodeName)){
 return el__$1;
 } else {
-var G__29807 = el__$1.parentNode;
-el__$1 = G__29807;
+var G__29805 = el__$1.parentNode;
+el__$1 = G__29805;
 continue;
 }
 } else {
@@ -566,12 +566,12 @@ var this__5469__auto____$1 = this;
 return this__5469__auto____$1.cljs$core$ILookup$_lookup$arity$3(null,k__5470__auto__,null);
 }));
 
-(reitit.frontend.history.Html5History.prototype.cljs$core$ILookup$_lookup$arity$3 = (function (this__5471__auto__,k29726,else__5472__auto__){
+(reitit.frontend.history.Html5History.prototype.cljs$core$ILookup$_lookup$arity$3 = (function (this__5471__auto__,k29729,else__5472__auto__){
 var self__ = this;
 var this__5471__auto____$1 = this;
-var G__29730 = k29726;
-var G__29730__$1 = (((G__29730 instanceof cljs.core.Keyword))?G__29730.fqn:null);
-switch (G__29730__$1) {
+var G__29733 = k29729;
+var G__29733__$1 = (((G__29733 instanceof cljs.core.Keyword))?G__29733.fqn:null);
+switch (G__29733__$1) {
 case "on-navigate":
 return self__.on_navigate;
 
@@ -589,7 +589,7 @@ return self__.click_listen_key;
 
 break;
 default:
-return cljs.core.get.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k29726,else__5472__auto__);
+return cljs.core.get.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k29729,else__5472__auto__);
 
 }
 }));
@@ -597,10 +597,10 @@ return cljs.core.get.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k29726,else__
 (reitit.frontend.history.Html5History.prototype.cljs$core$IKVReduce$_kv_reduce$arity$3 = (function (this__5489__auto__,f__5490__auto__,init__5491__auto__){
 var self__ = this;
 var this__5489__auto____$1 = this;
-return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (ret__5492__auto__,p__29731){
-var vec__29732 = p__29731;
-var k__5493__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29732,(0),null);
-var v__5494__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29732,(1),null);
+return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (ret__5492__auto__,p__29734){
+var vec__29735 = p__29734;
+var k__5493__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29735,(0),null);
+var v__5494__auto__ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__29735,(1),null);
 return (f__5490__auto__.cljs$core$IFn$_invoke$arity$3 ? f__5490__auto__.cljs$core$IFn$_invoke$arity$3(ret__5492__auto__,k__5493__auto__,v__5494__auto__) : f__5490__auto__.call(null,ret__5492__auto__,k__5493__auto__,v__5494__auto__));
 }),init__5491__auto__,this__5489__auto____$1);
 }));
@@ -614,10 +614,10 @@ return cljs.core.pr_sequential_writer(writer__5485__auto__,cljs.core.pr_writer,"
 return cljs.core.pr_sequential_writer(writer__5485__auto__,pr_pair__5487__auto__,"#reitit.frontend.history.Html5History{",", ","}",opts__5486__auto__,cljs.core.concat.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"on-navigate","on-navigate",-297227908),self__.on_navigate],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"router","router",1091916230),self__.router],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"listen-key","listen-key",51973686),self__.listen_key],null)),(new cljs.core.PersistentVector(null,2,(5),cljs.core.PersistentVector.EMPTY_NODE,[new cljs.core.Keyword(null,"click-listen-key","click-listen-key",642240955),self__.click_listen_key],null))], null),self__.__extmap));
 }));
 
-(reitit.frontend.history.Html5History.prototype.cljs$core$IIterable$_iterator$arity$1 = (function (G__29725){
+(reitit.frontend.history.Html5History.prototype.cljs$core$IIterable$_iterator$arity$1 = (function (G__29728){
 var self__ = this;
-var G__29725__$1 = this;
-return (new cljs.core.RecordIter((0),G__29725__$1,4,new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"on-navigate","on-navigate",-297227908),new cljs.core.Keyword(null,"router","router",1091916230),new cljs.core.Keyword(null,"listen-key","listen-key",51973686),new cljs.core.Keyword(null,"click-listen-key","click-listen-key",642240955)], null),(cljs.core.truth_(self__.__extmap)?cljs.core._iterator(self__.__extmap):cljs.core.nil_iter())));
+var G__29728__$1 = this;
+return (new cljs.core.RecordIter((0),G__29728__$1,4,new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"on-navigate","on-navigate",-297227908),new cljs.core.Keyword(null,"router","router",1091916230),new cljs.core.Keyword(null,"listen-key","listen-key",51973686),new cljs.core.Keyword(null,"click-listen-key","click-listen-key",642240955)], null),(cljs.core.truth_(self__.__extmap)?cljs.core._iterator(self__.__extmap):cljs.core.nil_iter())));
 }));
 
 (reitit.frontend.history.Html5History.prototype.cljs$core$IMeta$_meta$arity$1 = (function (this__5467__auto__){
@@ -654,10 +654,10 @@ return h__5272__auto____$1;
 }
 }));
 
-(reitit.frontend.history.Html5History.prototype.cljs$core$IEquiv$_equiv$arity$2 = (function (this29727,other29728){
+(reitit.frontend.history.Html5History.prototype.cljs$core$IEquiv$_equiv$arity$2 = (function (this29730,other29731){
 var self__ = this;
-var this29727__$1 = this;
-return (((!((other29728 == null)))) && ((((this29727__$1.constructor === other29728.constructor)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this29727__$1.on_navigate,other29728.on_navigate)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this29727__$1.router,other29728.router)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this29727__$1.listen_key,other29728.listen_key)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this29727__$1.click_listen_key,other29728.click_listen_key)) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this29727__$1.__extmap,other29728.__extmap)))))))))))));
+var this29730__$1 = this;
+return (((!((other29731 == null)))) && ((((this29730__$1.constructor === other29731.constructor)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this29730__$1.on_navigate,other29731.on_navigate)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this29730__$1.router,other29731.router)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this29730__$1.listen_key,other29731.listen_key)) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this29730__$1.click_listen_key,other29731.click_listen_key)) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(this29730__$1.__extmap,other29731.__extmap)))))))))))));
 }));
 
 (reitit.frontend.history.Html5History.prototype.reitit$frontend$history$History$ = cljs.core.PROTOCOL_SENTINEL);
@@ -703,9 +703,9 @@ return this$__$2;
 (reitit.frontend.history.Html5History.prototype.reitit$frontend$history$History$_on_navigate$arity$2 = (function (this$,path){
 var self__ = this;
 var this$__$1 = this;
-var G__29735 = reitit.frontend.match_by_path.cljs$core$IFn$_invoke$arity$3(self__.router,path,this$__$1);
-var G__29736 = this$__$1;
-return (self__.on_navigate.cljs$core$IFn$_invoke$arity$2 ? self__.on_navigate.cljs$core$IFn$_invoke$arity$2(G__29735,G__29736) : self__.on_navigate.call(null,G__29735,G__29736));
+var G__29738 = reitit.frontend.match_by_path.cljs$core$IFn$_invoke$arity$3(self__.router,path,this$__$1);
+var G__29739 = this$__$1;
+return (self__.on_navigate.cljs$core$IFn$_invoke$arity$2 ? self__.on_navigate.cljs$core$IFn$_invoke$arity$2(G__29738,G__29739) : self__.on_navigate.call(null,G__29738,G__29739));
 }));
 
 (reitit.frontend.history.Html5History.prototype.reitit$frontend$history$History$_stop$arity$1 = (function (this$){
@@ -740,12 +740,12 @@ return (new reitit.frontend.history.Html5History(self__.on_navigate,self__.route
 }
 }));
 
-(reitit.frontend.history.Html5History.prototype.cljs$core$IAssociative$_contains_key_QMARK_$arity$2 = (function (this__5476__auto__,k29726){
+(reitit.frontend.history.Html5History.prototype.cljs$core$IAssociative$_contains_key_QMARK_$arity$2 = (function (this__5476__auto__,k29729){
 var self__ = this;
 var this__5476__auto____$1 = this;
-var G__29737 = k29726;
-var G__29737__$1 = (((G__29737 instanceof cljs.core.Keyword))?G__29737.fqn:null);
-switch (G__29737__$1) {
+var G__29740 = k29729;
+var G__29740__$1 = (((G__29740 instanceof cljs.core.Keyword))?G__29740.fqn:null);
+switch (G__29740__$1) {
 case "on-navigate":
 case "router":
 case "listen-key":
@@ -754,29 +754,29 @@ return true;
 
 break;
 default:
-return cljs.core.contains_QMARK_(self__.__extmap,k29726);
+return cljs.core.contains_QMARK_(self__.__extmap,k29729);
 
 }
 }));
 
-(reitit.frontend.history.Html5History.prototype.cljs$core$IAssociative$_assoc$arity$3 = (function (this__5477__auto__,k__5478__auto__,G__29725){
+(reitit.frontend.history.Html5History.prototype.cljs$core$IAssociative$_assoc$arity$3 = (function (this__5477__auto__,k__5478__auto__,G__29728){
 var self__ = this;
 var this__5477__auto____$1 = this;
-var pred__29738 = cljs.core.keyword_identical_QMARK_;
-var expr__29739 = k__5478__auto__;
-if(cljs.core.truth_((pred__29738.cljs$core$IFn$_invoke$arity$2 ? pred__29738.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"on-navigate","on-navigate",-297227908),expr__29739) : pred__29738.call(null,new cljs.core.Keyword(null,"on-navigate","on-navigate",-297227908),expr__29739)))){
-return (new reitit.frontend.history.Html5History(G__29725,self__.router,self__.listen_key,self__.click_listen_key,self__.__meta,self__.__extmap,null));
+var pred__29741 = cljs.core.keyword_identical_QMARK_;
+var expr__29742 = k__5478__auto__;
+if(cljs.core.truth_((pred__29741.cljs$core$IFn$_invoke$arity$2 ? pred__29741.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"on-navigate","on-navigate",-297227908),expr__29742) : pred__29741.call(null,new cljs.core.Keyword(null,"on-navigate","on-navigate",-297227908),expr__29742)))){
+return (new reitit.frontend.history.Html5History(G__29728,self__.router,self__.listen_key,self__.click_listen_key,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__29738.cljs$core$IFn$_invoke$arity$2 ? pred__29738.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"router","router",1091916230),expr__29739) : pred__29738.call(null,new cljs.core.Keyword(null,"router","router",1091916230),expr__29739)))){
-return (new reitit.frontend.history.Html5History(self__.on_navigate,G__29725,self__.listen_key,self__.click_listen_key,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__29741.cljs$core$IFn$_invoke$arity$2 ? pred__29741.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"router","router",1091916230),expr__29742) : pred__29741.call(null,new cljs.core.Keyword(null,"router","router",1091916230),expr__29742)))){
+return (new reitit.frontend.history.Html5History(self__.on_navigate,G__29728,self__.listen_key,self__.click_listen_key,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__29738.cljs$core$IFn$_invoke$arity$2 ? pred__29738.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"listen-key","listen-key",51973686),expr__29739) : pred__29738.call(null,new cljs.core.Keyword(null,"listen-key","listen-key",51973686),expr__29739)))){
-return (new reitit.frontend.history.Html5History(self__.on_navigate,self__.router,G__29725,self__.click_listen_key,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__29741.cljs$core$IFn$_invoke$arity$2 ? pred__29741.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"listen-key","listen-key",51973686),expr__29742) : pred__29741.call(null,new cljs.core.Keyword(null,"listen-key","listen-key",51973686),expr__29742)))){
+return (new reitit.frontend.history.Html5History(self__.on_navigate,self__.router,G__29728,self__.click_listen_key,self__.__meta,self__.__extmap,null));
 } else {
-if(cljs.core.truth_((pred__29738.cljs$core$IFn$_invoke$arity$2 ? pred__29738.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"click-listen-key","click-listen-key",642240955),expr__29739) : pred__29738.call(null,new cljs.core.Keyword(null,"click-listen-key","click-listen-key",642240955),expr__29739)))){
-return (new reitit.frontend.history.Html5History(self__.on_navigate,self__.router,self__.listen_key,G__29725,self__.__meta,self__.__extmap,null));
+if(cljs.core.truth_((pred__29741.cljs$core$IFn$_invoke$arity$2 ? pred__29741.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"click-listen-key","click-listen-key",642240955),expr__29742) : pred__29741.call(null,new cljs.core.Keyword(null,"click-listen-key","click-listen-key",642240955),expr__29742)))){
+return (new reitit.frontend.history.Html5History(self__.on_navigate,self__.router,self__.listen_key,G__29728,self__.__meta,self__.__extmap,null));
 } else {
-return (new reitit.frontend.history.Html5History(self__.on_navigate,self__.router,self__.listen_key,self__.click_listen_key,self__.__meta,cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k__5478__auto__,G__29725),null));
+return (new reitit.frontend.history.Html5History(self__.on_navigate,self__.router,self__.listen_key,self__.click_listen_key,self__.__meta,cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(self__.__extmap,k__5478__auto__,G__29728),null));
 }
 }
 }
@@ -789,10 +789,10 @@ var this__5482__auto____$1 = this;
 return cljs.core.seq(cljs.core.concat.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [(new cljs.core.MapEntry(new cljs.core.Keyword(null,"on-navigate","on-navigate",-297227908),self__.on_navigate,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"router","router",1091916230),self__.router,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"listen-key","listen-key",51973686),self__.listen_key,null)),(new cljs.core.MapEntry(new cljs.core.Keyword(null,"click-listen-key","click-listen-key",642240955),self__.click_listen_key,null))], null),self__.__extmap));
 }));
 
-(reitit.frontend.history.Html5History.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (this__5468__auto__,G__29725){
+(reitit.frontend.history.Html5History.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (this__5468__auto__,G__29728){
 var self__ = this;
 var this__5468__auto____$1 = this;
-return (new reitit.frontend.history.Html5History(self__.on_navigate,self__.router,self__.listen_key,self__.click_listen_key,G__29725,self__.__extmap,self__.__hash));
+return (new reitit.frontend.history.Html5History(self__.on_navigate,self__.router,self__.listen_key,self__.click_listen_key,G__29728,self__.__extmap,self__.__hash));
 }));
 
 (reitit.frontend.history.Html5History.prototype.cljs$core$ICollection$_conj$arity$2 = (function (this__5474__auto__,entry__5475__auto__){
@@ -829,15 +829,15 @@ return (new reitit.frontend.history.Html5History(on_navigate,router,listen_key,c
 /**
  * Factory function for reitit.frontend.history/Html5History, taking a map of keywords to field values.
  */
-reitit.frontend.history.map__GT_Html5History = (function reitit$frontend$history$map__GT_Html5History(G__29729){
-var extmap__5511__auto__ = (function (){var G__29741 = cljs.core.dissoc.cljs$core$IFn$_invoke$arity$variadic(G__29729,new cljs.core.Keyword(null,"on-navigate","on-navigate",-297227908),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"router","router",1091916230),new cljs.core.Keyword(null,"listen-key","listen-key",51973686),new cljs.core.Keyword(null,"click-listen-key","click-listen-key",642240955)], 0));
-if(cljs.core.record_QMARK_(G__29729)){
-return cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,G__29741);
+reitit.frontend.history.map__GT_Html5History = (function reitit$frontend$history$map__GT_Html5History(G__29732){
+var extmap__5511__auto__ = (function (){var G__29744 = cljs.core.dissoc.cljs$core$IFn$_invoke$arity$variadic(G__29732,new cljs.core.Keyword(null,"on-navigate","on-navigate",-297227908),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"router","router",1091916230),new cljs.core.Keyword(null,"listen-key","listen-key",51973686),new cljs.core.Keyword(null,"click-listen-key","click-listen-key",642240955)], 0));
+if(cljs.core.record_QMARK_(G__29732)){
+return cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,G__29744);
 } else {
-return G__29741;
+return G__29744;
 }
 })();
-return (new reitit.frontend.history.Html5History(new cljs.core.Keyword(null,"on-navigate","on-navigate",-297227908).cljs$core$IFn$_invoke$arity$1(G__29729),new cljs.core.Keyword(null,"router","router",1091916230).cljs$core$IFn$_invoke$arity$1(G__29729),new cljs.core.Keyword(null,"listen-key","listen-key",51973686).cljs$core$IFn$_invoke$arity$1(G__29729),new cljs.core.Keyword(null,"click-listen-key","click-listen-key",642240955).cljs$core$IFn$_invoke$arity$1(G__29729),null,cljs.core.not_empty(extmap__5511__auto__),null));
+return (new reitit.frontend.history.Html5History(new cljs.core.Keyword(null,"on-navigate","on-navigate",-297227908).cljs$core$IFn$_invoke$arity$1(G__29732),new cljs.core.Keyword(null,"router","router",1091916230).cljs$core$IFn$_invoke$arity$1(G__29732),new cljs.core.Keyword(null,"listen-key","listen-key",51973686).cljs$core$IFn$_invoke$arity$1(G__29732),new cljs.core.Keyword(null,"click-listen-key","click-listen-key",642240955).cljs$core$IFn$_invoke$arity$1(G__29732),null,cljs.core.not_empty(extmap__5511__auto__),null));
 });
 
 /**
@@ -862,8 +862,8 @@ return (new reitit.frontend.history.Html5History(new cljs.core.Keyword(null,"on-
  *                         function, which will ignore clicks if the href matches route tree.
  */
 reitit.frontend.history.start_BANG_ = (function reitit$frontend$history$start_BANG_(var_args){
-var G__29743 = arguments.length;
-switch (G__29743) {
+var G__29746 = arguments.length;
+switch (G__29746) {
 case 2:
 return reitit.frontend.history.start_BANG_.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -882,11 +882,11 @@ throw (new Error(["Invalid arity: ",arguments.length].join("")));
 return reitit.frontend.history.start_BANG_.cljs$core$IFn$_invoke$arity$3(router,on_navigate,null);
 }));
 
-(reitit.frontend.history.start_BANG_.cljs$core$IFn$_invoke$arity$3 = (function (router,on_navigate,p__29744){
-var map__29745 = p__29744;
-var map__29745__$1 = cljs.core.__destructure_map(map__29745);
-var opts = map__29745__$1;
-var use_fragment = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__29745__$1,new cljs.core.Keyword(null,"use-fragment","use-fragment",-1617737154),true);
+(reitit.frontend.history.start_BANG_.cljs$core$IFn$_invoke$arity$3 = (function (router,on_navigate,p__29747){
+var map__29748 = p__29747;
+var map__29748__$1 = cljs.core.__destructure_map(map__29748);
+var opts = map__29748__$1;
+var use_fragment = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__29748__$1,new cljs.core.Keyword(null,"use-fragment","use-fragment",-1617737154),true);
 var opts__$1 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$variadic(cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(opts,new cljs.core.Keyword(null,"use-fragment","use-fragment",-1617737154)),new cljs.core.Keyword(null,"router","router",1091916230),router,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword(null,"on-navigate","on-navigate",-297227908),on_navigate], 0));
 return reitit.frontend.history._init((cljs.core.truth_(use_fragment)?reitit.frontend.history.map__GT_FragmentHistory(opts__$1):reitit.frontend.history.map__GT_Html5History(opts__$1)));
 }));
@@ -915,8 +915,8 @@ return null;
  *   before calling the function.
  */
 reitit.frontend.history.href = (function reitit$frontend$history$href(var_args){
-var G__29748 = arguments.length;
-switch (G__29748) {
+var G__29750 = arguments.length;
+switch (G__29750) {
 case 2:
 return reitit.frontend.history.href.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -973,8 +973,8 @@ return reitit.frontend.history._href(history,reitit.frontend.match__GT_path.cljs
  *   https://developer.mozilla.org/en-US/docs/Web/API/History/pushState
  */
 reitit.frontend.history.push_state = (function reitit$frontend$history$push_state(var_args){
-var G__29763 = arguments.length;
-switch (G__29763) {
+var G__29752 = arguments.length;
+switch (G__29752) {
 case 2:
 return reitit.frontend.history.push_state.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -1035,8 +1035,8 @@ return reitit.frontend.history._on_navigate(history,path);
  *   https://developer.mozilla.org/en-US/docs/Web/API/History/replaceState
  */
 reitit.frontend.history.replace_state = (function reitit$frontend$history$replace_state(var_args){
-var G__29781 = arguments.length;
-switch (G__29781) {
+var G__29759 = arguments.length;
+switch (G__29759) {
 case 2:
 return reitit.frontend.history.replace_state.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -1099,8 +1099,8 @@ return reitit.frontend.history._on_navigate(history,path);
  *   https://developer.mozilla.org/en-US/docs/Web/API/History/replaceState
  */
 reitit.frontend.history.navigate = (function reitit$frontend$history$navigate(var_args){
-var G__29783 = arguments.length;
-switch (G__29783) {
+var G__29778 = arguments.length;
+switch (G__29778) {
 case 2:
 return reitit.frontend.history.navigate.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -1119,14 +1119,14 @@ throw (new Error(["Invalid arity: ",arguments.length].join("")));
 return reitit.frontend.history.navigate.cljs$core$IFn$_invoke$arity$3(history,name,null);
 }));
 
-(reitit.frontend.history.navigate.cljs$core$IFn$_invoke$arity$3 = (function (history,name,p__29784){
-var map__29785 = p__29784;
-var map__29785__$1 = cljs.core.__destructure_map(map__29785);
-var opts = map__29785__$1;
-var path_params = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29785__$1,new cljs.core.Keyword(null,"path-params","path-params",-48130597));
-var query_params = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29785__$1,new cljs.core.Keyword(null,"query-params","query-params",900640534));
-var fragment = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29785__$1,new cljs.core.Keyword(null,"fragment","fragment",826775688));
-var replace = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29785__$1,new cljs.core.Keyword(null,"replace","replace",-786587770));
+(reitit.frontend.history.navigate.cljs$core$IFn$_invoke$arity$3 = (function (history,name,p__29787){
+var map__29788 = p__29787;
+var map__29788__$1 = cljs.core.__destructure_map(map__29788);
+var opts = map__29788__$1;
+var path_params = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29788__$1,new cljs.core.Keyword(null,"path-params","path-params",-48130597));
+var query_params = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29788__$1,new cljs.core.Keyword(null,"query-params","query-params",900640534));
+var fragment = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29788__$1,new cljs.core.Keyword(null,"fragment","fragment",826775688));
+var replace = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29788__$1,new cljs.core.Keyword(null,"replace","replace",-786587770));
 var match = reitit.frontend.match_by_name_BANG_.cljs$core$IFn$_invoke$arity$3(new cljs.core.Keyword(null,"router","router",1091916230).cljs$core$IFn$_invoke$arity$1(history),name,path_params);
 var path = reitit.frontend.match__GT_path.cljs$core$IFn$_invoke$arity$3(match,query_params,fragment);
 if(cljs.core.truth_(replace)){
@@ -1153,8 +1153,8 @@ return reitit.frontend.history._on_navigate(history,path);
  *   are also stored without coercion encoding.
  */
 reitit.frontend.history.set_query = (function reitit$frontend$history$set_query(var_args){
-var G__29787 = arguments.length;
-switch (G__29787) {
+var G__29790 = arguments.length;
+switch (G__29790) {
 case 2:
 return reitit.frontend.history.set_query.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -1173,15 +1173,15 @@ throw (new Error(["Invalid arity: ",arguments.length].join("")));
 return reitit.frontend.history.set_query.cljs$core$IFn$_invoke$arity$3(history,new_query_or_update_fn,null);
 }));
 
-(reitit.frontend.history.set_query.cljs$core$IFn$_invoke$arity$3 = (function (history,new_query_or_update_fn,p__29788){
-var map__29789 = p__29788;
-var map__29789__$1 = cljs.core.__destructure_map(map__29789);
-var opts = map__29789__$1;
-var replace = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29789__$1,new cljs.core.Keyword(null,"replace","replace",-786587770));
+(reitit.frontend.history.set_query.cljs$core$IFn$_invoke$arity$3 = (function (history,new_query_or_update_fn,p__29791){
+var map__29792 = p__29791;
+var map__29792__$1 = cljs.core.__destructure_map(map__29792);
+var opts = map__29792__$1;
+var replace = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__29792__$1,new cljs.core.Keyword(null,"replace","replace",-786587770));
 var current_path = reitit.frontend.history._get_path(history);
 var match = reitit.frontend.match_by_path.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"router","router",1091916230).cljs$core$IFn$_invoke$arity$1(history),current_path);
-var new_path = (cljs.core.truth_(match)?(function (){var query_params = ((cljs.core.fn_QMARK_(new_query_or_update_fn))?(function (){var G__29790 = new cljs.core.Keyword(null,"query","query",-1288509510).cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"parameters","parameters",-1229919748).cljs$core$IFn$_invoke$arity$1(match));
-return (new_query_or_update_fn.cljs$core$IFn$_invoke$arity$1 ? new_query_or_update_fn.cljs$core$IFn$_invoke$arity$1(G__29790) : new_query_or_update_fn.call(null,G__29790));
+var new_path = (cljs.core.truth_(match)?(function (){var query_params = ((cljs.core.fn_QMARK_(new_query_or_update_fn))?(function (){var G__29793 = new cljs.core.Keyword(null,"query","query",-1288509510).cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"parameters","parameters",-1229919748).cljs$core$IFn$_invoke$arity$1(match));
+return (new_query_or_update_fn.cljs$core$IFn$_invoke$arity$1 ? new_query_or_update_fn.cljs$core$IFn$_invoke$arity$1(G__29793) : new_query_or_update_fn.call(null,G__29793));
 })():new_query_or_update_fn);
 return reitit.frontend.match__GT_path.cljs$core$IFn$_invoke$arity$3(match,query_params,new cljs.core.Keyword(null,"fragment","fragment",826775688).cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"parameters","parameters",-1229919748).cljs$core$IFn$_invoke$arity$1(match)));
 })():reitit.frontend.set_query_params(current_path,new_query_or_update_fn));

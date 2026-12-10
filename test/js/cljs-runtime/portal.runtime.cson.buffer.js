@@ -18,34 +18,34 @@ portal.runtime.cson.buffer.__GT_reader = (function portal$runtime$cson$buffer$__
 return portal.runtime.cson.buffer.shifter(JSON.parse(data));
 });
 portal.runtime.cson.buffer.push_null = (function portal$runtime$cson$buffer$push_null(buffer){
-var G__29943 = buffer;
-G__29943.push(null);
+var G__29958 = buffer;
+G__29958.push(null);
 
-return G__29943;
+return G__29958;
 });
 portal.runtime.cson.buffer.push_bool = (function portal$runtime$cson$buffer$push_bool(buffer,value){
-var G__29944 = buffer;
-G__29944.push(value);
+var G__29959 = buffer;
+G__29959.push(value);
 
-return G__29944;
+return G__29959;
 });
 portal.runtime.cson.buffer.push_long = (function portal$runtime$cson$buffer$push_long(buffer,value){
-var G__29945 = buffer;
-G__29945.push(value);
+var G__29960 = buffer;
+G__29960.push(value);
 
-return G__29945;
+return G__29960;
 });
 portal.runtime.cson.buffer.push_double = (function portal$runtime$cson$buffer$push_double(buffer,value){
-var G__29946 = buffer;
-G__29946.push(value);
+var G__29961 = buffer;
+G__29961.push(value);
 
-return G__29946;
+return G__29961;
 });
 portal.runtime.cson.buffer.push_string = (function portal$runtime$cson$buffer$push_string(buffer,value){
-var G__29947 = buffer;
-G__29947.push(value);
+var G__29962 = buffer;
+G__29962.push(value);
 
-return G__29947;
+return G__29962;
 });
 portal.runtime.cson.buffer.push_value = (function portal$runtime$cson$buffer$push_value(buffer,value){
 if((value == null)){
@@ -89,9 +89,9 @@ portal.runtime.cson.buffer.next_value = (function portal$runtime$cson$buffer$nex
 return portal.runtime.cson.buffer._shift(buffer);
 });
 portal.runtime.cson.buffer.with_buffer = (function portal$runtime$cson$buffer$with_buffer(f,value){
-return JSON.stringify((function (){var G__29953 = (new Array());
-var G__29954 = value;
-return (f.cljs$core$IFn$_invoke$arity$2 ? f.cljs$core$IFn$_invoke$arity$2(G__29953,G__29954) : f.call(null,G__29953,G__29954));
+return JSON.stringify((function (){var G__29973 = (new Array());
+var G__29974 = value;
+return (f.cljs$core$IFn$_invoke$arity$2 ? f.cljs$core$IFn$_invoke$arity$2(G__29973,G__29974) : f.call(null,G__29973,G__29974));
 })());
 });
 

@@ -15,7 +15,7 @@ goog.scope(function(){
  */
 portal.runtime.cson.writer.ToJson = function(){};
 
-var portal$runtime$cson$writer$ToJson$to_json_STAR_$dyn_30137 = (function (value,buffer){
+var portal$runtime$cson$writer$ToJson$to_json_STAR_$dyn_30152 = (function (value,buffer){
 var x__5519__auto__ = (((value == null))?null:value);
 var m__5520__auto__ = (portal.runtime.cson.writer.to_json_STAR_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -33,7 +33,7 @@ portal.runtime.cson.writer.to_json_STAR_ = (function portal$runtime$cson$writer$
 if((((!((value == null)))) && ((!((value.portal$runtime$cson$writer$ToJson$to_json_STAR_$arity$2 == null)))))){
 return value.portal$runtime$cson$writer$ToJson$to_json_STAR_$arity$2(value,buffer);
 } else {
-return portal$runtime$cson$writer$ToJson$to_json_STAR_$dyn_30137(value,buffer);
+return portal$runtime$cson$writer$ToJson$to_json_STAR_$dyn_30152(value,buffer);
 }
 });
 
@@ -208,8 +208,8 @@ var value__$1 = this;
 return portal.runtime.cson.writer.push_symbol(buffer,value__$1);
 }));
 portal.runtime.cson.writer.tagged_coll = (function portal$runtime$cson$writer$tagged_coll(var_args){
-var G__30095 = arguments.length;
-switch (G__30095) {
+var G__30052 = arguments.length;
+switch (G__30052) {
 case 3:
 return portal.runtime.cson.writer.tagged_coll.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(arguments[(1)]),(arguments[(2)]));
 
@@ -235,67 +235,67 @@ return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3(portal.runtime.cson.writer
 (portal.runtime.cson.writer.tagged_coll.cljs$lang$maxFixedArity = 4);
 
 portal.runtime.cson.writer.coll_types = new cljs.core.PersistentVector(null, 18, 5, cljs.core.PersistentVector.EMPTY_NODE, [cljs.core.Cons,cljs.core.EmptyList,cljs.core.LazySeq,cljs.core.IndexedSeq,cljs.core.KeySeq,cljs.core.ValSeq,cljs.core.Repeat,cljs.core.Range,cljs.core.List,cljs.core.ChunkedCons,cljs.core.ChunkedSeq,cljs.core.RSeq,cljs.core.PersistentQueue,cljs.core.PersistentQueueSeq,cljs.core.PersistentArrayMapSeq,cljs.core.PersistentTreeMapSeq,cljs.core.NodeSeq,cljs.core.ArrayNodeSeq], null);
-var seq__30102_30139 = cljs.core.seq(portal.runtime.cson.writer.coll_types);
-var chunk__30103_30140 = null;
-var count__30104_30141 = (0);
-var i__30105_30142 = (0);
+var seq__30078_30154 = cljs.core.seq(portal.runtime.cson.writer.coll_types);
+var chunk__30079_30155 = null;
+var count__30080_30156 = (0);
+var i__30081_30157 = (0);
 while(true){
-if((i__30105_30142 < count__30104_30141)){
-var coll_type_30143 = chunk__30103_30140.cljs$core$IIndexed$_nth$arity$2(null,i__30105_30142);
-(coll_type_30143.prototype.portal$runtime$cson$writer$ToJson$ = cljs.core.PROTOCOL_SENTINEL);
+if((i__30081_30157 < count__30080_30156)){
+var coll_type_30158 = chunk__30079_30155.cljs$core$IIndexed$_nth$arity$2(null,i__30081_30157);
+(coll_type_30158.prototype.portal$runtime$cson$writer$ToJson$ = cljs.core.PROTOCOL_SENTINEL);
 
-(coll_type_30143.prototype.portal$runtime$cson$writer$ToJson$to_json_STAR_$arity$2 = ((function (seq__30102_30139,chunk__30103_30140,count__30104_30141,i__30105_30142,coll_type_30143){
+(coll_type_30158.prototype.portal$runtime$cson$writer$ToJson$to_json_STAR_$arity$2 = ((function (seq__30078_30154,chunk__30079_30155,count__30080_30156,i__30081_30157,coll_type_30158){
 return (function (value,buffer){
 var value__$1 = this;
 return portal.runtime.cson.writer.tagged_coll.cljs$core$IFn$_invoke$arity$3(buffer,"(",value__$1);
-});})(seq__30102_30139,chunk__30103_30140,count__30104_30141,i__30105_30142,coll_type_30143))
+});})(seq__30078_30154,chunk__30079_30155,count__30080_30156,i__30081_30157,coll_type_30158))
 );
 
 
-var G__30144 = seq__30102_30139;
-var G__30145 = chunk__30103_30140;
-var G__30146 = count__30104_30141;
-var G__30147 = (i__30105_30142 + (1));
-seq__30102_30139 = G__30144;
-chunk__30103_30140 = G__30145;
-count__30104_30141 = G__30146;
-i__30105_30142 = G__30147;
+var G__30159 = seq__30078_30154;
+var G__30160 = chunk__30079_30155;
+var G__30161 = count__30080_30156;
+var G__30162 = (i__30081_30157 + (1));
+seq__30078_30154 = G__30159;
+chunk__30079_30155 = G__30160;
+count__30080_30156 = G__30161;
+i__30081_30157 = G__30162;
 continue;
 } else {
-var temp__5825__auto___30148 = cljs.core.seq(seq__30102_30139);
-if(temp__5825__auto___30148){
-var seq__30102_30149__$1 = temp__5825__auto___30148;
-if(cljs.core.chunked_seq_QMARK_(seq__30102_30149__$1)){
-var c__5694__auto___30150 = cljs.core.chunk_first(seq__30102_30149__$1);
-var G__30151 = cljs.core.chunk_rest(seq__30102_30149__$1);
-var G__30152 = c__5694__auto___30150;
-var G__30153 = cljs.core.count(c__5694__auto___30150);
-var G__30154 = (0);
-seq__30102_30139 = G__30151;
-chunk__30103_30140 = G__30152;
-count__30104_30141 = G__30153;
-i__30105_30142 = G__30154;
+var temp__5825__auto___30163 = cljs.core.seq(seq__30078_30154);
+if(temp__5825__auto___30163){
+var seq__30078_30164__$1 = temp__5825__auto___30163;
+if(cljs.core.chunked_seq_QMARK_(seq__30078_30164__$1)){
+var c__5694__auto___30165 = cljs.core.chunk_first(seq__30078_30164__$1);
+var G__30166 = cljs.core.chunk_rest(seq__30078_30164__$1);
+var G__30167 = c__5694__auto___30165;
+var G__30168 = cljs.core.count(c__5694__auto___30165);
+var G__30169 = (0);
+seq__30078_30154 = G__30166;
+chunk__30079_30155 = G__30167;
+count__30080_30156 = G__30168;
+i__30081_30157 = G__30169;
 continue;
 } else {
-var coll_type_30155 = cljs.core.first(seq__30102_30149__$1);
-(coll_type_30155.prototype.portal$runtime$cson$writer$ToJson$ = cljs.core.PROTOCOL_SENTINEL);
+var coll_type_30170 = cljs.core.first(seq__30078_30164__$1);
+(coll_type_30170.prototype.portal$runtime$cson$writer$ToJson$ = cljs.core.PROTOCOL_SENTINEL);
 
-(coll_type_30155.prototype.portal$runtime$cson$writer$ToJson$to_json_STAR_$arity$2 = ((function (seq__30102_30139,chunk__30103_30140,count__30104_30141,i__30105_30142,coll_type_30155,seq__30102_30149__$1,temp__5825__auto___30148){
+(coll_type_30170.prototype.portal$runtime$cson$writer$ToJson$to_json_STAR_$arity$2 = ((function (seq__30078_30154,chunk__30079_30155,count__30080_30156,i__30081_30157,coll_type_30170,seq__30078_30164__$1,temp__5825__auto___30163){
 return (function (value,buffer){
 var value__$1 = this;
 return portal.runtime.cson.writer.tagged_coll.cljs$core$IFn$_invoke$arity$3(buffer,"(",value__$1);
-});})(seq__30102_30139,chunk__30103_30140,count__30104_30141,i__30105_30142,coll_type_30155,seq__30102_30149__$1,temp__5825__auto___30148))
+});})(seq__30078_30154,chunk__30079_30155,count__30080_30156,i__30081_30157,coll_type_30170,seq__30078_30164__$1,temp__5825__auto___30163))
 );
 
 
-var G__30156 = cljs.core.next(seq__30102_30149__$1);
-var G__30157 = null;
-var G__30158 = (0);
-var G__30159 = (0);
-seq__30102_30139 = G__30156;
-chunk__30103_30140 = G__30157;
-count__30104_30141 = G__30158;
-i__30105_30142 = G__30159;
+var G__30171 = cljs.core.next(seq__30078_30164__$1);
+var G__30172 = null;
+var G__30173 = (0);
+var G__30174 = (0);
+seq__30078_30154 = G__30171;
+chunk__30079_30155 = G__30172;
+count__30080_30156 = G__30173;
+i__30081_30157 = G__30174;
 continue;
 }
 } else {
@@ -310,67 +310,67 @@ var value__$1 = this;
 return portal.runtime.cson.writer.tagged_coll.cljs$core$IFn$_invoke$arity$3(buffer,"(",value__$1);
 }));
 portal.runtime.cson.writer.vector_types = new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [cljs.core.PersistentVector,cljs.core.Subvec,cljs.core.MapEntry], null);
-var seq__30125_30160 = cljs.core.seq(portal.runtime.cson.writer.vector_types);
-var chunk__30126_30161 = null;
-var count__30127_30162 = (0);
-var i__30128_30163 = (0);
+var seq__30106_30175 = cljs.core.seq(portal.runtime.cson.writer.vector_types);
+var chunk__30107_30176 = null;
+var count__30108_30177 = (0);
+var i__30109_30178 = (0);
 while(true){
-if((i__30128_30163 < count__30127_30162)){
-var vector_type_30164 = chunk__30126_30161.cljs$core$IIndexed$_nth$arity$2(null,i__30128_30163);
-(vector_type_30164.prototype.portal$runtime$cson$writer$ToJson$ = cljs.core.PROTOCOL_SENTINEL);
+if((i__30109_30178 < count__30108_30177)){
+var vector_type_30179 = chunk__30107_30176.cljs$core$IIndexed$_nth$arity$2(null,i__30109_30178);
+(vector_type_30179.prototype.portal$runtime$cson$writer$ToJson$ = cljs.core.PROTOCOL_SENTINEL);
 
-(vector_type_30164.prototype.portal$runtime$cson$writer$ToJson$to_json_STAR_$arity$2 = ((function (seq__30125_30160,chunk__30126_30161,count__30127_30162,i__30128_30163,vector_type_30164){
+(vector_type_30179.prototype.portal$runtime$cson$writer$ToJson$to_json_STAR_$arity$2 = ((function (seq__30106_30175,chunk__30107_30176,count__30108_30177,i__30109_30178,vector_type_30179){
 return (function (value,buffer){
 var value__$1 = this;
 return portal.runtime.cson.writer.tagged_coll.cljs$core$IFn$_invoke$arity$3(buffer,"[",value__$1);
-});})(seq__30125_30160,chunk__30126_30161,count__30127_30162,i__30128_30163,vector_type_30164))
+});})(seq__30106_30175,chunk__30107_30176,count__30108_30177,i__30109_30178,vector_type_30179))
 );
 
 
-var G__30165 = seq__30125_30160;
-var G__30166 = chunk__30126_30161;
-var G__30167 = count__30127_30162;
-var G__30168 = (i__30128_30163 + (1));
-seq__30125_30160 = G__30165;
-chunk__30126_30161 = G__30166;
-count__30127_30162 = G__30167;
-i__30128_30163 = G__30168;
+var G__30180 = seq__30106_30175;
+var G__30181 = chunk__30107_30176;
+var G__30182 = count__30108_30177;
+var G__30183 = (i__30109_30178 + (1));
+seq__30106_30175 = G__30180;
+chunk__30107_30176 = G__30181;
+count__30108_30177 = G__30182;
+i__30109_30178 = G__30183;
 continue;
 } else {
-var temp__5825__auto___30169 = cljs.core.seq(seq__30125_30160);
-if(temp__5825__auto___30169){
-var seq__30125_30170__$1 = temp__5825__auto___30169;
-if(cljs.core.chunked_seq_QMARK_(seq__30125_30170__$1)){
-var c__5694__auto___30171 = cljs.core.chunk_first(seq__30125_30170__$1);
-var G__30172 = cljs.core.chunk_rest(seq__30125_30170__$1);
-var G__30173 = c__5694__auto___30171;
-var G__30174 = cljs.core.count(c__5694__auto___30171);
-var G__30175 = (0);
-seq__30125_30160 = G__30172;
-chunk__30126_30161 = G__30173;
-count__30127_30162 = G__30174;
-i__30128_30163 = G__30175;
+var temp__5825__auto___30184 = cljs.core.seq(seq__30106_30175);
+if(temp__5825__auto___30184){
+var seq__30106_30185__$1 = temp__5825__auto___30184;
+if(cljs.core.chunked_seq_QMARK_(seq__30106_30185__$1)){
+var c__5694__auto___30186 = cljs.core.chunk_first(seq__30106_30185__$1);
+var G__30187 = cljs.core.chunk_rest(seq__30106_30185__$1);
+var G__30188 = c__5694__auto___30186;
+var G__30189 = cljs.core.count(c__5694__auto___30186);
+var G__30190 = (0);
+seq__30106_30175 = G__30187;
+chunk__30107_30176 = G__30188;
+count__30108_30177 = G__30189;
+i__30109_30178 = G__30190;
 continue;
 } else {
-var vector_type_30176 = cljs.core.first(seq__30125_30170__$1);
-(vector_type_30176.prototype.portal$runtime$cson$writer$ToJson$ = cljs.core.PROTOCOL_SENTINEL);
+var vector_type_30191 = cljs.core.first(seq__30106_30185__$1);
+(vector_type_30191.prototype.portal$runtime$cson$writer$ToJson$ = cljs.core.PROTOCOL_SENTINEL);
 
-(vector_type_30176.prototype.portal$runtime$cson$writer$ToJson$to_json_STAR_$arity$2 = ((function (seq__30125_30160,chunk__30126_30161,count__30127_30162,i__30128_30163,vector_type_30176,seq__30125_30170__$1,temp__5825__auto___30169){
+(vector_type_30191.prototype.portal$runtime$cson$writer$ToJson$to_json_STAR_$arity$2 = ((function (seq__30106_30175,chunk__30107_30176,count__30108_30177,i__30109_30178,vector_type_30191,seq__30106_30185__$1,temp__5825__auto___30184){
 return (function (value,buffer){
 var value__$1 = this;
 return portal.runtime.cson.writer.tagged_coll.cljs$core$IFn$_invoke$arity$3(buffer,"[",value__$1);
-});})(seq__30125_30160,chunk__30126_30161,count__30127_30162,i__30128_30163,vector_type_30176,seq__30125_30170__$1,temp__5825__auto___30169))
+});})(seq__30106_30175,chunk__30107_30176,count__30108_30177,i__30109_30178,vector_type_30191,seq__30106_30185__$1,temp__5825__auto___30184))
 );
 
 
-var G__30177 = cljs.core.next(seq__30125_30170__$1);
-var G__30178 = null;
-var G__30179 = (0);
-var G__30180 = (0);
-seq__30125_30160 = G__30177;
-chunk__30126_30161 = G__30178;
-count__30127_30162 = G__30179;
-i__30128_30163 = G__30180;
+var G__30192 = cljs.core.next(seq__30106_30185__$1);
+var G__30193 = null;
+var G__30194 = (0);
+var G__30195 = (0);
+seq__30106_30175 = G__30192;
+chunk__30107_30176 = G__30193;
+count__30108_30177 = G__30194;
+i__30109_30178 = G__30195;
 continue;
 }
 } else {
@@ -391,8 +391,8 @@ var value__$1 = this;
 return portal.runtime.cson.writer.tagged_coll.cljs$core$IFn$_invoke$arity$3(buffer,"sset",value__$1);
 }));
 portal.runtime.cson.writer.tagged_map = (function portal$runtime$cson$writer$tagged_map(var_args){
-var G__30130 = arguments.length;
-switch (G__30130) {
+var G__30145 = arguments.length;
+switch (G__30145) {
 case 2:
 return portal.runtime.cson.writer.tagged_map.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -451,11 +451,11 @@ return portal.runtime.cson.writer.tagged_map.cljs$core$IFn$_invoke$arity$2(buffe
 var value__$1 = this;
 return portal.runtime.cson.writer.tagged_map.cljs$core$IFn$_invoke$arity$2(buffer,value__$1);
 }));
-portal.runtime.cson.writer.push_tagged_literal = (function portal$runtime$cson$writer$push_tagged_literal(buffer,p__30131){
-var map__30132 = p__30131;
-var map__30132__$1 = cljs.core.__destructure_map(map__30132);
-var tag = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__30132__$1,new cljs.core.Keyword(null,"tag","tag",-1290361223));
-var form = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__30132__$1,new cljs.core.Keyword(null,"form","form",-1624062471));
+portal.runtime.cson.writer.push_tagged_literal = (function portal$runtime$cson$writer$push_tagged_literal(buffer,p__30146){
+var map__30147 = p__30146;
+var map__30147__$1 = cljs.core.__destructure_map(map__30147);
+var tag = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__30147__$1,new cljs.core.Keyword(null,"tag","tag",-1290361223));
+var form = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__30147__$1,new cljs.core.Keyword(null,"form","form",-1624062471));
 return portal.runtime.cson.writer.to_json(portal.runtime.cson.buffer.push_string(portal.runtime.cson.buffer.push_string(buffer,"tag"),(function (){var temp__5823__auto__ = cljs.core.namespace(tag);
 if(cljs.core.truth_(temp__5823__auto__)){
 var ns = temp__5823__auto__;
@@ -483,8 +483,8 @@ return portal.runtime.cson.writer.to_json_STAR_(cljs.core.with_meta(portal.runti
 }
 }));
 portal.runtime.cson.writer.write = (function portal$runtime$cson$writer$write(var_args){
-var G__30134 = arguments.length;
-switch (G__30134) {
+var G__30149 = arguments.length;
+switch (G__30149) {
 case 1:
 return portal.runtime.cson.writer.write.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -504,12 +504,12 @@ return portal.runtime.cson.writer.write.cljs$core$IFn$_invoke$arity$2(value,null
 }));
 
 (portal.runtime.cson.writer.write.cljs$core$IFn$_invoke$arity$2 = (function (value,options){
-var _STAR_options_STAR__orig_val__30135 = portal.runtime.cson.core._STAR_options_STAR_;
-var _STAR_options_STAR__temp_val__30136 = options;
-(portal.runtime.cson.core._STAR_options_STAR_ = _STAR_options_STAR__temp_val__30136);
+var _STAR_options_STAR__orig_val__30150 = portal.runtime.cson.core._STAR_options_STAR_;
+var _STAR_options_STAR__temp_val__30151 = options;
+(portal.runtime.cson.core._STAR_options_STAR_ = _STAR_options_STAR__temp_val__30151);
 
 try{return portal.runtime.cson.buffer.with_buffer(portal.runtime.cson.writer.to_json,value);
-}finally {(portal.runtime.cson.core._STAR_options_STAR_ = _STAR_options_STAR__orig_val__30135);
+}finally {(portal.runtime.cson.core._STAR_options_STAR_ = _STAR_options_STAR__orig_val__30150);
 }}));
 
 (portal.runtime.cson.writer.write.cljs$lang$maxFixedArity = 2);

@@ -52,8 +52,8 @@ spec_tools.visitor.visit_spec = (function (){var method_table__5768__auto__ = cl
 var prefer_table__5769__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
 var method_cache__5770__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
 var cached_hierarchy__5771__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
-var hierarchy__5772__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$3(new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"default","default",-1987822328),new cljs.core.Keyword("spec-tools.visitor","default","spec-tools.visitor/default",49677361)], null),new cljs.core.Keyword(null,"hierarchy","hierarchy",-1053470341),(function (){var fexpr__69859 = cljs.core.get_global_hierarchy;
-return (fexpr__69859.cljs$core$IFn$_invoke$arity$0 ? fexpr__69859.cljs$core$IFn$_invoke$arity$0() : fexpr__69859.call(null));
+var hierarchy__5772__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$3(new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"default","default",-1987822328),new cljs.core.Keyword("spec-tools.visitor","default","spec-tools.visitor/default",49677361)], null),new cljs.core.Keyword(null,"hierarchy","hierarchy",-1053470341),(function (){var fexpr__70014 = cljs.core.get_global_hierarchy;
+return (fexpr__70014.cljs$core$IFn$_invoke$arity$0 ? fexpr__70014.cljs$core$IFn$_invoke$arity$0() : fexpr__70014.call(null));
 })());
 return (new cljs.core.MultiFn(cljs.core.symbol.cljs$core$IFn$_invoke$arity$2("spec-tools.visitor","visit-spec"),spec_tools.visitor.spec_dispatch,new cljs.core.Keyword("spec-tools.visitor","default","spec-tools.visitor/default",49677361),hierarchy__5772__auto__,method_table__5768__auto__,prefer_table__5769__auto__,method_cache__5770__auto__,cached_hierarchy__5771__auto__));
 })();
@@ -77,8 +77,8 @@ return (new cljs.core.MultiFn(cljs.core.symbol.cljs$core$IFn$_invoke$arity$2("sp
  *   * otherwise: the spec itself
  */
 spec_tools.visitor.visit = (function spec_tools$visitor$visit(var_args){
-var G__69876 = arguments.length;
-switch (G__69876) {
+var G__70020 = arguments.length;
+switch (G__70020) {
 case 2:
 return spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -97,11 +97,11 @@ throw (new Error(["Invalid arity: ",arguments.length].join("")));
 return spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(spec,accept,null);
 }));
 
-(spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3 = (function (spec,accept,p__69877){
-var map__69878 = p__69877;
-var map__69878__$1 = cljs.core.__destructure_map(map__69878);
-var options = map__69878__$1;
-var visited = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__69878__$1,new cljs.core.Keyword("spec-tools.visitor","visited","spec-tools.visitor/visited",820668632));
+(spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3 = (function (spec,accept,p__70021){
+var map__70022 = p__70021;
+var map__70022__$1 = cljs.core.__destructure_map(map__70022);
+var options = map__70022__$1;
+var visited = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70022__$1,new cljs.core.Keyword("spec-tools.visitor","visited","spec-tools.visitor/visited",820668632));
 if(cljs.core.not(cljs.core.get.cljs$core$IFn$_invoke$arity$2(visited,spec))){
 var options__$1 = (((spec instanceof cljs.core.Keyword))?cljs.core.update.cljs$core$IFn$_invoke$arity$4(options,new cljs.core.Keyword("spec-tools.visitor","visited","spec-tools.visitor/visited",820668632),cljs.core.fnil.cljs$core$IFn$_invoke$arity$2(cljs.core.conj,cljs.core.PersistentHashSet.EMPTY),spec):options);
 return spec_tools.visitor.visit_spec.cljs$core$IFn$_invoke$arity$3(spec,accept,options__$1);
@@ -113,68 +113,68 @@ return spec_tools.visitor.visit_spec.cljs$core$IFn$_invoke$arity$3(null,accept,o
 (spec_tools.visitor.visit.cljs$lang$maxFixedArity = 3);
 
 spec_tools.visitor.visit_spec.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Keyword("spec-tools.visitor","set","spec-tools.visitor/set",1650075415),(function (spec,accept,options){
-var G__69881 = new cljs.core.Keyword("spec-tools.visitor","set","spec-tools.visitor/set",1650075415);
-var G__69882 = spec;
-var G__69883 = cljs.core.vec((((spec instanceof cljs.core.Keyword))?spec_tools.impl.extract_form(spec):spec));
-var G__69884 = options;
-return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__69881,G__69882,G__69883,G__69884) : accept.call(null,G__69881,G__69882,G__69883,G__69884));
+var G__70024 = new cljs.core.Keyword("spec-tools.visitor","set","spec-tools.visitor/set",1650075415);
+var G__70025 = spec;
+var G__70026 = cljs.core.vec((((spec instanceof cljs.core.Keyword))?spec_tools.impl.extract_form(spec):spec));
+var G__70027 = options;
+return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70024,G__70025,G__70026,G__70027) : accept.call(null,G__70024,G__70025,G__70026,G__70027));
 }));
 spec_tools.visitor.visit_spec.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Symbol("clojure.spec.alpha","keys","clojure.spec.alpha/keys",-90227326,null),(function (spec,accept,options){
 var keys = spec_tools.impl.extract_keys(spec_tools.impl.extract_form(spec));
-var G__69887 = new cljs.core.Symbol("clojure.spec.alpha","keys","clojure.spec.alpha/keys",-90227326,null);
-var G__69888 = spec;
-var G__69889 = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__69886_SHARP_){
-return spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(p1__69886_SHARP_,accept,options);
+var G__70029 = new cljs.core.Symbol("clojure.spec.alpha","keys","clojure.spec.alpha/keys",-90227326,null);
+var G__70030 = spec;
+var G__70031 = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__70028_SHARP_){
+return spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(p1__70028_SHARP_,accept,options);
 }),keys);
-var G__69890 = options;
-return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__69887,G__69888,G__69889,G__69890) : accept.call(null,G__69887,G__69888,G__69889,G__69890));
+var G__70032 = options;
+return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70029,G__70030,G__70031,G__70032) : accept.call(null,G__70029,G__70030,G__70031,G__70032));
 }));
 spec_tools.visitor.visit_spec.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Symbol("clojure.spec.alpha","or","clojure.spec.alpha/or",434904251,null),(function (spec,accept,options){
-var vec__69892 = spec_tools.impl.extract_form(spec);
-var seq__69893 = cljs.core.seq(vec__69892);
-var first__69894 = cljs.core.first(seq__69893);
-var seq__69893__$1 = cljs.core.next(seq__69893);
-var _ = first__69894;
-var map__69895 = seq__69893__$1;
-var map__69895__$1 = cljs.core.__destructure_map(map__69895);
-var inner_spec_map = map__69895__$1;
-var G__69896 = new cljs.core.Symbol("clojure.spec.alpha","or","clojure.spec.alpha/or",434904251,null);
-var G__69897 = spec;
-var G__69898 = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__69891_SHARP_){
-return spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(p1__69891_SHARP_,accept,options);
+var vec__70034 = spec_tools.impl.extract_form(spec);
+var seq__70035 = cljs.core.seq(vec__70034);
+var first__70036 = cljs.core.first(seq__70035);
+var seq__70035__$1 = cljs.core.next(seq__70035);
+var _ = first__70036;
+var map__70037 = seq__70035__$1;
+var map__70037__$1 = cljs.core.__destructure_map(map__70037);
+var inner_spec_map = map__70037__$1;
+var G__70038 = new cljs.core.Symbol("clojure.spec.alpha","or","clojure.spec.alpha/or",434904251,null);
+var G__70039 = spec;
+var G__70040 = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__70033_SHARP_){
+return spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(p1__70033_SHARP_,accept,options);
 }),cljs.core.vals(inner_spec_map));
-var G__69899 = options;
-return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__69896,G__69897,G__69898,G__69899) : accept.call(null,G__69896,G__69897,G__69898,G__69899));
+var G__70041 = options;
+return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70038,G__70039,G__70040,G__70041) : accept.call(null,G__70038,G__70039,G__70040,G__70041));
 }));
 spec_tools.visitor.visit_spec.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Symbol("clojure.spec.alpha","and","clojure.spec.alpha/and",-843882543,null),(function (spec,accept,options){
-var vec__69901 = spec_tools.impl.extract_form(spec);
-var seq__69902 = cljs.core.seq(vec__69901);
-var first__69903 = cljs.core.first(seq__69902);
-var seq__69902__$1 = cljs.core.next(seq__69902);
-var _ = first__69903;
-var inner_specs = seq__69902__$1;
-var G__69904 = new cljs.core.Symbol("clojure.spec.alpha","and","clojure.spec.alpha/and",-843882543,null);
-var G__69905 = spec;
-var G__69906 = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__69900_SHARP_){
-return spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(p1__69900_SHARP_,accept,options);
+var vec__70043 = spec_tools.impl.extract_form(spec);
+var seq__70044 = cljs.core.seq(vec__70043);
+var first__70045 = cljs.core.first(seq__70044);
+var seq__70044__$1 = cljs.core.next(seq__70044);
+var _ = first__70045;
+var inner_specs = seq__70044__$1;
+var G__70048 = new cljs.core.Symbol("clojure.spec.alpha","and","clojure.spec.alpha/and",-843882543,null);
+var G__70049 = spec;
+var G__70050 = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__70042_SHARP_){
+return spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(p1__70042_SHARP_,accept,options);
 }),inner_specs);
-var G__69907 = options;
-return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__69904,G__69905,G__69906,G__69907) : accept.call(null,G__69904,G__69905,G__69906,G__69907));
+var G__70051 = options;
+return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70048,G__70049,G__70050,G__70051) : accept.call(null,G__70048,G__70049,G__70050,G__70051));
 }));
 spec_tools.visitor.visit_merge = (function spec_tools$visitor$visit_merge(spec,accept,options){
-var vec__69919 = spec_tools.impl.extract_form(spec);
-var seq__69920 = cljs.core.seq(vec__69919);
-var first__69921 = cljs.core.first(seq__69920);
-var seq__69920__$1 = cljs.core.next(seq__69920);
-var _ = first__69921;
-var inner_specs = seq__69920__$1;
-var G__69922 = new cljs.core.Symbol("clojure.spec.alpha","merge","clojure.spec.alpha/merge",472136035,null);
-var G__69923 = spec;
-var G__69924 = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__69908_SHARP_){
-return spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(p1__69908_SHARP_,accept,options);
+var vec__70056 = spec_tools.impl.extract_form(spec);
+var seq__70057 = cljs.core.seq(vec__70056);
+var first__70058 = cljs.core.first(seq__70057);
+var seq__70057__$1 = cljs.core.next(seq__70057);
+var _ = first__70058;
+var inner_specs = seq__70057__$1;
+var G__70059 = new cljs.core.Symbol("clojure.spec.alpha","merge","clojure.spec.alpha/merge",472136035,null);
+var G__70060 = spec;
+var G__70061 = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__70055_SHARP_){
+return spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(p1__70055_SHARP_,accept,options);
 }),inner_specs);
-var G__69925 = options;
-return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__69922,G__69923,G__69924,G__69925) : accept.call(null,G__69922,G__69923,G__69924,G__69925));
+var G__70062 = options;
+return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70059,G__70060,G__70061,G__70062) : accept.call(null,G__70059,G__70060,G__70061,G__70062));
 });
 spec_tools.visitor.visit_spec.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Symbol("clojure.spec.alpha","merge","clojure.spec.alpha/merge",472136035,null),(function (spec,accept,options){
 return spec_tools.visitor.visit_merge(spec,accept,options);
@@ -184,46 +184,46 @@ return spec_tools.visitor.visit_merge(spec,accept,options);
 }));
 spec_tools.visitor.visit_spec.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Symbol("clojure.spec.alpha","multi-spec","clojure.spec.alpha/multi-spec",1408976740,null),(function (spec,accept,options){
 var methods_specs = cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,spec_tools.parse.get_multi_spec_sub_specs(spec_tools.impl.extract_form(spec)));
-var G__69928 = new cljs.core.Symbol("clojure.spec.alpha","multi-spec","clojure.spec.alpha/multi-spec",1408976740,null);
-var G__69929 = spec;
-var G__69930 = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__69926_SHARP_){
-return spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(cljs.core.val(p1__69926_SHARP_),accept,options);
+var G__70064 = new cljs.core.Symbol("clojure.spec.alpha","multi-spec","clojure.spec.alpha/multi-spec",1408976740,null);
+var G__70065 = spec;
+var G__70066 = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__70063_SHARP_){
+return spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(cljs.core.val(p1__70063_SHARP_),accept,options);
 }),methods_specs);
-var G__69931 = options;
-return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__69928,G__69929,G__69930,G__69931) : accept.call(null,G__69928,G__69929,G__69930,G__69931));
+var G__70067 = options;
+return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70064,G__70065,G__70066,G__70067) : accept.call(null,G__70064,G__70065,G__70066,G__70067));
 }));
 spec_tools.visitor.visit_spec.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Symbol("clojure.spec.alpha","every","clojure.spec.alpha/every",-1327408778,null),(function (spec,accept,options){
-var vec__69932 = spec_tools.impl.extract_form(spec);
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__69932,(0),null);
-var inner_spec = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__69932,(1),null);
-var G__69935 = new cljs.core.Symbol("clojure.spec.alpha","every","clojure.spec.alpha/every",-1327408778,null);
-var G__69936 = spec;
-var G__69937 = new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(inner_spec,accept,options)], null);
-var G__69938 = options;
-return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__69935,G__69936,G__69937,G__69938) : accept.call(null,G__69935,G__69936,G__69937,G__69938));
+var vec__70069 = spec_tools.impl.extract_form(spec);
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70069,(0),null);
+var inner_spec = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70069,(1),null);
+var G__70072 = new cljs.core.Symbol("clojure.spec.alpha","every","clojure.spec.alpha/every",-1327408778,null);
+var G__70073 = spec;
+var G__70074 = new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(inner_spec,accept,options)], null);
+var G__70075 = options;
+return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70072,G__70073,G__70074,G__70075) : accept.call(null,G__70072,G__70073,G__70074,G__70075));
 }));
 spec_tools.visitor.visit_spec.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Symbol("clojure.spec.alpha","every-kv","clojure.spec.alpha/every-kv",814515928,null),(function (spec,accept,options){
-var vec__69940 = spec_tools.impl.extract_form(spec);
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__69940,(0),null);
-var inner_spec1 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__69940,(1),null);
-var inner_spec2 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__69940,(2),null);
-var G__69943 = new cljs.core.Symbol("clojure.spec.alpha","every-kv","clojure.spec.alpha/every-kv",814515928,null);
-var G__69944 = spec;
-var G__69945 = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__69939_SHARP_){
-return spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(p1__69939_SHARP_,accept,options);
+var vec__70078 = spec_tools.impl.extract_form(spec);
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70078,(0),null);
+var inner_spec1 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70078,(1),null);
+var inner_spec2 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70078,(2),null);
+var G__70082 = new cljs.core.Symbol("clojure.spec.alpha","every-kv","clojure.spec.alpha/every-kv",814515928,null);
+var G__70083 = spec;
+var G__70084 = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__70077_SHARP_){
+return spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(p1__70077_SHARP_,accept,options);
 }),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [inner_spec1,inner_spec2], null));
-var G__69946 = options;
-return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__69943,G__69944,G__69945,G__69946) : accept.call(null,G__69943,G__69944,G__69945,G__69946));
+var G__70085 = options;
+return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70082,G__70083,G__70084,G__70085) : accept.call(null,G__70082,G__70083,G__70084,G__70085));
 }));
 spec_tools.visitor.visit_spec.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Symbol("clojure.spec.alpha","coll-of","clojure.spec.alpha/coll-of",-465249451,null),(function (spec,accept,options){
 var form = spec_tools.impl.extract_form(spec);
 var pred = cljs.core.second(form);
-var map__69947 = spec_tools.parse.parse_spec.cljs$core$IFn$_invoke$arity$1(form);
-var map__69947__$1 = cljs.core.__destructure_map(map__69947);
-var type = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__69947__$1,new cljs.core.Keyword(null,"type","type",1174270348));
-var dispatch = (function (){var G__69948 = type;
-var G__69948__$1 = (((G__69948 instanceof cljs.core.Keyword))?G__69948.fqn:null);
-switch (G__69948__$1) {
+var map__70087 = spec_tools.parse.parse_spec.cljs$core$IFn$_invoke$arity$1(form);
+var map__70087__$1 = cljs.core.__destructure_map(map__70087);
+var type = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70087__$1,new cljs.core.Keyword(null,"type","type",1174270348));
+var dispatch = (function (){var G__70088 = type;
+var G__70088__$1 = (((G__70088 instanceof cljs.core.Keyword))?G__70088.fqn:null);
+switch (G__70088__$1) {
 case "map-of":
 return new cljs.core.Keyword("spec-tools.visitor","map-of","spec-tools.visitor/map-of",-972613908);
 
@@ -237,156 +237,156 @@ return new cljs.core.Keyword("spec-tools.visitor","vector-of","spec-tools.visito
 
 break;
 default:
-throw (new Error((""+"No matching clause: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(G__69948__$1))));
+throw (new Error((""+"No matching clause: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(G__70088__$1))));
 
 }
 })();
-var G__69949 = dispatch;
-var G__69950 = spec;
-var G__69951 = new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(pred,accept,options)], null);
-var G__69952 = options;
-return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__69949,G__69950,G__69951,G__69952) : accept.call(null,G__69949,G__69950,G__69951,G__69952));
+var G__70090 = dispatch;
+var G__70091 = spec;
+var G__70092 = new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(pred,accept,options)], null);
+var G__70093 = options;
+return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70090,G__70091,G__70092,G__70093) : accept.call(null,G__70090,G__70091,G__70092,G__70093));
 }));
 spec_tools.visitor.visit_spec.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Symbol("clojure.spec.alpha","map-of","clojure.spec.alpha/map-of",2125010727,null),(function (spec,accept,options){
-var vec__69954 = spec_tools.impl.extract_form(spec);
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__69954,(0),null);
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__69954,(1),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__69954,(2),null);
-var G__69968 = new cljs.core.Keyword("spec-tools.visitor","map-of","spec-tools.visitor/map-of",-972613908);
-var G__69969 = spec;
-var G__69970 = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__69953_SHARP_){
-return spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(p1__69953_SHARP_,accept,options);
+var vec__70095 = spec_tools.impl.extract_form(spec);
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70095,(0),null);
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70095,(1),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70095,(2),null);
+var G__70098 = new cljs.core.Keyword("spec-tools.visitor","map-of","spec-tools.visitor/map-of",-972613908);
+var G__70099 = spec;
+var G__70100 = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__70094_SHARP_){
+return spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(p1__70094_SHARP_,accept,options);
 }),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [k,v], null));
-var G__69971 = options;
-return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__69968,G__69969,G__69970,G__69971) : accept.call(null,G__69968,G__69969,G__69970,G__69971));
+var G__70101 = options;
+return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70098,G__70099,G__70100,G__70101) : accept.call(null,G__70098,G__70099,G__70100,G__70101));
 }));
 spec_tools.visitor.visit_spec.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Symbol("clojure.spec.alpha","*","clojure.spec.alpha/*",-21649262,null),(function (spec,accept,options){
-var vec__69972 = spec_tools.impl.extract_form(spec);
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__69972,(0),null);
-var inner_spec = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__69972,(1),null);
-var G__69975 = new cljs.core.Symbol("clojure.spec.alpha","*","clojure.spec.alpha/*",-21649262,null);
-var G__69976 = spec;
-var G__69977 = new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(inner_spec,accept,options)], null);
-var G__69978 = options;
-return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__69975,G__69976,G__69977,G__69978) : accept.call(null,G__69975,G__69976,G__69977,G__69978));
+var vec__70103 = spec_tools.impl.extract_form(spec);
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70103,(0),null);
+var inner_spec = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70103,(1),null);
+var G__70106 = new cljs.core.Symbol("clojure.spec.alpha","*","clojure.spec.alpha/*",-21649262,null);
+var G__70107 = spec;
+var G__70108 = new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(inner_spec,accept,options)], null);
+var G__70109 = options;
+return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70106,G__70107,G__70108,G__70109) : accept.call(null,G__70106,G__70107,G__70108,G__70109));
 }));
 spec_tools.visitor.visit_spec.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Symbol("clojure.spec.alpha","+","clojure.spec.alpha/+",96423191,null),(function (spec,accept,options){
-var vec__69980 = spec_tools.impl.extract_form(spec);
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__69980,(0),null);
-var inner_spec = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__69980,(1),null);
-var G__69983 = new cljs.core.Symbol("clojure.spec.alpha","+","clojure.spec.alpha/+",96423191,null);
-var G__69984 = spec;
-var G__69985 = new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(inner_spec,accept,options)], null);
-var G__69986 = options;
-return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__69983,G__69984,G__69985,G__69986) : accept.call(null,G__69983,G__69984,G__69985,G__69986));
+var vec__70114 = spec_tools.impl.extract_form(spec);
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70114,(0),null);
+var inner_spec = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70114,(1),null);
+var G__70117 = new cljs.core.Symbol("clojure.spec.alpha","+","clojure.spec.alpha/+",96423191,null);
+var G__70118 = spec;
+var G__70119 = new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(inner_spec,accept,options)], null);
+var G__70120 = options;
+return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70117,G__70118,G__70119,G__70120) : accept.call(null,G__70117,G__70118,G__70119,G__70120));
 }));
 spec_tools.visitor.visit_spec.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Symbol("clojure.spec.alpha","?","clojure.spec.alpha/?",-1775438615,null),(function (spec,accept,options){
-var vec__69987 = spec_tools.impl.extract_form(spec);
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__69987,(0),null);
-var inner_spec = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__69987,(1),null);
-var G__69990 = new cljs.core.Symbol("clojure.spec.alpha","?","clojure.spec.alpha/?",-1775438615,null);
-var G__69991 = spec;
-var G__69992 = new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(inner_spec,accept,options)], null);
-var G__69993 = options;
-return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__69990,G__69991,G__69992,G__69993) : accept.call(null,G__69990,G__69991,G__69992,G__69993));
+var vec__70122 = spec_tools.impl.extract_form(spec);
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70122,(0),null);
+var inner_spec = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70122,(1),null);
+var G__70127 = new cljs.core.Symbol("clojure.spec.alpha","?","clojure.spec.alpha/?",-1775438615,null);
+var G__70128 = spec;
+var G__70129 = new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(inner_spec,accept,options)], null);
+var G__70130 = options;
+return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70127,G__70128,G__70129,G__70130) : accept.call(null,G__70127,G__70128,G__70129,G__70130));
 }));
 spec_tools.visitor.visit_spec.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Symbol("clojure.spec.alpha","alt","clojure.spec.alpha/alt",-612316618,null),(function (spec,accept,options){
-var vec__69995 = spec_tools.impl.extract_form(spec);
-var seq__69996 = cljs.core.seq(vec__69995);
-var first__69997 = cljs.core.first(seq__69996);
-var seq__69996__$1 = cljs.core.next(seq__69996);
-var _ = first__69997;
-var map__69998 = seq__69996__$1;
-var map__69998__$1 = cljs.core.__destructure_map(map__69998);
-var inner_spec_map = map__69998__$1;
-var G__69999 = new cljs.core.Symbol("clojure.spec.alpha","alt","clojure.spec.alpha/alt",-612316618,null);
-var G__70000 = spec;
-var G__70001 = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__69994_SHARP_){
-return spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(p1__69994_SHARP_,accept,options);
+var vec__70133 = spec_tools.impl.extract_form(spec);
+var seq__70134 = cljs.core.seq(vec__70133);
+var first__70135 = cljs.core.first(seq__70134);
+var seq__70134__$1 = cljs.core.next(seq__70134);
+var _ = first__70135;
+var map__70136 = seq__70134__$1;
+var map__70136__$1 = cljs.core.__destructure_map(map__70136);
+var inner_spec_map = map__70136__$1;
+var G__70138 = new cljs.core.Symbol("clojure.spec.alpha","alt","clojure.spec.alpha/alt",-612316618,null);
+var G__70139 = spec;
+var G__70140 = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__70132_SHARP_){
+return spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(p1__70132_SHARP_,accept,options);
 }),cljs.core.vals(inner_spec_map));
-var G__70002 = options;
-return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__69999,G__70000,G__70001,G__70002) : accept.call(null,G__69999,G__70000,G__70001,G__70002));
+var G__70141 = options;
+return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70138,G__70139,G__70140,G__70141) : accept.call(null,G__70138,G__70139,G__70140,G__70141));
 }));
 spec_tools.visitor.visit_spec.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Symbol("clojure.spec.alpha","cat","clojure.spec.alpha/cat",-523389547,null),(function (spec,accept,options){
-var vec__70004 = spec_tools.impl.extract_form(spec);
-var seq__70005 = cljs.core.seq(vec__70004);
-var first__70006 = cljs.core.first(seq__70005);
-var seq__70005__$1 = cljs.core.next(seq__70005);
-var _ = first__70006;
-var map__70007 = seq__70005__$1;
-var map__70007__$1 = cljs.core.__destructure_map(map__70007);
-var inner_spec_map = map__70007__$1;
-var G__70008 = new cljs.core.Symbol("clojure.spec.alpha","cat","clojure.spec.alpha/cat",-523389547,null);
-var G__70009 = spec;
-var G__70010 = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__70003_SHARP_){
-return spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(p1__70003_SHARP_,accept,options);
+var vec__70143 = spec_tools.impl.extract_form(spec);
+var seq__70144 = cljs.core.seq(vec__70143);
+var first__70145 = cljs.core.first(seq__70144);
+var seq__70144__$1 = cljs.core.next(seq__70144);
+var _ = first__70145;
+var map__70146 = seq__70144__$1;
+var map__70146__$1 = cljs.core.__destructure_map(map__70146);
+var inner_spec_map = map__70146__$1;
+var G__70147 = new cljs.core.Symbol("clojure.spec.alpha","cat","clojure.spec.alpha/cat",-523389547,null);
+var G__70148 = spec;
+var G__70149 = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__70142_SHARP_){
+return spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(p1__70142_SHARP_,accept,options);
 }),cljs.core.vals(inner_spec_map));
-var G__70011 = options;
-return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70008,G__70009,G__70010,G__70011) : accept.call(null,G__70008,G__70009,G__70010,G__70011));
+var G__70150 = options;
+return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70147,G__70148,G__70149,G__70150) : accept.call(null,G__70147,G__70148,G__70149,G__70150));
 }));
 spec_tools.visitor.visit_spec.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Symbol("clojure.spec.alpha","&","clojure.spec.alpha/&",704695533,null),(function (spec,accept,options){
-var vec__70012 = spec_tools.impl.extract_form(spec);
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70012,(0),null);
-var inner_spec = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70012,(1),null);
-var G__70015 = new cljs.core.Symbol("clojure.spec.alpha","&","clojure.spec.alpha/&",704695533,null);
-var G__70016 = spec;
-var G__70017 = new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(inner_spec,accept,options)], null);
-var G__70018 = options;
-return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70015,G__70016,G__70017,G__70018) : accept.call(null,G__70015,G__70016,G__70017,G__70018));
+var vec__70151 = spec_tools.impl.extract_form(spec);
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70151,(0),null);
+var inner_spec = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70151,(1),null);
+var G__70154 = new cljs.core.Symbol("clojure.spec.alpha","&","clojure.spec.alpha/&",704695533,null);
+var G__70156 = spec;
+var G__70157 = new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(inner_spec,accept,options)], null);
+var G__70158 = options;
+return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70154,G__70156,G__70157,G__70158) : accept.call(null,G__70154,G__70156,G__70157,G__70158));
 }));
 spec_tools.visitor.visit_spec.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Symbol("clojure.spec.alpha","tuple","clojure.spec.alpha/tuple",800350846,null),(function (spec,accept,options){
-var vec__70020 = spec_tools.impl.extract_form(spec);
-var seq__70021 = cljs.core.seq(vec__70020);
-var first__70022 = cljs.core.first(seq__70021);
-var seq__70021__$1 = cljs.core.next(seq__70021);
-var _ = first__70022;
-var inner_specs = seq__70021__$1;
-var G__70023 = new cljs.core.Symbol("clojure.spec.alpha","tuple","clojure.spec.alpha/tuple",800350846,null);
-var G__70024 = spec;
-var G__70025 = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__70019_SHARP_){
-return spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(p1__70019_SHARP_,accept,options);
+var vec__70160 = spec_tools.impl.extract_form(spec);
+var seq__70161 = cljs.core.seq(vec__70160);
+var first__70162 = cljs.core.first(seq__70161);
+var seq__70161__$1 = cljs.core.next(seq__70161);
+var _ = first__70162;
+var inner_specs = seq__70161__$1;
+var G__70164 = new cljs.core.Symbol("clojure.spec.alpha","tuple","clojure.spec.alpha/tuple",800350846,null);
+var G__70165 = spec;
+var G__70166 = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__70159_SHARP_){
+return spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(p1__70159_SHARP_,accept,options);
 }),inner_specs);
-var G__70026 = options;
-return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70023,G__70024,G__70025,G__70026) : accept.call(null,G__70023,G__70024,G__70025,G__70026));
+var G__70167 = options;
+return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70164,G__70165,G__70166,G__70167) : accept.call(null,G__70164,G__70165,G__70166,G__70167));
 }));
 spec_tools.visitor.visit_spec.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Symbol("clojure.spec.alpha","keys*","clojure.spec.alpha/keys*",-1790941751,null),(function (spec,accept,options){
 var keys = spec_tools.impl.extract_keys(spec_tools.impl.extract_form(spec));
-var G__70036 = new cljs.core.Symbol("clojure.spec.alpha","keys*","clojure.spec.alpha/keys*",-1790941751,null);
-var G__70037 = spec;
-var G__70038 = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__70034_SHARP_){
-return spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(p1__70034_SHARP_,accept,options);
+var G__70170 = new cljs.core.Symbol("clojure.spec.alpha","keys*","clojure.spec.alpha/keys*",-1790941751,null);
+var G__70171 = spec;
+var G__70172 = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__70168_SHARP_){
+return spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(p1__70168_SHARP_,accept,options);
 }),keys);
-var G__70039 = options;
-return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70036,G__70037,G__70038,G__70039) : accept.call(null,G__70036,G__70037,G__70038,G__70039));
+var G__70173 = options;
+return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70170,G__70171,G__70172,G__70173) : accept.call(null,G__70170,G__70171,G__70172,G__70173));
 }));
 spec_tools.visitor.visit_spec.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Symbol("clojure.spec.alpha","nilable","clojure.spec.alpha/nilable",-1718644550,null),(function (spec,accept,options){
-var vec__70040 = spec_tools.impl.extract_form(spec);
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70040,(0),null);
-var inner_spec = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70040,(1),null);
-var G__70043 = new cljs.core.Symbol("clojure.spec.alpha","nilable","clojure.spec.alpha/nilable",-1718644550,null);
-var G__70044 = spec;
-var G__70045 = new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(inner_spec,accept,options)], null);
-var G__70046 = options;
-return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70043,G__70044,G__70045,G__70046) : accept.call(null,G__70043,G__70044,G__70045,G__70046));
+var vec__70178 = spec_tools.impl.extract_form(spec);
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70178,(0),null);
+var inner_spec = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70178,(1),null);
+var G__70182 = new cljs.core.Symbol("clojure.spec.alpha","nilable","clojure.spec.alpha/nilable",-1718644550,null);
+var G__70183 = spec;
+var G__70184 = new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(inner_spec,accept,options)], null);
+var G__70185 = options;
+return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70182,G__70183,G__70184,G__70185) : accept.call(null,G__70182,G__70183,G__70184,G__70185));
 }));
 spec_tools.visitor.visit_spec.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Symbol("spec-tools.core","spec","spec-tools.core/spec",-497332036,null),(function (spec,accept,options){
-var vec__70048 = spec_tools.impl.extract_form(spec);
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70048,(0),null);
-var map__70051 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70048,(1),null);
-var map__70051__$1 = cljs.core.__destructure_map(map__70051);
-var inner_spec = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70051__$1,new cljs.core.Keyword(null,"spec","spec",347520401));
-var G__70052 = new cljs.core.Keyword("spec-tools.visitor","spec","spec-tools.visitor/spec",1770325200);
-var G__70053 = spec;
-var G__70054 = new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(inner_spec,accept,options)], null);
-var G__70055 = options;
-return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70052,G__70053,G__70054,G__70055) : accept.call(null,G__70052,G__70053,G__70054,G__70055));
+var vec__70186 = spec_tools.impl.extract_form(spec);
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70186,(0),null);
+var map__70189 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70186,(1),null);
+var map__70189__$1 = cljs.core.__destructure_map(map__70189);
+var inner_spec = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70189__$1,new cljs.core.Keyword(null,"spec","spec",347520401));
+var G__70190 = new cljs.core.Keyword("spec-tools.visitor","spec","spec-tools.visitor/spec",1770325200);
+var G__70191 = spec;
+var G__70192 = new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [spec_tools.visitor.visit.cljs$core$IFn$_invoke$arity$3(inner_spec,accept,options)], null);
+var G__70193 = options;
+return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70190,G__70191,G__70192,G__70193) : accept.call(null,G__70190,G__70191,G__70192,G__70193));
 }));
 spec_tools.visitor.visit_spec.cljs$core$IMultiFn$_add_method$arity$3(null,new cljs.core.Keyword("spec-tools.visitor","default","spec-tools.visitor/default",49677361),(function (spec,accept,options){
-var G__70056 = spec_tools.visitor.spec_dispatch(spec,accept,options);
-var G__70057 = spec;
-var G__70058 = null;
-var G__70059 = options;
-return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70056,G__70057,G__70058,G__70059) : accept.call(null,G__70056,G__70057,G__70058,G__70059));
+var G__70194 = spec_tools.visitor.spec_dispatch(spec,accept,options);
+var G__70195 = spec;
+var G__70196 = null;
+var G__70197 = options;
+return (accept.cljs$core$IFn$_invoke$arity$4 ? accept.cljs$core$IFn$_invoke$arity$4(G__70194,G__70195,G__70196,G__70197) : accept.call(null,G__70194,G__70195,G__70196,G__70197));
 }));
 /**
  * a visitor that collects all registered specs. Returns

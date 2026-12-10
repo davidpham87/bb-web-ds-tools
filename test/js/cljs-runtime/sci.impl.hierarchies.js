@@ -21,8 +21,8 @@ return x;
 }
 });
 sci.impl.hierarchies.derive_STAR_ = (function sci$impl$hierarchies$derive_STAR_(var_args){
-var G__34664 = arguments.length;
-switch (G__34664) {
+var G__34821 = arguments.length;
+switch (G__34821) {
 case 2:
 return sci.impl.hierarchies.derive_STAR_.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -38,9 +38,9 @@ throw (new Error(["Invalid arity: ",arguments.length].join("")));
 });
 
 (sci.impl.hierarchies.derive_STAR_.cljs$core$IFn$_invoke$arity$2 = (function (tag,parent){
-var tag_34706__$1 = sci.impl.hierarchies.__GT_tag(tag);
+var tag_34848__$1 = sci.impl.hierarchies.__GT_tag(tag);
 sci.impl.vars.alter_var_root.cljs$core$IFn$_invoke$arity$2(sci.impl.hierarchies.global_hierarchy(),(function (h){
-return cljs.core.derive.cljs$core$IFn$_invoke$arity$3(h,tag_34706__$1,parent);
+return cljs.core.derive.cljs$core$IFn$_invoke$arity$3(h,tag_34848__$1,parent);
 }));
 
 return null;
@@ -54,8 +54,8 @@ return cljs.core.derive.cljs$core$IFn$_invoke$arity$3(h,tag__$1,parent);
 (sci.impl.hierarchies.derive_STAR_.cljs$lang$maxFixedArity = 3);
 
 sci.impl.hierarchies.underive_STAR_ = (function sci$impl$hierarchies$underive_STAR_(var_args){
-var G__34676 = arguments.length;
-switch (G__34676) {
+var G__34824 = arguments.length;
+switch (G__34824) {
 case 2:
 return sci.impl.hierarchies.underive_STAR_.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -71,9 +71,9 @@ throw (new Error(["Invalid arity: ",arguments.length].join("")));
 });
 
 (sci.impl.hierarchies.underive_STAR_.cljs$core$IFn$_invoke$arity$2 = (function (tag,parent){
-var tag_34711__$1 = sci.impl.hierarchies.__GT_tag(tag);
+var tag_34850__$1 = sci.impl.hierarchies.__GT_tag(tag);
 sci.impl.vars.alter_var_root.cljs$core$IFn$_invoke$arity$2(sci.impl.hierarchies.global_hierarchy(),(function (h){
-return cljs.core.underive.cljs$core$IFn$_invoke$arity$3(h,tag_34711__$1,parent);
+return cljs.core.underive.cljs$core$IFn$_invoke$arity$3(h,tag_34850__$1,parent);
 }));
 
 return null;
@@ -87,8 +87,8 @@ return cljs.core.underive.cljs$core$IFn$_invoke$arity$3(h,tag__$1,parent);
 (sci.impl.hierarchies.underive_STAR_.cljs$lang$maxFixedArity = 3);
 
 sci.impl.hierarchies.isa_QMARK__STAR_ = (function sci$impl$hierarchies$isa_QMARK__STAR_(var_args){
-var G__34687 = arguments.length;
-switch (G__34687) {
+var G__34828 = arguments.length;
+switch (G__34828) {
 case 2:
 return sci.impl.hierarchies.isa_QMARK__STAR_.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -115,8 +115,8 @@ return cljs.core.isa_QMARK_.cljs$core$IFn$_invoke$arity$3(h,sci.impl.hierarchies
 (sci.impl.hierarchies.isa_QMARK__STAR_.cljs$lang$maxFixedArity = 3);
 
 sci.impl.hierarchies.ancestors_STAR_ = (function sci$impl$hierarchies$ancestors_STAR_(var_args){
-var G__34689 = arguments.length;
-switch (G__34689) {
+var G__34830 = arguments.length;
+switch (G__34830) {
 case 1:
 return sci.impl.hierarchies.ancestors_STAR_.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -143,8 +143,8 @@ return cljs.core.ancestors.cljs$core$IFn$_invoke$arity$2(h,sci.impl.hierarchies.
 (sci.impl.hierarchies.ancestors_STAR_.cljs$lang$maxFixedArity = 2);
 
 sci.impl.hierarchies.descendants_STAR_ = (function sci$impl$hierarchies$descendants_STAR_(var_args){
-var G__34694 = arguments.length;
-switch (G__34694) {
+var G__34833 = arguments.length;
+switch (G__34833) {
 case 1:
 return sci.impl.hierarchies.descendants_STAR_.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -171,8 +171,8 @@ return cljs.core.descendants.cljs$core$IFn$_invoke$arity$2(h,sci.impl.hierarchie
 (sci.impl.hierarchies.descendants_STAR_.cljs$lang$maxFixedArity = 2);
 
 sci.impl.hierarchies.parents_STAR_ = (function sci$impl$hierarchies$parents_STAR_(var_args){
-var G__34697 = arguments.length;
-switch (G__34697) {
+var G__34843 = arguments.length;
+switch (G__34843) {
 case 1:
 return sci.impl.hierarchies.parents_STAR_.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 

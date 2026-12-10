@@ -7,14 +7,14 @@ import "./datascript.util.js";
 goog.provide('datascript.built_ins');
 datascript.built_ins._differ_QMARK_ = (function datascript$built_ins$_differ_QMARK_(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___55845 = arguments.length;
-var i__5898__auto___55846 = (0);
+var len__5897__auto___55919 = arguments.length;
+var i__5898__auto___55920 = (0);
 while(true){
-if((i__5898__auto___55846 < len__5897__auto___55845)){
-args__5903__auto__.push((arguments[i__5898__auto___55846]));
+if((i__5898__auto___55920 < len__5897__auto___55919)){
+args__5903__auto__.push((arguments[i__5898__auto___55920]));
 
-var G__55851 = (i__5898__auto___55846 + (1));
-i__5898__auto___55846 = G__55851;
+var G__55921 = (i__5898__auto___55920 + (1));
+i__5898__auto___55920 = G__55921;
 continue;
 } else {
 }
@@ -33,9 +33,9 @@ return cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(cljs.core.take.cljs$core$
 (datascript.built_ins._differ_QMARK_.cljs$lang$maxFixedArity = (0));
 
 /** @this {Function} */
-(datascript.built_ins._differ_QMARK_.cljs$lang$applyTo = (function (seq55755){
+(datascript.built_ins._differ_QMARK_.cljs$lang$applyTo = (function (seq55657){
 var self__5883__auto__ = this;
-return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq55755));
+return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq55657));
 }));
 
 datascript.built_ins._get_else = (function datascript$built_ins$_get_else(db,e,a,else_val){
@@ -54,14 +54,14 @@ return new cljs.core.Keyword(null,"v","v",21465059).cljs$core$IFn$_invoke$arity$
 });
 datascript.built_ins._get_some = (function datascript$built_ins$_get_some(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___55853 = arguments.length;
-var i__5898__auto___55854 = (0);
+var len__5897__auto___55954 = arguments.length;
+var i__5898__auto___55955 = (0);
 while(true){
-if((i__5898__auto___55854 < len__5897__auto___55853)){
-args__5903__auto__.push((arguments[i__5898__auto___55854]));
+if((i__5898__auto___55955 < len__5897__auto___55954)){
+args__5903__auto__.push((arguments[i__5898__auto___55955]));
 
-var G__55855 = (i__5898__auto___55854 + (1));
-i__5898__auto___55854 = G__55855;
+var G__55956 = (i__5898__auto___55955 + (1));
+i__5898__auto___55955 = G__55956;
 continue;
 } else {
 }
@@ -87,13 +87,13 @@ return cljs.core.reduced(new cljs.core.PersistentVector(null, 2, 5, cljs.core.Pe
 (datascript.built_ins._get_some.cljs$lang$maxFixedArity = (2));
 
 /** @this {Function} */
-(datascript.built_ins._get_some.cljs$lang$applyTo = (function (seq55768){
-var G__55769 = cljs.core.first(seq55768);
-var seq55768__$1 = cljs.core.next(seq55768);
-var G__55770 = cljs.core.first(seq55768__$1);
-var seq55768__$2 = cljs.core.next(seq55768__$1);
+(datascript.built_ins._get_some.cljs$lang$applyTo = (function (seq55659){
+var G__55660 = cljs.core.first(seq55659);
+var seq55659__$1 = cljs.core.next(seq55659);
+var G__55661 = cljs.core.first(seq55659__$1);
+var seq55659__$2 = cljs.core.next(seq55659__$1);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__55769,G__55770,seq55768__$2);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__55660,G__55661,seq55659__$2);
 }));
 
 datascript.built_ins._missing_QMARK_ = (function datascript$built_ins$_missing_QMARK_(db,e,a){
@@ -101,14 +101,14 @@ return (cljs.core.get.cljs$core$IFn$_invoke$arity$2(datascript.impl.entity.entit
 });
 datascript.built_ins.and_fn = (function datascript$built_ins$and_fn(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___55856 = arguments.length;
-var i__5898__auto___55857 = (0);
+var len__5897__auto___55962 = arguments.length;
+var i__5898__auto___55963 = (0);
 while(true){
-if((i__5898__auto___55857 < len__5897__auto___55856)){
-args__5903__auto__.push((arguments[i__5898__auto___55857]));
+if((i__5898__auto___55963 < len__5897__auto___55962)){
+args__5903__auto__.push((arguments[i__5898__auto___55963]));
 
-var G__55858 = (i__5898__auto___55857 + (1));
-i__5898__auto___55857 = G__55858;
+var G__55964 = (i__5898__auto___55963 + (1));
+i__5898__auto___55963 = G__55964;
 continue;
 } else {
 }
@@ -132,21 +132,21 @@ return cljs.core.reduced(b);
 (datascript.built_ins.and_fn.cljs$lang$maxFixedArity = (0));
 
 /** @this {Function} */
-(datascript.built_ins.and_fn.cljs$lang$applyTo = (function (seq55777){
+(datascript.built_ins.and_fn.cljs$lang$applyTo = (function (seq55670){
 var self__5883__auto__ = this;
-return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq55777));
+return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq55670));
 }));
 
 datascript.built_ins.or_fn = (function datascript$built_ins$or_fn(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___55859 = arguments.length;
-var i__5898__auto___55860 = (0);
+var len__5897__auto___55965 = arguments.length;
+var i__5898__auto___55966 = (0);
 while(true){
-if((i__5898__auto___55860 < len__5897__auto___55859)){
-args__5903__auto__.push((arguments[i__5898__auto___55860]));
+if((i__5898__auto___55966 < len__5897__auto___55965)){
+args__5903__auto__.push((arguments[i__5898__auto___55966]));
 
-var G__55861 = (i__5898__auto___55860 + (1));
-i__5898__auto___55860 = G__55861;
+var G__55967 = (i__5898__auto___55966 + (1));
+i__5898__auto___55966 = G__55967;
 continue;
 } else {
 }
@@ -170,14 +170,14 @@ return b;
 (datascript.built_ins.or_fn.cljs$lang$maxFixedArity = (0));
 
 /** @this {Function} */
-(datascript.built_ins.or_fn.cljs$lang$applyTo = (function (seq55778){
+(datascript.built_ins.or_fn.cljs$lang$applyTo = (function (seq55672){
 var self__5883__auto__ = this;
-return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq55778));
+return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq55672));
 }));
 
 datascript.built_ins.less = (function datascript$built_ins$less(var_args){
-var G__55784 = arguments.length;
-switch (G__55784) {
+var G__55704 = arguments.length;
+switch (G__55704) {
 case 1:
 return datascript.built_ins.less.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -188,14 +188,14 @@ return datascript.built_ins.less.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),
 break;
 default:
 var args_arr__5922__auto__ = [];
-var len__5897__auto___55863 = arguments.length;
-var i__5898__auto___55864 = (0);
+var len__5897__auto___55969 = arguments.length;
+var i__5898__auto___55970 = (0);
 while(true){
-if((i__5898__auto___55864 < len__5897__auto___55863)){
-args_arr__5922__auto__.push((arguments[i__5898__auto___55864]));
+if((i__5898__auto___55970 < len__5897__auto___55969)){
+args_arr__5922__auto__.push((arguments[i__5898__auto___55970]));
 
-var G__55865 = (i__5898__auto___55864 + (1));
-i__5898__auto___55864 = G__55865;
+var G__55971 = (i__5898__auto___55970 + (1));
+i__5898__auto___55970 = G__55971;
 continue;
 } else {
 }
@@ -220,12 +220,12 @@ return (datascript.db.value_compare(x,y) < (0));
 while(true){
 if(datascript.built_ins.less.cljs$core$IFn$_invoke$arity$2(x,y)){
 if(cljs.core.next(more)){
-var G__55867 = y;
-var G__55868 = cljs.core.first(more);
-var G__55869 = cljs.core.next(more);
-x = G__55867;
-y = G__55868;
-more = G__55869;
+var G__55973 = y;
+var G__55974 = cljs.core.first(more);
+var G__55975 = cljs.core.next(more);
+x = G__55973;
+y = G__55974;
+more = G__55975;
 continue;
 } else {
 return datascript.built_ins.less.cljs$core$IFn$_invoke$arity$2(y,cljs.core.first(more));
@@ -238,20 +238,20 @@ break;
 }));
 
 /** @this {Function} */
-(datascript.built_ins.less.cljs$lang$applyTo = (function (seq55781){
-var G__55782 = cljs.core.first(seq55781);
-var seq55781__$1 = cljs.core.next(seq55781);
-var G__55783 = cljs.core.first(seq55781__$1);
-var seq55781__$2 = cljs.core.next(seq55781__$1);
+(datascript.built_ins.less.cljs$lang$applyTo = (function (seq55701){
+var G__55702 = cljs.core.first(seq55701);
+var seq55701__$1 = cljs.core.next(seq55701);
+var G__55703 = cljs.core.first(seq55701__$1);
+var seq55701__$2 = cljs.core.next(seq55701__$1);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__55782,G__55783,seq55781__$2);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__55702,G__55703,seq55701__$2);
 }));
 
 (datascript.built_ins.less.cljs$lang$maxFixedArity = (2));
 
 datascript.built_ins.greater = (function datascript$built_ins$greater(var_args){
-var G__55790 = arguments.length;
-switch (G__55790) {
+var G__55771 = arguments.length;
+switch (G__55771) {
 case 1:
 return datascript.built_ins.greater.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -262,14 +262,14 @@ return datascript.built_ins.greater.cljs$core$IFn$_invoke$arity$2((arguments[(0)
 break;
 default:
 var args_arr__5922__auto__ = [];
-var len__5897__auto___55871 = arguments.length;
-var i__5898__auto___55872 = (0);
+var len__5897__auto___55983 = arguments.length;
+var i__5898__auto___55984 = (0);
 while(true){
-if((i__5898__auto___55872 < len__5897__auto___55871)){
-args_arr__5922__auto__.push((arguments[i__5898__auto___55872]));
+if((i__5898__auto___55984 < len__5897__auto___55983)){
+args_arr__5922__auto__.push((arguments[i__5898__auto___55984]));
 
-var G__55873 = (i__5898__auto___55872 + (1));
-i__5898__auto___55872 = G__55873;
+var G__55985 = (i__5898__auto___55984 + (1));
+i__5898__auto___55984 = G__55985;
 continue;
 } else {
 }
@@ -294,12 +294,12 @@ return (datascript.db.value_compare(x,y) > (0));
 while(true){
 if(datascript.built_ins.greater.cljs$core$IFn$_invoke$arity$2(x,y)){
 if(cljs.core.next(more)){
-var G__55876 = y;
-var G__55877 = cljs.core.first(more);
-var G__55878 = cljs.core.next(more);
-x = G__55876;
-y = G__55877;
-more = G__55878;
+var G__55986 = y;
+var G__55987 = cljs.core.first(more);
+var G__55988 = cljs.core.next(more);
+x = G__55986;
+y = G__55987;
+more = G__55988;
 continue;
 } else {
 return datascript.built_ins.greater.cljs$core$IFn$_invoke$arity$2(y,cljs.core.first(more));
@@ -312,20 +312,20 @@ break;
 }));
 
 /** @this {Function} */
-(datascript.built_ins.greater.cljs$lang$applyTo = (function (seq55787){
-var G__55788 = cljs.core.first(seq55787);
-var seq55787__$1 = cljs.core.next(seq55787);
-var G__55789 = cljs.core.first(seq55787__$1);
-var seq55787__$2 = cljs.core.next(seq55787__$1);
+(datascript.built_ins.greater.cljs$lang$applyTo = (function (seq55764){
+var G__55765 = cljs.core.first(seq55764);
+var seq55764__$1 = cljs.core.next(seq55764);
+var G__55766 = cljs.core.first(seq55764__$1);
+var seq55764__$2 = cljs.core.next(seq55764__$1);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__55788,G__55789,seq55787__$2);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__55765,G__55766,seq55764__$2);
 }));
 
 (datascript.built_ins.greater.cljs$lang$maxFixedArity = (2));
 
 datascript.built_ins.less_equal = (function datascript$built_ins$less_equal(var_args){
-var G__55795 = arguments.length;
-switch (G__55795) {
+var G__55818 = arguments.length;
+switch (G__55818) {
 case 1:
 return datascript.built_ins.less_equal.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -336,14 +336,14 @@ return datascript.built_ins.less_equal.cljs$core$IFn$_invoke$arity$2((arguments[
 break;
 default:
 var args_arr__5922__auto__ = [];
-var len__5897__auto___55886 = arguments.length;
-var i__5898__auto___55887 = (0);
+var len__5897__auto___55990 = arguments.length;
+var i__5898__auto___55991 = (0);
 while(true){
-if((i__5898__auto___55887 < len__5897__auto___55886)){
-args_arr__5922__auto__.push((arguments[i__5898__auto___55887]));
+if((i__5898__auto___55991 < len__5897__auto___55990)){
+args_arr__5922__auto__.push((arguments[i__5898__auto___55991]));
 
-var G__55892 = (i__5898__auto___55887 + (1));
-i__5898__auto___55887 = G__55892;
+var G__55992 = (i__5898__auto___55991 + (1));
+i__5898__auto___55991 = G__55992;
 continue;
 } else {
 }
@@ -368,12 +368,12 @@ return (!((datascript.db.value_compare(x,y) > (0))));
 while(true){
 if(datascript.built_ins.less_equal.cljs$core$IFn$_invoke$arity$2(x,y)){
 if(cljs.core.next(more)){
-var G__55902 = y;
-var G__55903 = cljs.core.first(more);
-var G__55904 = cljs.core.next(more);
-x = G__55902;
-y = G__55903;
-more = G__55904;
+var G__55993 = y;
+var G__55994 = cljs.core.first(more);
+var G__55995 = cljs.core.next(more);
+x = G__55993;
+y = G__55994;
+more = G__55995;
 continue;
 } else {
 return datascript.built_ins.less_equal.cljs$core$IFn$_invoke$arity$2(y,cljs.core.first(more));
@@ -386,20 +386,20 @@ break;
 }));
 
 /** @this {Function} */
-(datascript.built_ins.less_equal.cljs$lang$applyTo = (function (seq55792){
-var G__55793 = cljs.core.first(seq55792);
-var seq55792__$1 = cljs.core.next(seq55792);
-var G__55794 = cljs.core.first(seq55792__$1);
-var seq55792__$2 = cljs.core.next(seq55792__$1);
+(datascript.built_ins.less_equal.cljs$lang$applyTo = (function (seq55787){
+var G__55788 = cljs.core.first(seq55787);
+var seq55787__$1 = cljs.core.next(seq55787);
+var G__55789 = cljs.core.first(seq55787__$1);
+var seq55787__$2 = cljs.core.next(seq55787__$1);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__55793,G__55794,seq55792__$2);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__55788,G__55789,seq55787__$2);
 }));
 
 (datascript.built_ins.less_equal.cljs$lang$maxFixedArity = (2));
 
 datascript.built_ins.greater_equal = (function datascript$built_ins$greater_equal(var_args){
-var G__55800 = arguments.length;
-switch (G__55800) {
+var G__55831 = arguments.length;
+switch (G__55831) {
 case 1:
 return datascript.built_ins.greater_equal.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -410,14 +410,14 @@ return datascript.built_ins.greater_equal.cljs$core$IFn$_invoke$arity$2((argumen
 break;
 default:
 var args_arr__5922__auto__ = [];
-var len__5897__auto___55911 = arguments.length;
-var i__5898__auto___55912 = (0);
+var len__5897__auto___55997 = arguments.length;
+var i__5898__auto___55998 = (0);
 while(true){
-if((i__5898__auto___55912 < len__5897__auto___55911)){
-args_arr__5922__auto__.push((arguments[i__5898__auto___55912]));
+if((i__5898__auto___55998 < len__5897__auto___55997)){
+args_arr__5922__auto__.push((arguments[i__5898__auto___55998]));
 
-var G__55913 = (i__5898__auto___55912 + (1));
-i__5898__auto___55912 = G__55913;
+var G__55999 = (i__5898__auto___55998 + (1));
+i__5898__auto___55998 = G__55999;
 continue;
 } else {
 }
@@ -442,12 +442,12 @@ return (!((datascript.db.value_compare(x,y) < (0))));
 while(true){
 if(datascript.built_ins.greater_equal.cljs$core$IFn$_invoke$arity$2(x,y)){
 if(cljs.core.next(more)){
-var G__55919 = y;
-var G__55920 = cljs.core.first(more);
-var G__55921 = cljs.core.next(more);
-x = G__55919;
-y = G__55920;
-more = G__55921;
+var G__56003 = y;
+var G__56004 = cljs.core.first(more);
+var G__56005 = cljs.core.next(more);
+x = G__56003;
+y = G__56004;
+more = G__56005;
 continue;
 } else {
 return datascript.built_ins.greater_equal.cljs$core$IFn$_invoke$arity$2(y,cljs.core.first(more));
@@ -460,13 +460,13 @@ break;
 }));
 
 /** @this {Function} */
-(datascript.built_ins.greater_equal.cljs$lang$applyTo = (function (seq55797){
-var G__55798 = cljs.core.first(seq55797);
-var seq55797__$1 = cljs.core.next(seq55797);
-var G__55799 = cljs.core.first(seq55797__$1);
-var seq55797__$2 = cljs.core.next(seq55797__$1);
+(datascript.built_ins.greater_equal.cljs$lang$applyTo = (function (seq55826){
+var G__55827 = cljs.core.first(seq55826);
+var seq55826__$1 = cljs.core.next(seq55826);
+var G__55828 = cljs.core.first(seq55826__$1);
+var seq55826__$2 = cljs.core.next(seq55826__$1);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__55798,G__55799,seq55797__$2);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__55827,G__55828,seq55826__$2);
 }));
 
 (datascript.built_ins.greater_equal.cljs$lang$maxFixedArity = (2));
@@ -482,35 +482,35 @@ datascript.built_ins.aggregate_median = (function datascript$built_ins$aggregate
 var terms = cljs.core.sort.cljs$core$IFn$_invoke$arity$1(coll);
 var size = cljs.core.count(coll);
 var med = (size >> (1));
-var G__55801 = cljs.core.nth.cljs$core$IFn$_invoke$arity$2(terms,med);
+var G__55851 = cljs.core.nth.cljs$core$IFn$_invoke$arity$2(terms,med);
 if(cljs.core.even_QMARK_(size)){
-return ((G__55801 + cljs.core.nth.cljs$core$IFn$_invoke$arity$2(terms,(med - (1)))) / (2));
+return ((G__55851 + cljs.core.nth.cljs$core$IFn$_invoke$arity$2(terms,(med - (1)))) / (2));
 } else {
-return G__55801;
+return G__55851;
 }
 });
 datascript.built_ins.aggregate_variance = (function datascript$built_ins$aggregate_variance(coll){
 var mean = datascript.built_ins.aggregate_avg(coll);
-var sum = datascript.built_ins.aggregate_sum((function (){var iter__5649__auto__ = (function datascript$built_ins$aggregate_variance_$_iter__55802(s__55803){
+var sum = datascript.built_ins.aggregate_sum((function (){var iter__5649__auto__ = (function datascript$built_ins$aggregate_variance_$_iter__55852(s__55853){
 return (new cljs.core.LazySeq(null,(function (){
-var s__55803__$1 = s__55803;
+var s__55853__$1 = s__55853;
 while(true){
-var temp__5825__auto__ = cljs.core.seq(s__55803__$1);
+var temp__5825__auto__ = cljs.core.seq(s__55853__$1);
 if(temp__5825__auto__){
-var s__55803__$2 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(s__55803__$2)){
-var c__5647__auto__ = cljs.core.chunk_first(s__55803__$2);
+var s__55853__$2 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(s__55853__$2)){
+var c__5647__auto__ = cljs.core.chunk_first(s__55853__$2);
 var size__5648__auto__ = cljs.core.count(c__5647__auto__);
-var b__55805 = cljs.core.chunk_buffer(size__5648__auto__);
-if((function (){var i__55804 = (0);
+var b__55855 = cljs.core.chunk_buffer(size__5648__auto__);
+if((function (){var i__55854 = (0);
 while(true){
-if((i__55804 < size__5648__auto__)){
-var x = cljs.core._nth(c__5647__auto__,i__55804);
+if((i__55854 < size__5648__auto__)){
+var x = cljs.core._nth(c__5647__auto__,i__55854);
 var delta = (x - mean);
-cljs.core.chunk_append(b__55805,(delta * delta));
+cljs.core.chunk_append(b__55855,(delta * delta));
 
-var G__55930 = (i__55804 + (1));
-i__55804 = G__55930;
+var G__56013 = (i__55854 + (1));
+i__55854 = G__56013;
 continue;
 } else {
 return true;
@@ -518,14 +518,14 @@ return true;
 break;
 }
 })()){
-return cljs.core.chunk_cons(cljs.core.chunk(b__55805),datascript$built_ins$aggregate_variance_$_iter__55802(cljs.core.chunk_rest(s__55803__$2)));
+return cljs.core.chunk_cons(cljs.core.chunk(b__55855),datascript$built_ins$aggregate_variance_$_iter__55852(cljs.core.chunk_rest(s__55853__$2)));
 } else {
-return cljs.core.chunk_cons(cljs.core.chunk(b__55805),null);
+return cljs.core.chunk_cons(cljs.core.chunk(b__55855),null);
 }
 } else {
-var x = cljs.core.first(s__55803__$2);
+var x = cljs.core.first(s__55853__$2);
 var delta = (x - mean);
-return cljs.core.cons((delta * delta),datascript$built_ins$aggregate_variance_$_iter__55802(cljs.core.rest(s__55803__$2)));
+return cljs.core.cons((delta * delta),datascript$built_ins$aggregate_variance_$_iter__55852(cljs.core.rest(s__55853__$2)));
 }
 } else {
 return null;
@@ -542,8 +542,8 @@ datascript.built_ins.aggregate_stddev = (function datascript$built_ins$aggregate
 return Math.sqrt(datascript.built_ins.aggregate_variance(coll));
 });
 datascript.built_ins.aggregate_min = (function datascript$built_ins$aggregate_min(var_args){
-var G__55808 = arguments.length;
-switch (G__55808) {
+var G__55875 = arguments.length;
+switch (G__55875) {
 case 1:
 return datascript.built_ins.aggregate_min.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -586,8 +586,8 @@ return acc;
 (datascript.built_ins.aggregate_min.cljs$lang$maxFixedArity = 2);
 
 datascript.built_ins.aggregate_max = (function datascript$built_ins$aggregate_max(var_args){
-var G__55810 = arguments.length;
-switch (G__55810) {
+var G__55884 = arguments.length;
+switch (G__55884) {
 case 1:
 return datascript.built_ins.aggregate_max.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -630,8 +630,8 @@ return acc;
 (datascript.built_ins.aggregate_max.cljs$lang$maxFixedArity = 2);
 
 datascript.built_ins.aggregate_rand = (function datascript$built_ins$aggregate_rand(var_args){
-var G__55812 = arguments.length;
-switch (G__55812) {
+var G__55889 = arguments.length;
+switch (G__55889) {
 case 1:
 return datascript.built_ins.aggregate_rand.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 

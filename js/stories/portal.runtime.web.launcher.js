@@ -72,8 +72,8 @@ if((typeof portal !== 'undefined') && (typeof portal.runtime !== 'undefined') &&
 portal.runtime.web.launcher.code_url = portal.runtime.web.launcher.str__GT_src(portal.runtime.web.launcher.code,"text/javascript");
 }
 portal.runtime.web.launcher.not_found = (function portal$runtime$web$launcher$not_found(_request,done){
-var G__50427 = new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"status","status",-1997798413),new cljs.core.Keyword(null,"not-found","not-found",-629079980)], null);
-return (done.cljs$core$IFn$_invoke$arity$1 ? done.cljs$core$IFn$_invoke$arity$1(G__50427) : done.call(null,G__50427));
+var G__50471 = new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"status","status",-1997798413),new cljs.core.Keyword(null,"not-found","not-found",-629079980)], null);
+return (done.cljs$core$IFn$_invoke$arity$1 ? done.cljs$core$IFn$_invoke$arity$1(G__50471) : done.call(null,G__50471));
 });
 portal.runtime.web.launcher.send_BANG_ = (function portal$runtime$web$launcher$send_BANG_(message){
 return (new Promise((function (resolve,_reject){
@@ -86,17 +86,17 @@ cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$2(portal.runtime.web.client.ses
 } else {
 }
 
-var _STAR_session_STAR__orig_val__50429 = portal.runtime._STAR_session_STAR_;
-var _STAR_session_STAR__temp_val__50430 = session;
-(portal.runtime._STAR_session_STAR_ = _STAR_session_STAR__temp_val__50430);
+var _STAR_session_STAR__orig_val__50476 = portal.runtime._STAR_session_STAR_;
+var _STAR_session_STAR__temp_val__50477 = session;
+(portal.runtime._STAR_session_STAR_ = _STAR_session_STAR__temp_val__50477);
 
-try{var G__50431 = body;
-var G__50432 = (function (p1__50428_SHARP_){
-var G__50433 = portal.runtime.write(cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(p1__50428_SHARP_,new cljs.core.Keyword("portal.rpc","id","portal.rpc/id",-1119763215),id),session);
-return (resolve.cljs$core$IFn$_invoke$arity$1 ? resolve.cljs$core$IFn$_invoke$arity$1(G__50433) : resolve.call(null,G__50433));
+try{var G__50478 = body;
+var G__50479 = (function (p1__50472_SHARP_){
+var G__50480 = portal.runtime.write(cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(p1__50472_SHARP_,new cljs.core.Keyword("portal.rpc","id","portal.rpc/id",-1119763215),id),session);
+return (resolve.cljs$core$IFn$_invoke$arity$1 ? resolve.cljs$core$IFn$_invoke$arity$1(G__50480) : resolve.call(null,G__50480));
 });
-return (f.cljs$core$IFn$_invoke$arity$2 ? f.cljs$core$IFn$_invoke$arity$2(G__50431,G__50432) : f.call(null,G__50431,G__50432));
-}finally {(portal.runtime._STAR_session_STAR_ = _STAR_session_STAR__orig_val__50429);
+return (f.cljs$core$IFn$_invoke$arity$2 ? f.cljs$core$IFn$_invoke$arity$2(G__50478,G__50479) : f.call(null,G__50478,G__50479));
+}finally {(portal.runtime._STAR_session_STAR_ = _STAR_session_STAR__orig_val__50476);
 }})));
 });
 portal.runtime.web.launcher.get_session = (function portal$runtime$web$launcher$get_session(){
@@ -107,9 +107,9 @@ return cljs.core.subs.cljs$core$IFn$_invoke$arity$2(window.location.search,(1));
 }
 });
 portal.runtime.web.launcher.main_js = (function portal$runtime$web$launcher$main_js(options){
-var G__50434 = new cljs.core.Keyword(null,"mode","mode",654403691).cljs$core$IFn$_invoke$arity$1(options);
-var G__50434__$1 = (((G__50434 instanceof cljs.core.Keyword))?G__50434.fqn:null);
-switch (G__50434__$1) {
+var G__50481 = new cljs.core.Keyword(null,"mode","mode",654403691).cljs$core$IFn$_invoke$arity$1(options);
+var G__50481__$1 = (((G__50481 instanceof cljs.core.Keyword))?G__50481.fqn:null);
+switch (G__50481__$1) {
 case "dev":
 return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(window.location.origin)+"/main.js?"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(portal.runtime.web.launcher.get_session()));
 
@@ -153,16 +153,16 @@ return (f.cljs$core$IFn$_invoke$arity$0 ? f.cljs$core$IFn$_invoke$arity$0() : f.
 return null;
 }
 });
-portal.runtime.web.launcher.open_iframe = (function portal$runtime$web$launcher$open_iframe(p__50435,url){
-var map__50436 = p__50435;
-var map__50436__$1 = cljs.core.__destructure_map(map__50436);
-var iframe_parent = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50436__$1,new cljs.core.Keyword(null,"iframe-parent","iframe-parent",-2133134058));
-var iframe = (function (){var G__50437 = document.createElement("iframe");
-G__50437.setAttribute("src",url);
+portal.runtime.web.launcher.open_iframe = (function portal$runtime$web$launcher$open_iframe(p__50492,url){
+var map__50493 = p__50492;
+var map__50493__$1 = cljs.core.__destructure_map(map__50493);
+var iframe_parent = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__50493__$1,new cljs.core.Keyword(null,"iframe-parent","iframe-parent",-2133134058));
+var iframe = (function (){var G__50494 = document.createElement("iframe");
+G__50494.setAttribute("src",url);
 
-G__50437.setAttribute("style","width: 100%; height: 100%; border: 0");
+G__50494.setAttribute("style","width: 100%; height: 100%; border: 0");
 
-return G__50437;
+return G__50494;
 })();
 iframe_parent.appendChild(iframe);
 
@@ -175,17 +175,17 @@ cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$4(portal.runtime.sessions,cljs.
 
 cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$2(portal.runtime.web.client.session,portal.runtime.open_session);
 
-var options_51101__$1 = cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([options,cljs.core.deref(portal.runtime.default_options)], 0));
-var url_51102 = portal.runtime.web.launcher.str__GT_src(portal.runtime.index.html(new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"code-url","code-url",532390406),portal.runtime.web.launcher.main_js(options_51101__$1),new cljs.core.Keyword(null,"platform","platform",-1086422114),"web"], null)),"text/html");
-var G__50438_51104 = new cljs.core.Keyword(null,"launcher","launcher",-1380803777).cljs$core$IFn$_invoke$arity$1(options_51101__$1);
-var G__50438_51105__$1 = (((G__50438_51104 instanceof cljs.core.Keyword))?G__50438_51104.fqn:null);
-switch (G__50438_51105__$1) {
+var options_51454__$1 = cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([options,cljs.core.deref(portal.runtime.default_options)], 0));
+var url_51455 = portal.runtime.web.launcher.str__GT_src(portal.runtime.index.html(new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"code-url","code-url",532390406),portal.runtime.web.launcher.main_js(options_51454__$1),new cljs.core.Keyword(null,"platform","platform",-1086422114),"web"], null)),"text/html");
+var G__50501_51456 = new cljs.core.Keyword(null,"launcher","launcher",-1380803777).cljs$core$IFn$_invoke$arity$1(options_51454__$1);
+var G__50501_51457__$1 = (((G__50501_51456 instanceof cljs.core.Keyword))?G__50501_51456.fqn:null);
+switch (G__50501_51457__$1) {
 case "iframe":
-portal.runtime.web.launcher.open_iframe(options_51101__$1,url_51102);
+portal.runtime.web.launcher.open_iframe(options_51454__$1,url_51455);
 
 break;
 default:
-portal.runtime.web.launcher.open_window(options_51101__$1,url_51102);
+portal.runtime.web.launcher.open_window(options_51454__$1,url_51455);
 
 }
 

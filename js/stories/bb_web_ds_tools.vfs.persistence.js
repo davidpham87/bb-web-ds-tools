@@ -78,7 +78,7 @@ return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"ok
 return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"error","error",-978969032),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword("error","type","error/type",1532272548),new cljs.core.Keyword("vfs","invalid-persisted-data","vfs/invalid-persisted-data",1647744861),new cljs.core.Keyword("error","message","error/message",-502809098),"Persisted VFS failed schema validation."], null)], null);
 }
 }
-}catch (e49433){var e = e49433;
+}catch (e49435){var e = e49435;
 return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"error","error",-978969032),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword("error","type","error/type",1532272548),new cljs.core.Keyword("vfs","decode-error","vfs/decode-error",-453980502),new cljs.core.Keyword("error","message","error/message",-502809098),(""+"Failed to decode persisted VFS: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(e))], null)], null);
 }}
 });
@@ -93,7 +93,7 @@ localStorage.setItem(bb_web_ds_tools.vfs.persistence.storage_key,bb_web_ds_tools
 }
 
 return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"ok","ok",967785236),true], null);
-}catch (e49501){var e = e49501;
+}catch (e49465){var e = e49465;
 return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"error","error",-978969032),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword("error","type","error/type",1532272548),new cljs.core.Keyword("vfs","storage-write-error","vfs/storage-write-error",9549259),new cljs.core.Keyword("error","message","error/message",-502809098),(""+"Failed to persist VFS: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(e))], null)], null);
 }});
 /**
@@ -106,7 +106,7 @@ return bb_web_ds_tools.vfs.persistence.decode_vfs(localStorage.getItem(bb_web_ds
 } else {
 return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"error","error",-978969032),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword("error","type","error/type",1532272548),new cljs.core.Keyword("vfs","no-storage","vfs/no-storage",-1062847390),new cljs.core.Keyword("error","message","error/message",-502809098),"localStorage unavailable."], null)], null);
 }
-}catch (e49514){var e = e49514;
+}catch (e49521){var e = e49521;
 return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"error","error",-978969032),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword("error","type","error/type",1532272548),new cljs.core.Keyword("vfs","storage-read-error","vfs/storage-read-error",-287439339),new cljs.core.Keyword("error","message","error/message",-502809098),(""+"Failed to read persisted VFS: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(e))], null)], null);
 }});
 /**
@@ -119,7 +119,7 @@ localStorage.removeItem(bb_web_ds_tools.vfs.persistence.storage_key);
 }
 
 return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"ok","ok",967785236),true], null);
-}catch (e49515){var _ = e49515;
+}catch (e49540){var _ = e49540;
 return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"ok","ok",967785236),false], null);
 }});
 

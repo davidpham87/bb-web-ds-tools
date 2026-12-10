@@ -124,8 +124,8 @@ return null;
  * Recursively merge values based on the information in their metadata.
  */
 meta_merge.core.meta_merge = (function meta_merge$core$meta_merge(var_args){
-var G__28071 = arguments.length;
-switch (G__28071) {
+var G__28123 = arguments.length;
+switch (G__28123) {
 case 0:
 return meta_merge.core.meta_merge.cljs$core$IFn$_invoke$arity$0();
 
@@ -140,14 +140,14 @@ return meta_merge.core.meta_merge.cljs$core$IFn$_invoke$arity$2((arguments[(0)])
 break;
 default:
 var args_arr__5922__auto__ = [];
-var len__5897__auto___28081 = arguments.length;
-var i__5898__auto___28082 = (0);
+var len__5897__auto___28125 = arguments.length;
+var i__5898__auto___28126 = (0);
 while(true){
-if((i__5898__auto___28082 < len__5897__auto___28081)){
-args_arr__5922__auto__.push((arguments[i__5898__auto___28082]));
+if((i__5898__auto___28126 < len__5897__auto___28125)){
+args_arr__5922__auto__.push((arguments[i__5898__auto___28126]));
 
-var G__28083 = (i__5898__auto___28082 + (1));
-i__5898__auto___28082 = G__28083;
+var G__28127 = (i__5898__auto___28126 + (1));
+i__5898__auto___28126 = G__28127;
 continue;
 } else {
 }
@@ -204,13 +204,13 @@ return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3(meta_merge.core.meta_merge
 }));
 
 /** @this {Function} */
-(meta_merge.core.meta_merge.cljs$lang$applyTo = (function (seq28068){
-var G__28069 = cljs.core.first(seq28068);
-var seq28068__$1 = cljs.core.next(seq28068);
-var G__28070 = cljs.core.first(seq28068__$1);
-var seq28068__$2 = cljs.core.next(seq28068__$1);
+(meta_merge.core.meta_merge.cljs$lang$applyTo = (function (seq28120){
+var G__28121 = cljs.core.first(seq28120);
+var seq28120__$1 = cljs.core.next(seq28120);
+var G__28122 = cljs.core.first(seq28120__$1);
+var seq28120__$2 = cljs.core.next(seq28120__$1);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__28069,G__28070,seq28068__$2);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__28121,G__28122,seq28120__$2);
 }));
 
 (meta_merge.core.meta_merge.cljs$lang$maxFixedArity = (2));

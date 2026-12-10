@@ -43,14 +43,14 @@ $CLJS.SHADOW_ENV.setLoaded("camel_snake_kebab.internals.misc.js");
 goog.provide('camel_snake_kebab.internals.misc');
 camel_snake_kebab.internals.misc.convert_case = (function camel_snake_kebab$internals$misc$convert_case(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___48910 = arguments.length;
-var i__5898__auto___48911 = (0);
+var len__5897__auto___48927 = arguments.length;
+var i__5898__auto___48928 = (0);
 while(true){
-if((i__5898__auto___48911 < len__5897__auto___48910)){
-args__5903__auto__.push((arguments[i__5898__auto___48911]));
+if((i__5898__auto___48928 < len__5897__auto___48927)){
+args__5903__auto__.push((arguments[i__5898__auto___48928]));
 
-var G__48912 = (i__5898__auto___48911 + (1));
-i__5898__auto___48911 = G__48912;
+var G__48929 = (i__5898__auto___48928 + (1));
+i__5898__auto___48928 = G__48929;
 continue;
 } else {
 }
@@ -61,18 +61,18 @@ var argseq__5904__auto__ = ((((4) < args__5903__auto__.length))?(new cljs.core.I
 return camel_snake_kebab.internals.misc.convert_case.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),(arguments[(1)]),(arguments[(2)]),(arguments[(3)]),argseq__5904__auto__);
 });
 
-(camel_snake_kebab.internals.misc.convert_case.cljs$core$IFn$_invoke$arity$variadic = (function (first_fn,rest_fn,sep,s,p__48880){
-var map__48881 = p__48880;
-var map__48881__$1 = cljs.core.__destructure_map(map__48881);
-var separator = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__48881__$1,new cljs.core.Keyword(null,"separator","separator",-1628749125),camel_snake_kebab.internals.string_separator.generic_separator);
+(camel_snake_kebab.internals.misc.convert_case.cljs$core$IFn$_invoke$arity$variadic = (function (first_fn,rest_fn,sep,s,p__48899){
+var map__48901 = p__48899;
+var map__48901__$1 = cljs.core.__destructure_map(map__48901);
+var separator = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__48901__$1,new cljs.core.Keyword(null,"separator","separator",-1628749125),camel_snake_kebab.internals.string_separator.generic_separator);
 var temp__5823__auto__ = cljs.core.seq(camel_snake_kebab.internals.string_separator.split(separator,s));
 if(temp__5823__auto__){
-var vec__48886 = temp__5823__auto__;
-var seq__48887 = cljs.core.seq(vec__48886);
-var first__48888 = cljs.core.first(seq__48887);
-var seq__48887__$1 = cljs.core.next(seq__48887);
-var first = first__48888;
-var rest = seq__48887__$1;
+var vec__48903 = temp__5823__auto__;
+var seq__48904 = cljs.core.seq(vec__48903);
+var first__48905 = cljs.core.first(seq__48904);
+var seq__48904__$1 = cljs.core.next(seq__48904);
+var first = first__48905;
+var rest = seq__48904__$1;
 return clojure.string.join.cljs$core$IFn$_invoke$arity$2(sep,cljs.core.cons((first_fn.cljs$core$IFn$_invoke$arity$1 ? first_fn.cljs$core$IFn$_invoke$arity$1(first) : first_fn.call(null,first)),cljs.core.map.cljs$core$IFn$_invoke$arity$2(rest_fn,rest)));
 } else {
 return "";
@@ -82,23 +82,23 @@ return "";
 (camel_snake_kebab.internals.misc.convert_case.cljs$lang$maxFixedArity = (4));
 
 /** @this {Function} */
-(camel_snake_kebab.internals.misc.convert_case.cljs$lang$applyTo = (function (seq48873){
-var G__48874 = cljs.core.first(seq48873);
-var seq48873__$1 = cljs.core.next(seq48873);
-var G__48875 = cljs.core.first(seq48873__$1);
-var seq48873__$2 = cljs.core.next(seq48873__$1);
-var G__48876 = cljs.core.first(seq48873__$2);
-var seq48873__$3 = cljs.core.next(seq48873__$2);
-var G__48877 = cljs.core.first(seq48873__$3);
-var seq48873__$4 = cljs.core.next(seq48873__$3);
+(camel_snake_kebab.internals.misc.convert_case.cljs$lang$applyTo = (function (seq48892){
+var G__48893 = cljs.core.first(seq48892);
+var seq48892__$1 = cljs.core.next(seq48892);
+var G__48895 = cljs.core.first(seq48892__$1);
+var seq48892__$2 = cljs.core.next(seq48892__$1);
+var G__48896 = cljs.core.first(seq48892__$2);
+var seq48892__$3 = cljs.core.next(seq48892__$2);
+var G__48897 = cljs.core.first(seq48892__$3);
+var seq48892__$4 = cljs.core.next(seq48892__$3);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__48874,G__48875,G__48876,G__48877,seq48873__$4);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__48893,G__48895,G__48896,G__48897,seq48892__$4);
 }));
 
 camel_snake_kebab.internals.misc.upper_case_http_headers = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 13, ["WWW",null,"TE",null,"CSP",null,"CPU",null,"IP",null,"WAP",null,"HTTP",null,"DNT",null,"UA",null,"ATT",null,"SSL",null,"MD5",null,"XSS",null], null), null);
 camel_snake_kebab.internals.misc.capitalize_http_header = (function camel_snake_kebab$internals$misc$capitalize_http_header(s){
-var or__5162__auto__ = (function (){var G__48891 = clojure.string.upper_case(s);
-return (camel_snake_kebab.internals.misc.upper_case_http_headers.cljs$core$IFn$_invoke$arity$1 ? camel_snake_kebab.internals.misc.upper_case_http_headers.cljs$core$IFn$_invoke$arity$1(G__48891) : camel_snake_kebab.internals.misc.upper_case_http_headers.call(null,G__48891));
+var or__5162__auto__ = (function (){var G__48924 = clojure.string.upper_case(s);
+return (camel_snake_kebab.internals.misc.upper_case_http_headers.cljs$core$IFn$_invoke$arity$1 ? camel_snake_kebab.internals.misc.upper_case_http_headers.cljs$core$IFn$_invoke$arity$1(G__48924) : camel_snake_kebab.internals.misc.upper_case_http_headers.call(null,G__48924));
 })();
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;

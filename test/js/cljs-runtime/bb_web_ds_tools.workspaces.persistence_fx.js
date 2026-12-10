@@ -49,87 +49,87 @@ bb_web_ds_tools.workspaces.persistence_fx.persist_all_BANG_ = (function bb_web_d
 bb_web_ds_tools.workspaces.persistence_fx.create_tables_BANG_(db);
 
 var snapshot = cljs.core.deref(bb_web_ds_tools.workspaces.core.conn);
-var workspaces = (function (){var G__59297 = new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"find","find",496279456),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [cljs.core.list(new cljs.core.Symbol(null,"pull","pull",779986722,null),new cljs.core.Symbol(null,"?e","?e",-1194391683,null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("workspace","id","workspace/id",1734778271),new cljs.core.Keyword("workspace","name","workspace/name",-1408521004),new cljs.core.Keyword("workspace","created-at","workspace/created-at",-1131011801),new cljs.core.Keyword("workspace","updated-at","workspace/updated-at",1662688881)], null)),new cljs.core.Symbol(null,"...","...",-1926939749,null)], null),new cljs.core.Keyword(null,"where","where",-2044795965),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"?e","?e",-1194391683,null),new cljs.core.Keyword("workspace","id","workspace/id",1734778271)], null)], null);
-var G__59298 = snapshot;
-return (datascript.core.q.cljs$core$IFn$_invoke$arity$2 ? datascript.core.q.cljs$core$IFn$_invoke$arity$2(G__59297,G__59298) : datascript.core.q.call(null,G__59297,G__59298));
+var workspaces = (function (){var G__59346 = new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"find","find",496279456),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [cljs.core.list(new cljs.core.Symbol(null,"pull","pull",779986722,null),new cljs.core.Symbol(null,"?e","?e",-1194391683,null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("workspace","id","workspace/id",1734778271),new cljs.core.Keyword("workspace","name","workspace/name",-1408521004),new cljs.core.Keyword("workspace","created-at","workspace/created-at",-1131011801),new cljs.core.Keyword("workspace","updated-at","workspace/updated-at",1662688881)], null)),new cljs.core.Symbol(null,"...","...",-1926939749,null)], null),new cljs.core.Keyword(null,"where","where",-2044795965),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"?e","?e",-1194391683,null),new cljs.core.Keyword("workspace","id","workspace/id",1734778271)], null)], null);
+var G__59347 = snapshot;
+return (datascript.core.q.cljs$core$IFn$_invoke$arity$2 ? datascript.core.q.cljs$core$IFn$_invoke$arity$2(G__59346,G__59347) : datascript.core.q.call(null,G__59346,G__59347));
 })();
-var inputs = (function (){var G__59299 = new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"find","find",496279456),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [cljs.core.list(new cljs.core.Symbol(null,"pull","pull",779986722,null),new cljs.core.Symbol(null,"?e","?e",-1194391683,null),new cljs.core.PersistentVector(null, 7, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("input","id","input/id",-1287388534),new cljs.core.Keyword("input","type","input/type",1543186790),new cljs.core.Keyword("input","name","input/name",1609508871),new cljs.core.Keyword("input","content","input/content",-159506254),new cljs.core.Keyword("input","metadata","input/metadata",1699910183),new cljs.core.Keyword("input","updated-at","input/updated-at",-1491743930),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword("input","workspace","input/workspace",-660968483),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("workspace","id","workspace/id",1734778271)], null)], null)], null)),new cljs.core.Symbol(null,"...","...",-1926939749,null)], null),new cljs.core.Keyword(null,"where","where",-2044795965),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"?e","?e",-1194391683,null),new cljs.core.Keyword("input","id","input/id",-1287388534)], null)], null);
-var G__59300 = snapshot;
-return (datascript.core.q.cljs$core$IFn$_invoke$arity$2 ? datascript.core.q.cljs$core$IFn$_invoke$arity$2(G__59299,G__59300) : datascript.core.q.call(null,G__59299,G__59300));
+var inputs = (function (){var G__59348 = new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"find","find",496279456),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [cljs.core.list(new cljs.core.Symbol(null,"pull","pull",779986722,null),new cljs.core.Symbol(null,"?e","?e",-1194391683,null),new cljs.core.PersistentVector(null, 7, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("input","id","input/id",-1287388534),new cljs.core.Keyword("input","type","input/type",1543186790),new cljs.core.Keyword("input","name","input/name",1609508871),new cljs.core.Keyword("input","content","input/content",-159506254),new cljs.core.Keyword("input","metadata","input/metadata",1699910183),new cljs.core.Keyword("input","updated-at","input/updated-at",-1491743930),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword("input","workspace","input/workspace",-660968483),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("workspace","id","workspace/id",1734778271)], null)], null)], null)),new cljs.core.Symbol(null,"...","...",-1926939749,null)], null),new cljs.core.Keyword(null,"where","where",-2044795965),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"?e","?e",-1194391683,null),new cljs.core.Keyword("input","id","input/id",-1287388534)], null)], null);
+var G__59349 = snapshot;
+return (datascript.core.q.cljs$core$IFn$_invoke$arity$2 ? datascript.core.q.cljs$core$IFn$_invoke$arity$2(G__59348,G__59349) : datascript.core.q.call(null,G__59348,G__59349));
 })();
 db.exec("BEGIN TRANSACTION;");
 
 try{db.exec("DELETE FROM workspaces; DELETE FROM inputs;");
 
-var seq__59302_59343 = cljs.core.seq(workspaces);
-var chunk__59303_59344 = null;
-var count__59304_59345 = (0);
-var i__59305_59346 = (0);
+var seq__59351_59390 = cljs.core.seq(workspaces);
+var chunk__59352_59391 = null;
+var count__59353_59392 = (0);
+var i__59354_59393 = (0);
 while(true){
-if((i__59305_59346 < count__59304_59345)){
-var map__59308_59347 = chunk__59303_59344.cljs$core$IIndexed$_nth$arity$2(null,i__59305_59346);
-var map__59308_59348__$1 = cljs.core.__destructure_map(map__59308_59347);
-var id_59350 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59308_59348__$1,new cljs.core.Keyword("workspace","id","workspace/id",1734778271));
-var name_59351 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59308_59348__$1,new cljs.core.Keyword("workspace","name","workspace/name",-1408521004));
-var created_at_59352 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59308_59348__$1,new cljs.core.Keyword("workspace","created-at","workspace/created-at",-1131011801));
-var updated_at_59353 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59308_59348__$1,new cljs.core.Keyword("workspace","updated-at","workspace/updated-at",1662688881));
-db.exec(({"sql": "INSERT INTO workspaces (id, name, created_at, updated_at) VALUES (?, ?, ?, ?)", "bind": [(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(id_59350)),(function (){var or__5162__auto__ = name_59351;
+if((i__59354_59393 < count__59353_59392)){
+var map__59357_59394 = chunk__59352_59391.cljs$core$IIndexed$_nth$arity$2(null,i__59354_59393);
+var map__59357_59395__$1 = cljs.core.__destructure_map(map__59357_59394);
+var id_59396 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59357_59395__$1,new cljs.core.Keyword("workspace","id","workspace/id",1734778271));
+var name_59397 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59357_59395__$1,new cljs.core.Keyword("workspace","name","workspace/name",-1408521004));
+var created_at_59398 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59357_59395__$1,new cljs.core.Keyword("workspace","created-at","workspace/created-at",-1131011801));
+var updated_at_59399 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59357_59395__$1,new cljs.core.Keyword("workspace","updated-at","workspace/updated-at",1662688881));
+db.exec(({"sql": "INSERT INTO workspaces (id, name, created_at, updated_at) VALUES (?, ?, ?, ?)", "bind": [(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(id_59396)),(function (){var or__5162__auto__ = name_59397;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
 return "";
 }
-})(),(cljs.core.truth_(created_at_59352)?created_at_59352.getTime():(0)),(cljs.core.truth_(updated_at_59353)?updated_at_59353.getTime():(0))]}));
+})(),(cljs.core.truth_(created_at_59398)?created_at_59398.getTime():(0)),(cljs.core.truth_(updated_at_59399)?updated_at_59399.getTime():(0))]}));
 
 
-var G__59357 = seq__59302_59343;
-var G__59358 = chunk__59303_59344;
-var G__59359 = count__59304_59345;
-var G__59360 = (i__59305_59346 + (1));
-seq__59302_59343 = G__59357;
-chunk__59303_59344 = G__59358;
-count__59304_59345 = G__59359;
-i__59305_59346 = G__59360;
+var G__59400 = seq__59351_59390;
+var G__59401 = chunk__59352_59391;
+var G__59402 = count__59353_59392;
+var G__59403 = (i__59354_59393 + (1));
+seq__59351_59390 = G__59400;
+chunk__59352_59391 = G__59401;
+count__59353_59392 = G__59402;
+i__59354_59393 = G__59403;
 continue;
 } else {
-var temp__5825__auto___59361 = cljs.core.seq(seq__59302_59343);
-if(temp__5825__auto___59361){
-var seq__59302_59362__$1 = temp__5825__auto___59361;
-if(cljs.core.chunked_seq_QMARK_(seq__59302_59362__$1)){
-var c__5694__auto___59363 = cljs.core.chunk_first(seq__59302_59362__$1);
-var G__59364 = cljs.core.chunk_rest(seq__59302_59362__$1);
-var G__59365 = c__5694__auto___59363;
-var G__59366 = cljs.core.count(c__5694__auto___59363);
-var G__59367 = (0);
-seq__59302_59343 = G__59364;
-chunk__59303_59344 = G__59365;
-count__59304_59345 = G__59366;
-i__59305_59346 = G__59367;
+var temp__5825__auto___59404 = cljs.core.seq(seq__59351_59390);
+if(temp__5825__auto___59404){
+var seq__59351_59405__$1 = temp__5825__auto___59404;
+if(cljs.core.chunked_seq_QMARK_(seq__59351_59405__$1)){
+var c__5694__auto___59406 = cljs.core.chunk_first(seq__59351_59405__$1);
+var G__59407 = cljs.core.chunk_rest(seq__59351_59405__$1);
+var G__59408 = c__5694__auto___59406;
+var G__59409 = cljs.core.count(c__5694__auto___59406);
+var G__59410 = (0);
+seq__59351_59390 = G__59407;
+chunk__59352_59391 = G__59408;
+count__59353_59392 = G__59409;
+i__59354_59393 = G__59410;
 continue;
 } else {
-var map__59309_59368 = cljs.core.first(seq__59302_59362__$1);
-var map__59309_59369__$1 = cljs.core.__destructure_map(map__59309_59368);
-var id_59370 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59309_59369__$1,new cljs.core.Keyword("workspace","id","workspace/id",1734778271));
-var name_59371 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59309_59369__$1,new cljs.core.Keyword("workspace","name","workspace/name",-1408521004));
-var created_at_59372 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59309_59369__$1,new cljs.core.Keyword("workspace","created-at","workspace/created-at",-1131011801));
-var updated_at_59373 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59309_59369__$1,new cljs.core.Keyword("workspace","updated-at","workspace/updated-at",1662688881));
-db.exec(({"sql": "INSERT INTO workspaces (id, name, created_at, updated_at) VALUES (?, ?, ?, ?)", "bind": [(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(id_59370)),(function (){var or__5162__auto__ = name_59371;
+var map__59358_59411 = cljs.core.first(seq__59351_59405__$1);
+var map__59358_59412__$1 = cljs.core.__destructure_map(map__59358_59411);
+var id_59413 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59358_59412__$1,new cljs.core.Keyword("workspace","id","workspace/id",1734778271));
+var name_59414 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59358_59412__$1,new cljs.core.Keyword("workspace","name","workspace/name",-1408521004));
+var created_at_59415 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59358_59412__$1,new cljs.core.Keyword("workspace","created-at","workspace/created-at",-1131011801));
+var updated_at_59416 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59358_59412__$1,new cljs.core.Keyword("workspace","updated-at","workspace/updated-at",1662688881));
+db.exec(({"sql": "INSERT INTO workspaces (id, name, created_at, updated_at) VALUES (?, ?, ?, ?)", "bind": [(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(id_59413)),(function (){var or__5162__auto__ = name_59414;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
 return "";
 }
-})(),(cljs.core.truth_(created_at_59372)?created_at_59372.getTime():(0)),(cljs.core.truth_(updated_at_59373)?updated_at_59373.getTime():(0))]}));
+})(),(cljs.core.truth_(created_at_59415)?created_at_59415.getTime():(0)),(cljs.core.truth_(updated_at_59416)?updated_at_59416.getTime():(0))]}));
 
 
-var G__59374 = cljs.core.next(seq__59302_59362__$1);
-var G__59375 = null;
-var G__59376 = (0);
-var G__59377 = (0);
-seq__59302_59343 = G__59374;
-chunk__59303_59344 = G__59375;
-count__59304_59345 = G__59376;
-i__59305_59346 = G__59377;
+var G__59417 = cljs.core.next(seq__59351_59405__$1);
+var G__59418 = null;
+var G__59419 = (0);
+var G__59420 = (0);
+seq__59351_59390 = G__59417;
+chunk__59352_59391 = G__59418;
+count__59353_59392 = G__59419;
+i__59354_59393 = G__59420;
 continue;
 }
 } else {
@@ -138,105 +138,105 @@ continue;
 break;
 }
 
-var seq__59310_59378 = cljs.core.seq(inputs);
-var chunk__59311_59379 = null;
-var count__59312_59380 = (0);
-var i__59313_59381 = (0);
+var seq__59359_59421 = cljs.core.seq(inputs);
+var chunk__59360_59422 = null;
+var count__59361_59423 = (0);
+var i__59362_59424 = (0);
 while(true){
-if((i__59313_59381 < count__59312_59380)){
-var map__59316_59382 = chunk__59311_59379.cljs$core$IIndexed$_nth$arity$2(null,i__59313_59381);
-var map__59316_59383__$1 = cljs.core.__destructure_map(map__59316_59382);
-var id_59384 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59316_59383__$1,new cljs.core.Keyword("input","id","input/id",-1287388534));
-var workspace_59385 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59316_59383__$1,new cljs.core.Keyword("input","workspace","input/workspace",-660968483));
-var type_59386 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59316_59383__$1,new cljs.core.Keyword("input","type","input/type",1543186790));
-var name_59387 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59316_59383__$1,new cljs.core.Keyword("input","name","input/name",1609508871));
-var content_59388 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59316_59383__$1,new cljs.core.Keyword("input","content","input/content",-159506254));
-var metadata_59389 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59316_59383__$1,new cljs.core.Keyword("input","metadata","input/metadata",1699910183));
-var updated_at_59390 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59316_59383__$1,new cljs.core.Keyword("input","updated-at","input/updated-at",-1491743930));
-db.exec(({"sql": "INSERT INTO inputs (id, workspace_id, type, name, content, metadata, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)", "bind": [(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(id_59384)),(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword("workspace","id","workspace/id",1734778271).cljs$core$IFn$_invoke$arity$1(workspace_59385))),(((type_59386 instanceof cljs.core.Keyword))?cljs.core.subs.cljs$core$IFn$_invoke$arity$2((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(type_59386)),(1)):(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(type_59386))),(function (){var or__5162__auto__ = name_59387;
+if((i__59362_59424 < count__59361_59423)){
+var map__59365_59425 = chunk__59360_59422.cljs$core$IIndexed$_nth$arity$2(null,i__59362_59424);
+var map__59365_59426__$1 = cljs.core.__destructure_map(map__59365_59425);
+var id_59427 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59365_59426__$1,new cljs.core.Keyword("input","id","input/id",-1287388534));
+var workspace_59428 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59365_59426__$1,new cljs.core.Keyword("input","workspace","input/workspace",-660968483));
+var type_59429 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59365_59426__$1,new cljs.core.Keyword("input","type","input/type",1543186790));
+var name_59430 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59365_59426__$1,new cljs.core.Keyword("input","name","input/name",1609508871));
+var content_59431 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59365_59426__$1,new cljs.core.Keyword("input","content","input/content",-159506254));
+var metadata_59432 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59365_59426__$1,new cljs.core.Keyword("input","metadata","input/metadata",1699910183));
+var updated_at_59433 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59365_59426__$1,new cljs.core.Keyword("input","updated-at","input/updated-at",-1491743930));
+db.exec(({"sql": "INSERT INTO inputs (id, workspace_id, type, name, content, metadata, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)", "bind": [(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(id_59427)),(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword("workspace","id","workspace/id",1734778271).cljs$core$IFn$_invoke$arity$1(workspace_59428))),(((type_59429 instanceof cljs.core.Keyword))?cljs.core.subs.cljs$core$IFn$_invoke$arity$2((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(type_59429)),(1)):(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(type_59429))),(function (){var or__5162__auto__ = name_59430;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
 return "";
 }
-})(),(function (){var or__5162__auto__ = content_59388;
+})(),(function (){var or__5162__auto__ = content_59431;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
 return "";
 }
-})(),cljs.core.pr_str.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([(function (){var or__5162__auto__ = metadata_59389;
+})(),cljs.core.pr_str.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([(function (){var or__5162__auto__ = metadata_59432;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
 return cljs.core.PersistentArrayMap.EMPTY;
 }
-})()], 0)),(cljs.core.truth_(updated_at_59390)?updated_at_59390.getTime():(0))]}));
+})()], 0)),(cljs.core.truth_(updated_at_59433)?updated_at_59433.getTime():(0))]}));
 
 
-var G__59391 = seq__59310_59378;
-var G__59392 = chunk__59311_59379;
-var G__59393 = count__59312_59380;
-var G__59394 = (i__59313_59381 + (1));
-seq__59310_59378 = G__59391;
-chunk__59311_59379 = G__59392;
-count__59312_59380 = G__59393;
-i__59313_59381 = G__59394;
+var G__59434 = seq__59359_59421;
+var G__59435 = chunk__59360_59422;
+var G__59436 = count__59361_59423;
+var G__59437 = (i__59362_59424 + (1));
+seq__59359_59421 = G__59434;
+chunk__59360_59422 = G__59435;
+count__59361_59423 = G__59436;
+i__59362_59424 = G__59437;
 continue;
 } else {
-var temp__5825__auto___59395 = cljs.core.seq(seq__59310_59378);
-if(temp__5825__auto___59395){
-var seq__59310_59396__$1 = temp__5825__auto___59395;
-if(cljs.core.chunked_seq_QMARK_(seq__59310_59396__$1)){
-var c__5694__auto___59397 = cljs.core.chunk_first(seq__59310_59396__$1);
-var G__59398 = cljs.core.chunk_rest(seq__59310_59396__$1);
-var G__59399 = c__5694__auto___59397;
-var G__59400 = cljs.core.count(c__5694__auto___59397);
-var G__59401 = (0);
-seq__59310_59378 = G__59398;
-chunk__59311_59379 = G__59399;
-count__59312_59380 = G__59400;
-i__59313_59381 = G__59401;
+var temp__5825__auto___59440 = cljs.core.seq(seq__59359_59421);
+if(temp__5825__auto___59440){
+var seq__59359_59441__$1 = temp__5825__auto___59440;
+if(cljs.core.chunked_seq_QMARK_(seq__59359_59441__$1)){
+var c__5694__auto___59442 = cljs.core.chunk_first(seq__59359_59441__$1);
+var G__59443 = cljs.core.chunk_rest(seq__59359_59441__$1);
+var G__59444 = c__5694__auto___59442;
+var G__59445 = cljs.core.count(c__5694__auto___59442);
+var G__59446 = (0);
+seq__59359_59421 = G__59443;
+chunk__59360_59422 = G__59444;
+count__59361_59423 = G__59445;
+i__59362_59424 = G__59446;
 continue;
 } else {
-var map__59317_59402 = cljs.core.first(seq__59310_59396__$1);
-var map__59317_59403__$1 = cljs.core.__destructure_map(map__59317_59402);
-var id_59404 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59317_59403__$1,new cljs.core.Keyword("input","id","input/id",-1287388534));
-var workspace_59405 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59317_59403__$1,new cljs.core.Keyword("input","workspace","input/workspace",-660968483));
-var type_59406 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59317_59403__$1,new cljs.core.Keyword("input","type","input/type",1543186790));
-var name_59407 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59317_59403__$1,new cljs.core.Keyword("input","name","input/name",1609508871));
-var content_59408 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59317_59403__$1,new cljs.core.Keyword("input","content","input/content",-159506254));
-var metadata_59409 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59317_59403__$1,new cljs.core.Keyword("input","metadata","input/metadata",1699910183));
-var updated_at_59410 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59317_59403__$1,new cljs.core.Keyword("input","updated-at","input/updated-at",-1491743930));
-db.exec(({"sql": "INSERT INTO inputs (id, workspace_id, type, name, content, metadata, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)", "bind": [(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(id_59404)),(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword("workspace","id","workspace/id",1734778271).cljs$core$IFn$_invoke$arity$1(workspace_59405))),(((type_59406 instanceof cljs.core.Keyword))?cljs.core.subs.cljs$core$IFn$_invoke$arity$2((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(type_59406)),(1)):(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(type_59406))),(function (){var or__5162__auto__ = name_59407;
+var map__59366_59447 = cljs.core.first(seq__59359_59441__$1);
+var map__59366_59448__$1 = cljs.core.__destructure_map(map__59366_59447);
+var id_59449 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59366_59448__$1,new cljs.core.Keyword("input","id","input/id",-1287388534));
+var workspace_59450 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59366_59448__$1,new cljs.core.Keyword("input","workspace","input/workspace",-660968483));
+var type_59451 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59366_59448__$1,new cljs.core.Keyword("input","type","input/type",1543186790));
+var name_59452 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59366_59448__$1,new cljs.core.Keyword("input","name","input/name",1609508871));
+var content_59453 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59366_59448__$1,new cljs.core.Keyword("input","content","input/content",-159506254));
+var metadata_59454 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59366_59448__$1,new cljs.core.Keyword("input","metadata","input/metadata",1699910183));
+var updated_at_59455 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__59366_59448__$1,new cljs.core.Keyword("input","updated-at","input/updated-at",-1491743930));
+db.exec(({"sql": "INSERT INTO inputs (id, workspace_id, type, name, content, metadata, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)", "bind": [(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(id_59449)),(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword("workspace","id","workspace/id",1734778271).cljs$core$IFn$_invoke$arity$1(workspace_59450))),(((type_59451 instanceof cljs.core.Keyword))?cljs.core.subs.cljs$core$IFn$_invoke$arity$2((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(type_59451)),(1)):(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(type_59451))),(function (){var or__5162__auto__ = name_59452;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
 return "";
 }
-})(),(function (){var or__5162__auto__ = content_59408;
+})(),(function (){var or__5162__auto__ = content_59453;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
 return "";
 }
-})(),cljs.core.pr_str.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([(function (){var or__5162__auto__ = metadata_59409;
+})(),cljs.core.pr_str.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([(function (){var or__5162__auto__ = metadata_59454;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
 return cljs.core.PersistentArrayMap.EMPTY;
 }
-})()], 0)),(cljs.core.truth_(updated_at_59410)?updated_at_59410.getTime():(0))]}));
+})()], 0)),(cljs.core.truth_(updated_at_59455)?updated_at_59455.getTime():(0))]}));
 
 
-var G__59411 = cljs.core.next(seq__59310_59396__$1);
-var G__59412 = null;
-var G__59413 = (0);
-var G__59414 = (0);
-seq__59310_59378 = G__59411;
-chunk__59311_59379 = G__59412;
-count__59312_59380 = G__59413;
-i__59313_59381 = G__59414;
+var G__59460 = cljs.core.next(seq__59359_59441__$1);
+var G__59461 = null;
+var G__59462 = (0);
+var G__59463 = (0);
+seq__59359_59421 = G__59460;
+chunk__59360_59422 = G__59461;
+count__59361_59423 = G__59462;
+i__59362_59424 = G__59463;
 continue;
 }
 } else {
@@ -246,7 +246,7 @@ break;
 }
 
 return db.exec("COMMIT;");
-}catch (e59301){var e = e59301;
+}catch (e59350){var e = e59350;
 db.exec("ROLLBACK;");
 
 throw e;
@@ -261,22 +261,22 @@ db.exec("BEGIN TRANSACTION;");
 
 try{db.exec("DELETE FROM datasets;");
 
-var seq__59319_59415 = cljs.core.seq(datasets_map);
-var chunk__59320_59416 = null;
-var count__59321_59417 = (0);
-var i__59322_59418 = (0);
+var seq__59368_59464 = cljs.core.seq(datasets_map);
+var chunk__59369_59465 = null;
+var count__59370_59466 = (0);
+var i__59371_59467 = (0);
 while(true){
-if((i__59322_59418 < count__59321_59417)){
-var vec__59329_59419 = chunk__59320_59416.cljs$core$IIndexed$_nth$arity$2(null,i__59322_59418);
-var id_59420 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59329_59419,(0),null);
-var dataset_59421 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59329_59419,(1),null);
-db.exec(({"sql": "INSERT INTO datasets (id, name, content, created_at) VALUES (?, ?, ?, ?)", "bind": [(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(id_59420)),(function (){var or__5162__auto__ = new cljs.core.Keyword(null,"name","name",1843675177).cljs$core$IFn$_invoke$arity$1(dataset_59421);
+if((i__59371_59467 < count__59370_59466)){
+var vec__59378_59468 = chunk__59369_59465.cljs$core$IIndexed$_nth$arity$2(null,i__59371_59467);
+var id_59469 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59378_59468,(0),null);
+var dataset_59470 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59378_59468,(1),null);
+db.exec(({"sql": "INSERT INTO datasets (id, name, content, created_at) VALUES (?, ?, ?, ?)", "bind": [(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(id_59469)),(function (){var or__5162__auto__ = new cljs.core.Keyword(null,"name","name",1843675177).cljs$core$IFn$_invoke$arity$1(dataset_59470);
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
 return "";
 }
-})(),bb_web_ds_tools.workspaces.persistence_fx.transit_encode(dataset_59421),(function (){var or__5162__auto__ = new cljs.core.Keyword(null,"created-at","created-at",-89248644).cljs$core$IFn$_invoke$arity$1(dataset_59421);
+})(),bb_web_ds_tools.workspaces.persistence_fx.transit_encode(dataset_59470),(function (){var or__5162__auto__ = new cljs.core.Keyword(null,"created-at","created-at",-89248644).cljs$core$IFn$_invoke$arity$1(dataset_59470);
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
@@ -285,41 +285,41 @@ return Date.now();
 })()]}));
 
 
-var G__59422 = seq__59319_59415;
-var G__59423 = chunk__59320_59416;
-var G__59424 = count__59321_59417;
-var G__59425 = (i__59322_59418 + (1));
-seq__59319_59415 = G__59422;
-chunk__59320_59416 = G__59423;
-count__59321_59417 = G__59424;
-i__59322_59418 = G__59425;
+var G__59471 = seq__59368_59464;
+var G__59472 = chunk__59369_59465;
+var G__59473 = count__59370_59466;
+var G__59474 = (i__59371_59467 + (1));
+seq__59368_59464 = G__59471;
+chunk__59369_59465 = G__59472;
+count__59370_59466 = G__59473;
+i__59371_59467 = G__59474;
 continue;
 } else {
-var temp__5825__auto___59426 = cljs.core.seq(seq__59319_59415);
-if(temp__5825__auto___59426){
-var seq__59319_59427__$1 = temp__5825__auto___59426;
-if(cljs.core.chunked_seq_QMARK_(seq__59319_59427__$1)){
-var c__5694__auto___59428 = cljs.core.chunk_first(seq__59319_59427__$1);
-var G__59429 = cljs.core.chunk_rest(seq__59319_59427__$1);
-var G__59430 = c__5694__auto___59428;
-var G__59431 = cljs.core.count(c__5694__auto___59428);
-var G__59432 = (0);
-seq__59319_59415 = G__59429;
-chunk__59320_59416 = G__59430;
-count__59321_59417 = G__59431;
-i__59322_59418 = G__59432;
+var temp__5825__auto___59475 = cljs.core.seq(seq__59368_59464);
+if(temp__5825__auto___59475){
+var seq__59368_59476__$1 = temp__5825__auto___59475;
+if(cljs.core.chunked_seq_QMARK_(seq__59368_59476__$1)){
+var c__5694__auto___59477 = cljs.core.chunk_first(seq__59368_59476__$1);
+var G__59478 = cljs.core.chunk_rest(seq__59368_59476__$1);
+var G__59479 = c__5694__auto___59477;
+var G__59480 = cljs.core.count(c__5694__auto___59477);
+var G__59481 = (0);
+seq__59368_59464 = G__59478;
+chunk__59369_59465 = G__59479;
+count__59370_59466 = G__59480;
+i__59371_59467 = G__59481;
 continue;
 } else {
-var vec__59332_59433 = cljs.core.first(seq__59319_59427__$1);
-var id_59434 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59332_59433,(0),null);
-var dataset_59435 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59332_59433,(1),null);
-db.exec(({"sql": "INSERT INTO datasets (id, name, content, created_at) VALUES (?, ?, ?, ?)", "bind": [(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(id_59434)),(function (){var or__5162__auto__ = new cljs.core.Keyword(null,"name","name",1843675177).cljs$core$IFn$_invoke$arity$1(dataset_59435);
+var vec__59381_59482 = cljs.core.first(seq__59368_59476__$1);
+var id_59483 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59381_59482,(0),null);
+var dataset_59484 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59381_59482,(1),null);
+db.exec(({"sql": "INSERT INTO datasets (id, name, content, created_at) VALUES (?, ?, ?, ?)", "bind": [(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(id_59483)),(function (){var or__5162__auto__ = new cljs.core.Keyword(null,"name","name",1843675177).cljs$core$IFn$_invoke$arity$1(dataset_59484);
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
 return "";
 }
-})(),bb_web_ds_tools.workspaces.persistence_fx.transit_encode(dataset_59435),(function (){var or__5162__auto__ = new cljs.core.Keyword(null,"created-at","created-at",-89248644).cljs$core$IFn$_invoke$arity$1(dataset_59435);
+})(),bb_web_ds_tools.workspaces.persistence_fx.transit_encode(dataset_59484),(function (){var or__5162__auto__ = new cljs.core.Keyword(null,"created-at","created-at",-89248644).cljs$core$IFn$_invoke$arity$1(dataset_59484);
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
@@ -328,14 +328,14 @@ return Date.now();
 })()]}));
 
 
-var G__59436 = cljs.core.next(seq__59319_59427__$1);
-var G__59437 = null;
-var G__59438 = (0);
-var G__59439 = (0);
-seq__59319_59415 = G__59436;
-chunk__59320_59416 = G__59437;
-count__59321_59417 = G__59438;
-i__59322_59418 = G__59439;
+var G__59485 = cljs.core.next(seq__59368_59476__$1);
+var G__59486 = null;
+var G__59487 = (0);
+var G__59488 = (0);
+seq__59368_59464 = G__59485;
+chunk__59369_59465 = G__59486;
+count__59370_59466 = G__59487;
+i__59371_59467 = G__59488;
 continue;
 }
 } else {
@@ -345,7 +345,7 @@ break;
 }
 
 return db.exec("COMMIT;");
-}catch (e59318){var e = e59318;
+}catch (e59367){var e = e59367;
 db.exec("ROLLBACK;");
 
 throw e;
@@ -355,10 +355,10 @@ throw e;
  */
 bb_web_ds_tools.workspaces.persistence_fx.load_datasets_from_db = (function bb_web_ds_tools$workspaces$persistence_fx$load_datasets_from_db(db){
 var rows = db.exec(({"sql": "SELECT id, content FROM datasets", "rowMode": "array", "returnValue": "resultRows"}));
-return cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentArrayMap.EMPTY,cljs.core.map.cljs$core$IFn$_invoke$arity$1((function (p__59335){
-var vec__59336 = p__59335;
-var id = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59336,(0),null);
-var content = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59336,(1),null);
+return cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentArrayMap.EMPTY,cljs.core.map.cljs$core$IFn$_invoke$arity$1((function (p__59384){
+var vec__59385 = p__59384;
+var id = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59385,(0),null);
+var content = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__59385,(1),null);
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [id,bb_web_ds_tools.workspaces.persistence_fx.transit_decode(content)], null);
 })),rows);
 });
@@ -414,7 +414,7 @@ return or__5162__auto__;
 return cljs.core.PersistentArrayMap.EMPTY;
 }
 })()));
-}catch (e59339){var e = e59339;
+}catch (e59388){var e = e59388;
 return console.error("Failed to save datasets to localStorage:",e);
 }} else {
 return null;
@@ -437,7 +437,7 @@ return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.co
 } else {
 return null;
 }
-}catch (e59340){var e = e59340;
+}catch (e59389){var e = e59389;
 return console.error("Failed to load datasets from localStorage:",e);
 }} else {
 return null;

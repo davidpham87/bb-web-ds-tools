@@ -30,8 +30,8 @@ return bb_web_ds_tools.vfs.core.default_id();
  * Wraps a successful VFS transition.
  */
 bb_web_ds_tools.vfs.core.ok = (function bb_web_ds_tools$vfs$core$ok(var_args){
-var G__43017 = arguments.length;
-switch (G__43017) {
+var G__43039 = arguments.length;
+switch (G__43039) {
 case 1:
 return bb_web_ds_tools.vfs.core.ok.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -60,8 +60,8 @@ return new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"ok
  * Wraps a structured VFS error value.
  */
 bb_web_ds_tools.vfs.core.err = (function bb_web_ds_tools$vfs$core$err(var_args){
-var G__43021 = arguments.length;
-switch (G__43021) {
+var G__43043 = arguments.length;
+switch (G__43043) {
 case 2:
 return bb_web_ds_tools.vfs.core.err.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -110,8 +110,8 @@ if(cljs.core.truth_(cljs.core.re_find(/[\x00]/,raw_path))){
 return bb_web_ds_tools.vfs.core.err.cljs$core$IFn$_invoke$arity$3(new cljs.core.Keyword("vfs","invalid-path","vfs/invalid-path",1333306370),"Path contains null character.",new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"path","path",-188191168),raw_path], null));
 } else {
 var cleaned = clojure.string.replace(clojure.string.trim(raw_path),/\\/,"/");
-var segments = cljs.core.remove.cljs$core$IFn$_invoke$arity$2((function (p1__43024_SHARP_){
-return ((clojure.string.blank_QMARK_(p1__43024_SHARP_)) || (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(".",p1__43024_SHARP_)));
+var segments = cljs.core.remove.cljs$core$IFn$_invoke$arity$2((function (p1__43044_SHARP_){
+return ((clojure.string.blank_QMARK_(p1__43044_SHARP_)) || (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(".",p1__43044_SHARP_)));
 }),clojure.string.split.cljs$core$IFn$_invoke$arity$2(cleaned,/\//));
 var resolved = cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (stack,seg){
 if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("..",seg)){
@@ -195,10 +195,10 @@ var i = (1);
 var acc = new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, ["/"], null);
 while(true){
 if((i < cljs.core.count(segs))){
-var G__43234 = (i + (1));
-var G__43235 = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(acc,(""+"/"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(clojure.string.join.cljs$core$IFn$_invoke$arity$2("/",cljs.core.subvec.cljs$core$IFn$_invoke$arity$3(segs,(0),i)))));
-i = G__43234;
-acc = G__43235;
+var G__43383 = (i + (1));
+var G__43384 = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(acc,(""+"/"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(clojure.string.join.cljs$core$IFn$_invoke$arity$2("/",cljs.core.subvec.cljs$core$IFn$_invoke$arity$3(segs,(0),i)))));
+i = G__43383;
+acc = G__43384;
 continue;
 } else {
 return acc;
@@ -232,11 +232,11 @@ bb_web_ds_tools.vfs.core.make_dir_entry = (function bb_web_ds_tools$vfs$core$mak
 return new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword("file","id","file/id",-1385257768),id,new cljs.core.Keyword("file","path","file/path",-191335748),path,new cljs.core.Keyword("file","name","file/name",1848919477),bb_web_ds_tools.vfs.core.file_name(path),new cljs.core.Keyword("file","kind","file/kind",-720413207),new cljs.core.Keyword(null,"dir","dir",1734754661),new cljs.core.Keyword("file","created-at","file/created-at",-92397056),ts,new cljs.core.Keyword("file","updated-at","file/updated-at",-1597851268),ts], null);
 });
 bb_web_ds_tools.vfs.core.make_workspace = (function bb_web_ds_tools$vfs$core$make_workspace(id,ws_name,description,ts,root_id){
-var G__43035 = new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword("workspace","id","workspace/id",1734778271),id,new cljs.core.Keyword("workspace","name","workspace/name",-1408521004),ws_name,new cljs.core.Keyword("workspace","created-at","workspace/created-at",-1131011801),ts,new cljs.core.Keyword("workspace","updated-at","workspace/updated-at",1662688881),ts,new cljs.core.Keyword("workspace","files","workspace/files",-1532050783),new cljs.core.PersistentArrayMap(null, 1, ["/",bb_web_ds_tools.vfs.core.make_dir_entry("/",ts,root_id)], null)], null);
+var G__43068 = new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword("workspace","id","workspace/id",1734778271),id,new cljs.core.Keyword("workspace","name","workspace/name",-1408521004),ws_name,new cljs.core.Keyword("workspace","created-at","workspace/created-at",-1131011801),ts,new cljs.core.Keyword("workspace","updated-at","workspace/updated-at",1662688881),ts,new cljs.core.Keyword("workspace","files","workspace/files",-1532050783),new cljs.core.PersistentArrayMap(null, 1, ["/",bb_web_ds_tools.vfs.core.make_dir_entry("/",ts,root_id)], null)], null);
 if(((typeof description === 'string') && ((!(clojure.string.blank_QMARK_(description)))))){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__43035,new cljs.core.Keyword("workspace","description","workspace/description",-321785339),clojure.string.trim(description));
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__43068,new cljs.core.Keyword("workspace","description","workspace/description",-321785339),clojure.string.trim(description));
 } else {
-return G__43035;
+return G__43068;
 }
 });
 /**
@@ -248,8 +248,8 @@ return G__43035;
  *   :id-fn (fn) - 0-arg ID generator.
  */
 bb_web_ds_tools.vfs.core.create_vfs = (function bb_web_ds_tools$vfs$core$create_vfs(var_args){
-var G__43039 = arguments.length;
-switch (G__43039) {
+var G__43070 = arguments.length;
+switch (G__43070) {
 case 0:
 return bb_web_ds_tools.vfs.core.create_vfs.cljs$core$IFn$_invoke$arity$0();
 
@@ -301,8 +301,8 @@ return cljs.core.vec(cljs.core.sort_by.cljs$core$IFn$_invoke$arity$2(cljs.core.c
  * Returns the workspace map for `ws-id` (or active workspace if omitted), or nil.
  */
 bb_web_ds_tools.vfs.core.get_workspace = (function bb_web_ds_tools$vfs$core$get_workspace(var_args){
-var G__43043 = arguments.length;
-switch (G__43043) {
+var G__43076 = arguments.length;
+switch (G__43076) {
 case 1:
 return bb_web_ds_tools.vfs.core.get_workspace.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -358,8 +358,8 @@ return new cljs.core.Keyword("vfs","active-workspace-id","vfs/active-workspace-i
  * Returns `{:ok new-vfs :result workspace}` or `{:error ...}`.
  */
 bb_web_ds_tools.vfs.core.create_workspace = (function bb_web_ds_tools$vfs$core$create_workspace(var_args){
-var G__43047 = arguments.length;
-switch (G__43047) {
+var G__43082 = arguments.length;
+switch (G__43082) {
 case 2:
 return bb_web_ds_tools.vfs.core.create_workspace.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -394,7 +394,7 @@ return bb_web_ds_tools.vfs.core.next_id(opts);
 var root_id = bb_web_ds_tools.vfs.core.next_id(opts);
 var ws = bb_web_ds_tools.vfs.core.make_workspace(ws_id,trimmed,new cljs.core.Keyword(null,"description","description",-1428560544).cljs$core$IFn$_invoke$arity$1(opts),ts,root_id);
 var switch_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$3(opts,new cljs.core.Keyword(null,"switch?","switch?",-530884569),true);
-var vfs_SINGLEQUOTE_ = (function (){var G__43050 = cljs.core.assoc_in(vfs,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("vfs","workspaces","vfs/workspaces",168958624),ws_id], null),ws);
+var vfs_SINGLEQUOTE_ = (function (){var G__43087 = cljs.core.assoc_in(vfs,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("vfs","workspaces","vfs/workspaces",168958624),ws_id], null),ws);
 if(cljs.core.truth_((function (){var or__5162__auto__ = switch_QMARK_;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
@@ -402,9 +402,9 @@ return or__5162__auto__;
 return (new cljs.core.Keyword("vfs","active-workspace-id","vfs/active-workspace-id",-285781552).cljs$core$IFn$_invoke$arity$1(vfs) == null);
 }
 })())){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__43050,new cljs.core.Keyword("vfs","active-workspace-id","vfs/active-workspace-id",-285781552),ws_id);
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__43087,new cljs.core.Keyword("vfs","active-workspace-id","vfs/active-workspace-id",-285781552),ws_id);
 } else {
-return G__43050;
+return G__43087;
 }
 })();
 return bb_web_ds_tools.vfs.core.ok.cljs$core$IFn$_invoke$arity$2(vfs_SINGLEQUOTE_,ws);
@@ -428,8 +428,8 @@ return bb_web_ds_tools.vfs.core.err.cljs$core$IFn$_invoke$arity$3(new cljs.core.
  * Renames workspace `ws-id` to `new-name`.
  */
 bb_web_ds_tools.vfs.core.rename_workspace = (function bb_web_ds_tools$vfs$core$rename_workspace(var_args){
-var G__43054 = arguments.length;
-switch (G__43054) {
+var G__43089 = arguments.length;
+switch (G__43089) {
 case 3:
 return bb_web_ds_tools.vfs.core.rename_workspace.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(arguments[(1)]),(arguments[(2)]));
 
@@ -491,8 +491,8 @@ return bb_web_ds_tools.vfs.core.ok.cljs$core$IFn$_invoke$arity$2(vfs_SINGLEQUOTE
  * Returns the isolated `{path -> entry}` map for `ws-id` (or active workspace).
  */
 bb_web_ds_tools.vfs.core.workspace_files = (function bb_web_ds_tools$vfs$core$workspace_files(var_args){
-var G__43061 = arguments.length;
-switch (G__43061) {
+var G__43093 = arguments.length;
+switch (G__43093) {
 case 1:
 return bb_web_ds_tools.vfs.core.workspace_files.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -537,8 +537,8 @@ return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(acc,anc,bb_web_ds_tools.vfs
  * Opts: :workspace-id, :parents? (default true), :now, :id-fn.
  */
 bb_web_ds_tools.vfs.core.mkdir = (function bb_web_ds_tools$vfs$core$mkdir(var_args){
-var G__43069 = arguments.length;
-switch (G__43069) {
+var G__43101 = arguments.length;
+switch (G__43101) {
 case 2:
 return bb_web_ds_tools.vfs.core.mkdir.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -635,8 +635,8 @@ return bb_web_ds_tools.vfs.core.ok.cljs$core$IFn$_invoke$arity$2(vfs_SINGLEQUOTE
  * Opts: :workspace-id, :parents? (default true), :mime, :format, :metadata, :now, :id-fn.
  */
 bb_web_ds_tools.vfs.core.write_file = (function bb_web_ds_tools$vfs$core$write_file(var_args){
-var G__43087 = arguments.length;
-switch (G__43087) {
+var G__43121 = arguments.length;
+switch (G__43121) {
 case 3:
 return bb_web_ds_tools.vfs.core.write_file.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(arguments[(1)]),(arguments[(2)]));
 
@@ -717,7 +717,7 @@ return or__5162__auto__;
 return bb_web_ds_tools.domain.formats.mime_type(fmt);
 }
 })();
-var entry = (function (){var G__43092 = cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword("file","created-at","file/created-at",-92397056),new cljs.core.Keyword("file","content","file/content",12680964),new cljs.core.Keyword("file","kind","file/kind",-720413207),new cljs.core.Keyword("file","mime","file/mime",-1845367478),new cljs.core.Keyword("file","format","file/format",-1320554930),new cljs.core.Keyword("file","rev","file/rev",20037202),new cljs.core.Keyword("file","name","file/name",1848919477),new cljs.core.Keyword("file","id","file/id",-1385257768),new cljs.core.Keyword("file","updated-at","file/updated-at",-1597851268),new cljs.core.Keyword("file","path","file/path",-191335748)],[(function (){var or__5162__auto__ = new cljs.core.Keyword("file","created-at","file/created-at",-92397056).cljs$core$IFn$_invoke$arity$1(existing);
+var entry = (function (){var G__43134 = cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword("file","created-at","file/created-at",-92397056),new cljs.core.Keyword("file","content","file/content",12680964),new cljs.core.Keyword("file","kind","file/kind",-720413207),new cljs.core.Keyword("file","mime","file/mime",-1845367478),new cljs.core.Keyword("file","format","file/format",-1320554930),new cljs.core.Keyword("file","rev","file/rev",20037202),new cljs.core.Keyword("file","name","file/name",1848919477),new cljs.core.Keyword("file","id","file/id",-1385257768),new cljs.core.Keyword("file","updated-at","file/updated-at",-1597851268),new cljs.core.Keyword("file","path","file/path",-191335748)],[(function (){var or__5162__auto__ = new cljs.core.Keyword("file","created-at","file/created-at",-92397056).cljs$core$IFn$_invoke$arity$1(existing);
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
@@ -736,11 +736,11 @@ return or__5162__auto__;
 return bb_web_ds_tools.vfs.core.next_id(opts);
 }
 })(),ts,path]);
-var G__43092__$1 = ((cljs.core.seq(new cljs.core.Keyword(null,"metadata","metadata",1799301597).cljs$core$IFn$_invoke$arity$1(opts)))?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__43092,new cljs.core.Keyword("file","metadata","file/metadata",1804548441),new cljs.core.Keyword(null,"metadata","metadata",1799301597).cljs$core$IFn$_invoke$arity$1(opts)):G__43092);
+var G__43134__$1 = ((cljs.core.seq(new cljs.core.Keyword(null,"metadata","metadata",1799301597).cljs$core$IFn$_invoke$arity$1(opts)))?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__43134,new cljs.core.Keyword("file","metadata","file/metadata",1804548441),new cljs.core.Keyword(null,"metadata","metadata",1799301597).cljs$core$IFn$_invoke$arity$1(opts)):G__43134);
 if((((new cljs.core.Keyword(null,"metadata","metadata",1799301597).cljs$core$IFn$_invoke$arity$1(opts) == null)) && (cljs.core.seq(new cljs.core.Keyword("file","metadata","file/metadata",1804548441).cljs$core$IFn$_invoke$arity$1(existing))))){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__43092__$1,new cljs.core.Keyword("file","metadata","file/metadata",1804548441),new cljs.core.Keyword("file","metadata","file/metadata",1804548441).cljs$core$IFn$_invoke$arity$1(existing));
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__43134__$1,new cljs.core.Keyword("file","metadata","file/metadata",1804548441),new cljs.core.Keyword("file","metadata","file/metadata",1804548441).cljs$core$IFn$_invoke$arity$1(existing));
 } else {
-return G__43092__$1;
+return G__43134__$1;
 }
 })();
 var files_SINGLEQUOTE_ = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(files_with_parents,path,entry);
@@ -765,8 +765,8 @@ return bb_web_ds_tools.vfs.core.ok.cljs$core$IFn$_invoke$arity$2(vfs_SINGLEQUOTE
  * Returns `{:ok entry}` for `raw-path` (file or dir) in the target workspace, or `{:error ...}`.
  */
 bb_web_ds_tools.vfs.core.stat = (function bb_web_ds_tools$vfs$core$stat(var_args){
-var G__43096 = arguments.length;
-switch (G__43096) {
+var G__43138 = arguments.length;
+switch (G__43138) {
 case 2:
 return bb_web_ds_tools.vfs.core.stat.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -812,8 +812,8 @@ return bb_web_ds_tools.vfs.core.err.cljs$core$IFn$_invoke$arity$3(new cljs.core.
  * Reads a file entry at `raw-path` in the target workspace. Returns `{:ok entry}` or `{:error ...}`.
  */
 bb_web_ds_tools.vfs.core.read_file = (function bb_web_ds_tools$vfs$core$read_file(var_args){
-var G__43104 = arguments.length;
-switch (G__43104) {
+var G__43156 = arguments.length;
+switch (G__43156) {
 case 2:
 return bb_web_ds_tools.vfs.core.read_file.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -853,8 +853,8 @@ return bb_web_ds_tools.vfs.core.err.cljs$core$IFn$_invoke$arity$3(new cljs.core.
  * Returns `{:ok [entry ...]}` or `{:error ...}`.
  */
 bb_web_ds_tools.vfs.core.list_dir = (function bb_web_ds_tools$vfs$core$list_dir(var_args){
-var G__43109 = arguments.length;
-switch (G__43109) {
+var G__43165 = arguments.length;
+switch (G__43165) {
 case 1:
 return bb_web_ds_tools.vfs.core.list_dir.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -901,8 +901,8 @@ return bb_web_ds_tools.vfs.core.err.cljs$core$IFn$_invoke$arity$3(new cljs.core.
 } else {
 return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"ok","ok",967785236),cljs.core.vec(cljs.core.sort_by.cljs$core$IFn$_invoke$arity$2((function (e){
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"dir","dir",1734754661),new cljs.core.Keyword("file","kind","file/kind",-720413207).cljs$core$IFn$_invoke$arity$1(e)))?(0):(1)),clojure.string.lower_case(new cljs.core.Keyword("file","name","file/name",1848919477).cljs$core$IFn$_invoke$arity$1(e))], null);
-}),cljs.core.filter.cljs$core$IFn$_invoke$arity$2((function (p1__43107_SHARP_){
-return bb_web_ds_tools.vfs.core.direct_child_QMARK_(dir_path,new cljs.core.Keyword("file","path","file/path",-191335748).cljs$core$IFn$_invoke$arity$1(p1__43107_SHARP_));
+}),cljs.core.filter.cljs$core$IFn$_invoke$arity$2((function (p1__43162_SHARP_){
+return bb_web_ds_tools.vfs.core.direct_child_QMARK_(dir_path,new cljs.core.Keyword("file","path","file/path",-191335748).cljs$core$IFn$_invoke$arity$1(p1__43162_SHARP_));
 }),cljs.core.vals(files))))], null);
 
 }
@@ -918,8 +918,8 @@ return bb_web_ds_tools.vfs.core.direct_child_QMARK_(dir_path,new cljs.core.Keywo
  * Opts: :workspace-id, :recursive? (default true), :now.
  */
 bb_web_ds_tools.vfs.core.delete_entry = (function bb_web_ds_tools$vfs$core$delete_entry(var_args){
-var G__43114 = arguments.length;
-switch (G__43114) {
+var G__43183 = arguments.length;
+switch (G__43183) {
 case 2:
 return bb_web_ds_tools.vfs.core.delete_entry.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -958,8 +958,8 @@ return bb_web_ds_tools.vfs.core.err.cljs$core$IFn$_invoke$arity$2(new cljs.core.
 if((entry == null)){
 return bb_web_ds_tools.vfs.core.err.cljs$core$IFn$_invoke$arity$3(new cljs.core.Keyword("vfs","not-found","vfs/not-found",-629192553),(""+"Path not found: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(path)),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"path","path",-188191168),path], null));
 } else {
-var descendants = cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentVector.EMPTY,cljs.core.filter.cljs$core$IFn$_invoke$arity$1((function (p1__43112_SHARP_){
-return bb_web_ds_tools.vfs.core.descendant_path_QMARK_(path,p1__43112_SHARP_);
+var descendants = cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentVector.EMPTY,cljs.core.filter.cljs$core$IFn$_invoke$arity$1((function (p1__43177_SHARP_){
+return bb_web_ds_tools.vfs.core.descendant_path_QMARK_(path,p1__43177_SHARP_);
 })),cljs.core.keys(files));
 if(((cljs.core.seq(descendants)) && (cljs.core.not(recursive_QMARK_)))){
 return bb_web_ds_tools.vfs.core.err.cljs$core$IFn$_invoke$arity$3(new cljs.core.Keyword("vfs","directory-not-empty","vfs/directory-not-empty",-247986994),(""+"Directory is not empty: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(path)),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"path","path",-188191168),path], null));
@@ -995,8 +995,8 @@ return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new_root)+cljs.core.str.c
  * to `to-raw` within the same workspace.
  */
 bb_web_ds_tools.vfs.core.move_entry = (function bb_web_ds_tools$vfs$core$move_entry(var_args){
-var G__43123 = arguments.length;
-switch (G__43123) {
+var G__43226 = arguments.length;
+switch (G__43226) {
 case 3:
 return bb_web_ds_tools.vfs.core.move_entry.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(arguments[(1)]),(arguments[(2)]));
 
@@ -1052,8 +1052,8 @@ var files_with_parents = bb_web_ds_tools.vfs.core.ensure_parent_dirs(files,dst,t
 if(bb_web_ds_tools.vfs.core.error_QMARK_(files_with_parents)){
 return files_with_parents;
 } else {
-var affected = cljs.core.into.cljs$core$IFn$_invoke$arity$3(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [src], null),cljs.core.filter.cljs$core$IFn$_invoke$arity$1((function (p1__43118_SHARP_){
-return bb_web_ds_tools.vfs.core.descendant_path_QMARK_(src,p1__43118_SHARP_);
+var affected = cljs.core.into.cljs$core$IFn$_invoke$arity$3(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [src], null),cljs.core.filter.cljs$core$IFn$_invoke$arity$1((function (p1__43218_SHARP_){
+return bb_web_ds_tools.vfs.core.descendant_path_QMARK_(src,p1__43218_SHARP_);
 })),cljs.core.keys(files));
 var cleaned = cljs.core.apply.cljs$core$IFn$_invoke$arity$3(cljs.core.dissoc,files_with_parents,affected);
 var moved = cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (acc,old_p){
@@ -1061,11 +1061,11 @@ var new_p = bb_web_ds_tools.vfs.core.remap_path(src,dst,old_p);
 var fname = bb_web_ds_tools.vfs.core.file_name(new_p);
 var item = cljs.core.get.cljs$core$IFn$_invoke$arity$2(files,old_p);
 var fmt = ((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword("file","kind","file/kind",-720413207).cljs$core$IFn$_invoke$arity$1(item)))?bb_web_ds_tools.domain.formats.format_from_filename.cljs$core$IFn$_invoke$arity$2(fname,new cljs.core.Keyword("file","format","file/format",-1320554930).cljs$core$IFn$_invoke$arity$2(item,new cljs.core.Keyword(null,"text","text",-1790561697))):null);
-var item_SINGLEQUOTE_ = (function (){var G__43131 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$variadic(item,new cljs.core.Keyword("file","path","file/path",-191335748),new_p,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword("file","name","file/name",1848919477),fname,new cljs.core.Keyword("file","updated-at","file/updated-at",-1597851268),ts], 0));
+var item_SINGLEQUOTE_ = (function (){var G__43258 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$variadic(item,new cljs.core.Keyword("file","path","file/path",-191335748),new_p,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword("file","name","file/name",1848919477),fname,new cljs.core.Keyword("file","updated-at","file/updated-at",-1597851268),ts], 0));
 if(cljs.core.truth_(fmt)){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$variadic(G__43131,new cljs.core.Keyword("file","format","file/format",-1320554930),fmt,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword("file","mime","file/mime",-1845367478),bb_web_ds_tools.domain.formats.mime_type(fmt)], 0));
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$variadic(G__43258,new cljs.core.Keyword("file","format","file/format",-1320554930),fmt,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword("file","mime","file/mime",-1845367478),bb_web_ds_tools.domain.formats.mime_type(fmt)], 0));
 } else {
-return G__43131;
+return G__43258;
 }
 })();
 return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(acc,new_p,item_SINGLEQUOTE_);
@@ -1092,8 +1092,8 @@ return bb_web_ds_tools.vfs.core.ok.cljs$core$IFn$_invoke$arity$2(vfs_SINGLEQUOTE
  * Supports cross-workspace copy via `:from-workspace-id` and `:to-workspace-id`.
  */
 bb_web_ds_tools.vfs.core.copy_entry = (function bb_web_ds_tools$vfs$core$copy_entry(var_args){
-var G__43137 = arguments.length;
-switch (G__43137) {
+var G__43271 = arguments.length;
+switch (G__43271) {
 case 3:
 return bb_web_ds_tools.vfs.core.copy_entry.cljs$core$IFn$_invoke$arity$3((arguments[(0)]),(arguments[(1)]),(arguments[(2)]));
 
@@ -1163,8 +1163,8 @@ var dst_with_parents = bb_web_ds_tools.vfs.core.ensure_parent_dirs(dst_files,dst
 if(bb_web_ds_tools.vfs.core.error_QMARK_(dst_with_parents)){
 return dst_with_parents;
 } else {
-var affected = cljs.core.into.cljs$core$IFn$_invoke$arity$3(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [src], null),cljs.core.filter.cljs$core$IFn$_invoke$arity$1((function (p1__43132_SHARP_){
-return bb_web_ds_tools.vfs.core.descendant_path_QMARK_(src,p1__43132_SHARP_);
+var affected = cljs.core.into.cljs$core$IFn$_invoke$arity$3(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [src], null),cljs.core.filter.cljs$core$IFn$_invoke$arity$1((function (p1__43269_SHARP_){
+return bb_web_ds_tools.vfs.core.descendant_path_QMARK_(src,p1__43269_SHARP_);
 })),cljs.core.keys(src_files));
 var copied = cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (acc,old_p){
 var new_p = bb_web_ds_tools.vfs.core.remap_path(src,dst,old_p);
@@ -1217,10 +1217,10 @@ bb_web_ds_tools.vfs.core.build_tree_node = (function bb_web_ds_tools$vfs$core$bu
 var entry = cljs.core.get.cljs$core$IFn$_invoke$arity$2(files,dir_path);
 var children = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (child){
 if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"dir","dir",1734754661),new cljs.core.Keyword("file","kind","file/kind",-720413207).cljs$core$IFn$_invoke$arity$1(child))){
-var G__43150 = files;
-var G__43151 = children_by_parent;
-var G__43152 = new cljs.core.Keyword("file","path","file/path",-191335748).cljs$core$IFn$_invoke$arity$1(child);
-return (bb_web_ds_tools.vfs.core.build_tree_node.cljs$core$IFn$_invoke$arity$3 ? bb_web_ds_tools.vfs.core.build_tree_node.cljs$core$IFn$_invoke$arity$3(G__43150,G__43151,G__43152) : bb_web_ds_tools.vfs.core.build_tree_node.call(null,G__43150,G__43151,G__43152));
+var G__43304 = files;
+var G__43305 = children_by_parent;
+var G__43306 = new cljs.core.Keyword("file","path","file/path",-191335748).cljs$core$IFn$_invoke$arity$1(child);
+return (bb_web_ds_tools.vfs.core.build_tree_node.cljs$core$IFn$_invoke$arity$3 ? bb_web_ds_tools.vfs.core.build_tree_node.cljs$core$IFn$_invoke$arity$3(G__43304,G__43305,G__43306) : bb_web_ds_tools.vfs.core.build_tree_node.call(null,G__43304,G__43305,G__43306));
 } else {
 return child;
 }
@@ -1231,8 +1231,8 @@ return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(entry,new cljs.core.Keyword
  * Derives a nested hierarchical tree starting at `/` for `ws-id` (or active workspace).
  */
 bb_web_ds_tools.vfs.core.tree = (function bb_web_ds_tools$vfs$core$tree(var_args){
-var G__43159 = arguments.length;
-switch (G__43159) {
+var G__43311 = arguments.length;
+switch (G__43311) {
 case 1:
 return bb_web_ds_tools.vfs.core.tree.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -1267,8 +1267,8 @@ return null;
  * substring match against path/name and optionally `:content? true`.
  */
 bb_web_ds_tools.vfs.core.search_files = (function bb_web_ds_tools$vfs$core$search_files(var_args){
-var G__43169 = arguments.length;
-switch (G__43169) {
+var G__43314 = arguments.length;
+switch (G__43314) {
 case 2:
 return bb_web_ds_tools.vfs.core.search_files.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -1315,8 +1315,8 @@ return and__5160__auto__;
 }
 }
 }
-}),cljs.core.filter.cljs$core$IFn$_invoke$arity$2((function (p1__43166_SHARP_){
-return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword("file","kind","file/kind",-720413207).cljs$core$IFn$_invoke$arity$1(p1__43166_SHARP_));
+}),cljs.core.filter.cljs$core$IFn$_invoke$arity$2((function (p1__43312_SHARP_){
+return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"file","file",-1269645878),new cljs.core.Keyword("file","kind","file/kind",-720413207).cljs$core$IFn$_invoke$arity$1(p1__43312_SHARP_));
 }),cljs.core.vals(files)))));
 }));
 
@@ -1326,8 +1326,8 @@ return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"
  * Derives file count, directory count, and total byte/char size for a workspace.
  */
 bb_web_ds_tools.vfs.core.workspace_stats = (function bb_web_ds_tools$vfs$core$workspace_stats(var_args){
-var G__43180 = arguments.length;
-switch (G__43180) {
+var G__43321 = arguments.length;
+switch (G__43321) {
 case 1:
 return bb_web_ds_tools.vfs.core.workspace_stats.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -1373,8 +1373,8 @@ return "";
  * Returns a portable, self-describing EDN snapshot of workspace `ws-id`.
  */
 bb_web_ds_tools.vfs.core.export_workspace = (function bb_web_ds_tools$vfs$core$export_workspace(var_args){
-var G__43195 = arguments.length;
-switch (G__43195) {
+var G__43334 = arguments.length;
+switch (G__43334) {
 case 1:
 return bb_web_ds_tools.vfs.core.export_workspace.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -1410,8 +1410,8 @@ return bb_web_ds_tools.vfs.core.err.cljs$core$IFn$_invoke$arity$2(new cljs.core.
  * (preserving all isolated files and paths).
  */
 bb_web_ds_tools.vfs.core.import_workspace = (function bb_web_ds_tools$vfs$core$import_workspace(var_args){
-var G__43203 = arguments.length;
-switch (G__43203) {
+var G__43337 = arguments.length;
+switch (G__43337) {
 case 2:
 return bb_web_ds_tools.vfs.core.import_workspace.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -1451,11 +1451,11 @@ return new cljs.core.Keyword("workspace","name","workspace/name",-1408521004).cl
 }
 })();
 var ws_SINGLEQUOTE_ = cljs.core.assoc.cljs$core$IFn$_invoke$arity$variadic(ws,new cljs.core.Keyword("workspace","id","workspace/id",1734778271),new_id,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.Keyword("workspace","name","workspace/name",-1408521004),ws_name,new cljs.core.Keyword("workspace","updated-at","workspace/updated-at",1662688881),ts], 0));
-var vfs_SINGLEQUOTE_ = (function (){var G__43204 = cljs.core.assoc_in(vfs,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("vfs","workspaces","vfs/workspaces",168958624),new_id], null),ws_SINGLEQUOTE_);
+var vfs_SINGLEQUOTE_ = (function (){var G__43340 = cljs.core.assoc_in(vfs,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("vfs","workspaces","vfs/workspaces",168958624),new_id], null),ws_SINGLEQUOTE_);
 if(cljs.core.truth_(cljs.core.get.cljs$core$IFn$_invoke$arity$3(opts,new cljs.core.Keyword(null,"switch?","switch?",-530884569),true))){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__43204,new cljs.core.Keyword("vfs","active-workspace-id","vfs/active-workspace-id",-285781552),new_id);
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__43340,new cljs.core.Keyword("vfs","active-workspace-id","vfs/active-workspace-id",-285781552),new_id);
 } else {
-return G__43204;
+return G__43340;
 }
 })();
 return bb_web_ds_tools.vfs.core.ok.cljs$core$IFn$_invoke$arity$2(vfs_SINGLEQUOTE_,ws_SINGLEQUOTE_);
@@ -1470,8 +1470,8 @@ return bb_web_ds_tools.vfs.core.ok.cljs$core$IFn$_invoke$arity$2(vfs_SINGLEQUOTE
  * workspace isolation immediately.
  */
 bb_web_ds_tools.vfs.core.create_starter_vfs = (function bb_web_ds_tools$vfs$core$create_starter_vfs(var_args){
-var G__43207 = arguments.length;
-switch (G__43207) {
+var G__43345 = arguments.length;
+switch (G__43345) {
 case 0:
 return bb_web_ds_tools.vfs.core.create_starter_vfs.cljs$core$IFn$_invoke$arity$0();
 

@@ -12,10 +12,10 @@ if(cljs.core.sequential_QMARK_(data)){
 return cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentVector.EMPTY,cljs.core.take.cljs$core$IFn$_invoke$arity$1(limit),data);
 } else {
 if(cljs.core.map_QMARK_(data)){
-return cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentArrayMap.EMPTY,cljs.core.map.cljs$core$IFn$_invoke$arity$1((function (p__65295){
-var vec__65296 = p__65295;
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__65296,(0),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__65296,(1),null);
+return cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentArrayMap.EMPTY,cljs.core.map.cljs$core$IFn$_invoke$arity$1((function (p__65391){
+var vec__65392 = p__65391;
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__65392,(0),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__65392,(1),null);
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [k,((cljs.core.sequential_QMARK_(v))?cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentVector.EMPTY,cljs.core.take.cljs$core$IFn$_invoke$arity$1(limit),v):v)], null);
 })),data);
 } else {

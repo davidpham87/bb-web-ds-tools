@@ -7,7 +7,7 @@ goog.provide('clojure.test.check.results');
  */
 clojure.test.check.results.Result = function(){};
 
-var clojure$test$check$results$Result$pass_QMARK_$dyn_64738 = (function (result){
+var clojure$test$check$results$Result$pass_QMARK_$dyn_64844 = (function (result){
 var x__5519__auto__ = (((result == null))?null:result);
 var m__5520__auto__ = (clojure.test.check.results.pass_QMARK_[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -28,11 +28,11 @@ clojure.test.check.results.pass_QMARK_ = (function clojure$test$check$results$pa
 if((((!((result == null)))) && ((!((result.clojure$test$check$results$Result$pass_QMARK_$arity$1 == null)))))){
 return result.clojure$test$check$results$Result$pass_QMARK_$arity$1(result);
 } else {
-return clojure$test$check$results$Result$pass_QMARK_$dyn_64738(result);
+return clojure$test$check$results$Result$pass_QMARK_$dyn_64844(result);
 }
 });
 
-var clojure$test$check$results$Result$result_data$dyn_64739 = (function (result){
+var clojure$test$check$results$Result$result_data$dyn_64851 = (function (result){
 var x__5519__auto__ = (((result == null))?null:result);
 var m__5520__auto__ = (clojure.test.check.results.result_data[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -53,7 +53,7 @@ clojure.test.check.results.result_data = (function clojure$test$check$results$re
 if((((!((result == null)))) && ((!((result.clojure$test$check$results$Result$result_data$arity$1 == null)))))){
 return result.clojure$test$check$results$Result$result_data$arity$1(result);
 } else {
-return clojure$test$check$results$Result$result_data$dyn_64739(result);
+return clojure$test$check$results$Result$result_data$dyn_64851(result);
 }
 });
 

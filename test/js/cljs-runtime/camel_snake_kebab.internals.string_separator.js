@@ -8,7 +8,7 @@ goog.provide('camel_snake_kebab.internals.string_separator');
  */
 camel_snake_kebab.internals.string_separator.StringSeparator = function(){};
 
-var camel_snake_kebab$internals$string_separator$StringSeparator$split$dyn_42741 = (function (this$,s){
+var camel_snake_kebab$internals$string_separator$StringSeparator$split$dyn_42744 = (function (this$,s){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (camel_snake_kebab.internals.string_separator.split[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -29,7 +29,7 @@ camel_snake_kebab.internals.string_separator.split = (function camel_snake_kebab
 if((((!((this$ == null)))) && ((!((this$.camel_snake_kebab$internals$string_separator$StringSeparator$split$arity$2 == null)))))){
 return this$.camel_snake_kebab$internals$string_separator$StringSeparator$split$arity$2(this$,s);
 } else {
-return camel_snake_kebab$internals$string_separator$StringSeparator$split$dyn_42741(this$,s);
+return camel_snake_kebab$internals$string_separator$StringSeparator$split$dyn_42744(this$,s);
 }
 });
 
@@ -46,8 +46,8 @@ return clojure.string.split.cljs$core$IFn$_invoke$arity$2(s,this$__$1);
 return clojure.string.split.cljs$core$IFn$_invoke$arity$2(s,this$);
 }));
 camel_snake_kebab.internals.string_separator.classify_char = (function camel_snake_kebab$internals$string_separator$classify_char(c){
-var G__42709 = c;
-switch (G__42709) {
+var G__42732 = c;
+switch (G__42732) {
 case "0":
 case "1":
 case "2":
@@ -161,34 +161,34 @@ return new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMP
 }
 } else {
 if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(cljs.core.nth.cljs$core$IFn$_invoke$arity$2(cs,current),new cljs.core.Keyword(null,"whitespace","whitespace",-1340035483))){
-var G__42765 = result_PLUS_new(current);
-var G__42766 = next;
+var G__42754 = result_PLUS_new(current);
+var G__42755 = next;
+var G__42756 = next;
+result = G__42754;
+start = G__42755;
+current = G__42756;
+continue;
+} else {
+if((function (){var vec__42738 = cljs.core.subvec.cljs$core$IFn$_invoke$arity$2(cs,current);
+var a = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__42738,(0),null);
+var b = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__42738,(1),null);
+var c = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__42738,(2),null);
+return ((((cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(a,new cljs.core.Keyword(null,"upper","upper",246243906))) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(b,new cljs.core.Keyword(null,"upper","upper",246243906))))) || (((((cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(a,new cljs.core.Keyword(null,"number","number",1570378438))) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(b,new cljs.core.Keyword(null,"number","number",1570378438))))) || (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(a,new cljs.core.Keyword(null,"upper","upper",246243906))) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(b,new cljs.core.Keyword(null,"upper","upper",246243906))) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(c,new cljs.core.Keyword(null,"lower","lower",1120320821))))))))));
+})()){
+var G__42762 = result_PLUS_new(next);
+var G__42763 = next;
+var G__42764 = next;
+result = G__42762;
+start = G__42763;
+current = G__42764;
+continue;
+} else {
+var G__42765 = result;
+var G__42766 = start;
 var G__42767 = next;
 result = G__42765;
 start = G__42766;
 current = G__42767;
-continue;
-} else {
-if((function (){var vec__42721 = cljs.core.subvec.cljs$core$IFn$_invoke$arity$2(cs,current);
-var a = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__42721,(0),null);
-var b = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__42721,(1),null);
-var c = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__42721,(2),null);
-return ((((cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(a,new cljs.core.Keyword(null,"upper","upper",246243906))) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(b,new cljs.core.Keyword(null,"upper","upper",246243906))))) || (((((cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(a,new cljs.core.Keyword(null,"number","number",1570378438))) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(b,new cljs.core.Keyword(null,"number","number",1570378438))))) || (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(a,new cljs.core.Keyword(null,"upper","upper",246243906))) && (((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(b,new cljs.core.Keyword(null,"upper","upper",246243906))) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(c,new cljs.core.Keyword(null,"lower","lower",1120320821))))))))));
-})()){
-var G__42769 = result_PLUS_new(next);
-var G__42770 = next;
-var G__42771 = next;
-result = G__42769;
-start = G__42770;
-current = G__42771;
-continue;
-} else {
-var G__42772 = result;
-var G__42773 = start;
-var G__42774 = next;
-result = G__42772;
-start = G__42773;
-current = G__42774;
 continue;
 
 }
@@ -204,51 +204,51 @@ break;
  * @implements {cljs.core.IMeta}
  * @implements {cljs.core.IWithMeta}
 */
-camel_snake_kebab.internals.string_separator.t_camel_snake_kebab$internals$string_separator42724 = (function (meta42725){
-this.meta42725 = meta42725;
+camel_snake_kebab.internals.string_separator.t_camel_snake_kebab$internals$string_separator42741 = (function (meta42742){
+this.meta42742 = meta42742;
 this.cljs$lang$protocol_mask$partition0$ = 393216;
 this.cljs$lang$protocol_mask$partition1$ = 0;
 });
-(camel_snake_kebab.internals.string_separator.t_camel_snake_kebab$internals$string_separator42724.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_42726,meta42725__$1){
+(camel_snake_kebab.internals.string_separator.t_camel_snake_kebab$internals$string_separator42741.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_42743,meta42742__$1){
 var self__ = this;
-var _42726__$1 = this;
-return (new camel_snake_kebab.internals.string_separator.t_camel_snake_kebab$internals$string_separator42724(meta42725__$1));
+var _42743__$1 = this;
+return (new camel_snake_kebab.internals.string_separator.t_camel_snake_kebab$internals$string_separator42741(meta42742__$1));
 }));
 
-(camel_snake_kebab.internals.string_separator.t_camel_snake_kebab$internals$string_separator42724.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_42726){
+(camel_snake_kebab.internals.string_separator.t_camel_snake_kebab$internals$string_separator42741.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_42743){
 var self__ = this;
-var _42726__$1 = this;
-return self__.meta42725;
+var _42743__$1 = this;
+return self__.meta42742;
 }));
 
-(camel_snake_kebab.internals.string_separator.t_camel_snake_kebab$internals$string_separator42724.prototype.camel_snake_kebab$internals$string_separator$StringSeparator$ = cljs.core.PROTOCOL_SENTINEL);
+(camel_snake_kebab.internals.string_separator.t_camel_snake_kebab$internals$string_separator42741.prototype.camel_snake_kebab$internals$string_separator$StringSeparator$ = cljs.core.PROTOCOL_SENTINEL);
 
-(camel_snake_kebab.internals.string_separator.t_camel_snake_kebab$internals$string_separator42724.prototype.camel_snake_kebab$internals$string_separator$StringSeparator$split$arity$2 = (function (_,s){
+(camel_snake_kebab.internals.string_separator.t_camel_snake_kebab$internals$string_separator42741.prototype.camel_snake_kebab$internals$string_separator$StringSeparator$split$arity$2 = (function (_,s){
 var self__ = this;
 var ___$1 = this;
 return camel_snake_kebab.internals.string_separator.generic_split(s);
 }));
 
-(camel_snake_kebab.internals.string_separator.t_camel_snake_kebab$internals$string_separator42724.getBasis = (function (){
-return new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"meta42725","meta42725",1109163104,null)], null);
+(camel_snake_kebab.internals.string_separator.t_camel_snake_kebab$internals$string_separator42741.getBasis = (function (){
+return new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"meta42742","meta42742",1430551301,null)], null);
 }));
 
-(camel_snake_kebab.internals.string_separator.t_camel_snake_kebab$internals$string_separator42724.cljs$lang$type = true);
+(camel_snake_kebab.internals.string_separator.t_camel_snake_kebab$internals$string_separator42741.cljs$lang$type = true);
 
-(camel_snake_kebab.internals.string_separator.t_camel_snake_kebab$internals$string_separator42724.cljs$lang$ctorStr = "camel-snake-kebab.internals.string-separator/t_camel_snake_kebab$internals$string_separator42724");
+(camel_snake_kebab.internals.string_separator.t_camel_snake_kebab$internals$string_separator42741.cljs$lang$ctorStr = "camel-snake-kebab.internals.string-separator/t_camel_snake_kebab$internals$string_separator42741");
 
-(camel_snake_kebab.internals.string_separator.t_camel_snake_kebab$internals$string_separator42724.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
-return cljs.core._write(writer__5456__auto__,"camel-snake-kebab.internals.string-separator/t_camel_snake_kebab$internals$string_separator42724");
+(camel_snake_kebab.internals.string_separator.t_camel_snake_kebab$internals$string_separator42741.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
+return cljs.core._write(writer__5456__auto__,"camel-snake-kebab.internals.string-separator/t_camel_snake_kebab$internals$string_separator42741");
 }));
 
 /**
- * Positional factory function for camel-snake-kebab.internals.string-separator/t_camel_snake_kebab$internals$string_separator42724.
+ * Positional factory function for camel-snake-kebab.internals.string-separator/t_camel_snake_kebab$internals$string_separator42741.
  */
-camel_snake_kebab.internals.string_separator.__GT_t_camel_snake_kebab$internals$string_separator42724 = (function camel_snake_kebab$internals$string_separator$__GT_t_camel_snake_kebab$internals$string_separator42724(meta42725){
-return (new camel_snake_kebab.internals.string_separator.t_camel_snake_kebab$internals$string_separator42724(meta42725));
+camel_snake_kebab.internals.string_separator.__GT_t_camel_snake_kebab$internals$string_separator42741 = (function camel_snake_kebab$internals$string_separator$__GT_t_camel_snake_kebab$internals$string_separator42741(meta42742){
+return (new camel_snake_kebab.internals.string_separator.t_camel_snake_kebab$internals$string_separator42741(meta42742));
 });
 
 
-camel_snake_kebab.internals.string_separator.generic_separator = (new camel_snake_kebab.internals.string_separator.t_camel_snake_kebab$internals$string_separator42724(cljs.core.PersistentArrayMap.EMPTY));
+camel_snake_kebab.internals.string_separator.generic_separator = (new camel_snake_kebab.internals.string_separator.t_camel_snake_kebab$internals$string_separator42741(cljs.core.PersistentArrayMap.EMPTY));
 
 //# sourceMappingURL=camel_snake_kebab.internals.string_separator.js.map

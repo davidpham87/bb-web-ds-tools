@@ -20,71 +20,71 @@ reitit.coercion.spec.strip_extra_keys_transformer = spec_tools.core.strip_extra_
  * @implements {spec_tools.core.Transformer}
  * @implements {cljs.core.IWithMeta}
 */
-reitit.coercion.spec.t_reitit$coercion$spec70313 = (function (meta70314){
-this.meta70314 = meta70314;
+reitit.coercion.spec.t_reitit$coercion$spec70442 = (function (meta70443){
+this.meta70443 = meta70443;
 this.cljs$lang$protocol_mask$partition0$ = 393216;
 this.cljs$lang$protocol_mask$partition1$ = 0;
 });
-(reitit.coercion.spec.t_reitit$coercion$spec70313.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_70315,meta70314__$1){
+(reitit.coercion.spec.t_reitit$coercion$spec70442.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_70444,meta70443__$1){
 var self__ = this;
-var _70315__$1 = this;
-return (new reitit.coercion.spec.t_reitit$coercion$spec70313(meta70314__$1));
+var _70444__$1 = this;
+return (new reitit.coercion.spec.t_reitit$coercion$spec70442(meta70443__$1));
 }));
 
-(reitit.coercion.spec.t_reitit$coercion$spec70313.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_70315){
+(reitit.coercion.spec.t_reitit$coercion$spec70442.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_70444){
 var self__ = this;
-var _70315__$1 = this;
-return self__.meta70314;
+var _70444__$1 = this;
+return self__.meta70443;
 }));
 
-(reitit.coercion.spec.t_reitit$coercion$spec70313.prototype.spec_tools$core$Transformer$ = cljs.core.PROTOCOL_SENTINEL);
+(reitit.coercion.spec.t_reitit$coercion$spec70442.prototype.spec_tools$core$Transformer$ = cljs.core.PROTOCOL_SENTINEL);
 
-(reitit.coercion.spec.t_reitit$coercion$spec70313.prototype.spec_tools$core$Transformer$_name$arity$1 = (function (_){
+(reitit.coercion.spec.t_reitit$coercion$spec70442.prototype.spec_tools$core$Transformer$_name$arity$1 = (function (_){
 var self__ = this;
 var ___$1 = this;
 return new cljs.core.Keyword("reitit.coercion.spec","no-op","reitit.coercion.spec/no-op",-549362779);
 }));
 
-(reitit.coercion.spec.t_reitit$coercion$spec70313.prototype.spec_tools$core$Transformer$_encoder$arity$3 = (function (_,___$1,___$2){
+(reitit.coercion.spec.t_reitit$coercion$spec70442.prototype.spec_tools$core$Transformer$_encoder$arity$3 = (function (_,___$1,___$2){
 var self__ = this;
 var ___$3 = this;
 return null;
 }));
 
-(reitit.coercion.spec.t_reitit$coercion$spec70313.prototype.spec_tools$core$Transformer$_decoder$arity$3 = (function (_,___$1,___$2){
+(reitit.coercion.spec.t_reitit$coercion$spec70442.prototype.spec_tools$core$Transformer$_decoder$arity$3 = (function (_,___$1,___$2){
 var self__ = this;
 var ___$3 = this;
 return null;
 }));
 
-(reitit.coercion.spec.t_reitit$coercion$spec70313.getBasis = (function (){
-return new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"meta70314","meta70314",-1547803175,null)], null);
+(reitit.coercion.spec.t_reitit$coercion$spec70442.getBasis = (function (){
+return new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"meta70443","meta70443",-777892420,null)], null);
 }));
 
-(reitit.coercion.spec.t_reitit$coercion$spec70313.cljs$lang$type = true);
+(reitit.coercion.spec.t_reitit$coercion$spec70442.cljs$lang$type = true);
 
-(reitit.coercion.spec.t_reitit$coercion$spec70313.cljs$lang$ctorStr = "reitit.coercion.spec/t_reitit$coercion$spec70313");
+(reitit.coercion.spec.t_reitit$coercion$spec70442.cljs$lang$ctorStr = "reitit.coercion.spec/t_reitit$coercion$spec70442");
 
-(reitit.coercion.spec.t_reitit$coercion$spec70313.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
-return cljs.core._write(writer__5456__auto__,"reitit.coercion.spec/t_reitit$coercion$spec70313");
+(reitit.coercion.spec.t_reitit$coercion$spec70442.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
+return cljs.core._write(writer__5456__auto__,"reitit.coercion.spec/t_reitit$coercion$spec70442");
 }));
 
 /**
- * Positional factory function for reitit.coercion.spec/t_reitit$coercion$spec70313.
+ * Positional factory function for reitit.coercion.spec/t_reitit$coercion$spec70442.
  */
-reitit.coercion.spec.__GT_t_reitit$coercion$spec70313 = (function reitit$coercion$spec$__GT_t_reitit$coercion$spec70313(meta70314){
-return (new reitit.coercion.spec.t_reitit$coercion$spec70313(meta70314));
+reitit.coercion.spec.__GT_t_reitit$coercion$spec70442 = (function reitit$coercion$spec$__GT_t_reitit$coercion$spec70442(meta70443){
+return (new reitit.coercion.spec.t_reitit$coercion$spec70442(meta70443));
 });
 
 
-reitit.coercion.spec.no_op_transformer = (new reitit.coercion.spec.t_reitit$coercion$spec70313(cljs.core.PersistentArrayMap.EMPTY));
+reitit.coercion.spec.no_op_transformer = (new reitit.coercion.spec.t_reitit$coercion$spec70442(cljs.core.PersistentArrayMap.EMPTY));
 
 /**
  * @interface
  */
 reitit.coercion.spec.IntoSpec = function(){};
 
-var reitit$coercion$spec$IntoSpec$into_spec$dyn_70342 = (function (this$,name){
+var reitit$coercion$spec$IntoSpec$into_spec$dyn_70496 = (function (this$,name){
 var x__5519__auto__ = (((this$ == null))?null:this$);
 var m__5520__auto__ = (reitit.coercion.spec.into_spec[goog.typeOf(x__5519__auto__)]);
 if((!((m__5520__auto__ == null)))){
@@ -102,7 +102,7 @@ reitit.coercion.spec.into_spec = (function reitit$coercion$spec$into_spec(this$,
 if((((!((this$ == null)))) && ((!((this$.reitit$coercion$spec$IntoSpec$into_spec$arity$2 == null)))))){
 return this$.reitit$coercion$spec$IntoSpec$into_spec$arity$2(this$,name);
 } else {
-return reitit$coercion$spec$IntoSpec$into_spec$dyn_70342(this$,name);
+return reitit$coercion$spec$IntoSpec$into_spec$dyn_70496(this$,name);
 }
 });
 
@@ -169,8 +169,8 @@ reitit.coercion.spec.coerce_response_QMARK_ = (function (){var method_table__576
 var prefer_table__5769__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
 var method_cache__5770__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
 var cached_hierarchy__5771__auto__ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
-var hierarchy__5772__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$3(new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"default","default",-1987822328),new cljs.core.Keyword("reitit.coercion.spec","default","reitit.coercion.spec/default",-1835621218)], null),new cljs.core.Keyword(null,"hierarchy","hierarchy",-1053470341),(function (){var fexpr__70320 = cljs.core.get_global_hierarchy;
-return (fexpr__70320.cljs$core$IFn$_invoke$arity$0 ? fexpr__70320.cljs$core$IFn$_invoke$arity$0() : fexpr__70320.call(null));
+var hierarchy__5772__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$3(new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"default","default",-1987822328),new cljs.core.Keyword("reitit.coercion.spec","default","reitit.coercion.spec/default",-1835621218)], null),new cljs.core.Keyword(null,"hierarchy","hierarchy",-1053470341),(function (){var fexpr__70471 = cljs.core.get_global_hierarchy;
+return (fexpr__70471.cljs$core$IFn$_invoke$arity$0 ? fexpr__70471.cljs$core$IFn$_invoke$arity$0() : fexpr__70471.call(null));
 })());
 return (new cljs.core.MultiFn(cljs.core.symbol.cljs$core$IFn$_invoke$arity$2("reitit.coercion.spec","coerce-response?"),cljs.core.identity,new cljs.core.Keyword("reitit.coercion.spec","default","reitit.coercion.spec/default",-1835621218),hierarchy__5772__auto__,method_table__5768__auto__,prefer_table__5769__auto__,method_cache__5770__auto__,cached_hierarchy__5771__auto__));
 })();
@@ -186,49 +186,49 @@ reitit.coercion.spec.default_options = new cljs.core.PersistentArrayMap(null, 2,
  * @implements {cljs.core.IWithMeta}
  * @implements {reitit.coercion.Coercion}
 */
-reitit.coercion.spec.t_reitit$coercion$spec70324 = (function (p__70322,map__70323,opts,transformers,coerce_response_QMARK_,meta70325){
-this.p__70322 = p__70322;
-this.map__70323 = map__70323;
+reitit.coercion.spec.t_reitit$coercion$spec70478 = (function (p__70476,map__70477,opts,transformers,coerce_response_QMARK_,meta70479){
+this.p__70476 = p__70476;
+this.map__70477 = map__70477;
 this.opts = opts;
 this.transformers = transformers;
 this.coerce_response_QMARK_ = coerce_response_QMARK_;
-this.meta70325 = meta70325;
+this.meta70479 = meta70479;
 this.cljs$lang$protocol_mask$partition0$ = 393216;
 this.cljs$lang$protocol_mask$partition1$ = 0;
 });
-(reitit.coercion.spec.t_reitit$coercion$spec70324.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_70326,meta70325__$1){
+(reitit.coercion.spec.t_reitit$coercion$spec70478.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_70480,meta70479__$1){
 var self__ = this;
-var _70326__$1 = this;
-return (new reitit.coercion.spec.t_reitit$coercion$spec70324(self__.p__70322,self__.map__70323,self__.opts,self__.transformers,self__.coerce_response_QMARK_,meta70325__$1));
+var _70480__$1 = this;
+return (new reitit.coercion.spec.t_reitit$coercion$spec70478(self__.p__70476,self__.map__70477,self__.opts,self__.transformers,self__.coerce_response_QMARK_,meta70479__$1));
 }));
 
-(reitit.coercion.spec.t_reitit$coercion$spec70324.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_70326){
+(reitit.coercion.spec.t_reitit$coercion$spec70478.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_70480){
 var self__ = this;
-var _70326__$1 = this;
-return self__.meta70325;
+var _70480__$1 = this;
+return self__.meta70479;
 }));
 
-(reitit.coercion.spec.t_reitit$coercion$spec70324.prototype.reitit$coercion$Coercion$ = cljs.core.PROTOCOL_SENTINEL);
+(reitit.coercion.spec.t_reitit$coercion$spec70478.prototype.reitit$coercion$Coercion$ = cljs.core.PROTOCOL_SENTINEL);
 
-(reitit.coercion.spec.t_reitit$coercion$spec70324.prototype.reitit$coercion$Coercion$_get_name$arity$1 = (function (_){
+(reitit.coercion.spec.t_reitit$coercion$spec70478.prototype.reitit$coercion$Coercion$_get_name$arity$1 = (function (_){
 var self__ = this;
 var ___$1 = this;
 return new cljs.core.Keyword(null,"spec","spec",347520401);
 }));
 
-(reitit.coercion.spec.t_reitit$coercion$spec70324.prototype.reitit$coercion$Coercion$_get_options$arity$1 = (function (_){
+(reitit.coercion.spec.t_reitit$coercion$spec70478.prototype.reitit$coercion$Coercion$_get_options$arity$1 = (function (_){
 var self__ = this;
 var ___$1 = this;
 return self__.opts;
 }));
 
-(reitit.coercion.spec.t_reitit$coercion$spec70324.prototype.reitit$coercion$Coercion$_request_coercer$arity$3 = (function (_,type,spec){
+(reitit.coercion.spec.t_reitit$coercion$spec70478.prototype.reitit$coercion$Coercion$_request_coercer$arity$3 = (function (_,type,spec){
 var self__ = this;
 var ___$1 = this;
-var map__70327 = (self__.transformers.cljs$core$IFn$_invoke$arity$1 ? self__.transformers.cljs$core$IFn$_invoke$arity$1(type) : self__.transformers.call(null,type));
-var map__70327__$1 = cljs.core.__destructure_map(map__70327);
-var formats = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70327__$1,new cljs.core.Keyword(null,"formats","formats",-1397890976));
-var default$ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70327__$1,new cljs.core.Keyword(null,"default","default",-1987822328));
+var map__70481 = (self__.transformers.cljs$core$IFn$_invoke$arity$1 ? self__.transformers.cljs$core$IFn$_invoke$arity$1(type) : self__.transformers.call(null,type));
+var map__70481__$1 = cljs.core.__destructure_map(map__70481);
+var formats = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70481__$1,new cljs.core.Keyword(null,"formats","formats",-1397890976));
+var default$ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70481__$1,new cljs.core.Keyword(null,"default","default",-1987822328));
 return (function (value,format){
 var temp__5823__auto__ = (function (){var or__5162__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(formats,format);
 if(cljs.core.truth_(or__5162__auto__)){
@@ -257,7 +257,7 @@ return value;
 });
 }));
 
-(reitit.coercion.spec.t_reitit$coercion$spec70324.prototype.reitit$coercion$Coercion$_response_coercer$arity$2 = (function (this$,spec){
+(reitit.coercion.spec.t_reitit$coercion$spec70478.prototype.reitit$coercion$Coercion$_response_coercer$arity$2 = (function (this$,spec){
 var self__ = this;
 var this$__$1 = this;
 if(cljs.core.truth_((self__.coerce_response_QMARK_.cljs$core$IFn$_invoke$arity$1 ? self__.coerce_response_QMARK_.cljs$core$IFn$_invoke$arity$1(spec) : self__.coerce_response_QMARK_.call(null,spec)))){
@@ -267,19 +267,19 @@ return null;
 }
 }));
 
-(reitit.coercion.spec.t_reitit$coercion$spec70324.prototype.reitit$coercion$Coercion$_compile_model$arity$3 = (function (_,model,name){
+(reitit.coercion.spec.t_reitit$coercion$spec70478.prototype.reitit$coercion$Coercion$_compile_model$arity$3 = (function (_,model,name){
 var self__ = this;
 var ___$1 = this;
 return reitit.coercion.spec.into_spec(((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(cljs.core.count(model),(1)))?cljs.core.first(model):((cljs.core.every_QMARK_(cljs.core.map_QMARK_,model))?cljs.core.apply.cljs$core$IFn$_invoke$arity$2(meta_merge.core.meta_merge,model):reitit.exception.fail_BANG_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("reitit.coercion.spec","model-error","reitit.coercion.spec/model-error",1299329279),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"message","message",-406056002),"Can't merge nested clojure specs",new cljs.core.Keyword(null,"spec","spec",347520401),model], null))
 )),name);
 }));
 
-(reitit.coercion.spec.t_reitit$coercion$spec70324.prototype.reitit$coercion$Coercion$_get_model_apidocs$arity$4 = (function (_,specification,model,options){
+(reitit.coercion.spec.t_reitit$coercion$spec70478.prototype.reitit$coercion$Coercion$_get_model_apidocs$arity$4 = (function (_,specification,model,options){
 var self__ = this;
 var ___$1 = this;
-var G__70328 = specification;
-var G__70328__$1 = (((G__70328 instanceof cljs.core.Keyword))?G__70328.fqn:null);
-switch (G__70328__$1) {
+var G__70482 = specification;
+var G__70482__$1 = (((G__70482 instanceof cljs.core.Keyword))?G__70482.fqn:null);
+switch (G__70482__$1) {
 case "openapi":
 return spec_tools.openapi.core.transform.cljs$core$IFn$_invoke$arity$2(model,cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([self__.opts,options], 0)));
 
@@ -290,64 +290,64 @@ throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"Can't produce Spec ap
 }
 }));
 
-(reitit.coercion.spec.t_reitit$coercion$spec70324.prototype.reitit$coercion$Coercion$_encode_error$arity$2 = (function (_,error){
+(reitit.coercion.spec.t_reitit$coercion$spec70478.prototype.reitit$coercion$Coercion$_encode_error$arity$2 = (function (_,error){
 var self__ = this;
 var ___$1 = this;
 var problems = new cljs.core.Keyword("cljs.spec.alpha","problems","cljs.spec.alpha/problems",447400814).cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"problems","problems",2097327077).cljs$core$IFn$_invoke$arity$1(error));
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(cljs.core.update.cljs$core$IFn$_invoke$arity$3(error,new cljs.core.Keyword(null,"spec","spec",347520401),cljs.core.comp.cljs$core$IFn$_invoke$arity$2(cljs.core.str,cljs.spec.alpha.form)),new cljs.core.Keyword(null,"problems","problems",2097327077),cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__70321_SHARP_){
-return cljs.core.update.cljs$core$IFn$_invoke$arity$3(p1__70321_SHARP_,new cljs.core.Keyword(null,"pred","pred",1927423397),reitit.coercion.spec.stringify_pred);
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(cljs.core.update.cljs$core$IFn$_invoke$arity$3(error,new cljs.core.Keyword(null,"spec","spec",347520401),cljs.core.comp.cljs$core$IFn$_invoke$arity$2(cljs.core.str,cljs.spec.alpha.form)),new cljs.core.Keyword(null,"problems","problems",2097327077),cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__70475_SHARP_){
+return cljs.core.update.cljs$core$IFn$_invoke$arity$3(p1__70475_SHARP_,new cljs.core.Keyword(null,"pred","pred",1927423397),reitit.coercion.spec.stringify_pred);
 }),problems));
 }));
 
-(reitit.coercion.spec.t_reitit$coercion$spec70324.prototype.reitit$coercion$Coercion$_open_model$arity$2 = (function (_,spec){
+(reitit.coercion.spec.t_reitit$coercion$spec70478.prototype.reitit$coercion$Coercion$_open_model$arity$2 = (function (_,spec){
 var self__ = this;
 var ___$1 = this;
 return spec;
 }));
 
-(reitit.coercion.spec.t_reitit$coercion$spec70324.prototype.reitit$coercion$Coercion$_query_string_coercer$arity$2 = (function (this$,spec){
+(reitit.coercion.spec.t_reitit$coercion$spec70478.prototype.reitit$coercion$Coercion$_query_string_coercer$arity$2 = (function (this$,spec){
 var self__ = this;
 var this$__$1 = this;
 return null;
 }));
 
-(reitit.coercion.spec.t_reitit$coercion$spec70324.prototype.reitit$coercion$Coercion$_get_apidocs$arity$3 = (function (_,specification,p__70329){
+(reitit.coercion.spec.t_reitit$coercion$spec70478.prototype.reitit$coercion$Coercion$_get_apidocs$arity$3 = (function (_,specification,p__70483){
 var self__ = this;
-var map__70330 = p__70329;
-var map__70330__$1 = cljs.core.__destructure_map(map__70330);
-var request = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70330__$1,new cljs.core.Keyword(null,"request","request",1772954723));
-var parameters = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70330__$1,new cljs.core.Keyword(null,"parameters","parameters",-1229919748));
-var responses = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70330__$1,new cljs.core.Keyword(null,"responses","responses",1257546453));
-var content_types = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__70330__$1,new cljs.core.Keyword(null,"content-types","content-types",1736685783),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, ["application/json"], null));
+var map__70484 = p__70483;
+var map__70484__$1 = cljs.core.__destructure_map(map__70484);
+var request = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70484__$1,new cljs.core.Keyword(null,"request","request",1772954723));
+var parameters = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70484__$1,new cljs.core.Keyword(null,"parameters","parameters",-1229919748));
+var responses = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70484__$1,new cljs.core.Keyword(null,"responses","responses",1257546453));
+var content_types = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__70484__$1,new cljs.core.Keyword(null,"content-types","content-types",1736685783),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, ["application/json"], null));
 var ___$1 = this;
-var G__70331 = specification;
-var G__70331__$1 = (((G__70331 instanceof cljs.core.Keyword))?G__70331.fqn:null);
-switch (G__70331__$1) {
+var G__70485 = specification;
+var G__70485__$1 = (((G__70485 instanceof cljs.core.Keyword))?G__70485.fqn:null);
+switch (G__70485__$1) {
 case "swagger":
-return spec_tools.swagger.core.swagger_spec.cljs$core$IFn$_invoke$arity$1(cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([(cljs.core.truth_(parameters)?new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword("spec-tools.swagger.core","parameters","spec-tools.swagger.core/parameters",-239005676),parameters], null):null),(cljs.core.truth_(responses)?new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword("spec-tools.swagger.core","responses","spec-tools.swagger.core/responses",308528333),cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.empty(responses),(function (){var iter__5649__auto__ = (function reitit$coercion$spec$iter__70332(s__70333){
+return spec_tools.swagger.core.swagger_spec.cljs$core$IFn$_invoke$arity$1(cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([(cljs.core.truth_(parameters)?new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword("spec-tools.swagger.core","parameters","spec-tools.swagger.core/parameters",-239005676),parameters], null):null),(cljs.core.truth_(responses)?new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword("spec-tools.swagger.core","responses","spec-tools.swagger.core/responses",308528333),cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.empty(responses),(function (){var iter__5649__auto__ = (function reitit$coercion$spec$iter__70486(s__70487){
 return (new cljs.core.LazySeq(null,(function (){
-var s__70333__$1 = s__70333;
+var s__70487__$1 = s__70487;
 while(true){
-var temp__5825__auto__ = cljs.core.seq(s__70333__$1);
+var temp__5825__auto__ = cljs.core.seq(s__70487__$1);
 if(temp__5825__auto__){
-var s__70333__$2 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(s__70333__$2)){
-var c__5647__auto__ = cljs.core.chunk_first(s__70333__$2);
+var s__70487__$2 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(s__70487__$2)){
+var c__5647__auto__ = cljs.core.chunk_first(s__70487__$2);
 var size__5648__auto__ = cljs.core.count(c__5647__auto__);
-var b__70335 = cljs.core.chunk_buffer(size__5648__auto__);
-if((function (){var i__70334 = (0);
+var b__70489 = cljs.core.chunk_buffer(size__5648__auto__);
+if((function (){var i__70488 = (0);
 while(true){
-if((i__70334 < size__5648__auto__)){
-var vec__70336 = cljs.core._nth(c__5647__auto__,i__70334);
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70336,(0),null);
-var response = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70336,(1),null);
-cljs.core.chunk_append(b__70335,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [k,(function (){var $ = response;
+if((i__70488 < size__5648__auto__)){
+var vec__70490 = cljs.core._nth(c__5647__auto__,i__70488);
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70490,(0),null);
+var response = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70490,(1),null);
+cljs.core.chunk_append(b__70489,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [k,(function (){var $ = response;
 var $__$1 = cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2($,new cljs.core.Keyword(null,"content","content",15833224));
 return clojure.set.rename_keys($__$1,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"body","body",-2049205669),new cljs.core.Keyword(null,"schema","schema",-1582001791)], null));
 })()], null));
 
-var G__70345 = (i__70334 + (1));
-i__70334 = G__70345;
+var G__70518 = (i__70488 + (1));
+i__70488 = G__70518;
 continue;
 } else {
 return true;
@@ -355,18 +355,18 @@ return true;
 break;
 }
 })()){
-return cljs.core.chunk_cons(cljs.core.chunk(b__70335),reitit$coercion$spec$iter__70332(cljs.core.chunk_rest(s__70333__$2)));
+return cljs.core.chunk_cons(cljs.core.chunk(b__70489),reitit$coercion$spec$iter__70486(cljs.core.chunk_rest(s__70487__$2)));
 } else {
-return cljs.core.chunk_cons(cljs.core.chunk(b__70335),null);
+return cljs.core.chunk_cons(cljs.core.chunk(b__70489),null);
 }
 } else {
-var vec__70339 = cljs.core.first(s__70333__$2);
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70339,(0),null);
-var response = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70339,(1),null);
+var vec__70493 = cljs.core.first(s__70487__$2);
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70493,(0),null);
+var response = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__70493,(1),null);
 return cljs.core.cons(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [k,(function (){var $ = response;
 var $__$1 = cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2($,new cljs.core.Keyword(null,"content","content",15833224));
 return clojure.set.rename_keys($__$1,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"body","body",-2049205669),new cljs.core.Keyword(null,"schema","schema",-1582001791)], null));
-})()], null),reitit$coercion$spec$iter__70332(cljs.core.rest(s__70333__$2)));
+})()], null),reitit$coercion$spec$iter__70486(cljs.core.rest(s__70487__$2)));
 }
 } else {
 return null;
@@ -385,33 +385,33 @@ throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"Can't produce Spec ap
 }
 }));
 
-(reitit.coercion.spec.t_reitit$coercion$spec70324.getBasis = (function (){
-return new cljs.core.PersistentVector(null, 6, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"p__70322","p__70322",-2070507807,null),new cljs.core.Symbol(null,"map__70323","map__70323",-735031832,null),new cljs.core.Symbol(null,"opts","opts",1795607228,null),new cljs.core.Symbol(null,"transformers","transformers",906329962,null),new cljs.core.Symbol(null,"coerce-response?","coerce-response?",-1529402678,null),new cljs.core.Symbol(null,"meta70325","meta70325",-1342271847,null)], null);
+(reitit.coercion.spec.t_reitit$coercion$spec70478.getBasis = (function (){
+return new cljs.core.PersistentVector(null, 6, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"p__70476","p__70476",-151857190,null),new cljs.core.Symbol(null,"map__70477","map__70477",-2077455401,null),new cljs.core.Symbol(null,"opts","opts",1795607228,null),new cljs.core.Symbol(null,"transformers","transformers",906329962,null),new cljs.core.Symbol(null,"coerce-response?","coerce-response?",-1529402678,null),new cljs.core.Symbol(null,"meta70479","meta70479",-1500489671,null)], null);
 }));
 
-(reitit.coercion.spec.t_reitit$coercion$spec70324.cljs$lang$type = true);
+(reitit.coercion.spec.t_reitit$coercion$spec70478.cljs$lang$type = true);
 
-(reitit.coercion.spec.t_reitit$coercion$spec70324.cljs$lang$ctorStr = "reitit.coercion.spec/t_reitit$coercion$spec70324");
+(reitit.coercion.spec.t_reitit$coercion$spec70478.cljs$lang$ctorStr = "reitit.coercion.spec/t_reitit$coercion$spec70478");
 
-(reitit.coercion.spec.t_reitit$coercion$spec70324.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
-return cljs.core._write(writer__5456__auto__,"reitit.coercion.spec/t_reitit$coercion$spec70324");
+(reitit.coercion.spec.t_reitit$coercion$spec70478.cljs$lang$ctorPrWriter = (function (this__5455__auto__,writer__5456__auto__,opt__5457__auto__){
+return cljs.core._write(writer__5456__auto__,"reitit.coercion.spec/t_reitit$coercion$spec70478");
 }));
 
 /**
- * Positional factory function for reitit.coercion.spec/t_reitit$coercion$spec70324.
+ * Positional factory function for reitit.coercion.spec/t_reitit$coercion$spec70478.
  */
-reitit.coercion.spec.__GT_t_reitit$coercion$spec70324 = (function reitit$coercion$spec$__GT_t_reitit$coercion$spec70324(p__70322,map__70323,opts,transformers,coerce_response_QMARK_,meta70325){
-return (new reitit.coercion.spec.t_reitit$coercion$spec70324(p__70322,map__70323,opts,transformers,coerce_response_QMARK_,meta70325));
+reitit.coercion.spec.__GT_t_reitit$coercion$spec70478 = (function reitit$coercion$spec$__GT_t_reitit$coercion$spec70478(p__70476,map__70477,opts,transformers,coerce_response_QMARK_,meta70479){
+return (new reitit.coercion.spec.t_reitit$coercion$spec70478(p__70476,map__70477,opts,transformers,coerce_response_QMARK_,meta70479));
 });
 
 
-reitit.coercion.spec.create = (function reitit$coercion$spec$create(p__70322){
-var map__70323 = p__70322;
-var map__70323__$1 = cljs.core.__destructure_map(map__70323);
-var opts = map__70323__$1;
-var transformers = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70323__$1,new cljs.core.Keyword(null,"transformers","transformers",-734201565));
-var coerce_response_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70323__$1,new cljs.core.Keyword(null,"coerce-response?","coerce-response?",1125033091));
-return (new reitit.coercion.spec.t_reitit$coercion$spec70324(p__70322,map__70323__$1,opts,transformers,coerce_response_QMARK_,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword("reitit.coercion","coercion","reitit.coercion/coercion",-866612966)], null)));
+reitit.coercion.spec.create = (function reitit$coercion$spec$create(p__70476){
+var map__70477 = p__70476;
+var map__70477__$1 = cljs.core.__destructure_map(map__70477);
+var opts = map__70477__$1;
+var transformers = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70477__$1,new cljs.core.Keyword(null,"transformers","transformers",-734201565));
+var coerce_response_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__70477__$1,new cljs.core.Keyword(null,"coerce-response?","coerce-response?",1125033091));
+return (new reitit.coercion.spec.t_reitit$coercion$spec70478(p__70476,map__70477__$1,opts,transformers,coerce_response_QMARK_,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword("reitit.coercion","coercion","reitit.coercion/coercion",-866612966)], null)));
 });
 reitit.coercion.spec.coercion = reitit.coercion.spec.create(reitit.coercion.spec.default_options);
 

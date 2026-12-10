@@ -81,20 +81,20 @@ var n__5762__auto__ = (5);
 var i = (0);
 while(true){
 if((i < n__5762__auto__)){
-var offset_25457 = (i * (1000));
-var y_pos_25458 = ((-50) + cljs.core.mod(((t + offset_25457) * 0.05),(100)));
-var x_pos_25459 = (cx + ((60) * Math.sin(((t + offset_25457) * 0.002))));
-if((((y_pos_25458 > (-50))) && ((y_pos_25458 < (50))))){
+var offset_25478 = (i * (1000));
+var y_pos_25479 = ((-50) + cljs.core.mod(((t + offset_25478) * 0.05),(100)));
+var x_pos_25480 = (cx + ((60) * Math.sin(((t + offset_25478) * 0.002))));
+if((((y_pos_25479 > (-50))) && ((y_pos_25479 < (50))))){
 ctx.beginPath();
 
-ctx.arc(x_pos_25459,(cy + y_pos_25458),(3),(0),(Math.PI * (2)));
+ctx.arc(x_pos_25480,(cy + y_pos_25479),(3),(0),(Math.PI * (2)));
 
 ctx.fill();
 } else {
 }
 
-var G__25460 = (i + (1));
-i = G__25460;
+var G__25481 = (i + (1));
+i = G__25481;
 continue;
 } else {
 return null;

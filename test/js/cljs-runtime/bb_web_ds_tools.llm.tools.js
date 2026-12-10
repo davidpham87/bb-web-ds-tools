@@ -57,10 +57,10 @@ return null;
 bb_web_ds_tools.llm.tools.normalize_args = (function bb_web_ds_tools$llm$tools$normalize_args(args){
 return clojure.walk.postwalk((function (x){
 if(cljs.core.map_QMARK_(x)){
-return cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentArrayMap.EMPTY,cljs.core.map.cljs$core$IFn$_invoke$arity$1((function (p__62417){
-var vec__62418 = p__62417;
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__62418,(0),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__62418,(1),null);
+return cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentArrayMap.EMPTY,cljs.core.map.cljs$core$IFn$_invoke$arity$1((function (p__62509){
+var vec__62510 = p__62509;
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__62510,(0),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__62510,(1),null);
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [((((typeof k === 'string') && ((!(clojure.string.blank_QMARK_(k))))))?cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(k):k),v], null);
 })),x);
 } else {
@@ -138,18 +138,18 @@ return cleaned;
  * - "r"       -> "/scripts/<slug>.R"
  */
 bb_web_ds_tools.llm.tools.recommended_path_for_lang = (function bb_web_ds_tools$llm$tools$recommended_path_for_lang(lang,slug){
-var norm_lang = (function (){var G__62421 = (((lang instanceof cljs.core.Keyword))?cljs.core.name(lang):((typeof lang === 'string')?lang:null
+var norm_lang = (function (){var G__62513 = (((lang instanceof cljs.core.Keyword))?cljs.core.name(lang):((typeof lang === 'string')?lang:null
 ));
-var G__62421__$1 = (((G__62421 == null))?null:clojure.string.trim(G__62421));
-if((G__62421__$1 == null)){
+var G__62513__$1 = (((G__62513 == null))?null:clojure.string.trim(G__62513));
+if((G__62513__$1 == null)){
 return null;
 } else {
-return clojure.string.lower_case(G__62421__$1);
+return clojure.string.lower_case(G__62513__$1);
 }
 })();
 var clean_slug = bb_web_ds_tools.llm.tools.sanitize_slug(slug);
-var G__62422 = norm_lang;
-switch (G__62422) {
+var G__62514 = norm_lang;
+switch (G__62514) {
 case "clojure":
 return (""+"/analysis/"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(clean_slug)+".clj");
 
@@ -174,15 +174,15 @@ return cljs.core.name(s);
 if(cljs.core.vector_QMARK_(s)){
 var head = cljs.core.first(s);
 var tail = cljs.core.rest(s);
-var G__62424 = head;
-var G__62424__$1 = (((G__62424 instanceof cljs.core.Keyword))?G__62424.fqn:null);
-switch (G__62424__$1) {
+var G__62516 = head;
+var G__62516__$1 = (((G__62516 instanceof cljs.core.Keyword))?G__62516.fqn:null);
+switch (G__62516__$1) {
 case "enum":
-return (""+"enum("+cljs.core.str.cljs$core$IFn$_invoke$arity$1(clojure.string.join.cljs$core$IFn$_invoke$arity$2("|",cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p1__62423_SHARP_){
-if(typeof p1__62423_SHARP_ === 'string'){
-return p1__62423_SHARP_;
+return (""+"enum("+cljs.core.str.cljs$core$IFn$_invoke$arity$1(clojure.string.join.cljs$core$IFn$_invoke$arity$2("|",cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p1__62515_SHARP_){
+if(typeof p1__62515_SHARP_ === 'string'){
+return p1__62515_SHARP_;
 } else {
-return cljs.core.name(p1__62423_SHARP_);
+return cljs.core.name(p1__62515_SHARP_);
 }
 }),tail)))+")");
 
@@ -202,11 +202,11 @@ return cljs.core.pr_str.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.
 }
 });
 bb_web_ds_tools.llm.tools.describe_schema_args = (function bb_web_ds_tools$llm$tools$describe_schema_args(schema){
-return clojure.string.join.cljs$core$IFn$_invoke$arity$2(", ",cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p__62425){
-var vec__62426 = p__62425;
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__62426,(0),null);
-var props = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__62426,(1),null);
-var child = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__62426,(2),null);
+return clojure.string.join.cljs$core$IFn$_invoke$arity$2(", ",cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p__62518){
+var vec__62519 = p__62518;
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__62519,(0),null);
+var props = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__62519,(1),null);
+var child = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__62519,(2),null);
 var opt_QMARK_ = new cljs.core.Keyword(null,"optional","optional",2053951509).cljs$core$IFn$_invoke$arity$1(props);
 return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.name(k))+cljs.core.str.cljs$core$IFn$_invoke$arity$1((cljs.core.truth_(opt_QMARK_)?"?":null))+": "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.llm.tools.describe_type(malli.core.form.cljs$core$IFn$_invoke$arity$1(child))));
 }),malli.core.children.cljs$core$IFn$_invoke$arity$1(malli.core.schema.cljs$core$IFn$_invoke$arity$1(schema))));
@@ -215,8 +215,8 @@ return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.name(k))+cljs.c
  * Renders concise tool documentation & Malli argument signatures for Gemma 4.
  */
 bb_web_ds_tools.llm.tools.render_tools_prompt = (function bb_web_ds_tools$llm$tools$render_tools_prompt(var_args){
-var G__62430 = arguments.length;
-switch (G__62430) {
+var G__62523 = arguments.length;
+switch (G__62523) {
 case 0:
 return bb_web_ds_tools.llm.tools.render_tools_prompt.cljs$core$IFn$_invoke$arity$0();
 
@@ -235,11 +235,11 @@ throw (new Error(["Invalid arity: ",arguments.length].join("")));
 return bb_web_ds_tools.llm.tools.render_tools_prompt.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentArrayMap.EMPTY);
 }));
 
-(bb_web_ds_tools.llm.tools.render_tools_prompt.cljs$core$IFn$_invoke$arity$1 = (function (p__62431){
-var map__62432 = p__62431;
-var map__62432__$1 = cljs.core.__destructure_map(map__62432);
-var preferred_lang = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__62432__$1,new cljs.core.Keyword(null,"preferred-lang","preferred-lang",1285988782),"clojure");
-var tools = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__62432__$1,new cljs.core.Keyword(null,"tools","tools",-1241731990),bb_web_ds_tools.llm.tools.tool_list);
+(bb_web_ds_tools.llm.tools.render_tools_prompt.cljs$core$IFn$_invoke$arity$1 = (function (p__62524){
+var map__62525 = p__62524;
+var map__62525__$1 = cljs.core.__destructure_map(map__62525);
+var preferred_lang = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__62525__$1,new cljs.core.Keyword(null,"preferred-lang","preferred-lang",1285988782),"clojure");
+var tools = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__62525__$1,new cljs.core.Keyword(null,"tools","tools",-1241731990),bb_web_ds_tools.llm.tools.tool_list);
 var lang_str = (((preferred_lang instanceof cljs.core.Keyword))?cljs.core.name(preferred_lang):(function (){var or__5162__auto__ = preferred_lang;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
@@ -247,12 +247,12 @@ return or__5162__auto__;
 return "clojure";
 }
 })());
-var tool_lines = cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p__62433){
-var map__62434 = p__62433;
-var map__62434__$1 = cljs.core.__destructure_map(map__62434);
-var name = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__62434__$1,new cljs.core.Keyword(null,"name","name",1843675177));
-var description = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__62434__$1,new cljs.core.Keyword(null,"description","description",-1428560544));
-var schema = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__62434__$1,new cljs.core.Keyword(null,"schema","schema",-1582001791));
+var tool_lines = cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p__62526){
+var map__62527 = p__62526;
+var map__62527__$1 = cljs.core.__destructure_map(map__62527);
+var name = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__62527__$1,new cljs.core.Keyword(null,"name","name",1843675177));
+var description = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__62527__$1,new cljs.core.Keyword(null,"description","description",-1428560544));
+var schema = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__62527__$1,new cljs.core.Keyword(null,"schema","schema",-1582001791));
 return (""+"- `"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(name)+"` ("+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.llm.tools.describe_schema_args(schema))+"): "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(description));
 }),tools);
 return clojure.string.join.cljs$core$IFn$_invoke$arity$2("\n",cljs.core.concat.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.PersistentVector(null, 6, 5, cljs.core.PersistentVector.EMPTY_NODE, ["Available Front-End Tools:","Invoke tools ONLY inside fenced blocks using exact JSON:","```tool_call","{\"tool\": \"<tool_name>\", \"args\": {<arguments>}}","```",""], null),tool_lines,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, ["",(""+"Tool Conventions: Prefer `"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(lang_str)+"` for `code_write` unless asked otherwise; "+"use paths `/analysis/<slug>.clj`, `/experiments/<slug>.py`, `/scripts/<slug>.R`; "+"save cleaned tables with `vfs_write_data`; emit Vega-Lite v5 specs with `plot_vega_lite` (`path` under `/charts/...`, `send-to-portal?`: true).")], null)], 0)));

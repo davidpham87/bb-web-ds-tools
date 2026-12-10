@@ -20,53 +20,53 @@ var scroll_y = cljs.core.mod((t * 0.05),(200));
 
 (ctx.textAlign = "left");
 
-var seq__66193 = cljs.core.seq(cljs.core.range.cljs$core$IFn$_invoke$arity$1((10)));
-var chunk__66194 = null;
-var count__66195 = (0);
-var i__66196 = (0);
+var seq__66333 = cljs.core.seq(cljs.core.range.cljs$core$IFn$_invoke$arity$1((10)));
+var chunk__66334 = null;
+var count__66335 = (0);
+var i__66336 = (0);
 while(true){
-if((i__66196 < count__66195)){
-var i = chunk__66194.cljs$core$IIndexed$_nth$arity$2(null,i__66196);
+if((i__66336 < count__66335)){
+var i = chunk__66334.cljs$core$IIndexed$_nth$arity$2(null,i__66336);
 bb_web_ds_tools.components.landing.animations.changelog.draw_log_entry(ctx,i,scroll_y);
 
 
-var G__66197 = seq__66193;
-var G__66198 = chunk__66194;
-var G__66199 = count__66195;
-var G__66200 = (i__66196 + (1));
-seq__66193 = G__66197;
-chunk__66194 = G__66198;
-count__66195 = G__66199;
-i__66196 = G__66200;
+var G__66337 = seq__66333;
+var G__66338 = chunk__66334;
+var G__66339 = count__66335;
+var G__66340 = (i__66336 + (1));
+seq__66333 = G__66337;
+chunk__66334 = G__66338;
+count__66335 = G__66339;
+i__66336 = G__66340;
 continue;
 } else {
-var temp__5825__auto__ = cljs.core.seq(seq__66193);
+var temp__5825__auto__ = cljs.core.seq(seq__66333);
 if(temp__5825__auto__){
-var seq__66193__$1 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(seq__66193__$1)){
-var c__5694__auto__ = cljs.core.chunk_first(seq__66193__$1);
-var G__66201 = cljs.core.chunk_rest(seq__66193__$1);
-var G__66202 = c__5694__auto__;
-var G__66203 = cljs.core.count(c__5694__auto__);
-var G__66204 = (0);
-seq__66193 = G__66201;
-chunk__66194 = G__66202;
-count__66195 = G__66203;
-i__66196 = G__66204;
+var seq__66333__$1 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(seq__66333__$1)){
+var c__5694__auto__ = cljs.core.chunk_first(seq__66333__$1);
+var G__66341 = cljs.core.chunk_rest(seq__66333__$1);
+var G__66342 = c__5694__auto__;
+var G__66343 = cljs.core.count(c__5694__auto__);
+var G__66344 = (0);
+seq__66333 = G__66341;
+chunk__66334 = G__66342;
+count__66335 = G__66343;
+i__66336 = G__66344;
 continue;
 } else {
-var i = cljs.core.first(seq__66193__$1);
+var i = cljs.core.first(seq__66333__$1);
 bb_web_ds_tools.components.landing.animations.changelog.draw_log_entry(ctx,i,scroll_y);
 
 
-var G__66205 = cljs.core.next(seq__66193__$1);
-var G__66206 = null;
-var G__66207 = (0);
-var G__66208 = (0);
-seq__66193 = G__66205;
-chunk__66194 = G__66206;
-count__66195 = G__66207;
-i__66196 = G__66208;
+var G__66345 = cljs.core.next(seq__66333__$1);
+var G__66346 = null;
+var G__66347 = (0);
+var G__66348 = (0);
+seq__66333 = G__66345;
+chunk__66334 = G__66346;
+count__66335 = G__66347;
+i__66336 = G__66348;
 continue;
 }
 } else {

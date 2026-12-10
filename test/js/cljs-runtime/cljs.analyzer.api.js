@@ -9,8 +9,8 @@ goog.provide('cljs.analyzer.api');
  * for details: https://clojurescript.org/reference/compiler-options
  */
 cljs.analyzer.api.empty_state = (function cljs$analyzer$api$empty_state(var_args){
-var G__68163 = arguments.length;
-switch (G__68163) {
+var G__68314 = arguments.length;
+switch (G__68314) {
 case 0:
 return cljs.analyzer.api.empty_state.cljs$core$IFn$_invoke$arity$0();
 
@@ -94,8 +94,8 @@ return cljs.analyzer._STAR_cljs_warnings_STAR_;
  * Return the compiler options from compiler state.
  */
 cljs.analyzer.api.get_options = (function cljs$analyzer$api$get_options(var_args){
-var G__68165 = arguments.length;
-switch (G__68165) {
+var G__68316 = arguments.length;
+switch (G__68316) {
 case 0:
 return cljs.analyzer.api.get_options.cljs$core$IFn$_invoke$arity$0();
 
@@ -125,8 +125,8 @@ return cljs.core.get.cljs$core$IFn$_invoke$arity$2(cljs.core.deref(state),new cl
  *   compiler state.
  */
 cljs.analyzer.api.get_js_index = (function cljs$analyzer$api$get_js_index(var_args){
-var G__68167 = arguments.length;
-switch (G__68167) {
+var G__68318 = arguments.length;
+switch (G__68318) {
 case 0:
 return cljs.analyzer.api.get_js_index.cljs$core$IFn$_invoke$arity$0();
 
@@ -170,13 +170,13 @@ if((sym instanceof cljs.core.Symbol)){
 throw (new Error("Assert failed: (symbol? sym)"));
 }
 
-try{var _STAR_private_var_access_nowarn_STAR__orig_val__68169 = cljs.analyzer._STAR_private_var_access_nowarn_STAR_;
-var _STAR_private_var_access_nowarn_STAR__temp_val__68170 = true;
-(cljs.analyzer._STAR_private_var_access_nowarn_STAR_ = _STAR_private_var_access_nowarn_STAR__temp_val__68170);
+try{var _STAR_private_var_access_nowarn_STAR__orig_val__68320 = cljs.analyzer._STAR_private_var_access_nowarn_STAR_;
+var _STAR_private_var_access_nowarn_STAR__temp_val__68321 = true;
+(cljs.analyzer._STAR_private_var_access_nowarn_STAR_ = _STAR_private_var_access_nowarn_STAR__temp_val__68321);
 
 try{return cljs.analyzer.resolve_var.cljs$core$IFn$_invoke$arity$3(env,sym,cljs.analyzer.confirm_var_exists_throw());
-}finally {(cljs.analyzer._STAR_private_var_access_nowarn_STAR_ = _STAR_private_var_access_nowarn_STAR__orig_val__68169);
-}}catch (e68168){var e = e68168;
+}finally {(cljs.analyzer._STAR_private_var_access_nowarn_STAR_ = _STAR_private_var_access_nowarn_STAR__orig_val__68320);
+}}catch (e68319){var e = e68319;
 return cljs.analyzer.resolve_macro_var(env,sym);
 }});
 /**
@@ -184,8 +184,8 @@ return cljs.analyzer.resolve_macro_var(env,sym);
  *   returns symbols identifying namespaces not Namespace instances.
  */
 cljs.analyzer.api.all_ns = (function cljs$analyzer$api$all_ns(var_args){
-var G__68172 = arguments.length;
-switch (G__68172) {
+var G__68323 = arguments.length;
+switch (G__68323) {
 case 0:
 return cljs.analyzer.api.all_ns.cljs$core$IFn$_invoke$arity$0();
 
@@ -214,8 +214,8 @@ return cljs.core.keys(cljs.core.get.cljs$core$IFn$_invoke$arity$2(cljs.core.dere
  * Given a symbol attempt to look it up in the provided externs
  */
 cljs.analyzer.api.resolve_extern = (function cljs$analyzer$api$resolve_extern(var_args){
-var G__68174 = arguments.length;
-switch (G__68174) {
+var G__68325 = arguments.length;
+switch (G__68325) {
 case 1:
 return cljs.analyzer.api.resolve_extern.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -239,12 +239,12 @@ var pre = cljs.analyzer.__GT_pre(sym);
 var env__1491__auto__ = state;
 var env__1491__auto____$1 = ((cljs.core.map_QMARK_(env__1491__auto__))?cljs.core.atom.cljs$core$IFn$_invoke$arity$1(env__1491__auto__):(((((env__1491__auto__ instanceof clojure.lang.Atom)) && (cljs.core.map_QMARK_(cljs.core.deref(env__1491__auto__)))))?env__1491__auto__:(function (){throw (new java.lang.IllegalArgumentException((""+"Compiler environment must be a map or atom containing a map, not "+cljs.core.str.cljs$core$IFn$_invoke$arity$1((cljs.core.class$.cljs$core$IFn$_invoke$arity$1 ? cljs.core.class$.cljs$core$IFn$_invoke$arity$1(env__1491__auto__) : cljs.core.class$.call(null,env__1491__auto__))))))})()
 ));
-var _STAR_compiler_STAR__orig_val__68175 = cljs.env._STAR_compiler_STAR_;
-var _STAR_compiler_STAR__temp_val__68176 = env__1491__auto____$1;
-(cljs.env._STAR_compiler_STAR_ = _STAR_compiler_STAR__temp_val__68176);
+var _STAR_compiler_STAR__orig_val__68326 = cljs.env._STAR_compiler_STAR_;
+var _STAR_compiler_STAR__temp_val__68327 = env__1491__auto____$1;
+(cljs.env._STAR_compiler_STAR_ = _STAR_compiler_STAR__temp_val__68327);
 
 try{return new cljs.core.Keyword(null,"info","info",-317069002).cljs$core$IFn$_invoke$arity$1(cljs.analyzer.resolve_extern.cljs$core$IFn$_invoke$arity$1(pre));
-}finally {(cljs.env._STAR_compiler_STAR_ = _STAR_compiler_STAR__orig_val__68175);
+}finally {(cljs.env._STAR_compiler_STAR_ = _STAR_compiler_STAR__orig_val__68326);
 }}));
 
 (cljs.analyzer.api.resolve_extern.cljs$lang$maxFixedArity = 2);
@@ -254,8 +254,8 @@ try{return new cljs.core.Keyword(null,"info","info",-317069002).cljs$core$IFn$_i
  *   to clojure.core/find-ns.
  */
 cljs.analyzer.api.find_ns = (function cljs$analyzer$api$find_ns(var_args){
-var G__68178 = arguments.length;
-switch (G__68178) {
+var G__68329 = arguments.length;
+switch (G__68329) {
 case 1:
 return cljs.analyzer.api.find_ns.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -290,8 +290,8 @@ return cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(cljs.core.deref(state),new
  *   exception if not found. Analagous to clojure.core/the-ns.
  */
 cljs.analyzer.api.the_ns = (function cljs$analyzer$api$the_ns(var_args){
-var G__68180 = arguments.length;
-switch (G__68180) {
+var G__68331 = arguments.length;
+switch (G__68331) {
 case 1:
 return cljs.analyzer.api.the_ns.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -331,8 +331,8 @@ throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"No namespace found: "
  *   clojure.core/ns-interns but returns var analysis maps not vars.
  */
 cljs.analyzer.api.ns_interns = (function cljs$analyzer$api$ns_interns(var_args){
-var G__68182 = arguments.length;
-switch (G__68182) {
+var G__68333 = arguments.length;
+switch (G__68333) {
 case 1:
 return cljs.analyzer.api.ns_interns.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -368,8 +368,8 @@ return cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.c
  *   clojure.core/ns-publics but returns var analysis maps not vars.
  */
 cljs.analyzer.api.ns_publics = (function cljs$analyzer$api$ns_publics(var_args){
-var G__68184 = arguments.length;
-switch (G__68184) {
+var G__68335 = arguments.length;
+switch (G__68335) {
 case 1:
 return cljs.analyzer.api.ns_publics.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -394,10 +394,10 @@ if((ns instanceof cljs.core.Symbol)){
 throw (new Error("Assert failed: (symbol? ns)"));
 }
 
-return cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,cljs.core.remove.cljs$core$IFn$_invoke$arity$2((function (p__68185){
-var vec__68186 = p__68185;
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__68186,(0),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__68186,(1),null);
+return cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentArrayMap.EMPTY,cljs.core.remove.cljs$core$IFn$_invoke$arity$2((function (p__68337){
+var vec__68338 = p__68337;
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__68338,(0),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__68338,(1),null);
 return new cljs.core.Keyword(null,"private","private",-558947994).cljs$core$IFn$_invoke$arity$1(v);
 }),cljs.analyzer.api.ns_interns.cljs$core$IFn$_invoke$arity$2(state,ns)));
 }));
@@ -409,8 +409,8 @@ return new cljs.core.Keyword(null,"private","private",-558947994).cljs$core$IFn$
  *   Analagous to clojure.core/ns-resolve but returns var analysis map not Var.
  */
 cljs.analyzer.api.ns_resolve = (function cljs$analyzer$api$ns_resolve(var_args){
-var G__68191 = arguments.length;
-switch (G__68191) {
+var G__68342 = arguments.length;
+switch (G__68342) {
 case 2:
 return cljs.analyzer.api.ns_resolve.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -449,8 +449,8 @@ return cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(cljs.core.deref(state),new
  * Removes the namespace named by the symbol.
  */
 cljs.analyzer.api.remove_ns = (function cljs$analyzer$api$remove_ns(var_args){
-var G__68212 = arguments.length;
-switch (G__68212) {
+var G__68350 = arguments.length;
+switch (G__68350) {
 case 1:
 return cljs.analyzer.api.remove_ns.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 

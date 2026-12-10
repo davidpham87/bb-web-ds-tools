@@ -182,29 +182,29 @@ return self__.meta;
 (sci.lang.Var.prototype.sci$impl$vars$IVar$bindRoot$arity$2 = (function (this$,v){
 var self__ = this;
 var this$__$1 = this;
-var old_root_38877 = this$__$1.root;
-var vm__38736__auto___38878 = self__.meta;
+var old_root_38909 = this$__$1.root;
+var vm__38798__auto___38910 = self__.meta;
 if(cljs.core.truth_((function (){var or__5162__auto__ = new cljs.core.Keyword(null,"unrestricted","unrestricted",556818995).cljs$core$IFn$_invoke$arity$1(sci.ctx_store._STAR_ctx_STAR_);
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
-return cljs.core.not(new cljs.core.Keyword("sci","built-in","sci/built-in",1244659599).cljs$core$IFn$_invoke$arity$1(vm__38736__auto___38878));
+return cljs.core.not(new cljs.core.Keyword("sci","built-in","sci/built-in",1244659599).cljs$core$IFn$_invoke$arity$1(vm__38798__auto___38910));
 }
 })())){
-var v__38541__auto___38879 = v;
-(self__.root = v__38541__auto___38879);
+var v__38586__auto___38911 = v;
+(self__.root = v__38586__auto___38911);
 
 sci.impl.vars.bump_var_epoch_BANG_();
 
 } else {
-var the_var__38737__auto___38880 = this$__$1;
-var ns__38738__auto___38881 = new cljs.core.Keyword(null,"ns","ns",441598760).cljs$core$IFn$_invoke$arity$1(vm__38736__auto___38878);
-var ns_name__38739__auto___38882 = sci.impl.types.getName(ns__38738__auto___38881);
-var name__38740__auto___38883 = the_var__38737__auto___38880.sci$impl$types$HasName$getName$arity$1(null);
-throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"Built-in var #'"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(ns_name__38739__auto___38882)+"/"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(name__38740__auto___38883)+" is read-only."),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"var","var",-769682797),this$__$1], null));
+var the_var__38799__auto___38912 = this$__$1;
+var ns__38800__auto___38913 = new cljs.core.Keyword(null,"ns","ns",441598760).cljs$core$IFn$_invoke$arity$1(vm__38798__auto___38910);
+var ns_name__38801__auto___38914 = sci.impl.types.getName(ns__38800__auto___38913);
+var name__38802__auto___38915 = the_var__38799__auto___38912.sci$impl$types$HasName$getName$arity$1(null);
+throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"Built-in var #'"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(ns_name__38801__auto___38914)+"/"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(name__38802__auto___38915)+" is read-only."),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"var","var",-769682797),this$__$1], null));
 }
 
-sci.lang.notify_watches(this$__$1,self__.watches,old_root_38877,v);
+sci.lang.notify_watches(this$__$1,self__.watches,old_root_38909,v);
 
 return v;
 }));
@@ -218,21 +218,21 @@ return self__.root;
 (sci.lang.Var.prototype.sci$impl$vars$IVar$toSymbol$arity$1 = (function (_this){
 var self__ = this;
 var _this__$1 = this;
-var temp__5823__auto__ = (function (){var G__38848 = new cljs.core.Keyword(null,"name","name",1843675177).cljs$core$IFn$_invoke$arity$1(self__.meta);
-if((G__38848 == null)){
+var temp__5823__auto__ = (function (){var G__38880 = new cljs.core.Keyword(null,"name","name",1843675177).cljs$core$IFn$_invoke$arity$1(self__.meta);
+if((G__38880 == null)){
 return null;
 } else {
-return cljs.core.name(G__38848);
+return cljs.core.name(G__38880);
 }
 })();
 if(cljs.core.truth_(temp__5823__auto__)){
 var sym_name = temp__5823__auto__;
-return cljs.core.symbol.cljs$core$IFn$_invoke$arity$2((function (){var G__38849 = new cljs.core.Keyword(null,"ns","ns",441598760).cljs$core$IFn$_invoke$arity$1(self__.meta);
-var G__38849__$1 = (((G__38849 == null))?null:sci.impl.types.getName(G__38849));
-if((G__38849__$1 == null)){
+return cljs.core.symbol.cljs$core$IFn$_invoke$arity$2((function (){var G__38881 = new cljs.core.Keyword(null,"ns","ns",441598760).cljs$core$IFn$_invoke$arity$1(self__.meta);
+var G__38881__$1 = (((G__38881 == null))?null:sci.impl.types.getName(G__38881));
+if((G__38881__$1 == null)){
 return null;
 } else {
-return cljs.core.name(G__38849__$1);
+return cljs.core.name(G__38881__$1);
 }
 })(),sym_name);
 } else {
@@ -266,26 +266,26 @@ return (this$__$1.thread_bound = v);
 (sci.lang.Var.prototype.sci$impl$vars$IVar$unbind$arity$1 = (function (this$){
 var self__ = this;
 var this$__$1 = this;
-var vm__38736__auto__ = self__.meta;
+var vm__38798__auto__ = self__.meta;
 if(cljs.core.truth_((function (){var or__5162__auto__ = new cljs.core.Keyword(null,"unrestricted","unrestricted",556818995).cljs$core$IFn$_invoke$arity$1(sci.ctx_store._STAR_ctx_STAR_);
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
-return cljs.core.not(new cljs.core.Keyword("sci","built-in","sci/built-in",1244659599).cljs$core$IFn$_invoke$arity$1(vm__38736__auto__));
+return cljs.core.not(new cljs.core.Keyword("sci","built-in","sci/built-in",1244659599).cljs$core$IFn$_invoke$arity$1(vm__38798__auto__));
 }
 })())){
-var v__38541__auto__ = sci.impl.vars.__GT_SciUnbound(this$__$1);
-(this$__$1.root = v__38541__auto__);
+var v__38586__auto__ = sci.impl.vars.__GT_SciUnbound(this$__$1);
+(this$__$1.root = v__38586__auto__);
 
 sci.impl.vars.bump_var_epoch_BANG_();
 
-return v__38541__auto__;
+return v__38586__auto__;
 } else {
-var the_var__38737__auto__ = this$__$1;
-var ns__38738__auto__ = new cljs.core.Keyword(null,"ns","ns",441598760).cljs$core$IFn$_invoke$arity$1(vm__38736__auto__);
-var ns_name__38739__auto__ = sci.impl.types.getName(ns__38738__auto__);
-var name__38740__auto__ = the_var__38737__auto__.sci$impl$types$HasName$getName$arity$1(null);
-throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"Built-in var #'"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(ns_name__38739__auto__)+"/"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(name__38740__auto__)+" is read-only."),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"var","var",-769682797),this$__$1], null));
+var the_var__38799__auto__ = this$__$1;
+var ns__38800__auto__ = new cljs.core.Keyword(null,"ns","ns",441598760).cljs$core$IFn$_invoke$arity$1(vm__38798__auto__);
+var ns_name__38801__auto__ = sci.impl.types.getName(ns__38800__auto__);
+var name__38802__auto__ = the_var__38799__auto__.sci$impl$types$HasName$getName$arity$1(null);
+throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"Built-in var #'"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(ns_name__38801__auto__)+"/"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(name__38802__auto__)+" is read-only."),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"var","var",-769682797),this$__$1], null));
 }
 }));
 
@@ -306,12 +306,12 @@ var b = temp__5823__auto__;
 return sci.impl.types.setVal(b,v);
 } else {
 if(cljs.core.truth_(new cljs.core.Keyword(null,"unrestricted","unrestricted",556818995).cljs$core$IFn$_invoke$arity$1(sci.ctx_store._STAR_ctx_STAR_))){
-var v__38541__auto__ = v;
-(this$__$1.root = v__38541__auto__);
+var v__38586__auto__ = v;
+(this$__$1.root = v__38586__auto__);
 
 sci.impl.vars.bump_var_epoch_BANG_();
 
-return v__38541__auto__;
+return v__38586__auto__;
 } else {
 return sci.lang.throw_root_binding(this$__$1);
 }
@@ -340,21 +340,21 @@ return self__.sym;
 (sci.lang.Var.prototype.cljs$core$IWatchable$_add_watch$arity$3 = (function (this$,key,fn){
 var self__ = this;
 var this$__$1 = this;
-var vm__38736__auto___38886 = self__.meta;
+var vm__38798__auto___38917 = self__.meta;
 if(cljs.core.truth_((function (){var or__5162__auto__ = new cljs.core.Keyword(null,"unrestricted","unrestricted",556818995).cljs$core$IFn$_invoke$arity$1(sci.ctx_store._STAR_ctx_STAR_);
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
-return cljs.core.not(new cljs.core.Keyword("sci","built-in","sci/built-in",1244659599).cljs$core$IFn$_invoke$arity$1(vm__38736__auto___38886));
+return cljs.core.not(new cljs.core.Keyword("sci","built-in","sci/built-in",1244659599).cljs$core$IFn$_invoke$arity$1(vm__38798__auto___38917));
 }
 })())){
 (self__.watches = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(self__.watches,key,fn));
 } else {
-var the_var__38737__auto___38887 = this$__$1;
-var ns__38738__auto___38888 = new cljs.core.Keyword(null,"ns","ns",441598760).cljs$core$IFn$_invoke$arity$1(vm__38736__auto___38886);
-var ns_name__38739__auto___38889 = sci.impl.types.getName(ns__38738__auto___38888);
-var name__38740__auto___38890 = the_var__38737__auto___38887.sci$impl$types$HasName$getName$arity$1(null);
-throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"Built-in var #'"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(ns_name__38739__auto___38889)+"/"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(name__38740__auto___38890)+" is read-only."),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"var","var",-769682797),this$__$1], null));
+var the_var__38799__auto___38918 = this$__$1;
+var ns__38800__auto___38919 = new cljs.core.Keyword(null,"ns","ns",441598760).cljs$core$IFn$_invoke$arity$1(vm__38798__auto___38917);
+var ns_name__38801__auto___38920 = sci.impl.types.getName(ns__38800__auto___38919);
+var name__38802__auto___38921 = the_var__38799__auto___38918.sci$impl$types$HasName$getName$arity$1(null);
+throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"Built-in var #'"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(ns_name__38801__auto___38920)+"/"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(name__38802__auto___38921)+" is read-only."),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"var","var",-769682797),this$__$1], null));
 }
 
 return this$__$1;
@@ -363,21 +363,21 @@ return this$__$1;
 (sci.lang.Var.prototype.cljs$core$IWatchable$_remove_watch$arity$2 = (function (this$,key){
 var self__ = this;
 var this$__$1 = this;
-var vm__38736__auto___38893 = self__.meta;
+var vm__38798__auto___38922 = self__.meta;
 if(cljs.core.truth_((function (){var or__5162__auto__ = new cljs.core.Keyword(null,"unrestricted","unrestricted",556818995).cljs$core$IFn$_invoke$arity$1(sci.ctx_store._STAR_ctx_STAR_);
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
-return cljs.core.not(new cljs.core.Keyword("sci","built-in","sci/built-in",1244659599).cljs$core$IFn$_invoke$arity$1(vm__38736__auto___38893));
+return cljs.core.not(new cljs.core.Keyword("sci","built-in","sci/built-in",1244659599).cljs$core$IFn$_invoke$arity$1(vm__38798__auto___38922));
 }
 })())){
 (self__.watches = cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(self__.watches,key));
 } else {
-var the_var__38737__auto___38894 = this$__$1;
-var ns__38738__auto___38895 = new cljs.core.Keyword(null,"ns","ns",441598760).cljs$core$IFn$_invoke$arity$1(vm__38736__auto___38893);
-var ns_name__38739__auto___38896 = sci.impl.types.getName(ns__38738__auto___38895);
-var name__38740__auto___38897 = the_var__38737__auto___38894.sci$impl$types$HasName$getName$arity$1(null);
-throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"Built-in var #'"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(ns_name__38739__auto___38896)+"/"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(name__38740__auto___38897)+" is read-only."),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"var","var",-769682797),this$__$1], null));
+var the_var__38799__auto___38935 = this$__$1;
+var ns__38800__auto___38936 = new cljs.core.Keyword(null,"ns","ns",441598760).cljs$core$IFn$_invoke$arity$1(vm__38798__auto___38922);
+var ns_name__38801__auto___38937 = sci.impl.types.getName(ns__38800__auto___38936);
+var name__38802__auto___38938 = the_var__38799__auto___38935.sci$impl$types$HasName$getName$arity$1(null);
+throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2((""+"Built-in var #'"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(ns_name__38801__auto___38937)+"/"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(name__38802__auto___38938)+" is read-only."),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"var","var",-769682797),this$__$1], null));
 }
 
 return this$__$1;
@@ -386,8 +386,8 @@ return this$__$1;
 (sci.lang.Var.prototype.call = (function (unused__2830__auto__){
 var self__ = this;
 var self__ = this;
-var G__38854 = (arguments.length - (1));
-switch (G__38854) {
+var G__38886 = (arguments.length - (1));
+switch (G__38886) {
 case (0):
 return self__.cljs$core$IFn$_invoke$arity$0();
 
@@ -482,162 +482,162 @@ throw (new Error((""+"Invalid arity: "+cljs.core.str.cljs$core$IFn$_invoke$arity
 }
 }));
 
-(sci.lang.Var.prototype.apply = (function (self__,args38847){
+(sci.lang.Var.prototype.apply = (function (self__,args38879){
 var self__ = this;
 var self____$1 = this;
-var args__2831__auto__ = cljs.core.aclone(args38847);
-return self____$1.call.apply(self____$1,[self____$1].concat((((args__2831__auto__.length > (20)))?(function (){var G__38855 = args__2831__auto__.slice((0),(20));
-G__38855.push(args__2831__auto__.slice((20)));
+var args__2831__auto__ = cljs.core.aclone(args38879);
+return self____$1.call.apply(self____$1,[self____$1].concat((((args__2831__auto__.length > (20)))?(function (){var G__38887 = args__2831__auto__.slice((0),(20));
+G__38887.push(args__2831__auto__.slice((20)));
 
-return G__38855;
+return G__38887;
 })():args__2831__auto__)));
 }));
 
 (sci.lang.Var.prototype.cljs$core$IFn$_invoke$arity$0 = (function (){
 var self__ = this;
 var this$ = this;
-var fexpr__38856 = cljs.core.deref(this$);
-return (fexpr__38856.cljs$core$IFn$_invoke$arity$0 ? fexpr__38856.cljs$core$IFn$_invoke$arity$0() : fexpr__38856.call(null));
+var fexpr__38888 = cljs.core.deref(this$);
+return (fexpr__38888.cljs$core$IFn$_invoke$arity$0 ? fexpr__38888.cljs$core$IFn$_invoke$arity$0() : fexpr__38888.call(null));
 }));
 
 (sci.lang.Var.prototype.cljs$core$IFn$_invoke$arity$1 = (function (a){
 var self__ = this;
 var this$ = this;
-var fexpr__38857 = cljs.core.deref(this$);
-return (fexpr__38857.cljs$core$IFn$_invoke$arity$1 ? fexpr__38857.cljs$core$IFn$_invoke$arity$1(a) : fexpr__38857.call(null,a));
+var fexpr__38889 = cljs.core.deref(this$);
+return (fexpr__38889.cljs$core$IFn$_invoke$arity$1 ? fexpr__38889.cljs$core$IFn$_invoke$arity$1(a) : fexpr__38889.call(null,a));
 }));
 
 (sci.lang.Var.prototype.cljs$core$IFn$_invoke$arity$2 = (function (a,b){
 var self__ = this;
 var this$ = this;
-var fexpr__38858 = cljs.core.deref(this$);
-return (fexpr__38858.cljs$core$IFn$_invoke$arity$2 ? fexpr__38858.cljs$core$IFn$_invoke$arity$2(a,b) : fexpr__38858.call(null,a,b));
+var fexpr__38890 = cljs.core.deref(this$);
+return (fexpr__38890.cljs$core$IFn$_invoke$arity$2 ? fexpr__38890.cljs$core$IFn$_invoke$arity$2(a,b) : fexpr__38890.call(null,a,b));
 }));
 
 (sci.lang.Var.prototype.cljs$core$IFn$_invoke$arity$3 = (function (a,b,c){
 var self__ = this;
 var this$ = this;
-var fexpr__38859 = cljs.core.deref(this$);
-return (fexpr__38859.cljs$core$IFn$_invoke$arity$3 ? fexpr__38859.cljs$core$IFn$_invoke$arity$3(a,b,c) : fexpr__38859.call(null,a,b,c));
+var fexpr__38891 = cljs.core.deref(this$);
+return (fexpr__38891.cljs$core$IFn$_invoke$arity$3 ? fexpr__38891.cljs$core$IFn$_invoke$arity$3(a,b,c) : fexpr__38891.call(null,a,b,c));
 }));
 
 (sci.lang.Var.prototype.cljs$core$IFn$_invoke$arity$4 = (function (a,b,c,d){
 var self__ = this;
 var this$ = this;
-var fexpr__38860 = cljs.core.deref(this$);
-return (fexpr__38860.cljs$core$IFn$_invoke$arity$4 ? fexpr__38860.cljs$core$IFn$_invoke$arity$4(a,b,c,d) : fexpr__38860.call(null,a,b,c,d));
+var fexpr__38892 = cljs.core.deref(this$);
+return (fexpr__38892.cljs$core$IFn$_invoke$arity$4 ? fexpr__38892.cljs$core$IFn$_invoke$arity$4(a,b,c,d) : fexpr__38892.call(null,a,b,c,d));
 }));
 
 (sci.lang.Var.prototype.cljs$core$IFn$_invoke$arity$5 = (function (a,b,c,d,e){
 var self__ = this;
 var this$ = this;
-var fexpr__38861 = cljs.core.deref(this$);
-return (fexpr__38861.cljs$core$IFn$_invoke$arity$5 ? fexpr__38861.cljs$core$IFn$_invoke$arity$5(a,b,c,d,e) : fexpr__38861.call(null,a,b,c,d,e));
+var fexpr__38893 = cljs.core.deref(this$);
+return (fexpr__38893.cljs$core$IFn$_invoke$arity$5 ? fexpr__38893.cljs$core$IFn$_invoke$arity$5(a,b,c,d,e) : fexpr__38893.call(null,a,b,c,d,e));
 }));
 
 (sci.lang.Var.prototype.cljs$core$IFn$_invoke$arity$6 = (function (a,b,c,d,e,f){
 var self__ = this;
 var this$ = this;
-var fexpr__38862 = cljs.core.deref(this$);
-return (fexpr__38862.cljs$core$IFn$_invoke$arity$6 ? fexpr__38862.cljs$core$IFn$_invoke$arity$6(a,b,c,d,e,f) : fexpr__38862.call(null,a,b,c,d,e,f));
+var fexpr__38894 = cljs.core.deref(this$);
+return (fexpr__38894.cljs$core$IFn$_invoke$arity$6 ? fexpr__38894.cljs$core$IFn$_invoke$arity$6(a,b,c,d,e,f) : fexpr__38894.call(null,a,b,c,d,e,f));
 }));
 
 (sci.lang.Var.prototype.cljs$core$IFn$_invoke$arity$7 = (function (a,b,c,d,e,f,g){
 var self__ = this;
 var this$ = this;
-var fexpr__38863 = cljs.core.deref(this$);
-return (fexpr__38863.cljs$core$IFn$_invoke$arity$7 ? fexpr__38863.cljs$core$IFn$_invoke$arity$7(a,b,c,d,e,f,g) : fexpr__38863.call(null,a,b,c,d,e,f,g));
+var fexpr__38895 = cljs.core.deref(this$);
+return (fexpr__38895.cljs$core$IFn$_invoke$arity$7 ? fexpr__38895.cljs$core$IFn$_invoke$arity$7(a,b,c,d,e,f,g) : fexpr__38895.call(null,a,b,c,d,e,f,g));
 }));
 
 (sci.lang.Var.prototype.cljs$core$IFn$_invoke$arity$8 = (function (a,b,c,d,e,f,g,h){
 var self__ = this;
 var this$ = this;
-var fexpr__38864 = cljs.core.deref(this$);
-return (fexpr__38864.cljs$core$IFn$_invoke$arity$8 ? fexpr__38864.cljs$core$IFn$_invoke$arity$8(a,b,c,d,e,f,g,h) : fexpr__38864.call(null,a,b,c,d,e,f,g,h));
+var fexpr__38896 = cljs.core.deref(this$);
+return (fexpr__38896.cljs$core$IFn$_invoke$arity$8 ? fexpr__38896.cljs$core$IFn$_invoke$arity$8(a,b,c,d,e,f,g,h) : fexpr__38896.call(null,a,b,c,d,e,f,g,h));
 }));
 
 (sci.lang.Var.prototype.cljs$core$IFn$_invoke$arity$9 = (function (a,b,c,d,e,f,g,h,i){
 var self__ = this;
 var this$ = this;
-var fexpr__38865 = cljs.core.deref(this$);
-return (fexpr__38865.cljs$core$IFn$_invoke$arity$9 ? fexpr__38865.cljs$core$IFn$_invoke$arity$9(a,b,c,d,e,f,g,h,i) : fexpr__38865.call(null,a,b,c,d,e,f,g,h,i));
+var fexpr__38897 = cljs.core.deref(this$);
+return (fexpr__38897.cljs$core$IFn$_invoke$arity$9 ? fexpr__38897.cljs$core$IFn$_invoke$arity$9(a,b,c,d,e,f,g,h,i) : fexpr__38897.call(null,a,b,c,d,e,f,g,h,i));
 }));
 
 (sci.lang.Var.prototype.cljs$core$IFn$_invoke$arity$10 = (function (a,b,c,d,e,f,g,h,i,j){
 var self__ = this;
 var this$ = this;
-var fexpr__38866 = cljs.core.deref(this$);
-return (fexpr__38866.cljs$core$IFn$_invoke$arity$10 ? fexpr__38866.cljs$core$IFn$_invoke$arity$10(a,b,c,d,e,f,g,h,i,j) : fexpr__38866.call(null,a,b,c,d,e,f,g,h,i,j));
+var fexpr__38898 = cljs.core.deref(this$);
+return (fexpr__38898.cljs$core$IFn$_invoke$arity$10 ? fexpr__38898.cljs$core$IFn$_invoke$arity$10(a,b,c,d,e,f,g,h,i,j) : fexpr__38898.call(null,a,b,c,d,e,f,g,h,i,j));
 }));
 
 (sci.lang.Var.prototype.cljs$core$IFn$_invoke$arity$11 = (function (a,b,c,d,e,f,g,h,i,j,k){
 var self__ = this;
 var this$ = this;
-var fexpr__38867 = cljs.core.deref(this$);
-return (fexpr__38867.cljs$core$IFn$_invoke$arity$11 ? fexpr__38867.cljs$core$IFn$_invoke$arity$11(a,b,c,d,e,f,g,h,i,j,k) : fexpr__38867.call(null,a,b,c,d,e,f,g,h,i,j,k));
+var fexpr__38899 = cljs.core.deref(this$);
+return (fexpr__38899.cljs$core$IFn$_invoke$arity$11 ? fexpr__38899.cljs$core$IFn$_invoke$arity$11(a,b,c,d,e,f,g,h,i,j,k) : fexpr__38899.call(null,a,b,c,d,e,f,g,h,i,j,k));
 }));
 
 (sci.lang.Var.prototype.cljs$core$IFn$_invoke$arity$12 = (function (a,b,c,d,e,f,g,h,i,j,k,l){
 var self__ = this;
 var this$ = this;
-var fexpr__38868 = cljs.core.deref(this$);
-return (fexpr__38868.cljs$core$IFn$_invoke$arity$12 ? fexpr__38868.cljs$core$IFn$_invoke$arity$12(a,b,c,d,e,f,g,h,i,j,k,l) : fexpr__38868.call(null,a,b,c,d,e,f,g,h,i,j,k,l));
+var fexpr__38900 = cljs.core.deref(this$);
+return (fexpr__38900.cljs$core$IFn$_invoke$arity$12 ? fexpr__38900.cljs$core$IFn$_invoke$arity$12(a,b,c,d,e,f,g,h,i,j,k,l) : fexpr__38900.call(null,a,b,c,d,e,f,g,h,i,j,k,l));
 }));
 
 (sci.lang.Var.prototype.cljs$core$IFn$_invoke$arity$13 = (function (a,b,c,d,e,f,g,h,i,j,k,l,m){
 var self__ = this;
 var this$ = this;
-var fexpr__38869 = cljs.core.deref(this$);
-return (fexpr__38869.cljs$core$IFn$_invoke$arity$13 ? fexpr__38869.cljs$core$IFn$_invoke$arity$13(a,b,c,d,e,f,g,h,i,j,k,l,m) : fexpr__38869.call(null,a,b,c,d,e,f,g,h,i,j,k,l,m));
+var fexpr__38901 = cljs.core.deref(this$);
+return (fexpr__38901.cljs$core$IFn$_invoke$arity$13 ? fexpr__38901.cljs$core$IFn$_invoke$arity$13(a,b,c,d,e,f,g,h,i,j,k,l,m) : fexpr__38901.call(null,a,b,c,d,e,f,g,h,i,j,k,l,m));
 }));
 
 (sci.lang.Var.prototype.cljs$core$IFn$_invoke$arity$14 = (function (a,b,c,d,e,f,g,h,i,j,k,l,m,n){
 var self__ = this;
 var this$ = this;
-var fexpr__38870 = cljs.core.deref(this$);
-return (fexpr__38870.cljs$core$IFn$_invoke$arity$14 ? fexpr__38870.cljs$core$IFn$_invoke$arity$14(a,b,c,d,e,f,g,h,i,j,k,l,m,n) : fexpr__38870.call(null,a,b,c,d,e,f,g,h,i,j,k,l,m,n));
+var fexpr__38902 = cljs.core.deref(this$);
+return (fexpr__38902.cljs$core$IFn$_invoke$arity$14 ? fexpr__38902.cljs$core$IFn$_invoke$arity$14(a,b,c,d,e,f,g,h,i,j,k,l,m,n) : fexpr__38902.call(null,a,b,c,d,e,f,g,h,i,j,k,l,m,n));
 }));
 
 (sci.lang.Var.prototype.cljs$core$IFn$_invoke$arity$15 = (function (a,b,c,d,e,f,g,h,i,j,k,l,m,n,o){
 var self__ = this;
 var this$ = this;
-var fexpr__38871 = cljs.core.deref(this$);
-return (fexpr__38871.cljs$core$IFn$_invoke$arity$15 ? fexpr__38871.cljs$core$IFn$_invoke$arity$15(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o) : fexpr__38871.call(null,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o));
+var fexpr__38903 = cljs.core.deref(this$);
+return (fexpr__38903.cljs$core$IFn$_invoke$arity$15 ? fexpr__38903.cljs$core$IFn$_invoke$arity$15(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o) : fexpr__38903.call(null,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o));
 }));
 
 (sci.lang.Var.prototype.cljs$core$IFn$_invoke$arity$16 = (function (a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p){
 var self__ = this;
 var this$ = this;
-var fexpr__38872 = cljs.core.deref(this$);
-return (fexpr__38872.cljs$core$IFn$_invoke$arity$16 ? fexpr__38872.cljs$core$IFn$_invoke$arity$16(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p) : fexpr__38872.call(null,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p));
+var fexpr__38904 = cljs.core.deref(this$);
+return (fexpr__38904.cljs$core$IFn$_invoke$arity$16 ? fexpr__38904.cljs$core$IFn$_invoke$arity$16(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p) : fexpr__38904.call(null,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p));
 }));
 
 (sci.lang.Var.prototype.cljs$core$IFn$_invoke$arity$17 = (function (a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q){
 var self__ = this;
 var this$ = this;
-var fexpr__38873 = cljs.core.deref(this$);
-return (fexpr__38873.cljs$core$IFn$_invoke$arity$17 ? fexpr__38873.cljs$core$IFn$_invoke$arity$17(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q) : fexpr__38873.call(null,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q));
+var fexpr__38905 = cljs.core.deref(this$);
+return (fexpr__38905.cljs$core$IFn$_invoke$arity$17 ? fexpr__38905.cljs$core$IFn$_invoke$arity$17(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q) : fexpr__38905.call(null,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q));
 }));
 
 (sci.lang.Var.prototype.cljs$core$IFn$_invoke$arity$18 = (function (a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r){
 var self__ = this;
 var this$ = this;
-var fexpr__38874 = cljs.core.deref(this$);
-return (fexpr__38874.cljs$core$IFn$_invoke$arity$18 ? fexpr__38874.cljs$core$IFn$_invoke$arity$18(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r) : fexpr__38874.call(null,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r));
+var fexpr__38906 = cljs.core.deref(this$);
+return (fexpr__38906.cljs$core$IFn$_invoke$arity$18 ? fexpr__38906.cljs$core$IFn$_invoke$arity$18(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r) : fexpr__38906.call(null,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r));
 }));
 
 (sci.lang.Var.prototype.cljs$core$IFn$_invoke$arity$19 = (function (a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s){
 var self__ = this;
 var this$ = this;
-var fexpr__38875 = cljs.core.deref(this$);
-return (fexpr__38875.cljs$core$IFn$_invoke$arity$19 ? fexpr__38875.cljs$core$IFn$_invoke$arity$19(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s) : fexpr__38875.call(null,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s));
+var fexpr__38907 = cljs.core.deref(this$);
+return (fexpr__38907.cljs$core$IFn$_invoke$arity$19 ? fexpr__38907.cljs$core$IFn$_invoke$arity$19(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s) : fexpr__38907.call(null,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s));
 }));
 
 (sci.lang.Var.prototype.cljs$core$IFn$_invoke$arity$20 = (function (a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t){
 var self__ = this;
 var this$ = this;
-var fexpr__38876 = cljs.core.deref(this$);
-return (fexpr__38876.cljs$core$IFn$_invoke$arity$20 ? fexpr__38876.cljs$core$IFn$_invoke$arity$20(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t) : fexpr__38876.call(null,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t));
+var fexpr__38908 = cljs.core.deref(this$);
+return (fexpr__38908.cljs$core$IFn$_invoke$arity$20 ? fexpr__38908.cljs$core$IFn$_invoke$arity$20(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t) : fexpr__38908.call(null,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t));
 }));
 
 (sci.lang.Var.prototype.cljs$core$IFn$_invoke$arity$21 = (function (a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,rest){

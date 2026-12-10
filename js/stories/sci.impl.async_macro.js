@@ -99,24 +99,24 @@ return and__5160__auto__;
  * so all branches consistently return promises. Returns [normalized? branches].
  */
 sci.impl.async_macro.normalize_branches = (function sci$impl$async_macro$normalize_branches(branches){
-var vec__41296 = cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (p__41300,branch){
-var vec__41301 = p__41300;
-var has_promise_QMARK_ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41301,(0),null);
-var acc = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41301,(1),null);
+var vec__41366 = cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (p__41388,branch){
+var vec__41389 = p__41388;
+var has_promise_QMARK_ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41389,(0),null);
+var acc = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41389,(1),null);
 if(cljs.core.truth_(sci.impl.async_macro.promise_form_QMARK_(branch))){
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [true,cljs.core.conj.cljs$core$IFn$_invoke$arity$2(acc,branch)], null);
 } else {
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [has_promise_QMARK_,cljs.core.conj.cljs$core$IFn$_invoke$arity$2(acc,branch)], null);
 }
 }),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [false,cljs.core.PersistentVector.EMPTY], null),branches);
-var has_promise_QMARK_ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41296,(0),null);
-var result = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41296,(1),null);
+var has_promise_QMARK_ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41366,(0),null);
+var result = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41366,(1),null);
 if(cljs.core.truth_(has_promise_QMARK_)){
-return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [true,cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__41293_SHARP_){
-if(cljs.core.truth_(sci.impl.async_macro.promise_form_QMARK_(p1__41293_SHARP_))){
-return p1__41293_SHARP_;
+return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [true,cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__41365_SHARP_){
+if(cljs.core.truth_(sci.impl.async_macro.promise_form_QMARK_(p1__41365_SHARP_))){
+return p1__41365_SHARP_;
 } else {
-return sci.impl.async_macro.wrap_promise(p1__41293_SHARP_);
+return sci.impl.async_macro.wrap_promise(p1__41365_SHARP_);
 }
 }),result)], null);
 } else {
@@ -146,10 +146,10 @@ return transformed;
 }
 }
 } else {
-var G__42160 = rest_exprs;
-var G__42161 = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(acc,transformed);
-exprs__$1 = G__42160;
-acc = G__42161;
+var G__41870 = rest_exprs;
+var G__41871 = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(acc,transformed);
+exprs__$1 = G__41870;
+acc = G__41871;
 continue;
 }
 } else {
@@ -172,18 +172,18 @@ var current_locals = locals;
 while(true){
 var temp__5823__auto__ = cljs.core.first(pairs);
 if(cljs.core.truth_(temp__5823__auto__)){
-var vec__41415 = temp__5823__auto__;
-var binding_name = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41415,(0),null);
-var init = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41415,(1),null);
+var vec__41462 = temp__5823__auto__;
+var binding_name = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41462,(0),null);
+var init = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41462,(1),null);
 var transformed_init = (sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3 ? sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3(ctx,current_locals,init) : sci.impl.async_macro.transform_async_body.call(null,ctx,current_locals,init));
 if(cljs.core.truth_(sci.impl.async_macro.promise_form_QMARK_(transformed_init))){
 var new_locals = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(current_locals,binding_name);
 var rest_pairs = cljs.core.rest(pairs);
-var rest_body = ((cljs.core.seq(rest_pairs))?(function (){var G__41419 = ctx;
-var G__41420 = new_locals;
-var G__41421 = cljs.core.vec(cljs.core.mapcat.cljs$core$IFn$_invoke$arity$variadic(cljs.core.identity,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest_pairs], 0)));
-var G__41422 = body;
-return (sci.impl.async_macro.transform_let_STAR_.cljs$core$IFn$_invoke$arity$4 ? sci.impl.async_macro.transform_let_STAR_.cljs$core$IFn$_invoke$arity$4(G__41419,G__41420,G__41421,G__41422) : sci.impl.async_macro.transform_let_STAR_.call(null,G__41419,G__41420,G__41421,G__41422));
+var rest_body = ((cljs.core.seq(rest_pairs))?(function (){var G__41466 = ctx;
+var G__41467 = new_locals;
+var G__41468 = cljs.core.vec(cljs.core.mapcat.cljs$core$IFn$_invoke$arity$variadic(cljs.core.identity,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([rest_pairs], 0)));
+var G__41469 = body;
+return (sci.impl.async_macro.transform_let_STAR_.cljs$core$IFn$_invoke$arity$4 ? sci.impl.async_macro.transform_let_STAR_.cljs$core$IFn$_invoke$arity$4(G__41466,G__41467,G__41468,G__41469) : sci.impl.async_macro.transform_let_STAR_.call(null,G__41466,G__41467,G__41468,G__41469));
 })():sci.impl.async_macro.transform_do(ctx,new_locals,body));
 if(cljs.core.seq(acc_bindings)){
 return sci.impl.async_macro.mark_promise((new cljs.core.List(null,new cljs.core.Symbol(null,"let*","let*",1920721458,null),(new cljs.core.List(null,cljs.core.vec(acc_bindings),(new cljs.core.List(null,sci.impl.async_macro.promise_then(transformed_init,(new cljs.core.List(null,new cljs.core.Symbol(null,"fn*","fn*",-752876845,null),(new cljs.core.List(null,new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [binding_name], null),(new cljs.core.List(null,rest_body,null,(1),null)),(2),null)),(3),null))),null,(1),null)),(2),null)),(3),null)));
@@ -191,12 +191,12 @@ return sci.impl.async_macro.mark_promise((new cljs.core.List(null,new cljs.core.
 return sci.impl.async_macro.promise_then(transformed_init,(new cljs.core.List(null,new cljs.core.Symbol(null,"fn*","fn*",-752876845,null),(new cljs.core.List(null,new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [binding_name], null),(new cljs.core.List(null,rest_body,null,(1),null)),(2),null)),(3),null)));
 }
 } else {
-var G__42329 = cljs.core.rest(pairs);
-var G__42330 = cljs.core.conj.cljs$core$IFn$_invoke$arity$variadic(acc_bindings,binding_name,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([transformed_init], 0));
-var G__42331 = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(current_locals,binding_name);
-pairs = G__42329;
-acc_bindings = G__42330;
-current_locals = G__42331;
+var G__41880 = cljs.core.rest(pairs);
+var G__41881 = cljs.core.conj.cljs$core$IFn$_invoke$arity$variadic(acc_bindings,binding_name,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([transformed_init], 0));
+var G__41882 = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(current_locals,binding_name);
+pairs = G__41880;
+acc_bindings = G__41881;
+current_locals = G__41882;
 continue;
 }
 } else {
@@ -258,58 +258,58 @@ sci.impl.async_macro.transform_try = (function sci$impl$async_macro$transform_tr
 var catch_finally_QMARK_ = (function (form){
 var and__5160__auto__ = cljs.core.seq_QMARK_(form);
 if(and__5160__auto__){
-var G__41515 = cljs.core.first(form);
-var fexpr__41514 = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Symbol(null,"finally","finally",-1065347064,null),null,new cljs.core.Symbol(null,"catch","catch",-1616370245,null),null], null), null);
-return (fexpr__41514.cljs$core$IFn$_invoke$arity$1 ? fexpr__41514.cljs$core$IFn$_invoke$arity$1(G__41515) : fexpr__41514.call(null,G__41515));
+var G__41562 = cljs.core.first(form);
+var fexpr__41561 = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Symbol(null,"finally","finally",-1065347064,null),null,new cljs.core.Symbol(null,"catch","catch",-1616370245,null),null], null), null);
+return (fexpr__41561.cljs$core$IFn$_invoke$arity$1 ? fexpr__41561.cljs$core$IFn$_invoke$arity$1(G__41562) : fexpr__41561.call(null,G__41562));
 } else {
 return and__5160__auto__;
 }
 });
 var body_exprs = cljs.core.take_while.cljs$core$IFn$_invoke$arity$2(cljs.core.complement(catch_finally_QMARK_),exprs);
 var clauses = cljs.core.drop_while.cljs$core$IFn$_invoke$arity$2(cljs.core.complement(catch_finally_QMARK_),exprs);
-var catch_clauses = cljs.core.filter.cljs$core$IFn$_invoke$arity$2((function (p1__41508_SHARP_){
-return ((cljs.core.seq_QMARK_(p1__41508_SHARP_)) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Symbol(null,"catch","catch",-1616370245,null),cljs.core.first(p1__41508_SHARP_))));
+var catch_clauses = cljs.core.filter.cljs$core$IFn$_invoke$arity$2((function (p1__41556_SHARP_){
+return ((cljs.core.seq_QMARK_(p1__41556_SHARP_)) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Symbol(null,"catch","catch",-1616370245,null),cljs.core.first(p1__41556_SHARP_))));
 }),clauses);
-var finally_clause = cljs.core.first(cljs.core.filter.cljs$core$IFn$_invoke$arity$2((function (p1__41509_SHARP_){
-return ((cljs.core.seq_QMARK_(p1__41509_SHARP_)) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Symbol(null,"finally","finally",-1065347064,null),cljs.core.first(p1__41509_SHARP_))));
+var finally_clause = cljs.core.first(cljs.core.filter.cljs$core$IFn$_invoke$arity$2((function (p1__41557_SHARP_){
+return ((cljs.core.seq_QMARK_(p1__41557_SHARP_)) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Symbol(null,"finally","finally",-1065347064,null),cljs.core.first(p1__41557_SHARP_))));
 }),clauses));
-var transformed_body = ((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2((1),cljs.core.count(body_exprs)))?(function (){var G__41589 = ctx;
-var G__41590 = locals;
-var G__41591 = cljs.core.first(body_exprs);
-return (sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3 ? sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3(G__41589,G__41590,G__41591) : sci.impl.async_macro.transform_async_body.call(null,G__41589,G__41590,G__41591));
+var transformed_body = ((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2((1),cljs.core.count(body_exprs)))?(function (){var G__41600 = ctx;
+var G__41601 = locals;
+var G__41602 = cljs.core.first(body_exprs);
+return (sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3 ? sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3(G__41600,G__41601,G__41602) : sci.impl.async_macro.transform_async_body.call(null,G__41600,G__41601,G__41602));
 })():sci.impl.async_macro.transform_do(ctx,locals,body_exprs));
 var transformed_catches = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (catch_clause){
-var vec__41593 = catch_clause;
-var seq__41594 = cljs.core.seq(vec__41593);
-var first__41595 = cljs.core.first(seq__41594);
-var seq__41594__$1 = cljs.core.next(seq__41594);
-var _catch_sym = first__41595;
-var first__41595__$1 = cljs.core.first(seq__41594__$1);
-var seq__41594__$2 = cljs.core.next(seq__41594__$1);
-var type = first__41595__$1;
-var first__41595__$2 = cljs.core.first(seq__41594__$2);
-var seq__41594__$3 = cljs.core.next(seq__41594__$2);
-var binding = first__41595__$2;
-var handler_body = seq__41594__$3;
+var vec__41606 = catch_clause;
+var seq__41607 = cljs.core.seq(vec__41606);
+var first__41608 = cljs.core.first(seq__41607);
+var seq__41607__$1 = cljs.core.next(seq__41607);
+var _catch_sym = first__41608;
+var first__41608__$1 = cljs.core.first(seq__41607__$1);
+var seq__41607__$2 = cljs.core.next(seq__41607__$1);
+var type = first__41608__$1;
+var first__41608__$2 = cljs.core.first(seq__41607__$2);
+var seq__41607__$3 = cljs.core.next(seq__41607__$2);
+var binding = first__41608__$2;
+var handler_body = seq__41607__$3;
 var handler_locals = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(locals,binding);
-var transformed_handler = ((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2((1),cljs.core.count(handler_body)))?(function (){var G__41596 = ctx;
-var G__41597 = handler_locals;
-var G__41598 = cljs.core.first(handler_body);
-return (sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3 ? sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3(G__41596,G__41597,G__41598) : sci.impl.async_macro.transform_async_body.call(null,G__41596,G__41597,G__41598));
+var transformed_handler = ((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2((1),cljs.core.count(handler_body)))?(function (){var G__41624 = ctx;
+var G__41625 = handler_locals;
+var G__41626 = cljs.core.first(handler_body);
+return (sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3 ? sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3(G__41624,G__41625,G__41626) : sci.impl.async_macro.transform_async_body.call(null,G__41624,G__41625,G__41626));
 })():sci.impl.async_macro.transform_do(ctx,handler_locals,handler_body));
 return new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"clause","clause",1479668060),catch_clause,new cljs.core.Keyword(null,"type","type",1174270348),type,new cljs.core.Keyword(null,"binding","binding",539932593),binding,new cljs.core.Keyword(null,"transformed","transformed",1969289512),transformed_handler], null);
 }),catch_clauses);
-var transformed_finally = (cljs.core.truth_(finally_clause)?(function (){var vec__41602 = finally_clause;
-var seq__41603 = cljs.core.seq(vec__41602);
-var first__41604 = cljs.core.first(seq__41603);
-var seq__41603__$1 = cljs.core.next(seq__41603);
-var _ = first__41604;
-var finally_body = seq__41603__$1;
+var transformed_finally = (cljs.core.truth_(finally_clause)?(function (){var vec__41628 = finally_clause;
+var seq__41629 = cljs.core.seq(vec__41628);
+var first__41630 = cljs.core.first(seq__41629);
+var seq__41629__$1 = cljs.core.next(seq__41629);
+var _ = first__41630;
+var finally_body = seq__41629__$1;
 if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2((1),cljs.core.count(finally_body))){
-var G__41607 = ctx;
-var G__41608 = locals;
-var G__41609 = cljs.core.first(finally_body);
-return (sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3 ? sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3(G__41607,G__41608,G__41609) : sci.impl.async_macro.transform_async_body.call(null,G__41607,G__41608,G__41609));
+var G__41653 = ctx;
+var G__41654 = locals;
+var G__41655 = cljs.core.first(finally_body);
+return (sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3 ? sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3(G__41653,G__41654,G__41655) : sci.impl.async_macro.transform_async_body.call(null,G__41653,G__41654,G__41655));
 } else {
 return sci.impl.async_macro.transform_do(ctx,locals,finally_body);
 }
@@ -318,8 +318,8 @@ var has_promise_QMARK_ = (function (){var or__5162__auto__ = sci.impl.async_macr
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
-var or__5162__auto____$1 = cljs.core.some((function (p1__41510_SHARP_){
-return sci.impl.async_macro.promise_form_QMARK_(new cljs.core.Keyword(null,"transformed","transformed",1969289512).cljs$core$IFn$_invoke$arity$1(p1__41510_SHARP_));
+var or__5162__auto____$1 = cljs.core.some((function (p1__41558_SHARP_){
+return sci.impl.async_macro.promise_form_QMARK_(new cljs.core.Keyword(null,"transformed","transformed",1969289512).cljs$core$IFn$_invoke$arity$1(p1__41558_SHARP_));
 }),transformed_catches);
 if(cljs.core.truth_(or__5162__auto____$1)){
 return or__5162__auto____$1;
@@ -330,11 +330,11 @@ return sci.impl.async_macro.promise_form_QMARK_(transformed_finally);
 })();
 if(cljs.core.truth_(has_promise_QMARK_)){
 var promise_chain = sci.impl.async_macro.promise_then(sci.impl.async_macro.wrap_promise(null),(new cljs.core.List(null,new cljs.core.Symbol(null,"fn*","fn*",-752876845,null),(new cljs.core.List(null,new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"_","_",-1201019570,null)], null),(new cljs.core.List(null,transformed_body,null,(1),null)),(2),null)),(3),null)));
-var with_catch = cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (chain,p__41631){
-var map__41632 = p__41631;
-var map__41632__$1 = cljs.core.__destructure_map(map__41632);
-var binding = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__41632__$1,new cljs.core.Keyword(null,"binding","binding",539932593));
-var transformed = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__41632__$1,new cljs.core.Keyword(null,"transformed","transformed",1969289512));
+var with_catch = cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (chain,p__41657){
+var map__41659 = p__41657;
+var map__41659__$1 = cljs.core.__destructure_map(map__41659);
+var binding = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__41659__$1,new cljs.core.Keyword(null,"binding","binding",539932593));
+var transformed = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__41659__$1,new cljs.core.Keyword(null,"transformed","transformed",1969289512));
 return sci.impl.async_macro.promise_catch_for_try(chain,(new cljs.core.List(null,new cljs.core.Symbol(null,"fn*","fn*",-752876845,null),(new cljs.core.List(null,new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [binding], null),(new cljs.core.List(null,transformed,null,(1),null)),(2),null)),(3),null)));
 }),promise_chain,transformed_catches);
 var with_finally = (cljs.core.truth_(transformed_finally)?sci.impl.async_macro.promise_finally(with_catch,(new cljs.core.List(null,new cljs.core.Symbol(null,"fn*","fn*",-752876845,null),(new cljs.core.List(null,cljs.core.PersistentVector.EMPTY,(new cljs.core.List(null,transformed_finally,null,(1),null)),(2),null)),(3),null))):with_catch);
@@ -368,8 +368,8 @@ return chain(cljs.core.PersistentVector.EMPTY,transformed);
  * rebuild-fn takes the transformed elements and rebuilds the collection.
  */
 sci.impl.async_macro.transform_coll_with_await = (function sci$impl$async_macro$transform_coll_with_await(ctx,locals,elements,rebuild_fn,original){
-var transformed = cljs.core.doall.cljs$core$IFn$_invoke$arity$1(cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p1__41716_SHARP_){
-return (sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3 ? sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3(ctx,locals,p1__41716_SHARP_) : sci.impl.async_macro.transform_async_body.call(null,ctx,locals,p1__41716_SHARP_));
+var transformed = cljs.core.doall.cljs$core$IFn$_invoke$arity$1(cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p1__41697_SHARP_){
+return (sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3 ? sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3(ctx,locals,p1__41697_SHARP_) : sci.impl.async_macro.transform_async_body.call(null,ctx,locals,p1__41697_SHARP_));
 }),elements));
 if(cljs.core.truth_(cljs.core.some(sci.impl.async_macro.promise_form_QMARK_,transformed))){
 return sci.impl.async_macro.chain_promises(transformed,rebuild_fn);
@@ -388,12 +388,12 @@ sci.impl.async_macro.transform_expr_with_await = (function sci$impl$async_macro$
 if(cljs.core.seq_QMARK_(expr)){
 var op = cljs.core.first(expr);
 var args = cljs.core.rest(expr);
-var transformed_args = cljs.core.doall.cljs$core$IFn$_invoke$arity$1(cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p1__41741_SHARP_){
-return (sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3 ? sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3(ctx,locals,p1__41741_SHARP_) : sci.impl.async_macro.transform_async_body.call(null,ctx,locals,p1__41741_SHARP_));
+var transformed_args = cljs.core.doall.cljs$core$IFn$_invoke$arity$1(cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p1__41701_SHARP_){
+return (sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3 ? sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3(ctx,locals,p1__41701_SHARP_) : sci.impl.async_macro.transform_async_body.call(null,ctx,locals,p1__41701_SHARP_));
 }),args));
 if(cljs.core.truth_(cljs.core.some(sci.impl.async_macro.promise_form_QMARK_,transformed_args))){
-return sci.impl.async_macro.chain_promises(transformed_args,(function (p1__41742_SHARP_){
-return cljs.core.apply.cljs$core$IFn$_invoke$arity$3(cljs.core.list,op,p1__41742_SHARP_);
+return sci.impl.async_macro.chain_promises(transformed_args,(function (p1__41702_SHARP_){
+return cljs.core.apply.cljs$core$IFn$_invoke$arity$3(cljs.core.list,op,p1__41702_SHARP_);
 }));
 } else {
 if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(transformed_args,cljs.core.seq(args))){
@@ -413,32 +413,32 @@ return expr;
 sci.impl.async_macro.transform_async_body = (function sci$impl$async_macro$transform_async_body(ctx,locals,body){
 var op = ((cljs.core.seq_QMARK_(body))?cljs.core.first(body):null);
 var ctx_with_locals = ((cljs.core.seq(locals))?cljs.core.update.cljs$core$IFn$_invoke$arity$4(ctx,new cljs.core.Keyword(null,"bindings","bindings",1271397192),cljs.core.merge,cljs.core.zipmap(locals,locals)):ctx);
-var expanded = ((((cljs.core.seq_QMARK_(body)) && ((((op instanceof cljs.core.Symbol)) && ((((!(cljs.core.contains_QMARK_(locals,op)))) && (cljs.core.not((function (){var fexpr__41798 = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 10, [new cljs.core.Symbol(null,"fn*","fn*",-752876845,null),null,new cljs.core.Symbol(null,"if","if",1181717262,null),null,new cljs.core.Symbol(null,"loop*","loop*",615029416,null),null,new cljs.core.Symbol(null,"do","do",1686842252,null),null,new cljs.core.Symbol(null,"quote","quote",1377916282,null),null,new cljs.core.Symbol(null,"let*","let*",1920721458,null),null,new cljs.core.Symbol(null,"await","await",1341799365,null),null,new cljs.core.Symbol(null,"case*","case*",-1938255072,null),null,new cljs.core.Symbol(null,"recur","recur",1202958259,null),null,new cljs.core.Symbol(null,"try","try",-1273693247,null),null], null), null);
-return (fexpr__41798.cljs$core$IFn$_invoke$arity$1 ? fexpr__41798.cljs$core$IFn$_invoke$arity$1(op) : fexpr__41798.call(null,op));
+var expanded = ((((cljs.core.seq_QMARK_(body)) && ((((op instanceof cljs.core.Symbol)) && ((((!(cljs.core.contains_QMARK_(locals,op)))) && (cljs.core.not((function (){var fexpr__41725 = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 10, [new cljs.core.Symbol(null,"fn*","fn*",-752876845,null),null,new cljs.core.Symbol(null,"if","if",1181717262,null),null,new cljs.core.Symbol(null,"loop*","loop*",615029416,null),null,new cljs.core.Symbol(null,"do","do",1686842252,null),null,new cljs.core.Symbol(null,"quote","quote",1377916282,null),null,new cljs.core.Symbol(null,"let*","let*",1920721458,null),null,new cljs.core.Symbol(null,"await","await",1341799365,null),null,new cljs.core.Symbol(null,"case*","case*",-1938255072,null),null,new cljs.core.Symbol(null,"recur","recur",1202958259,null),null,new cljs.core.Symbol(null,"try","try",-1273693247,null),null], null), null);
+return (fexpr__41725.cljs$core$IFn$_invoke$arity$1 ? fexpr__41725.cljs$core$IFn$_invoke$arity$1(op) : fexpr__41725.call(null,op));
 })()))))))))?sci.impl.macroexpand.macroexpand_1(ctx_with_locals,body):body);
 if(cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(expanded,body)){
 return (sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3 ? sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3(ctx,locals,expanded) : sci.impl.async_macro.transform_async_body.call(null,ctx,locals,expanded));
 } else {
 if(cljs.core.seq_QMARK_(body)){
-var G__41808 = op;
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Symbol(null,"fn*","fn*",-752876845,null),G__41808)){
+var G__41726 = op;
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Symbol(null,"fn*","fn*",-752876845,null),G__41726)){
 return body;
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Symbol(null,"if","if",1181717262,null),G__41808)){
-var vec__41810 = body;
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41810,(0),null);
-var test = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41810,(1),null);
-var then = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41810,(2),null);
-var else$ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41810,(3),null);
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Symbol(null,"if","if",1181717262,null),G__41726)){
+var vec__41727 = body;
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41727,(0),null);
+var test = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41727,(1),null);
+var then = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41727,(2),null);
+var else$ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41727,(3),null);
 var transformed_test = (sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3 ? sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3(ctx,locals,test) : sci.impl.async_macro.transform_async_body.call(null,ctx,locals,test));
 var transformed_then = (sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3 ? sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3(ctx,locals,then) : sci.impl.async_macro.transform_async_body.call(null,ctx,locals,then));
 var transformed_else = (cljs.core.truth_(else$)?(sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3 ? sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3(ctx,locals,else$) : sci.impl.async_macro.transform_async_body.call(null,ctx,locals,else$)):null);
 var test_is_promise_QMARK_ = sci.impl.async_macro.promise_form_QMARK_(transformed_test);
-var vec__41813 = sci.impl.async_macro.normalize_branches(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [transformed_then,transformed_else], null));
-var any_branch_promise_QMARK_ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41813,(0),null);
-var vec__41816 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41813,(1),null);
-var final_then = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41816,(0),null);
-var final_else = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41816,(1),null);
+var vec__41730 = sci.impl.async_macro.normalize_branches(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [transformed_then,transformed_else], null));
+var any_branch_promise_QMARK_ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41730,(0),null);
+var vec__41733 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41730,(1),null);
+var final_then = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41733,(0),null);
+var final_else = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41733,(1),null);
 if(cljs.core.truth_((function (){var or__5162__auto__ = test_is_promise_QMARK_;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
@@ -464,79 +464,79 @@ return (new cljs.core.List(null,new cljs.core.Symbol(null,"if","if",1181717262,n
 }
 }
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Symbol(null,"loop*","loop*",615029416,null),G__41808)){
-var vec__41874 = body;
-var seq__41875 = cljs.core.seq(vec__41874);
-var first__41876 = cljs.core.first(seq__41875);
-var seq__41875__$1 = cljs.core.next(seq__41875);
-var _ = first__41876;
-var first__41876__$1 = cljs.core.first(seq__41875__$1);
-var seq__41875__$2 = cljs.core.next(seq__41875__$1);
-var bindings = first__41876__$1;
-var exprs = seq__41875__$2;
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Symbol(null,"loop*","loop*",615029416,null),G__41726)){
+var vec__41760 = body;
+var seq__41761 = cljs.core.seq(vec__41760);
+var first__41762 = cljs.core.first(seq__41761);
+var seq__41761__$1 = cljs.core.next(seq__41761);
+var _ = first__41762;
+var first__41762__$1 = cljs.core.first(seq__41761__$1);
+var seq__41761__$2 = cljs.core.next(seq__41761__$1);
+var bindings = first__41762__$1;
+var exprs = seq__41761__$2;
 return sci.impl.async_macro.transform_loop_STAR_(ctx,locals,bindings,exprs);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Symbol(null,"do","do",1686842252,null),G__41808)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Symbol(null,"do","do",1686842252,null),G__41726)){
 return sci.impl.async_macro.transform_do(ctx,locals,cljs.core.rest(body));
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Symbol(null,"quote","quote",1377916282,null),G__41808)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Symbol(null,"quote","quote",1377916282,null),G__41726)){
 return body;
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Symbol(null,"let*","let*",1920721458,null),G__41808)){
-var vec__41887 = body;
-var seq__41888 = cljs.core.seq(vec__41887);
-var first__41889 = cljs.core.first(seq__41888);
-var seq__41888__$1 = cljs.core.next(seq__41888);
-var _ = first__41889;
-var first__41889__$1 = cljs.core.first(seq__41888__$1);
-var seq__41888__$2 = cljs.core.next(seq__41888__$1);
-var bindings = first__41889__$1;
-var exprs = seq__41888__$2;
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Symbol(null,"let*","let*",1920721458,null),G__41726)){
+var vec__41763 = body;
+var seq__41764 = cljs.core.seq(vec__41763);
+var first__41765 = cljs.core.first(seq__41764);
+var seq__41764__$1 = cljs.core.next(seq__41764);
+var _ = first__41765;
+var first__41765__$1 = cljs.core.first(seq__41764__$1);
+var seq__41764__$2 = cljs.core.next(seq__41764__$1);
+var bindings = first__41765__$1;
+var exprs = seq__41764__$2;
 return sci.impl.async_macro.transform_let_STAR_(ctx,locals,bindings,exprs);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Symbol(null,"await","await",1341799365,null),G__41808)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Symbol(null,"await","await",1341799365,null),G__41726)){
 var await_arg = cljs.core.second(body);
 var transformed_arg = (sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3 ? sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3(ctx,locals,await_arg) : sci.impl.async_macro.transform_async_body.call(null,ctx,locals,await_arg));
 return sci.impl.async_macro.wrap_promise(transformed_arg);
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Symbol(null,"case*","case*",-1938255072,null),G__41808)){
-var vec__41938 = body;
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41938,(0),null);
-var ge = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41938,(1),null);
-var shift = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41938,(2),null);
-var mask = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41938,(3),null);
-var default$ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41938,(4),null);
-var imap = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41938,(5),null);
-var switch_type = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41938,(6),null);
-var check_type = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41938,(7),null);
-var skip_check = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41938,(8),null);
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Symbol(null,"case*","case*",-1938255072,null),G__41726)){
+var vec__41768 = body;
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41768,(0),null);
+var ge = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41768,(1),null);
+var shift = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41768,(2),null);
+var mask = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41768,(3),null);
+var default$ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41768,(4),null);
+var imap = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41768,(5),null);
+var switch_type = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41768,(6),null);
+var check_type = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41768,(7),null);
+var skip_check = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41768,(8),null);
 var transformed_ge = (sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3 ? sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3(ctx,locals,ge) : sci.impl.async_macro.transform_async_body.call(null,ctx,locals,ge));
 var transformed_default = (sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3 ? sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3(ctx,locals,default$) : sci.impl.async_macro.transform_async_body.call(null,ctx,locals,default$));
-var transformed_imap = cljs.core.reduce_kv((function (m,k,p__41946){
-var vec__41947 = p__41946;
-var test_const = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41947,(0),null);
-var result = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41947,(1),null);
+var transformed_imap = cljs.core.reduce_kv((function (m,k,p__41795){
+var vec__41796 = p__41795;
+var test_const = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41796,(0),null);
+var result = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41796,(1),null);
 return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(m,k,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [test_const,(sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3 ? sci.impl.async_macro.transform_async_body.cljs$core$IFn$_invoke$arity$3(ctx,locals,result) : sci.impl.async_macro.transform_async_body.call(null,ctx,locals,result))], null));
 }),cljs.core.PersistentArrayMap.EMPTY,imap);
-var result_exprs = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p__41951){
-var vec__41952 = p__41951;
-var ___$1 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41952,(0),null);
-var vec__41955 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41952,(1),null);
-var ___$2 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41955,(0),null);
-var result = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41955,(1),null);
+var result_exprs = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p__41800){
+var vec__41801 = p__41800;
+var ___$1 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41801,(0),null);
+var vec__41804 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41801,(1),null);
+var ___$2 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41804,(0),null);
+var result = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41804,(1),null);
 return result;
 }),transformed_imap);
 var all_results = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(result_exprs,transformed_default);
-var vec__41941 = sci.impl.async_macro.normalize_branches(all_results);
-var any_result_promise_QMARK_ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41941,(0),null);
-var normalized_results = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41941,(1),null);
+var vec__41771 = sci.impl.async_macro.normalize_branches(all_results);
+var any_result_promise_QMARK_ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41771,(0),null);
+var normalized_results = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41771,(1),null);
 var ge_is_promise_QMARK_ = sci.impl.async_macro.promise_form_QMARK_(transformed_ge);
 var normalized_default = cljs.core.last(normalized_results);
 var normalized_imap = (function (){var keys_in_order = cljs.core.keys(transformed_imap);
 return cljs.core.zipmap(keys_in_order,cljs.core.map.cljs$core$IFn$_invoke$arity$3((function (k,result){
-var vec__41972 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(transformed_imap,k);
-var test_const = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41972,(0),null);
-var ___$1 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41972,(1),null);
+var vec__41807 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(transformed_imap,k);
+var test_const = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41807,(0),null);
+var ___$1 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41807,(1),null);
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [test_const,result], null);
 }),keys_in_order,normalized_results));
 })();
@@ -564,7 +564,7 @@ return rebuild(transformed_ge,transformed_default,transformed_imap);
 }
 }
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Symbol(null,"recur","recur",1202958259,null),G__41808)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Symbol(null,"recur","recur",1202958259,null),G__41726)){
 var recur_target = new cljs.core.Keyword(null,"recur-target","recur-target",-1909494536).cljs$core$IFn$_invoke$arity$1(ctx);
 if(cljs.core.truth_(recur_target)){
 return sci.impl.async_macro.transform_expr_with_await(ctx,locals,cljs.core.apply.cljs$core$IFn$_invoke$arity$3(cljs.core.list,recur_target,cljs.core.rest(body)));
@@ -572,7 +572,7 @@ return sci.impl.async_macro.transform_expr_with_await(ctx,locals,cljs.core.apply
 return body;
 }
 } else {
-if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Symbol(null,"try","try",-1273693247,null),G__41808)){
+if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Symbol(null,"try","try",-1273693247,null),G__41726)){
 return sci.impl.async_macro.transform_try(ctx,locals,cljs.core.rest(body));
 } else {
 return sci.impl.async_macro.transform_expr_with_await(ctx,locals,body);
@@ -595,8 +595,8 @@ if(cljs.core.set_QMARK_(body)){
 return sci.impl.async_macro.transform_coll_with_await(ctx,locals,body,cljs.core.set,body);
 } else {
 if(cljs.core.map_QMARK_(body)){
-return sci.impl.async_macro.transform_coll_with_await(ctx,locals,cljs.core.mapcat.cljs$core$IFn$_invoke$arity$variadic(cljs.core.identity,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([body], 0)),(function (p1__41791_SHARP_){
-return cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.hash_map,p1__41791_SHARP_);
+return sci.impl.async_macro.transform_coll_with_await(ctx,locals,cljs.core.mapcat.cljs$core$IFn$_invoke$arity$variadic(cljs.core.identity,cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([body], 0)),(function (p1__41724_SHARP_){
+return cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.hash_map,p1__41724_SHARP_);
 }),body);
 } else {
 return body;
@@ -630,8 +630,8 @@ return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(exprs,last_idx,sci.impl.asy
  * This is the main entry point for async function transformation.
  */
 sci.impl.async_macro.transform_async_fn_body = (function sci$impl$async_macro$transform_async_fn_body(ctx,locals,body_exprs){
-var ret = sci.impl.async_macro.ensure_promise_result(cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p1__42054_SHARP_){
-return sci.impl.async_macro.transform_async_body(ctx,locals,p1__42054_SHARP_);
+var ret = sci.impl.async_macro.ensure_promise_result(cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p1__41837_SHARP_){
+return sci.impl.async_macro.transform_async_body(ctx,locals,p1__41837_SHARP_);
 }),body_exprs));
 return ret;
 });

@@ -13,14 +13,14 @@ return cljs.core.List.EMPTY;
 }))], null));
 re_frame.loggers.console = (function re_frame$loggers$console(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___26488 = arguments.length;
-var i__5898__auto___26489 = (0);
+var len__5897__auto___25892 = arguments.length;
+var i__5898__auto___25893 = (0);
 while(true){
-if((i__5898__auto___26489 < len__5897__auto___26488)){
-args__5903__auto__.push((arguments[i__5898__auto___26489]));
+if((i__5898__auto___25893 < len__5897__auto___25892)){
+args__5903__auto__.push((arguments[i__5898__auto___25893]));
 
-var G__26490 = (i__5898__auto___26489 + (1));
-i__5898__auto___26489 = G__26490;
+var G__25894 = (i__5898__auto___25893 + (1));
+i__5898__auto___25893 = G__25894;
 continue;
 } else {
 }
@@ -37,19 +37,19 @@ if(cljs.core.contains_QMARK_(cljs.core.deref(re_frame.loggers.loggers),level)){
 throw (new Error((""+"Assert failed: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1((""+"re-frame: log called with unknown level: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(level)))+"\n"+"(contains? (clojure.core/deref loggers) level)")));
 }
 
-return cljs.core.apply.cljs$core$IFn$_invoke$arity$2((function (){var G__26487 = cljs.core.deref(re_frame.loggers.loggers);
-return (level.cljs$core$IFn$_invoke$arity$1 ? level.cljs$core$IFn$_invoke$arity$1(G__26487) : level.call(null,G__26487));
+return cljs.core.apply.cljs$core$IFn$_invoke$arity$2((function (){var G__25880 = cljs.core.deref(re_frame.loggers.loggers);
+return (level.cljs$core$IFn$_invoke$arity$1 ? level.cljs$core$IFn$_invoke$arity$1(G__25880) : level.call(null,G__25880));
 })(),args);
 }));
 
 (re_frame.loggers.console.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(re_frame.loggers.console.cljs$lang$applyTo = (function (seq26485){
-var G__26486 = cljs.core.first(seq26485);
-var seq26485__$1 = cljs.core.next(seq26485);
+(re_frame.loggers.console.cljs$lang$applyTo = (function (seq25875){
+var G__25876 = cljs.core.first(seq25875);
+var seq25875__$1 = cljs.core.next(seq25875);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__26486,seq26485__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__25876,seq25875__$1);
 }));
 
 re_frame.loggers.set_loggers_BANG_ = (function re_frame$loggers$set_loggers_BANG_(new_loggers){

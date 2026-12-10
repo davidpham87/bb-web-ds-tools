@@ -3,14 +3,14 @@ import "./cljs.core.js";
 goog.provide('portal.async');
 portal.async.race = (function portal$async$race(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___29937 = arguments.length;
-var i__5898__auto___29938 = (0);
+var len__5897__auto___29921 = arguments.length;
+var i__5898__auto___29922 = (0);
 while(true){
-if((i__5898__auto___29938 < len__5897__auto___29937)){
-args__5903__auto__.push((arguments[i__5898__auto___29938]));
+if((i__5898__auto___29922 < len__5897__auto___29921)){
+args__5903__auto__.push((arguments[i__5898__auto___29922]));
 
-var G__29939 = (i__5898__auto___29938 + (1));
-i__5898__auto___29938 = G__29939;
+var G__29923 = (i__5898__auto___29922 + (1));
+i__5898__auto___29922 = G__29923;
 continue;
 } else {
 }
@@ -28,9 +28,9 @@ return Promise.race(args);
 (portal.async.race.cljs$lang$maxFixedArity = (0));
 
 /** @this {Function} */
-(portal.async.race.cljs$lang$applyTo = (function (seq29936){
+(portal.async.race.cljs$lang$applyTo = (function (seq29920){
 var self__5883__auto__ = this;
-return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq29936));
+return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq29920));
 }));
 
 

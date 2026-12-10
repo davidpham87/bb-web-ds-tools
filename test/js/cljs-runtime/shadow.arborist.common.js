@@ -32,8 +32,8 @@ return x;
 }
 });
 shadow.arborist.common.dom_marker = (function shadow$arborist$common$dom_marker(var_args){
-var G__78974 = arguments.length;
-switch (G__78974) {
+var G__79244 = arguments.length;
+switch (G__79244) {
 case 1:
 return shadow.arborist.common.dom_marker.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -158,16 +158,16 @@ var self__ = this;
 var this$__$1 = this;
 (self__.val = next);
 
-var t_79020 = shadow.grove.trace.render_direct();
+var t_79266 = shadow.grove.trace.render_direct();
 if(cljs.core.not(self__.node)){
-var el_79021 = shadow.arborist.protocols.as_managed(self__.val,self__.env);
-(self__.node = el_79021);
+var el_79267 = shadow.arborist.protocols.as_managed(self__.val,self__.env);
+(self__.node = el_79267);
 
-var temp__5829__auto___79022 = self__.marker.parentElement;
-if((temp__5829__auto___79022 == null)){
+var temp__5829__auto___79268 = self__.marker.parentElement;
+if((temp__5829__auto___79268 == null)){
 } else {
-var parent_79023 = temp__5829__auto___79022;
-self__.node.shadow$arborist$protocols$IManaged$dom_insert$arity$3(null,parent_79023,self__.marker.nextSibling);
+var parent_79269 = temp__5829__auto___79268;
+self__.node.shadow$arborist$protocols$IManaged$dom_insert$arity$3(null,parent_79269,self__.marker.nextSibling);
 
 if(self__.dom_entered_QMARK_){
 self__.node.shadow$arborist$protocols$IManaged$dom_entered_BANG_$arity$1(null);
@@ -178,18 +178,18 @@ self__.node.shadow$arborist$protocols$IManaged$dom_entered_BANG_$arity$1(null);
 if(self__.node.shadow$arborist$protocols$IManaged$supports_QMARK_$arity$2(null,next)){
 self__.node.shadow$arborist$protocols$IManaged$dom_sync_BANG_$arity$2(null,next);
 } else {
-var new_79024 = shadow.arborist.common.replace_managed(self__.env,self__.node,next);
-(self__.node = new_79024);
+var new_79270 = shadow.arborist.common.replace_managed(self__.env,self__.node,next);
+(self__.node = new_79270);
 
 if(self__.dom_entered_QMARK_){
-shadow.arborist.protocols.dom_entered_BANG_(new_79024);
+shadow.arborist.protocols.dom_entered_BANG_(new_79270);
 } else {
 }
 
 }
 }
 
-shadow.grove.trace.render_direct_done(t_79020);
+shadow.grove.trace.render_direct_done(t_79266);
 
 return undefined;
 }));

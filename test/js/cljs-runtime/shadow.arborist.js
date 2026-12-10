@@ -66,8 +66,8 @@ return (new shadow.arborist.TreeRoot(container,env,root));
 });
 
 shadow.arborist.dom_root = (function shadow$arborist$dom_root(var_args){
-var G__80043 = arguments.length;
-switch (G__80043) {
+var G__80204 = arguments.length;
+switch (G__80204) {
 case 2:
 return shadow.arborist.dom_root.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -96,24 +96,24 @@ return root;
 }));
 
 (shadow.arborist.dom_root.cljs$core$IFn$_invoke$arity$3 = (function (container,env,init){
-var G__80049 = shadow.arborist.dom_root.cljs$core$IFn$_invoke$arity$2(container,env);
-G__80049.shadow$arborist$protocols$IDirectUpdate$update_BANG_$arity$2(null,init);
+var G__80205 = shadow.arborist.dom_root.cljs$core$IFn$_invoke$arity$2(container,env);
+G__80205.shadow$arborist$protocols$IDirectUpdate$update_BANG_$arity$2(null,init);
 
-return G__80049;
+return G__80205;
 }));
 
 (shadow.arborist.dom_root.cljs$lang$maxFixedArity = 3);
 
 shadow.arborist._LT__LT_ = (function shadow$arborist$_LT__LT_(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___80068 = arguments.length;
-var i__5898__auto___80069 = (0);
+var len__5897__auto___80210 = arguments.length;
+var i__5898__auto___80211 = (0);
 while(true){
-if((i__5898__auto___80069 < len__5897__auto___80068)){
-args__5903__auto__.push((arguments[i__5898__auto___80069]));
+if((i__5898__auto___80211 < len__5897__auto___80210)){
+args__5903__auto__.push((arguments[i__5898__auto___80211]));
 
-var G__80070 = (i__5898__auto___80069 + (1));
-i__5898__auto___80069 = G__80070;
+var G__80212 = (i__5898__auto___80211 + (1));
+i__5898__auto___80211 = G__80212;
 continue;
 } else {
 }
@@ -131,21 +131,21 @@ throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2("<< can only be used a mac
 (shadow.arborist._LT__LT_.cljs$lang$maxFixedArity = (0));
 
 /** @this {Function} */
-(shadow.arborist._LT__LT_.cljs$lang$applyTo = (function (seq80050){
+(shadow.arborist._LT__LT_.cljs$lang$applyTo = (function (seq80206){
 var self__5883__auto__ = this;
-return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq80050));
+return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq80206));
 }));
 
 shadow.arborist._LT__GT_ = (function shadow$arborist$_LT__GT_(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___80071 = arguments.length;
-var i__5898__auto___80072 = (0);
+var len__5897__auto___80213 = arguments.length;
+var i__5898__auto___80214 = (0);
 while(true){
-if((i__5898__auto___80072 < len__5897__auto___80071)){
-args__5903__auto__.push((arguments[i__5898__auto___80072]));
+if((i__5898__auto___80214 < len__5897__auto___80213)){
+args__5903__auto__.push((arguments[i__5898__auto___80214]));
 
-var G__80073 = (i__5898__auto___80072 + (1));
-i__5898__auto___80072 = G__80073;
+var G__80215 = (i__5898__auto___80214 + (1));
+i__5898__auto___80214 = G__80215;
 continue;
 } else {
 }
@@ -163,21 +163,21 @@ throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2("<> can only be used a mac
 (shadow.arborist._LT__GT_.cljs$lang$maxFixedArity = (0));
 
 /** @this {Function} */
-(shadow.arborist._LT__GT_.cljs$lang$applyTo = (function (seq80064){
+(shadow.arborist._LT__GT_.cljs$lang$applyTo = (function (seq80207){
 var self__5883__auto__ = this;
-return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq80064));
+return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq80207));
 }));
 
 shadow.arborist.fragment = (function shadow$arborist$fragment(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___80074 = arguments.length;
-var i__5898__auto___80075 = (0);
+var len__5897__auto___80216 = arguments.length;
+var i__5898__auto___80217 = (0);
 while(true){
-if((i__5898__auto___80075 < len__5897__auto___80074)){
-args__5903__auto__.push((arguments[i__5898__auto___80075]));
+if((i__5898__auto___80217 < len__5897__auto___80216)){
+args__5903__auto__.push((arguments[i__5898__auto___80217]));
 
-var G__80076 = (i__5898__auto___80075 + (1));
-i__5898__auto___80075 = G__80076;
+var G__80218 = (i__5898__auto___80217 + (1));
+i__5898__auto___80217 = G__80218;
 continue;
 } else {
 }
@@ -195,9 +195,9 @@ throw cljs.core.ex_info.cljs$core$IFn$_invoke$arity$2("fragment can only be used
 (shadow.arborist.fragment.cljs$lang$maxFixedArity = (0));
 
 /** @this {Function} */
-(shadow.arborist.fragment.cljs$lang$applyTo = (function (seq80065){
+(shadow.arborist.fragment.cljs$lang$applyTo = (function (seq80208){
 var self__5883__auto__ = this;
-return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq80065));
+return self__5883__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq80208));
 }));
 
 shadow.arborist.simple_seq = (function shadow$arborist$simple_seq(coll,render_fn){

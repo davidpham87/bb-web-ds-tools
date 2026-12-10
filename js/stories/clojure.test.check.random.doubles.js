@@ -46,10 +46,10 @@ while(true){
 if((i === (0))){
 return x;
 } else {
-var G__32264 = (i - (1));
-var G__32265 = (x / (2));
-i = G__32264;
-x = G__32265;
+var G__32484 = (i - (1));
+var G__32485 = (x / (2));
+i = G__32484;
+x = G__32485;
 continue;
 }
 break;

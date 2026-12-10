@@ -71,8 +71,8 @@ return self__.state;
 (shadow.grove.runtime.SlotRef.prototype.cljs$core$IReset$_reset_BANG_$arity$2 = (function (this$,nval){
 var self__ = this;
 var this$__$1 = this;
-var oval_80066 = self__.state;
-if(cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(oval_80066,nval)){
+var oval_80232 = self__.state;
+if(cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(oval_80232,nval)){
 (self__.state = nval);
 
 if((shadow.grove.runtime._STAR_slot_provider_STAR_ === self__.provider)){
@@ -157,29 +157,29 @@ return (new shadow.grove.runtime.SlotRef(provider,idx,null,null));
  * returns. returns the result of (f), or ::suspended if it called sg/suspend!
  */
 shadow.grove.runtime.run_slot = (function shadow$grove$runtime$run_slot(provider,idx,env,prev_value,f){
-var _STAR_slot_provider_STAR__orig_val__80051 = shadow.grove.runtime._STAR_slot_provider_STAR_;
-var _STAR_env_STAR__orig_val__80052 = shadow.grove.runtime._STAR_env_STAR_;
-var _STAR_slot_idx_STAR__orig_val__80053 = shadow.grove.runtime._STAR_slot_idx_STAR_;
-var _STAR_slot_value_STAR__orig_val__80054 = shadow.grove.runtime._STAR_slot_value_STAR_;
-var _STAR_claimed_STAR__orig_val__80055 = shadow.grove.runtime._STAR_claimed_STAR_;
-var _STAR_ready_STAR__orig_val__80056 = shadow.grove.runtime._STAR_ready_STAR_;
-var _STAR_slot_provider_STAR__temp_val__80057 = provider;
-var _STAR_env_STAR__temp_val__80058 = env;
-var _STAR_slot_idx_STAR__temp_val__80059 = idx;
-var _STAR_slot_value_STAR__temp_val__80060 = prev_value;
-var _STAR_claimed_STAR__temp_val__80061 = false;
-var _STAR_ready_STAR__temp_val__80062 = true;
-(shadow.grove.runtime._STAR_slot_provider_STAR_ = _STAR_slot_provider_STAR__temp_val__80057);
+var _STAR_slot_provider_STAR__orig_val__80219 = shadow.grove.runtime._STAR_slot_provider_STAR_;
+var _STAR_env_STAR__orig_val__80220 = shadow.grove.runtime._STAR_env_STAR_;
+var _STAR_slot_idx_STAR__orig_val__80221 = shadow.grove.runtime._STAR_slot_idx_STAR_;
+var _STAR_slot_value_STAR__orig_val__80222 = shadow.grove.runtime._STAR_slot_value_STAR_;
+var _STAR_claimed_STAR__orig_val__80223 = shadow.grove.runtime._STAR_claimed_STAR_;
+var _STAR_ready_STAR__orig_val__80224 = shadow.grove.runtime._STAR_ready_STAR_;
+var _STAR_slot_provider_STAR__temp_val__80225 = provider;
+var _STAR_env_STAR__temp_val__80226 = env;
+var _STAR_slot_idx_STAR__temp_val__80227 = idx;
+var _STAR_slot_value_STAR__temp_val__80228 = prev_value;
+var _STAR_claimed_STAR__temp_val__80229 = false;
+var _STAR_ready_STAR__temp_val__80230 = true;
+(shadow.grove.runtime._STAR_slot_provider_STAR_ = _STAR_slot_provider_STAR__temp_val__80225);
 
-(shadow.grove.runtime._STAR_env_STAR_ = _STAR_env_STAR__temp_val__80058);
+(shadow.grove.runtime._STAR_env_STAR_ = _STAR_env_STAR__temp_val__80226);
 
-(shadow.grove.runtime._STAR_slot_idx_STAR_ = _STAR_slot_idx_STAR__temp_val__80059);
+(shadow.grove.runtime._STAR_slot_idx_STAR_ = _STAR_slot_idx_STAR__temp_val__80227);
 
-(shadow.grove.runtime._STAR_slot_value_STAR_ = _STAR_slot_value_STAR__temp_val__80060);
+(shadow.grove.runtime._STAR_slot_value_STAR_ = _STAR_slot_value_STAR__temp_val__80228);
 
-(shadow.grove.runtime._STAR_claimed_STAR_ = _STAR_claimed_STAR__temp_val__80061);
+(shadow.grove.runtime._STAR_claimed_STAR_ = _STAR_claimed_STAR__temp_val__80229);
 
-(shadow.grove.runtime._STAR_ready_STAR_ = _STAR_ready_STAR__temp_val__80062);
+(shadow.grove.runtime._STAR_ready_STAR_ = _STAR_ready_STAR__temp_val__80230);
 
 try{var result = (f.cljs$core$IFn$_invoke$arity$0 ? f.cljs$core$IFn$_invoke$arity$0() : f.call(null));
 if(cljs.core.truth_(shadow.grove.runtime._STAR_ready_STAR_)){
@@ -187,17 +187,17 @@ return result;
 } else {
 return new cljs.core.Keyword("shadow.grove.runtime","suspended","shadow.grove.runtime/suspended",1995922654);
 }
-}finally {(shadow.grove.runtime._STAR_ready_STAR_ = _STAR_ready_STAR__orig_val__80056);
+}finally {(shadow.grove.runtime._STAR_ready_STAR_ = _STAR_ready_STAR__orig_val__80224);
 
-(shadow.grove.runtime._STAR_claimed_STAR_ = _STAR_claimed_STAR__orig_val__80055);
+(shadow.grove.runtime._STAR_claimed_STAR_ = _STAR_claimed_STAR__orig_val__80223);
 
-(shadow.grove.runtime._STAR_slot_value_STAR_ = _STAR_slot_value_STAR__orig_val__80054);
+(shadow.grove.runtime._STAR_slot_value_STAR_ = _STAR_slot_value_STAR__orig_val__80222);
 
-(shadow.grove.runtime._STAR_slot_idx_STAR_ = _STAR_slot_idx_STAR__orig_val__80053);
+(shadow.grove.runtime._STAR_slot_idx_STAR_ = _STAR_slot_idx_STAR__orig_val__80221);
 
-(shadow.grove.runtime._STAR_env_STAR_ = _STAR_env_STAR__orig_val__80052);
+(shadow.grove.runtime._STAR_env_STAR_ = _STAR_env_STAR__orig_val__80220);
 
-(shadow.grove.runtime._STAR_slot_provider_STAR_ = _STAR_slot_provider_STAR__orig_val__80051);
+(shadow.grove.runtime._STAR_slot_provider_STAR_ = _STAR_slot_provider_STAR__orig_val__80219);
 }});
 /**
  * runs the cleanup registered for ref (comp/set-cleanup!) with its value, once.
@@ -211,8 +211,8 @@ return null;
 var cleanup = temp__5829__auto__;
 (ref.cleanup = null);
 
-var G__80063 = ref.state;
-return (cleanup.cljs$core$IFn$_invoke$arity$1 ? cleanup.cljs$core$IFn$_invoke$arity$1(G__80063) : cleanup.call(null,G__80063));
+var G__80231 = ref.state;
+return (cleanup.cljs$core$IFn$_invoke$arity$1 ? cleanup.cljs$core$IFn$_invoke$arity$1(G__80231) : cleanup.call(null,G__80231));
 }
 });
 
