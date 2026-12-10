@@ -263,17 +263,22 @@
 (defn mobile-view-toggle
   "Renders the mobile Editor/Portal toggle strip."
   [mode set-mode-fn]
-  [:div {:class (str "flex flex-row space-x-4 p-2 md:hidden justify-center border-b "
-                     t/bg-toolbar " " t/border-main)}
-   [:label {:class "flex items-center space-x-2 cursor-pointer"}
-    [:input {:type "radio"
+  [:fieldset {:class (str "flex flex-row space-x-4 p-2 md:hidden justify-center border-b "
+                          t/bg-toolbar " " t/border-main)}
+   [:legend {:class "sr-only"} "View mode"]
+   [:label {:for "mobile-view-mode-editor"
+            :class "flex items-center space-x-2 cursor-pointer"}
+    [:input {:id "mobile-view-mode-editor"
+             :type "radio"
              :name "mobile-view-mode"
              :checked (= mode :editor)
              :on-change #(set-mode-fn :editor)
              :class "form-radio text-blue-600"}]
     [:span "Editor"]]
-   [:label {:class "flex items-center space-x-2 cursor-pointer"}
-    [:input {:type "radio"
+   [:label {:for "mobile-view-mode-portal"
+            :class "flex items-center space-x-2 cursor-pointer"}
+    [:input {:id "mobile-view-mode-portal"
+             :type "radio"
              :name "mobile-view-mode"
              :checked (= mode :portal)
              :on-change #(set-mode-fn :portal)
@@ -285,9 +290,13 @@
   [{:keys [loading? row-count elapsed-ms error]} duck-err]
   (let [err-msg (or error duck-err)]
     (when (or err-msg loading? (some? row-count))
-      [:div {:class (str "px-3 py-1.5 text-xs font-mono border-t shrink-0 "
-                         t/border-main " " t/bg-toolbar " "
-                         (if err-msg t/text-danger t/text-secondary))}
+      [:div (merge
+             {:class (str "px-3 py-1.5 text-xs font-mono border-t shrink-0 "
+                          t/border-main " " t/bg-toolbar " "
+                          (if err-msg t/text-danger t/text-secondary))}
+             (if err-msg
+               {:role "alert"}
+               {:role "status" :aria-live "polite"}))
        (cond
          err-msg  err-msg
          loading? "Executing SQL on DuckDB-WASM..."
@@ -347,11 +356,12 @@
              [c/help-button
               {:href (nav/get-wiki-url :code)
                :title "Help: SQL (DuckDB)"
-               :class "!p-1 !w-5 !h-5 opacity-50 hover:opacity-100 !mb-0"}]]]
+               :class "!p-1 min-w-6 min-h-6 opacity-50 hover:opacity-100 !mb-0"}]]]
            [:div {:class "flex-1 min-h-0 relative overflow-hidden"}
             [editor/monaco-editor
              {:value (or sql "")
               :language "sql"
+              :aria-label "SQL (DuckDB) scratchpad editor"
               :options {:rulers [80] :lineNumbers "off"}
               :on-change #(rf/dispatch [::set-sql-code %])
               :on-mount #(editor/setup-editor-actions
@@ -565,24 +575,29 @@
              [:span {:class (str "text-[11px] px-1.5 py-0.5 rounded "
                                  t/bg-card " " t/text-secondary " whitespace-nowrap")}
               (str rt-label (when (= :override source) " · override"))]
-             [:span {:class (str "text-[11px] font-mono px-1.5 py-0.5 rounded whitespace-nowrap "
+             [:span {:class (str "text-[11px] font-mono px-1.5 py-0.5 rounded whitespace-nowrap inline-flex items-center gap-1.5 "
                                  (cond
                                    (:error status-info) t/text-danger
                                    (:loading? status-info) t/text-accent
                                    :else t/text-muted))}
+              (when (and (:loading? status-info)
+                         (contains? #{:pyodide :r-repl :duckdb} effective-runtime))
+                [:progress {:aria-label "Loading runtime"
+                            :class "w-12 h-1.5"}])
               (:label status-info)]]
             [:div {:class "flex items-center gap-1.5 shrink-0"}
              [c/button
               {:type "button"
                :size :xs
                :variant :primary
-               :disabled (and (= effective-runtime :duckdb) (:loading? sql-status))
+               :disabled (boolean (and (contains? #{:duckdb :pyodide :r-repl} effective-runtime)
+                                       (:loading? status-info)))
                :on-click #(run-vfs-buffer! effective-runtime active-path content)}
               btn-label]
              [c/help-button
               {:href (nav/get-wiki-url :code)
                :title "Help: Code File Runner"
-               :class "!p-1 !w-5 !h-5 opacity-50 hover:opacity-100 !mb-0"}]]]
+               :class "!p-1 min-w-6 min-h-6 opacity-50 hover:opacity-100 !mb-0"}]]]
 
            ;; Live VFS Monaco Editor (keyed by path + effective runtime)
            [:div {:class "flex-1 min-h-0 relative overflow-hidden"}
@@ -590,6 +605,7 @@
             [editor/monaco-editor
              {:value content
               :language monaco-lang
+              :aria-label (str (or active-path "Workspace file") " (" rt-label " editor)")
               :options {:rulers [80] :lineNumbers "off"}
               :on-change #(rf/dispatch [::vfs-state/write-file active-path %])
               :on-mount (fn [ed]
@@ -604,7 +620,8 @@
              [sql-status-strip sql-status (:error duck-rt)]
 
              (and (= effective-runtime :r-repl) r-error)
-             [:div {:class (str "px-3 py-1.5 text-xs font-mono border-t shrink-0 "
+             [:div {:role "alert"
+                    :class (str "px-3 py-1.5 text-xs font-mono border-t shrink-0 "
                                 t/border-main " " t/bg-toolbar " " t/text-danger)}
               (str r-error)])]))})))
 
@@ -711,7 +728,7 @@
                 :editor       [editor-view/panel]
                 [repl/panel props])))]])
       (when (or is-md? (= mobile-view-mode :portal))
-        [:div {:class "h-full md:h-full flex-grow min-w-0 overflow-hidden"}
+        [:div {:class "h-full md:h-full flex-grow min-w-0 overflow-auto"}
          [portal/portal-frame]])]]))
 
 (defn panel

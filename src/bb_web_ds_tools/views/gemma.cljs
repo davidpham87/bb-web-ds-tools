@@ -21,7 +21,7 @@
 (defonce ^:private download-controller (atom nil))
 
 (def ^:private genai-wasm-base
-  "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-genai/wasm")
+  "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-genai@0.10.30/wasm")
 
 (def ^:private sample-prompts
   [{:label "Analyze data in Clojure & plot dashboard"
@@ -240,10 +240,12 @@
              "Test Workspace VFS uploads, Clojure/Python/R code generation, Malli/HoneySQL tools, Dashboard Plots, and Portal immediately without downloading multi-GB weights."]]
            [:div {:class "flex items-center gap-2 shrink-0"}
             (when (or loaded? demo?)
-              [c/button {:size :sm
+              [c/button {:type "button"
+                         :size :sm
                          :on-click #(rf/dispatch [::set-show-model-panel false])}
                "← Back to Workbench"])
-            [c/button {:variant :primary
+            [c/button {:type "button"
+                       :variant :primary
                        :size :sm
                        :on-click #(rf/dispatch [::set-demo-mode true])}
              "Enable Demo Mode (No Download)"]]]]
@@ -254,12 +256,12 @@
            [c/help-button
             {:href (nav/get-wiki-url :gemma)
              :title "Help: Gemma"
-             :class "!p-1 !w-5 !h-5 opacity-50 hover:opacity-100"}]]
+             :class "!p-1 min-w-6 min-h-6 opacity-50 hover:opacity-100"}]]
 
           ;; Preset Selection
           [:div {:class "space-y-2"}
            [:div {:class "flex items-center justify-between"}
-            [:label {:class (str "text-xs font-semibold uppercase tracking-wider " t/text-secondary)}
+            [:span {:class (str "text-xs font-semibold uppercase tracking-wider " t/text-secondary)}
              "Model Preset (Gemma 4 / LiteRT Web)"]
             (when active-preset
               [:span {:class (str "text-xs font-mono " t/text-muted)}
@@ -271,6 +273,7 @@
                 ^{:key id}
                 [:button
                  {:type "button"
+                  :aria-pressed active?
                   :class (str "text-left p-2.5 rounded border transition-colors text-xs "
                               (if active?
                                 (str t/bg-input " " t/border-accent " " t/text-accent)
@@ -286,6 +289,7 @@
                        (if supports-webgpu? " · WebGPU" " · Archive"))]]))
             [:button
              {:type "button"
+              :aria-pressed (= :custom selected-preset)
               :class (str "text-left p-2.5 rounded border transition-colors text-xs "
                           (if (= :custom selected-preset)
                             (str t/bg-input " " t/border-accent " " t/text-accent)
@@ -304,15 +308,20 @@
                                (rf/dispatch [::load-model model-url]))
                   :class "space-y-3"}
            [:div
-            [:label {:class (str "block text-xs font-semibold mb-1 " t/text-secondary)}
+            [:label {:for "gemma-model-url"
+                     :class (str "block text-xs font-semibold mb-1 " t/text-secondary)}
              "Model Asset URL (.task / .litertlm / .bin)"]
-            [:input {:type "text"
+            [:input {:id "gemma-model-url"
+                     :type "url"
                      :name "url"
+                     :auto-correct "off"
+                     :auto-capitalize "none"
+                     :spell-check false
                      :placeholder "Model URL (e.g. https://huggingface.co/.../gemma-4-E2B-it-web.task)"
                      :value model-url
                      :on-change #(rf/dispatch [::set-model-url (.. % -target -value)])
                      :class (str "w-full font-mono text-xs " t/bg-input " " t/text-primary " border " t/border-default
-                                 " rounded p-2.5 focus:ring-2 " t/ring-focus " " t/outline-none)}]]
+                                 " rounded p-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2")}]]
 
            [:div {:class "flex flex-wrap items-center gap-2"}
             [c/button {:type "submit"
@@ -334,12 +343,12 @@
                "Download to OPFS"])
 
             ;; Local Weight File Picker (.task / .litertlm / .bin)
-            [:label {:class (str "inline-flex items-center gap-1.5 cursor-pointer py-2 px-4 text-sm font-bold rounded shadow-sm transition-all duration-200 "
+            [:label {:class (str "inline-flex items-center gap-1.5 cursor-pointer py-2 px-4 text-sm font-bold rounded shadow-sm transition-all duration-200 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 "
                                  t/bg-button " " t/bg-button-hover " " t/text-button)}
              [:span "Upload Local Weights (.task / .litertlm / .bin)"]
              [:input {:type "file"
                       :accept ".task,.litertlm,.bin,.tflite"
-                      :class "hidden"
+                      :class "sr-only"
                       :on-change (fn [e]
                                    (when-let [f (.item (.. e -target -files) 0)]
                                      (rf/dispatch [::load-local-file f]))
@@ -366,11 +375,12 @@
                   (when (:loaded-bytes download)
                     (model-storage/format-bytes (:loaded-bytes download))))]]
               (when (= :downloading (:status download))
-                [:div {:class "w-full h-2 rounded bg-black/30 overflow-hidden"}
-                 [:div {:class (str "h-full transition-all duration-150 " t/bg-button-primary)
-                        :style {:width (str (max 2 (or (:percent download) 0)) "%")}}]])
+                [:progress (cond-> {:aria-label (str "Downloading " (or (:filename download) "model") " to OPFS")
+                                    :class "w-full h-2"}
+                             (:total-bytes download)
+                             (assoc :max 100 :value (or (:percent download) 0)))])
               (when-let [dl-err (:error download)]
-                [:div {:class t/text-danger} dl-err])])]
+                [:div {:role "alert" :class t/text-danger} dl-err])])]
 
           ;; Cached OPFS Models List
           [:div {:class (str "pt-3 border-t " t/border-subtle " space-y-2")}
@@ -400,12 +410,14 @@
                   [c/button {:size :xs
                              :variant :primary
                              :type "button"
+                             :aria-label (str "Load " name)
                              :disabled loading?
                              :on-click #(rf/dispatch [::load-opfs-model name])}
                    "Load"]
                   [c/button {:size :xs
                              :variant :danger
                              :type "button"
+                             :aria-label (str "Delete " name)
                              :on-click #(rf/dispatch [::delete-cached-model name])}
                    "Delete"]]])]
              [:p {:class (str "text-xs italic " t/text-muted)}
@@ -414,7 +426,8 @@
                 "Origin Private File System is unavailable in this environment. You can still load a local file directly or enable Demo Mode.")])]
 
           (when error
-            [:div {:class (str t/text-danger " p-3 " t/bg-input " border " t/border-default " rounded text-xs")}
+            [:div {:role "alert"
+                   :class (str t/text-danger " p-3 " t/bg-input " border " t/border-default " rounded text-xs")}
              error])]]))))
 
 ;; ---------------------------------------------------------------------------
@@ -436,20 +449,21 @@
 
       [:div {:class "flex items-center gap-2"}
        (when (seq workspaces)
-         [:select {:class (str "text-xs py-1 px-2 rounded border " t/bg-input " " t/text-primary " " t/border-default)
+         [:select {:aria-label "Active Workspace VFS"
+                   :class (str "text-xs py-1 px-2 rounded border " t/bg-input " " t/text-primary " " t/border-default)
                    :value (or (:workspace/id active-ws) "")
                    :title "Switch active Workspace VFS"
                    :on-change #(rf/dispatch [::vfs-state/switch-workspace (.. % -target -value)])}
           (for [ws workspaces]
             ^{:key (:workspace/id ws)}
             [:option {:value (:workspace/id ws)} (:workspace/name ws)])])
-       [:label {:class (str "cursor-pointer text-xs px-2.5 py-1 rounded font-semibold transition-colors "
+       [:label {:class (str "cursor-pointer text-xs px-2.5 py-1 rounded font-semibold transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 "
                             t/bg-button-primary " " t/bg-button-primary-hover " " t/text-button-primary)}
         [:span "+ Upload Files"]
         [:input {:type "file"
                  :multiple true
                  :accept ".csv,.tsv,.json,.edn,.yaml,.yml,.md,.txt,.clj,.py,.r,.R,.sql"
-                 :class "hidden"
+                 :class "sr-only"
                  :on-change (fn [e]
                               (let [file-list (.. e -target -files)]
                                 (dotimes [i (.-length file-list)]
@@ -637,7 +651,7 @@
                  :type "button"
                  :on-click #(rf/dispatch [::send-plot-to-portal latest])}
        "Submit Latest Plot"])]
-   [:div {:class "flex-1 min-h-[460px] overflow-hidden"}
+   [:div {:class "flex-1 min-h-[460px] overflow-auto"}
     [portal/portal-frame]]])
 
 (defn- generated-code-tab [generated-code selected-code-path]
@@ -653,6 +667,7 @@
              ^{:key path}
              [:button
               {:type "button"
+               :aria-pressed active?
                :class (str "px-2.5 py-1 rounded text-xs font-mono border transition-colors "
                            (if active?
                              (str t/bg-button-primary " " t/text-button-primary " " t/border-accent)
@@ -685,10 +700,12 @@
           [:div {:class (str "flex-1 min-h-[420px] relative rounded overflow-hidden border " t/border-default)}
            ^{:key (:path active-code)}
            [editor/monaco-editor
-            {:value     (or (:code active-code) "")
-             :language  (or (:lang active-code) "clojure")
-             :options   {:minimap {:enabled false} :rulers [80] :lineNumbers "on"}
-             :on-change [::update-generated-code (:path active-code)]}]])]
+            {:value      (or (:code active-code) "")
+             :language   (or (:lang active-code) "clojure")
+             :aria-label (str (or (:path active-code) "Generated code")
+                              " (" (or (:lang active-code) "clojure") " editor)")
+             :options    {:minimap {:enabled false} :rulers [80] :lineNumbers "on"}
+             :on-change  [::update-generated-code (:path active-code)]}]])]
        [:div {:class (str "flex-1 flex flex-col items-center justify-center text-center p-8 border border-dashed rounded "
                           t/border-default " " t/text-muted)}
         [:div {:class "text-3xl mb-2"} "λ"]
@@ -721,164 +738,191 @@
         generated-code-sub     (rf/subscribe [::generated-code])
         selected-code-path-sub (rf/subscribe [::selected-code-path])
         tool-activity-sub      (rf/subscribe [::tool-activity])
-        vfs-sub                (rf/subscribe [::vfs-state/vfs])]
-    (fn []
-      (let [messages           (or @messages-sub [])
-            loading?           @loading?-sub
-            error              @error-sub
-            demo-mode?         @demo-mode?-sub
-            loaded-name        @loaded-name-sub
-            preferred-lang     (or @preferred-lang-sub "clojure")
-            auto-execute?      @auto-execute?-sub
-            draft-prompt       (or @draft-prompt-sub "")
-            active-output-tab  (or @active-output-tab-sub :plots)
-            plots              (or @plots-sub [])
-            generated-code     (or @generated-code-sub [])
-            selected-code-path @selected-code-path-sub
-            tool-activity      (or @tool-activity-sub [])
-            activity-by-msg    (group-by :msg-idx tool-activity)
-            vfs-val            @vfs-sub]
-        [:div {:class "flex flex-col h-full gap-3"}
-         ;; Workbench Header Bar
-         [c/card {:class (str "px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border " t/border-default)}
-          [:div {:class "flex items-center gap-2.5 min-w-0"}
-           [:span {:class "text-lg"} "🤖"]
-           [:h3 {:class (str "font-bold text-base truncate " t/text-accent)}
-            "Gemma 4 Tool Workbench"]
-           [c/help-button
-            {:href (nav/get-wiki-url :gemma)
-             :title "Help: Gemma"
-             :class "!p-1 !w-5 !h-5 opacity-50 hover:opacity-100"}]
-           [:span {:class (str "px-2 py-0.5 rounded text-[11px] font-semibold "
-                               (if demo-mode?
-                                 "bg-emerald-900/60 text-emerald-300 border border-emerald-700/60"
-                                 "bg-blue-900/60 text-blue-300 border border-blue-700/60"))}
-            (if demo-mode?
-              "Demo Mode (Offline Simulator)"
-              (str "Model: " (or loaded-name "Loaded")))]]
+        vfs-sub                (rf/subscribe [::vfs-state/vfs])
+        messages-ref           (atom nil)
+        last-msg-count         (atom 0)
+        scroll-if-new!         (fn []
+                                 (let [cnt (count (or @messages-sub []))]
+                                   (when (and @messages-ref (> cnt @last-msg-count))
+                                     (set! (.-scrollTop ^js @messages-ref)
+                                           (.-scrollHeight ^js @messages-ref)))
+                                   (reset! last-msg-count cnt)))]
+    (r/create-class
+     {:display-name "gemma-chat-interface"
+      :component-did-mount (fn [_] (scroll-if-new!))
+      :component-did-update (fn [_ _] (scroll-if-new!))
+      :reagent-render
+      (fn []
+        (let [messages           (or @messages-sub [])
+              loading?           @loading?-sub
+              error              @error-sub
+              demo-mode?         @demo-mode?-sub
+              loaded-name        @loaded-name-sub
+              preferred-lang     (or @preferred-lang-sub "clojure")
+              auto-execute?      @auto-execute?-sub
+              draft-prompt       (or @draft-prompt-sub "")
+              active-output-tab  (or @active-output-tab-sub :plots)
+              plots              (or @plots-sub [])
+              generated-code     (or @generated-code-sub [])
+              selected-code-path @selected-code-path-sub
+              tool-activity      (or @tool-activity-sub [])
+              activity-by-msg    (group-by :msg-idx tool-activity)
+              vfs-val            @vfs-sub]
+          [:div {:class "flex flex-col h-full gap-3"}
+           ;; Workbench Header Bar
+           [c/card {:class (str "px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border " t/border-default)}
+            [:div {:class "flex items-center gap-2.5 min-w-0"}
+             [:span {:class "text-lg"} "🤖"]
+             [:h3 {:class (str "font-bold text-base truncate " t/text-accent)}
+              "Gemma 4 Tool Workbench"]
+             [c/help-button
+              {:href (nav/get-wiki-url :gemma)
+               :title "Help: Gemma"
+               :class "!p-1 min-w-6 min-h-6 opacity-50 hover:opacity-100"}]
+             [:span {:class (str "px-2 py-0.5 rounded text-[11px] font-semibold "
+                                 (if demo-mode?
+                                   "bg-emerald-900/60 text-emerald-300 border border-emerald-700/60"
+                                   "bg-blue-900/60 text-blue-300 border border-blue-700/60"))}
+              (if demo-mode?
+                "Demo Mode (Offline Simulator)"
+                (str "Model: " (or loaded-name "Loaded")))]]
 
-          [:div {:class "flex flex-wrap items-center gap-2"}
-           (if demo-mode?
+            [:div {:class "flex flex-wrap items-center gap-2"}
+             (if demo-mode?
+               [c/button {:size :xs
+                          :type "button"
+                          :on-click #(rf/dispatch [::set-demo-mode false])}
+                "Exit Demo Mode"]
+               [c/button {:size :xs
+                          :type "button"
+                          :on-click #(rf/dispatch [::set-demo-mode true])}
+                "Enable Demo Mode"])
              [c/button {:size :xs
                         :type "button"
-                        :on-click #(rf/dispatch [::set-demo-mode false])}
-              "Exit Demo Mode"]
-             [c/button {:size :xs
-                        :type "button"
-                        :on-click #(rf/dispatch [::set-demo-mode true])}
-              "Enable Demo Mode"])
-           [c/button {:size :xs
-                      :type "button"
-                      :on-click #(rf/dispatch [::set-show-model-panel true])}
-            "Model & Weights"]]]
+                        :on-click #(rf/dispatch [::set-show-model-panel true])}
+              "Model & Weights"]]]
 
-         ;; Split Workbench Body
-         [:div {:class "flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3 min-h-[580px]"}
-          ;; Left Pane (5 cols): VFS Uploader, Prompt Controls, Chat & Tool Cards
-          [:div {:class "lg:col-span-5 flex flex-col gap-3 min-h-[540px]"}
-           [workspace-uploader-card vfs-val draft-prompt]
+           ;; Split Workbench Body
+           [:div {:class "flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3 min-h-[580px]"}
+            ;; Left Pane (5 cols): VFS Uploader, Prompt Controls, Chat & Tool Cards
+            [:div {:class "lg:col-span-5 flex flex-col gap-3 min-h-[540px]"}
+             [workspace-uploader-card vfs-val draft-prompt]
 
-           [c/card {:class (str "flex-1 flex flex-col p-3 gap-2.5 border " t/border-default " min-h-[380px]")}
-            ;; Prompt Options Bar
-            [:div {:class "flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/10"}
-             [:div {:class "flex items-center gap-2"}
-              [:span {:class (str "text-xs font-semibold " t/text-secondary)} "Code Lang:"]
-              [c/select {:class "py-1 px-2 text-xs"
-                         :value preferred-lang
-                         :on-change #(rf/dispatch [::set-preferred-lang (.. % -target -value)])}
-               [:option {:value "clojure"} "Clojure (Preferred)"]
-               [:option {:value "python"} "Python (Pyodide)"]
-               [:option {:value "r"} "R (WebR)"]]]
-             [:label {:class "flex items-center gap-1.5 text-xs cursor-pointer select-none"}
-              [:input {:type "checkbox"
-                       :checked auto-execute?
-                       :on-change #(rf/dispatch [::set-auto-execute (.. % -target -checked)])}]
-              [:span {:class t/text-secondary} "Auto-execute tools"]]]
+             [c/card {:class (str "flex-1 flex flex-col p-3 gap-2.5 border " t/border-default " min-h-[380px]")}
+              ;; Prompt Options Bar
+              [:div {:class "flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/10"}
+               [:div {:class "flex items-center gap-2"}
+                [:label {:for "gemma-code-lang"
+                         :class (str "text-xs font-semibold " t/text-secondary)}
+                 "Code Lang:"]
+                [c/select {:id "gemma-code-lang"
+                           :class "py-1 px-2 text-xs"
+                           :value preferred-lang
+                           :on-change #(rf/dispatch [::set-preferred-lang (.. % -target -value)])}
+                 [:option {:value "clojure"} "Clojure (Preferred)"]
+                 [:option {:value "python"} "Python (Pyodide)"]
+                 [:option {:value "r"} "R (WebR)"]]]
+               [:label {:class "flex items-center gap-1.5 text-xs cursor-pointer select-none"}
+                [:input {:type "checkbox"
+                         :checked auto-execute?
+                         :on-change #(rf/dispatch [::set-auto-execute (.. % -target -checked)])}]
+                [:span {:class t/text-secondary} "Auto-execute tools"]]]
 
-            ;; Quick Sample Prompt Pills
-            [:div {:class "flex flex-wrap gap-1.5"}
-             (for [{:keys [label lang text]} sample-prompts]
-               ^{:key label}
-               [:button
-                {:type "button"
-                 :class (str "text-[11px] px-2 py-1 rounded border transition-colors text-left "
-                             t/bg-input " " t/border-default " " t/text-secondary " " t/bg-item-hover)
-                 :on-click (fn []
-                             (rf/dispatch [::set-preferred-lang lang])
-                             (rf/dispatch [::set-draft-prompt text]))}
-                label])]
+              ;; Quick Sample Prompt Pills
+              [:div {:class "flex flex-wrap gap-1.5"}
+               (for [{:keys [label lang text]} sample-prompts]
+                 ^{:key label}
+                 [:button
+                  {:type "button"
+                   :class (str "text-[11px] px-2 py-1 rounded border transition-colors text-left "
+                               t/bg-input " " t/border-default " " t/text-secondary " " t/bg-item-hover)
+                   :on-click (fn []
+                               (rf/dispatch [::set-preferred-lang lang])
+                               (rf/dispatch [::set-draft-prompt text]))}
+                  label])]
 
-            ;; Chat & Tool Activity Timeline
-            [:div.messages
-             {:class (str "flex-1 " t/bg-input " border " t/border-default
-                          " rounded-lg p-3 overflow-y-auto custom-scrollbar min-h-[220px] max-h-[420px] space-y-3")}
-             (if (empty? messages)
-               [:div {:class (str "h-full flex flex-col items-center justify-center text-center p-4 " t/text-muted)}
-                [:div {:class "text-2xl mb-1"} "💬"]
-                [:p {:class "text-xs max-w-sm"}
-                 "Upload a CSV/JSON/EDN file above or pick a sample prompt pill, then send a message to generate code, datasets, schemas, and Dashboard Plots."]]
-               (for [[idx msg] (map-indexed vector messages)]
-                 (let [user?      (= :user (:role msg))
-                       activities (get activity-by-msg idx)]
-                   ^{:key idx}
-                   [:div {:class (str "space-y-1 " (if user? "text-right" "text-left"))}
-                    [:div {:class (str "inline-block px-3 py-2 rounded-lg max-w-[92%] text-xs whitespace-pre-wrap "
-                                       (if user?
-                                         (str t/bg-button-primary " " t/text-button-primary)
-                                         (str t/bg-card " " t/text-primary " border " t/border-default)))}
-                     [:div {:class "text-[10px] opacity-75 mb-0.5 font-bold"}
-                      (if user? "You" "Gemma")]
-                     [:span (:content msg)]]
-                    (when (seq activities)
-                      (for [act activities]
-                        ^{:key (:id act)}
-                        [tool-activity-cards act]))])))]
+              ;; Chat & Tool Activity Timeline
+              [:div.messages
+               {:ref #(reset! messages-ref %)
+                :role "log"
+                :aria-live "polite"
+                :aria-relevant "additions"
+                :class (str "flex-1 " t/bg-input " border " t/border-default
+                            " rounded-lg p-3 overflow-y-auto custom-scrollbar min-h-[220px] max-h-[420px] space-y-3")}
+               (if (empty? messages)
+                 [:div {:class (str "h-full flex flex-col items-center justify-center text-center p-4 " t/text-muted)}
+                  [:div {:class "text-2xl mb-1"} "💬"]
+                  [:p {:class "text-xs max-w-sm"}
+                   "Upload a CSV/JSON/EDN file above or pick a sample prompt pill, then send a message to generate code, datasets, schemas, and Dashboard Plots."]]
+                 (for [[idx msg] (map-indexed vector messages)]
+                   (let [user?      (= :user (:role msg))
+                         activities (get activity-by-msg idx)]
+                     ^{:key idx}
+                     [:div {:class (str "space-y-1 " (if user? "text-right" "text-left"))}
+                      [:div {:class (str "inline-block px-3 py-2 rounded-lg max-w-[92%] text-xs whitespace-pre-wrap "
+                                         (if user?
+                                           (str t/bg-button-primary " " t/text-button-primary)
+                                           (str t/bg-card " " t/text-primary " border " t/border-default)))}
+                       [:div {:class "text-[10px] opacity-75 mb-0.5 font-bold"}
+                        (if user? "You" "Gemma")]
+                       [:span (:content msg)]]
+                      (when (seq activities)
+                        (for [act activities]
+                          ^{:key (:id act)}
+                          [tool-activity-cards act]))])))]
 
-            (when error
-              [:div {:class (str t/text-danger " px-3 py-2 text-xs " t/bg-input " border " t/border-default " rounded")}
-               error])
+              (when error
+                [:div {:role "alert"
+                       :class (str t/text-danger " px-3 py-2 text-xs " t/bg-input " border " t/border-default " rounded")}
+                 error])
 
-            ;; Prompt Input Area
-            [:form {:on-submit (fn [e]
-                                 (.preventDefault e)
-                                 (when-not (or loading? (str/blank? draft-prompt))
-                                   (rf/dispatch [::send-message draft-prompt])))
-                    :class "flex gap-2 items-end"}
-             [:textarea {:name "text"
-                         :value draft-prompt
-                         :on-change #(rf/dispatch [::set-draft-prompt (.. % -target -value)])
-                         :on-key-down (fn [e]
-                                        (when (and (= "Enter" (.-key e))
-                                                   (or (.-ctrlKey e) (.-metaKey e)))
-                                          (.preventDefault e)
-                                          (when-not (or loading? (str/blank? draft-prompt))
-                                            (rf/dispatch [::send-message draft-prompt]))))
-                         :class (str "flex-1 " t/bg-input " " t/text-primary " border " t/border-default
-                                     " rounded p-2.5 h-20 text-xs focus:ring-2 " t/ring-focus " " t/outline-none " resize-none")
-                         :placeholder "Ask Gemma to analyze workspace files, write Clojure/Python/R, or plot Vega-Lite charts..."
-                         :disabled loading?}]
-             [c/button {:type "submit"
-                        :variant :primary
-                        :disabled (or loading? (str/blank? draft-prompt))
-                        :class "h-20 px-6"}
-              (if loading? "Running..." "Send")]]]]
+              ;; Prompt Input Area
+              [:form {:on-submit (fn [e]
+                                   (.preventDefault e)
+                                   (when-not (or loading? (str/blank? draft-prompt))
+                                     (rf/dispatch [::send-message draft-prompt])))
+                      :class "space-y-1"}
+               [:label {:for "gemma-chat-input" :class "sr-only"} "Prompt for Gemma"]
+               [:div {:class "flex gap-2 items-end"}
+                [:textarea {:id "gemma-chat-input"
+                            :name "text"
+                            :enter-key-hint "send"
+                            :value draft-prompt
+                            :on-change #(rf/dispatch [::set-draft-prompt (.. % -target -value)])
+                            :on-key-down (fn [e]
+                                           (when (and (= "Enter" (.-key e))
+                                                      (or (.-ctrlKey e) (.-metaKey e)))
+                                             (.preventDefault e)
+                                             (when-not (or loading? (str/blank? draft-prompt))
+                                               (rf/dispatch [::send-message draft-prompt]))))
+                            :class (str "flex-1 " t/bg-input " " t/text-primary " border " t/border-default
+                                        " rounded p-2.5 min-h-[5rem] h-20 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 resize-y")
+                            :placeholder "Ask Gemma to analyze workspace files, write Clojure/Python/R, or plot Vega-Lite charts..."
+                            :disabled loading?}]
+                [c/button {:type "submit"
+                           :variant :primary
+                           :disabled (or loading? (str/blank? draft-prompt))
+                           :class "h-20 px-6"}
+                 (if loading? "Running..." "Send")]]
+               [:p {:class (str "text-[11px] " t/text-muted)}
+                "Ctrl/Cmd+Enter to send"]]]]
 
-          ;; Right Pane (7 cols): 3-Tab Split Workbench Output
-          [:div {:class "lg:col-span-7 flex flex-col min-h-[540px]"}
-           [c/card {:class (str "flex-1 flex flex-col overflow-hidden border " t/border-default)}
-            [tabs/tabs {:tabs          [{:id :plots :label (str "Dashboard Plots"
-                                                                (when (seq plots) (str " (" (count plots) ")")))}
-                                        {:id :portal :label "Portal"}
-                                        {:id :code :label (str "Generated Code"
-                                                               (when (seq generated-code) (str " (" (count generated-code) ")")))}]
-                        :active-tab-id active-output-tab
-                        :on-change     #(rf/dispatch [::set-active-output-tab %])}]
-            [:div {:class "flex-1 overflow-hidden"}
-             (case active-output-tab
-               :plots  [dashboard-plots-tab plots]
-               :portal [portal-tab plots]
-               :code   [generated-code-tab generated-code selected-code-path]
-               [dashboard-plots-tab plots])]]]]]))))
+            ;; Right Pane (7 cols): 3-Tab Split Workbench Output
+            [:div {:class "lg:col-span-7 flex flex-col min-h-[540px]"}
+             [c/card {:class (str "flex-1 flex flex-col overflow-hidden border " t/border-default)}
+              [tabs/tabs {:tabs          [{:id :plots :label (str "Dashboard Plots"
+                                                                  (when (seq plots) (str " (" (count plots) ")")))}
+                                          {:id :portal :label "Portal"}
+                                          {:id :code :label (str "Generated Code"
+                                                                 (when (seq generated-code) (str " (" (count generated-code) ")")))}]
+                          :active-tab-id active-output-tab
+                          :on-change     #(rf/dispatch [::set-active-output-tab %])}]
+              [:div {:class "flex-1 overflow-hidden"}
+               (case active-output-tab
+                 :plots  [dashboard-plots-tab plots]
+                 :portal [portal-tab plots]
+                 :code   [generated-code-tab generated-code selected-code-path]
+                 [dashboard-plots-tab plots])]]]]]))})))
 
 ;; ---------------------------------------------------------------------------
 ;; Main View Panel

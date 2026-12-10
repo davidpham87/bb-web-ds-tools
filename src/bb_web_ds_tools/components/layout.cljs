@@ -13,7 +13,7 @@
   Returns:
     vector: A hiccup vector."
   [props & children]
-  (into [:div (merge {:class (str "h-screen w-full flex overflow-hidden " t/bg-page " " t/text-primary " " (:class props))}
+  (into [:div (merge {:class (str "h-dvh w-full flex overflow-hidden " t/bg-page " " t/text-primary " " (:class props))}
                      (dissoc props :class))]
         children))
 
@@ -156,7 +156,7 @@
     vector: A hiccup vector."
   [{:keys [ratio] :or {ratio :2-1} :as props} left right]
   (let [left-width (case ratio
-                     :1-1 "w-full"
+                     :1-1 "w-full md:w-1/2"
                      :2-1 "w-full md:w-2/3"
                      :1-2 "w-full md:w-1/3"
                      :1-3 "w-full md:w-1/4"
@@ -167,8 +167,8 @@
                       :1-2 "w-full md:w-2/3"
                       :1-3 "w-full md:w-3/4"
                       "w-full md:w-2/3")]
-    [:div {:class "flex flex-col md:flex-row h-full w-full overflow-hidden"}
-     [:div {:class (str "h-1/2 md:h-full overflow-auto border-b md:border-b-0 md:border-r border-[#3f3f3f] " left-width)}
+    [:div {:class (str "[container-type:inline-size] flex flex-col md:flex-row h-full w-full overflow-hidden " (:class props))}
+     [:div {:class (str "h-1/2 md:h-full overflow-auto border-b md:border-b-0 md:border-r " t/border-main " " left-width)}
       left]
      [:div {:class (str "h-1/2 md:h-full overflow-auto " right-width)}
       right]]))

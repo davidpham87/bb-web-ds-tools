@@ -53,13 +53,23 @@
     (.fillRect ctx (- cx (/ box-size 2)) (- cy (/ box-size 2)) box-size box-size)))
 
 (defn- draw-processing [ctx _w _h t _phase cx cy]
-  (let [box-size 80]
+  (let [box-size 80
+        pulse (+ 0.5 (* 0.5 (Math/sin (* t 0.01))))
+        glow-r (+ (* box-size 0.7) (* 16 pulse))
+        grad (.createRadialGradient ctx cx cy (* box-size 0.35) cx cy glow-r)]
+    ;; Radial alpha glow (avoids expensive per-frame shadowBlur)
+    (.addColorStop grad 0 (:portal.colors/diff-add zenburn))
+    (.addColorStop grad 1 "rgba(159, 197, 159, 0)")
+    (set! (.-globalAlpha ctx) (+ 0.25 (* 0.25 pulse)))
+    (set! (.-fillStyle ctx) grad)
+    (.beginPath ctx)
+    (.arc ctx cx cy glow-r 0 (* Math/PI 2))
+    (.fill ctx)
+    (set! (.-globalAlpha ctx) 1.0)
+
     ;; Machine Pulse
     (set! (.-fillStyle ctx) (:portal.colors/diff-add zenburn))
-    (set! (.-shadowColor ctx) (:portal.colors/diff-add zenburn))
-    (set! (.-shadowBlur ctx) (+ 10 (* 10 (Math/sin (* t 0.01)))))
     (.fillRect ctx (- cx (/ box-size 2)) (- cy (/ box-size 2)) box-size box-size)
-    (set! (.-shadowBlur ctx) 0)
 
     ;; Gear Spinning
     (let [inner-r (* box-size 0.35)]

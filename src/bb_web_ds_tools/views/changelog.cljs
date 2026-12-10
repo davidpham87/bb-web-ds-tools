@@ -1,6 +1,8 @@
 (ns bb-web-ds-tools.views.changelog
-  (:require [bb-web-ds-tools.components.common :as c]
-            [bb-web-ds-tools.components.navigation :as nav]))
+  (:require [clojure.string :as str]
+            [bb-web-ds-tools.components.common :as c]
+            [bb-web-ds-tools.components.navigation :as nav]
+            [bb-web-ds-tools.theme :as t]))
 
 (def changelog-data
   [{:version "0.11.2"
@@ -110,6 +112,21 @@
                 :items ["Refactored project structure: moved tool panels to `src/bb_web_ds_tools/views/` and shared components to `src/bb_web_ds_tools/components/`."
                         "Updated application layout to a dark \"Gemini CLI\" theme."]}]}])
 
+(defn- render-inline-code
+  "Splits a changelog item string on backtick-delimited inline code spans,
+  returning a sequence of text strings and [:code ...] elements."
+  [text]
+  (let [parts (str/split text #"`")
+        n (count parts)]
+    (map-indexed
+     (fn [idx part]
+       (if (and (odd? idx) (< idx (dec n)))
+         ^{:key idx}
+         [:code {:class (str "px-1.5 py-0.5 rounded text-sm font-mono " t/bg-sidebar " " t/text-code)}
+          part]
+         part))
+     parts)))
+
 (defn changelog-item
   "Renders a single changelog entry card.
 
@@ -119,18 +136,19 @@
   Returns:
     vector: A hiccup vector."
   [{:keys [version date sections]}]
-  [:div {:class "bg-[#4f4f4f] border-l-4 border-[#8cd0d3] p-6 mb-6 rounded-r-lg shadow-md"}
+  [:article {:class (str t/bg-card " border-l-4 " t/border-accent " p-6 mb-6 rounded-r-lg shadow-md")}
    [:div {:class "flex items-center justify-between mb-4"}
-    [:h3 {:class "text-2xl font-bold text-[#f0dfaf]"} (str "v" version)]
-    [:span {:class "text-[#9f9f9f] text-sm"} date]]
+    [:h3 {:class (str "text-2xl font-bold " t/text-accent)} (str "v" version)]
+    [:time {:date-time date :class (str t/text-muted " text-sm")} date]]
    (for [{:keys [title items]} sections]
      ^{:key title}
      [:div {:class "mb-4 last:mb-0"}
-      [:h4 {:class "text-lg font-semibold text-[#8cd0d3] mb-2"} title]
-      [:ul {:class "list-disc list-inside text-[#dcdccc] space-y-1"}
+      [:h4 {:class (str "text-lg font-semibold " t/text-secondary " mb-2")} title]
+      [:ul {:class (str "list-disc list-inside " t/text-primary " space-y-1")}
        (for [item items]
          ^{:key item}
-         [:li {:class "leading-relaxed"} item])]])])
+         (into [:li {:class "leading-relaxed"}]
+               (render-inline-code item)))]])])
 
 (defn panel
   "Renders the full changelog page.
@@ -138,13 +156,13 @@
   Returns:
     vector: A hiccup vector."
   []
-  [:div {:class "h-full w-full bg-[#3f3f3f] py-12 px-4 overflow-y-auto"}
+  [:div {:class (str "h-full w-full " t/bg-page " py-12 px-4 overflow-y-auto")}
    [:div {:class "container mx-auto max-w-3xl"}
     [c/page-header "Changelog"
      [c/help-button
       {:href (nav/get-wiki-url :changelog)
        :title "Help: Changelog"
-       :class "!p-1 !w-5 !h-5 opacity-50 hover:opacity-100"}]]
+       :class "min-w-6 min-h-6 opacity-70 hover:opacity-100"}]]
     [:div
      (for [item changelog-data]
        ^{:key (:version item)}

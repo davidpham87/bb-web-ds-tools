@@ -902,6 +902,41 @@
 
 ;; --- Helper Components ---
 
+(defn- datasets-native-dialog
+  "Native modal <dialog> helper synced with `open?`."
+  [{:keys [open? title-id on-close class]} & _children]
+  (let [dialog-ref (atom nil)
+        sync-open! (fn [is-open?]
+                     (when-let [^js el @dialog-ref]
+                       (if is-open?
+                         (when-not (.-open el)
+                           (if (.-showModal el)
+                             (.showModal el)
+                             (.setAttribute el "open" "")))
+                         (when (.-open el)
+                           (if (.-close el)
+                             (.close el)
+                             (.removeAttribute el "open"))))))]
+    (r/create-class
+     {:display-name "datasets-native-dialog"
+      :component-did-mount
+      (fn [this]
+        (sync-open! (:open? (r/props this))))
+      :component-did-update
+      (fn [this _]
+        (sync-open! (:open? (r/props this))))
+      :reagent-render
+      (fn [{:keys [open? title-id on-close class]} & children]
+        (into [:dialog {:ref #(reset! dialog-ref %)
+                        :aria-labelledby title-id
+                        :on-close #(when open? (on-close))
+                        :on-cancel (fn [e]
+                                     (.preventDefault e)
+                                     (on-close))
+                        :class (str "m-auto p-6 rounded shadow-xl border w-full max-w-md backdrop:bg-black/60 "
+                                    t/bg-card " " t/text-primary " " t/border-default " " class)}]
+              children))})))
+
 (defn column-toggle-dropdown
   "Renders a dropdown menu to toggle column visibility.
 
@@ -913,20 +948,31 @@
   Returns:
     vector: A hiccup vector."
   [id columns hidden-columns]
-  (let [hidden-set (if (set? hidden-columns) hidden-columns (set (keys hidden-columns)))]
-    [:div {:class "relative group"}
-     [:button {:class (str t/bg-input " " t/text-primary " px-4 py-2 rounded border " t/border-default)} "Select Columns"]
-     (into [:div {:class (str "absolute hidden group-hover:block " t/bg-input " border " t/border-default " p-2 rounded shadow-lg z-10 w-48 max-h-60 overflow-y-auto")}]
+  (let [hidden-set (if (set? hidden-columns) hidden-columns (set (keys hidden-columns)))
+        popover-id (str "datasets-col-toggle-" (str/replace (str id) #"[^a-zA-Z0-9_-]+" "-"))]
+    [:div {:class "relative"}
+     [:button {:type "button"
+               :popovertarget popover-id
+               :aria-controls popover-id
+               :class (str t/bg-input " " t/text-primary " px-4 py-2 rounded border " t/border-default
+                           " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2")}
+      "Select Columns"]
+     (into [:div {:id popover-id
+                  :popover "auto"
+                  :class (str "m-auto " t/bg-input " border " t/border-default " p-2 rounded shadow-lg z-50 w-56 max-h-60 overflow-y-auto")}]
            (map (fn [col]
-                  ^{:key col}
-                  [:div {:class (str "flex items-center space-x-2 p-1 " t/bg-item-hover)}
-                   [c/input {:type "checkbox"
-                             :class "w-auto"
-                             :checked (not (contains? hidden-set col))
-                             :on-change #(if (contains? hidden-set col)
-                                           (rf/dispatch [::update-view-state id :hidden-columns (disj hidden-set col)])
-                                           (rf/dispatch [::update-view-state id :hidden-columns (conj hidden-set col)]))}]
-                   [:span {:class t/text-primary} (name col)]]))
+                  (let [cb-id (str popover-id "-col-" (str/replace (name col) #"[^a-zA-Z0-9_-]+" "-"))]
+                    ^{:key col}
+                    [:label {:for cb-id
+                             :class (str "flex items-center space-x-2 p-1.5 rounded cursor-pointer " t/bg-item-hover)}
+                     [c/input {:id cb-id
+                               :type "checkbox"
+                               :class "w-auto"
+                               :checked (not (contains? hidden-set col))
+                               :on-change #(if (contains? hidden-set col)
+                                             (rf/dispatch [::update-view-state id :hidden-columns (disj hidden-set col)])
+                                             (rf/dispatch [::update-view-state id :hidden-columns (conj hidden-set col)]))}]
+                     [:span {:class t/text-primary} (name col)]])))
            columns)]))
 
 ;; --- UI Components ---
@@ -941,7 +987,8 @@
         default-norm-config (rf/subscribe [::settings-events/column-normalizer])
         vega-list (rf/subscribe [::vega-datasets-list])
         loading-list? (rf/subscribe [::loading-vega-list?])
-        loading-dataset? (rf/subscribe [::loading-vega-dataset?])]
+        loading-dataset? (rf/subscribe [::loading-vega-dataset?])
+        selected-vega (r/atom "")]
     (fn []
       (let [{:keys [text structure override-norm? norm-case norm-output] fmt :format name-val :name} @state
             structure (or structure :columnar)
@@ -961,37 +1008,57 @@
          {:title "Create New Dataset"
           :wiki-key :datasets
           :actions [:<>
-                    ;; Vega Dataset Selector
+                    ;; Vega Dataset Selector (select + explicit Load button)
                     [l/flex-row {:class "items-center space-x-2"}
                      (if @loading-list?
-                       [:span {:class "text-sm text-gray-500"} "Loading datasets..."]
-                       [:select {:class (str "text-sm border rounded p-1 max-w-[150px] " t/bg-input " " t/text-primary " " t/border-default)
-                                 :value ""
-                                 :on-change #(when (not-empty (.. % -target -value))
-                                               (rf/dispatch [::fetch-vega-dataset (.. % -target -value)]))}
-                        [:option {:value ""} "Select Example Data..."]
-                        (for [ds @vega-list]
-                          ^{:key ds}
-                          [:option {:value ds} ds])])]
+                       [:span {:role "status" :class "inline-flex items-center gap-2 text-sm text-gray-400"}
+                        [:progress {:aria-label "Loading example datasets" :class "w-16 h-2"}]
+                        [:span "Loading datasets..."]]
+                       [:div {:class "flex items-center space-x-1.5"}
+                        [:label {:for "datasets-vega-example-select" :class "sr-only"} "Example Dataset"]
+                        [:select {:id "datasets-vega-example-select"
+                                  :aria-label "Example Dataset"
+                                  :class (str "text-sm border rounded p-1 max-w-[160px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 "
+                                              t/bg-input " " t/text-primary " " t/border-default)
+                                  :value @selected-vega
+                                  :on-change #(reset! selected-vega (.. % -target -value))}
+                         [:option {:value ""} "Select Example Data..."]
+                         (for [ds @vega-list]
+                           ^{:key ds}
+                           [:option {:value ds} ds])]
+                        [c/button {:type "button"
+                                   :size :xs
+                                   :disabled (str/blank? @selected-vega)
+                                   :on-click (fn []
+                                               (when-not (str/blank? @selected-vega)
+                                                 (rf/dispatch [::fetch-vega-dataset @selected-vega])))}
+                         "Load"]])]
 
-                    [l/flex-row {:class "space-x-2"}
+                    [:div {:role "group" :aria-label "Import format" :class "flex flex-row space-x-2"}
                      (for [f formats/dataset-import-formats]
                        ^{:key f}
-                       [c/button {:size :xs
+                       [c/button {:type "button"
+                                  :size :xs
+                                  :aria-pressed (= fmt f)
                                   :class (if (= fmt f) (str t/bg-button-primary " text-white") "")
                                   :on-click #(rf/dispatch [::select-import-format f])}
                         (formats/label f)])]]
           :editor [:div {:class "flex flex-col space-y-4 h-full"}
-                   [c/input {:value dataset-name
-                             :placeholder "Dataset Name"
-                             :on-change #(set-state :name (.. % -target -value))}]
+                   [:div
+                    [:label {:for "datasets-new-name" :class "sr-only"} "Dataset Name"]
+                    [c/input {:id "datasets-new-name"
+                              :value dataset-name
+                              :placeholder "Dataset Name"
+                              :on-change #(set-state :name (.. % -target -value))}]]
 
                    [l/flex-row {:class "items-center space-x-4 flex-wrap gap-y-2"}
-                    [l/flex-row {:class "items-baseline space-x-2"}
+                    [:div {:role "group" :aria-label "Data structure" :class "flex flex-row items-baseline space-x-2"}
                      [:span {:class (str "text-sm " t/text-primary)} "Structure:"]
                      (for [s [:columnar :row-maps :row-arrays :tree :lines :raw]]
                        ^{:key s}
-                       [c/button {:size :xs
+                       [c/button {:type "button"
+                                  :size :xs
+                                  :aria-pressed (= structure s)
                                   :disabled (not (contains? supported-structures s))
                                   :class (if (= structure s)
                                            (str t/bg-button-primary " text-white")
@@ -1008,17 +1075,21 @@
                        [:p {:class "font-mono"} "(re-seq #\"[0-9]+\" content)"]])
 
                     [l/flex-row {:class (str "space-x-2 text-sm " t/text-primary " items-center")}
-                     [c/button-info {:on-click #(set-state :text (dp/example-data fmt structure))}
+                     [c/button-info {:type "button"
+                                     :on-click #(set-state :text (dp/example-data fmt structure))}
                       "Load Local Example"]
                      (when @loading-dataset?
-                       [:span {:class "text-xs animate-pulse text-yellow-500"} "Fetching..."])]
+                       [:span {:role "status" :class "inline-flex items-center gap-2 text-xs text-yellow-500"}
+                        [:progress {:aria-label "Fetching example dataset" :class "w-16 h-2"}]
+                        [:span "Fetching..."]])]
 
                     [:div {:class "flex-grow"}]
 
                     [l/flex-row {:class "items-center gap-2"}
                      [:div {:class (str "text-xs " t/text-secondary)}
                       "CLI: " [:code {:class "bg-black/20 p-1 rounded"} "bb -m dstools datasets convert"]]
-                     [c/button {:size :xs
+                     [c/button {:type "button"
+                                :size :xs
                                 :class (str t/bg-button-primary " " t/bg-button-primary-hover " text-white px-4")
                                 :on-click #(let [parsed (dp/parse-dataset fmt structure text)]
                                              (rf/dispatch [::add-dataset {:name dataset-name :data parsed :norm-config norm-config}]))}
@@ -1026,8 +1097,10 @@
 
                    ;; Normalization Settings
                    [c/card {:class "p-2 space-y-2"}
-                    [l/flex-row {:class "items-center space-x-2 mb-2"}
-                     [c/input {:type "checkbox"
+                    [:label {:for "datasets-override-norm"
+                             :class "flex items-center space-x-2 mb-2 cursor-pointer"}
+                     [c/input {:id "datasets-override-norm"
+                               :type "checkbox"
                                :class "w-auto"
                                :checked override-norm?
                                :on-change #(set-state :override-norm? (not override-norm?))}]
@@ -1036,16 +1109,18 @@
                     (when override-norm?
                       [l/flex-row {:class "items-center space-x-4"}
                        [:div
-                        [:span {:class "text-xs block mb-1 text-gray-400"} "Case"]
-                        [:select {:class (str "text-sm border rounded p-1 " t/bg-input " " t/text-primary " " t/border-default)
+                        [:label {:for "datasets-norm-case" :class "text-xs block mb-1 text-gray-400"} "Case"]
+                        [:select {:id "datasets-norm-case"
+                                  :class (str "text-sm border rounded p-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 " t/bg-input " " t/text-primary " " t/border-default)
                                   :value (name (:case norm-config))
                                   :on-change #(set-state :norm-case (keyword (.. % -target -value)))}
                          (for [c [:snake_case :CamelCase :kebab-case]]
                            ^{:key c}
                            [:option {:value (name c)} (name c)])]]
                        [:div
-                        [:span {:class "text-xs block mb-1 text-gray-400"} "Output"]
-                        [:select {:class (str "text-sm border rounded p-1 " t/bg-input " " t/text-primary " " t/border-default)
+                        [:label {:for "datasets-norm-output" :class "text-xs block mb-1 text-gray-400"} "Output"]
+                        [:select {:id "datasets-norm-output"
+                                  :class (str "text-sm border rounded p-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 " t/bg-input " " t/text-primary " " t/border-default)
                                   :value (name (:output norm-config))
                                   :on-change #(set-state :norm-output (keyword (.. % -target -value)))}
                          (for [o [:string :keyword :symbol]]
@@ -1062,11 +1137,13 @@
   "Renders a single data row."
   [id row visible-columns]
   (let [row-uuid (:_uuid row)]
-    (into [c/tr {:key row-uuid}]
+    (into [c/tr {:key row-uuid
+                 :class "[content-visibility:auto] [contain-intrinsic-size:auto_none_auto_32px]"}]
           (map (fn [col]
                  [c/td {:key col}
-                  [c/input {:class (str "bg-transparent focus:" t/bg-input " focus:ring-1 " t/ring-focus
-                                        " rounded px-1 outline-none border-0")
+                  [c/input {:aria-label (str (name col) " cell")
+                            :class (str "bg-transparent focus:" t/bg-input
+                                        " rounded px-1 border-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1")
                             :value (get row col "")
                             :on-change #(rf/dispatch [::update-cell id row-uuid col (.. % -target -value)])}]]))
           visible-columns)))
@@ -1086,36 +1163,57 @@
       (let [{:keys [id data columns view-state]} dataset
             {:keys [page rows-per-page filters hidden-columns sort-col sort-dir]} view-state
             {:keys [page-data total-rows start-idx end-idx visible-columns filtered-data]}
-            (dp/process-table-data data (assoc view-state :columns columns))]
+            (dp/process-table-data data (assoc view-state :columns columns))
+            caption-id (str "datasets-table-caption-" (str/replace (str id) #"[^a-zA-Z0-9_-]+" "-"))
+            rows-select-id (str "datasets-rows-per-page-" (str/replace (str id) #"[^a-zA-Z0-9_-]+" "-"))
+            save-title-id "datasets-save-filtered-title"
+            sort-announcement (if sort-col
+                                (str "Sorted by " (name sort-col) " " (if (= sort-dir :asc) "ascending" "descending"))
+                                "")]
 
         [l/flex-col {:class "space-y-4 p-4"}
-         ;; Save Filtered Modal
-         (when @save-modal-open?
-           [:div {:class "fixed inset-0 z-50 flex items-center justify-center bg-black/50"}
-            [c/card {:class "p-6 space-y-4 w-96 shadow-xl border border-gray-600"}
-             [:h3 {:class "text-lg font-bold"} "Save Filtered Data"]
-             [:div
-              [:label {:class "block text-sm font-medium mb-1"} "New Dataset Name"]
-              [c/input {:value @new-dataset-name
-                        :auto-focus true
-                        :on-change #(reset! new-dataset-name (.. % -target -value))
-                        :on-key-down #(when (= "Enter" (.-key %))
-                                        (rf/dispatch [::add-dataset {:name @new-dataset-name :data filtered-data}])
-                                        (reset! save-modal-open? false))}]]
-             [l/flex-row {:class "justify-end space-x-2"}
-              [c/button {:class "bg-gray-600 hover:bg-gray-500 text-white"
-                         :on-click #(reset! save-modal-open? false)}
-               "Cancel"]
-              [c/button {:class (str t/bg-button-primary " " t/bg-button-primary-hover " text-white")
-                         :on-click #(do (rf/dispatch [::add-dataset {:name @new-dataset-name :data filtered-data}])
-                                        (reset! save-modal-open? false))}
-               "Save"]]]])
+         ;; Save Filtered Native Dialog
+         [datasets-native-dialog {:open? @save-modal-open?
+                                  :title-id save-title-id
+                                  :on-close #(reset! save-modal-open? false)}
+          [:h1 {:id save-title-id :class (str "text-lg font-bold mb-3 " t/text-accent)}
+           "Save Filtered Data"]
+          [:form {:class "space-y-4"
+                  :on-submit (fn [e]
+                               (.preventDefault e)
+                               (rf/dispatch [::add-dataset {:name @new-dataset-name :data filtered-data}])
+                               (reset! save-modal-open? false))}
+           [:div
+            [:label {:for "datasets-save-filtered-name"
+                     :class (str "block text-sm font-medium mb-1 " t/text-secondary)}
+             "New Dataset Name"]
+            [c/input {:id "datasets-save-filtered-name"
+                      :value @new-dataset-name
+                      :auto-focus true
+                      :on-change #(reset! new-dataset-name (.. % -target -value))
+                      :on-key-down #(when (and (not (.-isComposing %)) (= "Escape" (.-key %)))
+                                      (reset! save-modal-open? false))}]]
+           [l/flex-row {:class "justify-end space-x-2"}
+            [c/button {:type "button"
+                       :size :sm
+                       :on-click #(reset! save-modal-open? false)}
+             "Cancel"]
+            [c/button {:type "submit"
+                       :size :sm
+                       :variant :primary}
+             "Save"]]]]
+
+         ;; Sort status live region
+         [:div {:role "status" :class "sr-only"} sort-announcement]
 
          ;; Toolbar
          [l/flex-row {:class (str "flex-wrap gap-4 items-end " t/bg-toolbar " p-2 rounded shadow-sm")}
           [:div
-           [c/label "Rows"]
-           [c/select {:class "py-1"
+           [:label {:for rows-select-id
+                    :class (str "block text-sm font-medium " t/text-secondary " mb-2")}
+            "Rows"]
+           [c/select {:id rows-select-id
+                      :class "py-1"
                       :value rows-per-page
                       :on-change #(when-let [n (parse-long (.. % -target -value))]
                                     (rf/dispatch [::update-view-state id :rows-per-page n]))}
@@ -1124,10 +1222,11 @@
             [:option {:value 25} "25"]
             [:option {:value 50} "50"]]]
           [:div
-           [c/label "Columns"]
+           [:span {:class (str "block text-sm font-medium " t/text-secondary " mb-2")} "Columns"]
            [column-toggle-dropdown id columns hidden-columns]]
           [:div {:class "flex-grow"}]
-          [c/button {:size :xs
+          [c/button {:type "button"
+                     :size :xs
                      :class (if (seq filters) (str t/bg-button-primary " text-white") "opacity-50 cursor-not-allowed")
                      :disabled (empty? filters)
                      :title "Save current filtered results as a new dataset"
@@ -1137,37 +1236,55 @@
           [:div {:class (str "text-sm " t/text-secondary)}
            (str (if (pos? total-rows) (inc start-idx) 0) "-" end-idx " of " total-rows)]
           [l/flex-row {:class "space-x-2"}
-           [c/button {:size :xs
+           [c/button {:type "button"
+                      :size :xs
                       :on-click #(rf/dispatch [::update-view-state id :page (dec page)])
                       :disabled (zero? page)} "Prev"]
-           [c/button {:size :xs
+           [c/button {:type "button"
+                      :size :xs
                       :on-click #(rf/dispatch [::update-view-state id :page (inc page)])
                       :disabled (>= end-idx total-rows)} "Next"]]]
 
          ;; Table
-         [c/table-container {}
+         [:div {:tab-index 0
+                :role "region"
+                :aria-labelledby caption-id
+                :class (str "overflow-auto " t/bg-table-body " rounded shadow-md border " t/border-subtle " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2")}
           [c/table {}
-           [c/thead {}
+           [:caption {:id caption-id :class "sr-only"}
+            (str (:name dataset) " (" total-rows " rows)")]
+           [c/thead {:class (str "sticky top-0 z-10 " t/bg-table-head)}
             (into [c/tr {}]
                   (map (fn [col]
-                         [c/th {:key col
-                                :class (str "cursor-pointer " t/bg-item-hover)
-                                :on-click #(rf/dispatch [::toggle-sort id col])}
-                          [:div {:class "flex items-center space-x-1"}
-                           [:span (name col)]
-                           (when (= sort-col col)
-                             [:span {:class "text-[10px] transform translate-y-px"} (if (= sort-dir :asc) "▲" "▼")])]]))
+                         (let [sorted? (= sort-col col)]
+                           [c/th {:key col
+                                  :scope "col"
+                                  :aria-sort (when sorted?
+                                               (if (= sort-dir :asc) "ascending" "descending"))
+                                  :class t/bg-item-hover}
+                            [:button {:type "button"
+                                      :aria-description "Sortable"
+                                      :class "flex items-center space-x-1 w-full text-left min-h-6 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                                      :on-click #(rf/dispatch [::toggle-sort id col])}
+                             [:span (name col)]
+                             (when sorted?
+                               [:span {:aria-hidden "true"
+                                       :class "text-[10px] transform translate-y-px"}
+                                (if (= sort-dir :asc) "▲" "▼")])]])))
                   visible-columns)]
            (into [c/tbody {}
                   ;; Filter Row
                   (into [c/tr {}]
                         (map (fn [col]
                                [c/td {:key (str "filter-" col) :class "px-3 py-1.5"}
-                                [c/input {:class "text-sm"
-                                          :placeholder (str "Filter " (name col) " (expr)")
-                                          :title "Enter a value or a Clojure expression (e.g. #(> % 10))"
-                                          :value (get filters col "")
-                                          :on-change #(rf/dispatch [::set-filter id col (.. % -target -value)])}]]))
+                                [:search {:aria-label (str "Filter " (name col))}
+                                 [c/input {:class "text-sm"
+                                           :type "search"
+                                           :aria-label (str "Filter " (name col))
+                                           :placeholder (str "Filter " (name col) " (expr)")
+                                           :title "Enter a value or a Clojure expression (e.g. #(> % 10))"
+                                           :value (get filters col "")
+                                           :on-change #(rf/dispatch [::set-filter id col (.. % -target -value)])}]]]))
                         visible-columns)]
                  ;; Data Rows
                  (map (fn [row]
@@ -1188,21 +1305,25 @@
           :wiki-key :datasets
           :editor [:div {:class "flex flex-col space-y-4 h-full"}
                    ;; Format selection
-                   (into [:div {:class "flex flex-row space-x-2"}]
+                   (into [:div {:role "group" :aria-label "Export format" :class "flex flex-row space-x-2"}]
                          (map (fn [f]
                                 ^{:key f}
-                                [c/button {:size :xs
+                                [c/button {:type "button"
+                                           :size :xs
+                                           :aria-pressed (= fmt f)
                                            :class (if (= fmt f) (str t/bg-button-primary " text-white") "")
                                            :on-click #(reset! export-state {:fmt f :struct (formats/default-structure f)})}
                                  (formats/label f)]))
                          formats/dataset-export-formats)
 
                    ;; Structure selection
-                   (into [:div {:class "flex flex-row items-baseline space-x-2"}
+                   (into [:div {:role "group" :aria-label "Export structure" :class "flex flex-row items-baseline space-x-2"}
                           [:span {:class (str "text-sm " t/text-primary)} "Structure:"]]
                          (map (fn [s]
                                 ^{:key s}
-                                [c/button {:size :xs
+                                [c/button {:type "button"
+                                           :size :xs
+                                           :aria-pressed (= struct s)
                                            :disabled (not (contains? supported-structures s))
                                            :class (if (= struct s)
                                                     (str t/bg-button-primary " text-white")
@@ -1221,11 +1342,13 @@
                                          (:vfs-path dataset)
                                          (str "/data/" (duckdb/sanitize-table-name clean-stem) "." export-ext))]
                       [l/flex-row {:class "items-center gap-2"}
-                       [c/button {:size :xs
+                       [c/button {:type "button"
+                                  :size :xs
                                   :title (str "Save export to VFS: " vfs-out-path)
                                   :on-click #(rf/dispatch [::save-dataset-to-vfs (:id dataset) vfs-out-path preview])}
                         "Save to VFS"]
-                       [c/button {:class (str t/bg-button-primary " text-white")
+                       [c/button {:type "button"
+                                  :class (str t/bg-button-primary " text-white")
                                   :on-click #(io/download-file preview filename (formats/mime-type fmt))}
                         "Download"]])]
 
@@ -1268,7 +1391,7 @@
                                        ".sql"))
               status-cls      (case status
                                 :ready        "bg-green-900/50 text-green-300 border-green-700/60"
-                                :initializing "bg-yellow-900/50 text-yellow-300 border-yellow-700/60 animate-pulse"
+                                :initializing "bg-yellow-900/50 text-yellow-300 border-yellow-700/60"
                                 :error        "bg-red-900/50 text-red-300 border-red-700/60"
                                 "bg-black/30 text-gray-300 border-gray-700")
               status-lbl      (case status
@@ -1280,7 +1403,8 @@
               col-names       (or (seq (:column-names result)) (mapv name cols))
               rows            (:rows result)
               max-preview     200
-              shown-rows      (take max-preview rows)]
+              shown-rows      (take max-preview rows)
+              caption-id      "datasets-duckdb-result-caption"]
           [l/flex-col {:class "space-y-3 p-4 flex-grow overflow-hidden"}
            ;; Toolbar
            [l/flex-row {:class (str "flex-wrap gap-2 items-center justify-between " t/bg-toolbar " p-2 rounded shadow-sm")}
@@ -1293,19 +1417,23 @@
                [:span {:class (str "text-xs font-mono px-2 py-0.5 rounded bg-black/20 " t/text-accent)
                        :title "Synced VFS SQL file"}
                 sql-vfs-path])
-             (when loading?
-               [:span {:class "text-xs text-yellow-400 animate-pulse"} "Running..."])]
+             (when (or loading? (= status :initializing))
+               [:span {:role "status" :class "inline-flex items-center gap-2 text-xs text-yellow-400"}
+                [:progress {:aria-label (if (= status :initializing) "Loading DuckDB-WASM" "Running DuckDB SQL query")
+                            :class "w-16 h-2"}]
+                [:span (if (= status :initializing) "Loading WASM..." "Running...")]])]
             [l/flex-row {:class "flex-wrap items-center gap-2"}
-             [c/button {:size :xs
+             [c/button {:type "button"
+                        :size :xs
                         :disabled loading?
                         :on-click #(rf/dispatch [::duckdb-sync-active])}
               "Sync Table"]
-             [:label {:class (str "text-xs px-2 py-1 rounded cursor-pointer transition-colors "
+             [:label {:class (str "text-xs px-2 py-1 rounded cursor-pointer transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 "
                                   t/bg-button-xs " " t/bg-button-xs-hover " " t/text-button)}
               "Load CSV to DuckDB"
               [:input {:type "file"
                        :accept ".csv,.tsv,text/csv"
-                       :class "hidden"
+                       :class "sr-only"
                        :on-change (fn [e]
                                     (let [target (.-target e)
                                           files  (.-files target)
@@ -1314,15 +1442,18 @@
                                       (when file
                                         (rf/dispatch [::duckdb-import-csv-file file]))
                                       (set! (.-value target) "")))}]]
-             [c/button {:size :xs
+             [c/button {:type "button"
+                        :size :xs
                         :disabled loading?
                         :on-click #(rf/dispatch [::duckdb-summarize])}
               "SUMMARIZE (WASM)"]
-             [c/button {:size :xs
+             [c/button {:type "button"
+                        :size :xs
                         :title (str "Save SQL to VFS: " target-sql-path)
                         :on-click #(rf/dispatch [::save-sql-to-vfs target-sql-path])}
               "Save SQL → VFS"]
-             [c/button {:size :xs
+             [c/button {:type "button"
+                        :size :xs
                         :variant :primary
                         :disabled loading?
                         :on-click #(rf/dispatch [::duckdb-run-query])}
@@ -1334,7 +1465,8 @@
               [:span {:class t/text-muted} "Registered:"]
               (for [[tname info] tables]
                 ^{:key tname}
-                [:button {:class (str "px-2 py-0.5 rounded font-mono border " t/border-subtle " "
+                [:button {:type "button"
+                          :class (str "px-2 py-0.5 rounded font-mono border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 " t/border-subtle " "
                                       t/bg-card " hover:opacity-90")
                           :title "Load SELECT preview for this table"
                           :on-click #(rf/dispatch [::duckdb-set-sql
@@ -1351,7 +1483,8 @@
 
            ;; Error Display
            (when error
-             [:div {:class "p-2.5 rounded border border-red-500/60 bg-red-950/40 text-red-200 text-xs font-mono whitespace-pre-wrap"}
+             [:div {:role "alert"
+                    :class "p-2.5 rounded border border-red-500/60 bg-red-950/40 text-red-200 text-xs font-mono whitespace-pre-wrap"}
               error])
 
            ;; Results Area
@@ -1368,26 +1501,33 @@
                   [:span {:class t/text-muted}
                    (str "(showing first " max-preview " rows)")])]
                [l/flex-row {:class "items-center gap-2"}
-                [c/button {:size :xs
+                [c/button {:type "button"
+                           :size :xs
                            :on-click #(rf/dispatch [::duckdb-save-result-as-dataset])}
                  "Save Result as Dataset"]
-                [c/button {:size :xs
+                [c/button {:type "button"
+                           :size :xs
                            :on-click #(rf/dispatch [::duckdb-send-to-portal])}
                  "Send to Portal"]]]
 
-              [c/table-container {:class "flex-grow overflow-auto"}
+              [:div {:tab-index 0
+                     :role "region"
+                     :aria-labelledby caption-id
+                     :class (str "flex-grow overflow-auto " t/bg-table-body " rounded shadow-md border " t/border-subtle " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2")}
                [c/table {}
-                [c/thead {}
+                [:caption {:id caption-id :class "sr-only"}
+                 (str "DuckDB SQL results for " active-tbl " (" (:row-count result (count rows)) " rows)")]
+                [c/thead {:class (str "sticky top-0 z-10 " t/bg-table-head)}
                  (into [c/tr {}]
                        (map-indexed (fn [idx cname]
                                       ^{:key idx}
-                                      [c/th {} cname])
+                                      [c/th {:scope "col"} cname])
                                     col-names))]
                 (into [c/tbody {}]
                       (map-indexed
                        (fn [ridx row]
                          ^{:key ridx}
-                         (into [c/tr {}]
+                         (into [c/tr {:class "[content-visibility:auto] [contain-intrinsic-size:auto_none_auto_32px]"}]
                                (map-indexed (fn [cidx col]
                                               ^{:key cidx}
                                               [c/td {:class "font-mono text-xs"}
@@ -1404,45 +1544,82 @@
   Returns:
     vector: A hiccup vector."
   [dataset]
-  (let [view-tab-sub (rf/subscribe [::view-tab])]
+  (let [view-tab-sub    (rf/subscribe [::view-tab])
+        confirm-delete? (r/atom false)]
     (fn [dataset]
       (let [active-sub-tab @view-tab-sub
             view-mode      (or active-sub-tab (get-in dataset [:view-state :mode] :table))
             switch-mode!   (fn [mode]
                              (rf/dispatch [::set-view-tab nil])
-                             (rf/dispatch [::update-view-state (:id dataset) :mode mode]))]
+                             (rf/dispatch [::update-view-state (:id dataset) :mode mode]))
+            del-title-id   "datasets-view-delete-title"]
         [l/flex-col {:class "h-full min-h-0 overflow-hidden"}
+         [datasets-native-dialog {:open? @confirm-delete?
+                                  :title-id del-title-id
+                                  :on-close #(reset! confirm-delete? false)}
+          [:h1 {:id del-title-id :class (str "text-lg font-bold mb-2 " t/text-accent)}
+           "Delete Dataset"]
+          [:p {:class (str "text-sm mb-4 " t/text-secondary)}
+           (str "Delete dataset '" (:name dataset) "'? This cannot be undone.")]
+          [:form {:method "dialog" :class "flex justify-end gap-2"}
+           [c/button {:type "button"
+                      :size :sm
+                      :auto-focus true
+                      :on-click #(reset! confirm-delete? false)}
+            "Cancel"]
+           [c/button {:type "button"
+                      :size :sm
+                      :variant :danger
+                      :on-click (fn []
+                                  (rf/dispatch [::remove-dataset-item (:id dataset)])
+                                  (reset! confirm-delete? false))}
+            "Delete"]]]
+
          [l/flex-row {:class (str "justify-between " t/bg-toolbar " p-2 rounded shadow-sm m-4 mt-3 mb-0 shrink-0")}
           [l/flex-row {:class "items-baseline space-x-4"}
-           [:input {:class (str "text-2xl font-bold bg-transparent " t/text-accent " border-b border-transparent "
-                                t/border-focus-accent " " t/outline-none)
+           [:input {:aria-label "Dataset name"
+                    :class (str "text-2xl font-bold bg-transparent " t/text-accent " border-b border-transparent "
+                                t/border-focus-accent " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded")
                     :value (:name dataset)
                     :on-change #(rf/dispatch [::update-dataset-name (:id dataset) (.. % -target -value)])}]
            [:span {:class (str t/text-secondary " text-sm")} (str (count (:data dataset)) " rows")]]
 
           [l/flex-row {:class "space-x-2 items-center"}
            ;; View Toggles
-           [:div {:class "flex rounded bg-black/20 p-1 space-x-1"}
-            [c/button {:size :xs
+           [:div {:role "group"
+                  :aria-label "Dataset view mode"
+                  :class "flex rounded bg-black/20 p-1 space-x-1"}
+            [c/button {:type "button"
+                       :size :xs
+                       :aria-pressed (= view-mode :table)
                        :class (if (= view-mode :table) (str t/bg-button-primary " text-white") "opacity-50 hover:opacity-100")
                        :on-click #(switch-mode! :table)}
              "Table"]
-            [c/button {:size :xs
+            [c/button {:type "button"
+                       :size :xs
+                       :aria-pressed (= view-mode :portal)
                        :class (if (= view-mode :portal) (str t/bg-button-primary " text-white") "opacity-50 hover:opacity-100")
                        :on-click #(switch-mode! :portal)}
              "Portal"]
-            [c/button {:size :xs
+            [c/button {:type "button"
+                       :size :xs
+                       :aria-pressed (= view-mode :export)
                        :class (if (= view-mode :export) (str t/bg-button-primary " text-white") "opacity-50 hover:opacity-100")
                        :on-click #(switch-mode! :export)}
              "Export"]
-            [c/button {:size :xs
+            [c/button {:type "button"
+                       :size :xs
+                       :aria-pressed (= view-mode :sql)
                        :class (if (= view-mode :sql) (str t/bg-button-primary " text-white") "opacity-50 hover:opacity-100")
                        :on-click #(switch-mode! :sql)}
              "SQL (WASM)"]]
 
-           [c/button {:class (str t/bg-button-danger " " t/bg-button-danger-hover " " t/text-button-primary)
-                      :on-click #(rf/dispatch [::remove-dataset-item (:id dataset)])}
-            [c/dustbin-icon {:class "w-5 h-5"}]]]]
+           [c/button {:type "button"
+                      :aria-label (str "Delete dataset " (:name dataset))
+                      :title (str "Delete dataset " (:name dataset))
+                      :class (str "min-w-6 min-h-6 " t/bg-button-danger " " t/bg-button-danger-hover " " t/text-button-primary)
+                      :on-click #(reset! confirm-delete? true)}
+            [c/dustbin-icon {:class "w-5 h-5" :aria-hidden "true"}]]]]
 
          (case view-mode
            :portal [:div {:class "flex-1 min-h-0 overflow-hidden"} [portal-panel dataset]]
@@ -1457,100 +1634,137 @@
     id (string): The dataset ID.
     ds (map): The dataset map.
     active-id (string): The currently active dataset ID.
+    on-request-delete (fn, optional): Callback invoked with [id ds] to confirm delete.
 
   Returns:
     vector: A hiccup vector."
-  [id ds active-id]
+  [id ds active-id & [on-request-delete]]
   (let [editing? (r/atom false)
         temp-name (r/atom (:name ds))]
-    (fn [id ds active-id]
+    (fn [id ds active-id & [on-request-delete]]
       (let [active? (= id active-id)]
         (if @editing?
-          [:div {:class (str "p-2 rounded " t/bg-input " border " t/border-focus " flex items-center space-x-2")}
-           [c/input {:class "flex-grow h-6 text-sm py-0"
-                     :value @temp-name
-                     :auto-focus true
-                     :on-change #(reset! temp-name (.. % -target -value))
-                     :on-key-down #(case (.-key %)
-                                     "Enter" (do (rf/dispatch [::update-dataset-name id @temp-name])
-                                                 (reset! editing? false))
-                                     "Escape" (do (reset! temp-name (:name ds))
-                                                  (reset! editing? false))
-                                     nil)}]
-           [c/button {:size :xs
-                      :on-click #(do (rf/dispatch [::update-dataset-name id @temp-name])
-                                     (reset! editing? false))} "Save"]]
-          [:div {:class (str "group flex items-center justify-between py-2 px-2.5 rounded cursor-pointer transition-colors text-xs font-medium "
-                             (if active?
-                               (str t/bg-card " " t/text-accent " shadow-sm")
-                               (str t/text-primary " " t/bg-item-hover)))
-                 :title (or (:vfs-path ds) (:name ds))
-                 :on-click #(rf/dispatch [::select-dataset-item id])}
-           [:div {:class "flex items-center gap-1.5 min-w-0 flex-grow"}
+          [:li {:class (str "p-2 rounded " t/bg-input " border " t/border-focus)}
+           [:form {:class "flex items-center space-x-2"
+                   :on-submit (fn [e]
+                                (.preventDefault e)
+                                (rf/dispatch [::update-dataset-name id @temp-name])
+                                (reset! editing? false))}
+            [c/input {:class "flex-grow h-6 text-sm py-0"
+                      :aria-label (str "Rename dataset " (:name ds))
+                      :value @temp-name
+                      :auto-focus true
+                      :on-change #(reset! temp-name (.. % -target -value))
+                      :on-key-down (fn [e]
+                                     (when-not (.-isComposing e)
+                                       (case (.-key e)
+                                         "Escape" (do (reset! temp-name (:name ds))
+                                                      (reset! editing? false))
+                                         nil)))}]
+            [c/button {:type "submit"
+                       :size :xs} "Save"]]]
+          [:li {:class (str "group flex items-center justify-between rounded transition-colors text-xs font-medium "
+                            (if active?
+                              (str t/bg-card " " t/text-accent " shadow-sm")
+                              (str t/text-primary " " t/bg-item-hover)))}
+           [:button {:type "button"
+                     :aria-current (when active? "true")
+                     :title (or (:vfs-path ds) (:name ds))
+                     :class "flex items-center gap-1.5 min-w-0 flex-grow text-left py-2 px-2.5 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                     :on-click #(rf/dispatch [::select-dataset-item id])}
             (when (:vfs-path ds)
               [:span {:class (str "text-[10px] shrink-0 opacity-75 " t/text-secondary)
                       :aria-hidden "true"}
                "📄"])
             [:span {:class "truncate"} (:name ds)]]
-           [:div {:class (str "flex space-x-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0 "
+           [:div {:class (str "flex items-center space-x-1 pr-1.5 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 touch-visible transition-opacity shrink-0 "
                               (when active? "opacity-100"))}
             ;; Rename button
             [:button {:type "button"
-                      :class (str "p-1 rounded hover:" t/bg-button-hover " text-xs")
-                      :title "Rename"
-                      :on-click (fn [e]
-                                  (.stopPropagation e)
+                      :class (str "p-1 min-w-6 min-h-6 flex items-center justify-center rounded hover:" t/bg-button-hover " text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2")
+                      :title (str "Rename dataset " (:name ds))
+                      :aria-label (str "Rename dataset " (:name ds))
+                      :on-click (fn [_]
                                   (reset! temp-name (:name ds))
                                   (reset! editing? true))}
-             "✎"]
+             [:span {:aria-hidden "true"} "✎"]]
             ;; Delete button
             [:button {:type "button"
-                      :class (str "p-1 rounded hover:" t/bg-button-danger-hover " hover:text-white text-xs")
-                      :title "Delete"
-                      :on-click (fn [e]
-                                  (.stopPropagation e)
-                                  (when (js/confirm (str "Delete dataset '" (:name ds) "'?"))
+                      :class (str "p-1 min-w-6 min-h-6 flex items-center justify-center rounded hover:" t/bg-button-danger-hover " hover:text-white text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2")
+                      :title (str "Delete dataset " (:name ds))
+                      :aria-label (str "Delete dataset " (:name ds))
+                      :on-click (fn [_]
+                                  (if on-request-delete
+                                    (on-request-delete id ds)
                                     (rf/dispatch [::remove-dataset-item id])))}
-             [c/dustbin-icon]]]])))))
+             [c/dustbin-icon {:aria-hidden "true"}]]]])))))
 
 (defn dataset-list-section
   "Renders the loaded datasets section embedded inside `workspace-explorer`."
   []
-  (let [state-sub (rf/subscribe [::dataset-list-state])]
+  (let [state-sub     (rf/subscribe [::dataset-list-state])
+        delete-target (r/atom nil)]
     (fn []
-      (let [{:keys [items active-id]} @state-sub]
+      (let [{:keys [items active-id]} @state-sub
+            [del-id del-ds] @delete-target
+            del-title-id "datasets-section-delete-title"]
         [:div {:class (str "w-full border-t " t/border-subtle " " t/bg-sidebar " flex flex-col p-2.5 gap-2")}
+         [datasets-native-dialog {:open? (some? @delete-target)
+                                  :title-id del-title-id
+                                  :on-close #(reset! delete-target nil)}
+          [:h1 {:id del-title-id :class (str "text-lg font-bold mb-2 " t/text-accent)}
+           "Delete Dataset"]
+          [:p {:class (str "text-sm mb-4 " t/text-secondary)}
+           (str "Delete dataset '" (:name del-ds) "'?")]
+          [:form {:method "dialog" :class "flex justify-end gap-2"}
+           [c/button {:type "button"
+                      :size :sm
+                      :auto-focus true
+                      :on-click #(reset! delete-target nil)}
+            "Cancel"]
+           [c/button {:type "button"
+                      :size :sm
+                      :variant :danger
+                      :on-click (fn []
+                                  (when del-id
+                                    (rf/dispatch [::remove-dataset-item del-id]))
+                                  (reset! delete-target nil))}
+            "Delete"]]]
+
          [:div {:class "flex items-center justify-between"}
           [:span {:class (str "text-[11px] font-bold uppercase tracking-wider " t/text-accent)}
            "Datasets"]
           [c/help-button
            {:href (nav/get-wiki-url :datasets)
             :title "Help: Datasets"
-            :class "!p-1 !w-5 !h-5 opacity-50 hover:opacity-100"}]]
+            :class "!p-1 min-w-6 min-h-6 opacity-50 hover:opacity-100"}]]
 
          ;; Persistence Controls
          [l/flex-row {:class "gap-1.5"}
-          [c/button {:size :xs
+          [c/button {:type "button"
+                     :size :xs
                      :class (str "flex-1 " t/bg-button " " t/bg-button-hover)
                      :title "Save all datasets to browser storage"
                      :on-click #(rf/dispatch [::wp/save-datasets])}
            "Save All"]
-          [c/button {:size :xs
+          [c/button {:type "button"
+                     :size :xs
                      :class (str "flex-1 " t/bg-button " " t/bg-button-hover)
                      :title "Load datasets from browser storage"
                      :on-click #(rf/dispatch [::wp/load-datasets])}
            "Load All"]]
 
-         [c/button {:size :xs
+         [c/button {:type "button"
+                    :size :xs
                     :class (str "w-full " t/bg-button " " t/bg-button-hover " justify-center")
                     :on-click #(rf/dispatch [::activate-new-dataset])}
           "+ New Dataset"]
 
-         [:div {:class "space-y-1"}
-          (if (seq items)
+         (if (seq items)
+           [:ul {:class "space-y-1"}
             (for [[id ds] items]
-              ^{:key id} [dataset-list-item id ds active-id])
-            [:div {:class (str "text-xs " t/text-muted " italic px-1 py-1")} "No datasets"])]]))))
+              ^{:key id} [dataset-list-item id ds active-id #(reset! delete-target [%1 %2])])]
+           [:div {:class (str "text-xs " t/text-muted " italic px-1 py-1")} "No datasets"])]))))
 
 (defn dataset-list
   "Renders the sidebar list of datasets.
@@ -1558,38 +1772,67 @@
   Returns:
     vector: A hiccup vector."
   []
-  (let [state-sub (rf/subscribe [::dataset-list-state])]
+  (let [state-sub     (rf/subscribe [::dataset-list-state])
+        delete-target (r/atom nil)]
     (fn []
-      (let [{:keys [items active-id]} @state-sub]
-        [:div {:class (str "h-full w-full " t/bg-sidebar " flex flex-col p-4 border-r border-[#3f3f3f]")}
+      (let [{:keys [items active-id]} @state-sub
+            [del-id del-ds] @delete-target
+            del-title-id "datasets-list-delete-title"]
+        [:div {:class (str "h-full w-full " t/bg-sidebar " flex flex-col p-4 border-r " t/border-main)}
+         [datasets-native-dialog {:open? (some? @delete-target)
+                                  :title-id del-title-id
+                                  :on-close #(reset! delete-target nil)}
+          [:h1 {:id del-title-id :class (str "text-lg font-bold mb-2 " t/text-accent)}
+           "Delete Dataset"]
+          [:p {:class (str "text-sm mb-4 " t/text-secondary)}
+           (str "Delete dataset '" (:name del-ds) "'?")]
+          [:form {:method "dialog" :class "flex justify-end gap-2"}
+           [c/button {:type "button"
+                      :size :sm
+                      :auto-focus true
+                      :on-click #(reset! delete-target nil)}
+            "Cancel"]
+           [c/button {:type "button"
+                      :size :sm
+                      :variant :danger
+                      :on-click (fn []
+                                  (when del-id
+                                    (rf/dispatch [::remove-dataset-item del-id]))
+                                  (reset! delete-target nil))}
+            "Delete"]]]
+
          [:div {:class (str "pb-4 border-b " t/border-main " flex flex-col gap-2")}
           [c/section-header "Datasets"
            [c/help-button
             {:href (nav/get-wiki-url :datasets)
              :title "Help: Datasets"
-             :class "!p-1 !w-5 !h-5 opacity-50 hover:opacity-100"}]]
+             :class "!p-1 min-w-6 min-h-6 opacity-50 hover:opacity-100"}]]
 
           ;; Persistence Controls
           [l/flex-row {:class "gap-2"}
-           [c/button {:size :xs
+           [c/button {:type "button"
+                      :size :xs
                       :class (str "flex-1 " t/bg-button " " t/bg-button-hover)
                       :title "Save all datasets to browser storage"
                       :on-click #(rf/dispatch [::wp/save-datasets])}
             "Save All"]
-           [c/button {:size :xs
+           [c/button {:type "button"
+                      :size :xs
                       :class (str "flex-1 " t/bg-button " " t/bg-button-hover)
                       :title "Load datasets from browser storage"
                       :on-click #(rf/dispatch [::wp/load-datasets])}
             "Load All"]]
 
-          [c/button {:size :xs
+          [c/button {:type "button"
+                     :size :xs
                      :class (str "w-full " t/bg-button " " t/bg-button-hover " justify-center")
                      :on-click #(rf/dispatch [::activate-new-dataset])}
            "+ New Dataset"]]
-         [:div {:class "flex-grow overflow-y-auto pt-4 space-y-1"}
+         [:div {:class "flex-grow overflow-y-auto pt-4"}
           (if (seq items)
-            (for [[id ds] items]
-              ^{:key id} [dataset-list-item id ds active-id])
+            [:ul {:class "space-y-1"}
+             (for [[id ds] items]
+               ^{:key id} [dataset-list-item id ds active-id #(reset! delete-target [%1 %2])])]
             [:div {:class (str "text-sm " t/text-muted " italic p-2")} "No datasets"])]]))))
 
 (defn- sql-standalone-view

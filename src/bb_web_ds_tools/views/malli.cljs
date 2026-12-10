@@ -439,16 +439,19 @@
    (get db ::mobile-view-mode :editor)))
 
 (defn mobile-view-toggle [mode set-mode-fn]
-  [:div {:class "flex flex-row space-x-4 p-2 md:hidden justify-center bg-[#2d2d2d] border-b border-[#3f3f3f]"}
-   [:label {:class "flex items-center space-x-2 cursor-pointer"}
-    [:input {:type "radio"
+  [:fieldset {:class (str "flex flex-row space-x-4 p-2 md:hidden justify-center border-0 border-b m-0 " t/bg-toolbar " " t/border-main)}
+   [:legend {:class "sr-only"} "Mobile view mode"]
+   [:label {:for "malli-mobile-view-editor" :class "flex items-center space-x-2 cursor-pointer"}
+    [:input {:id "malli-mobile-view-editor"
+             :type "radio"
              :name "malli-mobile-view-mode"
              :checked (= mode :editor)
              :on-change #(set-mode-fn :editor)
              :class "form-radio text-blue-600"}]
     [:span "Editor"]]
-   [:label {:class "flex items-center space-x-2 cursor-pointer"}
-    [:input {:type "radio"
+   [:label {:for "malli-mobile-view-portal" :class "flex items-center space-x-2 cursor-pointer"}
+    [:input {:id "malli-mobile-view-portal"
+             :type "radio"
              :name "malli-mobile-view-mode"
              :checked (= mode :portal)
              :on-change #(set-mode-fn :portal)
@@ -529,31 +532,63 @@
                         (nil? output) ""
                         (string? output) output
                         :else (c-malli/pretty-print-str output))
-            disabled? (or (str/blank? out-str) (str/blank? save-path))]
+            disabled? (or (str/blank? out-str) (str/blank? save-path))
+            input-id  (str "malli-output-vfs-path-" (str/replace (str/lower-case (or title "output")) #"[^a-z0-9]+" "-"))]
         [:div {:class "flex-1 min-w-0 w-full h-full flex flex-col overflow-hidden"}
          [:div {:class (str "flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 border-b shrink-0 "
                             t/border-main " " t/bg-toolbar)}
-          [:span {:class (str "text-xs font-semibold " t/text-accent)}
+          [:h2 {:class (str "text-xs font-semibold " t/text-accent)}
            (or title "Output")]
-          [:div {:class "flex items-center gap-1.5"}
-           [:input {:type "text"
+          [:form {:class "flex items-center gap-1.5"
+                  :on-submit (fn [e]
+                               (.preventDefault e)
+                               (when-not disabled?
+                                 (rf/dispatch [::vfs-state/create-file-from-buffer
+                                               {:path save-path
+                                                :content out-str}])))}
+           [:label {:for input-id :class "sr-only"}
+            (str (or title "Output") " VFS path")]
+           [:input {:id input-id
+                    :type "text"
                     :aria-label (str (or title "Output") " VFS path")
                     :class (str "w-44 text-xs py-0.5 px-2 min-h-[24px] font-mono rounded border "
                                 t/bg-input " " t/text-primary " " t/border-default " "
-                                t/border-focus " focus-visible:outline focus-visible:outline-2")
+                                t/border-focus " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2")
                     :value (or @path-input default-path "")
                     :on-change #(reset! path-input (.. % -target -value))}]
-           [c/button {:type "button"
+           [c/button {:type "submit"
                       :size :xs
                       :disabled disabled?
-                      :title (str "Save " (or title "output") " to Workspace VFS")
-                      :on-click #(rf/dispatch [::vfs-state/create-file-from-buffer
-                                               {:path save-path
-                                                :content out-str}])}
+                      :title (str "Save " (or title "output") " to Workspace VFS")}
             "Save Output → VFS"]]]
          [:div {:class "flex-1 min-h-0 relative w-full overflow-hidden"}
           [:div {:class "absolute inset-0"}
            [portal-panel output]]]]))))
+
+(defn- dataset-loader-picker
+  "Select a dataset into local state and load it on explicit button click."
+  [datasets]
+  (r/with-let [selected-id (r/atom "")]
+    [:div {:class "flex items-center space-x-2"}
+     [:label {:for "malli-load-dataset-select"
+              :class (str "text-xs " t/text-secondary)}
+      "Load:"]
+     [c/select {:id "malli-load-dataset-select"
+                :class "py-1 px-2 text-sm"
+                :value @selected-id
+                :on-change #(reset! selected-id (.. % -target -value))}
+      [:option {:value ""} "Select Dataset..."]
+      (for [[id ds] datasets]
+        ^{:key id}
+        [:option {:value id} (:name ds)])]
+     [c/button {:type "button"
+                :size :sm
+                :disabled (str/blank? @selected-id)
+                :on-click (fn []
+                            (when-not (str/blank? @selected-id)
+                              (rf/dispatch [:malli/load-dataset @selected-id])
+                              (reset! selected-id "")))}
+      "Load"]]))
 
 (defn get-inference-props
   "Generates props for the unified view in Inference mode."
@@ -571,41 +606,47 @@
         fmt         (or input-format :edn)]
     {:actions [:<>
                [l/flex-row {:class "space-x-2 items-center flex-wrap gap-y-2"}
-                [c/button {:size :sm
-                           :variant (if (= fmt :edn) :primary nil)
-                           :on-click #(rf/dispatch [:malli/set-input-format :edn])} "EDN"]
-                [c/button {:size :sm
-                           :variant (if (= fmt :csv) :primary nil)
-                           :on-click #(rf/dispatch [:malli/set-input-format :csv])} "CSV"]
-                [c/button {:size :sm
-                           :variant (if (= fmt :tsv) :primary nil)
-                           :on-click #(rf/dispatch [:malli/set-input-format :tsv])} "TSV"]
-                [c/button {:size :sm
-                           :variant (if (= fmt :json) :primary nil)
-                           :on-click #(rf/dispatch [:malli/set-input-format :json])} "JSON"]
-                [c/button {:size :sm
-                           :variant (if (= fmt :yaml) :primary nil)
-                           :on-click #(rf/dispatch [:malli/set-input-format :yaml])} "YAML"]
+                [:div {:role "group" :aria-label "Input format" :class "flex items-center space-x-2"}
+                 [c/button {:type "button"
+                            :size :sm
+                            :aria-pressed (= fmt :edn)
+                            :variant (if (= fmt :edn) :primary nil)
+                            :on-click #(rf/dispatch [:malli/set-input-format :edn])} "EDN"]
+                 [c/button {:type "button"
+                            :size :sm
+                            :aria-pressed (= fmt :csv)
+                            :variant (if (= fmt :csv) :primary nil)
+                            :on-click #(rf/dispatch [:malli/set-input-format :csv])} "CSV"]
+                 [c/button {:type "button"
+                            :size :sm
+                            :aria-pressed (= fmt :tsv)
+                            :variant (if (= fmt :tsv) :primary nil)
+                            :on-click #(rf/dispatch [:malli/set-input-format :tsv])} "TSV"]
+                 [c/button {:type "button"
+                            :size :sm
+                            :aria-pressed (= fmt :json)
+                            :variant (if (= fmt :json) :primary nil)
+                            :on-click #(rf/dispatch [:malli/set-input-format :json])} "JSON"]
+                 [c/button {:type "button"
+                            :size :sm
+                            :aria-pressed (= fmt :yaml)
+                            :variant (if (= fmt :yaml) :primary nil)
+                            :on-click #(rf/dispatch [:malli/set-input-format :yaml])} "YAML"]]
                 (when (seq datasets)
-                  [:div {:class "flex items-center space-x-2"}
-                   [:span {:class (str "text-xs " t/text-secondary)} "Load:"]
-                   [c/select {:class "py-1 px-2 text-sm"
-                              :on-change #(rf/dispatch [:malli/load-dataset (.. % -target -value)])
-                              :value ""}
-                    [:option {:value ""} "Select Dataset..."]
-                    (for [[id ds] datasets]
-                      [:option {:key id :value id} (:name ds)])]])
+                  [dataset-loader-picker datasets])
 
                 [:div {:class "flex items-center gap-1 ml-2"}
-                 [:span {:class "text-xs"} "Max Enum:"]
-                 [c/input {:type "number"
+                 [:label {:for "malli-max-enum-input" :class "text-xs"} "Max Enum:"]
+                 [c/input {:id "malli-max-enum-input"
+                           :type "number"
                            :class "w-16 py-1 px-2 text-sm"
                            :min "1"
                            :max "100"
                            :value (or max-enum-values 10)
                            :on-change #(rf/dispatch [:malli/set-max-enum-values (.. % -target -value)])}]]
 
-                [c/button {:size :sm
+                [c/button {:type "button"
+                           :size :sm
                            :variant :primary
                            :on-click #(rf/dispatch [:malli/infer-schema])} "Infer Schema"]
 
@@ -642,8 +683,9 @@
                [l/flex-row {:class "items-center gap-2 flex-wrap"}
                 ;; Samples count
                 [:div {:class "flex items-center gap-1"}
-                 [:span {:class "text-xs"} "Samples:"]
-                 [c/input {:type "number"
+                 [:label {:for "malli-gen-samples-input" :class "text-xs"} "Samples:"]
+                 [c/input {:id "malli-gen-samples-input"
+                           :type "number"
                            :class "w-16 py-1 px-2 text-sm"
                            :min "1"
                            :max "100"
@@ -651,17 +693,20 @@
                            :on-change #(rf/dispatch [:malli/set-generation-samples (.. % -target -value)])}]]
                 ;; Format selection
                 [:div {:class "flex items-center gap-1"}
-                 [:span {:class "text-xs"} "Format:"]
-                 [c/select {:class "py-1 px-2 text-sm"
+                 [:label {:for "malli-gen-format-select" :class "text-xs"} "Format:"]
+                 [c/select {:id "malli-gen-format-select"
+                            :class "py-1 px-2 text-sm"
                             :value fmt
                             :on-change #(rf/dispatch [:malli/set-generation-format (keyword (.. % -target -value))])}
                   [:option {:value "edn"} "EDN"]
                   [:option {:value "json"} "JSON"]]]
                 ;; Generate Button
-                [c/button {:size :sm
+                [c/button {:type "button"
+                           :size :sm
                            :variant :primary
                            :on-click #(rf/dispatch [:malli/parse-schema-and-generate])} "Generate"]
-                [c/button {:size :sm
+                [c/button {:type "button"
+                           :size :sm
                            :on-click #(rf/dispatch [:malli/save-dataset])} "Save to Datasets"]
 
                 [:div {:class (str "ml-4 text-xs " t/text-secondary " hidden md:block")}
@@ -707,12 +752,14 @@
                       "scratch:val-data")]
     {:actions [:<>
                [l/flex-row {:class "items-center gap-2 flex-wrap"}
-                [c/button {:size :sm
+                [c/button {:type "button"
+                           :size :sm
                            :variant :primary
                            :on-click #(rf/dispatch [:malli/validate])} "Validate"]
                 [:div {:class "flex items-center gap-1"}
-                 [:span {:class "text-xs"} "Data Format:"]
-                 [c/select {:class "py-1 px-2 text-sm"
+                 [:label {:for "malli-val-data-format-select" :class "text-xs"} "Data Format:"]
+                 [c/select {:id "malli-val-data-format-select"
+                            :class "py-1 px-2 text-sm"
                             :aria-label "Validation data format"
                             :value (name fmt)
                             :on-change #(rf/dispatch [:malli/set-input-format (keyword (.. % -target -value))])}
@@ -726,7 +773,7 @@
      :title (if schema-vfs? "Schema (EDN · VFS)" "Schema (EDN)")
      :wiki-key :malli
      :editor [:div {:class "flex flex-col h-full"}
-              [:div {:class "flex-grow flex flex-col h-1/2 border-b border-[#3f3f3f]"}
+              [:div {:class (str "flex-grow flex flex-col h-1/2 border-b " t/border-main)}
                ^{:key schema-key}
                [editor/monaco-editor
                 {:value schema-val
@@ -737,8 +784,9 @@
                                 (rf/dispatch [::vfs-state/write-file active-path val]))
                               (rf/dispatch [:malli/update-schema-text val]))}]]
               [:div {:class "flex-grow flex flex-col h-1/2"}
-               [c/label (str "Data to Validate (" (formats/label fmt) ")"
-                             (when data-vfs? " · VFS"))]
+               [:h2 {:class (str "block text-sm font-medium " t/text-secondary " mb-2")}
+                (str "Data to Validate (" (formats/label fmt) ")"
+                     (when data-vfs? " · VFS"))]
                [:div {:class "flex-grow rounded overflow-hidden"}
                 ^{:key data-key}
                 [editor/monaco-editor
@@ -762,7 +810,8 @@
                       (str active-path ":json-schema")
                       "scratch:json-schema")]
     {:actions [:<>
-               [c/button {:size :sm
+               [c/button {:type "button"
+                          :size :sm
                           :variant :primary
                           :on-click #(rf/dispatch [:malli/transform-json])} "Transform to JSON Schema"]]
      :title "Schema (EDN)"

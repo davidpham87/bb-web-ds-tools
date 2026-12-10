@@ -21,6 +21,8 @@ docs/assets/*.task
 docs/blogs
 docs/css/xterm.css
 docs/js/**/*.js
+!docs/js/monaco-env.js
+!docs/js/theme-init.js
 docs/js/**/*.ts
 docs/js/*.wasm
 docs/js/compiled/

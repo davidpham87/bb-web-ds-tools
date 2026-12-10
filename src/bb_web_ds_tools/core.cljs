@@ -113,6 +113,12 @@
          db))
      db)))
 
+(rf/reg-fx
+ :set-document-title
+ (fn [title]
+   (when (exists? js/document)
+     (set! (.-title js/document) title))))
+
 (rf/reg-event-fx
  ::navigated
  (fn [{:keys [db]} [_ match]]
@@ -120,6 +126,13 @@
          tab          (get-in match [:parameters :path :tab])
          state-str    (get-in match [:query-params :state])
          tab-spec     (get tab-routes route-name)
+         label        (or (get-in match [:data :label])
+                          (get-route-label route-name))
+         doc-title    (if (or (nil? route-name)
+                              (= route-name :landing-page)
+                              (str/blank? label))
+                        "BB Web DS Tools"
+                        (str label " | BB Web DS Tools"))
          dispatches   (cond-> []
                         state-str
                         (conj [::load-shared-state state-str])
@@ -128,6 +141,7 @@
                         (conj [(:event tab-spec)
                                (if tab (keyword tab) (:default tab-spec))]))]
      {:db (assoc db :current-route match)
+      :set-document-title doc-title
       :dispatch-n dispatches})))
 
 (defn on-navigate
@@ -216,10 +230,10 @@
         label         (or (get-in current-route [:data :label])
                           (get-route-label active-tab-id))
         landing-page? (= active-tab-id :landing-page)]
-    [:div {:class (str "flex flex-col h-screen w-full overflow-hidden " t/bg-page " " t/text-primary)}
+    [:div {:class (str "flex flex-col h-dvh w-full overflow-hidden " t/bg-page " " t/text-primary)}
      [nav/top-bar {:active-label label
                    :active-route active-tab-id}]
-     [layout/main {}
+     [layout/main {:id "main-content" :tab-index -1}
       [:div {:class (str "flex-grow relative h-full "
                          (if landing-page? "overflow-y-auto" "overflow-hidden"))}
        (when current-route
@@ -257,7 +271,7 @@
 
   (rf/dispatch-sync [::initialize-db])
   (rf/dispatch [::vfs-state/initialize])
-  (rf/dispatch [::theme-events/set-theme :zenburn])
+  (rf/dispatch [::theme-events/init-theme])
   (rf/dispatch [::settings-events/initialize])
   (-> (compression/init!)
       (.catch (fn [e] (js/console.warn "Zstd-WASM init failed, using lz-string fallback:" e))))

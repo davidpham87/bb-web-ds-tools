@@ -36,20 +36,55 @@
         [viewer value])
       value)}))
 
+(defn- set-portal-iframe-title!
+  [^js container]
+  (when container
+    (when-let [^js iframe (.querySelector container "iframe")]
+      (set! (.-title iframe) "Portal Data Inspector"))))
+
+(defn- open-portal-in-container!
+  [container theme]
+  (when container
+    (p/open {:launcher :iframe
+             :iframe-parent container
+             :theme (keyword "portal.colors" (name (or theme :zenburn)))})
+    (set-portal-iframe-title! container)
+    (when (exists? js/requestAnimationFrame)
+      (js/requestAnimationFrame #(set-portal-iframe-title! container)))))
+
 (defn portal-frame
   "Renders a div that acts as the container for the Portal iframe.
 
   Returns:
     vector: A hiccup vector representing the portal container."
   []
-  (let [current-theme @(rf/subscribe [::theme-events/current-theme])]
-    [:div {:class "w-full"
-           :style {:height "100%" :margin 0 :padding 0}
-           :ref (fn [el]
-                  (when el
-                    (p/open {:launcher :iframe
-                             :iframe-parent el
-                             :theme (keyword "portal.colors" (name current-theme))})))}]))
+  (let [container-ref (atom nil)
+        last-theme    (atom nil)
+        theme-sub     (rf/subscribe [::theme-events/current-theme])]
+    (r/create-class
+     {:display-name "portal-frame"
+      :component-did-mount
+      (fn [_]
+        (let [theme @theme-sub]
+          (reset! last-theme theme)
+          (open-portal-in-container! @container-ref theme)))
+      :component-did-update
+      (fn [_ _]
+        (let [theme @theme-sub]
+          (when (not= theme @last-theme)
+            (reset! last-theme theme)
+            (open-portal-in-container! @container-ref theme))))
+      :component-will-unmount
+      (fn [_]
+        (reset! container-ref nil)
+        (reset! last-theme nil))
+      :reagent-render
+      (fn []
+        ;; Deref ensures theme changes trigger component-did-update
+        @theme-sub
+        [:div {:class "w-full"
+               :style {:height "100%" :margin 0 :padding 0}
+               :ref #(reset! container-ref %)}])})))
 
 (defn portal-panel
   "A Reagent component that renders a Portal inspector and automatically submits data to it.

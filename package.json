@@ -36,15 +36,18 @@
         "shadow-cljs": "3.5.15",
         "storybook": "8.6.19",
         "style-loader": "^4.0.0",
+        "tailwindcss": "^3.4.17",
         "webpack": "^5.103.0",
         "webpack-cli": "^7.3.3"
     },
     "scripts": {
-        "build": "npm install && npx shadow-cljs release app && npx webpack --config-name app",
+        "build:css": "tailwindcss -i docs/css/tailwind-input.css -o docs/css/tailwind.css --minify",
+        "build": "npm install && npm run build:css && npx shadow-cljs release app && npx webpack --config-name app",
         "test": "npx shadow-cljs compile test && npx webpack --config-name test && cp node_modules/@bokuweb/zstd-wasm/dist/web/zstd.wasm target/test/zstd.wasm && karma start --single-run",
         "storybook": "storybook dev -p 6006",
         "build-storybook": "storybook build",
         "dev-stories": "npx shadow-cljs watch stories",
+        "update-docs-gifs": "node scripts/generate_doc_gifs.mjs",
         "postinstall": "mkdir -p docs/js/libs/vs docs/css docs/js/libs/monaco-esm && cp -r node_modules/monaco-editor/min/vs/* docs/js/libs/vs/ && cp -r node_modules/monaco-editor/esm/* docs/js/libs/monaco-esm/ && cp node_modules/@sqlite.org/sqlite-wasm/dist/index.mjs docs/js/libs/sqlite3.js && cp node_modules/@sqlite.org/sqlite-wasm/dist/sqlite3.wasm docs/js/libs/ && cp node_modules/@bokuweb/zstd-wasm/dist/web/zstd.wasm docs/js/libs/zstd.wasm"
     }
 }

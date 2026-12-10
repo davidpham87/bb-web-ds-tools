@@ -157,6 +157,8 @@
     vector: A hiccup vector."
   [& [_]]
   (let [loading? @(rf/subscribe [::loading?])
+        ready?   @(rf/subscribe [::ready?])
+        error    @(rf/subscribe [::error])
         code     @(rf/subscribe [::code])
         mac-os?  @(rf/subscribe [::mac-os?])]
     [tool-view
@@ -165,12 +167,26 @@
       :editor [editor/monaco-editor
                {:value code
                 :language "r"
+                :aria-label "R (WebR) code editor"
                 :options {:rulers [80] :lineNumbers "off"}
                 :on-change #(rf/dispatch [::set-code %])
                 :on-mount #(editor/setup-editor-actions % mac-os? (fn [code] (rf/dispatch [::run-code code])))}]
-      :actions [:<>
-                (when loading? [:div {:class t/text-accent} "Loading WebR..."])
-                [c/button {:on-click #(rf/dispatch [::run-code code])} "Eval"]]}]))
+      :actions [:div {:class "flex items-center gap-2"}
+                (when loading?
+                  [:div {:class (str "flex items-center gap-1.5 text-xs " t/text-accent)
+                         :role "status"
+                         :aria-live "polite"}
+                   [:progress {:aria-label "Loading WebR runtime"
+                               :class "w-16 h-1.5"}]
+                   [:span "Loading WebR..."]])
+                (when error
+                  [:div {:role "alert"
+                         :class (str "text-xs " t/text-danger)}
+                   (str error)])
+                [c/button {:type "button"
+                           :disabled (boolean (or loading? (not ready?)))
+                           :on-click #(rf/dispatch [::run-code code])}
+                 (if loading? "Loading..." "Eval")]]}]))
 
 (defn panel
   "Main component for the R REPL view. Initializes state on mount and syncs R datasets on unmount.

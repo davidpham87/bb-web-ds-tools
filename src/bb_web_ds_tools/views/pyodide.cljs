@@ -204,12 +204,24 @@ chart.to_html()")
             :editor [editor/monaco-editor
                      {:value code
                       :language "python"
+                      :aria-label "Python (Pyodide) code editor"
                       :options {:rulers [80] :lineNumbers "off"}
                       :on-change #(rf/dispatch [::set-code %])
                       :on-mount #(editor/setup-editor-actions
                                   % mac-os?
                                   (fn [c] (rf/dispatch [::run-code c])))}]
-            :actions [c/button {:on-click #(rf/dispatch [::run-code code])} "Run"]}]))})))
+            :actions [:div {:class "flex items-center gap-2"}
+                      (when loading?
+                        [:div {:class (str "flex items-center gap-1.5 text-xs " t/text-accent)
+                               :role "status"
+                               :aria-live "polite"}
+                         [:progress {:aria-label "Loading Pyodide runtime"
+                                     :class "w-16 h-1.5"}]
+                         [:span "Loading Pyodide..."]])
+                      [c/button {:type "button"
+                                 :disabled (boolean (or loading? (not ready?)))
+                                 :on-click #(rf/dispatch [::run-code code])}
+                       (if loading? "Loading..." "Run")]]}]))})))
 
 (defn panel
   "Main component for the Pyodide view. Initializes on mount.

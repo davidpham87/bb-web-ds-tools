@@ -52,7 +52,7 @@
        :last-prop norm-prop
        :pending   []})))
 
-(defn- build-editor-options [value lang theme settings options]
+(defn- build-editor-options [value lang theme settings options aria-label]
   (merge
    {:value (or value "")
     :language lang
@@ -63,7 +63,9 @@
     :scrollBeyondLastLine false
     :fontFamily "'Source Code Pro', monospace"
     :fontSize (:font-size settings 14)
-    :wordWrap (:word-wrap settings "off")}
+    :wordWrap (:word-wrap settings "off")
+    :ariaLabel (or aria-label "Code editor")
+    :accessibilitySupport "auto"}
    options))
 
 (defn monaco-editor
@@ -74,6 +76,7 @@
     props (map): Props for the editor. Keys:
       - :value (string): Code content.
       - :language (string): Language mode.
+      - :aria-label (string): Accessible label for the editor.
       - :options (map): Monaco editor options.
       - :on-change (fn/vec): Callback or event vector.
       - :on-mount (fn): Callback(editor-instance).
@@ -96,11 +99,11 @@
       (fn [this]
         (try
           (let [{:keys [value mode language options on-focus
-                        on-blur on-mount on-change]} (r/props this)
+                        on-blur on-mount on-change aria-label]} (r/props this)
                 node @container-ref
                 lang (resolve-language language mode)
                 settings @global-settings
-                init-opts (build-editor-options value lang @current-theme settings options)
+                init-opts (build-editor-options value lang @current-theme settings options aria-label)
                 editor (when node (monaco/editor.create node (clj->js init-opts)))]
             (when editor
               (reset! editor-instance editor)
@@ -108,7 +111,8 @@
               (reset! sync-state {:last-prop (normalize-value value) :pending []})
               (reset! last-options (merge options
                                           {:fontSize (:font-size settings)
-                                           :wordWrap (:word-wrap settings)}))
+                                           :wordWrap (:word-wrap settings)
+                                           :ariaLabel (or aria-label (:ariaLabel options) "Code editor")}))
 
               (when on-mount
                 (on-mount editor))
@@ -138,7 +142,7 @@
 
       :component-did-update
       (fn [this _]
-        (let [{:keys [value language mode options on-change]} (r/props this)
+        (let [{:keys [value language mode options on-change aria-label]} (r/props this)
               editor ^js @editor-instance
               settings @global-settings]
           (reset! on-change-ref on-change)
@@ -173,7 +177,8 @@
             ;; Only update Monaco options when they actually changed
             (let [new-options (merge options
                                      {:fontSize (:font-size settings)
-                                      :wordWrap (:word-wrap settings)})]
+                                      :wordWrap (:word-wrap settings)
+                                      :ariaLabel (or aria-label (:ariaLabel options) "Code editor")})]
               (when (not= new-options @last-options)
                 (reset! last-options new-options)
                 (.updateOptions editor (clj->js new-options)))))))
@@ -196,9 +201,12 @@
           @current-theme
           @global-settings
           [:div.editor-wrapper
-           {:ref #(reset! container-ref %)
-            :class class
-            :style (merge {:width "100%" :height "100%"} style)}]))})))
+           {:class (str "relative " class)
+            :style (merge {:width "100%" :height "100%"} style)}
+           [:div {:ref #(reset! container-ref %)
+                  :style {:width "100%" :height "100%"}}]
+           [:p {:class "sr-only"}
+            "Press Ctrl+M to toggle Tab key moving focus out of the editor."]]))})))
 
 ;; Shared Editor Utilities
 

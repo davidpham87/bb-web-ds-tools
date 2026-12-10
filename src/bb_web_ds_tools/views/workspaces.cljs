@@ -86,6 +86,56 @@
 ;; Workspace Bar (Create / Switch / Rename / Delete / Export / Import / Reset)
 ;; ---------------------------------------------------------------------------
 
+(defn- confirm-dialog
+  "Native modal <dialog> for confirming destructive workspace actions."
+  [{:keys [open? title message confirm-label on-confirm on-cancel]}]
+  (let [dialog-ref (atom nil)
+        sync-open! (fn [is-open?]
+                     (when-let [^js el @dialog-ref]
+                       (if is-open?
+                         (when-not (.-open el)
+                           (if (.-showModal el)
+                             (.showModal el)
+                             (.setAttribute el "open" "")))
+                         (when (.-open el)
+                           (if (.-close el)
+                             (.close el)
+                             (.removeAttribute el "open"))))))]
+    (r/create-class
+     {:display-name "workspace-confirm-dialog"
+      :component-did-mount
+      (fn [this]
+        (sync-open! (:open? (r/props this))))
+      :component-did-update
+      (fn [this _]
+        (sync-open! (:open? (r/props this))))
+      :reagent-render
+      (fn [{:keys [open? title message confirm-label on-confirm on-cancel]}]
+        (let [title-id "workspace-confirm-dialog-title"]
+          [:dialog {:ref #(reset! dialog-ref %)
+                    :aria-labelledby title-id
+                    :on-close #(when open? (on-cancel))
+                    :on-cancel (fn [e]
+                                 (.preventDefault e)
+                                 (on-cancel))
+                    :class (str "m-auto p-6 rounded shadow-xl border w-full max-w-md backdrop:bg-black/60 "
+                                t/bg-card " " t/text-primary " " t/border-default)}
+           [:h1 {:id title-id :class (str "text-lg font-bold mb-2 " t/text-accent)}
+            (or title "Confirm Action")]
+           [:p {:class (str "text-sm mb-4 " t/text-secondary)} message]
+           [:form {:method "dialog"
+                   :class "flex justify-end gap-2"}
+            [c/button {:type "button"
+                       :size :sm
+                       :auto-focus true
+                       :on-click on-cancel}
+             "Cancel"]
+            [c/button {:type "button"
+                       :size :sm
+                       :variant :danger
+                       :on-click on-confirm}
+             (or confirm-label "Confirm")]]]))})))
+
 (defn- workspace-bar []
   (r/with-let [creating? (r/atom false)
                renaming? (r/atom false)
@@ -93,32 +143,48 @@
                new-ws-name (r/atom "")
                new-ws-desc (r/atom "")
                rename-val (r/atom "")
-               import-text (r/atom "")]
+               import-text (r/atom "")
+               confirm-action (r/atom nil)]
     (let [workspaces @(rf/subscribe [::vfs-state/workspaces])
           active-ws  @(rf/subscribe [::vfs-state/active-workspace])
           active-id  (:workspace/id active-ws)
           stats      @(rf/subscribe [::vfs-state/workspace-stats])
-          error-msg  @(rf/subscribe [::vfs-state/error])]
+          error-msg  @(rf/subscribe [::vfs-state/error])
+          pending    @confirm-action]
       [:div {:class (str "border-b " t/border-main " " t/bg-toolbar " px-4 py-2 space-y-2 shrink-0")}
+       [confirm-dialog
+        {:open? (some? pending)
+         :title (:title pending)
+         :message (:message pending)
+         :confirm-label (:confirm-label pending)
+         :on-cancel #(reset! confirm-action nil)
+         :on-confirm (fn []
+                       (when-let [f (:on-confirm pending)]
+                         (f))
+                       (reset! confirm-action nil))}]
        [:div {:class "flex flex-wrap items-center gap-2"}
         [:span {:class (str "text-xs uppercase tracking-wider font-semibold " t/text-muted)}
          "Workspace:"]
 
         ;; Workspace pills (clear visual indicator that switching changes visible files)
-        [:div {:class "flex flex-wrap items-center gap-1.5"}
+        [:div {:role "group"
+               :aria-label "Workspaces"
+               :class "flex flex-wrap items-center gap-1.5"}
          (for [ws workspaces]
            (let [ws-id   (:workspace/id ws)
                  active? (= ws-id active-id)]
              ^{:key ws-id}
              [:button
               {:type "button"
-               :class (str "px-3 py-1 rounded text-xs font-medium transition-colors border "
+               :aria-pressed active?
+               :class (str "px-3 py-1 rounded text-xs font-medium transition-colors border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 "
                            (if active?
                              (str t/bg-button-primary " " t/text-button-primary " " t/border-accent)
                              (str t/bg-input " " t/text-primary " " t/border-default " " t/bg-item-hover)))
                :on-click #(rf/dispatch [::vfs-state/switch-workspace ws-id])
                :title (or (:workspace/description ws) (:workspace/name ws))}
-              (str "📂 " (:workspace/name ws))]))]
+              [:span {:aria-hidden "true"} "📂 "]
+              (:workspace/name ws)]))]
 
         [:div {:class "flex-grow"}]
 
@@ -148,7 +214,11 @@
           [c/button {:type "button"
                      :size :xs
                      :class (str t/bg-button-danger " " t/bg-button-danger-hover " " t/text-button-primary)
-                     :on-click #(rf/dispatch [::vfs-state/delete-workspace active-id])}
+                     :on-click #(reset! confirm-action
+                                        {:title "Delete Workspace"
+                                         :message (str "Delete workspace '" (:workspace/name active-ws) "' and all its files?")
+                                         :confirm-label "Delete"
+                                         :on-confirm (fn [] (rf/dispatch [::vfs-state/delete-workspace active-id]))})}
            "Delete"])
         [c/button {:type "button"
                    :size :xs
@@ -165,63 +235,80 @@
                    :size :xs
                    :title "Reset demo workspaces"
                    :aria-label "Reset demo workspaces"
-                   :on-click #(rf/dispatch [::vfs-state/reset-starter])}
-         "↺ Reset"]]
+                   :on-click #(reset! confirm-action
+                                      {:title "Reset Demo Workspaces"
+                                       :message "Reset all workspaces back to the starter demo files? Unsaved changes will be lost."
+                                       :confirm-label "Reset"
+                                       :on-confirm (fn [] (rf/dispatch [::vfs-state/reset-starter]))})}
+         [:span {:aria-hidden "true"} "↺ "] "Reset"]]
 
        ;; Inline Create Workspace Form
        (when @creating?
-         [:div {:class (str "flex flex-wrap items-center gap-2 p-2 rounded border " t/border-default " " t/bg-card)}
-          [c/input {:class "w-48 text-xs py-1"
+         [:form {:class (str "flex flex-wrap items-center gap-2 p-2 rounded border " t/border-default " " t/bg-card)
+                 :on-submit (fn [e]
+                              (.preventDefault e)
+                              (rf/dispatch [::vfs-state/create-workspace @new-ws-name @new-ws-desc])
+                              (reset! creating? false))}
+          [:label {:for "ws-create-name" :class "sr-only"} "Workspace name"]
+          [c/input {:id "ws-create-name"
+                    :class "w-48 text-xs py-1"
                     :placeholder "Workspace name..."
                     :value @new-ws-name
                     :auto-focus true
                     :on-change #(reset! new-ws-name (.. % -target -value))
-                    :on-key-down #(when (= "Enter" (.-key %))
-                                    (rf/dispatch [::vfs-state/create-workspace @new-ws-name @new-ws-desc])
+                    :on-key-down #(when (and (not (.-isComposing %)) (= "Escape" (.-key %)))
                                     (reset! creating? false))}]
-          [c/input {:class "w-64 text-xs py-1"
+          [:label {:for "ws-create-desc" :class "sr-only"} "Workspace description (optional)"]
+          [c/input {:id "ws-create-desc"
+                    :class "w-64 text-xs py-1"
                     :placeholder "Description (optional)"
                     :value @new-ws-desc
                     :on-change #(reset! new-ws-desc (.. % -target -value))}]
-          [c/button {:type "button"
+          [c/button {:type "submit"
                      :size :xs
-                     :class (str t/bg-button-primary " " t/text-button-primary)
-                     :on-click #(do (rf/dispatch [::vfs-state/create-workspace @new-ws-name @new-ws-desc])
-                                    (reset! creating? false))}
+                     :class (str t/bg-button-primary " " t/text-button-primary)}
            "Create"]
           [c/button {:type "button" :size :xs :on-click #(reset! creating? false)} "Cancel"]])
 
        ;; Inline Rename Workspace Form
        (when (and @renaming? active-ws)
-         [:div {:class (str "flex items-center gap-2 p-2 rounded border " t/border-default " " t/bg-card)}
-          [c/input {:class "w-56 text-xs py-1"
+         [:form {:class (str "flex items-center gap-2 p-2 rounded border " t/border-default " " t/bg-card)
+                 :on-submit (fn [e]
+                              (.preventDefault e)
+                              (rf/dispatch [::vfs-state/rename-workspace active-id @rename-val])
+                              (reset! renaming? false))}
+          [:label {:for "ws-rename-name" :class "sr-only"} "New workspace name"]
+          [c/input {:id "ws-rename-name"
+                    :class "w-56 text-xs py-1"
                     :value @rename-val
                     :auto-focus true
                     :on-change #(reset! rename-val (.. % -target -value))
-                    :on-key-down #(when (= "Enter" (.-key %))
-                                    (rf/dispatch [::vfs-state/rename-workspace active-id @rename-val])
+                    :on-key-down #(when (and (not (.-isComposing %)) (= "Escape" (.-key %)))
                                     (reset! renaming? false))}]
-          [c/button {:type "button"
+          [c/button {:type "submit"
                      :size :xs
-                     :class (str t/bg-button-primary " " t/text-button-primary)
-                     :on-click #(do (rf/dispatch [::vfs-state/rename-workspace active-id @rename-val])
-                                    (reset! renaming? false))}
+                     :class (str t/bg-button-primary " " t/text-button-primary)}
            "Save"]
           [c/button {:type "button" :size :xs :on-click #(reset! renaming? false)} "Cancel"]])
 
        ;; Inline Import EDN Snapshot Form
        (when @importing?
-         [:div {:class (str "flex flex-col gap-2 p-2 rounded border " t/border-default " " t/bg-card)}
-          [:textarea {:class (str "w-full h-24 text-xs font-mono p-2 rounded border " t/bg-input " " t/text-primary " " t/border-default)
+         [:form {:class (str "flex flex-col gap-2 p-2 rounded border " t/border-default " " t/bg-card)
+                 :on-submit (fn [e]
+                              (.preventDefault e)
+                              (rf/dispatch [::vfs-state/import-workspace-edn @import-text])
+                              (reset! importing? false))}
+          [:label {:for "ws-import-edn" :class (str "text-xs font-medium " t/text-secondary)}
+           "Workspace EDN Snapshot"]
+          [:textarea {:id "ws-import-edn"
+                      :class (str "w-full h-24 text-xs font-mono p-2 rounded border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 " t/bg-input " " t/text-primary " " t/border-default)
                       :placeholder "Paste exported .workspace.edn snapshot here..."
                       :value @import-text
                       :on-change #(reset! import-text (.. % -target -value))}]
           [:div {:class "flex items-center gap-2"}
-           [c/button {:type "button"
+           [c/button {:type "submit"
                       :size :xs
-                      :class (str t/bg-button-primary " " t/text-button-primary)
-                      :on-click #(do (rf/dispatch [::vfs-state/import-workspace-edn @import-text])
-                                     (reset! importing? false))}
+                      :class (str t/bg-button-primary " " t/text-button-primary)}
             "Import as New Workspace"]
            [c/button {:type "button" :size :xs :on-click #(reset! importing? false)} "Cancel"]]])
 
@@ -233,9 +320,9 @@
           [:span error-msg]
           [:button {:type "button"
                     :aria-label "Dismiss error"
-                    :class "ml-2 font-bold"
+                    :class "ml-2 font-bold min-w-6 min-h-6 flex items-center justify-center rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                     :on-click #(rf/dispatch [::vfs-state/clear-error])}
-           "✕"]])])))
+           [:span {:aria-hidden "true"} "✕"]]])])))
 
 ;; ---------------------------------------------------------------------------
 ;; Runtime Badge (Tab Bar Slot)
@@ -302,7 +389,7 @@
                         (reset! creating? false))))]
       [:div {:class (str "h-full w-full flex flex-col items-center justify-center p-6 text-center "
                          t/bg-page " " t/text-muted " space-y-4")}
-       [:div {:class "text-3xl"} "📂"]
+       [:div {:class "text-3xl" :aria-hidden "true"} "📂"]
        [:div {:class "space-y-1 max-w-md"}
         [:h2 {:class (str "text-base font-semibold " t/text-primary)}
          "No file tab open"]
@@ -310,22 +397,25 @@
          "Select a file from the Explorer sidebar (Ctrl+B to toggle) or create a new file to start editing."]]
 
        (if @creating?
-         [:div {:class (str "flex flex-wrap items-center justify-center gap-2 p-3 rounded border "
-                            t/border-default " " t/bg-card)}
-          [c/input {:class "w-60 text-xs py-1 font-mono"
+         [:form {:class (str "flex flex-wrap items-center justify-center gap-2 p-3 rounded border "
+                             t/border-default " " t/bg-card)
+                 :on-submit (fn [e]
+                              (.preventDefault e)
+                              (submit!))}
+          [:label {:for "ws-empty-new-file" :class "sr-only"} "New workspace file path"]
+          [c/input {:id "ws-empty-new-file"
+                    :class "w-60 text-xs py-1 font-mono"
                     :aria-label "New workspace file path"
                     :placeholder "/scripts/untitled.clj"
                     :auto-focus true
                     :value @new-path
                     :on-change #(reset! new-path (.. % -target -value))
-                    :on-key-down #(case (.-key %)
-                                    "Enter" (do (.preventDefault %) (submit!))
-                                    "Escape" (do (.preventDefault %) (reset! creating? false))
-                                    nil)}]
-          [c/button {:type "button"
+                    :on-key-down #(when (and (not (.-isComposing %)) (= "Escape" (.-key %)))
+                                    (.preventDefault %)
+                                    (reset! creating? false))}]
+          [c/button {:type "submit"
                      :size :xs
-                     :variant :primary
-                     :on-click submit!}
+                     :variant :primary}
            "Create"]
           [c/button {:type "button"
                      :size :xs
@@ -349,6 +439,7 @@
   []
   (r/with-let [renaming?     (r/atom false)
                rename-target (r/atom "")
+               copy-target   (r/atom "")
                last-path     (atom nil)]
     (let [entry      (resolve-active-entry)
           workspaces @(rf/subscribe [::vfs-state/workspaces])
@@ -362,7 +453,7 @@
         (let [path (:file/path entry)]
           [:div {:class (str "h-full w-full p-6 " t/bg-page " " t/text-primary " space-y-4")}
            [:div {:class "flex items-center gap-2"}
-            [:span {:class "text-xl"} "📁"]
+            [:span {:class "text-xl" :aria-hidden "true"} "📁"]
             [:h2 {:class (str "text-lg font-mono font-bold " t/text-accent)} path]]
            [:p {:class (str "text-xs " t/text-muted)}
             "Directory in the active workspace. Use '+ File' or '+ Dir' in the Explorer sidebar to add entries inside this folder."]])
@@ -380,13 +471,14 @@
           (when (not= @last-path path)
             (reset! last-path path)
             (reset! renaming? false)
-            (reset! rename-target path))
+            (reset! rename-target path)
+            (reset! copy-target ""))
           [:div {:class (str "flex-1 min-h-0 h-full w-full flex flex-col " t/bg-page)}
            ;; File Header & Tool Bridges
            [:div {:class (str "flex flex-wrap items-center justify-between gap-2 px-4 py-2 border-b shrink-0 "
                               t/border-main " " t/bg-toolbar)}
             [:div {:class "flex flex-wrap items-center gap-2 min-w-0"}
-             [:span (ws-shell/entry-icon entry)]
+             [:span {:aria-hidden "true"} (ws-shell/entry-icon entry)]
              [:span {:class (str "font-mono text-sm font-bold truncate " t/text-accent)} path]
              [:span {:class (str "text-xs font-mono font-semibold px-2 py-0.5 rounded border "
                                  t/border-default " " t/bg-card " " t/text-accent)}
@@ -407,23 +499,24 @@
 
              ;; Rename / Move inline control
              (if @renaming?
-               [:div {:class "flex items-center gap-1"}
-                [c/input {:class "w-44 text-xs py-0.5 px-2 font-mono"
+               [:form {:class "flex items-center gap-1"
+                       :on-submit (fn [e]
+                                    (.preventDefault e)
+                                    (rf/dispatch [::vfs-state/move-entry path @rename-target])
+                                    (reset! renaming? false))}
+                [:label {:for "ws-file-rename-path" :class "sr-only"} "Rename file path"]
+                [c/input {:id "ws-file-rename-path"
+                          :class "w-44 text-xs py-0.5 px-2 font-mono"
                           :aria-label "Rename file path"
                           :value @rename-target
                           :auto-focus true
                           :on-change #(reset! rename-target (.. % -target -value))
-                          :on-key-down #(case (.-key %)
-                                          "Enter" (do (.preventDefault %)
-                                                      (rf/dispatch [::vfs-state/move-entry path @rename-target])
-                                                      (reset! renaming? false))
-                                          "Escape" (do (.preventDefault %) (reset! renaming? false))
-                                          nil)}]
-                [c/button {:type "button"
+                          :on-key-down #(when (and (not (.-isComposing %)) (= "Escape" (.-key %)))
+                                          (.preventDefault %)
+                                          (reset! renaming? false))}]
+                [c/button {:type "submit"
                            :size :xs
-                           :variant :primary
-                           :on-click #(do (rf/dispatch [::vfs-state/move-entry path @rename-target])
-                                          (reset! renaming? false))}
+                           :variant :primary}
                  "Move"]
                 [c/button {:type "button" :size :xs :on-click #(reset! renaming? false)} "Cancel"]]
                [c/button {:type "button"
@@ -433,19 +526,28 @@
                                          (reset! renaming? true))}
                 "Rename"])
 
-             ;; Copy to another workspace
+             ;; Copy to another workspace (select + explicit Copy button)
              (when (seq other-wss)
-               [:select {:aria-label "Copy to workspace"
-                         :class (str "text-xs py-1 px-2 rounded border " t/bg-input " " t/text-primary " " t/border-default)
-                         :value ""
-                         :on-change (fn [e]
-                                      (let [target (.. e -target -value)]
-                                        (when (seq target)
-                                          (rf/dispatch [::vfs-state/copy-to-workspace path target]))))}
-                [:option {:value ""} "Copy to workspace..."]
-                (for [ws other-wss]
-                  ^{:key (:workspace/id ws)}
-                  [:option {:value (:workspace/id ws)} (:workspace/name ws)])])]]
+               [:div {:class "flex items-center gap-1"}
+                [:label {:for "ws-copy-target" :class "sr-only"} "Copy to workspace"]
+                [:select {:id "ws-copy-target"
+                          :aria-label "Copy to workspace"
+                          :class (str "text-xs py-1 px-2 rounded border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 "
+                                      t/bg-input " " t/text-primary " " t/border-default)
+                          :value @copy-target
+                          :on-change #(reset! copy-target (.. % -target -value))}
+                 [:option {:value ""} "Copy to workspace..."]
+                 (for [ws other-wss]
+                   ^{:key (:workspace/id ws)}
+                   [:option {:value (:workspace/id ws)} (:workspace/name ws)])]
+                [c/button {:type "button"
+                           :size :xs
+                           :disabled (str/blank? @copy-target)
+                           :on-click (fn []
+                                       (when-not (str/blank? @copy-target)
+                                         (rf/dispatch [::vfs-state/copy-to-workspace path @copy-target])
+                                         (reset! copy-target "")))}
+                 "Copy"]])]]
 
            ;; Live Monaco Editor keyed by file path for isolated undo history & syntax
            [:div {:class "flex-1 min-h-0 relative overflow-hidden"}

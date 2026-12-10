@@ -13,14 +13,16 @@
                        "py-2 px-4 text-sm font-bold rounded shadow-sm transition-all duration-200")
         color-classes (if disabled?
                         (str t/bg-button-disabled " " t/text-disabled " cursor-not-allowed")
-                        (case variant
-                          :primary (str t/bg-button-primary " " t/bg-button-primary-hover " " t/text-button-primary)
-                          :danger (str t/bg-button-danger " " t/bg-button-danger-hover " text-white")
-                          ;; Default
-                          (if (= size :xs)
-                            "" ;; xs handles its own colors usually or uses defaults above
-                            (str t/bg-button " " t/bg-button-hover " " t/text-button))))]
-    (str size-classes " " color-classes)))
+                        (str (case variant
+                               :primary (str t/bg-button-primary " " t/bg-button-primary-hover " " t/text-button-primary)
+                               :danger (str t/bg-button-danger " " t/bg-button-danger-hover " text-white")
+                               ;; Default
+                               (if (= size :xs)
+                                 "" ;; xs handles its own colors usually or uses defaults above
+                                 (str t/bg-button " " t/bg-button-hover " " t/text-button)))
+                             " active:scale-[0.98]"))]
+    (str size-classes " " color-classes
+         " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2")))
 
 (defn button
   "Renders a styled button component.
@@ -38,7 +40,8 @@
   (let [{:keys [variant disabled class size] :or {size :md}} props
         clean-props (dissoc props :variant :class :size)]
     (into [:button
-           (merge clean-props
+           (merge {:type "button"}
+                  clean-props
                   {:class (str (get-button-classes variant disabled size) " " class)})]
           children)))
 
@@ -63,20 +66,30 @@
       - :href (string): The URL.
       - :icon (hiccup): The icon SVG.
       - :title (string): Tooltip.
+      - :aria-label (string, optional): Accessible label (defaults to title).
       - :class (string): Extra classes.
 
   Returns:
     vector: A hiccup vector."
-  [{:keys [href icon title class]}]
+  [{:keys [href icon title aria-label class]}]
   [:a {:href href
        :target "_blank"
        :rel "noopener noreferrer"
-       :class (str "p-2 rounded hover:bg-white/10 transition-colors " t/text-secondary " hover:text-white flex items-center justify-center " class)
+       :aria-label (or aria-label title)
+       :class (str "p-2 min-w-6 min-h-6 rounded hover:bg-white/10 transition-colors " t/text-secondary
+                   " hover:text-white inline-flex items-center justify-center "
+                   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 " class)
        :title title}
    icon])
 
 (def help-icon
-  [:svg {:xmlns "http://www.w3.org/2000/svg" :fill "none" :viewBox "0 0 24 24" :stroke-width "1.5" :stroke "currentColor" :class "w-4 h-4"}
+  [:svg {:xmlns "http://www.w3.org/2000/svg"
+         :fill "none"
+         :viewBox "0 0 24 24"
+         :stroke-width "1.5"
+         :stroke "currentColor"
+         :aria-hidden "true"
+         :class "w-4 h-4"}
    [:path {:stroke-linecap "round" :stroke-linejoin "round" :d "M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z"}]])
 
 (defn help-button
@@ -86,15 +99,17 @@
     props (map): Props. Keys:
       - :href (string): The URL.
       - :title (string): Tooltip.
+      - :aria-label (string, optional): Accessible label.
       - :class (string): Extra classes.
 
   Returns:
     vector: A hiccup vector."
-  [{:keys [href title class]}]
+  [{:keys [href title aria-label class]}]
   [icon-button-link
    {:href href
     :title (or title "Help")
-    :class (or class "!p-1 !w-5 !h-5 opacity-50 hover:opacity-100 mb-2")
+    :aria-label (or aria-label title "Help")
+    :class (or class "p-1 min-w-6 min-h-6 opacity-70 hover:opacity-100 mb-2")
     :icon help-icon}])
 
 (defn input
@@ -120,7 +135,9 @@
                                           (.. e -target -checked)
                                           (.. e -target -value))]
                             (rf/dispatch (conj on-change-event new-val)))))]
-    [:input (merge {:class (str "w-full " t/bg-input " " t/text-primary " border " t/border-default " rounded px-2 py-1 " t/border-focus " " t/outline-none " " t/ring-focus " transition-colors " class)
+    [:input (merge {:class (str "w-full " t/bg-input " " t/text-primary " border " t/border-default
+                                " rounded px-2 py-1 " t/border-focus
+                                " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 transition-colors " class)
                     :type (or type "text")
                     :value value
                     :checked checked
@@ -147,7 +164,8 @@
                         (when on-change (on-change e))
                         (when on-change-event
                           (rf/dispatch (conj on-change-event (.. e -target -value)))))]
-    (into [:select (merge {:class (str t/bg-input " " t/text-primary " p-2 rounded border " t/border-default " " (:class props))
+    (into [:select (merge {:class (str t/bg-input " " t/text-primary " p-2 rounded border " t/border-default
+                                       " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 " (:class props))
                            :value (:value props)
                            :on-change handle-change}
                           (dissoc props :class :value :on-change :on-change-event))]
@@ -172,7 +190,9 @@
                         (when on-change-event
                           (rf/dispatch (conj on-change-event (.. e -target -value)))))]
     [:textarea
-     (merge {:class (str "w-full " t/bg-input " " t/text-primary " border " t/border-default " rounded p-4 font-mono text-sm " t/border-focus " " t/outline-none " focus:ring-1 " t/ring-focus " transition-colors " class)
+     (merge {:class (str "w-full " t/bg-input " " t/text-primary " border " t/border-default
+                         " rounded p-4 font-mono text-sm " t/border-focus
+                         " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 transition-colors " class)
              :value value
              :placeholder placeholder
              :on-change handle-change}
@@ -184,13 +204,20 @@
   Args:
     props (map): Props. Keys:
       - :content (string): The text content.
+      - :aria-label (string, optional): Accessible label for the region.
       - :class (string): CSS classes.
 
   Returns:
     vector: A hiccup vector."
-  [{:keys [content class]}]
-  [:pre {:class (str "w-full " t/bg-input " " t/text-code " border " t/border-subtle " rounded p-4 font-mono text-sm overflow-auto scrollbar-thin " class)}
-   content])
+  [{:keys [content class aria-label] :as props}]
+  [:pre (merge {:tab-index 0
+                :role "region"
+                :aria-label (or aria-label "Code output")
+                :class (str "w-full " t/bg-input " " t/text-code " border " t/border-subtle
+                            " rounded p-4 font-mono text-sm overflow-auto scrollbar-thin "
+                            "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 " class)}
+               (dissoc props :content :class :aria-label))
+   [:code content]])
 
 (defn card
   "Renders a card container component.
@@ -216,7 +243,11 @@
   Returns:
     vector: A hiccup vector."
   [props & children]
-  (into [:div {:class (str "overflow-x-auto " t/bg-table-body " rounded shadow-md border " t/border-subtle " " (:class props))}]
+  (into [:div (merge {:tab-index 0
+                      :role "region"
+                      :class (str "overflow-x-auto " t/bg-table-body " rounded shadow-md border " t/border-subtle
+                                  " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 " (:class props))}
+                     (dissoc props :class))]
         children))
 
 (defn table
@@ -285,7 +316,8 @@
   Returns:
     vector: A hiccup vector."
   [props & children]
-  (into [:th (merge {:class (str "px-3 py-2 text-left text-xs font-medium " t/text-accent " uppercase tracking-wider " (:class props))}
+  (into [:th (merge {:scope "col"
+                     :class (str "px-3 py-2 text-left text-xs font-medium " t/text-accent " uppercase tracking-wider " (:class props))}
                     (dissoc props :class))]
         children))
 
@@ -335,12 +367,17 @@
   "Renders a label element.
 
   Args:
+    props (map, optional): HTML attributes (e.g. :for, :class).
     text (string): The label text.
 
   Returns:
     vector: A hiccup vector."
-  [text]
-  [:label {:class (str "block text-sm font-medium " t/text-secondary " mb-2")} text])
+  ([text]
+   (label {} text))
+  ([props text]
+   [:label (merge {:class (str "block text-sm font-medium " t/text-secondary " mb-2 " (:class props))}
+                  (dissoc props :class))
+    text]))
 
 (defn dustbin-icon
   "Renders a trash/delete icon SVG.
@@ -351,7 +388,14 @@
   Returns:
     vector: A hiccup vector."
   [& [props]]
-  [:svg (merge {:xmlns "http://www.w3.org/2000/svg" :fill "none" :viewBox "0 0 24 24" :stroke-width "1.5" :stroke "currentColor" :class "w-4 h-4"} props)
+  [:svg (merge {:xmlns "http://www.w3.org/2000/svg"
+                :fill "none"
+                :viewBox "0 0 24 24"
+                :stroke-width "1.5"
+                :stroke "currentColor"
+                :aria-hidden "true"
+                :class "w-4 h-4"}
+               props)
    [:path {:stroke-linecap "round" :stroke-linejoin "round" :d "m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.052.68-.107 1.022-.166m-1.022.165L5.34 19.673a2.25 2.25 0 0 0 2.244 2.077H8.084a2.25 2.25 0 0 0 2.244-2.077L14.74 9m-6.42 10.668L9.26 9m9.968-3.21c-1.378-.225-2.776-.39-4.188-.475M6.887 5.79c1.378-.225 2.776-.39 4.188-.475m0 0V4.868a2.25 2.25 0 0 1 2.25-2.25h1.5a2.25 2.25 0 0 1 2.25 2.25v.912m-6 0h6m-6 0a48.11 48.11 0 0 1-3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"}]])
 
 (def nav-items
@@ -374,20 +418,26 @@
       - :tabs (seq): List of maps with :id, :label.
       - :active-tab-id (any): ID of active tab.
       - :on-change (fn): Callback(id).
+      - :aria-label (string, optional): Accessible label for the nav landmark.
       - :class (string): CSS classes.
 
   Returns:
     vector: A hiccup vector."
-  [{:keys [tabs active-tab-id on-change class]}]
-  (into [:div {:class (str "flex flex-row space-x-6 border-b " t/border-default " px-4 " t/bg-toolbar " shrink-0 " class)}]
+  [{:keys [tabs active-tab-id on-change aria-label class]}]
+  (into [:nav {:aria-label (or aria-label "Section")
+               :class (str "flex flex-row space-x-6 border-b " t/border-default " px-4 " t/bg-toolbar " shrink-0 overflow-x-auto " class)}]
         (map (fn [{:keys [id label]}]
-               ^{:key (str id)}
-               [:button {:class (str "py-3 font-medium transition-colors border-b-2 "
-                                     (if (= active-tab-id id)
-                                       (str t/border-accent " " t/text-accent)
-                                       (str "border-transparent " t/text-secondary " hover:opacity-100")))
-                         :on-click #(when on-change (on-change id))}
-                label]))
+               (let [active? (= active-tab-id id)]
+                 ^{:key (str id)}
+                 [:button {:type "button"
+                           :aria-current (when active? "page")
+                           :class (str "py-3 font-medium whitespace-nowrap transition-colors border-b-2 "
+                                       "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] "
+                                       (if active?
+                                         (str t/border-accent " " t/text-accent)
+                                         (str "border-transparent " t/text-secondary " hover:opacity-100")))
+                           :on-click #(when on-change (on-change id))}
+                  label])))
         tabs))
 
 (defn collapsible-card
@@ -405,21 +455,33 @@
   Returns:
     vector: A hiccup vector."
   [props & children]
-  (r/with-let [expanded? (r/atom (:default-expanded? props true))]
+  (r/with-let [expanded? (r/atom (:default-expanded? props true))
+               panel-id  (str "collapsible-card-" (random-uuid))]
     (let [{:keys [title class header-class body-class]} props]
       [:div {:class (str t/bg-card " rounded shadow-md " t/text-primary " " class)}
        ;; Header
-       [:div {:class (str "flex items-center justify-between px-4 py-3 cursor-pointer select-none "
-                          (when @expanded? (str "border-b " t/border-subtle))
-                          " " header-class)
-              :on-click #(swap! expanded? not)}
-        [:h3 {:class (str "font-bold text-sm " t/text-accent)} title]
-        [:button {:class (str "focus:outline-none transition-transform duration-200 "
-                              (if @expanded? "rotate-180" "rotate-0"))}
-         ;; Chevron down icon
-         [:svg {:xmlns "http://www.w3.org/2000/svg" :fill "none" :viewBox "0 0 24 24" :stroke-width "1.5" :stroke "currentColor" :class "w-4 h-4"}
+       [:h3 {:class "m-0"}
+        [:button {:type "button"
+                  :aria-expanded (boolean @expanded?)
+                  :aria-controls panel-id
+                  :class (str "w-full flex items-center justify-between px-4 py-3 text-left font-bold text-sm "
+                              t/text-accent " rounded-t "
+                              "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 "
+                              (when @expanded? (str "border-b " t/border-subtle))
+                              " " header-class)
+                  :on-click #(swap! expanded? not)}
+         [:span title]
+         [:svg {:xmlns "http://www.w3.org/2000/svg"
+                :fill "none"
+                :viewBox "0 0 24 24"
+                :stroke-width "1.5"
+                :stroke "currentColor"
+                :aria-hidden "true"
+                :class (str "w-4 h-4 shrink-0 transition-transform duration-200 "
+                            (if @expanded? "rotate-180" "rotate-0"))}
           [:path {:stroke-linecap "round" :stroke-linejoin "round" :d "m19.5 8.25-7.5 7.5-7.5-7.5"}]]]]
        ;; Body
        (when @expanded?
-         (into [:div {:class (str "p-4 " body-class)}]
+         (into [:div {:id panel-id
+                      :class (str "p-4 " body-class)}]
                children))])))
