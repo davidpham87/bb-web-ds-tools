@@ -11,7 +11,8 @@
   (println "  data    Data processing tools (datasets)")
   (println "  sql     SQL generation tools (honeysql)")
   (println "  schema  Schema tools (malli)")
-  (println "\nRun a command without subcommands to see help for that tool."))
+  (println "\nRun a command without subcommands to see help for that tool.")
+  {:ok? true})
 
 (def table
   ;; Datasets
@@ -37,4 +38,13 @@
     ;; Main Help
    [{:cmds [], :fn show-help}]))
 
-(defn -main [& args] (cli/dispatch table args))
+(defn -main
+  [& args]
+  (try
+    (let [res (cli/dispatch table args)]
+      (when (false? (:ok? res))
+        (System/exit 1)))
+    (catch Exception e
+      (binding [*out* *err*]
+        (println "Error:" (.getMessage e)))
+      (System/exit 1))))
