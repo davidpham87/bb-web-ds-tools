@@ -110,6 +110,16 @@
                        "/schemas/schema.edn")
         "/schemas/schema.edn"))))
 
+(defn- vfs-schema-bound?
+  [active-tab bind-target]
+  (or (#{:generation :json-schema} active-tab)
+      (and (= active-tab :validation) (not= bind-target :data))))
+
+(defn- vfs-data-bound?
+  [active-tab bind-target]
+  (or (= (or active-tab :inference) :inference)
+      (and (= active-tab :validation) (= bind-target :data))))
+
 ;; Helper for state extraction
 (defn get-malli-state
   "Extracts the malli view state from the application database.
@@ -120,20 +130,35 @@
   Returns:
     map: The extracted state containing schemas, inputs, and results."
   [db]
-  (let [user-input (get-in db [:user-input :malli :default])
-        component-state (::malli db)]
-    {:schema-text (:schema-text user-input)
-     :inference-input (:inference-input user-input)
-     :max-enum-values (get user-input :max-enum-values 10)
-     :generated-data (:generated-data component-state)
-     :inferred-schema (:inferred-schema component-state)
-     :input-fmt (get component-state :input-format :edn)
-     :samples (get component-state :generation-samples 1)
-     :generation-fmt (get component-state :generation-format :edn)
-     :active-tab (:active-tab component-state)
-     :validation-result (:validation-result component-state)
+  (let [user-input      (get-in db [:user-input :malli :default])
+        component-state (::malli db)
+        active-tab      (:active-tab component-state)
+        active-path     (current-malli-tab-path db)
+        active-file     (vfs-file-entry db active-path)
+        bind-target     (effective-bind-target-in-db db active-path)
+        vfs-content     (when active-file (or (:file/content active-file) ""))
+        schema-text     (if (and active-file (vfs-schema-bound? active-tab bind-target))
+                          vfs-content
+                          (:schema-text user-input))
+        inference-input (if (and active-file (vfs-data-bound? active-tab bind-target))
+                          vfs-content
+                          (:inference-input user-input))
+        input-fmt       (if (and active-file (vfs-data-bound? active-tab bind-target))
+                          (or (inferred-input-format (:file/path active-file) (:file/format active-file))
+                              (get component-state :input-format :edn))
+                          (get component-state :input-format :edn))]
+    {:schema-text        schema-text
+     :inference-input    inference-input
+     :max-enum-values    (get user-input :max-enum-values 10)
+     :generated-data     (:generated-data component-state)
+     :inferred-schema    (:inferred-schema component-state)
+     :input-fmt          input-fmt
+     :samples            (get component-state :generation-samples 1)
+     :generation-fmt     (get component-state :generation-format :edn)
+     :active-tab         active-tab
+     :validation-result  (:validation-result component-state)
      :json-schema-result (:json-schema-result component-state)
-     :vfs-bind-target (effective-bind-target-in-db db (current-malli-tab-path db))}))
+     :vfs-bind-target    bind-target}))
 
 ;; Event handlers
 (rf/reg-event-db
@@ -221,8 +246,7 @@
                            (default-bind-target path)
                            (or (when same-path? (get-in db [::malli :vfs-bind-target]))
                                (default-bind-target path)))
-           entry         {:path         path
-                          :file/path    path
+           entry         {:file/path    path
                           :file/content content
                           :file/format  format}
            active-tab    (or tab (get-in db [::malli :active-tab]) :inference)]
@@ -238,18 +262,19 @@
    (let [norm-res  (vfs/normalize-path path)
          norm-path (when (vfs/ok? norm-res) (:ok norm-res))]
      (if-let [entry (vfs-file-entry db norm-path)]
-       (let [tab           (or (get-in db [::malli :active-tab]) :inference)
+       (let [entry-path    (or (:file/path entry) norm-path)
+             tab           (or (get-in db [::malli :active-tab]) :inference)
              cur-bind-path (get-in db [::malli :vfs-bind-path])
-             same-path?    (= cur-bind-path (:path entry))
+             same-path?    (= cur-bind-path entry-path)
              bind-target   (if same-path?
-                             (effective-bind-target-in-db db (:path entry))
-                             (default-bind-target (:path entry)))
+                             (effective-bind-target-in-db db entry-path)
+                             (default-bind-target entry-path))
              db'           (-> db
-                               (assoc-in [::malli :vfs-bind-path] (:path entry))
+                               (assoc-in [::malli :vfs-bind-path] entry-path)
                                (assoc-in [::malli :vfs-bind-target] bind-target)
                                (sync-entry-into-db entry tab bind-target))]
          {:db db'
-          :fx [[:dispatch [::vfs-state/open-tab :malli (:path entry)]]]})
+          :fx [[:dispatch [::vfs-state/open-tab :malli entry-path]]]})
        {}))))
 
 (rf/reg-event-fx

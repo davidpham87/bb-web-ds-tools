@@ -87,8 +87,18 @@
       :else
       (str err-msg))))
 
+(def ^:private part-suffix ".part")
+(def ^:private manifest-suffix ".manifest.json")
+
+(defn- internal-artifact?
+  "Returns true for staging `.part` or `.manifest.json` files."
+  [filename]
+  (or (str/ends-with? (str filename) part-suffix)
+      (str/ends-with? (str filename) manifest-suffix)))
+
 (defn list-cached-models
-  "Lists cached model files in OPFS `bb-gemma-models`.
+  "Lists completed cached model files in OPFS `bb-gemma-models`, ignoring `.part`
+   and `.manifest.json` staging/metadata files.
    Returns a Promise resolving to a sorted vector of
    `{:name string :size-bytes number :last-modified number}`."
   []
@@ -103,16 +113,19 @@
                                  (.then (fn [^js step]
                                           (if (.-done step)
                                             (js/Promise.all (clj->js @pending))
-                                            (let [^js handle (.-value step)]
-                                              (when (and handle (= "file" (.-kind handle)))
+                                            (let [^js handle (.-value step)
+                                                  fname (when handle (.-name handle))]
+                                              (when (and handle
+                                                         (= "file" (.-kind handle))
+                                                         (not (internal-artifact? fname)))
                                                 (swap! pending conj
                                                        (-> (.getFile handle)
                                                            (.then (fn [^js f]
-                                                                    {:name          (.-name handle)
+                                                                    {:name          fname
                                                                      :size-bytes    (.-size f)
                                                                      :last-modified (.-lastModified f)}))
                                                            (.catch (fn [_]
-                                                                     {:name          (.-name handle)
+                                                                     {:name          fname
                                                                       :size-bytes    0
                                                                       :last-modified 0})))))
                                               (collect)))))))]
@@ -123,13 +136,17 @@
                       vec))))))
 
 (defn delete-cached-model
-  "Deletes a cached model file from OPFS `bb-gemma-models`.
-   Returns a Promise resolving to `{:ok? true :filename ...}`."
+  "Deletes a cached model file (and any `.part`/`.manifest.json` artifacts)
+   from OPFS `bb-gemma-models`. Returns a Promise resolving to `{:ok? true :filename ...}`."
   [filename]
   (let [clean (sanitize-filename filename)]
     (-> (get-models-dir true)
         (.then (fn [^js dir]
-                 (.removeEntry dir clean)))
+                 (-> (.removeEntry dir clean)
+                     (.then (fn [_]
+                              (js/Promise.all
+                               #js [(-> (.removeEntry dir (str clean part-suffix)) (.catch (fn [_] nil)))
+                                    (-> (.removeEntry dir (str clean manifest-suffix)) (.catch (fn [_] nil)))]))))))
         (.then (fn [_]
                  {:ok? true :filename clean})))))
 
@@ -164,10 +181,43 @@
      :percent      (or percent 0)
      :speed-bps    speed-bps}))
 
+(defn- promote-part-file!
+  "Atomically moves `part-handle` to `clean-name`, falling back to streaming
+   copy + `.part` removal when `FileSystemFileHandle.move()` is unavailable."
+  [^js dir ^js part-handle part-name clean-name]
+  (if (fn? (.-move part-handle))
+    (.move part-handle clean-name)
+    (-> (.getFile part-handle)
+        (.then (fn [^js file]
+                 (-> (.getFileHandle dir clean-name #js {:create true})
+                     (.then (fn [^js final-handle]
+                              (-> (.createWritable final-handle)
+                                  (.then (fn [^js final-writable]
+                                           (.pipeTo (.stream file) final-writable)))))))))
+        (.then (fn [_]
+                 (.removeEntry dir part-name))))))
+
+(defn- write-completion-manifest!
+  "Records an immutable completion manifest for `clean-name` in OPFS."
+  [^js dir clean-name clean-url size-bytes]
+  (let [manifest-name (str clean-name manifest-suffix)
+        payload (js/JSON.stringify
+                 #js {:filename clean-name
+                      :url clean-url
+                      :size_bytes size-bytes
+                      :completed_at (.toISOString (js/Date.))})]
+    (-> (.getFileHandle dir manifest-name #js {:create true})
+        (.then (fn [^js handle] (.createWritable handle)))
+        (.then (fn [^js w]
+                 (-> (.write w payload)
+                     (.then (fn [_] (.close w))))))
+        (.catch (fn [_] nil)))))
+
 (defn download-model!
-  "Streams a model file from `url` into OPFS `bb-gemma-models/<filename>`
-   chunk-by-chunk using backpressure (`FileSystemFileHandle.createWritable()`),
-   reporting `:loaded-bytes`, `:total-bytes`, `:percent`, and `:speed-bps`.
+  "Streams a model file from `url` into OPFS `bb-gemma-models/<filename>.part`,
+   verifies byte count, closes, atomically promotes to `<filename>`, and writes
+   a completion manifest, reporting `:loaded-bytes`, `:total-bytes`, `:percent`,
+   and `:speed-bps`.
 
    Returns a Promise resolving to `{:ok? true :filename ... :size-bytes ...}`
    or `{:ok? false :error ...}` (after invoking `:on-complete` / `:on-error`)."
@@ -175,7 +225,8 @@
   (let [clean-url  (when (string? url) (str/trim url))
         clean-name (if (not (str/blank? filename))
                      (sanitize-filename filename)
-                     (filename-from-url clean-url))]
+                     (filename-from-url clean-url))
+        part-name  (str clean-name part-suffix)]
     (cond
       (not (opfs-supported?))
       (let [msg "Origin Private File System (OPFS) is not supported in this browser. Load a local file or direct URL instead."]
@@ -188,19 +239,21 @@
         (js/Promise.resolve {:ok? false :error msg}))
 
       :else
-      (let [dir-ref      (atom nil)
-            writable-ref (atom nil)
-            reader-ref   (atom nil)
-            completed?   (atom false)
-            signal       (when abort-controller (.-signal ^js abort-controller))
-            start-ms     (.now js/Date)]
+      (let [dir-ref         (atom nil)
+            part-handle-ref (atom nil)
+            writable-ref    (atom nil)
+            reader-ref      (atom nil)
+            completed?      (atom false)
+            signal          (when abort-controller (.-signal ^js abort-controller))
+            start-ms        (.now js/Date)]
         (-> (get-models-dir true)
             (.then (fn [^js dir]
                      (reset! dir-ref dir)
-                     (.getFileHandle dir clean-name #js {:create true})))
+                     (.getFileHandle dir part-name #js {:create true})))
             (.then (fn [^js file-handle]
                      (when-not (fn? (.-createWritable file-handle))
                        (throw (js/Error. "This browser does not support OPFS createWritable(). Use a Chromium-based browser or select a local model file directly.")))
+                     (reset! part-handle-ref file-handle)
                      (-> (.createWritable file-handle)
                          (.then (fn [^js writable]
                                   (reset! writable-ref writable)
@@ -228,6 +281,14 @@
                                        (.then (fn [^js chunk-res]
                                                 (if (.-done chunk-res)
                                                   (-> (.close writable)
+                                                      (.then (fn [_]
+                                                               (when (and total-bytes (not= @loaded-bytes total-bytes))
+                                                                 (throw (js/Error. (str "Incomplete download: expected "
+                                                                                        total-bytes " bytes, got "
+                                                                                        @loaded-bytes))))
+                                                               (promote-part-file! @dir-ref @part-handle-ref part-name clean-name)))
+                                                      (.then (fn [_]
+                                                               (write-completion-manifest! @dir-ref clean-name clean-url @loaded-bytes)))
                                                       (.then (fn [_]
                                                                (reset! completed? true)
                                                                (when on-progress
@@ -266,7 +327,7 @@
                         (-> cleanup-p
                             (.then (fn [_]
                                      (when (and (not @completed?) @dir-ref)
-                                       (-> (.removeEntry ^js @dir-ref clean-name)
+                                       (-> (.removeEntry ^js @dir-ref part-name)
                                            (.catch (fn [_] nil))))))
                             (.then (fn [_]
                                      (when on-error (on-error msg))
