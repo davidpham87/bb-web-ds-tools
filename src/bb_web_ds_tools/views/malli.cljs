@@ -61,13 +61,24 @@
         (when (= :file (get-in (vfs/workspace-files v ws-id) [p :file/kind]))
           p)))))
 
+(defn- current-malli-tab-seq
+  "Returns the monotonic tab-activation sequence number for `:malli`."
+  [db]
+  (when-let [v (get db vfs-state/vfs-db-key)]
+    (when-let [ws-id (vfs/active-workspace-id v)]
+      (get-in db [vfs-state/ui-db-key :tabs-by-workspace ws-id :view-active-seq :malli] 0))))
+
 (defn- effective-bind-target-in-db
   "Resolves the effective VFS bind target (`:schema` or `:data`) for `active-path`."
   [db active-path]
   (let [root            (::malli db)
         override-path   (:vfs-bind-path root)
-        override-target (:vfs-bind-target root)]
-    (if (and override-target (= override-path active-path))
+        override-target (:vfs-bind-target root)
+        override-seq    (:vfs-bind-seq root)
+        active-seq      (current-malli-tab-seq db)]
+    (if (and override-target
+             (= override-path active-path)
+             (or (nil? override-seq) (= override-seq active-seq)))
       override-target
       (default-bind-target active-path))))
 
@@ -223,10 +234,12 @@
  ::set-vfs-bind-target
  (fn [db [_ target path]]
    (let [active-path (or path (current-malli-tab-path db))
+         active-seq  (current-malli-tab-seq db)
          target-kw   (if (#{:schema :data} target) target :schema)
          db'         (-> db
                          (assoc-in [::malli :vfs-bind-target] target-kw)
-                         (assoc-in [::malli :vfs-bind-path] active-path))]
+                         (assoc-in [::malli :vfs-bind-path] active-path)
+                         (assoc-in [::malli :vfs-bind-seq] active-seq))]
      (if-let [entry (vfs-file-entry db' active-path)]
        (sync-entry-into-db db' entry (or (get-in db' [::malli :active-tab]) :inference) target-kw)
        db'))))
@@ -234,7 +247,7 @@
 (rf/reg-event-db
  ::clear-vfs-bind
  (fn [db _]
-   (update db ::malli dissoc :vfs-bind-target :vfs-bind-path)))
+   (update db ::malli dissoc :vfs-bind-target :vfs-bind-path :vfs-bind-seq)))
 
 (rf/reg-event-db
  ::sync-vfs-file
@@ -458,10 +471,14 @@
  ::vfs-bind-target
  :<- [:malli/component-root]
  :<- [::vfs-state/active-tab-path :malli]
- (fn [[root active-path] _]
+ :<- [::vfs-state/active-tab-seq :malli]
+ (fn [[root active-path active-seq] _]
    (let [override-path   (:vfs-bind-path root)
-         override-target (:vfs-bind-target root)]
-     (if (and override-target (= override-path active-path))
+         override-target (:vfs-bind-target root)
+         override-seq    (:vfs-bind-seq root)]
+     (if (and override-target
+              (= override-path active-path)
+              (or (nil? override-seq) (= override-seq active-seq)))
        override-target
        (default-bind-target active-path)))))
 

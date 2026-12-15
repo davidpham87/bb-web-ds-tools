@@ -152,6 +152,7 @@
         (-> db
             (update-in [ui-db-key :tabs-by-workspace ws-id :open-tabs] append-tab-unique norm-path)
             (assoc-in [ui-db-key :tabs-by-workspace ws-id :view-active vk] norm-path)
+            (update-in [ui-db-key :tabs-by-workspace ws-id :view-active-seq vk] (fnil inc 0))
             (assoc-in [ui-db-key :selected-path] norm-path)
             (update-in [ui-db-key :expanded-dirs] (fnil into #{"/"}) ancs)))
       db)))
@@ -740,6 +741,14 @@
                           :entry  entry}))))
              tab-paths))
      [])))
+
+(rf/reg-sub
+ ::active-tab-seq
+ :<- [::ui]
+ :<- [::active-workspace]
+ (fn [[ui active-ws] [_ view-key]]
+   (when-let [ws-id (:workspace/id active-ws)]
+     (get-in ui [:tabs-by-workspace ws-id :view-active-seq (or view-key :workspaces)] 0))))
 
 (rf/reg-sub
  ::active-tab-path
