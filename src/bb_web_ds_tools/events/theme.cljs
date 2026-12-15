@@ -17,11 +17,13 @@
 
 (defn resolve-theme-name
   "Resolves :system to :zenburn or :nord-light based on OS color scheme preference."
-  [theme-name]
-  (cond
-    (= theme-name :system) (if (prefers-dark?) :zenburn :nord-light)
-    (contains? themes/themes theme-name) theme-name
-    :else :zenburn))
+  ([theme-name]
+   (resolve-theme-name theme-name (prefers-dark?)))
+  ([theme-name dark?]
+   (cond
+     (= theme-name :system) (if dark? :zenburn :nord-light)
+     (contains? themes/themes theme-name) theme-name
+     :else :zenburn)))
 
 (defn get-persisted-theme
   "Reads the persisted theme keyword from localStorage, returning nil if unavailable or invalid."
@@ -43,13 +45,24 @@
     (catch :default _
       nil)))
 
+(rf/reg-cofx
+ :theme/prefers-dark?
+ (fn [cofx _]
+   (assoc cofx :theme/prefers-dark? (prefers-dark?))))
+
+(rf/reg-cofx
+ :theme/persisted
+ (fn [cofx _]
+   (assoc cofx :theme/persisted (get-persisted-theme))))
+
 (rf/reg-event-fx
  ::set-theme
- (fn [{:keys [db]} [_ theme-name opts]]
+ [(rf/inject-cofx :theme/prefers-dark?)]
+ (fn [{:keys [db] :theme/keys [prefers-dark?]} [_ theme-name opts]]
    (let [selected      (if (or (= theme-name :system) (contains? themes/themes theme-name))
                          theme-name
                          :zenburn)
-         resolved-name (resolve-theme-name selected)
+         resolved-name (resolve-theme-name selected prefers-dark?)
          theme         (themes/get-theme resolved-name)
          persist?      (if (contains? opts :persist?) (:persist? opts) true)]
      {:db (assoc db ::current-theme selected)
@@ -61,21 +74,25 @@
 
 (rf/reg-event-fx
  ::init-theme
- (fn [_ _]
-   (let [initial (or (get-persisted-theme) :system)]
-     {:dispatch [::set-theme initial {:persist? false}]})))
+ [(rf/inject-cofx :theme/persisted)]
+ (fn [{:theme/keys [persisted]} _]
+   (let [initial (or persisted :system)]
+     {:dispatch [::set-theme initial {:persist? false}]
+      :theme/install-listeners true})))
 
 (rf/reg-event-fx
  ::sync-system-theme
- (fn [{:keys [db]} _]
-   (when (= (get db ::current-theme) :system)
-     (let [resolved-name (resolve-theme-name :system)
+ [(rf/inject-cofx :theme/prefers-dark?)]
+ (fn [{:keys [db] :theme/keys [prefers-dark?]} _]
+   (if (= (get db ::current-theme) :system)
+     (let [resolved-name (resolve-theme-name :system prefers-dark?)
            theme         (themes/get-theme resolved-name)]
        {:theme/apply {:selected :system
                       :name (name resolved-name)
                       :data theme
                       :css-vars (t/resolve-theme-colors theme)
-                      :persist? false}}))))
+                      :persist? false}})
+     {})))
 
 (rf/reg-sub
  ::current-theme
@@ -127,20 +144,24 @@
      (catch js/Error e
        (js/console.error "Failed to apply Monaco theme" e)))))
 
-(defonce ^:private _theme-listeners-installed
-  (try
-    (when (exists? js/window)
-      (when (.-matchMedia js/window)
-        (let [mql (.matchMedia js/window "(prefers-color-scheme: dark)")]
-          (when (.-addEventListener mql)
-            (.addEventListener mql "change"
-                               (fn [_]
-                                 (rf/dispatch [::sync-system-theme]))))))
-      (.addEventListener js/window "storage"
-                         (fn [e]
-                           (when (= (.-key e) storage-key)
-                             (when-let [new-val (.-newValue e)]
-                               (rf/dispatch [::set-theme (keyword new-val) {:persist? false}])))))
-      true)
-    (catch :default _
-      false)))
+(defonce ^:private listeners-installed? (atom false))
+
+(rf/reg-fx
+ :theme/install-listeners
+ (fn [_]
+   (when (compare-and-set! listeners-installed? false true)
+     (try
+       (when (exists? js/window)
+         (when (.-matchMedia js/window)
+           (let [mql (.matchMedia js/window "(prefers-color-scheme: dark)")]
+             (when (.-addEventListener mql)
+               (.addEventListener mql "change"
+                                  (fn [_]
+                                    (rf/dispatch [::sync-system-theme]))))))
+         (.addEventListener js/window "storage"
+                            (fn [e]
+                              (when (= (.-key e) storage-key)
+                                (when-let [new-val (.-newValue e)]
+                                  (rf/dispatch [::set-theme (keyword new-val) {:persist? false}]))))))
+       (catch :default _
+         (reset! listeners-installed? false))))))
