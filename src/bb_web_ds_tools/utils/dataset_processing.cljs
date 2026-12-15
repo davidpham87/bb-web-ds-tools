@@ -56,7 +56,7 @@
     vector: A vector of maps e.g. [{:col1 v1 :col2 v3} ...]."
   [data]
   (let [cols (vec (keys data))
-        col-vecs (mapv vec (vals data))
+        col-vecs (mapv #(if (vector? %) % (vec %)) (vals data))
         cnt (transduce (map count) max 0 col-vecs)]
     (mapv (fn [i]
             (reduce-kv (fn [m idx col]
@@ -215,19 +215,18 @@
   [rows]
   (if (empty? rows)
     {}
-    (let [ks     (all-columns rows)
-          init   (reduce (fn [m k] (assoc m k (transient []))) {} ks)
-          filled (reduce (fn [acc row]
-                           (reduce (fn [a k]
-                                     (assoc a k (conj! (get a k) (get row k))))
-                                   acc
-                                   ks))
-                         init
-                         rows)]
+    (let [ks   (all-columns rows)
+          init (persistent!
+                (reduce (fn [m k] (assoc! m k (transient [])))
+                        (transient {})
+                        ks))]
+      (doseq [row rows
+              k   ks]
+        (conj! (get init k) (get row k)))
       (persistent!
        (reduce-kv (fn [m k v] (assoc! m k (persistent! v)))
                   (transient {})
-                  filled)))))
+                  init)))))
 
 (defn- to-row-arrays
   "Converts a sequence of row maps to row-array format (with header)."
@@ -354,8 +353,13 @@ Line 3: 123-456-7890")
   (mapv sanitize-row data))
 
 (def ^:private csv-export-xf
-  (comp (map #(dissoc % :_uuid))
-        (map sanitize-row)))
+  (map (fn [row]
+         (reduce-kv (fn [m k v]
+                      (if (= k :_uuid)
+                        m
+                        (assoc m k (sanitize-value v))))
+                    {}
+                    row))))
 
 (def ^:private edn-pprint-max-items 200)
 
@@ -449,10 +453,9 @@ Line 3: 123-456-7890")
           res
           (fn [val] (= val res)))))
     (catch :default _
-      (fn [val]
-        (let [val-str (str val)
-              input-str (str expression-str)]
-          (= val-str input-str))))))
+      (let [input-str (str expression-str)]
+        (fn [val]
+          (= (str val) input-str))))))
 
 (defn compile-filters
   "Compiles a map of raw filter strings into a map of predicate functions."
@@ -473,19 +476,20 @@ Line 3: 123-456-7890")
   "Filters the data based on the compiled filters map.
    Uses a transducer for performance."
   [data compiled-filters]
-  (if (seq compiled-filters)
-    (into []
-          (filter (fn [row]
-                    (every? #(match-filter? row %) compiled-filters)))
-          data)
+  (if-let [filter-entries (seq compiled-filters)]
+    (let [entries (vec filter-entries)]
+      (into []
+            (filter (fn [row]
+                      (every? #(match-filter? row %) entries)))
+            data))
     data))
 
 (defn apply-sorting
-  "Sorts the data based on sort column and direction."
+  "Sorts the data based on sort column and direction, returning a vector for O(1) subvec."
   [data sort-col sort-dir]
   (if sort-col
-    (sort-by #(get % sort-col) (if (= sort-dir :asc) compare #(compare %2 %1)) data)
-    data))
+    (vec (sort-by #(get % sort-col) (if (= sort-dir :asc) compare #(compare %2 %1)) data))
+    (if (vector? data) data (vec data))))
 
 (defn get-pagination-info
   "Calculates pagination indices and slices the data without unnecessary full copies."
@@ -501,6 +505,9 @@ Line 3: 123-456-7890")
      :end-idx    end-idx
      :page-data  page-data}))
 
+(defn- visible-all-columns [rows]
+  (into [] (comp (mapcat keys) (distinct) (remove #{:_uuid})) rows))
+
 (defn process-table-data
   "Processes dataset data for display in a table: filtering, sorting, and pagination.
 
@@ -512,13 +519,13 @@ Line 3: 123-456-7890")
     - :end-idx (int): End index of display.
     - :visible-columns (vector): Eager vector of visible column keys."
   [data {:keys [page rows-per-page filters hidden-columns sort-col sort-dir columns]}]
-  (let [all-cols        (or columns (into [] (remove #{:_uuid}) (all-columns data)))
-        hidden-set      (if (set? hidden-columns) hidden-columns (set (keys hidden-columns)))
+  (let [all-cols         (or columns (visible-all-columns data))
+        hidden-set       (if (set? hidden-columns) hidden-columns (set (keys hidden-columns)))
         compiled-filters (when (seq filters) (compile-filters filters))
-        filtered-data   (apply-filters data compiled-filters)
-        sorted-data     (apply-sorting filtered-data sort-col sort-dir)
-        pagination      (get-pagination-info sorted-data page rows-per-page)
-        visible-columns (into [] (remove hidden-set) all-cols)]
+        filtered-data    (apply-filters data compiled-filters)
+        sorted-data      (apply-sorting filtered-data sort-col sort-dir)
+        pagination       (get-pagination-info sorted-data page rows-per-page)
+        visible-columns  (into [] (remove hidden-set) all-cols)]
     (merge {:filtered-data   filtered-data
             :visible-columns visible-columns}
            pagination)))
