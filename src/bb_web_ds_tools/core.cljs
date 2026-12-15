@@ -47,6 +47,7 @@
    ["malli" {:label "Malli" :view malli/panel}
     ["" {:name :malli}]
     ["/:tab" {:name :malli-tab
+              :label "Malli"
               :parameters {:path {:tab string?}}}]]
    ["honeysql" {:name :honeysql :label "HoneySQL" :view honeysql/panel}]
    ["vega-lite" {:name :vega-lite :label "Vega-Lite" :view vega-lite/panel}]
@@ -54,6 +55,7 @@
    ["code" {:label "Code" :view code/panel}
     ["" {:name :code}]
     ["/:tab" {:name :code-tab
+              :label "Code"
               :parameters {:path {:tab string?}}}]]
    ["datasets" {:name :datasets :label "Datasets" :view datasets/panel}]
    ["changelog" {:name :changelog :label "Changelog" :view changelog/panel}]
@@ -94,12 +96,14 @@
   (or (some-> (rf-router/match-by-name router route-name) :data :label)
       (some #(when (= (:route %) route-name) (:label %)) nav-items)
       (when route-name
-        (cond
-          (= route-name :landing-page) "Home"
-          (#{:malli-tab :code-tab} route-name)
-          (get-route-label (keyword (first (str/split (name route-name) #"-"))))
-          :else (name route-name)))
+        (if (= route-name :landing-page)
+          "Home"
+          (name route-name)))
       ""))
+
+(def ^:private shared-state-keys
+  "Allowlisted root app-db keys that may be restored from a shared URL state."
+  #{:user-input :repl :malli :honeysql :vega-lite :datasets :code :settings :theme :custom-key})
 
 (rf/reg-event-db
  ::load-shared-state
@@ -109,7 +113,7 @@
                      (:share/data decoded)
                      decoded)]
        (if (map? payload)
-         (merge db payload)
+         (merge db (select-keys payload shared-state-keys))
          db))
      db)))
 
@@ -187,6 +191,11 @@
                         :repl   {repl-id {:id repl-id
                                           :code ""
                                           :output []}}}}})))
+
+(rf/reg-sub
+ :platform/mac-os?
+ (fn [db _]
+   (boolean (get-in db [:platform :mac-os?]))))
 
 (rf/reg-sub
  ::user-input
