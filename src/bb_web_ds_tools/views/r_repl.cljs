@@ -67,7 +67,8 @@
 (rf/reg-sub
  ::mac-os?
  (fn [db _]
-   (get-in db [:platform :mac-os?])))
+   (boolean (or (:platform/mac-os? db)
+                (get-in db [:platform :mac-os?])))))
 
 ;; Events
 (rf/reg-event-db

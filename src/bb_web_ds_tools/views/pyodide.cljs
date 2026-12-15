@@ -128,7 +128,9 @@ chart.to_html()")
 
 (rf/reg-sub
  ::mac-os?
- (fn [db _] (get-in db [:platform :mac-os?])))
+ (fn [db _]
+   (boolean (or (:platform/mac-os? db)
+                (get-in db [:platform :mac-os?])))))
 
 (rf/reg-event-db
  ::set-code

@@ -41,6 +41,11 @@
   []
   (boolean (:ready? @state)))
 
+(defn last-error
+  "Returns the last initialization error recorded by `init!`, or nil."
+  []
+  (:error @state))
+
 (defn zstd-encoded?
   "Returns true if `s` is a string carrying the `z1:` Zstd-WASM prefix."
   [s]
@@ -86,9 +91,7 @@
   (.decode ^js @text-decoder u8))
 
 (defn u8->base64url
-  "Encodes a `Uint8Array` into an unpadded Base64URL string.
-   Uses `js/Buffer` in Node.js and chunked `String.fromCharCode` (`32768` bytes)
-   + `js/btoa` in browsers to avoid call-stack overflow on large payloads."
+  "Encodes a `Uint8Array` into an unpadded Base64URL string."
   [^js u8]
   (if (and (node-env?) (exists? js/Buffer))
     (let [^js buf (.from js/Buffer (.-buffer u8) (.-byteOffset u8) (.-byteLength u8))]
@@ -102,14 +105,26 @@
                 slice (.subarray u8 i end)]
             (.push chunks (.apply from-char nil slice))
             (recur end))))
-      (-> (js/btoa (.join chunks ""))
-          (str/replace "+" "-")
-          (str/replace "/" "_")
-          (str/replace #"=+$" "")))))
+      (str/replace (js/btoa (.join chunks ""))
+                   #"[+/]|=+$"
+                   #(case % "+" "-" "/" "_" "")))))
+
+(defn- decode-base64url-browser
+  [stripped rem-len]
+  (let [b64-base (str/replace stripped #"[-_]" {"-" "+" "_" "/"})
+        padded   (case rem-len
+                   0 b64-base
+                   2 (str b64-base "==")
+                   3 (str b64-base "="))
+        bin      (js/atob padded)
+        len      (.-length bin)
+        ^js out  (js/Uint8Array. len)]
+    (dotimes [i len]
+      (aset out i (.charCodeAt bin i)))
+    out))
 
 (defn base64url->u8
-  "Decodes a Base64URL string back into a `Uint8Array`.
-   Uses `js/Buffer` in Node.js and `js/atob` in browsers. Throws on invalid input."
+  "Decodes a Base64URL string back into a `Uint8Array`."
   [s]
   (when-not (string? s)
     (throw (js/Error. "Base64URL input must be a string")))
@@ -120,25 +135,12 @@
     (when (= 1 rem-len)
       (throw (js/Error. "Invalid Base64URL length")))
     (when (not= (.-length s) (.-length stripped))
-      (let [expected-pad (case rem-len 0 0 2 2 3 1)]
-        (when (not= (- (.-length s) (.-length stripped)) expected-pad)
-          (throw (js/Error. "Invalid Base64URL padding")))))
+      (when (not= (- (.-length s) (.-length stripped)) (case rem-len 0 0 2 2 3 1))
+        (throw (js/Error. "Invalid Base64URL padding"))))
     (if (and (node-env?) (exists? js/Buffer))
       (let [^js buf (.from js/Buffer stripped "base64url")]
         (js/Uint8Array. (.-buffer buf) (.-byteOffset buf) (.-byteLength buf)))
-      (let [b64-base (-> stripped
-                         (str/replace "-" "+")
-                         (str/replace "_" "/"))
-            padded   (case rem-len
-                       0 b64-base
-                       2 (str b64-base "==")
-                       3 (str b64-base "="))
-            bin      (js/atob padded)
-            len      (.-length bin)
-            ^js out  (js/Uint8Array. len)]
-        (dotimes [i len]
-          (aset out i (.charCodeAt bin i)))
-        out))))
+      (decode-base64url-browser stripped rem-len))))
 
 (defn compress-bytes
   "Compresses a `Uint8Array` using Zstd-WASM at `level` (default `3`).

@@ -8,6 +8,7 @@
             [re-frame.core :as rf]))
 
 (defonce sci-worker (atom nil))
+(defonce ^:private datasets-watch-ref (atom nil))
 
 (defn- handle-system-message
   "Handles system-level SCI worker messages (:dispatch, :patch-datasets).
@@ -29,23 +30,17 @@
   "Subscribes to datasets changes and sends them to the worker."
   []
   (let [datasets-sub (rf/subscribe [::datasets/items])]
+    (reset! datasets-watch-ref datasets-sub)
     (add-watch datasets-sub :sci-worker-sync
                (fn [_ _ _ new-val]
                  (when @sci-worker
                    (worker/post-message @sci-worker {:type "update-datasets" :datasets new-val}))))
-    ;; Send initial value
     (when @sci-worker
       (worker/post-message @sci-worker {:type "update-datasets" :datasets @datasets-sub}))))
 
 (defn init!
   "Initializes the SCI worker if it hasn't been initialized yet, or updates its
-   composed message handler without dropping system messages.
-
-  Args:
-    on-message (fn, optional): Custom message handler for view-level messages.
-
-  Returns:
-    nil: Sets the global sci-worker atom."
+   composed message handler without dropping system messages."
   [& [on-message]]
   (let [handler (compose-handler on-message)]
     (if-not @sci-worker
@@ -54,6 +49,16 @@
         (sync-datasets!))
       (when on-message
         (worker/set-handler @sci-worker handler)))))
+
+(defn terminate!
+  "Removes the datasets watch and terminates the active SCI worker."
+  []
+  (when-let [sub @datasets-watch-ref]
+    (remove-watch sub :sci-worker-sync)
+    (reset! datasets-watch-ref nil))
+  (when-let [w @sci-worker]
+    (worker/terminate w)
+    (reset! sci-worker nil)))
 
 (defn eval-in-worker
   "Evaluates Clojure code in the SCI worker.

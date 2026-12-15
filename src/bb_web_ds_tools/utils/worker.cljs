@@ -5,28 +5,34 @@
 (def ^:private shared-reader (t/reader :json))
 (def ^:private shared-writer (t/writer :json))
 
+(defn- dispatch-msg
+  [on-message out-chan data]
+  (cond
+    on-message (on-message data)
+    out-chan   (a/put! out-chan data)))
+
 (defn- handle-message [reader on-message out-chan e]
-  (let [data (t/read reader (.-data e))]
-    (if on-message
-      (on-message data)
-      (a/put! out-chan data))))
+  (try
+    (let [data (t/read reader (.-data e))]
+      (dispatch-msg on-message out-chan data))
+    (catch :default err
+      (dispatch-msg on-message out-chan
+                    {:type :error :text (str "Worker decode error: " err)}))))
 
 (defn- handle-error [on-message out-chan e]
   (let [err {:type :error :text (str "Worker Error: " (.-message e))}]
     (js/console.error "Worker Error" e)
-    (if on-message
-      (on-message err)
-      (a/put! out-chan err))))
+    (dispatch-msg on-message out-chan err)))
 
 (defn create-worker
   "Creates a web worker from the given URL.
    If on-message is provided, it is called with each message.
-   Returns a map with the worker instance and optionally a channel if no callback provided."
+   Returns a map with the worker instance and optionally a bounded channel if no callback provided."
   ([url]
    (create-worker url nil))
   ([url on-message]
-   (let [worker (js/Worker. url)
-         out-chan (when-not on-message (a/chan))]
+   (let [worker   (js/Worker. url)
+         out-chan (when-not on-message (a/chan (a/sliding-buffer 256)))]
      (set! (.-onmessage worker) #(handle-message shared-reader on-message out-chan %))
      (set! (.-onerror worker) #(handle-error on-message out-chan %))
      (cond-> {:worker worker}

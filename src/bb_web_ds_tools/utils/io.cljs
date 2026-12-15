@@ -14,6 +14,8 @@
     (set! (.-href a) url)
     (set! (.-download a) filename)
     (js/document.body.appendChild a)
-    (.click a)
-    (js/document.body.removeChild a)
-    (js/URL.revokeObjectURL url)))
+    (try
+      (.click a)
+      (finally
+        (js/document.body.removeChild a)
+        (js/setTimeout #(js/URL.revokeObjectURL url) 1000)))))

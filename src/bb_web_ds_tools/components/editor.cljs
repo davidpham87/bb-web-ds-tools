@@ -88,6 +88,8 @@
         editor-instance    (atom nil)
         disposables        (atom [])
         on-change-ref      (atom nil)
+        on-focus-ref       (atom nil)
+        on-blur-ref        (atom nil)
         sync-state         (atom {:last-prop nil :pending []})
         applying-external? (atom false)
         last-options       (atom nil)
@@ -108,16 +110,21 @@
             (when editor
               (reset! editor-instance editor)
               (reset! on-change-ref on-change)
+              (reset! on-focus-ref on-focus)
+              (reset! on-blur-ref on-blur)
               (reset! sync-state {:last-prop (normalize-value value) :pending []})
               (reset! last-options (merge options
                                           {:fontSize (:font-size settings)
                                            :wordWrap (:word-wrap settings)
                                            :ariaLabel (or aria-label (:ariaLabel options) "Code editor")}))
 
-              (when on-mount
-                (on-mount editor))
-
-              (let [content-sub (.onDidChangeModelContent
+              (let [mount-res (when on-mount (on-mount editor))
+                    mount-disposables (cond
+                                        (nil? mount-res) []
+                                        (sequential? mount-res) mount-res
+                                        (.-dispose mount-res) [mount-res]
+                                        :else [])
+                    content-sub (.onDidChangeModelContent
                                  editor
                                  (fn []
                                    (when-not @applying-external?
@@ -134,18 +141,22 @@
                                          (if (vector? handler)
                                            (rf/dispatch (conj handler new-val))
                                            (handler new-val)))))))
-                    focus-sub   (when on-focus (.onDidFocusEditorText editor on-focus))
-                    blur-sub    (when on-blur (.onDidBlurEditorText editor on-blur))]
-                (reset! disposables (into [] (keep identity) [content-sub focus-sub blur-sub])))))
+                    focus-sub   (.onDidFocusEditorText editor #(when-let [f @on-focus-ref] (f)))
+                    blur-sub    (.onDidBlurEditorText editor #(when-let [f @on-blur-ref] (f)))]
+                (reset! disposables
+                        (into [] (keep identity)
+                              (concat [content-sub focus-sub blur-sub] mount-disposables))))))
           (catch js/Error e
             (js/console.error "Monaco initialization failed:" e))))
 
       :component-did-update
       (fn [this _]
-        (let [{:keys [value language mode options on-change aria-label]} (r/props this)
+        (let [{:keys [value language mode options on-change on-focus on-blur aria-label]} (r/props this)
               editor ^js @editor-instance
               settings @global-settings]
           (reset! on-change-ref on-change)
+          (reset! on-focus-ref on-focus)
+          (reset! on-blur-ref on-blur)
           (when editor
             ;; Only push external value edits when prop genuinely differs from in-flight edits
             (let [norm-prop (normalize-value value)
