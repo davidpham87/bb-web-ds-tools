@@ -29,11 +29,29 @@
  (fn [cofx _]
    (assoc cofx :vfs/now (.now js/Date))))
 
+(def ^:private save-timer (atom nil))
+(def ^:private save-debounce-ms 300)
+
+(defn- perform-save! [vfs-val]
+  (let [res (persist/save-vfs! vfs-val)]
+    (when-let [err (:error res)]
+      (rf/dispatch [::save-failed err]))))
+
 (rf/reg-fx
  :vfs/save
  (fn [vfs-val]
    (when vfs-val
-     (persist/save-vfs! vfs-val))))
+     (when-let [t @save-timer]
+       (when (exists? js/clearTimeout)
+         (js/clearTimeout t)))
+     (if (exists? js/setTimeout)
+       (reset! save-timer
+               (js/setTimeout
+                (fn []
+                  (reset! save-timer nil)
+                  (perform-save! vfs-val))
+                save-debounce-ms))
+       (perform-save! vfs-val)))))
 
 (rf/reg-fx
  :vfs/load
@@ -214,6 +232,12 @@
 ;; Initialization & Hydration
 ;; ---------------------------------------------------------------------------
 
+(rf/reg-event-db
+ ::save-failed
+ (fn [db [_ err]]
+   (assoc-in db [ui-db-key :error]
+             (or (:error/message err) "Failed to persist VFS."))))
+
 (rf/reg-event-fx
  ::initialize
  [(rf/inject-cofx :vfs/now)]
@@ -224,7 +248,8 @@
            sel     (first-file-path starter)]
        {:db (-> db
                 (assoc vfs-db-key starter)
-                (assoc ui-db-key (default-ui sel)))
+                (assoc ui-db-key (default-ui sel))
+                (assoc :vfs/hydration-status :hydrating))
         :fx [[:vfs/load ::hydrated]]}))))
 
 (rf/reg-event-db
@@ -235,8 +260,9 @@
            sel    (first-file-path loaded)]
        (-> db
            (assoc vfs-db-key loaded)
-           (assoc-in [ui-db-key :selected-path] sel)))
-     db)))
+           (assoc-in [ui-db-key :selected-path] sel)
+           (assoc :vfs/hydration-status :ready)))
+     (assoc db :vfs/hydration-status :ready))))
 
 (rf/reg-event-fx
  ::reset-starter
@@ -246,6 +272,7 @@
          sel     (first-file-path starter)]
      {:db (-> db
               (assoc vfs-db-key starter)
+              (assoc :vfs/hydration-status :ready)
               (update ui-db-key #(-> (merge (default-ui sel) %)
                                      (assoc :selected-path sel
                                             :tabs-by-workspace {}
@@ -725,6 +752,23 @@
            entry (when path (get-in active-ws [:workspace/files path]))]
        (when (= :file (:file/kind entry))
          path)))))
+
+(rf/reg-sub
+ ::hydration-status
+ (fn [db _]
+   (get db :vfs/hydration-status :uninitialized)))
+
+(rf/reg-sub
+ ::active-entry
+ :<- [::ui]
+ :<- [::active-workspace]
+ (fn [[ui active-ws] [_ view-key]]
+   (when-let [ws-id (:workspace/id active-ws)]
+     (let [vk    (or view-key :workspaces)
+           path  (get-in ui [:tabs-by-workspace ws-id :view-active vk])
+           entry (when path (get-in active-ws [:workspace/files path]))]
+       (when (= :file (:file/kind entry))
+         entry)))))
 
 (rf/reg-sub
  ::active-tab-file
