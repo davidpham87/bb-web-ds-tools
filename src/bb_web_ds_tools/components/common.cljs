@@ -7,7 +7,7 @@
   "Returns CSS classes for a button based on variant and disabled state."
   [variant disabled? size]
   (let [size-classes (case size
-                       :xs (str "text-xs px-2 py-1 " t/bg-button-xs " " t/bg-button-xs-hover " " t/text-button " rounded transition-colors")
+                       :xs "text-xs px-2 py-1 rounded transition-colors"
                        :sm "py-1 px-3 text-sm font-medium rounded shadow-sm transition-all duration-200"
                        ;; Default :md
                        "py-2 px-4 text-sm font-bold rounded shadow-sm transition-all duration-200")
@@ -19,7 +19,7 @@
                                :info "bg-blue-600 hover:bg-blue-700 text-white"
                                ;; Default
                                (if (= size :xs)
-                                 "" ;; xs handles its own colors usually or uses defaults above
+                                 (str t/bg-button-xs " " t/bg-button-xs-hover " " t/text-button)
                                  (str t/bg-button " " t/bg-button-hover " " t/text-button)))
                              " active:scale-[0.98]"))]
     (str size-classes " " color-classes
