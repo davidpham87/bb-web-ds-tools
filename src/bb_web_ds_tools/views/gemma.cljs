@@ -40,7 +40,7 @@
     (when (.-close prev)
       (try (.close prev) (catch :default _ nil)))))
 
-(defn- create-llm-from-base-options! [base-opts label]
+(defn- create-llm-from-base-options! [base-opts label epoch]
   (-> (genai/FilesetResolver.forGenAiTasks genai-wasm-base)
       (.then (fn [genai-fileset]
                (genai/LlmInference.createFromOptions
@@ -49,57 +49,67 @@
       (.then (fn [^js llm]
                (close-previous-llm!)
                (reset! llm-instance llm)
-               (rf/dispatch [::model-loaded label])))
+               (rf/dispatch [::model-loaded label epoch])))
       (.catch (fn [err]
-                (rf/dispatch [::set-error (str "Failed to load model: " err)])))))
+                (rf/dispatch [::set-error (str "Failed to load model: " err)
+                              {:kind :load :epoch epoch}])))))
 
 ;; Re-frame Effects
 
 (rf/reg-fx
  ::load-model-fx
  (fn [model-source]
-   (cond
-     (map? model-source)
-     (case (:source model-source)
-       :opfs
-       (let [fname (:filename model-source)]
-         (-> (model-storage/open-model-reader fname)
-             (.then (fn [reader]
-                      (create-llm-from-base-options! #js {:modelAssetBuffer reader} fname)))
-             (.catch (fn [err]
-                       (rf/dispatch [::set-error (str "Failed to open cached OPFS model: " err)])))))
+   (let [epoch (when (map? model-source) (:epoch model-source))]
+     (cond
+       (map? model-source)
+       (case (:source model-source)
+         :opfs
+         (let [fname (:filename model-source)]
+           (-> (model-storage/open-model-reader fname)
+               (.then (fn [reader]
+                        (create-llm-from-base-options! #js {:modelAssetBuffer reader} fname epoch)))
+               (.catch (fn [err]
+                         (rf/dispatch [::set-error (str "Failed to open cached OPFS model: " err)
+                                       {:kind :load :epoch epoch}])))))
 
-       :local-file
-       (let [^js f (:file model-source)
-             fname (or (:name model-source) (when f (.-name f)) "local-model")]
-         (if-let [reader (model-storage/open-local-file-reader f)]
-           (create-llm-from-base-options! #js {:modelAssetBuffer reader} fname)
-           (rf/dispatch [::set-error "Selected file does not support ReadableStream streaming."])))
+         :local-file
+         (let [^js f (:file model-source)
+               fname (or (:name model-source) (when f (.-name f)) "local-model")]
+           (if-let [reader (model-storage/open-local-file-reader f)]
+             (create-llm-from-base-options! #js {:modelAssetBuffer reader} fname epoch)
+             (rf/dispatch [::set-error "Selected file does not support ReadableStream streaming."
+                           {:kind :load :epoch epoch}])))
 
-       (let [url (or (:url model-source) "")]
-         (if (str/blank? url)
-           (rf/dispatch [::set-error "Please provide a model URL, OPFS cached model, or local file."])
-           (create-llm-from-base-options! #js {:modelAssetPath url} url))))
+         (let [url (or (:url model-source) "")]
+           (if (str/blank? url)
+             (rf/dispatch [::set-error "Please provide a model URL, OPFS cached model, or local file."
+                           {:kind :load :epoch epoch}])
+             (create-llm-from-base-options! #js {:modelAssetPath url} url epoch))))
 
-     (and (string? model-source) (not (str/blank? model-source)))
-     (create-llm-from-base-options! #js {:modelAssetPath model-source} model-source)
+       (and (string? model-source) (not (str/blank? model-source)))
+       (create-llm-from-base-options! #js {:modelAssetPath model-source} model-source epoch)
 
-     :else
-     (rf/dispatch [::set-error "Please provide a model URL, OPFS cached model, or local file."]))))
+       :else
+       (rf/dispatch [::set-error "Please provide a model URL, OPFS cached model, or local file."
+                     {:kind :load :epoch epoch}])))))
 
 (rf/reg-fx
  ::generate-response-fx
- (fn [prompt-text]
-   (if-let [^js llm @llm-instance]
-     (try
-       (-> (js/Promise.resolve (.generateResponse llm prompt-text))
-           (.then (fn [response]
-                    (rf/dispatch [::handle-llm-response (str response)])))
-           (.catch (fn [err]
-                     (rf/dispatch [::set-error (str "Generation failed: " err)]))))
-       (catch js/Error e
-         (rf/dispatch [::set-error (str "Generation failed: " e)])))
-     (rf/dispatch [::set-error "Model instance is not loaded."]))))
+ (fn [arg]
+   (let [{:keys [prompt epoch]} (if (map? arg) arg {:prompt arg})]
+     (if-let [^js llm @llm-instance]
+       (try
+         (-> (js/Promise.resolve (.generateResponse llm prompt))
+             (.then (fn [response]
+                      (rf/dispatch [::handle-llm-response (str response) epoch])))
+             (.catch (fn [err]
+                       (rf/dispatch [::set-error (str "Generation failed: " err)
+                                     {:kind :request :epoch epoch}]))))
+         (catch js/Error e
+           (rf/dispatch [::set-error (str "Generation failed: " e)
+                         {:kind :request :epoch epoch}])))
+       (rf/dispatch [::set-error "Model instance is not loaded."
+                     {:kind :request :epoch epoch}])))))
 
 (rf/reg-fx
  ::refresh-cached-models-fx
@@ -115,7 +125,7 @@
 
 (rf/reg-fx
  ::download-model-fx
- (fn [{:keys [url filename]}]
+ (fn [{:keys [url filename epoch]}]
    (when-let [^js prev @download-controller]
      (try (.abort prev) (catch :default _ nil)))
    (let [ctrl (model-storage/create-abort-controller)]
@@ -125,21 +135,25 @@
        :filename         filename
        :abort-controller ctrl
        :on-progress      (fn [prog]
-                           (rf/dispatch [::update-download (assoc prog :status :downloading)]))
+                           (rf/dispatch [::update-download (assoc prog :status :downloading) epoch]))
        :on-complete      (fn [info]
-                           (reset! download-controller nil)
+                           (when (= @download-controller ctrl)
+                             (reset! download-controller nil))
                            (rf/dispatch [::update-download {:status       :completed
                                                             :filename     (:filename info)
                                                             :loaded-bytes (:size-bytes info)
                                                             :percent      100
-                                                            :error        nil}])
+                                                            :error        nil}
+                                         epoch])
                            (rf/dispatch [::refresh-cached-models]))
        :on-error         (fn [msg]
-                           (reset! download-controller nil)
+                           (when (= @download-controller ctrl)
+                             (reset! download-controller nil))
                            (rf/dispatch [::update-download {:status (if (= msg "Download cancelled.")
                                                                       :cancelled
                                                                       :error)
-                                                            :error  msg}]))}))))
+                                                            :error  msg}
+                                         epoch]))}))))
 
 (rf/reg-fx
  ::cancel-download-fx
@@ -156,6 +170,22 @@
                 (rf/dispatch [::refresh-cached-models])))
        (.catch (fn [err]
                  (rf/dispatch [::set-error (str "Failed to delete cached model: " err)]))))))
+
+(rf/reg-fx
+ ::read-upload-files-fx
+ (fn [files]
+   (doseq [^js f files]
+     (let [fname (.-name f)]
+       (-> (.text f)
+           (.then (fn [txt]
+                    (rf/dispatch [::upload-vfs-file {:name fname :content txt}])))
+           (.catch (fn [err]
+                     (rf/dispatch [::set-error (str "Failed to read file " fname ": " err)]))))))))
+
+(rf/reg-event-fx
+ ::read-upload-files
+ (fn [_ [_ files]]
+   {:fx [[::read-upload-files-fx files]]}))
 
 ;; UI Helpers
 
@@ -465,13 +495,13 @@
                  :accept ".csv,.tsv,.json,.edn,.yaml,.yml,.md,.txt,.clj,.py,.r,.R,.sql"
                  :class "sr-only"
                  :on-change (fn [e]
-                              (let [file-list (.. e -target -files)]
-                                (dotimes [i (.-length file-list)]
-                                  (when-let [^js f (.item file-list i)]
-                                    (let [fname (.-name f)]
-                                      (-> (.text f)
-                                          (.then (fn [txt]
-                                                   (rf/dispatch [::upload-vfs-file {:name fname :content txt}])))))))
+                              (let [file-list (.. e -target -files)
+                                    files     (vec (for [i (range (.-length file-list))
+                                                         :let [f (.item file-list i)]
+                                                         :when f]
+                                                     f))]
+                                (when (seq files)
+                                  (rf/dispatch [::read-upload-files files]))
                                 (set! (.. e -target -value) "")))}]]]]
 
      ;; Workspace File Chips
@@ -492,6 +522,33 @@
            [:span path]])]
        [:div {:class (str "text-xs italic " t/text-muted)}
         "No files in active workspace yet. Upload CSV, JSON, EDN, or code files above."])]))
+
+(def ^:private tool-result-actions
+  {"plot_vega_lite"
+   (fn [_]
+     [{:label "Plot" :dispatch [::set-active-output-tab :plots]}
+      {:label "Portal" :dispatch [::set-active-output-tab :portal]}])
+   "code_write"
+   (fn [res]
+     [{:label "Editor"
+       :on-click #(do (rf/dispatch [::select-code-path (:path res)])
+                      (rf/dispatch [::set-active-output-tab :code]))}
+      {:label "Open REPL"
+       :variant :primary
+       :dispatch [::open-code-in-tab (:path res)]}])
+   "vfs_write_data"
+   (fn [_]
+     [{:label "Datasets" :dispatch [:bb-web-ds-tools.core/navigate :datasets]}])
+   "malli_infer"
+   (fn [_]
+     [{:label "Malli" :dispatch [:bb-web-ds-tools.core/navigate :malli]}])
+   "honeysql_compile"
+   (fn [_]
+     [{:label "HoneySQL" :dispatch [:bb-web-ds-tools.core/navigate :honeysql]}])})
+
+(def ^:private default-tool-actions
+  (fn [_]
+    [{:label "Workspaces" :dispatch [:bb-web-ds-tools.core/navigate :workspaces]}]))
 
 (defn- tool-activity-cards [activity]
   (let [{:keys [id tool-calls parse-errors results executed?]} activity]
@@ -518,54 +575,15 @@
               [:span {:class (str "px-1.5 py-0.5 rounded text-[10px] font-mono " t/bg-card " " t/text-secondary)}
                p])]
            (when (:ok? res)
-             [:div {:class "flex items-center gap-1"}
-              (case (:tool res)
-                "plot_vega_lite"
-                [:<>
-                 [c/button {:size :xs
-                            :type "button"
-                            :on-click #(rf/dispatch [::set-active-output-tab :plots])}
-                  "Plot"]
-                 [c/button {:size :xs
-                            :type "button"
-                            :on-click #(rf/dispatch [::set-active-output-tab :portal])}
-                  "Portal"]]
-
-                "code_write"
-                [:<>
-                 [c/button {:size :xs
-                            :type "button"
-                            :on-click #(do (rf/dispatch [::select-code-path (:path res)])
-                                           (rf/dispatch [::set-active-output-tab :code]))}
-                  "Editor"]
-                 [c/button {:size :xs
-                            :type "button"
-                            :variant :primary
-                            :on-click #(rf/dispatch [::open-code-in-tab (:path res)])}
-                  "Open REPL"]]
-
-                "vfs_write_data"
-                [c/button {:size :xs
-                           :type "button"
-                           :on-click #(rf/dispatch [:bb-web-ds-tools.core/navigate :datasets])}
-                 "Datasets"]
-
-                "malli_infer"
-                [c/button {:size :xs
-                           :type "button"
-                           :on-click #(rf/dispatch [:bb-web-ds-tools.core/navigate :malli])}
-                 "Malli"]
-
-                "honeysql_compile"
-                [c/button {:size :xs
-                           :type "button"
-                           :on-click #(rf/dispatch [:bb-web-ds-tools.core/navigate :honeysql])}
-                 "HoneySQL"]
-
-                [c/button {:size :xs
-                           :type "button"
-                           :on-click #(rf/dispatch [:bb-web-ds-tools.core/navigate :workspaces])}
-                 "Workspaces"])])]
+             (let [actions-fn (get tool-result-actions (:tool res) default-tool-actions)]
+               [:div {:class "flex items-center gap-1"}
+                (for [{:keys [label variant dispatch on-click]} (actions-fn res)]
+                  ^{:key label}
+                  [c/button (cond-> {:size :xs
+                                     :type "button"
+                                     :on-click (or on-click #(rf/dispatch dispatch))}
+                              variant (assoc :variant variant))
+                   label])]))]
           [:div {:class (str "text-[11px] " (if (:ok? res) t/text-secondary t/text-danger))}
            (or (:summary res) (:error res))]])
 

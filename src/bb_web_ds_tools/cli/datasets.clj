@@ -2,6 +2,7 @@
   (:require [clojure.string :as str]
             [babashka.fs :as fs]
             [babashka.cli :as cli]
+            [bb-web-ds-tools.domain.formats :as formats]
             [bb-web-ds-tools.impl.datasets :as impl]
             [bb-web-ds-tools.impl.io :as io]))
 
@@ -26,6 +27,8 @@
           :alias :o},
     :debug {:desc "Enable debug output", :alias :d, :coerce :boolean}}})
 
+(def ^:private supported-cli-formats #{:csv :json :edn :yaml})
+
 (defn- read-input
   [opts]
   (if-let [f (:file opts)]
@@ -45,47 +48,45 @@
 
 (defn- infer-format
   [filename]
-  (when filename
-    (let [ext (str/lower-case (fs/extension filename))]
-      (case ext
-        "csv" "csv"
-        "json" "json"
-        "edn" "edn"
-        "yml" "yaml"
-        "yaml" "yaml"
-        nil))))
+  (when-let [fmt (formats/format-from-filename filename nil)]
+    (when (contains? supported-cli-formats fmt)
+      (name fmt))))
+
+(defn- normalize-cli-format
+  [fmt]
+  (when fmt
+    (keyword (str/lower-case (name fmt)))))
 
 (defn convert
   [{:keys [opts]}]
   (let [in-format (or (:format opts) (infer-format (:file opts)))
-        out-format (:to opts "json")] ;; output format: csv, json, edn, yaml
+        out-format (:to opts "json")
+        in-fmt (normalize-cli-format in-format)
+        out-fmt (normalize-cli-format out-format)]
     (try
+      (when-not in-format
+        (throw (ex-info "Could not infer input format from filename. Please use --format."
+                        {})))
+      (when-not (contains? supported-cli-formats in-fmt)
+        (throw (ex-info (str "Unknown input format: " in-format) {})))
+      (when-not (contains? supported-cli-formats out-fmt)
+        (throw (ex-info (str "Unknown output format: " out-format) {})))
       (let [text (read-input opts)
-            raw-data
-            (try
-              (io/parse-string in-format text)
-              (catch Exception e
-                (throw
-                 (ex-info
-                  (if (:format opts)
-                    (str "Unknown input format: " in-format)
-                    "Could not infer input format from filename. Please use --format.")
-                  {}))))
+            raw-data (io/parse-string in-fmt text)
             input-struct (or (keyword (:input-struct opts))
                              (impl/detect-structure raw-data))
             output-struct (or (keyword (:output-struct opts)) input-struct)
             processed-data (impl/transform raw-data input-struct output-struct)
-            output (try (io/write-string out-format processed-data)
-                        (catch IllegalArgumentException _
-                          (throw (ex-info (str "Unknown output format: "
-                                               out-format)
-                                          {}))))]
-        (write-output opts output out-format))
+            output (io/write-string out-fmt processed-data)]
+        (write-output opts output (name out-fmt))
+        {:ok? true})
       (catch Exception e
-        (binding [*out* *err*]
-          (println "Error:" (.getMessage e))
-          (when (:debug opts)
-            (.printStackTrace e)))))))
+        (let [msg (.getMessage e)]
+          (binding [*out* *err*]
+            (println "Error:" msg)
+            (when (:debug opts)
+              (.printStackTrace e)))
+          {:ok? false :error msg})))))
 
 (defn show-help
   [_]
@@ -93,10 +94,20 @@
   (println "\nCommands:\n")
   (doseq [[cmd spec] cli-specs]
     (println "  " (name cmd))
-    (println (cli/format-opts {:spec spec, :indent 4}))))
+    (println (cli/format-opts {:spec spec, :indent 4})))
+  {:ok? true})
 
 (def table
   [{:cmds ["convert"], :fn convert, :spec (:convert cli-specs)}
    {:cmds [], :fn show-help}])
 
-(defn -main [& args] (cli/dispatch table args))
+(defn -main
+  [& args]
+  (try
+    (let [res (cli/dispatch table args)]
+      (when (false? (:ok? res))
+        (System/exit 1)))
+    (catch Exception e
+      (binding [*out* *err*]
+        (println "Error:" (.getMessage e)))
+      (System/exit 1))))

@@ -6,14 +6,17 @@
 (defn- update-background-colors
   "Updates the color state based on CSS variables."
   [colors]
-  (let [style (js/getComputedStyle js/document.body)
-        get-color (fn [k fallback-key]
-                    (let [v (.getPropertyValue style k)]
-                      (if (empty? v) (get @colors fallback-key) (str/trim v))))]
-    (reset! colors {:c1 (get-color "--text-accent" :c1)
-                    :c2 (get-color "--text-secondary" :c2)
-                    :c3 (get-color "--bg-button-primary" :c3)
-                    :c4 (get-color "--text-danger" :c4)})))
+  (when (and (exists? js/document)
+             (exists? js/getComputedStyle)
+             (.-body js/document))
+    (let [style (js/getComputedStyle js/document.body)
+          get-color (fn [k fallback-key]
+                      (let [v (.getPropertyValue style k)]
+                        (if (empty? v) (get @colors fallback-key) (str/trim v))))]
+      (reset! colors {:c1 (get-color "--text-accent" :c1)
+                      :c2 (get-color "--text-secondary" :c2)
+                      :c3 (get-color "--bg-button-primary" :c3)
+                      :c4 (get-color "--text-danger" :c4)}))))
 
 (defn- draw-background-pattern
   "Draws the animated background pattern on the canvas."
@@ -61,11 +64,12 @@
 (defn background-canvas
   "Renders an animated background canvas."
   []
-  (let [canvas-ref (r/atom nil)
-        loop-ctrl (r/atom nil)
-        resize-observer (r/atom nil)
-        dimensions (r/atom {:width 0 :height 0})
-        colors (r/atom {:c1 "#8cd0d3" :c2 "#dfaf8f" :c3 "#9fc59f" :c4 "#cc9393"})]
+  (let [canvas-ref (atom nil)
+        loop-ctrl (atom nil)
+        resize-observer (atom nil)
+        mutation-observer (atom nil)
+        dimensions (atom {:width 0 :height 0})
+        colors (atom {:c1 "#8cd0d3" :c2 "#dfaf8f" :c3 "#9fc59f" :c4 "#cc9393"})]
 
     (r/create-class
      {:display-name "background-canvas"
@@ -73,42 +77,56 @@
       :component-did-mount
       (fn [_this]
         (when-let [canvas @canvas-ref]
-          (let [ctx (.getContext canvas "2d")
-                update-size (fn []
-                              (let [w js/window.innerWidth
-                                    h js/window.innerHeight
-                                    dpr (min (or js/window.devicePixelRatio 1) 2)]
-                                (reset! dimensions {:width w :height h})
-                                (set! (.-width canvas) (* w dpr))
-                                (set! (.-height canvas) (* h dpr))
-                                (.setTransform ctx dpr 0 0 dpr 0 0)
-                                (when-let [{:keys [redraw!]} @loop-ctrl]
-                                  (redraw!))))
-                observer (js/ResizeObserver. (fn [_] (update-size)))]
+          (when (and (exists? js/window) (exists? js/document))
+            (let [ctx (.getContext canvas "2d")
+                  update-size (fn []
+                                (let [w (.-innerWidth js/window)
+                                      h (.-innerHeight js/window)
+                                      dpr (min (or (.-devicePixelRatio js/window) 1) 2)]
+                                  (reset! dimensions {:width w :height h})
+                                  (set! (.-width canvas) (* w dpr))
+                                  (set! (.-height canvas) (* h dpr))
+                                  (.setTransform ctx dpr 0 0 dpr 0 0)
+                                  (when-let [{:keys [redraw!]} @loop-ctrl]
+                                    (redraw!))))]
+              (when (and (exists? js/ResizeObserver) (.-body js/document))
+                (let [observer (js/ResizeObserver. (fn [_] (update-size)))]
+                  (.observe observer (.-body js/document))
+                  (reset! resize-observer observer)))
+              (when (and (exists? js/MutationObserver) (.-documentElement js/document))
+                (let [theme-obs (js/MutationObserver.
+                                 (fn [_]
+                                   (update-background-colors colors)
+                                   (when-let [{:keys [redraw!]} @loop-ctrl]
+                                     (redraw!))))]
+                  (.observe theme-obs
+                            (.-documentElement js/document)
+                            #js {:attributes true
+                                 :attributeFilter #js ["style"]})
+                  (reset! mutation-observer theme-obs)))
+              (update-size)
+              (update-background-colors colors)
 
-            (.observe observer js/document.body)
-            (reset! resize-observer observer)
-            (update-size)
-            (update-background-colors colors)
-
-            (reset! loop-ctrl
-                    (anim-common/start-managed-loop!
-                     {:canvas canvas
-                      :target-fps 30
-                      :static-time 5000
-                      :on-frame (fn [elapsed]
-                                  (let [{:keys [width height]} @dimensions
-                                        t (* elapsed 0.0002)
-                                        cols @colors]
-                                    (when (and (> width 0) (> height 0))
-                                      (draw-background-pattern ctx width height t cols))))})))))
+              (reset! loop-ctrl
+                      (anim-common/start-managed-loop!
+                       {:canvas canvas
+                        :target-fps 30
+                        :static-time 5000
+                        :on-frame (fn [elapsed]
+                                    (let [{:keys [width height]} @dimensions
+                                          t (* elapsed 0.0002)
+                                          cols @colors]
+                                      (when (and (> width 0) (> height 0))
+                                        (draw-background-pattern ctx width height t cols))))}))))))
 
       :component-will-unmount
       (fn []
         (when-let [{:keys [stop!]} @loop-ctrl]
           (stop!))
         (when-let [obs @resize-observer]
-          (.disconnect obs)))
+          (.disconnect obs))
+        (when-let [m-obs @mutation-observer]
+          (.disconnect m-obs)))
 
       :reagent-render
       (fn []
