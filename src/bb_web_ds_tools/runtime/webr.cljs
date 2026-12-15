@@ -59,7 +59,7 @@
               (= (:type value) :result)
               (let [v (:value value)]
                 (cond
-                  (and (map? v) (or (:image v) (:beatmap v))) :portal.viewer/image
+                  (and (map? v) (or (:image v) (:bitmap v))) :portal.viewer/image
                   :else :portal.viewer/edn))
               (#{:stdout :stderr :error} (:type value)) :portal.viewer/hiccup
               :else nil))]
@@ -118,33 +118,41 @@
               new-acc)))
         []))))
 
+(defonce ^:private pending-init (atom nil))
+
+(defn- start-webr-init!
+  "Starts a single shared WebR initialization promise."
+  []
+  (let [options {:channelType 3
+                 :baseUrl "https://webr.r-wasm.org/v0.6.1/"}
+        webr    (new js/WebR (clj->js options))
+        p       (-> (init-obj webr)
+                    (.then (fn [_]
+                             (reset! webr-instance webr)
+                             (reset! pending-init nil)
+                             webr))
+                    (.catch (fn [e]
+                              (reset! webr-instance nil)
+                              (reset! pending-init nil)
+                              (js/console.error "WebR Init Error:" e)
+                              (throw e))))]
+    (reset! pending-init p)
+    p))
+
 (defn load-runtime-main
-  "Loads the WebR runtime in the main thread. Assigns `webr-instance` only after
-   initialization resolves cleanly so failed boots never poison retries.
-
-  Args:
-    on-ready (fn): Callback invoked when WebR is ready.
-    on-error (fn): Callback invoked on load failure.
-
-  Returns:
-    channel: Core.async channel."
+  "Loads the WebR runtime in the main thread, deduplicating concurrent init calls."
   [on-ready on-error]
   (go
-    (if @webr-instance
-      (on-ready)
-      (if (exists? js/WebR)
-        (try
-          (let [options {:channelType 3 ;; PostMessage
-                         :baseUrl "https://webr.r-wasm.org/v0.6.1/"}
-                webr (new js/WebR (clj->js options))]
-            (<p! (init-obj webr))
-            (reset! webr-instance webr)
-            (on-ready))
-          (catch :default e
-            (reset! webr-instance nil)
-            (js/console.error "WebR Init Error:" e)
-            (on-error (str "WebR Init failed: " e))))
-        (on-error "WebR script not loaded")))))
+    (cond
+      @webr-instance (on-ready)
+      (not (exists? js/WebR)) (on-error "WebR script not loaded")
+      :else
+      (try
+        (let [p (or @pending-init (start-webr-init!))]
+          (<p! p)
+          (on-ready))
+        (catch :default e
+          (on-error (str "WebR Init failed: " e)))))))
 
 (defn- strip-internal-keys [data]
   (if (and (sequential? data) (map? (first data)))

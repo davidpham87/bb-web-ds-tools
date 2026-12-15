@@ -124,6 +124,13 @@
       :error (js/console.error "Pyodide worker error" text)
       (js/console.warn "Unknown worker msg:" msg))))
 
+(defn- revoke-worker-blob!
+  "Revokes and clears the Blob URL stored on `pyodide-worker`."
+  []
+  (when-let [url (:blob-url @pyodide-worker)]
+    (swap! pyodide-worker dissoc :blob-url)
+    (try (js/URL.revokeObjectURL url) (catch :default _ nil))))
+
 (defn- wire-esm-handlers!
   "Binds message and error handlers onto an ES Module worker wrapper."
   [^js worker on-message]
@@ -132,9 +139,12 @@
           (fn [^js e]
             (let [msg (-> (js->clj (.-data e) :keywordize-keys true)
                           (update :type keyword))]
+              (when (#{:ready :error} (:type msg))
+                (revoke-worker-blob!))
               (cb msg))))
     (set! (.-onerror worker)
           (fn [^js e]
+            (revoke-worker-blob!)
             (cb {:type :error
                  :text (str "Worker Error: " (or (.-message e) (str e)))})))))
 
@@ -162,18 +172,23 @@
     (worker/post-message w msg)))
 
 (defn init-worker!
-  "Initializes the Pyodide worker as an ES Module Web Worker.
-
-  Args:
-    on-message (fn, optional): Custom message handler.
-
-  Returns:
-    nil: Sets the global pyodide-worker atom."
+  "Initializes the Pyodide worker as an ES Module Web Worker."
   [& [on-message]]
   (if-not @pyodide-worker
     (reset! pyodide-worker (create-esm-worker (or on-message default-on-message)))
     (when on-message
       (set-esm-handler! @pyodide-worker on-message))))
+
+(defn terminate-worker!
+  "Terminates the active Pyodide worker and revokes its Blob URL."
+  []
+  (when-let [w @pyodide-worker]
+    (revoke-worker-blob!)
+    (if (:esm? w)
+      (when-let [^js worker (:worker w)]
+        (.terminate worker))
+      (worker/terminate w))
+    (reset! pyodide-worker nil)))
 
 (defn load-runtime-worker
   "Loads the Pyodide runtime inside the worker.
@@ -209,31 +224,40 @@
   (post-worker-msg! @pyodide-worker {:type "update-datasets" :datasets datasets}))
 
 (defn- load-script
-  "Dynamically loads a script tag into the document.
-
-  Args:
-    src (string): The source URL of the script.
-    onload (fn): Callback on success.
-    onerror (fn): Callback on error.
-
-  Returns:
-    nil: Appends the script to the document body."
+  "Dynamically loads a script tag into the document, deduplicating existing tags."
   [src onload onerror]
-  (let [script (js/document.createElement "script")]
-    (set! (.-src script) src)
-    (set! (.-onload script) onload)
-    (set! (.-onerror script) onerror)
-    (js/document.body.appendChild script)))
+  (if-let [^js existing (js/document.querySelector
+                         (str "script[src=" (js/JSON.stringify src) "]"))]
+    (if (gobj/get existing "data-loaded")
+      (onload)
+      (do
+        (.addEventListener existing "load" onload #js {:once true})
+        (.addEventListener existing "error" onerror #js {:once true})))
+    (let [script (js/document.createElement "script")]
+      (set! (.-src script) src)
+      (set! (.-onload script) (fn [_]
+                                (gobj/set script "data-loaded" true)
+                                (onload)))
+      (set! (.-onerror script) onerror)
+      (js/document.body.appendChild script))))
+
+(defn- boot-main-pyodide!
+  "Instantiates main-thread Pyodide after the script tag has loaded."
+  [index-url on-ready on-error]
+  (-> (js/loadPyodide
+       (clj->js {:indexURL index-url
+                 :stdout (fn [text] (p/submit {:type :stdout :text text}))
+                 :stderr (fn [text] (p/submit {:type :stderr :text text}))}))
+      (.then (fn [py]
+               (reset! main-pyodide py)
+               (reset! main-loading false)
+               (on-ready)))
+      (.catch (fn [e]
+                (reset! main-loading false)
+                (on-error (str "Load Error: " e))))))
 
 (defn load-runtime-main
-  "Loads the Pyodide runtime in the main thread.
-
-  Args:
-    on-ready (fn): Callback invoked when Pyodide is ready.
-    on-error (fn): Callback invoked on load failure.
-
-  Returns:
-    nil: Initiates the loading process."
+  "Loads the Pyodide runtime in the main thread."
   [on-ready on-error]
   (cond
     @main-pyodide (on-ready)
@@ -244,34 +268,30 @@
       (let [url "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"
             index-url "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/"]
         (load-script url
-                     (fn []
-                       (-> (js/loadPyodide
-                            (clj->js {:indexURL index-url
-                                      :stdout (fn [text] (p/submit {:type :stdout :text text}))
-                                      :stderr (fn [text] (p/submit {:type :stderr :text text}))}))
-                           (.then (fn [p]
-                                    (reset! main-pyodide p)
-                                    (reset! main-loading false)
-                                    (on-ready)))
-                           (.catch (fn [e]
-                                     (reset! main-loading false)
-                                     (on-error (str "Load Error: " e))))))
+                     #(boot-main-pyodide! index-url on-ready on-error)
                      (fn [e]
                        (reset! main-loading false)
                        (on-error (str "Script Load Error: " e))))))))
 
+(defn- pyproxy->clj
+  "Converts a Pyodide PyProxy to plain CLJS data and destroys it in finally."
+  [res]
+  (if (and res (fn? (gobj/get res "toJs")))
+    (try
+      (js->clj (js-invoke res "toJs"
+                          #js {:create_pyproxies false
+                               :dict_converter js/Object.fromEntries})
+               :keywordize-keys true)
+      (finally
+        (when (fn? (gobj/get res "destroy"))
+          (js-invoke res "destroy"))))
+    res))
+
 (defn eval-in-main
-  "Evaluates Python code in the main thread using Pyodide.
-
-  Args:
-    code (string): The Python code to evaluate.
-
-  Returns:
-    nil: Uses a promise chain to submit results to Portal."
+  "Evaluates Python code in the main thread using Pyodide."
   [code]
-  (if @main-pyodide
-    (let [run-fn (gobj/get @main-pyodide "runPythonAsync")]
-      (-> (run-fn code)
-          (.then (fn [res] (p/submit {:type :result :value res})))
-          (.catch (fn [err] (p/submit {:type :error :text (str err)})))))
+  (if-let [py @main-pyodide]
+    (-> (js-invoke py "runPythonAsync" code)
+        (.then (fn [res] (p/submit {:type :result :value (pyproxy->clj res)})))
+        (.catch (fn [err] (p/submit {:type :error :text (str err)}))))
     (p/submit {:type :error :text "Pyodide not loaded"})))
