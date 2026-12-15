@@ -14,7 +14,9 @@
    - Explicit error values: every mutating/fallible op returns either
      `{:ok <new-vfs> :result <val>}` or `{:error {:error/type ... :error/message ...}}`."
   (:require [bb-web-ds-tools.domain.formats :as formats]
-            [clojure.string :as str]))
+            [bb-web-ds-tools.vfs.schema :as schema]
+            [clojure.string :as str]
+            [malli.core :as m]))
 
 ;; ---------------------------------------------------------------------------
 ;; Defaults & Result Helpers
@@ -73,14 +75,13 @@
 
     :else
     (let [cleaned  (str/replace (str/trim raw-path) #"\\" "/")
-          segments (remove #(or (str/blank? %) (= "." %))
-                           (str/split cleaned #"/"))
           resolved (reduce (fn [stack seg]
-                             (if (= ".." seg)
-                               (if (seq stack) (pop stack) stack)
-                               (conj stack seg)))
+                             (cond
+                               (or (str/blank? seg) (= "." seg)) stack
+                               (= ".." seg) (if (seq stack) (pop stack) stack)
+                               :else (conj stack seg)))
                            []
-                           segments)]
+                           (str/split cleaned #"/"))]
       {:ok (if (empty? resolved)
              "/"
              (str "/" (str/join "/" resolved)))})))
@@ -122,11 +123,11 @@
   (let [segs (split-path path)]
     (if (empty? segs)
       []
-      (loop [i 1
-             acc ["/"]]
-        (if (< i (count segs))
-          (recur (inc i) (conj acc (str "/" (str/join "/" (subvec segs 0 i)))))
-          acc)))))
+      (vec (reductions
+            (fn [p seg]
+              (if (= "/" p) (str "/" seg) (str p "/" seg)))
+            "/"
+            (pop segs))))))
 
 (defn descendant-path?
   "Returns true if `candidate` is strictly inside directory `dir-path`."
@@ -266,9 +267,8 @@
   (if-not (contains? (:vfs/workspaces vfs) ws-id)
     (err :vfs/workspace-not-found (str "Workspace not found: " ws-id) {:workspace-id ws-id})
     (let [vfs'       (update vfs :vfs/workspaces dissoc ws-id)
-          remaining  (list-workspaces vfs')
           vfs''      (if (= ws-id (:vfs/active-workspace-id vfs'))
-                       (if-let [next-ws (first remaining)]
+                       (if-let [next-ws (first (list-workspaces vfs'))]
                          (assoc vfs' :vfs/active-workspace-id (:workspace/id next-ws))
                          (dissoc vfs' :vfs/active-workspace-id))
                        vfs')]
@@ -657,8 +657,7 @@
      (if (= "/" path)
        acc
        (if-let [p (parent-path path)]
-         (let [cur (get acc p)]
-           (assoc acc p (if cur (conj cur entry) [entry])))
+         (update acc p (fnil conj []) entry)
          acc)))
    {}
    files))
@@ -693,17 +692,17 @@
    (let [ws-id    (resolve-ws-id vfs opts)
          files    (workspace-files vfs ws-id)
          q        (str/lower-case (str/trim (or query "")))
-         content? (:content? opts)]
-     (->> (vals files)
-          (filter #(= :file (:file/kind %)))
-          (filter (fn [f]
-                    (or (str/blank? q)
-                        (str/includes? (str/lower-case (:file/path f)) q)
-                        (and content?
-                             (string? (:file/content f))
-                             (str/includes? (str/lower-case (:file/content f)) q)))))
-          (sort-by :file/path)
-          vec))))
+         blank-q? (str/blank? q)
+         content? (:content? opts)
+         xf       (filter
+                   (fn [f]
+                     (and (= :file (:file/kind f))
+                          (or blank-q?
+                              (str/includes? (str/lower-case (:file/path f)) q)
+                              (and content?
+                                   (string? (:file/content f))
+                                   (str/includes? (str/lower-case (:file/content f)) q))))))]
+     (vec (sort-by :file/path (into [] xf (vals files)))))))
 
 (defn workspace-stats
   "Derives file count, directory count, and total byte/char size for a workspace."
@@ -728,6 +727,17 @@
            :snapshot/workspace ws}}
      (err :vfs/workspace-not-found (str "Workspace not found: " ws-id)))))
 
+(defn- validate-imported-ws [ws']
+  (cond
+    (not= :dir (get-in ws' [:workspace/files "/" :file/kind]))
+    (err :vfs/invalid-snapshot "Imported workspace is missing root directory `/`.")
+
+    (not (m/validate schema/Workspace ws'))
+    (err :vfs/invalid-snapshot "Imported workspace failed schema validation."
+         {:explain (m/explain schema/Workspace ws')})
+
+    :else nil))
+
 (defn import-workspace
   "Imports a previously exported workspace snapshot into `vfs` under a fresh ID
    (preserving all isolated files and paths)."
@@ -742,12 +752,14 @@
              ws'     (assoc ws
                             :workspace/id new-id
                             :workspace/name ws-name
-                            :workspace/updated-at ts)
-             vfs'    (-> vfs
-                         (assoc-in [:vfs/workspaces new-id] ws')
-                         (cond-> (get opts :switch? true)
-                           (assoc :vfs/active-workspace-id new-id)))]
-         (ok vfs' ws'))))))
+                            :workspace/updated-at ts)]
+         (if-let [invalid (validate-imported-ws ws')]
+           invalid
+           (let [vfs' (-> vfs
+                          (assoc-in [:vfs/workspaces new-id] ws')
+                          (cond-> (get opts :switch? true)
+                            (assoc :vfs/active-workspace-id new-id)))]
+             (ok vfs' ws'))))))))
 
 ;; ---------------------------------------------------------------------------
 ;; Starter / Demo VFS Factory (Pure)

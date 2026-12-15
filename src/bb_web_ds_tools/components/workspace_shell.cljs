@@ -8,6 +8,7 @@
             [bb-web-ds-tools.vfs.state :as vfs-state]
             [clojure.string :as str]
             [re-frame.core :as rf]
+            [re-frame.db :as rf-db]
             [reagent.core :as r]))
 
 ;; ---------------------------------------------------------------------------
@@ -670,7 +671,6 @@
     React component."
   [_opts & _children]
   (let [explorer-id      (str "ws-explorer-" (random-uuid))
-        sidebar-open-ref (atom false)
         toggle-btn-ref   (atom nil)
         close-drawer!    (fn []
                            (rf/dispatch [::vfs-state/toggle-sidebar])
@@ -678,22 +678,26 @@
                              (when (.-focus btn)
                                (.focus btn))))
         keydown-handler  (fn [^js e]
-                           (cond
-                             (and (or (.-ctrlKey e) (.-metaKey e))
-                                  (not (.-altKey e))
-                                  (not (.-shiftKey e))
-                                  (= "b" (some-> (.-key e) str/lower-case)))
-                             (do
-                               (.preventDefault e)
-                               (rf/dispatch [::vfs-state/toggle-sidebar]))
+                           (let [ui            (get @rf-db/app-db vfs-state/ui-db-key)
+                                 sidebar-open? (if (contains? (or ui {}) :sidebar-open?)
+                                                 (boolean (:sidebar-open? ui))
+                                                 true)]
+                             (cond
+                               (and (or (.-ctrlKey e) (.-metaKey e))
+                                    (not (.-altKey e))
+                                    (not (.-shiftKey e))
+                                    (= "b" (some-> (.-key e) str/lower-case)))
+                               (do
+                                 (.preventDefault e)
+                                 (rf/dispatch [::vfs-state/toggle-sidebar]))
 
-                             (and (= "Escape" (.-key e))
-                                  @sidebar-open-ref
-                                  (exists? js/window)
-                                  (< (.-innerWidth js/window) 1024))
-                             (do
-                               (.preventDefault e)
-                               (close-drawer!))))]
+                               (and (= "Escape" (.-key e))
+                                    sidebar-open?
+                                    (exists? js/window)
+                                    (< (.-innerWidth js/window) 1024))
+                               (do
+                                 (.preventDefault e)
+                                 (close-drawer!)))))]
     (r/create-class
      {:display-name "workspace-shell"
       :component-did-mount
@@ -729,7 +733,6 @@
                               (tab-dom-id target-view nil)
 
                               :else nil)]
-          (reset! sidebar-open-ref (boolean sidebar-open?))
           [:div {:class "flex flex-1 min-h-0 h-full w-full overflow-hidden relative"}
            (when sidebar-open?
              [workspace-explorer

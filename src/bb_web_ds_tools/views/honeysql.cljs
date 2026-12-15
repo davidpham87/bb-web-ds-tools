@@ -188,8 +188,6 @@
   (let [cols       (:columns result)
         col-names  (or (seq (:column-names result)) (mapv name cols))
         rows       (:rows result)
-        max-rows   200
-        shown-rows (take max-rows rows)
         caption-id "honeysql-duckdb-result-caption"]
     [l/flex-col {:class (str "gap-2 rounded border " t/border-default " " t/bg-card " p-3 max-h-[55%] overflow-hidden")}
      [l/flex-row {:class "items-center justify-between flex-wrap gap-2"}
@@ -229,19 +227,20 @@
           (into [c/tr {}]
                 (map-indexed (fn [idx cname]
                                ^{:key idx}
-                               [c/th {:scope "col"} cname])
-                             col-names))]
+                               [c/th {:scope "col"} cname]))
+                col-names)]
          (into [c/tbody {}]
-               (map-indexed
-                (fn [ridx row]
-                  ^{:key ridx}
-                  (into [c/tr {:class "[content-visibility:auto] [contain-intrinsic-size:auto_none_auto_32px]"}]
-                        (map-indexed (fn [cidx col]
-                                       ^{:key cidx}
-                                       [c/td {:class "font-mono text-xs"}
-                                        (format-cell (get row col))])
-                                     cols)))
-                shown-rows))]])]))
+               (comp (take 200)
+                     (map-indexed
+                      (fn [ridx row]
+                        ^{:key ridx}
+                        (into [c/tr {:class "[content-visibility:auto] [contain-intrinsic-size:auto_none_auto_32px]"}]
+                              (map-indexed (fn [cidx col]
+                                             ^{:key cidx}
+                                             [c/td {:class "font-mono text-xs"}
+                                              (format-cell (get row col))]))
+                              cols))))
+               rows)]])]))
 
 (defn panel
   "Renders the HoneySQL view panel and initializes state on mount.

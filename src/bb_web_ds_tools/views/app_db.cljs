@@ -11,10 +11,6 @@
 ;; Subscriptions
 
 (rf/reg-sub
- ::whole-db
- (fn [db _] db))
-
-(rf/reg-sub
  ::user-input-root
  :<- [:bb-web-ds-tools.core/user-input]
  (fn [user-input _]
@@ -31,20 +27,30 @@
  (fn [db _]
    (get-in db [:user-input :app-db :active-path])))
 
+(defn- parse-watch-path [path-str]
+  (try
+    (let [v (edn/read-string path-str)]
+      (when (vector? v) v))
+    (catch :default _ nil)))
+
 (rf/reg-sub
  ::path-value
  (fn [db [_ path-str]]
-   (try
-     (let [path (edn/read-string path-str)]
-       (get-in db path :bb-web-ds-tools.views.app-db/not-found))
-     (catch :default _ :bb-web-ds-tools.views.app-db/error))))
+   (let [parsed-paths (get-in db [:user-input :app-db :parsed-paths])]
+     (if-let [path (get parsed-paths path-str)]
+       (get-in db path ::not-found)
+       (if (contains? parsed-paths path-str)
+         ::error
+         (if-let [path (parse-watch-path path-str)]
+           (get-in db path ::not-found)
+           ::error))))))
 
 ;; Events
 
 (rf/reg-event-db
  ::initialize
  (fn [db _]
-   (update-in db [:user-input :app-db] #(merge {:watched-paths [] :active-path nil} %))))
+   (update-in db [:user-input :app-db] #(merge {:watched-paths [] :parsed-paths {} :active-path nil} %))))
 
 (rf/reg-event-db
  ::set-active-path
@@ -54,11 +60,15 @@
 (rf/reg-event-db
  ::add-watch-path
  (fn [db [_ path-str]]
-   (if (some #{path-str} (get-in db [:user-input :app-db :watched-paths] []))
-     (assoc-in db [:user-input :app-db :active-path] path-str)
-     (-> db
-         (update-in [:user-input :app-db :watched-paths] (fnil conj []) path-str)
-         (assoc-in [:user-input :app-db :active-path] path-str)))))
+   (let [parsed (parse-watch-path path-str)]
+     (if (some #{path-str} (get-in db [:user-input :app-db :watched-paths] []))
+       (-> db
+           (assoc-in [:user-input :app-db :parsed-paths path-str] parsed)
+           (assoc-in [:user-input :app-db :active-path] path-str))
+       (-> db
+           (update-in [:user-input :app-db :watched-paths] (fnil conj []) path-str)
+           (assoc-in [:user-input :app-db :parsed-paths path-str] parsed)
+           (assoc-in [:user-input :app-db :active-path] path-str))))))
 
 (rf/reg-event-db
  ::remove-watch-path
@@ -68,6 +78,7 @@
          active-path (get-in db [:user-input :app-db :active-path])]
      (-> db
          (assoc-in [:user-input :app-db :watched-paths] new-paths)
+         (update-in [:user-input :app-db :parsed-paths] dissoc path-str)
          (cond-> (= active-path path-str)
            (assoc-in [:user-input :app-db :active-path] (or (first new-paths) :new)))))))
 
@@ -75,12 +86,15 @@
  ::update-watch-path
  (fn [db [_ old-path new-path]]
    (let [paths (get-in db [:user-input :app-db :watched-paths] [])
-         active-path (get-in db [:user-input :app-db :active-path])]
+         active-path (get-in db [:user-input :app-db :active-path])
+         parsed (parse-watch-path new-path)]
      (if-not (some #{old-path} paths)
        db
        (-> db
            (assoc-in [:user-input :app-db :watched-paths]
                      (mapv #(if (= % old-path) new-path %) paths))
+           (update-in [:user-input :app-db :parsed-paths]
+                      #(-> (or % {}) (dissoc old-path) (assoc new-path parsed)))
            (cond-> (= active-path old-path)
              (assoc-in [:user-input :app-db :active-path] new-path)))))))
 
@@ -240,9 +254,10 @@
          "+ New Watch"]]
        [:div {:class "flex-grow overflow-y-auto p-2"}
         (if (seq watched-paths)
-          [:ul {:class "space-y-1"}
-           (for [path watched-paths]
-             ^{:key path} [path-list-item path (= path active-path) #(reset! delete-target %)])]
+          (into [:ul {:class "space-y-1"}]
+                (map (fn [path]
+                       ^{:key path} [path-list-item path (= path active-path) #(reset! delete-target %)]))
+                watched-paths)
           [:div {:class (str "text-sm " t/text-muted " italic p-2")} "No watched paths"])]])))
 
 (defn add-path-view

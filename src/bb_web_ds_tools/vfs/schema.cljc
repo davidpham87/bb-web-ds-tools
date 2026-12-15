@@ -23,39 +23,58 @@
    :file/rev                [:int {:min 0}]
    :file/metadata           :map
    :file/created-at         :int
-   :file/updated-at         :int})
+   :file/updated-at         :int
+   :vfs/file-entry          [:multi {:dispatch :file/kind}
+                             [:dir [:map
+                                    :file/id
+                                    :file/path
+                                    :file/name
+                                    [:file/kind [:= :dir]]
+                                    [:file/metadata {:optional true}]
+                                    :file/created-at
+                                    :file/updated-at]]
+                             [:file [:map
+                                     :file/id
+                                     :file/path
+                                     :file/name
+                                     [:file/kind [:= :file]]
+                                     [:file/mime {:optional true}]
+                                     [:file/format {:optional true}]
+                                     [:file/content {:optional true}]
+                                     [:file/rev {:optional true}]
+                                     [:file/metadata {:optional true}]
+                                     :file/created-at
+                                     :file/updated-at]]]
+   :workspace/files         [:map-of [:re #"^/.*"] :vfs/file-entry]
+   :vfs/workspace           [:map
+                             :workspace/id
+                             :workspace/name
+                             [:workspace/description {:optional true}]
+                             :workspace/created-at
+                             :workspace/updated-at
+                             :workspace/files]
+   :vfs/workspaces          [:map-of :string :vfs/workspace]})
+
+(def registry
+  "Malli registry combining default schemas with VFS attribute definitions."
+  (merge (m/default-schemas) attribute-registry))
 
 (def FileEntry
-  "Open schema for a VFS file or directory entry."
-  [:map
-   [:file/id [:string {:min 1}]]
-   [:file/path [:re #"^/.*"]]
-   [:file/name :string]
-   [:file/kind [:enum :file :dir]]
-   [:file/mime {:optional true} :string]
-   [:file/format {:optional true} :keyword]
-   [:file/content {:optional true} :string]
-   [:file/rev {:optional true} [:int {:min 0}]]
-   [:file/metadata {:optional true} :map]
-   [:file/created-at :int]
-   [:file/updated-at :int]])
+  "Open schema for a VFS file or directory entry, discriminated by `:file/kind`."
+  (m/schema :vfs/file-entry {:registry registry}))
 
 (def Workspace
   "Open schema for a workspace owning an isolated map of path -> FileEntry."
-  [:map
-   [:workspace/id [:string {:min 1}]]
-   [:workspace/name [:string {:min 1}]]
-   [:workspace/description {:optional true} :string]
-   [:workspace/created-at :int]
-   [:workspace/updated-at :int]
-   [:workspace/files [:map-of [:re #"^/.*"] FileEntry]]])
+  (m/schema :vfs/workspace {:registry registry}))
 
 (def VFS
   "Open schema for the complete immutable Virtual File System value."
-  [:map
-   [:vfs/version :int]
-   [:vfs/active-workspace-id {:optional true} :string]
-   [:vfs/workspaces [:map-of :string Workspace]]])
+  (m/schema
+   [:map
+    :vfs/version
+    [:vfs/active-workspace-id {:optional true}]
+    :vfs/workspaces]
+   {:registry registry}))
 
 (defn valid-vfs?
   "Returns true if `vfs` satisfies the open VFS schema."
