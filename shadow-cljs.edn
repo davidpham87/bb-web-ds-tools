@@ -41,9 +41,6 @@
                                   :web-worker true}
              :pyodide-worker     {:init-fn    bb-web-ds-tools.workers.pyodide/init
                                   :depends-on #{:shared}
-                                  :web-worker true}
-             :persistence-worker {:init-fn    bb-web-ds-tools.workers.persistence/init
-                                  :depends-on #{:shared}
                                   :web-worker true}}}
 
   :test-interactive
