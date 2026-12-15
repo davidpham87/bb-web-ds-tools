@@ -23,7 +23,9 @@
               :format/monaco-lang       "plaintext"
               :format/structures        #{:columnar}
               :format/default-structure :columnar
-              :format/dataset?          true}
+              :format/dataset?          true
+              :format/export?           true
+              :format/dataset-order     1}
    :tsv      {:format/id                :tsv
               :format/label             "TSV"
               :format/extensions        #{"tsv"}
@@ -32,7 +34,9 @@
               :format/monaco-lang       "plaintext"
               :format/structures        #{:columnar}
               :format/default-structure :columnar
-              :format/dataset?          true}
+              :format/dataset?          true
+              :format/export?           true
+              :format/dataset-order     2}
    :json     {:format/id                :json
               :format/label             "JSON"
               :format/extensions        #{"json"}
@@ -41,7 +45,9 @@
               :format/monaco-lang       "json"
               :format/structures        #{:columnar :row-maps :row-arrays :tree}
               :format/default-structure :row-maps
-              :format/dataset?          true}
+              :format/dataset?          true
+              :format/export?           true
+              :format/dataset-order     3}
    :edn      {:format/id                :edn
               :format/label             "EDN"
               :format/extensions        #{"edn"}
@@ -51,6 +57,8 @@
               :format/structures        #{:columnar :row-maps :row-arrays :tree}
               :format/default-structure :row-maps
               :format/dataset?          true
+              :format/export?           true
+              :format/dataset-order     4
               :format/runtime           :clojure-repl}
    :yaml     {:format/id                :yaml
               :format/label             "YAML"
@@ -60,7 +68,9 @@
               :format/monaco-lang       "yaml"
               :format/structures        #{:columnar :row-maps :row-arrays :tree}
               :format/default-structure :row-maps
-              :format/dataset?          true}
+              :format/dataset?          true
+              :format/export?           true
+              :format/dataset-order     5}
    :markdown {:format/id                :markdown
               :format/label             "MD"
               :format/extensions        #{"md" "markdown"}
@@ -69,7 +79,9 @@
               :format/monaco-lang       "markdown"
               :format/structures        #{:columnar}
               :format/default-structure :columnar
-              :format/dataset?          true}
+              :format/dataset?          true
+              :format/export?           true
+              :format/dataset-order     6}
    :text     {:format/id                :text
               :format/label             "TEXT"
               :format/extensions        #{"txt"}
@@ -78,7 +90,8 @@
               :format/monaco-lang       "plaintext"
               :format/structures        #{:lines :raw}
               :format/default-structure :lines
-              :format/dataset?          true}
+              :format/dataset?          true
+              :format/dataset-order     7}
    :clojure  {:format/id                :clojure
               :format/label             "Clojure"
               :format/extensions        #{"clj" "cljs" "cljc" "bb"}
@@ -118,11 +131,25 @@
 
 (def dataset-import-formats
   "Ordered list of formats supported by the dataset importer."
-  [:csv :tsv :json :edn :yaml :markdown :text])
+  (->> (vals formats)
+       (filter :format/dataset?)
+       (sort-by :format/dataset-order)
+       (mapv :format/id)))
 
 (def dataset-export-formats
   "Ordered list of formats supported by the dataset exporter."
-  [:csv :tsv :json :edn :yaml :markdown])
+  (->> (vals formats)
+       (filter #(and (:format/dataset? %) (:format/export? %)))
+       (sort-by :format/dataset-order)
+       (mapv :format/id)))
+
+(def dataset-import-format-set
+  "Set of format keywords supported by the dataset importer."
+  (set dataset-import-formats))
+
+(def dataset-export-format-set
+  "Set of format keywords supported by the dataset exporter."
+  (set dataset-export-formats))
 
 (defn format-spec
   "Returns the capability map for format keyword `fmt`, or nil."
@@ -159,11 +186,12 @@
 (defn file-extension
   "Extracts the lowercase extension (without leading dot) from `filename`, or nil."
   [filename]
-  (when (and (string? filename) (str/includes? filename "."))
-    (let [base (last (str/split filename #"/"))
-          idx  (str/last-index-of base ".")]
-      (when (and idx (pos? idx) (< (inc idx) (count base)))
-        (str/lower-case (subs base (inc idx)))))))
+  (when (string? filename)
+    (let [slash (str/last-index-of filename "/")
+          start (if slash (inc slash) 0)
+          dot   (str/last-index-of filename ".")]
+      (when (and dot (> dot start) (< (inc dot) (count filename)))
+        (str/lower-case (subs filename (inc dot)))))))
 
 (defn format-from-filename
   "Infers the format keyword from a filename or path, defaulting to `default-fmt`."

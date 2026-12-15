@@ -1,17 +1,36 @@
 (ns bb-web-ds-tools.llm.tools
   "Pure, cross-platform declarative tool registry, Malli validation, JSON Schema
    conversion, and concise Gemma 4 tool-prompt rendering for front-end tools."
-  (:require [clojure.string :as str]
-            [clojure.walk :as walk]
+  (:require [bb-web-ds-tools.domain.formats :as formats]
+            [clojure.string :as str]
             [malli.core :as m]
             [malli.error :as me]
-            [malli.json-schema :as json-schema]))
+            [malli.json-schema :as json-schema]
+            [malli.transform :as mt]))
+
+(def ^:private code-runtimes #{:clojure-repl :pyodide :r-repl})
 
 (def lang->code-tab
   "Mapping from `code_write` language string to Code view tab keyword."
-  {"clojure" :clojure-repl
-   "python"  :pyodide
-   "r"       :r-repl})
+  (into {}
+        (keep (fn [[fmt spec]]
+                (when-let [rt (:format/runtime spec)]
+                  (when (and (not= fmt :edn)
+                             (contains? code-runtimes rt))
+                    [(name fmt) rt]))))
+        formats/formats))
+
+(def ^:private write-data-format-enum
+  (into [:enum]
+        (distinct
+         (mapcat (fn [fmt]
+                   (let [spec (formats/format-spec fmt)]
+                     (cond-> [(name fmt)]
+                       (:format/default-ext spec) (conj (:format/default-ext spec)))))
+                 formats/dataset-import-formats))))
+
+(def ^:private code-lang-enum
+  (into [:enum] (sort (keys lang->code-tab))))
 
 (def tool-list
   "Ordered declarative specification of the 7 front-end tools exposed to LLMs."
@@ -50,7 +69,7 @@
     :description "Store structured data in the active Workspace VFS and optionally register it in Datasets."
     :schema      [:map
                   [:path :string]
-                  [:format [:enum "csv" "tsv" "json" "edn" "yaml" "markdown" "txt"]]
+                  [:format write-data-format-enum]
                   [:content :string]
                   [:dataset-name {:optional true} :string]
                   [:load-dataset? {:optional true} :boolean]]
@@ -69,7 +88,7 @@
     :target-view :code-tab
     :description "Generate code (prefer \"clojure\", or \"python\" / \"r\"), save to Workspace VFS, and load into the Code editor/REPL (:clojure-repl, :pyodide, :r-repl)."
     :schema      [:map
-                  [:lang [:enum "clojure" "python" "r"]]
+                  [:lang code-lang-enum]
                   [:path :string]
                   [:code :string]
                   [:open-tab? {:optional true} :boolean]]
@@ -161,22 +180,28 @@
 
     :else nil))
 
+(def ^:private top-level-key-schema
+  [:map-of :keyword :any])
+
+(def ^:private keyword-key-transformer
+  (mt/key-transformer
+   {:decode (fn [k]
+              (if (and (string? k) (not (str/blank? k)))
+                (keyword k)
+                k))}))
+
 (defn normalize-args
-  "Recursively converts non-blank string map keys to keywords while keeping
-   existing keyword keys and non-map values intact."
-  [args]
-  (walk/postwalk
-   (fn [x]
-     (if (map? x)
-       (into {}
-             (map (fn [[k v]]
-                    [(if (and (string? k) (not (str/blank? k)))
-                       (keyword k)
-                       k)
-                     v]))
-             x)
-       x))
-   args))
+  "Normalizes map keys to keywords via `malli.transform/decode` (`mt/string-transformer`
+   for top-level keys, or `keyword-key-transformer` against `schema`) so nested
+   user data (such as Vega-Lite column names) is never corrupted."
+  ([args]
+   (if (map? args)
+     (m/decode top-level-key-schema args mt/string-transformer)
+     args))
+  ([schema args]
+   (if (and schema (map? args))
+     (m/decode schema args keyword-key-transformer)
+     (normalize-args args))))
 
 (defn- format-tool-name [tool-name]
   (cond
@@ -193,8 +218,8 @@
    `{:valid? false :error humanized-error :tool-name tool-name}`."
   [tool-name args]
   (if-let [tool-def (get-tool tool-name)]
-    (let [normalized (normalize-args args)
-          schema     (:schema tool-def)]
+    (let [schema     (:schema tool-def)
+          normalized (normalize-args schema args)]
       (if (m/validate schema normalized)
         {:valid? true
          :tool   tool-def
@@ -244,16 +269,28 @@
       (str "/scripts/" clean-slug ".txt"))))
 
 (defn- describe-type [s]
-  (cond
-    (keyword? s) (name s)
-    (vector? s)
-    (let [head (first s)
-          tail (rest s)]
-      (case head
-        :enum (str "enum(" (str/join "|" (map #(if (string? %) % (name %)) tail)) ")")
-        :or   (str/join "|" (map describe-type tail))
-        (name head)))
-    :else (pr-str s)))
+  (let [schema   (m/schema s)
+        t        (m/type schema)
+        children (m/children schema)]
+    (case t
+      :enum       (str "enum(" (str/join "|" (map #(if (string? %) % (name %)) children)) ")")
+      :or         (str/join "|" (map describe-type children))
+      :and        (str/join "&" (map describe-type children))
+      :maybe      (str (describe-type (first children)) "?")
+      :vector     (str "[" (describe-type (first children)) "]")
+      :sequential (str "[" (describe-type (first children)) "]")
+      :set        (str "#{" (describe-type (first children)) "}")
+      :map-of     (str "map<" (describe-type (first children)) "," (describe-type (second children)) ">")
+      :map        (str "{"
+                       (str/join ", "
+                                 (map (fn [[k props child]]
+                                        (str (name k)
+                                             (when (:optional props) "?")
+                                             ": "
+                                             (describe-type child)))
+                                      children))
+                       "}")
+      (name t))))
 
 (defn- describe-schema-args [schema]
   (->> (m/children (m/schema schema))
@@ -262,7 +299,7 @@
                 (str (name k)
                      (when opt? "?")
                      ": "
-                     (describe-type (m/form child))))))
+                     (describe-type child)))))
        (str/join ", ")))
 
 (defn render-tools-prompt

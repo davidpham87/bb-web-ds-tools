@@ -3,6 +3,7 @@
    [cognitect.transit :as t]))
 
 (defonce pyodide-instance (atom nil))
+(defonce ^:private load-promise (atom nil))
 
 (def ^:private transit-writer (t/writer :json))
 (def ^:private transit-reader (t/reader :json))
@@ -40,15 +41,9 @@
     :else res))
 
 (defn run-code
-  "Runs Python code using Pyodide, preserving method receiver and destroying PyProxy results.
-
-  Args:
-    code (string): The Python code.
-
-  Returns:
-    js/Promise or nil."
+  "Runs Python code using Pyodide, preserving method receiver and destroying PyProxy results."
   [code]
-  (when-let [^js py @pyodide-instance]
+  (if-let [^js py @pyodide-instance]
     (-> (.runPythonAsync py code)
         (.then
          (fn [res]
@@ -56,7 +51,8 @@
         (.catch
          (fn [err]
            (.log js/console err)
-           (post-msg {:type :error :text (str err)}))))))
+           (post-msg {:type :error :text (str err)}))))
+    (post-msg {:type :error :text "Pyodide not loaded"})))
 
 (def datasets-target (js-obj))
 
@@ -95,23 +91,32 @@
                                          true)})))
 
 (defn load-runtime
-  "Loads the Pyodide runtime and awaits micropip before signaling :ready."
+  "Loads the Pyodide runtime and awaits micropip before signaling :ready,
+   deduplicating concurrent :load requests."
   []
-  (try
-    (js/importScripts "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js")
-    (-> (js/loadPyodide
-         (clj->js {:indexURL "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/"
-                   :stdout (fn [text] (post-msg {:type :stdout :text (str text)}))
-                   :stderr (fn [text] (post-msg {:type :error :text (str text)}))}))
-        (.then (fn [^js p]
-                 (reset! pyodide-instance p)
-                 (.registerJsModule p "datasets" (clj->js {:datasets (create-datasets-proxy)}))
-                 (.loadPackage p "micropip")))
-        (.then (fn [_]
-                 (post-msg {:type :ready})))
-        (.catch (fn [e] (post-msg {:type :error :text (str "Load Error: " e)}))))
-    (catch :default e
-      (post-msg {:type :error :text (str "Import Error: " e)}))))
+  (cond
+    @pyodide-instance (do (post-msg {:type :ready}) nil)
+    @load-promise     @load-promise
+    :else
+    (try
+      (js/importScripts "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js")
+      (let [p (-> (js/loadPyodide
+                   (clj->js {:indexURL "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/"
+                             :stdout (fn [text] (post-msg {:type :stdout :text (str text)}))
+                             :stderr (fn [text] (post-msg {:type :error :text (str text)}))}))
+                  (.then (fn [^js p]
+                           (reset! pyodide-instance p)
+                           (.registerJsModule p "datasets" (clj->js {:datasets (create-datasets-proxy)}))
+                           (.loadPackage p "micropip")))
+                  (.then (fn [_] (post-msg {:type :ready})))
+                  (.catch (fn [e]
+                            (reset! load-promise nil)
+                            (post-msg {:type :error :text (str "Load Error: " e)}))))]
+        (reset! load-promise p)
+        p)
+      (catch :default e
+        (reset! load-promise nil)
+        (post-msg {:type :error :text (str "Import Error: " e)})))))
 
 (defn init
   "Initializes the worker listener."

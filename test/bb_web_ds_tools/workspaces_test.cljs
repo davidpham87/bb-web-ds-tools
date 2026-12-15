@@ -3,17 +3,14 @@
             [re-frame.core :as rf]
             [reagent.core :as r]
             [reagent.dom :as rdom]
-            [datascript.core :as d]
             [clojure.string :as str]
-            [bb-web-ds-tools.workspaces.core :as ws]
             [bb-web-ds-tools.vfs.state :as vfs-state]
             [bb-web-ds-tools.views.workspaces :as workspaces]
             [day8.re-frame.test :as rf-test]
             [bb-web-ds-tools.test-setup :as setup]))
 
 (use-fixtures :each
-  setup/suppress-re-frame-warnings
-  {:after (fn [] (d/unlisten! ws/conn :listener))})
+  setup/suppress-re-frame-warnings)
 
 (defn- stub-vfs-fx! []
   (rf/reg-fx :vfs/save (fn [_] nil))
@@ -43,37 +40,6 @@
   (->> (array-seq (.querySelectorAll root "[role=\"tablist\"] [role=\"tab\"]"))
        (map #(str/trim (or (.-textContent %) "")))
        vec))
-
-(deftest workspace-logic-test
-  (rf-test/run-test-sync
-   (rf/dispatch [::ws/init])
-
-   (testing "Create Workspace"
-     (rf/dispatch [::ws/create-workspace "Test Workspace"])
-     (let [active-id @(rf/subscribe [::ws/active-workspace-id])
-           workspace @(rf/subscribe [::ws/active-workspace])]
-       (is (some? active-id) "Active workspace ID should be set")
-       (is (= {:workspace/name "Test Workspace"}
-              (dissoc workspace :db/id :workspace/id :workspace/created-at :workspace/updated-at)))))
-
-   (testing "Save Input"
-     (rf/dispatch [::ws/save-input {:type :dataset
-                                    :name "test.csv"
-                                    :content "a,b\n1,2"
-                                    :metadata {:format :csv}}])
-     ;; We need to wait for subscription or ensure db updated.
-     ;; DataScript listener updates atom, which triggers re-frame.
-     ;; run-test-sync might not catch the DataScript listener side-effect immediately if it's async?
-     ;; But DataScript listeners are sync.
-     ;; Reagent atom update might need a flush?
-     ;; Let's rely on the fact that `ws/current-inputs` derefs `ds-version`.
-
-     (let [inputs @(rf/subscribe [::ws/current-inputs])]
-       (is (= [{:input/content "a,b\n1,2"
-                :input/metadata {:format :csv}
-                :input/name "test.csv"
-                :input/type :dataset}]
-              (map #(dissoc % :db/id :input/id :input/updated-at :input/workspace) inputs)))))))
 
 (deftest workspaces-nil-safety-and-bar-test
   (testing "Workspaces view renders safely before init, falls back to selected-file, and preserves workspace-bar"

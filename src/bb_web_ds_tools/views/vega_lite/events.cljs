@@ -24,6 +24,18 @@
                 (or ms 200))]
      (swap! debounce-timers assoc id timer))))
 
+(rf/reg-fx
+ ::cancel-debounce
+ (fn [id]
+   (when-let [prev (get @debounce-timers id)]
+     (js/clearTimeout prev)
+     (swap! debounce-timers dissoc id))))
+
+(rf/reg-cofx
+ ::now
+ (fn [cofx _]
+   (assoc cofx ::now (js/Date.))))
+
 ;; --- Events ---
 
 (rf/reg-event-fx
@@ -81,9 +93,9 @@
                                  :ms debounce-ms
                                  :dispatch [::commit-config]}]]})))
 
-(rf/reg-event-db
+(rf/reg-event-fx
  ::set-config-mode
- (fn [db [_ new-mode]]
+ (fn [{:keys [db]} [_ new-mode]]
    (let [user-input (get-in db [:user-input :vega-lite :default])
          current-mode (:config-mode user-input)
          current-input (:config-input user-input)
@@ -103,9 +115,10 @@
                        (catch js/Error _ current-input))
 
                      :else current-input)]
-     (-> db
-         (assoc-in [:user-input :vega-lite :default :config-mode] new-mode)
-         (assoc-in [:user-input :vega-lite :default :config-input] new-input)))))
+     {:db (-> db
+              (assoc-in [:user-input :vega-lite :default :config-mode] new-mode)
+              (assoc-in [:user-input :vega-lite :default :config-input] new-input))
+      :fx [[::cancel-debounce ::commit-config]]})))
 
 (rf/reg-event-db
  ::set-active-config-name
@@ -145,15 +158,16 @@
            (assoc-in [:user-input :vega-lite :saved-configs name] config)
            (assoc-in [:user-input :vega-lite :default :active-config-name] name))))))
 
-(rf/reg-event-db
+(rf/reg-event-fx
  ::load-config
- (fn [db [_ name]]
-   (if (str/blank? name)
-     (update-in db [:user-input :vega-lite :default] dissoc :active-config-name)
-     (let [config (get-in db [:user-input :vega-lite :saved-configs name])]
-       (-> db
-           (update-in [:user-input :vega-lite :default] merge config)
-           (assoc-in [:user-input :vega-lite :default :active-config-name] name))))))
+ (fn [{:keys [db]} [_ name]]
+   {:db (if (str/blank? name)
+          (update-in db [:user-input :vega-lite :default] dissoc :active-config-name)
+          (let [config (get-in db [:user-input :vega-lite :saved-configs name])]
+            (-> db
+                (update-in [:user-input :vega-lite :default] merge config)
+                (assoc-in [:user-input :vega-lite :default :active-config-name] name))))
+    :fx [[::cancel-debounce ::commit-config]]}))
 
 (rf/reg-event-db
  ::delete-config
@@ -213,23 +227,24 @@
        (catch js/Error e
          {:dispatch [::log-error (str "Invalid Config: " (.-message e))]})))))
 
-(rf/reg-event-db
+(rf/reg-event-fx
  ::log-error
- (fn [db [_ msg]]
-   (let [logs (get-in db [:runtime :vega-lite :logs] [])
-         new-logs (vec (take 10 (cons {:type :error :text msg :timestamp (js/Date.)} logs)))]
-     (-> db
-         (assoc-in [:runtime :vega-lite :error] msg)
-         (assoc-in [:runtime :vega-lite :logs] new-logs)))))
+ [(rf/inject-cofx ::now)]
+ (fn [{:keys [db] ::keys [now]} [_ msg]]
+   (let [logs     (get-in db [:runtime :vega-lite :logs] [])
+         new-logs (vec (take 10 (cons {:type :error :text msg :timestamp now} logs)))]
+     {:db (-> db
+              (assoc-in [:runtime :vega-lite :error] msg)
+              (assoc-in [:runtime :vega-lite :logs] new-logs))})))
 
 (rf/reg-event-db
  ::validation-success
  (fn [db _]
    (update-in db [:runtime :vega-lite] dissoc :error)))
 
-(rf/reg-event-db
+(rf/reg-event-fx
  ::format-config
- (fn [db _]
+ (fn [{:keys [db]} _]
    (let [user-input (get-in db [:user-input :vega-lite :default])
          input (:config-input user-input)
          mode (:config-mode user-input)
@@ -238,4 +253,5 @@
                        :json (js/JSON.stringify (js/JSON.parse input) nil 2)
                        :edn (with-out-str (pprint (edn/read-string input))))
                      (catch js/Error _ input))]
-     (assoc-in db [:user-input :vega-lite :default :config-input] formatted))))
+     {:db (assoc-in db [:user-input :vega-lite :default :config-input] formatted)
+      :fx [[::cancel-debounce ::commit-config]]})))

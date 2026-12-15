@@ -44,50 +44,81 @@
 
 (defn infer
   [{:keys [opts]}]
-  (let [input-str (read-input opts)
-        ;; Try to parse as EDN first, then fallback or fail. For CLI, we
-        ;; might expect valid EDN or JSON if we implement JSON parsing here
-        ;; or reuse component logic.
-        data (m/detect-and-parse input-str)]
-    (if (some? data)
-      (let [res (m/infer-schema data (or (:max-enum opts) 10))]
-        (if (:success res)
-          (println (m/pretty-print-str (:schema res)))
+  (try
+    (let [input-str (read-input opts)
+          data (m/detect-and-parse input-str)]
+      (if (some? data)
+        (let [res (m/infer-schema data (or (:max-enum opts) 10))]
+          (if (:success res)
+            (do
+              (println (m/pretty-print-str (:schema res)))
+              {:ok? true})
+            (do
+              (binding [*out* *err*]
+                (println "Error inferring schema:" (:error res)))
+              {:ok? false :error (:error res)})))
+        (let [msg "Could not parse input as EDN or JSON."]
           (binding [*out* *err*]
-            (println "Error inferring schema:" (:error res)))))
-      (binding [*out* *err*]
-        (println "Error: Could not parse input as EDN or JSON.")))))
+            (println (str "Error: " msg)))
+          {:ok? false :error msg})))
+    (catch Exception e
+      (let [msg (.getMessage e)]
+        (binding [*out* *err*]
+          (println "Error:" msg))
+        {:ok? false :error msg}))))
 
 (defn generate
   [{:keys [opts]}]
-  (let [schema-str (read-input opts)
-        samples (or (:samples opts) 1)
-        fmt (keyword (or (:format opts) "edn"))]
-    (let [parse-res (m/parse-schema-and-generate schema-str)]
+  (try
+    (let [schema-str (read-input opts)
+          samples (or (:samples opts) 1)
+          fmt (keyword (or (:format opts) "edn"))
+          parse-res (m/parse-schema-and-generate schema-str)]
       (if (:success parse-res)
         (let [gen-res (m/generate-data (:schema parse-res) samples fmt)]
           (if (:success gen-res)
-            (println (:output gen-res))
-            (binding [*out* *err*]
-              (println "Error generating data:" (:error gen-res)))))
+            (do
+              (println (:output gen-res))
+              {:ok? true})
+            (do
+              (binding [*out* *err*]
+                (println "Error generating data:" (:error gen-res)))
+              {:ok? false :error (:error gen-res)})))
+        (do
+          (binding [*out* *err*]
+            (println "Error parsing schema:" (:error parse-res)))
+          {:ok? false :error (:error parse-res)})))
+    (catch Exception e
+      (let [msg (.getMessage e)]
         (binding [*out* *err*]
-          (println "Error parsing schema:" (:error parse-res)))))))
+          (println "Error:" msg))
+        {:ok? false :error msg}))))
 
 (defn validate
   [{:keys [opts]}]
-  (let [schema-file (:schema opts)
-        data-file (:file opts)
-        schema-str (if schema-file
-                     (slurp schema-file)
-                     (throw (ex-info "Missing --schema" {})))
-        data-str (if data-file (slurp data-file) (slurp *in*))]
-    (let [schema (edn/read-string schema-str)
+  (try
+    (let [schema-file (:schema opts)
+          data-file (:file opts)
+          schema-str (if schema-file
+                       (slurp schema-file)
+                       (throw (ex-info "Missing --schema" {})))
+          data-str (if data-file (slurp data-file) (slurp *in*))
+          schema (edn/read-string schema-str)
           data (m/detect-and-parse data-str)
           res (m/validate-data schema data)]
       (if (:success res)
-        (println (:result res))
+        (do
+          (println (:result res))
+          {:ok? true})
+        (let [err (or (:result res) (:error res))]
+          (binding [*out* *err*]
+            (println "Validation Failed:\n" err))
+          {:ok? false :error err})))
+    (catch Exception e
+      (let [msg (.getMessage e)]
         (binding [*out* *err*]
-          (println "Validation Failed:\n" (or (:result res) (:error res))))))))
+          (println "Error:" msg))
+        {:ok? false :error msg}))))
 
 (defn show-help
   [_]
@@ -95,7 +126,8 @@
   (println "\nCommands:\n")
   (doseq [[cmd spec] cli-specs]
     (println "  " (name cmd))
-    (println (cli/format-opts {:spec spec, :indent 4}))))
+    (println (cli/format-opts {:spec spec, :indent 4})))
+  {:ok? true})
 
 (def table
   [{:cmds ["infer"], :fn infer, :spec (:infer cli-specs)}
@@ -103,4 +135,13 @@
    {:cmds ["validate"], :fn validate, :spec (:validate cli-specs)}
    {:cmds [], :fn show-help}])
 
-(defn -main [& args] (cli/dispatch table args))
+(defn -main
+  [& args]
+  (try
+    (let [res (cli/dispatch table args)]
+      (when (false? (:ok? res))
+        (System/exit 1)))
+    (catch Exception e
+      (binding [*out* *err*]
+        (println "Error:" (.getMessage e)))
+      (System/exit 1))))

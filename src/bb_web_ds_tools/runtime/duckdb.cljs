@@ -104,58 +104,66 @@
                      " LIMIT " limit-n " OFFSET " offset-n)
      :count-sql (str "SELECT COUNT(*) AS total FROM " quoted-table where-sql)}))
 
+(def ^:private max-arrow-depth 16)
+
+(declare arrow-value->clj)
+
+(defn- arrow-coll->clj
+  [v depth]
+  (let [next-depth (inc depth)]
+    (cond
+      (map? v)
+      (reduce-kv (fn [acc k val]
+                   (assoc acc (if (string? k) (keyword k) k)
+                          (arrow-value->clj val next-depth)))
+                 {}
+                 v)
+
+      (vector? v)
+      (mapv #(arrow-value->clj % next-depth) v)
+
+      (coll? v)
+      (into [] (map #(arrow-value->clj % next-depth)) v)
+
+      (js/Array.isArray v)
+      (mapv #(arrow-value->clj % next-depth) (array-seq v))
+
+      :else
+      (mapv #(arrow-value->clj % next-depth) (array-seq (js/Array.from v))))))
+
+(defn- arrow-obj->clj
+  [v depth]
+  (let [next-depth (inc depth)]
+    (cond
+      (fn? (unchecked-get v "toJSON"))
+      (arrow-value->clj (js-invoke v "toJSON") next-depth)
+
+      (object? v)
+      (reduce (fn [acc k]
+                (assoc acc (keyword k)
+                       (arrow-value->clj (unchecked-get v k) next-depth)))
+              {}
+              (js/Object.keys v))
+
+      :else v)))
+
 (defn arrow-value->clj
-  "Recursively converts Arrow/DuckDB JS values (BigInt, Date, JS Arrays,
-   Arrow Vector/StructRow/MapRow/BigNum, TypedArrays, and plain JS Objects)
-   into immutable CLJS values."
-  [v]
-  (cond
-    (nil? v)
-    nil
-
-    (= (goog/typeOf v) "bigint")
-    (let [n (js/Number v)]
-      (if (<= (js/Math.abs n) js/Number.MAX_SAFE_INTEGER)
-        n
-        (str v)))
-
-    (or (string? v) (number? v) (boolean? v) (keyword? v) (symbol? v))
-    v
-
-    (map? v)
-    (reduce-kv (fn [acc k val]
-                 (assoc acc (if (string? k) (keyword k) k) (arrow-value->clj val)))
-               {}
-               v)
-
-    (vector? v)
-    (mapv arrow-value->clj v)
-
-    (coll? v)
-    (into [] (map arrow-value->clj) v)
-
-    (instance? js/Date v)
-    (.toISOString ^js v)
-
-    (js/Array.isArray v)
-    (mapv arrow-value->clj (array-seq v))
-
-    (unchecked-get v (js/Symbol.for "isArrowBigNum"))
-    (str v)
-
-    (js/ArrayBuffer.isView v)
-    (mapv arrow-value->clj (array-seq (js/Array.from v)))
-
-    (fn? (unchecked-get v "toJSON"))
-    (arrow-value->clj (js-invoke v "toJSON"))
-
-    (object? v)
-    (reduce (fn [acc k]
-              (assoc acc (keyword k) (arrow-value->clj (unchecked-get v k))))
-            {}
-            (js/Object.keys v))
-
-    :else v))
+  "Recursively converts Arrow/DuckDB JS values into immutable CLJS values,
+   guarded against cyclic `toJSON` objects beyond depth 16."
+  ([v] (arrow-value->clj v 0))
+  ([v depth]
+   (cond
+     (nil? v) nil
+     (= (goog/typeOf v) "bigint")
+     (let [n (js/Number v)]
+       (if (<= (js/Math.abs n) js/Number.MAX_SAFE_INTEGER) n (str v)))
+     (or (string? v) (number? v) (boolean? v) (keyword? v) (symbol? v)) v
+     (>= depth max-arrow-depth) (str v)
+     (instance? js/Date v) (.toISOString ^js v)
+     (unchecked-get v (js/Symbol.for "isArrowBigNum")) (str v)
+     (or (map? v) (coll? v) (js/Array.isArray v) (js/ArrayBuffer.isView v))
+     (arrow-coll->clj v depth)
+     :else (arrow-obj->clj v depth))))
 
 (defn arrow-table->result
   "Extracts column keywords, column names, and converted CLJS row maps from an

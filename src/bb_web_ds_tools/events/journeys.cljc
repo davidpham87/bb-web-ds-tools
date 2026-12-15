@@ -89,7 +89,7 @@
 
    ;; Gemma View
    :bb-web-ds-tools.views.gemma/load-model
-   {:args-gen [:tuple]
+   {:args-gen [:tuple :string]
     :route :gemma}
 
    :bb-web-ds-tools.views.gemma/send-message
@@ -162,7 +162,7 @@
 
    ;; Navigation (Global)
    :bb-web-ds-tools.core/navigate
-   {:args-gen [:tuple [:enum :landing-page :malli :honeysql :vega-lite :gemma :code :datasets :changelog :settings :app-db]
+   {:args-gen [:tuple [:enum :landing-page :workspaces :malli :honeysql :vega-lite :gemma :code :datasets :changelog :settings :app-db]
                [:maybe :map]
                [:maybe :map]]
     :route :global}})
@@ -235,20 +235,35 @@
      {}
      all-events)))
 
+(defn- seeded-rand
+  "Returns a pseudo-random float in [0, bound), deterministic when rng-atom is non-nil."
+  [rng-atom bound]
+  (if rng-atom
+    (let [v (swap! rng-atom #(mod (+ (* 1664525 %) 1013904223) 4294967296))]
+      (* (/ v 4294967296.0) bound))
+    (rand bound)))
+
 (defn weighted-choice
-  "Selects a key from a map of {key weight} based on weights."
-  [weights]
-  (let [total (reduce + (vals weights))
-        r (rand total)]
-    (loop [opts (seq weights)
-           acc 0]
-      (if (seq opts)
-        (let [[k w] (first opts)
-              acc (+ acc w)]
-          (if (< r acc)
-            k
-            (recur (rest opts) acc)))
-        (ffirst weights)))))
+  "Selects a key from a map of {key weight} based on weights.
+   Optional second arg may be an integer seed or an atom holding PRNG state."
+  ([weights]
+   (weighted-choice weights nil))
+  ([weights seed-or-rng]
+   (let [rng-atom (cond
+                    (number? seed-or-rng) (atom seed-or-rng)
+                    (some? seed-or-rng) seed-or-rng
+                    :else nil)
+         total    (reduce + (vals weights))
+         r        (seeded-rand rng-atom total)]
+     (loop [opts (seq weights)
+            acc 0]
+       (if (seq opts)
+         (let [[k w] (first opts)
+               acc (+ acc w)]
+           (if (< r acc)
+             k
+             (recur (rest opts) acc)))
+         (ffirst weights))))))
 
 (defn generate-journey
   "Generates a lazy sequence of [event args] representing a user journey.
@@ -257,32 +272,36 @@
      events (map): The events definition map.
      opts (map): Optional configuration.
        :start-event (keyword) - The event to start with (default: navigate).
-       :max-steps (int) - Limit the sequence (default: infinity)."
+       :max-steps (int) - Limit the sequence (default: infinity).
+       :seed (int) - Optional PRNG seed for deterministic journeys."
   ([fsm events] (generate-journey fsm events {}))
-  ([fsm events {:keys [start-event max-steps]}]
+  ([fsm events {:keys [start-event max-steps seed]}]
    (let [start (or start-event nav-event)
+         rng   (when seed (atom seed))
+         step  (fn step [current-event current-route steps-taken]
+                 (lazy-seq
+                  (when (or (nil? max-steps) (< steps-taken max-steps))
+                    (let [gen-opts (when seed {:seed (+ seed steps-taken)})
+                          args (if gen-opts
+                                 (mg/generate (:args-gen (get events current-event)) gen-opts)
+                                 (mg/generate (:args-gen (get events current-event))))
+                          new-route (if (= current-event nav-event)
+                                      (first args)
+                                      current-route)
+                          candidates-map (get fsm current-event)
 
-         step (fn step [current-event current-route steps-taken]
-                (lazy-seq
-                 (when (or (nil? max-steps) (< steps-taken max-steps))
-                   (let [args (mg/generate (:args-gen (get events current-event)))
-                         new-route (if (= current-event nav-event)
-                                     (first args)
-                                     current-route)
-                         candidates-map (get fsm current-event)
+                          valid-entries (filter (fn [[evt _]]
+                                                  (let [evt-route (:route (get events evt))]
+                                                    (or (= evt nav-event)
+                                                        (= evt-route :global)
+                                                        (= evt-route new-route))))
+                                                candidates-map)
+                          valid-candidates-map (into {} valid-entries)
 
-                         valid-entries (filter (fn [[evt _]]
-                                                 (let [evt-route (:route (get events evt))]
-                                                   (or (= evt nav-event)
-                                                       (= evt-route :global)
-                                                       (= evt-route new-route))))
-                                               candidates-map)
-                         valid-candidates-map (into {} valid-entries)
-
-                         next-event (when (seq valid-candidates-map)
-                                      (weighted-choice valid-candidates-map))]
-                     (cons [current-event args]
-                           (when next-event
-                             (step next-event new-route (inc steps-taken))))))))]
+                          next-event (when (seq valid-candidates-map)
+                                       (weighted-choice valid-candidates-map rng))]
+                      (cons [current-event args]
+                            (when next-event
+                              (step next-event new-route (inc steps-taken))))))))]
 
      (step start (:route (get events start)) 0))))

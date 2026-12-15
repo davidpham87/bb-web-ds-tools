@@ -46,11 +46,11 @@
   [data _ _]
   (if (empty? data)
     {}
-    (let [cols (all-columns data)
-          init (reduce (fn [m col] (assoc m col (transient []))) {} cols)
+    (let [cols   (all-columns data)
+          init   (reduce (fn [m col] (assoc! m col (transient []))) (transient {}) cols)
           filled (reduce (fn [acc row]
                            (reduce (fn [a col]
-                                     (assoc a col (conj! (get a col) (get row col))))
+                                     (assoc! a col (conj! (get a col) (get row col))))
                                    acc
                                    cols))
                          init
@@ -58,7 +58,7 @@
       (persistent!
        (reduce-kv (fn [m k v] (assoc! m k (persistent! v)))
                   (transient {})
-                  filled)))))
+                  (persistent! filled))))))
 
 ;; Row Maps -> Rows (header + value rows)
 (defmethod transform [:row-maps :rows]
@@ -74,7 +74,7 @@
 (defmethod transform [:columnar :row-maps]
   [data _ _]
   (let [cols     (vec (keys data))
-        col-vecs (mapv vec (vals data))
+        col-vecs (mapv #(if (vector? %) % (vec %)) (vals data))
         cnt      (transduce (map count) max 0 col-vecs)]
     (mapv (fn [i]
             (reduce-kv (fn [m idx col]
@@ -89,7 +89,7 @@
   (if (empty? data)
     []
     (let [header   (vec (keys data))
-          col-vecs (mapv vec (vals data))
+          col-vecs (mapv #(if (vector? %) % (vec %)) (vals data))
           cnt      (transduce (map count) max 0 col-vecs)]
       (into [header]
             (map (fn [i] (mapv #(nth % i nil) col-vecs)))

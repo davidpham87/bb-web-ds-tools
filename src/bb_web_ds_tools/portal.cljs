@@ -42,24 +42,34 @@
     (when-let [^js iframe (.querySelector container "iframe")]
       (set! (.-title iframe) "Portal Data Inspector"))))
 
+(defn- cancel-pending-raf!
+  [raf-id]
+  (when-let [id @raf-id]
+    (reset! raf-id nil)
+    (when (exists? js/cancelAnimationFrame)
+      (js/cancelAnimationFrame id))))
+
 (defn- open-portal-in-container!
-  [container theme]
+  [container theme raf-id]
   (when container
+    (cancel-pending-raf! raf-id)
     (p/open {:launcher :iframe
              :iframe-parent container
              :theme (keyword "portal.colors" (name (or theme :zenburn)))})
     (set-portal-iframe-title! container)
     (when (exists? js/requestAnimationFrame)
-      (js/requestAnimationFrame #(set-portal-iframe-title! container)))))
+      (reset! raf-id
+              (js/requestAnimationFrame
+               (fn []
+                 (reset! raf-id nil)
+                 (set-portal-iframe-title! container)))))))
 
 (defn portal-frame
-  "Renders a div that acts as the container for the Portal iframe.
-
-  Returns:
-    vector: A hiccup vector representing the portal container."
+  "Renders a div that acts as the container for the Portal iframe."
   []
   (let [container-ref (atom nil)
         last-theme    (atom nil)
+        raf-id        (atom nil)
         theme-sub     (rf/subscribe [::theme-events/current-theme])]
     (r/create-class
      {:display-name "portal-frame"
@@ -67,20 +77,21 @@
       (fn [_]
         (let [theme @theme-sub]
           (reset! last-theme theme)
-          (open-portal-in-container! @container-ref theme)))
+          (open-portal-in-container! @container-ref theme raf-id)))
       :component-did-update
       (fn [_ _]
         (let [theme @theme-sub]
           (when (not= theme @last-theme)
             (reset! last-theme theme)
-            (open-portal-in-container! @container-ref theme))))
+            (open-portal-in-container! @container-ref theme raf-id))))
       :component-will-unmount
       (fn [_]
+        (cancel-pending-raf! raf-id)
         (reset! container-ref nil)
-        (reset! last-theme nil))
+        (reset! last-theme nil)
+        (p/close))
       :reagent-render
       (fn []
-        ;; Deref ensures theme changes trigger component-did-update
         @theme-sub
         [:div {:class "w-full"
                :style {:height "100%" :margin 0 :padding 0}

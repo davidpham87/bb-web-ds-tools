@@ -143,6 +143,12 @@
                      (dissoc props :class))]
         children))
 
+(def ^:private split-ratios
+  {:1-1 ["w-full md:w-1/2" "w-full md:w-1/2"]
+   :2-1 ["w-full md:w-2/3" "w-full md:w-1/3"]
+   :1-2 ["w-full md:w-1/3" "w-full md:w-2/3"]
+   :1-3 ["w-full md:w-1/4" "w-full md:w-3/4"]})
+
 (defn split-view
   "Renders a split view layout (left/right).
 
@@ -155,26 +161,27 @@
   Returns:
     vector: A hiccup vector."
   [{:keys [ratio] :or {ratio :2-1} :as props} left right]
-  (let [left-width (case ratio
-                     :1-1 "w-full md:w-1/2"
-                     :2-1 "w-full md:w-2/3"
-                     :1-2 "w-full md:w-1/3"
-                     :1-3 "w-full md:w-1/4"
-                     "w-full md:w-1/3")
-        right-width (case ratio
-                      :1-1 "w-full md:w-1/2"
-                      :2-1 "w-full md:w-1/3"
-                      :1-2 "w-full md:w-2/3"
-                      :1-3 "w-full md:w-3/4"
-                      "w-full md:w-2/3")]
+  (let [[left-width right-width] (get split-ratios ratio ["w-full md:w-1/3" "w-full md:w-2/3"])]
     [:div {:class (str "[container-type:inline-size] flex flex-col md:flex-row h-full w-full overflow-hidden " (:class props))}
      [:div {:class (str "h-1/2 md:h-full overflow-auto border-b md:border-b-0 md:border-r " t/border-main " " left-width)}
       left]
      [:div {:class (str "h-1/2 md:h-full overflow-auto " right-width)}
       right]]))
 
+(def ^:private panel-wrapper
+  (r/create-class
+   {:display-name "panel-wrapper"
+    :component-did-mount
+    (fn [this]
+      (when-let [init-event (:init-event (r/props this))]
+        (rf/dispatch init-event)))
+    :reagent-render
+    (fn [{:keys [render-fn]}]
+      (when render-fn
+        [render-fn]))}))
+
 (defn create-panel
-  "Creates a React component that dispatches an initialization event on mount.
+  "Renders a panel using a static Form-3 wrapper that dispatches :init-event on mount.
 
   Args:
     props (map): Properties. Keys:
@@ -183,9 +190,6 @@
       - :render-fn (fn): Render function returning hiccup.
 
   Returns:
-    React component."
-  [{:keys [display-name init-event render-fn]}]
-  (r/create-class
-   {:display-name (or display-name "panel")
-    :component-did-mount (when init-event #(rf/dispatch init-event))
-    :reagent-render render-fn}))
+    vector: Hiccup vector for the static panel-wrapper component."
+  [props]
+  [panel-wrapper props])

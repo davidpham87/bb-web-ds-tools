@@ -52,9 +52,11 @@
  ::toggle-expanded-view
  (fn [db [_ view-id]]
    (update-in db [:settings :expanded-views]
-              #(if (contains? % view-id)
-                 (disj % view-id)
-                 (conj % view-id)))))
+              (fn [views]
+                (let [s (or views #{})]
+                  (if (contains? s view-id)
+                    (disj s view-id)
+                    (conj s view-id)))))))
 
 (rf/reg-event-db
  ::set-webr-setting
@@ -69,7 +71,13 @@
 (rf/reg-event-db
  ::set-vega-lite-debounce-ms
  (fn [db [_ val]]
-   (assoc-in db [:settings :vega-lite-debounce-ms] (js/parseInt val))))
+   (let [parsed (cond
+                  (int? val) val
+                  (string? val) (js/parseInt val 10)
+                  :else js/NaN)]
+     (if (and (not (js/isNaN parsed)) (>= parsed 0))
+       (assoc-in db [:settings :vega-lite-debounce-ms] parsed)
+       db))))
 
 ;; --- Subscriptions ---
 

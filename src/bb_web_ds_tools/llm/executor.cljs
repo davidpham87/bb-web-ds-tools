@@ -23,13 +23,28 @@
 (def gemma-db-key :bb-web-ds-tools.views.gemma/gemma)
 (def default-preset-id :gemma-4-e2b-web)
 
+(rf/reg-cofx
+ :time/now
+ (fn [cofx _]
+   (assoc cofx :time/now (.now js/Date))))
+
+(rf/reg-cofx
+ :id/uuid
+ (fn [cofx _]
+   (assoc cofx :id/uuid (str (random-uuid)))))
+
+(rf/reg-cofx
+ :env/opfs-supported?
+ (fn [cofx _]
+   (assoc cofx :env/opfs-supported? (model-storage/opfs-supported?))))
+
 (defn- now-ms [opts]
-  (or (:now opts) (.now js/Date)))
+  (or (:now opts) 0))
 
 (defn- make-id [opts prefix]
   (if-let [id-fn (:id-fn opts)]
     (id-fn)
-    (str prefix "-" (random-uuid))))
+    (str prefix "-" (or (:uuid opts) "0"))))
 
 (defn- sanitize-slug [s]
   (let [cleaned (-> (or s "")
@@ -684,20 +699,21 @@
 
 (rf/reg-fx
  :bb-web-ds-tools.views.gemma/generate-demo-fx
- (fn [prompt-ctx]
-   (let [raw (llm-core/simulate-response prompt-ctx)]
-     (rf/dispatch [:bb-web-ds-tools.views.gemma/handle-llm-response raw]))))
+ (fn [arg]
+   (let [{:keys [prompt-ctx epoch]} (if (contains? arg :prompt-ctx)
+                                      arg
+                                      {:prompt-ctx arg})
+         raw (llm-core/simulate-response prompt-ctx)]
+     (rf/dispatch [:bb-web-ds-tools.views.gemma/handle-llm-response raw epoch]))))
 
 (rf/reg-event-fx
  :bb-web-ds-tools.views.gemma/initialize
- (fn [{:keys [db]} _]
+ [(rf/inject-cofx :env/opfs-supported?)]
+ (fn [{:keys [db] opfs? :env/opfs-supported?} _]
    (let [has-user-input? (get-in db [:user-input :gemma :default])
          has-comp-state? (get db gemma-db-key)
          has-vfs?        (get db vfs-state/vfs-db-key)
-         starter-vfs     (when-not has-vfs?
-                           (vfs/create-starter-vfs {:now (.now js/Date)}))
          default-url     (:url (llm-core/preset-by-id default-preset-id))
-         opfs?           (model-storage/opfs-supported?)
          new-db          (-> db
                              (cond-> (not has-user-input?)
                                (assoc-in [:user-input :gemma :default] {:messages []}))
@@ -719,8 +735,11 @@
                                        :selected-code-path nil
                                        :tool-activity      []
                                        :follow-up-depth    0
+                                       :request-epoch      0
+                                       :load-epoch         0
+                                       :download-epoch     0
                                        :show-model-panel?  false
-                                       :opfs-supported?    opfs?
+                                       :opfs-supported?    (boolean opfs?)
                                        :cached-models      []
                                        :download           {:status       :idle
                                                             :filename     nil
@@ -728,39 +747,49 @@
                                                             :total-bytes  nil
                                                             :percent      0
                                                             :speed-bps    0
-                                                            :error        nil}}))
-                             (cond-> starter-vfs
-                               (assoc vfs-state/vfs-db-key starter-vfs
-                                      vfs-state/ui-db-key {:selected-path   "/data/sales.csv"
-                                                           :expanded-dirs   #{"/" "/data" "/schemas" "/queries" "/charts" "/scripts" "/experiments"}
-                                                           :search-query    ""
-                                                           :search-content? false})))]
+                                                            :error        nil}})))
+         fx              (cond-> []
+                           (not has-vfs?)
+                           (conj [:dispatch [::vfs-state/initialize]])
+                           (and (not has-comp-state?) opfs?)
+                           (conj [:bb-web-ds-tools.views.gemma/refresh-cached-models-fx]))]
      (cond-> {:db new-db}
-       (and (not has-comp-state?) opfs?)
-       (assoc :fx [[:bb-web-ds-tools.views.gemma/refresh-cached-models-fx]])))))
+       (seq fx) (assoc :fx fx)))))
 
 (rf/reg-event-db
  :bb-web-ds-tools.views.gemma/set-loading
  (fn [db [_ loading?]]
    (assoc-in db [gemma-db-key :loading?] loading?)))
 
+(defn- stale-epoch? [db epoch kind]
+  (when (some? epoch)
+    (let [epoch-key (case kind
+                      :load :load-epoch
+                      :download :download-epoch
+                      :request-epoch)]
+      (not= epoch (get-in db [gemma-db-key epoch-key])))))
+
 (rf/reg-event-db
  :bb-web-ds-tools.views.gemma/set-error
- (fn [db [_ error]]
-   (update db gemma-db-key
-           assoc :error error :loading? false)))
+ (fn [db [_ error {:keys [epoch kind]}]]
+   (if (stale-epoch? db epoch kind)
+     db
+     (update db gemma-db-key
+             assoc :error error :loading? false))))
 
 (rf/reg-event-db
  :bb-web-ds-tools.views.gemma/model-loaded
- (fn [db [_ label]]
-   (cond-> (update db gemma-db-key
-                   assoc
-                   :model-loaded? true
-                   :loading? false
-                   :error nil
-                   :show-model-panel? false)
-     (not (str/blank? label))
-     (assoc-in [gemma-db-key :loaded-model-name] label))))
+ (fn [db [_ label epoch]]
+   (if (stale-epoch? db epoch :load)
+     db
+     (cond-> (update db gemma-db-key
+                     assoc
+                     :model-loaded? true
+                     :loading? false
+                     :error nil
+                     :show-model-panel? false)
+       (not (str/blank? label))
+       (assoc-in [gemma-db-key :loaded-model-name] label)))))
 
 (rf/reg-event-db
  :bb-web-ds-tools.views.gemma/add-message
@@ -772,16 +801,24 @@
 (rf/reg-event-fx
  :bb-web-ds-tools.views.gemma/load-model
  (fn [{:keys [db]} [_ model-source]]
-   (let [label (cond
-                 (string? model-source) model-source
-                 (map? model-source)    (or (:filename model-source)
-                                            (:name model-source)
-                                            (:url model-source))
-                 :else nil)]
-     {:db (cond-> (update db gemma-db-key assoc :loading? true :error nil)
+   (let [next-epoch (inc (get-in db [gemma-db-key :load-epoch] 0))
+         label      (cond
+                      (string? model-source) model-source
+                      (map? model-source)    (or (:filename model-source)
+                                                 (:name model-source)
+                                                 (:url model-source))
+                      :else nil)
+         fx-arg     (if (map? model-source)
+                      (assoc model-source :epoch next-epoch)
+                      {:source :url :url model-source :epoch next-epoch})]
+     {:db (cond-> (update db gemma-db-key
+                          assoc
+                          :loading? true
+                          :error nil
+                          :load-epoch next-epoch)
             (not (str/blank? label))
             (assoc-in [gemma-db-key :loaded-model-name] label))
-      :fx [[:bb-web-ds-tools.views.gemma/load-model-fx model-source]]})))
+      :fx [[:bb-web-ds-tools.views.gemma/load-model-fx fx-arg]]})))
 
 (rf/reg-event-db
  :bb-web-ds-tools.views.gemma/select-preset
@@ -846,14 +883,15 @@
 
 (rf/reg-event-fx
  :bb-web-ds-tools.views.gemma/upload-vfs-file
- (fn [{:keys [db]} [_ {:keys [name path content format]}]]
+ [(rf/inject-cofx :time/now) (rf/inject-cofx :id/uuid)]
+ (fn [{:keys [db] time-now :time/now id-uuid :id/uuid} [_ {:keys [name path content format]}]]
    (let [clean-name  (sanitize-upload-name name)
          target-path (if-not (str/blank? path)
                        path
                        (str "/uploads/" clean-name))
          write-opts  (cond-> {}
                        format (assoc :format format))
-         write-res   (write-vfs-into-db db target-path (or content "") write-opts {})]
+         write-res   (write-vfs-into-db db target-path (or content "") write-opts {:now time-now :uuid id-uuid})]
      (if (:ok? write-res)
        {:db (-> (:db write-res)
                 (assoc-in [gemma-db-key :error] nil))
@@ -871,106 +909,120 @@
        {}
 
        demo-mode?
-       (let [prompt-ctx (build-prompt-context db clean-text)]
+       (let [next-epoch (inc (get-in db [gemma-db-key :request-epoch] 0))
+             prompt-ctx (build-prompt-context db clean-text)]
          {:db (-> db
                   (update-in [:user-input :gemma :default :messages] (fnil conj []) {:role :user :content clean-text})
                   (assoc-in [gemma-db-key :draft-prompt] "")
                   (assoc-in [gemma-db-key :follow-up-depth] 0)
+                  (assoc-in [gemma-db-key :request-epoch] next-epoch)
                   (assoc-in [gemma-db-key :loading?] true)
                   (assoc-in [gemma-db-key :error] nil))
-          :fx [[:bb-web-ds-tools.views.gemma/generate-demo-fx prompt-ctx]]})
+          :fx [[:bb-web-ds-tools.views.gemma/generate-demo-fx
+                {:prompt-ctx prompt-ctx :epoch next-epoch}]]})
 
        loaded?
-       (let [full-prompt (llm-core/build-prompt (build-prompt-context db clean-text))]
+       (let [next-epoch  (inc (get-in db [gemma-db-key :request-epoch] 0))
+             full-prompt (llm-core/build-prompt (build-prompt-context db clean-text))]
          {:db (-> db
                   (update-in [:user-input :gemma :default :messages] (fnil conj []) {:role :user :content clean-text})
                   (assoc-in [gemma-db-key :draft-prompt] "")
                   (assoc-in [gemma-db-key :follow-up-depth] 0)
+                  (assoc-in [gemma-db-key :request-epoch] next-epoch)
                   (assoc-in [gemma-db-key :loading?] true)
                   (assoc-in [gemma-db-key :error] nil))
-          :fx [[:bb-web-ds-tools.views.gemma/generate-response-fx full-prompt]]})
+          :fx [[:bb-web-ds-tools.views.gemma/generate-response-fx
+                {:prompt full-prompt :epoch next-epoch}]]})
 
        :else
        {}))))
 
 (rf/reg-event-fx
  :bb-web-ds-tools.views.gemma/handle-llm-response
- (fn [{:keys [db]} [_ raw-response]]
-   (let [parsed         (llm-core/parse-response raw-response)
-         assistant-text (:assistant-text parsed)
-         tool-calls     (:tool-calls parsed)
-         parse-errors   (:parse-errors parsed)
-         display-text   (cond
-                          (not (str/blank? assistant-text)) assistant-text
-                          (seq tool-calls) "Prepared workbench tool calls."
-                          :else (str raw-response))
-         prev-msgs      (get-in db [:user-input :gemma :default :messages] [])
-         msg-idx        (count prev-msgs)
-         db1            (assoc-in db [:user-input :gemma :default :messages]
-                                  (conj prev-msgs {:role :model :content display-text}))
-         auto-exec?     (get-in db1 [gemma-db-key :auto-execute?] true)
-         demo-mode?     (boolean (get-in db1 [gemma-db-key :demo-mode?]))
-         loaded?        (boolean (get-in db1 [gemma-db-key :model-loaded?]))
-         depth          (get-in db1 [gemma-db-key :follow-up-depth] 0)
-         now            (.now js/Date)]
-     (if (and auto-exec? (seq tool-calls))
-       (let [exec-res      (execute-tool-calls db1 tool-calls {:navigate? false :now now})
-             activity      {:id           (str "turn-" msg-idx "-" now)
-                            :msg-idx      msg-idx
-                            :tool-calls   tool-calls
-                            :parse-errors parse-errors
-                            :results      (:results exec-res)
-                            :executed?    true
-                            :created-at   now}
-             read-only?    (and (not demo-mode?)
-                                loaded?
-                                (empty? parse-errors)
-                                (every? #(#{"vfs_list" "vfs_read"} (:tool %)) tool-calls)
-                                (every? :ok? (:results exec-res))
-                                (< depth 2))
-             db2           (-> (:db exec-res)
-                               (update-in [gemma-db-key :tool-activity] (fnil conj []) activity)
-                               (cond-> (pos? (:new-plots-count exec-res))
-                                 (assoc-in [gemma-db-key :active-output-tab] :plots))
-                               (cond-> (and (zero? (:new-plots-count exec-res))
-                                            (pos? (:new-code-count exec-res))
-                                            (empty? (get-in (:db exec-res) [gemma-db-key :plots])))
-                                 (assoc-in [gemma-db-key :active-output-tab] :code)))
-             follow-prompt (when read-only?
-                             (llm-core/build-prompt
-                              (assoc (build-prompt-context db2 nil)
-                                     :tool-results (:results exec-res))))
-             db3           (if read-only?
-                             (-> db2
-                                 (assoc-in [gemma-db-key :follow-up-depth] (inc depth))
-                                 (assoc-in [gemma-db-key :loading?] true))
-                             (assoc-in db2 [gemma-db-key :loading?] false))
-             fx            (cond-> (:fx exec-res)
-                             read-only?
-                             (conj [:bb-web-ds-tools.views.gemma/generate-response-fx follow-prompt]))]
-         {:db db3
-          :fx fx})
-       (let [db2 (cond-> (assoc-in db1 [gemma-db-key :loading?] false)
-                   (or (seq tool-calls) (seq parse-errors))
-                   (update-in [gemma-db-key :tool-activity]
-                              (fnil conj [])
-                              {:id           (str "turn-" msg-idx "-" now)
-                               :msg-idx      msg-idx
-                               :tool-calls   tool-calls
-                               :parse-errors parse-errors
-                               :results      []
-                               :executed?    false
-                               :created-at   now}))]
-         {:db db2})))))
+ [(rf/inject-cofx :time/now) (rf/inject-cofx :id/uuid)]
+ (fn [{:keys [db] time-now :time/now id-uuid :id/uuid} [_ raw-response epoch]]
+   (if (stale-epoch? db epoch :request)
+     {}
+     (let [parsed         (llm-core/parse-response raw-response)
+           assistant-text (:assistant-text parsed)
+           tool-calls     (:tool-calls parsed)
+           parse-errors   (:parse-errors parsed)
+           display-text   (cond
+                            (not (str/blank? assistant-text)) assistant-text
+                            (seq tool-calls) "Prepared workbench tool calls."
+                            :else (str raw-response))
+           prev-msgs      (get-in db [:user-input :gemma :default :messages] [])
+           msg-idx        (count prev-msgs)
+           db1            (assoc-in db [:user-input :gemma :default :messages]
+                                    (conj prev-msgs {:role :model :content display-text}))
+           auto-exec?     (get-in db1 [gemma-db-key :auto-execute?] true)
+           demo-mode?     (boolean (get-in db1 [gemma-db-key :demo-mode?]))
+           loaded?        (boolean (get-in db1 [gemma-db-key :model-loaded?]))
+           depth          (get-in db1 [gemma-db-key :follow-up-depth] 0)
+           now            time-now]
+       (if (and auto-exec? (seq tool-calls))
+         (let [exec-res      (execute-tool-calls db1 tool-calls {:navigate? false :now now :uuid id-uuid})
+               activity      {:id           (str "turn-" msg-idx "-" now)
+                              :msg-idx      msg-idx
+                              :tool-calls   tool-calls
+                              :parse-errors parse-errors
+                              :results      (:results exec-res)
+                              :executed?    true
+                              :created-at   now}
+               read-only?    (and (not demo-mode?)
+                                  loaded?
+                                  (empty? parse-errors)
+                                  (every? #(#{"vfs_list" "vfs_read"} (:tool %)) tool-calls)
+                                  (every? :ok? (:results exec-res))
+                                  (< depth 2))
+               next-epoch    (when read-only?
+                               (inc (get-in (:db exec-res) [gemma-db-key :request-epoch] 0)))
+               db2           (-> (:db exec-res)
+                                 (update-in [gemma-db-key :tool-activity] (fnil conj []) activity)
+                                 (cond-> (pos? (:new-plots-count exec-res))
+                                   (assoc-in [gemma-db-key :active-output-tab] :plots))
+                                 (cond-> (and (zero? (:new-plots-count exec-res))
+                                              (pos? (:new-code-count exec-res))
+                                              (empty? (get-in (:db exec-res) [gemma-db-key :plots])))
+                                   (assoc-in [gemma-db-key :active-output-tab] :code)))
+               follow-prompt (when read-only?
+                               (llm-core/build-prompt
+                                (assoc (build-prompt-context db2 nil)
+                                       :tool-results (:results exec-res))))
+               db3           (if read-only?
+                               (-> db2
+                                   (assoc-in [gemma-db-key :follow-up-depth] (inc depth))
+                                   (assoc-in [gemma-db-key :request-epoch] next-epoch)
+                                   (assoc-in [gemma-db-key :loading?] true))
+                               (assoc-in db2 [gemma-db-key :loading?] false))
+               fx            (cond-> (:fx exec-res)
+                               read-only?
+                               (conj [:bb-web-ds-tools.views.gemma/generate-response-fx
+                                      {:prompt follow-prompt :epoch next-epoch}]))]
+           {:db db3
+            :fx fx})
+         (let [db2 (cond-> (assoc-in db1 [gemma-db-key :loading?] false)
+                     (or (seq tool-calls) (seq parse-errors))
+                     (update-in [gemma-db-key :tool-activity]
+                                (fnil conj [])
+                                {:id           (str "turn-" msg-idx "-" now)
+                                 :msg-idx      msg-idx
+                                 :tool-calls   tool-calls
+                                 :parse-errors parse-errors
+                                 :results      []
+                                 :executed?    false
+                                 :created-at   now}))]
+           {:db db2}))))))
 
 (rf/reg-event-fx
  :bb-web-ds-tools.views.gemma/apply-tool-activity
- (fn [{:keys [db]} [_ activity-id]]
+ [(rf/inject-cofx :time/now) (rf/inject-cofx :id/uuid)]
+ (fn [{:keys [db] time-now :time/now id-uuid :id/uuid} [_ activity-id]]
    (let [activities (get-in db [gemma-db-key :tool-activity] [])
          idx        (first (keep-indexed (fn [i a] (when (= (:id a) activity-id) i)) activities))
          activity   (when idx (nth activities idx))]
      (if (and activity (not (:executed? activity)) (seq (:tool-calls activity)))
-       (let [exec-res (execute-tool-calls db (:tool-calls activity) {:navigate? false})
+       (let [exec-res (execute-tool-calls db (:tool-calls activity) {:navigate? false :now time-now :uuid id-uuid})
              db'      (-> (:db exec-res)
                           (assoc-in [gemma-db-key :tool-activity idx :results] (:results exec-res))
                           (assoc-in [gemma-db-key :tool-activity idx :executed?] true)
@@ -984,21 +1036,22 @@
           :fx (:fx exec-res)})
        {}))))
 
-(rf/reg-event-db
+(rf/reg-event-fx
  :bb-web-ds-tools.views.gemma/update-generated-code
- (fn [db [_ path new-code]]
-   (let [now (.now js/Date)]
-     (update-in db [gemma-db-key :generated-code]
-                (fn [items]
-                  (mapv (fn [item]
-                          (if (= (:path item) path)
-                            (assoc item :code new-code :updated-at now)
-                            item))
-                        items))))))
+ [(rf/inject-cofx :time/now)]
+ (fn [{:keys [db] time-now :time/now} [_ path new-code]]
+   {:db (update-in db [gemma-db-key :generated-code]
+                   (fn [items]
+                     (mapv (fn [item]
+                             (if (= (:path item) path)
+                               (assoc item :code new-code :updated-at time-now)
+                               item))
+                           items)))}))
 
 (rf/reg-event-fx
  :bb-web-ds-tools.views.gemma/save-generated-code-to-vfs
- (fn [{:keys [db]} [_ path]]
+ [(rf/inject-cofx :time/now) (rf/inject-cofx :id/uuid)]
+ (fn [{:keys [db] time-now :time/now id-uuid :id/uuid} [_ path]]
    (let [artifact (some #(when (= (:path %) path) %)
                         (get-in db [gemma-db-key :generated-code]))]
      (if artifact
@@ -1008,7 +1061,7 @@
                                                  :path      (:path artifact)
                                                  :code      (:code artifact)
                                                  :open-tab? false}}
-                                         {:navigate? false})]
+                                         {:navigate? false :now time-now :uuid id-uuid})]
          {:db (:db exec-res)
           :fx (cond-> (:fx exec-res)
                 (:vfs-changed? exec-res)
@@ -1017,7 +1070,8 @@
 
 (rf/reg-event-fx
  :bb-web-ds-tools.views.gemma/open-code-in-tab
- (fn [{:keys [db]} [_ path]]
+ [(rf/inject-cofx :time/now) (rf/inject-cofx :id/uuid)]
+ (fn [{:keys [db] time-now :time/now id-uuid :id/uuid} [_ path]]
    (let [artifact (some #(when (= (:path %) path) %)
                         (get-in db [gemma-db-key :generated-code]))]
      (if artifact
@@ -1027,7 +1081,7 @@
                                                  :path      (:path artifact)
                                                  :code      (:code artifact)
                                                  :open-tab? true}}
-                                         {:navigate? true})]
+                                         {:navigate? true :now time-now :uuid id-uuid})]
          {:db (:db exec-res)
           :fx (cond-> (:fx exec-res)
                 (:vfs-changed? exec-res)
@@ -1065,30 +1119,38 @@
 
 (rf/reg-event-db
  :bb-web-ds-tools.views.gemma/update-download
- (fn [db [_ patch]]
-   (update-in db [gemma-db-key :download] merge patch)))
+ (fn [db [_ patch epoch]]
+   (if (stale-epoch? db epoch :download)
+     db
+     (update-in db [gemma-db-key :download] merge patch))))
 
 (rf/reg-event-fx
  :bb-web-ds-tools.views.gemma/start-download
  (fn [{:keys [db]} [_ {:keys [url filename]}]]
-   (let [target-url  (or url (get-in db [gemma-db-key :model-url]))
+   (let [next-epoch  (inc (get-in db [gemma-db-key :download-epoch] 0))
+         target-url  (or url (get-in db [gemma-db-key :model-url]))
          target-name (or filename (model-storage/filename-from-url target-url))]
-     {:db (assoc-in db [gemma-db-key :download]
-                    {:status       :downloading
-                     :filename     target-name
-                     :loaded-bytes 0
-                     :total-bytes  nil
-                     :percent      0
-                     :speed-bps    0
-                     :error        nil})
+     {:db (-> db
+              (assoc-in [gemma-db-key :download-epoch] next-epoch)
+              (assoc-in [gemma-db-key :download]
+                        {:status       :downloading
+                         :filename     target-name
+                         :loaded-bytes 0
+                         :total-bytes  nil
+                         :percent      0
+                         :speed-bps    0
+                         :error        nil}))
       :fx [[:bb-web-ds-tools.views.gemma/download-model-fx
-            {:url target-url :filename target-name}]]})))
+            {:url target-url :filename target-name :epoch next-epoch}]]})))
 
 (rf/reg-event-fx
  :bb-web-ds-tools.views.gemma/cancel-download
  (fn [{:keys [db]} _]
-   {:db (update-in db [gemma-db-key :download] assoc :status :cancelled :error "Download cancelled.")
-    :fx [[:bb-web-ds-tools.views.gemma/cancel-download-fx]]}))
+   (let [next-epoch (inc (get-in db [gemma-db-key :download-epoch] 0))]
+     {:db (-> db
+              (assoc-in [gemma-db-key :download-epoch] next-epoch)
+              (update-in [gemma-db-key :download] assoc :status :cancelled :error "Download cancelled."))
+      :fx [[:bb-web-ds-tools.views.gemma/cancel-download-fx]]})))
 
 (rf/reg-event-fx
  :bb-web-ds-tools.views.gemma/delete-cached-model
@@ -1103,16 +1165,29 @@
 (rf/reg-event-fx
  :bb-web-ds-tools.views.gemma/load-opfs-model
  (fn [{:keys [db]} [_ filename]]
-   {:db (update db gemma-db-key assoc :loading? true :error nil :loaded-model-name filename)
-    :fx [[:bb-web-ds-tools.views.gemma/load-model-fx {:source :opfs :filename filename}]]}))
+   (let [next-epoch (inc (get-in db [gemma-db-key :load-epoch] 0))]
+     {:db (update db gemma-db-key
+                  assoc
+                  :loading? true
+                  :error nil
+                  :load-epoch next-epoch
+                  :loaded-model-name filename)
+      :fx [[:bb-web-ds-tools.views.gemma/load-model-fx
+            {:source :opfs :filename filename :epoch next-epoch}]]})))
 
 (rf/reg-event-fx
  :bb-web-ds-tools.views.gemma/load-local-file
  (fn [{:keys [db]} [_ ^js js-file]]
-   (let [fname (when js-file (.-name js-file))]
-     {:db (cond-> (update db gemma-db-key assoc :loading? true :error nil)
+   (let [next-epoch (inc (get-in db [gemma-db-key :load-epoch] 0))
+         fname      (when js-file (.-name js-file))]
+     {:db (cond-> (update db gemma-db-key
+                          assoc
+                          :loading? true
+                          :error nil
+                          :load-epoch next-epoch)
             fname (assoc-in [gemma-db-key :loaded-model-name] fname))
-      :fx [[:bb-web-ds-tools.views.gemma/load-model-fx {:source :local-file :file js-file :name fname}]]})))
+      :fx [[:bb-web-ds-tools.views.gemma/load-model-fx
+            {:source :local-file :file js-file :name fname :epoch next-epoch}]]})))
 
 ;; ---------------------------------------------------------------------------
 ;; Subscriptions (under :bb-web-ds-tools.views.gemma/*)

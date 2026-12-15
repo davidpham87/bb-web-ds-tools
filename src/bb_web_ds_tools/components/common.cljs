@@ -7,7 +7,7 @@
   "Returns CSS classes for a button based on variant and disabled state."
   [variant disabled? size]
   (let [size-classes (case size
-                       :xs (str "text-xs px-2 py-1 " t/bg-button-xs " " t/bg-button-xs-hover " " t/text-button " rounded transition-colors")
+                       :xs "text-xs px-2 py-1 rounded transition-colors"
                        :sm "py-1 px-3 text-sm font-medium rounded shadow-sm transition-all duration-200"
                        ;; Default :md
                        "py-2 px-4 text-sm font-bold rounded shadow-sm transition-all duration-200")
@@ -16,9 +16,10 @@
                         (str (case variant
                                :primary (str t/bg-button-primary " " t/bg-button-primary-hover " " t/text-button-primary)
                                :danger (str t/bg-button-danger " " t/bg-button-danger-hover " text-white")
+                               :info "bg-blue-600 hover:bg-blue-700 text-white"
                                ;; Default
                                (if (= size :xs)
-                                 "" ;; xs handles its own colors usually or uses defaults above
+                                 (str t/bg-button-xs " " t/bg-button-xs-hover " " t/text-button)
                                  (str t/bg-button " " t/bg-button-hover " " t/text-button)))
                              " active:scale-[0.98]"))]
     (str size-classes " " color-classes
@@ -31,7 +32,7 @@
   Args:
     props (map): Standard HTML attributes.
       - :size (keyword): :sm, :xs, or :md (default).
-      - :variant (keyword): :primary, :danger, or nil (default).
+      - :variant (keyword): :primary, :danger, :info, or nil (default).
     children (rest): Child elements.
 
   Returns:
@@ -46,16 +47,9 @@
           children)))
 
 (defn button-info
-  "Renders an informational button (blue style).
-
-  Args:
-    props (map): Standard HTML attributes.
-    children (rest): Child elements.
-
-  Returns:
-    vector: A hiccup vector."
+  "Renders an informational button (blue style)."
   [props & children]
-  (into [button (merge props {:size :xs :class (str "!bg-blue-600 hover:!bg-blue-700 !text-white " (:class props))})]
+  (into [button (merge {:size :xs} props {:variant :info})]
         children))
 
 (defn icon-button-link
@@ -485,3 +479,18 @@
          (into [:div {:id panel-id
                       :class (str "p-4 " body-class)}]
                children))])))
+
+(defn modal-dialog
+  "Renders a centered modal dialog overlay."
+  [{:keys [open? on-close aria-label class] :or {open? true}} & children]
+  (when open?
+    [:div {:class "fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+           :role "dialog"
+           :aria-modal "true"
+           :aria-label aria-label
+           :on-click (fn [e]
+                       (when (and on-close (= (.-target e) (.-currentTarget e)))
+                         (on-close e)))}
+     (into [:div {:class (str t/bg-card " " t/text-primary " border " t/border-subtle
+                              " rounded-lg shadow-xl max-w-lg w-full p-6 " class)}]
+           children)]))
