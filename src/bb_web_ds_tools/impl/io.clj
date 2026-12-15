@@ -24,23 +24,29 @@
 
 (defmulti write-string (fn [format _] (keyword format)))
 
+(defn- row-maps-header
+  "Computes the ordered union of keys across all map rows."
+  [row-maps]
+  (into [] (comp (filter map?) (mapcat keys) (distinct)) row-maps))
+
 (defmethod write-string :csv
   [_ data]
   (let [sw (java.io.StringWriter.)]
     (cond
       ;; If map (columnar), convert to row-maps first
-      (map? data) (let [row-maps (datasets/transform data :columnar :row-maps)
-                        header (keys (first row-maps))
-                        rows (map (fn [row] (map #(get row %) header))
-                                  row-maps)]
-                    (csv/write-csv sw (cons header rows)))
+      (map? data) (let [row-maps (datasets/transform data :columnar :row-maps)]
+                    (when (seq row-maps)
+                      (let [header (row-maps-header row-maps)
+                            rows (map (fn [row] (map #(get row %) header))
+                                      row-maps)]
+                        (csv/write-csv sw (cons header rows)))))
       ;; If vector of vectors (rows), use directly
       (and (sequential? data) (sequential? (first data))) (csv/write-csv sw
                                                                          data)
       ;; Default: Assume row-maps
       :else (if (empty? data)
               ""
-              (let [header (keys (first data))
+              (let [header (row-maps-header data)
                     rows (map (fn [row] (map #(get row %) header)) data)]
                 (csv/write-csv sw (cons header rows)))))
     (.toString sw)))
