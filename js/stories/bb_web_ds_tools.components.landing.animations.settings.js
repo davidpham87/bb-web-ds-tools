@@ -28,13 +28,10 @@ var edamame=$CLJS.edamame || ($CLJS.edamame = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution = {});
-var datascript=$CLJS.datascript || ($CLJS.datascript = {});
 var module$shadow_js_shim_module$$bokuweb$zstd_wasm=$CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm || ($CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm = {});
 var malli=$CLJS.malli || ($CLJS.malli = {});
 var module$shadow_js_shim_module$$duckdb$duckdb_wasm=$CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm || ($CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm = {});
-var me=$CLJS.me || ($CLJS.me = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api = {});
-var extend_clj=$CLJS.extend_clj || ($CLJS.extend_clj = {});
 var com=$CLJS.com || ($CLJS.com = {});
 
 $CLJS.SHADOW_ENV.setLoaded("bb_web_ds_tools.components.landing.animations.settings.js");
@@ -54,16 +51,16 @@ ctx.beginPath();
 var outer_r = r;
 var inner_r = (r * 0.8);
 var hole_r = (r * 0.3);
-var n__5762__auto___25654 = (teeth * (2));
-var i_25655 = (0);
+var n__5762__auto___21388 = (teeth * (2));
+var i_21389 = (0);
 while(true){
-if((i_25655 < n__5762__auto___25654)){
-var angle_25656 = (i_25655 * (Math.PI / teeth));
-var rad_25657 = ((cljs.core.even_QMARK_(i_25655))?outer_r:inner_r);
-ctx.lineTo((rad_25657 * Math.cos(angle_25656)),(rad_25657 * Math.sin(angle_25656)));
+if((i_21389 < n__5762__auto___21388)){
+var angle_21390 = (i_21389 * (Math.PI / teeth));
+var rad_21391 = ((cljs.core.even_QMARK_(i_21389))?outer_r:inner_r);
+ctx.lineTo((rad_21391 * Math.cos(angle_21390)),(rad_21391 * Math.sin(angle_21390)));
 
-var G__25658 = (i_25655 + (1));
-i_25655 = G__25658;
+var G__21392 = (i_21389 + (1));
+i_21389 = G__21392;
 continue;
 } else {
 }

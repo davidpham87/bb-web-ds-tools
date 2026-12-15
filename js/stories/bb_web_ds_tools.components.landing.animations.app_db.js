@@ -28,13 +28,10 @@ var edamame=$CLJS.edamame || ($CLJS.edamame = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution = {});
-var datascript=$CLJS.datascript || ($CLJS.datascript = {});
 var module$shadow_js_shim_module$$bokuweb$zstd_wasm=$CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm || ($CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm = {});
 var malli=$CLJS.malli || ($CLJS.malli = {});
 var module$shadow_js_shim_module$$duckdb$duckdb_wasm=$CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm || ($CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm = {});
-var me=$CLJS.me || ($CLJS.me = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api = {});
-var extend_clj=$CLJS.extend_clj || ($CLJS.extend_clj = {});
 var com=$CLJS.com || ($CLJS.com = {});
 
 $CLJS.SHADOW_ENV.setLoaded("bb_web_ds_tools.components.landing.animations.app_db.js");
@@ -81,20 +78,20 @@ var n__5762__auto__ = (5);
 var i = (0);
 while(true){
 if((i < n__5762__auto__)){
-var offset_25478 = (i * (1000));
-var y_pos_25479 = ((-50) + cljs.core.mod(((t + offset_25478) * 0.05),(100)));
-var x_pos_25480 = (cx + ((60) * Math.sin(((t + offset_25478) * 0.002))));
-if((((y_pos_25479 > (-50))) && ((y_pos_25479 < (50))))){
+var offset_21199 = (i * (1000));
+var y_pos_21200 = ((-50) + cljs.core.mod(((t + offset_21199) * 0.05),(100)));
+var x_pos_21201 = (cx + ((60) * Math.sin(((t + offset_21199) * 0.002))));
+if((((y_pos_21200 > (-50))) && ((y_pos_21200 < (50))))){
 ctx.beginPath();
 
-ctx.arc(x_pos_25480,(cy + y_pos_25479),(3),(0),(Math.PI * (2)));
+ctx.arc(x_pos_21201,(cy + y_pos_21200),(3),(0),(Math.PI * (2)));
 
 ctx.fill();
 } else {
 }
 
-var G__25481 = (i + (1));
-i = G__25481;
+var G__21202 = (i + (1));
+i = G__21202;
 continue;
 } else {
 return null;

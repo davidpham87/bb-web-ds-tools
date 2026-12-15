@@ -27,13 +27,10 @@ var edamame=$CLJS.edamame || ($CLJS.edamame = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution = {});
-var datascript=$CLJS.datascript || ($CLJS.datascript = {});
 var module$shadow_js_shim_module$$bokuweb$zstd_wasm=$CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm || ($CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm = {});
 var malli=$CLJS.malli || ($CLJS.malli = {});
 var module$shadow_js_shim_module$$duckdb$duckdb_wasm=$CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm || ($CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm = {});
-var me=$CLJS.me || ($CLJS.me = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api = {});
-var extend_clj=$CLJS.extend_clj || ($CLJS.extend_clj = {});
 var com=$CLJS.com || ($CLJS.com = {});
 
 $CLJS.SHADOW_ENV.setLoaded("sci.ctx_store.js");
@@ -55,14 +52,14 @@ return (sci.ctx_store._STAR_ctx_STAR_ = ctx);
  */
 sci.ctx_store.swap_ctx_BANG_ = (function sci$ctx_store$swap_ctx_BANG_(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___38424 = arguments.length;
-var i__5898__auto___38425 = (0);
+var len__5897__auto___38398 = arguments.length;
+var i__5898__auto___38399 = (0);
 while(true){
-if((i__5898__auto___38425 < len__5897__auto___38424)){
-args__5903__auto__.push((arguments[i__5898__auto___38425]));
+if((i__5898__auto___38399 < len__5897__auto___38398)){
+args__5903__auto__.push((arguments[i__5898__auto___38399]));
 
-var G__38428 = (i__5898__auto___38425 + (1));
-i__5898__auto___38425 = G__38428;
+var G__38401 = (i__5898__auto___38399 + (1));
+i__5898__auto___38399 = G__38401;
 continue;
 } else {
 }
@@ -80,11 +77,11 @@ return (sci.ctx_store._STAR_ctx_STAR_ = cljs.core.apply.cljs$core$IFn$_invoke$ar
 (sci.ctx_store.swap_ctx_BANG_.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(sci.ctx_store.swap_ctx_BANG_.cljs$lang$applyTo = (function (seq38419){
-var G__38420 = cljs.core.first(seq38419);
-var seq38419__$1 = cljs.core.next(seq38419);
+(sci.ctx_store.swap_ctx_BANG_.cljs$lang$applyTo = (function (seq38390){
+var G__38391 = cljs.core.first(seq38390);
+var seq38390__$1 = cljs.core.next(seq38390);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__38420,seq38419__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__38391,seq38390__$1);
 }));
 
 /**

@@ -32,8 +32,8 @@ var or__5162__auto__ = language;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
-var G__49539 = mode;
-switch (G__49539) {
+var G__35450 = mode;
+switch (G__35450) {
 case "application/json":
 return "json";
 
@@ -52,11 +52,11 @@ return "clojure";
  * Pure state transition deciding whether an incoming React `:value` prop
  * represents a genuine external update or a stale echo of in-flight editor edits.
  */
-bb_web_ds_tools.components.editor.reconcile_prop_update = (function bb_web_ds_tools$components$editor$reconcile_prop_update(p__49556,norm_prop,norm_curr){
-var map__49557 = p__49556;
-var map__49557__$1 = cljs.core.__destructure_map(map__49557);
-var last_prop = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49557__$1,new cljs.core.Keyword(null,"last-prop","last-prop",-648942989));
-var pending = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49557__$1,new cljs.core.Keyword(null,"pending","pending",-220036727));
+bb_web_ds_tools.components.editor.reconcile_prop_update = (function bb_web_ds_tools$components$editor$reconcile_prop_update(p__35451,norm_prop,norm_curr){
+var map__35452 = p__35451;
+var map__35452__$1 = cljs.core.__destructure_map(map__35452);
+var last_prop = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35452__$1,new cljs.core.Keyword(null,"last-prop","last-prop",-648942989));
+var pending = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35452__$1,new cljs.core.Keyword(null,"pending","pending",-220036727));
 var pending__$1 = (function (){var or__5162__auto__ = pending;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
@@ -133,23 +133,25 @@ var container_ref = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null);
 var editor_instance = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null);
 var disposables = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(cljs.core.PersistentVector.EMPTY);
 var on_change_ref = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null);
+var on_focus_ref = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null);
+var on_blur_ref = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null);
 var sync_state = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"last-prop","last-prop",-648942989),null,new cljs.core.Keyword(null,"pending","pending",-220036727),cljs.core.PersistentVector.EMPTY], null));
 var applying_external_QMARK_ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(false);
 var last_options = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null);
 var current_theme = re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.events.theme","current-theme","bb-web-ds-tools.events.theme/current-theme",-1882747906)], null));
 var global_settings = re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.events.settings","editor-settings","bb-web-ds-tools.events.settings/editor-settings",74758155)], null));
 return reagent.core.create_class.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"displayName","displayName",-809144601),"monaco-editor",new cljs.core.Keyword(null,"component-did-mount","component-did-mount",-1126910518),(function (this$){
-try{var map__49561 = reagent.core.props(this$);
-var map__49561__$1 = cljs.core.__destructure_map(map__49561);
-var options = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49561__$1,new cljs.core.Keyword(null,"options","options",99638489));
-var aria_label = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49561__$1,new cljs.core.Keyword(null,"aria-label","aria-label",455891514));
-var on_change = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49561__$1,new cljs.core.Keyword(null,"on-change","on-change",-732046149));
-var on_mount = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49561__$1,new cljs.core.Keyword(null,"on-mount","on-mount",-1236735840));
-var on_focus = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49561__$1,new cljs.core.Keyword(null,"on-focus","on-focus",-13737624));
-var value = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49561__$1,new cljs.core.Keyword(null,"value","value",305978217));
-var on_blur = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49561__$1,new cljs.core.Keyword(null,"on-blur","on-blur",814300747));
-var mode = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49561__$1,new cljs.core.Keyword(null,"mode","mode",654403691));
-var language = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49561__$1,new cljs.core.Keyword(null,"language","language",-1591107564));
+try{var map__35458 = reagent.core.props(this$);
+var map__35458__$1 = cljs.core.__destructure_map(map__35458);
+var options = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35458__$1,new cljs.core.Keyword(null,"options","options",99638489));
+var aria_label = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35458__$1,new cljs.core.Keyword(null,"aria-label","aria-label",455891514));
+var on_change = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35458__$1,new cljs.core.Keyword(null,"on-change","on-change",-732046149));
+var on_mount = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35458__$1,new cljs.core.Keyword(null,"on-mount","on-mount",-1236735840));
+var on_focus = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35458__$1,new cljs.core.Keyword(null,"on-focus","on-focus",-13737624));
+var value = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35458__$1,new cljs.core.Keyword(null,"value","value",305978217));
+var on_blur = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35458__$1,new cljs.core.Keyword(null,"on-blur","on-blur",814300747));
+var mode = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35458__$1,new cljs.core.Keyword(null,"mode","mode",654403691));
+var language = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35458__$1,new cljs.core.Keyword(null,"language","language",-1591107564));
 var node = cljs.core.deref(container_ref);
 var lang = bb_web_ds_tools.components.editor.resolve_language(language,mode);
 var settings = cljs.core.deref(global_settings);
@@ -159,6 +161,10 @@ if(cljs.core.truth_(editor)){
 cljs.core.reset_BANG_(editor_instance,editor);
 
 cljs.core.reset_BANG_(on_change_ref,on_change);
+
+cljs.core.reset_BANG_(on_focus_ref,on_focus);
+
+cljs.core.reset_BANG_(on_blur_ref,on_blur);
 
 cljs.core.reset_BANG_(sync_state,new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"last-prop","last-prop",-648942989),bb_web_ds_tools.components.editor.normalize_value(value),new cljs.core.Keyword(null,"pending","pending",-220036727),cljs.core.PersistentVector.EMPTY], null));
 
@@ -175,11 +181,9 @@ return "Code editor";
 }
 })()], null)], 0)));
 
-if(cljs.core.truth_(on_mount)){
-(on_mount.cljs$core$IFn$_invoke$arity$1 ? on_mount.cljs$core$IFn$_invoke$arity$1(editor) : on_mount.call(null,editor));
-} else {
-}
-
+var mount_res = (cljs.core.truth_(on_mount)?(on_mount.cljs$core$IFn$_invoke$arity$1 ? on_mount.cljs$core$IFn$_invoke$arity$1(editor) : on_mount.call(null,editor)):null);
+var mount_disposables = (((mount_res == null))?cljs.core.PersistentVector.EMPTY:((cljs.core.sequential_QMARK_(mount_res))?mount_res:(cljs.core.truth_(mount_res.dispose)?new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [mount_res], null):cljs.core.PersistentVector.EMPTY
+)));
 var content_sub = editor.onDidChangeModelContent((function (){
 if(cljs.core.truth_(cljs.core.deref(applying_external_QMARK_))){
 return null;
@@ -211,48 +215,70 @@ return null;
 }
 }
 }));
-var focus_sub = (cljs.core.truth_(on_focus)?editor.onDidFocusEditorText(on_focus):null);
-var blur_sub = (cljs.core.truth_(on_blur)?editor.onDidBlurEditorText(on_blur):null);
-return cljs.core.reset_BANG_(disposables,cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentVector.EMPTY,cljs.core.keep.cljs$core$IFn$_invoke$arity$1(cljs.core.identity),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [content_sub,focus_sub,blur_sub], null)));
+var focus_sub = editor.onDidFocusEditorText((function (){
+var temp__5825__auto__ = cljs.core.deref(on_focus_ref);
+if(cljs.core.truth_(temp__5825__auto__)){
+var f = temp__5825__auto__;
+return (f.cljs$core$IFn$_invoke$arity$0 ? f.cljs$core$IFn$_invoke$arity$0() : f.call(null));
 } else {
 return null;
 }
-}catch (e49560){if((e49560 instanceof Error)){
-var e = e49560;
+}));
+var blur_sub = editor.onDidBlurEditorText((function (){
+var temp__5825__auto__ = cljs.core.deref(on_blur_ref);
+if(cljs.core.truth_(temp__5825__auto__)){
+var f = temp__5825__auto__;
+return (f.cljs$core$IFn$_invoke$arity$0 ? f.cljs$core$IFn$_invoke$arity$0() : f.call(null));
+} else {
+return null;
+}
+}));
+return cljs.core.reset_BANG_(disposables,cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentVector.EMPTY,cljs.core.keep.cljs$core$IFn$_invoke$arity$1(cljs.core.identity),cljs.core.concat.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [content_sub,focus_sub,blur_sub], null),mount_disposables)));
+} else {
+return null;
+}
+}catch (e35457){if((e35457 instanceof Error)){
+var e = e35457;
 return console.error("Monaco initialization failed:",e);
 } else {
-throw e49560;
+throw e35457;
 
 }
 }}),new cljs.core.Keyword(null,"component-did-update","component-did-update",-1468549173),(function (this$,___$1){
-var map__49563 = reagent.core.props(this$);
-var map__49563__$1 = cljs.core.__destructure_map(map__49563);
-var value = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49563__$1,new cljs.core.Keyword(null,"value","value",305978217));
-var language = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49563__$1,new cljs.core.Keyword(null,"language","language",-1591107564));
-var mode = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49563__$1,new cljs.core.Keyword(null,"mode","mode",654403691));
-var options = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49563__$1,new cljs.core.Keyword(null,"options","options",99638489));
-var on_change = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49563__$1,new cljs.core.Keyword(null,"on-change","on-change",-732046149));
-var aria_label = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49563__$1,new cljs.core.Keyword(null,"aria-label","aria-label",455891514));
+var map__35460 = reagent.core.props(this$);
+var map__35460__$1 = cljs.core.__destructure_map(map__35460);
+var value = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35460__$1,new cljs.core.Keyword(null,"value","value",305978217));
+var language = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35460__$1,new cljs.core.Keyword(null,"language","language",-1591107564));
+var mode = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35460__$1,new cljs.core.Keyword(null,"mode","mode",654403691));
+var options = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35460__$1,new cljs.core.Keyword(null,"options","options",99638489));
+var on_change = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35460__$1,new cljs.core.Keyword(null,"on-change","on-change",-732046149));
+var on_focus = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35460__$1,new cljs.core.Keyword(null,"on-focus","on-focus",-13737624));
+var on_blur = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35460__$1,new cljs.core.Keyword(null,"on-blur","on-blur",814300747));
+var aria_label = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35460__$1,new cljs.core.Keyword(null,"aria-label","aria-label",455891514));
 var editor = cljs.core.deref(editor_instance);
 var settings = cljs.core.deref(global_settings);
 cljs.core.reset_BANG_(on_change_ref,on_change);
 
-if(cljs.core.truth_(editor)){
-var norm_prop_49577 = bb_web_ds_tools.components.editor.normalize_value(value);
-var norm_curr_49578 = bb_web_ds_tools.components.editor.normalize_value(editor.getValue());
-var map__49564_49579 = bb_web_ds_tools.components.editor.reconcile_prop_update(cljs.core.deref(sync_state),norm_prop_49577,norm_curr_49578);
-var map__49564_49580__$1 = cljs.core.__destructure_map(map__49564_49579);
-var apply_QMARK__49581 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49564_49580__$1,new cljs.core.Keyword(null,"apply?","apply?",-887799265));
-var last_prop_49582 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49564_49580__$1,new cljs.core.Keyword(null,"last-prop","last-prop",-648942989));
-var pending_49583 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49564_49580__$1,new cljs.core.Keyword(null,"pending","pending",-220036727));
-cljs.core.reset_BANG_(sync_state,new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"last-prop","last-prop",-648942989),last_prop_49582,new cljs.core.Keyword(null,"pending","pending",-220036727),pending_49583], null));
+cljs.core.reset_BANG_(on_focus_ref,on_focus);
 
-if(cljs.core.truth_(apply_QMARK__49581)){
-var model_49584 = editor.getModel();
+cljs.core.reset_BANG_(on_blur_ref,on_blur);
+
+if(cljs.core.truth_(editor)){
+var norm_prop_35479 = bb_web_ds_tools.components.editor.normalize_value(value);
+var norm_curr_35480 = bb_web_ds_tools.components.editor.normalize_value(editor.getValue());
+var map__35462_35481 = bb_web_ds_tools.components.editor.reconcile_prop_update(cljs.core.deref(sync_state),norm_prop_35479,norm_curr_35480);
+var map__35462_35482__$1 = cljs.core.__destructure_map(map__35462_35481);
+var apply_QMARK__35483 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35462_35482__$1,new cljs.core.Keyword(null,"apply?","apply?",-887799265));
+var last_prop_35484 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35462_35482__$1,new cljs.core.Keyword(null,"last-prop","last-prop",-648942989));
+var pending_35485 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35462_35482__$1,new cljs.core.Keyword(null,"pending","pending",-220036727));
+cljs.core.reset_BANG_(sync_state,new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"last-prop","last-prop",-648942989),last_prop_35484,new cljs.core.Keyword(null,"pending","pending",-220036727),pending_35485], null));
+
+if(cljs.core.truth_(apply_QMARK__35483)){
+var model_35486 = editor.getModel();
 cljs.core.reset_BANG_(applying_external_QMARK_,true);
 
 try{if(cljs.core.truth_(new cljs.core.Keyword(null,"readOnly","readOnly",-1749118317).cljs$core$IFn$_invoke$arity$1(options))){
-model_49584.setValue((function (){var or__5162__auto__ = value;
+model_35486.setValue((function (){var or__5162__auto__ = value;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
@@ -260,8 +286,8 @@ return "";
 }
 })());
 } else {
-var full_range_49585 = model_49584.getFullModelRange();
-editor.executeEdits("update-value",cljs.core.clj__GT_js(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"range","range",1639692286),full_range_49585,new cljs.core.Keyword(null,"text","text",-1790561697),(function (){var or__5162__auto__ = value;
+var full_range_35488 = model_35486.getFullModelRange();
+editor.executeEdits("update-value",cljs.core.clj__GT_js(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"range","range",1639692286),full_range_35488,new cljs.core.Keyword(null,"text","text",-1790561697),(function (){var or__5162__auto__ = value;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
@@ -275,14 +301,14 @@ editor.pushUndoStop();
 }} else {
 }
 
-var lang_49586 = bb_web_ds_tools.components.editor.resolve_language(language,mode);
-var model_49587 = editor.getModel();
-var current_lang_49588 = (cljs.core.truth_(model_49587)?model_49587.getLanguageId():null);
-if(cljs.core.truth_((function (){var and__5160__auto__ = model_49587;
+var lang_35490 = bb_web_ds_tools.components.editor.resolve_language(language,mode);
+var model_35491 = editor.getModel();
+var current_lang_35492 = (cljs.core.truth_(model_35491)?model_35491.getLanguageId():null);
+if(cljs.core.truth_((function (){var and__5160__auto__ = model_35491;
 if(cljs.core.truth_(and__5160__auto__)){
-var and__5160__auto____$1 = lang_49586;
+var and__5160__auto____$1 = lang_35490;
 if(cljs.core.truth_(and__5160__auto____$1)){
-return cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(current_lang_49588,lang_49586);
+return cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(current_lang_35492,lang_35490);
 } else {
 return and__5160__auto____$1;
 }
@@ -290,7 +316,7 @@ return and__5160__auto____$1;
 return and__5160__auto__;
 }
 })())){
-shadow.js.shim.module$monaco_editor$esm$vs$editor$editor_api.editor.setModelLanguage(model_49587,lang_49586);
+shadow.js.shim.module$monaco_editor$esm$vs$editor$editor_api.editor.setModelLanguage(model_35491,lang_35490);
 } else {
 }
 
@@ -317,71 +343,71 @@ return null;
 return null;
 }
 }),new cljs.core.Keyword(null,"component-will-unmount","component-will-unmount",-2058314698),(function (___$1){
-var seq__49565_49591 = cljs.core.seq(cljs.core.deref(disposables));
-var chunk__49566_49592 = null;
-var count__49567_49593 = (0);
-var i__49568_49594 = (0);
+var seq__35463_35493 = cljs.core.seq(cljs.core.deref(disposables));
+var chunk__35464_35494 = null;
+var count__35465_35495 = (0);
+var i__35466_35496 = (0);
 while(true){
-if((i__49568_49594 < count__49567_49593)){
-var d_49595 = chunk__49566_49592.cljs$core$IIndexed$_nth$arity$2(null,i__49568_49594);
-if(cljs.core.truth_((function (){var and__5160__auto__ = d_49595;
+if((i__35466_35496 < count__35465_35495)){
+var d_35498 = chunk__35464_35494.cljs$core$IIndexed$_nth$arity$2(null,i__35466_35496);
+if(cljs.core.truth_((function (){var and__5160__auto__ = d_35498;
 if(cljs.core.truth_(and__5160__auto__)){
-return d_49595.dispose;
+return d_35498.dispose;
 } else {
 return and__5160__auto__;
 }
 })())){
-d_49595.dispose();
+d_35498.dispose();
 } else {
 }
 
 
-var G__49596 = seq__49565_49591;
-var G__49597 = chunk__49566_49592;
-var G__49598 = count__49567_49593;
-var G__49599 = (i__49568_49594 + (1));
-seq__49565_49591 = G__49596;
-chunk__49566_49592 = G__49597;
-count__49567_49593 = G__49598;
-i__49568_49594 = G__49599;
+var G__35499 = seq__35463_35493;
+var G__35500 = chunk__35464_35494;
+var G__35501 = count__35465_35495;
+var G__35502 = (i__35466_35496 + (1));
+seq__35463_35493 = G__35499;
+chunk__35464_35494 = G__35500;
+count__35465_35495 = G__35501;
+i__35466_35496 = G__35502;
 continue;
 } else {
-var temp__5825__auto___49600 = cljs.core.seq(seq__49565_49591);
-if(temp__5825__auto___49600){
-var seq__49565_49601__$1 = temp__5825__auto___49600;
-if(cljs.core.chunked_seq_QMARK_(seq__49565_49601__$1)){
-var c__5694__auto___49602 = cljs.core.chunk_first(seq__49565_49601__$1);
-var G__49603 = cljs.core.chunk_rest(seq__49565_49601__$1);
-var G__49604 = c__5694__auto___49602;
-var G__49605 = cljs.core.count(c__5694__auto___49602);
-var G__49606 = (0);
-seq__49565_49591 = G__49603;
-chunk__49566_49592 = G__49604;
-count__49567_49593 = G__49605;
-i__49568_49594 = G__49606;
+var temp__5825__auto___35503 = cljs.core.seq(seq__35463_35493);
+if(temp__5825__auto___35503){
+var seq__35463_35504__$1 = temp__5825__auto___35503;
+if(cljs.core.chunked_seq_QMARK_(seq__35463_35504__$1)){
+var c__5694__auto___35505 = cljs.core.chunk_first(seq__35463_35504__$1);
+var G__35506 = cljs.core.chunk_rest(seq__35463_35504__$1);
+var G__35507 = c__5694__auto___35505;
+var G__35508 = cljs.core.count(c__5694__auto___35505);
+var G__35509 = (0);
+seq__35463_35493 = G__35506;
+chunk__35464_35494 = G__35507;
+count__35465_35495 = G__35508;
+i__35466_35496 = G__35509;
 continue;
 } else {
-var d_49607 = cljs.core.first(seq__49565_49601__$1);
-if(cljs.core.truth_((function (){var and__5160__auto__ = d_49607;
+var d_35510 = cljs.core.first(seq__35463_35504__$1);
+if(cljs.core.truth_((function (){var and__5160__auto__ = d_35510;
 if(cljs.core.truth_(and__5160__auto__)){
-return d_49607.dispose;
+return d_35510.dispose;
 } else {
 return and__5160__auto__;
 }
 })())){
-d_49607.dispose();
+d_35510.dispose();
 } else {
 }
 
 
-var G__49612 = cljs.core.next(seq__49565_49601__$1);
-var G__49613 = null;
-var G__49614 = (0);
-var G__49615 = (0);
-seq__49565_49591 = G__49612;
-chunk__49566_49592 = G__49613;
-count__49567_49593 = G__49614;
-i__49568_49594 = G__49615;
+var G__35511 = cljs.core.next(seq__35463_35504__$1);
+var G__35512 = null;
+var G__35513 = (0);
+var G__35514 = (0);
+seq__35463_35493 = G__35511;
+chunk__35464_35494 = G__35512;
+count__35465_35495 = G__35513;
+i__35466_35496 = G__35514;
 continue;
 }
 } else {
@@ -392,10 +418,10 @@ break;
 
 cljs.core.reset_BANG_(disposables,cljs.core.PersistentVector.EMPTY);
 
-var temp__5825__auto___49616 = cljs.core.deref(editor_instance);
-if(cljs.core.truth_(temp__5825__auto___49616)){
-var editor_49617 = temp__5825__auto___49616;
-editor_49617.dispose();
+var temp__5825__auto___35515 = cljs.core.deref(editor_instance);
+if(cljs.core.truth_(temp__5825__auto___35515)){
+var editor_35516 = temp__5825__auto___35515;
+editor_35516.dispose();
 } else {
 }
 
@@ -403,16 +429,16 @@ cljs.core.reset_BANG_(editor_instance,null);
 
 return cljs.core.reset_BANG_(container_ref,null);
 }),new cljs.core.Keyword(null,"reagent-render","reagent-render",-985383853),(function (props){
-var map__49570 = props;
-var map__49570__$1 = cljs.core.__destructure_map(map__49570);
-var style = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49570__$1,new cljs.core.Keyword(null,"style","style",-496642736));
-var class$ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49570__$1,new cljs.core.Keyword(null,"class","class",-2030961996));
+var map__35467 = props;
+var map__35467__$1 = cljs.core.__destructure_map(map__35467);
+var style = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35467__$1,new cljs.core.Keyword(null,"style","style",-496642736));
+var class$ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35467__$1,new cljs.core.Keyword(null,"class","class",-2030961996));
 cljs.core.deref(current_theme);
 
 cljs.core.deref(global_settings);
 
-return new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div.editor-wrapper","div.editor-wrapper",1872306278),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"relative "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(class$)),new cljs.core.Keyword(null,"style","style",-496642736),cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"width","width",-384071477),"100%",new cljs.core.Keyword(null,"height","height",1025178622),"100%"], null),style], 0))], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"ref","ref",1289896967),(function (p1__49559_SHARP_){
-return cljs.core.reset_BANG_(container_ref,p1__49559_SHARP_);
+return new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div.editor-wrapper","div.editor-wrapper",1872306278),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"relative "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(class$)),new cljs.core.Keyword(null,"style","style",-496642736),cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"width","width",-384071477),"100%",new cljs.core.Keyword(null,"height","height",1025178622),"100%"], null),style], 0))], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"ref","ref",1289896967),(function (p1__35456_SHARP_){
+return cljs.core.reset_BANG_(container_ref,p1__35456_SHARP_);
 }),new cljs.core.Keyword(null,"style","style",-496642736),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"width","width",-384071477),"100%",new cljs.core.Keyword(null,"height","height",1025178622),"100%"], null)], null)], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"p","p",151049309),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"sr-only"], null),"Press Ctrl+M to toggle Tab key moving focus out of the editor."], null)], null);
 })], null));
 });
@@ -470,8 +496,8 @@ return shadow.js.shim.module$monaco_editor$esm$vs$editor$editor_api.KeyMod.CtrlC
 bb_web_ds_tools.components.editor.setup_editor_actions = (function bb_web_ds_tools$components$editor$setup_editor_actions(editor,mac_os_QMARK_,eval_action){
 var ctrl_key = bb_web_ds_tools.components.editor.get_ctrl_key(mac_os_QMARK_);
 return editor.addAction(cljs.core.clj__GT_js(new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"id","id",-1388402092),"eval-buffer",new cljs.core.Keyword(null,"label","label",1718410804),"Evaluate Buffer",new cljs.core.Keyword(null,"keybindings","keybindings",656951934),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [(ctrl_key | shadow.js.shim.module$monaco_editor$esm$vs$editor$editor_api.KeyCode.Enter)], null),new cljs.core.Keyword(null,"run","run",-1821166653),(function (ed){
-var G__49571 = bb_web_ds_tools.components.editor.get_code_to_eval(ed);
-return (eval_action.cljs$core$IFn$_invoke$arity$1 ? eval_action.cljs$core$IFn$_invoke$arity$1(G__49571) : eval_action.call(null,G__49571));
+var G__35469 = bb_web_ds_tools.components.editor.get_code_to_eval(ed);
+return (eval_action.cljs$core$IFn$_invoke$arity$1 ? eval_action.cljs$core$IFn$_invoke$arity$1(G__35469) : eval_action.call(null,G__35469));
 })], null)));
 });
 /**
@@ -484,14 +510,14 @@ return (eval_action.cljs$core$IFn$_invoke$arity$1 ? eval_action.cljs$core$IFn$_i
  *  vector: A hiccup vector.
  */
 bb_web_ds_tools.components.editor.render_output = (function bb_web_ds_tools$components$editor$render_output(output){
-return cljs.core.into.cljs$core$IFn$_invoke$arity$3(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632)], null),cljs.core.map_indexed.cljs$core$IFn$_invoke$arity$1((function (idx,p__49572){
-var map__49573 = p__49572;
-var map__49573__$1 = cljs.core.__destructure_map(map__49573);
-var type = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49573__$1,new cljs.core.Keyword(null,"type","type",1174270348));
-var text = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49573__$1,new cljs.core.Keyword(null,"text","text",-1790561697));
-return cljs.core.with_meta(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"pre","pre",2118456869),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(function (){var G__49574 = type;
-var G__49574__$1 = (((G__49574 instanceof cljs.core.Keyword))?G__49574.fqn:null);
-switch (G__49574__$1) {
+return cljs.core.into.cljs$core$IFn$_invoke$arity$3(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632)], null),cljs.core.map_indexed.cljs$core$IFn$_invoke$arity$1((function (idx,p__35470){
+var map__35471 = p__35470;
+var map__35471__$1 = cljs.core.__destructure_map(map__35471);
+var type = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35471__$1,new cljs.core.Keyword(null,"type","type",1174270348));
+var text = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35471__$1,new cljs.core.Keyword(null,"text","text",-1790561697));
+return cljs.core.with_meta(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"pre","pre",2118456869),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(function (){var G__35472 = type;
+var G__35472__$1 = (((G__35472 instanceof cljs.core.Keyword))?G__35472.fqn:null);
+switch (G__35472__$1) {
 case "result":
 return bb_web_ds_tools.theme.text_primary;
 

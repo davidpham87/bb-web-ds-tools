@@ -28,13 +28,10 @@ var edamame=$CLJS.edamame || ($CLJS.edamame = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution = {});
-var datascript=$CLJS.datascript || ($CLJS.datascript = {});
 var module$shadow_js_shim_module$$bokuweb$zstd_wasm=$CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm || ($CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm = {});
 var malli=$CLJS.malli || ($CLJS.malli = {});
 var module$shadow_js_shim_module$$duckdb$duckdb_wasm=$CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm || ($CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm = {});
-var me=$CLJS.me || ($CLJS.me = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api = {});
-var extend_clj=$CLJS.extend_clj || ($CLJS.extend_clj = {});
 var com=$CLJS.com || ($CLJS.com = {});
 
 $CLJS.SHADOW_ENV.setLoaded("re_frame.loggers.js");
@@ -51,14 +48,14 @@ return cljs.core.List.EMPTY;
 }))], null));
 re_frame.loggers.console = (function re_frame$loggers$console(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___23090 = arguments.length;
-var i__5898__auto___23091 = (0);
+var len__5897__auto___23093 = arguments.length;
+var i__5898__auto___23100 = (0);
 while(true){
-if((i__5898__auto___23091 < len__5897__auto___23090)){
-args__5903__auto__.push((arguments[i__5898__auto___23091]));
+if((i__5898__auto___23100 < len__5897__auto___23093)){
+args__5903__auto__.push((arguments[i__5898__auto___23100]));
 
-var G__23092 = (i__5898__auto___23091 + (1));
-i__5898__auto___23091 = G__23092;
+var G__23101 = (i__5898__auto___23100 + (1));
+i__5898__auto___23100 = G__23101;
 continue;
 } else {
 }
@@ -75,19 +72,19 @@ if(cljs.core.contains_QMARK_(cljs.core.deref(re_frame.loggers.loggers),level)){
 throw (new Error((""+"Assert failed: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1((""+"re-frame: log called with unknown level: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(level)))+"\n"+"(contains? (clojure.core/deref loggers) level)")));
 }
 
-return cljs.core.apply.cljs$core$IFn$_invoke$arity$2((function (){var G__23081 = cljs.core.deref(re_frame.loggers.loggers);
-return (level.cljs$core$IFn$_invoke$arity$1 ? level.cljs$core$IFn$_invoke$arity$1(G__23081) : level.call(null,G__23081));
+return cljs.core.apply.cljs$core$IFn$_invoke$arity$2((function (){var G__23083 = cljs.core.deref(re_frame.loggers.loggers);
+return (level.cljs$core$IFn$_invoke$arity$1 ? level.cljs$core$IFn$_invoke$arity$1(G__23083) : level.call(null,G__23083));
 })(),args);
 }));
 
 (re_frame.loggers.console.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(re_frame.loggers.console.cljs$lang$applyTo = (function (seq23074){
-var G__23075 = cljs.core.first(seq23074);
-var seq23074__$1 = cljs.core.next(seq23074);
+(re_frame.loggers.console.cljs$lang$applyTo = (function (seq23080){
+var G__23081 = cljs.core.first(seq23080);
+var seq23080__$1 = cljs.core.next(seq23080);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__23075,seq23074__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__23081,seq23080__$1);
 }));
 
 re_frame.loggers.set_loggers_BANG_ = (function re_frame$loggers$set_loggers_BANG_(new_loggers){

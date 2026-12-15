@@ -19,11 +19,12 @@ var a = document.createElement("a");
 
 document.body.appendChild(a);
 
-a.click();
+try{return a.click();
+}finally {document.body.removeChild(a);
 
-document.body.removeChild(a);
-
+setTimeout((function (){
 return URL.revokeObjectURL(url);
-});
+}),(1000));
+}});
 
 //# sourceMappingURL=bb_web_ds_tools.utils.io.js.map

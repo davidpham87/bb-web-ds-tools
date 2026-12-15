@@ -16,16 +16,16 @@ ctx.beginPath();
 var outer_r = r;
 var inner_r = (r * 0.8);
 var hole_r = (r * 0.3);
-var n__5762__auto___66328 = (teeth * (2));
-var i_66329 = (0);
+var n__5762__auto___41906 = (teeth * (2));
+var i_41907 = (0);
 while(true){
-if((i_66329 < n__5762__auto___66328)){
-var angle_66330 = (i_66329 * (Math.PI / teeth));
-var rad_66331 = ((cljs.core.even_QMARK_(i_66329))?outer_r:inner_r);
-ctx.lineTo((rad_66331 * Math.cos(angle_66330)),(rad_66331 * Math.sin(angle_66330)));
+if((i_41907 < n__5762__auto___41906)){
+var angle_41908 = (i_41907 * (Math.PI / teeth));
+var rad_41909 = ((cljs.core.even_QMARK_(i_41907))?outer_r:inner_r);
+ctx.lineTo((rad_41909 * Math.cos(angle_41908)),(rad_41909 * Math.sin(angle_41908)));
 
-var G__66332 = (i_66329 + (1));
-i_66329 = G__66332;
+var G__41910 = (i_41907 + (1));
+i_41907 = G__41910;
 continue;
 } else {
 }

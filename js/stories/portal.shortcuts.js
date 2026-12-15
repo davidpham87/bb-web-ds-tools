@@ -28,13 +28,10 @@ var edamame=$CLJS.edamame || ($CLJS.edamame = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution = {});
-var datascript=$CLJS.datascript || ($CLJS.datascript = {});
 var module$shadow_js_shim_module$$bokuweb$zstd_wasm=$CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm || ($CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm = {});
 var malli=$CLJS.malli || ($CLJS.malli = {});
 var module$shadow_js_shim_module$$duckdb$duckdb_wasm=$CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm || ($CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm = {});
-var me=$CLJS.me || ($CLJS.me = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api = {});
-var extend_clj=$CLJS.extend_clj || ($CLJS.extend_clj = {});
 var com=$CLJS.com || ($CLJS.com = {});
 
 $CLJS.SHADOW_ENV.setLoaded("portal.shortcuts.js");
@@ -42,13 +39,13 @@ $CLJS.SHADOW_ENV.setLoaded("portal.shortcuts.js");
 goog.provide('portal.shortcuts');
 portal.shortcuts.get_platform = (function portal$shortcuts$get_platform(){
 var platform = window.navigator.platform;
-if(cljs.core.truth_((function (){var fexpr__50219 = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 4, ["Mac68K",null,"Macintosh",null,"MacPPC",null,"MacIntel",null], null), null);
-return (fexpr__50219.cljs$core$IFn$_invoke$arity$1 ? fexpr__50219.cljs$core$IFn$_invoke$arity$1(platform) : fexpr__50219.call(null,platform));
+if(cljs.core.truth_((function (){var fexpr__50284 = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 4, ["Mac68K",null,"Macintosh",null,"MacPPC",null,"MacIntel",null], null), null);
+return (fexpr__50284.cljs$core$IFn$_invoke$arity$1 ? fexpr__50284.cljs$core$IFn$_invoke$arity$1(platform) : fexpr__50284.call(null,platform));
 })())){
 return new cljs.core.Keyword("portal.shortcuts","osx","portal.shortcuts/osx",300522451);
 } else {
-if(cljs.core.truth_((function (){var fexpr__50220 = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 4, ["WinCE",null,"Windows",null,"Win32",null,"Win64",null], null), null);
-return (fexpr__50220.cljs$core$IFn$_invoke$arity$1 ? fexpr__50220.cljs$core$IFn$_invoke$arity$1(platform) : fexpr__50220.call(null,platform));
+if(cljs.core.truth_((function (){var fexpr__50285 = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 4, ["WinCE",null,"Windows",null,"Win32",null,"Win64",null], null), null);
+return (fexpr__50285.cljs$core$IFn$_invoke$arity$1 ? fexpr__50285.cljs$core$IFn$_invoke$arity$1(platform) : fexpr__50285.call(null,platform));
 })())){
 return new cljs.core.Keyword("portal.shortcuts","windows","portal.shortcuts/windows",-450991854);
 } else {
@@ -108,25 +105,25 @@ return null;
  */
 portal.shortcuts.log__GT_seq = (function portal$shortcuts$log__GT_seq(log){
 var log__$1 = cljs.core.map.cljs$core$IFn$_invoke$arity$2(portal.shortcuts.event__GT_key,log);
-var iter__5649__auto__ = (function portal$shortcuts$log__GT_seq_$_iter__50224(s__50225){
+var iter__5649__auto__ = (function portal$shortcuts$log__GT_seq_$_iter__50292(s__50293){
 return (new cljs.core.LazySeq(null,(function (){
-var s__50225__$1 = s__50225;
+var s__50293__$1 = s__50293;
 while(true){
-var temp__5825__auto__ = cljs.core.seq(s__50225__$1);
+var temp__5825__auto__ = cljs.core.seq(s__50293__$1);
 if(temp__5825__auto__){
-var s__50225__$2 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(s__50225__$2)){
-var c__5647__auto__ = cljs.core.chunk_first(s__50225__$2);
+var s__50293__$2 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(s__50293__$2)){
+var c__5647__auto__ = cljs.core.chunk_first(s__50293__$2);
 var size__5648__auto__ = cljs.core.count(c__5647__auto__);
-var b__50227 = cljs.core.chunk_buffer(size__5648__auto__);
-if((function (){var i__50226 = (0);
+var b__50295 = cljs.core.chunk_buffer(size__5648__auto__);
+if((function (){var i__50294 = (0);
 while(true){
-if((i__50226 < size__5648__auto__)){
-var n = cljs.core._nth(c__5647__auto__,i__50226);
-cljs.core.chunk_append(b__50227,cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentVector.EMPTY,cljs.core.reverse(cljs.core.take.cljs$core$IFn$_invoke$arity$2(n,log__$1))));
+if((i__50294 < size__5648__auto__)){
+var n = cljs.core._nth(c__5647__auto__,i__50294);
+cljs.core.chunk_append(b__50295,cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentVector.EMPTY,cljs.core.reverse(cljs.core.take.cljs$core$IFn$_invoke$arity$2(n,log__$1))));
 
-var G__50262 = (i__50226 + (1));
-i__50226 = G__50262;
+var G__50303 = (i__50294 + (1));
+i__50294 = G__50303;
 continue;
 } else {
 return true;
@@ -134,13 +131,13 @@ return true;
 break;
 }
 })()){
-return cljs.core.chunk_cons(cljs.core.chunk(b__50227),portal$shortcuts$log__GT_seq_$_iter__50224(cljs.core.chunk_rest(s__50225__$2)));
+return cljs.core.chunk_cons(cljs.core.chunk(b__50295),portal$shortcuts$log__GT_seq_$_iter__50292(cljs.core.chunk_rest(s__50293__$2)));
 } else {
-return cljs.core.chunk_cons(cljs.core.chunk(b__50227),null);
+return cljs.core.chunk_cons(cljs.core.chunk(b__50295),null);
 }
 } else {
-var n = cljs.core.first(s__50225__$2);
-return cljs.core.cons(cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentVector.EMPTY,cljs.core.reverse(cljs.core.take.cljs$core$IFn$_invoke$arity$2(n,log__$1))),portal$shortcuts$log__GT_seq_$_iter__50224(cljs.core.rest(s__50225__$2)));
+var n = cljs.core.first(s__50293__$2);
+return cljs.core.cons(cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentVector.EMPTY,cljs.core.reverse(cljs.core.take.cljs$core$IFn$_invoke$arity$2(n,log__$1))),portal$shortcuts$log__GT_seq_$_iter__50292(cljs.core.rest(s__50293__$2)));
 }
 } else {
 return null;
@@ -158,14 +155,14 @@ portal.shortcuts.log__GT_combo = (function portal$shortcuts$log__GT_combo(log){
 var temp__5825__auto__ = cljs.core.first(log);
 if(cljs.core.truth_(temp__5825__auto__)){
 var e = temp__5825__auto__;
-var G__50228 = cljs.core.PersistentHashSet.createAsIfByAssoc([portal.shortcuts.event__GT_key(e)]);
-var G__50228__$1 = (cljs.core.truth_(e.ctrlKey)?cljs.core.conj.cljs$core$IFn$_invoke$arity$2(G__50228,"control"):G__50228);
-var G__50228__$2 = (cljs.core.truth_(e.metaKey)?cljs.core.conj.cljs$core$IFn$_invoke$arity$2(G__50228__$1,"meta"):G__50228__$1);
-var G__50228__$3 = (cljs.core.truth_(e.shiftKey)?cljs.core.conj.cljs$core$IFn$_invoke$arity$2(G__50228__$2,"shift"):G__50228__$2);
+var G__50296 = cljs.core.PersistentHashSet.createAsIfByAssoc([portal.shortcuts.event__GT_key(e)]);
+var G__50296__$1 = (cljs.core.truth_(e.ctrlKey)?cljs.core.conj.cljs$core$IFn$_invoke$arity$2(G__50296,"control"):G__50296);
+var G__50296__$2 = (cljs.core.truth_(e.metaKey)?cljs.core.conj.cljs$core$IFn$_invoke$arity$2(G__50296__$1,"meta"):G__50296__$1);
+var G__50296__$3 = (cljs.core.truth_(e.shiftKey)?cljs.core.conj.cljs$core$IFn$_invoke$arity$2(G__50296__$2,"shift"):G__50296__$2);
 if(cljs.core.truth_(e.altKey)){
-return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(G__50228__$3,"alt");
+return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(G__50296__$3,"alt");
 } else {
-return G__50228__$3;
+return G__50296__$3;
 }
 } else {
 return null;
@@ -195,8 +192,8 @@ var or__5162__auto__ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(mapping,porta
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
-return cljs.core.some((function (p1__50231_SHARP_){
-return cljs.core.get.cljs$core$IFn$_invoke$arity$2(mapping,p1__50231_SHARP_);
+return cljs.core.some((function (p1__50297_SHARP_){
+return cljs.core.get.cljs$core$IFn$_invoke$arity$2(mapping,p1__50297_SHARP_);
 }),portal.shortcuts.log__GT_seq(log));
 }
 });
@@ -204,9 +201,9 @@ portal.shortcuts.input_QMARK_ = (function portal$shortcuts$input_QMARK_(log){
 var temp__5825__auto__ = cljs.core.first(log);
 if(cljs.core.truth_(temp__5825__auto__)){
 var e = temp__5825__auto__;
-var G__50238 = e.target.tagName;
-var fexpr__50237 = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 4, ["SELECT",null,"INPUT",null,"BUTTON",null,"TEXTAREA",null], null), null);
-return (fexpr__50237.cljs$core$IFn$_invoke$arity$1 ? fexpr__50237.cljs$core$IFn$_invoke$arity$1(G__50238) : fexpr__50237.call(null,G__50238));
+var G__50299 = e.target.tagName;
+var fexpr__50298 = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 4, ["SELECT",null,"INPUT",null,"BUTTON",null,"TEXTAREA",null], null), null);
+return (fexpr__50298.cljs$core$IFn$_invoke$arity$1 ? fexpr__50298.cljs$core$IFn$_invoke$arity$1(G__50299) : fexpr__50298.call(null,G__50299));
 } else {
 return null;
 }
@@ -218,8 +215,8 @@ return or__5162__auto__;
 } else {
 return portal.shortcuts.log;
 }
-})(),(function (p1__50239_SHARP_){
-return cljs.core.take.cljs$core$IFn$_invoke$arity$2((5),cljs.core.conj.cljs$core$IFn$_invoke$arity$2(p1__50239_SHARP_,e));
+})(),(function (p1__50300_SHARP_){
+return cljs.core.take.cljs$core$IFn$_invoke$arity$2((5),cljs.core.conj.cljs$core$IFn$_invoke$arity$2(p1__50300_SHARP_,e));
 }));
 
 return null;
@@ -238,8 +235,8 @@ window.addEventListener("blur",(function (){
 return portal.shortcuts.clear_BANG_();
 }));
 
-return window.addEventListener("keydown",(function (p1__50240_SHARP_){
-return portal.shortcuts.keydown(p1__50240_SHARP_);
+return window.addEventListener("keydown",(function (p1__50302_SHARP_){
+return portal.shortcuts.keydown(p1__50302_SHARP_);
 }));
 } else {
 return null;

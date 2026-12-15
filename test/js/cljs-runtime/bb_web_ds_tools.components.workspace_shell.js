@@ -7,6 +7,7 @@ import "./bb_web_ds_tools.vfs.core.js";
 import "./bb_web_ds_tools.vfs.state.js";
 import "./clojure.string.js";
 import "./re_frame.core.js";
+import "./re_frame.db.js";
 import "./reagent.core.js";
 goog.provide('bb_web_ds_tools.components.workspace_shell');
 /**
@@ -121,17 +122,17 @@ return cljs.core.get.cljs$core$IFn$_invoke$arity$3(bb_web_ds_tools.components.wo
 /**
  * Renders a single file or directory row with sibling select and delete buttons.
  */
-bb_web_ds_tools.components.workspace_shell.explorer_row = (function bb_web_ds_tools$components$workspace_shell$explorer_row(p__49589){
-var map__49590 = p__49589;
-var map__49590__$1 = cljs.core.__destructure_map(map__49590);
-var entry = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49590__$1,new cljs.core.Keyword(null,"entry","entry",505168823));
-var depth = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49590__$1,new cljs.core.Keyword(null,"depth","depth",1768663640));
-var dir_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49590__$1,new cljs.core.Keyword(null,"dir?","dir?",121338325));
-var expanded_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49590__$1,new cljs.core.Keyword(null,"expanded?","expanded?",2055832296));
-var active_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49590__$1,new cljs.core.Keyword(null,"active?","active?",459499776));
-var view_key = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49590__$1,new cljs.core.Keyword(null,"view-key","view-key",1465449844));
-var on_select_file = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49590__$1,new cljs.core.Keyword(null,"on-select-file","on-select-file",-1862682351));
-var show_path_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49590__$1,new cljs.core.Keyword(null,"show-path?","show-path?",603149002));
+bb_web_ds_tools.components.workspace_shell.explorer_row = (function bb_web_ds_tools$components$workspace_shell$explorer_row(p__35804){
+var map__35805 = p__35804;
+var map__35805__$1 = cljs.core.__destructure_map(map__35805);
+var entry = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35805__$1,new cljs.core.Keyword(null,"entry","entry",505168823));
+var depth = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35805__$1,new cljs.core.Keyword(null,"depth","depth",1768663640));
+var dir_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35805__$1,new cljs.core.Keyword(null,"dir?","dir?",121338325));
+var expanded_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35805__$1,new cljs.core.Keyword(null,"expanded?","expanded?",2055832296));
+var active_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35805__$1,new cljs.core.Keyword(null,"active?","active?",459499776));
+var view_key = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35805__$1,new cljs.core.Keyword(null,"view-key","view-key",1465449844));
+var on_select_file = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35805__$1,new cljs.core.Keyword(null,"on-select-file","on-select-file",-1862682351));
+var show_path_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35805__$1,new cljs.core.Keyword(null,"show-path?","show-path?",603149002));
 var path = bb_web_ds_tools.components.workspace_shell.entry_path(entry);
 var name_str = bb_web_ds_tools.components.workspace_shell.entry_name(entry);
 var label = (cljs.core.truth_(show_path_QMARK_)?path:name_str);
@@ -161,16 +162,16 @@ return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.co
 /**
  * Recursively renders a directory or file node in the workspace explorer tree.
  */
-bb_web_ds_tools.components.workspace_shell.explorer_tree_node = (function bb_web_ds_tools$components$workspace_shell$explorer_tree_node(p__49619){
-var map__49621 = p__49619;
-var map__49621__$1 = cljs.core.__destructure_map(map__49621);
-var entry = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49621__$1,new cljs.core.Keyword(null,"entry","entry",505168823));
-var depth = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49621__$1,new cljs.core.Keyword(null,"depth","depth",1768663640));
-var expanded_dirs = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49621__$1,new cljs.core.Keyword(null,"expanded-dirs","expanded-dirs",-450922980));
-var active_path = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49621__$1,new cljs.core.Keyword(null,"active-path","active-path",-899675889));
-var selected_path = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49621__$1,new cljs.core.Keyword(null,"selected-path","selected-path",-759818842));
-var view_key = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49621__$1,new cljs.core.Keyword(null,"view-key","view-key",1465449844));
-var on_select_file = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49621__$1,new cljs.core.Keyword(null,"on-select-file","on-select-file",-1862682351));
+bb_web_ds_tools.components.workspace_shell.explorer_tree_node = (function bb_web_ds_tools$components$workspace_shell$explorer_tree_node(p__35812){
+var map__35813 = p__35812;
+var map__35813__$1 = cljs.core.__destructure_map(map__35813);
+var entry = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35813__$1,new cljs.core.Keyword(null,"entry","entry",505168823));
+var depth = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35813__$1,new cljs.core.Keyword(null,"depth","depth",1768663640));
+var expanded_dirs = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35813__$1,new cljs.core.Keyword(null,"expanded-dirs","expanded-dirs",-450922980));
+var active_path = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35813__$1,new cljs.core.Keyword(null,"active-path","active-path",-899675889));
+var selected_path = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35813__$1,new cljs.core.Keyword(null,"selected-path","selected-path",-759818842));
+var view_key = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35813__$1,new cljs.core.Keyword(null,"view-key","view-key",1465449844));
+var on_select_file = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35813__$1,new cljs.core.Keyword(null,"on-select-file","on-select-file",-1862682351));
 var path = bb_web_ds_tools.components.workspace_shell.entry_path(entry);
 var dir_QMARK_ = cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"dir","dir",1734754661),bb_web_ds_tools.components.workspace_shell.entry_kind(entry));
 var expanded_QMARK_ = cljs.core.contains_QMARK_(expanded_dirs,path);
@@ -199,12 +200,12 @@ return cljs.core.with_meta(new cljs.core.PersistentVector(null, 2, 5, cljs.core.
  *  vector: A hiccup vector.
  */
 bb_web_ds_tools.components.workspace_shell.workspace_explorer = (function bb_web_ds_tools$components$workspace_shell$workspace_explorer(opts){
-var with_let49633 = reagent.ratom.with_let_values(new cljs.core.Keyword(null,"with-let49633","with-let49633",-161898106));
-var temp__5829__auto___49703 = reagent.ratom._STAR_ratom_context_STAR_;
-if((temp__5829__auto___49703 == null)){
+var with_let35839 = reagent.ratom.with_let_values(new cljs.core.Keyword(null,"with-let35839","with-let35839",-1065174937));
+var temp__5829__auto___36138 = reagent.ratom._STAR_ratom_context_STAR_;
+if((temp__5829__auto___36138 == null)){
 } else {
-var c__23895__auto___49704 = temp__5829__auto___49703;
-if((with_let49633.generation === c__23895__auto___49704.ratomGeneration)){
+var c__21670__auto___36139 = temp__5829__auto___36138;
+if((with_let35839.generation === c__21670__auto___36139.ratomGeneration)){
 if(reagent.debug.has_console){
 ((reagent.debug.tracking)?reagent.debug.track_console:console).error((""+"Warning: The same with-let is being used more "+"than once in the same reactive context."));
 } else {
@@ -212,30 +213,30 @@ if(reagent.debug.has_console){
 } else {
 }
 
-(with_let49633.generation = c__23895__auto___49704.ratomGeneration);
+(with_let35839.generation = c__21670__auto___36139.ratomGeneration);
 }
 
-var init49634 = (with_let49633.length === (0));
-var creating_kind = ((((init49634) || (cljs.core.not(with_let49633.hasOwnProperty((0))))))?(with_let49633[(0)] = reagent.core.atom.cljs$core$IFn$_invoke$arity$1(null)):(with_let49633[(0)]));
-var new_path = ((((init49634) || (cljs.core.not(with_let49633.hasOwnProperty((1))))))?(with_let49633[(1)] = reagent.core.atom.cljs$core$IFn$_invoke$arity$1("")):(with_let49633[(1)]));
-var select_id = ((((init49634) || (cljs.core.not(with_let49633.hasOwnProperty((2))))))?(with_let49633[(2)] = (""+"workspace-switcher-"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.random_uuid()))):(with_let49633[(2)]));
-var new_file_btn_ref = ((((init49634) || (cljs.core.not(with_let49633.hasOwnProperty((3))))))?(with_let49633[(3)] = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null)):(with_let49633[(3)]));
-var new_dir_btn_ref = ((((init49634) || (cljs.core.not(with_let49633.hasOwnProperty((4))))))?(with_let49633[(4)] = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null)):(with_let49633[(4)]));
-var res49635 = (function (){var map__49636 = (function (){var or__5162__auto__ = opts;
+var init35840 = (with_let35839.length === (0));
+var creating_kind = ((((init35840) || (cljs.core.not(with_let35839.hasOwnProperty((0))))))?(with_let35839[(0)] = reagent.core.atom.cljs$core$IFn$_invoke$arity$1(null)):(with_let35839[(0)]));
+var new_path = ((((init35840) || (cljs.core.not(with_let35839.hasOwnProperty((1))))))?(with_let35839[(1)] = reagent.core.atom.cljs$core$IFn$_invoke$arity$1("")):(with_let35839[(1)]));
+var select_id = ((((init35840) || (cljs.core.not(with_let35839.hasOwnProperty((2))))))?(with_let35839[(2)] = (""+"workspace-switcher-"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.random_uuid()))):(with_let35839[(2)]));
+var new_file_btn_ref = ((((init35840) || (cljs.core.not(with_let35839.hasOwnProperty((3))))))?(with_let35839[(3)] = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null)):(with_let35839[(3)]));
+var new_dir_btn_ref = ((((init35840) || (cljs.core.not(with_let35839.hasOwnProperty((4))))))?(with_let35839[(4)] = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null)):(with_let35839[(4)]));
+var res35841 = (function (){var map__35855 = (function (){var or__5162__auto__ = opts;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
 return cljs.core.PersistentArrayMap.EMPTY;
 }
 })();
-var map__49636__$1 = cljs.core.__destructure_map(map__49636);
-var view_key = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49636__$1,new cljs.core.Keyword(null,"view-key","view-key",1465449844));
-var on_select_file = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49636__$1,new cljs.core.Keyword(null,"on-select-file","on-select-file",-1862682351));
-var on_new_file = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49636__$1,new cljs.core.Keyword(null,"on-new-file","on-new-file",-1926667346));
-var explorer_extra_sections = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49636__$1,new cljs.core.Keyword(null,"explorer-extra-sections","explorer-extra-sections",802370178));
-var show_workspace_switcher_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__49636__$1,new cljs.core.Keyword(null,"show-workspace-switcher?","show-workspace-switcher?",266373292),true);
-var explorer_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49636__$1,new cljs.core.Keyword(null,"explorer-id","explorer-id",1913430541));
-var on_close_drawer = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49636__$1,new cljs.core.Keyword(null,"on-close-drawer","on-close-drawer",-1228487087));
+var map__35855__$1 = cljs.core.__destructure_map(map__35855);
+var view_key = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35855__$1,new cljs.core.Keyword(null,"view-key","view-key",1465449844));
+var on_select_file = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35855__$1,new cljs.core.Keyword(null,"on-select-file","on-select-file",-1862682351));
+var on_new_file = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35855__$1,new cljs.core.Keyword(null,"on-new-file","on-new-file",-1926667346));
+var explorer_extra_sections = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35855__$1,new cljs.core.Keyword(null,"explorer-extra-sections","explorer-extra-sections",802370178));
+var show_workspace_switcher_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__35855__$1,new cljs.core.Keyword(null,"show-workspace-switcher?","show-workspace-switcher?",266373292),true);
+var explorer_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35855__$1,new cljs.core.Keyword(null,"explorer-id","explorer-id",1913430541));
+var on_close_drawer = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35855__$1,new cljs.core.Keyword(null,"on-close-drawer","on-close-drawer",-1228487087));
 var target_view = (function (){var or__5162__auto__ = view_key;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
@@ -288,9 +289,9 @@ var cancel_create_BANG_ = (function (){
 var kind = cljs.core.deref(creating_kind);
 cljs.core.reset_BANG_(creating_kind,null);
 
-var temp__5825__auto__ = (function (){var G__49637 = kind;
-var G__49637__$1 = (((G__49637 instanceof cljs.core.Keyword))?G__49637.fqn:null);
-switch (G__49637__$1) {
+var temp__5825__auto__ = (function (){var G__35857 = kind;
+var G__35857__$1 = (((G__35857 instanceof cljs.core.Keyword))?G__35857.fqn:null);
+switch (G__35857__$1) {
 case "file":
 return cljs.core.deref(new_file_btn_ref);
 
@@ -363,22 +364,22 @@ return null;
 } else {
 return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.vfs.state","switch-workspace","bb-web-ds-tools.vfs.state/switch-workspace",247421195),ws_id], null));
 }
-})], null),((cljs.core.seq(workspaces))?(function (){var iter__5649__auto__ = (function bb_web_ds_tools$components$workspace_shell$workspace_explorer_$_iter__49640(s__49641){
+})], null),((cljs.core.seq(workspaces))?(function (){var iter__5649__auto__ = (function bb_web_ds_tools$components$workspace_shell$workspace_explorer_$_iter__35863(s__35864){
 return (new cljs.core.LazySeq(null,(function (){
-var s__49641__$1 = s__49641;
+var s__35864__$1 = s__35864;
 while(true){
-var temp__5825__auto__ = cljs.core.seq(s__49641__$1);
+var temp__5825__auto__ = cljs.core.seq(s__35864__$1);
 if(temp__5825__auto__){
-var s__49641__$2 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(s__49641__$2)){
-var c__5647__auto__ = cljs.core.chunk_first(s__49641__$2);
+var s__35864__$2 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(s__35864__$2)){
+var c__5647__auto__ = cljs.core.chunk_first(s__35864__$2);
 var size__5648__auto__ = cljs.core.count(c__5647__auto__);
-var b__49643 = cljs.core.chunk_buffer(size__5648__auto__);
-if((function (){var i__49642 = (0);
+var b__35866 = cljs.core.chunk_buffer(size__5648__auto__);
+if((function (){var i__35865 = (0);
 while(true){
-if((i__49642 < size__5648__auto__)){
-var ws = cljs.core._nth(c__5647__auto__,i__49642);
-cljs.core.chunk_append(b__49643,(function (){var ws_id = (function (){var or__5162__auto__ = new cljs.core.Keyword("workspace","id","workspace/id",1734778271).cljs$core$IFn$_invoke$arity$1(ws);
+if((i__35865 < size__5648__auto__)){
+var ws = cljs.core._nth(c__5647__auto__,i__35865);
+cljs.core.chunk_append(b__35866,(function (){var ws_id = (function (){var or__5162__auto__ = new cljs.core.Keyword("workspace","id","workspace/id",1734778271).cljs$core$IFn$_invoke$arity$1(ws);
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
@@ -395,8 +396,8 @@ return new cljs.core.Keyword(null,"name","name",1843675177).cljs$core$IFn$_invok
 return cljs.core.with_meta(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"option","option",65132272),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"value","value",305978217),ws_id], null),ws_name], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"key","key",-1516042587),ws_id], null));
 })());
 
-var G__49707 = (i__49642 + (1));
-i__49642 = G__49707;
+var G__36160 = (i__35865 + (1));
+i__35865 = G__36160;
 continue;
 } else {
 return true;
@@ -404,12 +405,12 @@ return true;
 break;
 }
 })()){
-return cljs.core.chunk_cons(cljs.core.chunk(b__49643),bb_web_ds_tools$components$workspace_shell$workspace_explorer_$_iter__49640(cljs.core.chunk_rest(s__49641__$2)));
+return cljs.core.chunk_cons(cljs.core.chunk(b__35866),bb_web_ds_tools$components$workspace_shell$workspace_explorer_$_iter__35863(cljs.core.chunk_rest(s__35864__$2)));
 } else {
-return cljs.core.chunk_cons(cljs.core.chunk(b__49643),null);
+return cljs.core.chunk_cons(cljs.core.chunk(b__35866),null);
 }
 } else {
-var ws = cljs.core.first(s__49641__$2);
+var ws = cljs.core.first(s__35864__$2);
 return cljs.core.cons((function (){var ws_id = (function (){var or__5162__auto__ = new cljs.core.Keyword("workspace","id","workspace/id",1734778271).cljs$core$IFn$_invoke$arity$1(ws);
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
@@ -425,7 +426,7 @@ return new cljs.core.Keyword(null,"name","name",1843675177).cljs$core$IFn$_invok
 }
 })();
 return cljs.core.with_meta(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"option","option",65132272),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"value","value",305978217),ws_id], null),ws_name], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"key","key",-1516042587),ws_id], null));
-})(),bb_web_ds_tools$components$workspace_shell$workspace_explorer_$_iter__49640(cljs.core.rest(s__49641__$2)));
+})(),bb_web_ds_tools$components$workspace_shell$workspace_explorer_$_iter__35863(cljs.core.rest(s__35864__$2)));
 }
 } else {
 return null;
@@ -435,8 +436,8 @@ break;
 }),null,null));
 });
 return iter__5649__auto__(workspaces);
-})():new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"option","option",65132272),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"value","value",305978217),""], null),"No workspaces"], null))], null)], null):null),new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"p-2 border-b "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_subtle)+" space-y-2")], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex items-center justify-between gap-1"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"h2","h2",-372662728),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"text-[11px] font-bold uppercase tracking-wider m-0 "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_accent))], null),"Files"], null),new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex items-center gap-1"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"xs","xs",649443341),new cljs.core.Keyword(null,"class","class",-2030961996),"min-h-6",new cljs.core.Keyword(null,"title","title",636505583),"New File",new cljs.core.Keyword(null,"ref","ref",1289896967),(function (p1__49625_SHARP_){
-return cljs.core.reset_BANG_(new_file_btn_ref,p1__49625_SHARP_);
+})():new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"option","option",65132272),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"value","value",305978217),""], null),"No workspaces"], null))], null)], null):null),new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"p-2 border-b "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_subtle)+" space-y-2")], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex items-center justify-between gap-1"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"h2","h2",-372662728),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"text-[11px] font-bold uppercase tracking-wider m-0 "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_accent))], null),"Files"], null),new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex items-center gap-1"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"xs","xs",649443341),new cljs.core.Keyword(null,"class","class",-2030961996),"min-h-6",new cljs.core.Keyword(null,"title","title",636505583),"New File",new cljs.core.Keyword(null,"ref","ref",1289896967),(function (p1__35822_SHARP_){
+return cljs.core.reset_BANG_(new_file_btn_ref,p1__35822_SHARP_);
 }),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (_){
 if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"file","file",-1269645878),cljs.core.deref(creating_kind))){
 return cancel_create_BANG_();
@@ -445,8 +446,8 @@ cljs.core.reset_BANG_(new_path,"");
 
 return cljs.core.reset_BANG_(creating_kind,new cljs.core.Keyword(null,"file","file",-1269645878));
 }
-})], null),"+ File"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"xs","xs",649443341),new cljs.core.Keyword(null,"class","class",-2030961996),"min-h-6",new cljs.core.Keyword(null,"title","title",636505583),"New Folder",new cljs.core.Keyword(null,"ref","ref",1289896967),(function (p1__49626_SHARP_){
-return cljs.core.reset_BANG_(new_dir_btn_ref,p1__49626_SHARP_);
+})], null),"+ File"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"xs","xs",649443341),new cljs.core.Keyword(null,"class","class",-2030961996),"min-h-6",new cljs.core.Keyword(null,"title","title",636505583),"New Folder",new cljs.core.Keyword(null,"ref","ref",1289896967),(function (p1__35823_SHARP_){
+return cljs.core.reset_BANG_(new_dir_btn_ref,p1__35823_SHARP_);
 }),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (_){
 if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"dir","dir",1734754661),cljs.core.deref(creating_kind))){
 return cancel_create_BANG_();
@@ -455,21 +456,21 @@ cljs.core.reset_BANG_(new_path,"");
 
 return cljs.core.reset_BANG_(creating_kind,new cljs.core.Keyword(null,"dir","dir",1734754661));
 }
-})], null),"+ Dir"], null),(cljs.core.truth_(show_workspace_switcher_QMARK_)?null:new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"button","button",1456579943),new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"aria-label","aria-label",455891514),"Close File Explorer",new cljs.core.Keyword(null,"title","title",636505583),"Close File Explorer",new cljs.core.Keyword(null,"class","class",-2030961996),(""+"lg:hidden inline-flex items-center justify-center min-w-6 min-h-6 w-6 h-6 rounded "+"text-xs "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_secondary)+" hover:bg-white/10 "+"focus-visible:outline focus-visible:outline-2"),new cljs.core.Keyword(null,"on-click","on-click",1632826543),close_drawer_BANG_], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"aria-hidden","aria-hidden",399337029),"true"], null),"\u00D7"], null)], null))], null)], null),(cljs.core.truth_(cljs.core.deref(creating_kind))?new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"p-1.5 rounded border "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_default)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_card)+" space-y-1.5")], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.input,new cljs.core.PersistentArrayMap(null, 7, [new cljs.core.Keyword(null,"class","class",-2030961996),"text-xs py-1 px-2 min-h-6 font-mono",new cljs.core.Keyword(null,"aria-label","aria-label",455891514),((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"dir","dir",1734754661),cljs.core.deref(creating_kind)))?"New folder path":"New file path"),new cljs.core.Keyword(null,"placeholder","placeholder",-104873083),((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"dir","dir",1734754661),cljs.core.deref(creating_kind)))?"/folder":"/scripts/file.clj"),new cljs.core.Keyword(null,"auto-focus","auto-focus",1250006231),true,new cljs.core.Keyword(null,"value","value",305978217),cljs.core.deref(new_path),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__49630_SHARP_){
-return cljs.core.reset_BANG_(new_path,p1__49630_SHARP_.target.value);
-}),new cljs.core.Keyword(null,"on-key-down","on-key-down",-1374733765),(function (p1__49631_SHARP_){
-var G__49650 = p1__49631_SHARP_.key;
-switch (G__49650) {
+})], null),"+ Dir"], null),(cljs.core.truth_(show_workspace_switcher_QMARK_)?null:new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"button","button",1456579943),new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"aria-label","aria-label",455891514),"Close File Explorer",new cljs.core.Keyword(null,"title","title",636505583),"Close File Explorer",new cljs.core.Keyword(null,"class","class",-2030961996),(""+"lg:hidden inline-flex items-center justify-center min-w-6 min-h-6 w-6 h-6 rounded "+"text-xs "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_secondary)+" hover:bg-white/10 "+"focus-visible:outline focus-visible:outline-2"),new cljs.core.Keyword(null,"on-click","on-click",1632826543),close_drawer_BANG_], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"aria-hidden","aria-hidden",399337029),"true"], null),"\u00D7"], null)], null))], null)], null),(cljs.core.truth_(cljs.core.deref(creating_kind))?new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"p-1.5 rounded border "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_default)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_card)+" space-y-1.5")], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.input,new cljs.core.PersistentArrayMap(null, 7, [new cljs.core.Keyword(null,"class","class",-2030961996),"text-xs py-1 px-2 min-h-6 font-mono",new cljs.core.Keyword(null,"aria-label","aria-label",455891514),((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"dir","dir",1734754661),cljs.core.deref(creating_kind)))?"New folder path":"New file path"),new cljs.core.Keyword(null,"placeholder","placeholder",-104873083),((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"dir","dir",1734754661),cljs.core.deref(creating_kind)))?"/folder":"/scripts/file.clj"),new cljs.core.Keyword(null,"auto-focus","auto-focus",1250006231),true,new cljs.core.Keyword(null,"value","value",305978217),cljs.core.deref(new_path),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__35824_SHARP_){
+return cljs.core.reset_BANG_(new_path,p1__35824_SHARP_.target.value);
+}),new cljs.core.Keyword(null,"on-key-down","on-key-down",-1374733765),(function (p1__35825_SHARP_){
+var G__35869 = p1__35825_SHARP_.key;
+switch (G__35869) {
 case "Enter":
-p1__49631_SHARP_.preventDefault();
+p1__35825_SHARP_.preventDefault();
 
 return submit_create_BANG_();
 
 break;
 case "Escape":
-p1__49631_SHARP_.preventDefault();
+p1__35825_SHARP_.preventDefault();
 
-p1__49631_SHARP_.stopPropagation();
+p1__35825_SHARP_.stopPropagation();
 
 return cancel_create_BANG_();
 
@@ -478,8 +479,8 @@ default:
 return null;
 
 }
-})], null)], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex items-center gap-1"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"xs","xs",649443341),new cljs.core.Keyword(null,"variant","variant",-424354234),new cljs.core.Keyword(null,"primary","primary",817773892),new cljs.core.Keyword(null,"class","class",-2030961996),"min-h-6",new cljs.core.Keyword(null,"on-click","on-click",1632826543),submit_create_BANG_], null),"Create"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"xs","xs",649443341),new cljs.core.Keyword(null,"class","class",-2030961996),"min-h-6",new cljs.core.Keyword(null,"on-click","on-click",1632826543),cancel_create_BANG_], null),"Cancel"], null)], null)], null):null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"search","search",1564939822),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"relative block"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.input,new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"type","type",1174270348),"search",new cljs.core.Keyword(null,"class","class",-2030961996),"text-xs py-1 pl-2 pr-7 min-h-[26px] font-mono",new cljs.core.Keyword(null,"aria-label","aria-label",455891514),"Filter workspace files",new cljs.core.Keyword(null,"placeholder","placeholder",-104873083),"Filter files...",new cljs.core.Keyword(null,"value","value",305978217),search_query,new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__49632_SHARP_){
-return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.vfs.state","set-search-query","bb-web-ds-tools.vfs.state/set-search-query",2050309374),p1__49632_SHARP_.target.value], null));
+})], null)], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex items-center gap-1"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"xs","xs",649443341),new cljs.core.Keyword(null,"variant","variant",-424354234),new cljs.core.Keyword(null,"primary","primary",817773892),new cljs.core.Keyword(null,"class","class",-2030961996),"min-h-6",new cljs.core.Keyword(null,"on-click","on-click",1632826543),submit_create_BANG_], null),"Create"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"xs","xs",649443341),new cljs.core.Keyword(null,"class","class",-2030961996),"min-h-6",new cljs.core.Keyword(null,"on-click","on-click",1632826543),cancel_create_BANG_], null),"Cancel"], null)], null)], null):null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"search","search",1564939822),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"relative block"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.input,new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"type","type",1174270348),"search",new cljs.core.Keyword(null,"class","class",-2030961996),"text-xs py-1 pl-2 pr-7 min-h-[26px] font-mono",new cljs.core.Keyword(null,"aria-label","aria-label",455891514),"Filter workspace files",new cljs.core.Keyword(null,"placeholder","placeholder",-104873083),"Filter files...",new cljs.core.Keyword(null,"value","value",305978217),search_query,new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__35826_SHARP_){
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.vfs.state","set-search-query","bb-web-ds-tools.vfs.state/set-search-query",2050309374),p1__35826_SHARP_.target.value], null));
 })], null)], null),((clojure.string.blank_QMARK_(search_query))?null:new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"button","button",1456579943),new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"aria-label","aria-label",455891514),"Clear file filter",new cljs.core.Keyword(null,"title","title",636505583),"Clear filter",new cljs.core.Keyword(null,"class","class",-2030961996),(""+"absolute right-0.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center "+"min-w-6 min-h-6 w-6 h-6 text-xs rounded opacity-75 hover:opacity-100 "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_muted)+" focus-visible:outline focus-visible:outline-2"),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
 return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.vfs.state","set-search-query","bb-web-ds-tools.vfs.state/set-search-query",2050309374),""], null));
 })], null),"\u00D7"], null))], null)], null),(cljs.core.truth_(error_msg)?new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"role","role",-736691072),"alert",new cljs.core.Keyword(null,"class","class",-2030961996),(""+"mx-2 mt-2 px-2 py-1 rounded text-xs border flex items-center justify-between gap-1 "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_accent)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_card)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_danger))], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"class","class",-2030961996),"truncate",new cljs.core.Keyword(null,"title","title",636505583),error_msg], null),error_msg], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"button","button",1456579943),new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"aria-label","aria-label",455891514),"Dismiss error",new cljs.core.Keyword(null,"class","class",-2030961996),(""+"inline-flex items-center justify-center min-w-6 min-h-6 w-6 h-6 shrink-0 "+"text-xs font-bold rounded opacity-80 hover:opacity-100 "+"focus-visible:outline focus-visible:outline-2"),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
@@ -492,7 +493,7 @@ return cljs.core.with_meta(new cljs.core.PersistentVector(null, 2, 5, cljs.core.
 return cljs.core.with_meta(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.workspace_shell.explorer_tree_node,new cljs.core.PersistentArrayMap(null, 7, [new cljs.core.Keyword(null,"entry","entry",505168823),child,new cljs.core.Keyword(null,"depth","depth",1768663640),(0),new cljs.core.Keyword(null,"expanded-dirs","expanded-dirs",-450922980),expanded_dirs,new cljs.core.Keyword(null,"active-path","active-path",-899675889),active_path,new cljs.core.Keyword(null,"selected-path","selected-path",-759818842),selected_path,new cljs.core.Keyword(null,"view-key","view-key",1465449844),target_view,new cljs.core.Keyword(null,"on-select-file","on-select-file",-1862682351),on_select_file], null)], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"key","key",-1516042587),bb_web_ds_tools.components.workspace_shell.entry_path(child)], null));
 }),root_children)):new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"text-xs italic p-2 "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_muted))], null),"No files yet. Click + File to add one."], null)))], null),(((!((explorer_extra_sections == null))))?new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"border-t "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_main)+" shrink-0 max-h-[50%] overflow-y-auto")], null),((((cljs.core.sequential_QMARK_(explorer_extra_sections)) && ((!(cljs.core.vector_QMARK_(explorer_extra_sections))))))?cljs.core.into.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"<>","<>",1280186386)], null),explorer_extra_sections):explorer_extra_sections)], null):null)], null)], null);
 })();
-return res49635;
+return res35841;
 });
 /**
  * Handles ArrowLeft, ArrowRight, Home, and End keyboard navigation across
@@ -500,8 +501,8 @@ return res49635;
  */
 bb_web_ds_tools.components.workspace_shell.handle_tablist_keydown = (function bb_web_ds_tools$components$workspace_shell$handle_tablist_keydown(e){
 var k = e.key;
-if(cljs.core.truth_((function (){var fexpr__49658 = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 4, ["End",null,"ArrowRight",null,"ArrowLeft",null,"Home",null], null), null);
-return (fexpr__49658.cljs$core$IFn$_invoke$arity$1 ? fexpr__49658.cljs$core$IFn$_invoke$arity$1(k) : fexpr__49658.call(null,k));
+if(cljs.core.truth_((function (){var fexpr__35870 = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 4, ["End",null,"ArrowRight",null,"ArrowLeft",null,"Home",null], null), null);
+return (fexpr__35870.cljs$core$IFn$_invoke$arity$1 ? fexpr__35870.cljs$core$IFn$_invoke$arity$1(k) : fexpr__35870.call(null,k));
 })())){
 var tablist = e.currentTarget;
 var tabs = (cljs.core.truth_((function (){var and__5160__auto__ = tablist;
@@ -562,8 +563,8 @@ return (0);
 }
 }
 })();
-var next_i = (function (){var G__49663 = k;
-switch (G__49663) {
+var next_i = (function (){var G__35871 = k;
+switch (G__35871) {
 case "ArrowRight":
 return cljs.core.mod((idx + (1)),n);
 
@@ -581,7 +582,7 @@ return (n - (1));
 
 break;
 default:
-throw (new Error((""+"No matching clause: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(G__49663))));
+throw (new Error((""+"No matching clause: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(G__35871))));
 
 }
 })();
@@ -633,7 +634,7 @@ return el.scrollIntoView(({"block": "nearest", "inline": "nearest", "container":
 } else {
 return null;
 }
-}catch (e49666){var _ = e49666;
+}catch (e35872){var _ = e35872;
 return null;
 }} else {
 return null;
@@ -660,12 +661,12 @@ return null;
  *  vector: A hiccup vector.
  */
 bb_web_ds_tools.components.workspace_shell.file_tab_bar = (function bb_web_ds_tools$components$workspace_shell$file_tab_bar(opts){
-var with_let49678 = reagent.ratom.with_let_values(new cljs.core.Keyword(null,"with-let49678","with-let49678",276092991));
-var temp__5829__auto___49721 = reagent.ratom._STAR_ratom_context_STAR_;
-if((temp__5829__auto___49721 == null)){
+var with_let35887 = reagent.ratom.with_let_values(new cljs.core.Keyword(null,"with-let35887","with-let35887",1040176386));
+var temp__5829__auto___36185 = reagent.ratom._STAR_ratom_context_STAR_;
+if((temp__5829__auto___36185 == null)){
 } else {
-var c__23895__auto___49722 = temp__5829__auto___49721;
-if((with_let49678.generation === c__23895__auto___49722.ratomGeneration)){
+var c__21670__auto___36186 = temp__5829__auto___36185;
+if((with_let35887.generation === c__21670__auto___36186.ratomGeneration)){
 if(reagent.debug.has_console){
 ((reagent.debug.tracking)?reagent.debug.track_console:console).error((""+"Warning: The same with-let is being used more "+"than once in the same reactive context."));
 } else {
@@ -673,38 +674,38 @@ if(reagent.debug.has_console){
 } else {
 }
 
-(with_let49678.generation = c__23895__auto___49722.ratomGeneration);
+(with_let35887.generation = c__21670__auto___36186.ratomGeneration);
 }
 
-var init49679 = (with_let49678.length === (0));
-var saving_QMARK_ = ((((init49679) || (cljs.core.not(with_let49678.hasOwnProperty((0))))))?(with_let49678[(0)] = reagent.core.atom.cljs$core$IFn$_invoke$arity$1(false)):(with_let49678[(0)]));
-var path_input = ((((init49679) || (cljs.core.not(with_let49678.hasOwnProperty((1))))))?(with_let49678[(1)] = reagent.core.atom.cljs$core$IFn$_invoke$arity$1((function (){var or__5162__auto__ = new cljs.core.Keyword(null,"default-save-path","default-save-path",1065152302).cljs$core$IFn$_invoke$arity$1(opts);
+var init35888 = (with_let35887.length === (0));
+var saving_QMARK_ = ((((init35888) || (cljs.core.not(with_let35887.hasOwnProperty((0))))))?(with_let35887[(0)] = reagent.core.atom.cljs$core$IFn$_invoke$arity$1(false)):(with_let35887[(0)]));
+var path_input = ((((init35888) || (cljs.core.not(with_let35887.hasOwnProperty((1))))))?(with_let35887[(1)] = reagent.core.atom.cljs$core$IFn$_invoke$arity$1((function (){var or__5162__auto__ = new cljs.core.Keyword(null,"default-save-path","default-save-path",1065152302).cljs$core$IFn$_invoke$arity$1(opts);
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
 return "/scripts/untitled.txt";
 }
-})())):(with_let49678[(1)]));
-var last_default = ((((init49679) || (cljs.core.not(with_let49678.hasOwnProperty((2))))))?(with_let49678[(2)] = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"default-save-path","default-save-path",1065152302).cljs$core$IFn$_invoke$arity$1(opts))):(with_let49678[(2)]));
-var save_btn_ref = ((((init49679) || (cljs.core.not(with_let49678.hasOwnProperty((3))))))?(with_let49678[(3)] = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null)):(with_let49678[(3)]));
-var restore_save_focus_QMARK_ = ((((init49679) || (cljs.core.not(with_let49678.hasOwnProperty((4))))))?(with_let49678[(4)] = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(false)):(with_let49678[(4)]));
-var res49680 = (function (){var map__49687 = (function (){var or__5162__auto__ = opts;
+})())):(with_let35887[(1)]));
+var last_default = ((((init35888) || (cljs.core.not(with_let35887.hasOwnProperty((2))))))?(with_let35887[(2)] = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"default-save-path","default-save-path",1065152302).cljs$core$IFn$_invoke$arity$1(opts))):(with_let35887[(2)]));
+var save_btn_ref = ((((init35888) || (cljs.core.not(with_let35887.hasOwnProperty((3))))))?(with_let35887[(3)] = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null)):(with_let35887[(3)]));
+var restore_save_focus_QMARK_ = ((((init35888) || (cljs.core.not(with_let35887.hasOwnProperty((4))))))?(with_let35887[(4)] = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(false)):(with_let35887[(4)]));
+var res35889 = (function (){var map__35910 = (function (){var or__5162__auto__ = opts;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
 return cljs.core.PersistentArrayMap.EMPTY;
 }
 })();
-var map__49687__$1 = cljs.core.__destructure_map(map__49687);
-var clean_opts = map__49687__$1;
-var view_key = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49687__$1,new cljs.core.Keyword(null,"view-key","view-key",1465449844));
-var scratch_label = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49687__$1,new cljs.core.Keyword(null,"scratch-label","scratch-label",-1440786141));
-var runtime_badge = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49687__$1,new cljs.core.Keyword(null,"runtime-badge","runtime-badge",1735257900));
-var tab_bar_extra_actions = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49687__$1,new cljs.core.Keyword(null,"tab-bar-extra-actions","tab-bar-extra-actions",143647952));
-var on_save_as_file = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49687__$1,new cljs.core.Keyword(null,"on-save-as-file","on-save-as-file",-986079829));
-var default_save_path = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49687__$1,new cljs.core.Keyword(null,"default-save-path","default-save-path",1065152302));
-var explorer_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49687__$1,new cljs.core.Keyword(null,"explorer-id","explorer-id",1913430541));
-var toggle_btn_ref = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49687__$1,new cljs.core.Keyword(null,"toggle-btn-ref","toggle-btn-ref",1828005148));
+var map__35910__$1 = cljs.core.__destructure_map(map__35910);
+var clean_opts = map__35910__$1;
+var view_key = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35910__$1,new cljs.core.Keyword(null,"view-key","view-key",1465449844));
+var scratch_label = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35910__$1,new cljs.core.Keyword(null,"scratch-label","scratch-label",-1440786141));
+var runtime_badge = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35910__$1,new cljs.core.Keyword(null,"runtime-badge","runtime-badge",1735257900));
+var tab_bar_extra_actions = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35910__$1,new cljs.core.Keyword(null,"tab-bar-extra-actions","tab-bar-extra-actions",143647952));
+var on_save_as_file = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35910__$1,new cljs.core.Keyword(null,"on-save-as-file","on-save-as-file",-986079829));
+var default_save_path = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35910__$1,new cljs.core.Keyword(null,"default-save-path","default-save-path",1065152302));
+var explorer_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35910__$1,new cljs.core.Keyword(null,"explorer-id","explorer-id",1913430541));
+var toggle_btn_ref = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35910__$1,new cljs.core.Keyword(null,"toggle-btn-ref","toggle-btn-ref",1828005148));
 var target_view = (function (){var or__5162__auto__ = view_key;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
@@ -723,8 +724,8 @@ return cljs.core.PersistentVector.EMPTY;
 var sub_active_path = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.vfs.state","active-tab-path","bb-web-ds-tools.vfs.state/active-tab-path",999099528),target_view], null)));
 var active_path = ((cljs.core.contains_QMARK_(clean_opts,new cljs.core.Keyword(null,"active-path","active-path",-899675889)))?new cljs.core.Keyword(null,"active-path","active-path",-899675889).cljs$core$IFn$_invoke$arity$1(clean_opts):sub_active_path);
 var scratch_active_QMARK_ = (((!((scratch_label == null)))) && ((active_path == null)));
-var any_file_active_QMARK_ = cljs.core.boolean$(cljs.core.some((function (p1__49669_SHARP_){
-return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"path","path",-188191168).cljs$core$IFn$_invoke$arity$1(p1__49669_SHARP_),active_path);
+var any_file_active_QMARK_ = cljs.core.boolean$(cljs.core.some((function (p1__35875_SHARP_){
+return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"path","path",-188191168).cljs$core$IFn$_invoke$arity$1(p1__35875_SHARP_),active_path);
 }),open_tabs));
 var fallback_first_QMARK_ = (((!(scratch_active_QMARK_))) && ((!(any_file_active_QMARK_))));
 var fallback_path = (function (){var or__5162__auto__ = default_save_path;
@@ -762,26 +763,26 @@ cljs.core.reset_BANG_(path_input,fallback_path);
 } else {
 }
 
-return new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"flex items-center gap-1.5 px-2 min-h-[34px] border-b shrink-0 "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_main)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_toolbar))], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"button","button",1456579943),(function (){var G__49688 = new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"aria-expanded","aria-expanded",-1360942393),cljs.core.boolean$(sidebar_open_QMARK_),new cljs.core.Keyword(null,"aria-label","aria-label",455891514),(cljs.core.truth_(sidebar_open_QMARK_)?"Hide File Explorer":"Show File Explorer"),new cljs.core.Keyword(null,"title","title",636505583),"Toggle File Explorer (Ctrl+B)",new cljs.core.Keyword(null,"class","class",-2030961996),(""+"inline-flex items-center justify-center min-w-6 min-h-6 w-6 h-6 shrink-0 rounded "+"text-xs transition-colors "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_secondary)+" hover:bg-white/10 "+"focus-visible:outline focus-visible:outline-2"),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
+return new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"flex items-center gap-1.5 px-2 min-h-[34px] border-b shrink-0 "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_main)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_toolbar))], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"button","button",1456579943),(function (){var G__35927 = new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"aria-expanded","aria-expanded",-1360942393),cljs.core.boolean$(sidebar_open_QMARK_),new cljs.core.Keyword(null,"aria-label","aria-label",455891514),(cljs.core.truth_(sidebar_open_QMARK_)?"Hide File Explorer":"Show File Explorer"),new cljs.core.Keyword(null,"title","title",636505583),"Toggle File Explorer (Ctrl+B)",new cljs.core.Keyword(null,"class","class",-2030961996),(""+"inline-flex items-center justify-center min-w-6 min-h-6 w-6 h-6 shrink-0 rounded "+"text-xs transition-colors "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_secondary)+" hover:bg-white/10 "+"focus-visible:outline focus-visible:outline-2"),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
 return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.vfs.state","toggle-sidebar","bb-web-ds-tools.vfs.state/toggle-sidebar",795146500)], null));
 })], null);
-var G__49688__$1 = (cljs.core.truth_(explorer_id)?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__49688,new cljs.core.Keyword(null,"aria-controls","aria-controls",-1872379154),explorer_id):G__49688);
+var G__35927__$1 = (cljs.core.truth_(explorer_id)?cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__35927,new cljs.core.Keyword(null,"aria-controls","aria-controls",-1872379154),explorer_id):G__35927);
 if(cljs.core.truth_(toggle_btn_ref)){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__49688__$1,new cljs.core.Keyword(null,"ref","ref",1289896967),toggle_btn_ref);
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__35927__$1,new cljs.core.Keyword(null,"ref","ref",1289896967),toggle_btn_ref);
 } else {
-return G__49688__$1;
+return G__35927__$1;
 }
-})(),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"aria-hidden","aria-hidden",399337029),"true"], null),(cljs.core.truth_(sidebar_open_QMARK_)?"\u25E7":"\u2630")], null)], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"role","role",-736691072),"tablist",new cljs.core.Keyword(null,"aria-label","aria-label",455891514),"Open files",new cljs.core.Keyword(null,"class","class",-2030961996),"flex flex-1 min-w-0 items-center overflow-x-auto flex-nowrap gap-0.5 scrollbar-thin",new cljs.core.Keyword(null,"on-key-down","on-key-down",-1374733765),bb_web_ds_tools.components.workspace_shell.handle_tablist_keydown], null),(((!((scratch_label == null))))?new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"button","button",1456579943),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"role","role",-736691072),new cljs.core.Keyword(null,"tab-index","tab-index",895755393),new cljs.core.Keyword(null,"ref","ref",1289896967),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"on-click","on-click",1632826543),new cljs.core.Keyword(null,"title","title",636505583),new cljs.core.Keyword(null,"id","id",-1388402092),new cljs.core.Keyword(null,"class","class",-2030961996),new cljs.core.Keyword(null,"aria-selected","aria-selected",1855349788)],["tab",((((scratch_active_QMARK_) || (fallback_first_QMARK_)))?(0):(-1)),(function (p1__49670_SHARP_){
-return bb_web_ds_tools.components.workspace_shell.scroll_tab_into_view_BANG_(p1__49670_SHARP_,scratch_active_QMARK_);
+})(),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"aria-hidden","aria-hidden",399337029),"true"], null),(cljs.core.truth_(sidebar_open_QMARK_)?"\u25E7":"\u2630")], null)], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"role","role",-736691072),"tablist",new cljs.core.Keyword(null,"aria-label","aria-label",455891514),"Open files",new cljs.core.Keyword(null,"class","class",-2030961996),"flex flex-1 min-w-0 items-center overflow-x-auto flex-nowrap gap-0.5 scrollbar-thin",new cljs.core.Keyword(null,"on-key-down","on-key-down",-1374733765),bb_web_ds_tools.components.workspace_shell.handle_tablist_keydown], null),(((!((scratch_label == null))))?new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"button","button",1456579943),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"role","role",-736691072),new cljs.core.Keyword(null,"tab-index","tab-index",895755393),new cljs.core.Keyword(null,"ref","ref",1289896967),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"on-click","on-click",1632826543),new cljs.core.Keyword(null,"title","title",636505583),new cljs.core.Keyword(null,"id","id",-1388402092),new cljs.core.Keyword(null,"class","class",-2030961996),new cljs.core.Keyword(null,"aria-selected","aria-selected",1855349788)],["tab",((((scratch_active_QMARK_) || (fallback_first_QMARK_)))?(0):(-1)),(function (p1__35878_SHARP_){
+return bb_web_ds_tools.components.workspace_shell.scroll_tab_into_view_BANG_(p1__35878_SHARP_,scratch_active_QMARK_);
 }),"button",(function (){
 return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.vfs.state","activate-scratch","bb-web-ds-tools.vfs.state/activate-scratch",-1799130596),target_view], null));
-}),scratch_label,bb_web_ds_tools.components.workspace_shell.tab_dom_id(target_view,null),(""+"flex items-center gap-1.5 px-2.5 min-h-[28px] text-xs whitespace-nowrap shrink-0 "+"border-b-2 transition-colors "+"focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-1px] "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(((scratch_active_QMARK_)?(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_accent)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_card)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_accent)):(""+"border-transparent "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_secondary)+" hover:bg-white/5")))),cljs.core.boolean$(scratch_active_QMARK_)]),scratch_label], null):null),cljs.core.map_indexed.cljs$core$IFn$_invoke$arity$2((function (idx,p__49689){
-var map__49690 = p__49689;
-var map__49690__$1 = cljs.core.__destructure_map(map__49690);
-var path = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49690__$1,new cljs.core.Keyword(null,"path","path",-188191168));
-var name = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49690__$1,new cljs.core.Keyword(null,"name","name",1843675177));
-var format = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49690__$1,new cljs.core.Keyword(null,"format","format",-1306924766));
-var entry = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49690__$1,new cljs.core.Keyword(null,"entry","entry",505168823));
+}),scratch_label,bb_web_ds_tools.components.workspace_shell.tab_dom_id(target_view,null),(""+"flex items-center gap-1.5 px-2.5 min-h-[28px] text-xs whitespace-nowrap shrink-0 "+"border-b-2 transition-colors "+"focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-1px] "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(((scratch_active_QMARK_)?(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_accent)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_card)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_accent)):(""+"border-transparent "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_secondary)+" hover:bg-white/5")))),cljs.core.boolean$(scratch_active_QMARK_)]),scratch_label], null):null),cljs.core.map_indexed.cljs$core$IFn$_invoke$arity$2((function (idx,p__35948){
+var map__35950 = p__35948;
+var map__35950__$1 = cljs.core.__destructure_map(map__35950);
+var path = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35950__$1,new cljs.core.Keyword(null,"path","path",-188191168));
+var name = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35950__$1,new cljs.core.Keyword(null,"name","name",1843675177));
+var format = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35950__$1,new cljs.core.Keyword(null,"format","format",-1306924766));
+var entry = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35950__$1,new cljs.core.Keyword(null,"entry","entry",505168823));
 var tab_name = (function (){var or__5162__auto__ = name;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
@@ -803,8 +804,8 @@ return new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword("file","
 })());
 var active_QMARK_ = cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(path,active_path);
 var tab_idx = ((((active_QMARK_) || (((fallback_first_QMARK_) && ((((scratch_label == null)) && ((idx === (0)))))))))?(0):(-1));
-return new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"key","key",-1516042587),path,new cljs.core.Keyword(null,"class","class",-2030961996),(""+"flex items-center shrink-0 border-b-2 transition-colors "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(((active_QMARK_)?(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_accent)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_card)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_accent)):(""+"border-transparent "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_secondary)+" hover:bg-white/5"))))], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"button","button",1456579943),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"role","role",-736691072),new cljs.core.Keyword(null,"tab-index","tab-index",895755393),new cljs.core.Keyword(null,"ref","ref",1289896967),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"on-click","on-click",1632826543),new cljs.core.Keyword(null,"title","title",636505583),new cljs.core.Keyword(null,"id","id",-1388402092),new cljs.core.Keyword(null,"class","class",-2030961996),new cljs.core.Keyword(null,"aria-selected","aria-selected",1855349788)],["tab",tab_idx,(function (p1__49671_SHARP_){
-return bb_web_ds_tools.components.workspace_shell.scroll_tab_into_view_BANG_(p1__49671_SHARP_,active_QMARK_);
+return new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"key","key",-1516042587),path,new cljs.core.Keyword(null,"class","class",-2030961996),(""+"flex items-center shrink-0 border-b-2 transition-colors "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(((active_QMARK_)?(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_accent)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_card)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_accent)):(""+"border-transparent "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_secondary)+" hover:bg-white/5"))))], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"button","button",1456579943),cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"role","role",-736691072),new cljs.core.Keyword(null,"tab-index","tab-index",895755393),new cljs.core.Keyword(null,"ref","ref",1289896967),new cljs.core.Keyword(null,"type","type",1174270348),new cljs.core.Keyword(null,"on-click","on-click",1632826543),new cljs.core.Keyword(null,"title","title",636505583),new cljs.core.Keyword(null,"id","id",-1388402092),new cljs.core.Keyword(null,"class","class",-2030961996),new cljs.core.Keyword(null,"aria-selected","aria-selected",1855349788)],["tab",tab_idx,(function (p1__35884_SHARP_){
+return bb_web_ds_tools.components.workspace_shell.scroll_tab_into_view_BANG_(p1__35884_SHARP_,active_QMARK_);
 }),"button",(function (){
 return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.vfs.state","open-tab","bb-web-ds-tools.vfs.state/open-tab",1402858965),target_view,path], null));
 }),path,bb_web_ds_tools.components.workspace_shell.tab_dom_id(target_view,path),(""+"flex items-center gap-1.5 px-2.5 min-h-[28px] text-xs whitespace-nowrap "+"focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-1px]"),cljs.core.boolean$(active_QMARK_)]),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"aria-hidden","aria-hidden",399337029),"true"], null),tab_icon], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),tab_name], null)], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"button","button",1456579943),new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"aria-label","aria-label",455891514),(""+"Close "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(tab_name)),new cljs.core.Keyword(null,"title","title",636505583),(""+"Close "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(tab_name)),new cljs.core.Keyword(null,"class","class",-2030961996),(""+"inline-flex items-center justify-center min-w-6 min-h-6 w-6 h-6 "+"text-xs opacity-60 hover:opacity-100 rounded "+"focus-visible:outline focus-visible:outline-2"),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
@@ -821,21 +822,21 @@ return or__5162__auto____$1;
 return (!((tab_bar_extra_actions == null)));
 }
 }
-})())?new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex items-center gap-1.5 shrink-0"], null),(((!((runtime_badge == null))))?runtime_badge:null),(cljs.core.truth_(on_save_as_file)?(cljs.core.truth_(cljs.core.deref(saving_QMARK_))?new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex items-center gap-1 shrink-0"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"input","input",556931961),new cljs.core.PersistentArrayMap(null, 8, [new cljs.core.Keyword(null,"type","type",1174270348),"text",new cljs.core.Keyword(null,"aria-label","aria-label",455891514),"New VFS file path",new cljs.core.Keyword(null,"placeholder","placeholder",-104873083),"/scripts/untitled.txt",new cljs.core.Keyword(null,"auto-focus","auto-focus",1250006231),true,new cljs.core.Keyword(null,"class","class",-2030961996),(""+"w-44 sm:w-52 text-xs py-0.5 px-2 min-h-6 font-mono rounded border "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_input)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_primary)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_default)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_focus)+" focus-visible:outline focus-visible:outline-2"),new cljs.core.Keyword(null,"value","value",305978217),cljs.core.deref(path_input),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__49676_SHARP_){
-return cljs.core.reset_BANG_(path_input,p1__49676_SHARP_.target.value);
-}),new cljs.core.Keyword(null,"on-key-down","on-key-down",-1374733765),(function (p1__49677_SHARP_){
-var G__49693 = p1__49677_SHARP_.key;
-switch (G__49693) {
+})())?new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex items-center gap-1.5 shrink-0"], null),(((!((runtime_badge == null))))?runtime_badge:null),(cljs.core.truth_(on_save_as_file)?(cljs.core.truth_(cljs.core.deref(saving_QMARK_))?new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex items-center gap-1 shrink-0"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"input","input",556931961),new cljs.core.PersistentArrayMap(null, 8, [new cljs.core.Keyword(null,"type","type",1174270348),"text",new cljs.core.Keyword(null,"aria-label","aria-label",455891514),"New VFS file path",new cljs.core.Keyword(null,"placeholder","placeholder",-104873083),"/scripts/untitled.txt",new cljs.core.Keyword(null,"auto-focus","auto-focus",1250006231),true,new cljs.core.Keyword(null,"class","class",-2030961996),(""+"w-44 sm:w-52 text-xs py-0.5 px-2 min-h-6 font-mono rounded border "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_input)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_primary)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_default)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_focus)+" focus-visible:outline focus-visible:outline-2"),new cljs.core.Keyword(null,"value","value",305978217),cljs.core.deref(path_input),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__35885_SHARP_){
+return cljs.core.reset_BANG_(path_input,p1__35885_SHARP_.target.value);
+}),new cljs.core.Keyword(null,"on-key-down","on-key-down",-1374733765),(function (p1__35886_SHARP_){
+var G__36014 = p1__35886_SHARP_.key;
+switch (G__36014) {
 case "Enter":
-p1__49677_SHARP_.preventDefault();
+p1__35886_SHARP_.preventDefault();
 
 return submit_save_BANG_();
 
 break;
 case "Escape":
-p1__49677_SHARP_.preventDefault();
+p1__35886_SHARP_.preventDefault();
 
-p1__49677_SHARP_.stopPropagation();
+p1__35886_SHARP_.stopPropagation();
 
 return cancel_save_BANG_();
 
@@ -872,7 +873,7 @@ cljs.core.reset_BANG_(last_default,default_save_path);
 return cljs.core.reset_BANG_(saving_QMARK_,true);
 })], null),"+ Save File"], null)):null),(((!((tab_bar_extra_actions == null))))?tab_bar_extra_actions:null)], null):null)], null);
 })();
-return res49680;
+return res35889;
 });
 /**
  * Wraps a tool workspace in a collapsible file explorer sidebar, single-row
@@ -898,14 +899,14 @@ return res49680;
  */
 bb_web_ds_tools.components.workspace_shell.workspace_shell = (function bb_web_ds_tools$components$workspace_shell$workspace_shell(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___49726 = arguments.length;
-var i__5898__auto___49727 = (0);
+var len__5897__auto___36210 = arguments.length;
+var i__5898__auto___36211 = (0);
 while(true){
-if((i__5898__auto___49727 < len__5897__auto___49726)){
-args__5903__auto__.push((arguments[i__5898__auto___49727]));
+if((i__5898__auto___36211 < len__5897__auto___36210)){
+args__5903__auto__.push((arguments[i__5898__auto___36211]));
 
-var G__49728 = (i__5898__auto___49727 + (1));
-i__5898__auto___49727 = G__49728;
+var G__36212 = (i__5898__auto___36211 + (1));
+i__5898__auto___36211 = G__36212;
 continue;
 } else {
 }
@@ -918,7 +919,6 @@ return bb_web_ds_tools.components.workspace_shell.workspace_shell.cljs$core$IFn$
 
 (bb_web_ds_tools.components.workspace_shell.workspace_shell.cljs$core$IFn$_invoke$arity$variadic = (function (_opts,_children){
 var explorer_id = (""+"ws-explorer-"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.random_uuid()));
-var sidebar_open_ref = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(false);
 var toggle_btn_ref = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null);
 var close_drawer_BANG_ = (function (){
 re_frame.core.dispatch(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.vfs.state","toggle-sidebar","bb-web-ds-tools.vfs.state/toggle-sidebar",795146500)], null));
@@ -936,6 +936,14 @@ return null;
 }
 });
 var keydown_handler = (function (e){
+var ui = cljs.core.get.cljs$core$IFn$_invoke$arity$2(cljs.core.deref(re_frame.db.app_db),bb_web_ds_tools.vfs.state.ui_db_key);
+var sidebar_open_QMARK_ = ((cljs.core.contains_QMARK_((function (){var or__5162__auto__ = ui;
+if(cljs.core.truth_(or__5162__auto__)){
+return or__5162__auto__;
+} else {
+return cljs.core.PersistentArrayMap.EMPTY;
+}
+})(),new cljs.core.Keyword(null,"sidebar-open?","sidebar-open?",-1099774467)))?cljs.core.boolean$(new cljs.core.Keyword(null,"sidebar-open?","sidebar-open?",-1099774467).cljs$core$IFn$_invoke$arity$1(ui)):true);
 if(cljs.core.truth_((function (){var and__5160__auto__ = (function (){var or__5162__auto__ = e.ctrlKey;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
@@ -944,11 +952,11 @@ return e.metaKey;
 }
 })();
 if(cljs.core.truth_(and__5160__auto__)){
-return ((cljs.core.not(e.altKey)) && (((cljs.core.not(e.shiftKey)) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("b",(function (){var G__49699 = e.key;
-if((G__49699 == null)){
+return ((cljs.core.not(e.altKey)) && (((cljs.core.not(e.shiftKey)) && (cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("b",(function (){var G__36080 = e.key;
+if((G__36080 == null)){
 return null;
 } else {
-return clojure.string.lower_case(G__49699);
+return clojure.string.lower_case(G__36080);
 }
 })())))));
 } else {
@@ -959,18 +967,7 @@ e.preventDefault();
 
 return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.vfs.state","toggle-sidebar","bb-web-ds-tools.vfs.state/toggle-sidebar",795146500)], null));
 } else {
-if(cljs.core.truth_((function (){var and__5160__auto__ = cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("Escape",e.key);
-if(and__5160__auto__){
-var and__5160__auto____$1 = cljs.core.deref(sidebar_open_ref);
-if(cljs.core.truth_(and__5160__auto____$1)){
-return (((typeof window !== 'undefined')) && ((window.innerWidth < (1024))));
-} else {
-return and__5160__auto____$1;
-}
-} else {
-return and__5160__auto__;
-}
-})())){
+if(((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("Escape",e.key)) && (((sidebar_open_QMARK_) && ((((typeof window !== 'undefined')) && ((window.innerWidth < (1024))))))))){
 e.preventDefault();
 
 return close_drawer_BANG_();
@@ -992,27 +989,27 @@ return window.removeEventListener("keydown",keydown_handler);
 return null;
 }
 }),new cljs.core.Keyword(null,"reagent-render","reagent-render",-985383853),(function() { 
-var G__49732__delegate = function (opts,children){
-var map__49700 = (function (){var or__5162__auto__ = opts;
+var G__36225__delegate = function (opts,children){
+var map__36087 = (function (){var or__5162__auto__ = opts;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
 return cljs.core.PersistentArrayMap.EMPTY;
 }
 })();
-var map__49700__$1 = cljs.core.__destructure_map(map__49700);
-var clean_opts = map__49700__$1;
-var explorer_extra_sections = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49700__$1,new cljs.core.Keyword(null,"explorer-extra-sections","explorer-extra-sections",802370178));
-var scratch_label = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49700__$1,new cljs.core.Keyword(null,"scratch-label","scratch-label",-1440786141));
-var on_save_as_file = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49700__$1,new cljs.core.Keyword(null,"on-save-as-file","on-save-as-file",-986079829));
-var runtime_badge = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49700__$1,new cljs.core.Keyword(null,"runtime-badge","runtime-badge",1735257900));
-var show_workspace_switcher_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__49700__$1,new cljs.core.Keyword(null,"show-workspace-switcher?","show-workspace-switcher?",266373292),true);
-var default_save_path = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49700__$1,new cljs.core.Keyword(null,"default-save-path","default-save-path",1065152302));
-var on_new_file = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49700__$1,new cljs.core.Keyword(null,"on-new-file","on-new-file",-1926667346));
-var tab_bar_extra_actions = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49700__$1,new cljs.core.Keyword(null,"tab-bar-extra-actions","tab-bar-extra-actions",143647952));
-var on_select_file = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49700__$1,new cljs.core.Keyword(null,"on-select-file","on-select-file",-1862682351));
-var active_path_override = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49700__$1,new cljs.core.Keyword(null,"active-path-override","active-path-override",-1136444845));
-var view_key = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49700__$1,new cljs.core.Keyword(null,"view-key","view-key",1465449844));
+var map__36087__$1 = cljs.core.__destructure_map(map__36087);
+var clean_opts = map__36087__$1;
+var explorer_extra_sections = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36087__$1,new cljs.core.Keyword(null,"explorer-extra-sections","explorer-extra-sections",802370178));
+var scratch_label = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36087__$1,new cljs.core.Keyword(null,"scratch-label","scratch-label",-1440786141));
+var on_save_as_file = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36087__$1,new cljs.core.Keyword(null,"on-save-as-file","on-save-as-file",-986079829));
+var runtime_badge = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36087__$1,new cljs.core.Keyword(null,"runtime-badge","runtime-badge",1735257900));
+var show_workspace_switcher_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__36087__$1,new cljs.core.Keyword(null,"show-workspace-switcher?","show-workspace-switcher?",266373292),true);
+var default_save_path = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36087__$1,new cljs.core.Keyword(null,"default-save-path","default-save-path",1065152302));
+var on_new_file = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36087__$1,new cljs.core.Keyword(null,"on-new-file","on-new-file",-1926667346));
+var tab_bar_extra_actions = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36087__$1,new cljs.core.Keyword(null,"tab-bar-extra-actions","tab-bar-extra-actions",143647952));
+var on_select_file = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36087__$1,new cljs.core.Keyword(null,"on-select-file","on-select-file",-1862682351));
+var active_path_override = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36087__$1,new cljs.core.Keyword(null,"active-path-override","active-path-override",-1136444845));
+var view_key = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__36087__$1,new cljs.core.Keyword(null,"view-key","view-key",1465449844));
 var target_view = (function (){var or__5162__auto__ = view_key;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
@@ -1032,42 +1029,40 @@ var sub_tab_path = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke
 var active_path = ((cljs.core.contains_QMARK_(clean_opts,new cljs.core.Keyword(null,"active-path-override","active-path-override",-1136444845)))?((cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(active_path_override,new cljs.core.Keyword("bb-web-ds-tools.components.workspace-shell","none","bb-web-ds-tools.components.workspace-shell/none",-561240521)))?active_path_override:null):sub_tab_path);
 var active_tab_id = (cljs.core.truth_((function (){var and__5160__auto__ = (!((active_path == null)));
 if(and__5160__auto__){
-return cljs.core.some((function (p1__49694_SHARP_){
-return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"path","path",-188191168).cljs$core$IFn$_invoke$arity$1(p1__49694_SHARP_),active_path);
+return cljs.core.some((function (p1__36054_SHARP_){
+return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"path","path",-188191168).cljs$core$IFn$_invoke$arity$1(p1__36054_SHARP_),active_path);
 }),open_tabs);
 } else {
 return and__5160__auto__;
 }
 })())?bb_web_ds_tools.components.workspace_shell.tab_dom_id(target_view,active_path):(((!((scratch_label == null))))?bb_web_ds_tools.components.workspace_shell.tab_dom_id(target_view,null):null
 ));
-cljs.core.reset_BANG_(sidebar_open_ref,cljs.core.boolean$(sidebar_open_QMARK_));
-
-return new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex flex-1 min-h-0 h-full w-full overflow-hidden relative"], null),(cljs.core.truth_(sidebar_open_QMARK_)?new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.workspace_shell.workspace_explorer,new cljs.core.PersistentArrayMap(null, 7, [new cljs.core.Keyword(null,"view-key","view-key",1465449844),target_view,new cljs.core.Keyword(null,"on-select-file","on-select-file",-1862682351),on_select_file,new cljs.core.Keyword(null,"on-new-file","on-new-file",-1926667346),on_new_file,new cljs.core.Keyword(null,"explorer-extra-sections","explorer-extra-sections",802370178),explorer_extra_sections,new cljs.core.Keyword(null,"show-workspace-switcher?","show-workspace-switcher?",266373292),show_workspace_switcher_QMARK_,new cljs.core.Keyword(null,"explorer-id","explorer-id",1913430541),explorer_id,new cljs.core.Keyword(null,"on-close-drawer","on-close-drawer",-1228487087),close_drawer_BANG_], null)], null):null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex-1 min-w-0 flex flex-col overflow-hidden"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.workspace_shell.file_tab_bar,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"scratch-label","scratch-label",-1440786141),new cljs.core.Keyword(null,"on-save-as-file","on-save-as-file",-986079829),new cljs.core.Keyword(null,"runtime-badge","runtime-badge",1735257900),new cljs.core.Keyword(null,"explorer-id","explorer-id",1913430541),new cljs.core.Keyword(null,"default-save-path","default-save-path",1065152302),new cljs.core.Keyword(null,"active-path","active-path",-899675889),new cljs.core.Keyword(null,"tab-bar-extra-actions","tab-bar-extra-actions",143647952),new cljs.core.Keyword(null,"view-key","view-key",1465449844),new cljs.core.Keyword(null,"toggle-btn-ref","toggle-btn-ref",1828005148)],[scratch_label,on_save_as_file,runtime_badge,explorer_id,default_save_path,active_path,tab_bar_extra_actions,target_view,(function (p1__49695_SHARP_){
-return cljs.core.reset_BANG_(toggle_btn_ref,p1__49695_SHARP_);
-})])], null),cljs.core.into.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),(function (){var G__49701 = new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex-1 min-h-0 flex flex-col overflow-hidden",new cljs.core.Keyword(null,"role","role",-736691072),"tabpanel"], null);
+return new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex flex-1 min-h-0 h-full w-full overflow-hidden relative"], null),(cljs.core.truth_(sidebar_open_QMARK_)?new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.workspace_shell.workspace_explorer,new cljs.core.PersistentArrayMap(null, 7, [new cljs.core.Keyword(null,"view-key","view-key",1465449844),target_view,new cljs.core.Keyword(null,"on-select-file","on-select-file",-1862682351),on_select_file,new cljs.core.Keyword(null,"on-new-file","on-new-file",-1926667346),on_new_file,new cljs.core.Keyword(null,"explorer-extra-sections","explorer-extra-sections",802370178),explorer_extra_sections,new cljs.core.Keyword(null,"show-workspace-switcher?","show-workspace-switcher?",266373292),show_workspace_switcher_QMARK_,new cljs.core.Keyword(null,"explorer-id","explorer-id",1913430541),explorer_id,new cljs.core.Keyword(null,"on-close-drawer","on-close-drawer",-1228487087),close_drawer_BANG_], null)], null):null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex-1 min-w-0 flex flex-col overflow-hidden"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.workspace_shell.file_tab_bar,cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"scratch-label","scratch-label",-1440786141),new cljs.core.Keyword(null,"on-save-as-file","on-save-as-file",-986079829),new cljs.core.Keyword(null,"runtime-badge","runtime-badge",1735257900),new cljs.core.Keyword(null,"explorer-id","explorer-id",1913430541),new cljs.core.Keyword(null,"default-save-path","default-save-path",1065152302),new cljs.core.Keyword(null,"active-path","active-path",-899675889),new cljs.core.Keyword(null,"tab-bar-extra-actions","tab-bar-extra-actions",143647952),new cljs.core.Keyword(null,"view-key","view-key",1465449844),new cljs.core.Keyword(null,"toggle-btn-ref","toggle-btn-ref",1828005148)],[scratch_label,on_save_as_file,runtime_badge,explorer_id,default_save_path,active_path,tab_bar_extra_actions,target_view,(function (p1__36055_SHARP_){
+return cljs.core.reset_BANG_(toggle_btn_ref,p1__36055_SHARP_);
+})])], null),cljs.core.into.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),(function (){var G__36099 = new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex-1 min-h-0 flex flex-col overflow-hidden",new cljs.core.Keyword(null,"role","role",-736691072),"tabpanel"], null);
 if(cljs.core.truth_(active_tab_id)){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__49701,new cljs.core.Keyword(null,"aria-labelledby","aria-labelledby",1817118667),active_tab_id);
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__36099,new cljs.core.Keyword(null,"aria-labelledby","aria-labelledby",1817118667),active_tab_id);
 } else {
-return G__49701;
+return G__36099;
 }
 })()], null),children)], null)], null);
 };
-var G__49732 = function (opts,var_args){
+var G__36225 = function (opts,var_args){
 var children = null;
 if (arguments.length > 1) {
-var G__49738__i = 0, G__49738__a = new Array(arguments.length -  1);
-while (G__49738__i < G__49738__a.length) {G__49738__a[G__49738__i] = arguments[G__49738__i + 1]; ++G__49738__i;}
-  children = new cljs.core.IndexedSeq(G__49738__a,0,null);
+var G__36231__i = 0, G__36231__a = new Array(arguments.length -  1);
+while (G__36231__i < G__36231__a.length) {G__36231__a[G__36231__i] = arguments[G__36231__i + 1]; ++G__36231__i;}
+  children = new cljs.core.IndexedSeq(G__36231__a,0,null);
 } 
-return G__49732__delegate.call(this,opts,children);};
-G__49732.cljs$lang$maxFixedArity = 1;
-G__49732.cljs$lang$applyTo = (function (arglist__49739){
-var opts = cljs.core.first(arglist__49739);
-var children = cljs.core.rest(arglist__49739);
-return G__49732__delegate(opts,children);
+return G__36225__delegate.call(this,opts,children);};
+G__36225.cljs$lang$maxFixedArity = 1;
+G__36225.cljs$lang$applyTo = (function (arglist__36232){
+var opts = cljs.core.first(arglist__36232);
+var children = cljs.core.rest(arglist__36232);
+return G__36225__delegate(opts,children);
 });
-G__49732.cljs$core$IFn$_invoke$arity$variadic = G__49732__delegate;
-return G__49732;
+G__36225.cljs$core$IFn$_invoke$arity$variadic = G__36225__delegate;
+return G__36225;
 })()
 ], null));
 }));
@@ -1075,11 +1070,11 @@ return G__49732;
 (bb_web_ds_tools.components.workspace_shell.workspace_shell.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(bb_web_ds_tools.components.workspace_shell.workspace_shell.cljs$lang$applyTo = (function (seq49696){
-var G__49697 = cljs.core.first(seq49696);
-var seq49696__$1 = cljs.core.next(seq49696);
+(bb_web_ds_tools.components.workspace_shell.workspace_shell.cljs$lang$applyTo = (function (seq36058){
+var G__36059 = cljs.core.first(seq36058);
+var seq36058__$1 = cljs.core.next(seq36058);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__49697,seq49696__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__36059,seq36058__$1);
 }));
 
 

@@ -11,16 +11,16 @@ var tab_w = (bb_web_ds_tools.components.landing.animations.fast_io.win_w / (3));
 
 ctx.fillRect(win_x,win_y,bb_web_ds_tools.components.landing.animations.fast_io.win_w,bb_web_ds_tools.components.landing.animations.fast_io.win_h);
 
-var n__5762__auto___66201 = (3);
-var i_66202 = (0);
+var n__5762__auto___41792 = (3);
+var i_41793 = (0);
 while(true){
-if((i_66202 < n__5762__auto___66201)){
-(ctx.fillStyle = ((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(i_66202,active_tab))?new cljs.core.Keyword("portal.colors","background2","portal.colors/background2",-2075622390).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn):new cljs.core.Keyword("portal.colors","background","portal.colors/background",-1400610375).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn)));
+if((i_41793 < n__5762__auto___41792)){
+(ctx.fillStyle = ((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(i_41793,active_tab))?new cljs.core.Keyword("portal.colors","background2","portal.colors/background2",-2075622390).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn):new cljs.core.Keyword("portal.colors","background","portal.colors/background",-1400610375).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn)));
 
-ctx.fillRect((win_x + (i_66202 * tab_w)),(win_y - (10)),tab_w,(10));
+ctx.fillRect((win_x + (i_41793 * tab_w)),(win_y - (10)),tab_w,(10));
 
-var G__66203 = (i_66202 + (1));
-i_66202 = G__66203;
+var G__41794 = (i_41793 + (1));
+i_41793 = G__41794;
 continue;
 } else {
 }
@@ -33,11 +33,11 @@ var n__5762__auto__ = (4);
 var i = (0);
 while(true){
 if((i < n__5762__auto__)){
-var len_66204 = ((20) + cljs.core.mod(((i + active_tab) * (37)),(60)));
-ctx.fillRect((win_x + (10)),((win_y + (15)) + (i * (15))),len_66204,(8));
+var len_41795 = ((20) + cljs.core.mod(((i + active_tab) * (37)),(60)));
+ctx.fillRect((win_x + (10)),((win_y + (15)) + (i * (15))),len_41795,(8));
 
-var G__66205 = (i + (1));
-i = G__66205;
+var G__41796 = (i + (1));
+i = G__41796;
 continue;
 } else {
 return null;
@@ -50,16 +50,16 @@ bb_web_ds_tools.components.landing.animations.fast_io.draw_selection_copy = (fun
 
 ctx.fillRect(win_x,win_y,bb_web_ds_tools.components.landing.animations.fast_io.win_w,bb_web_ds_tools.components.landing.animations.fast_io.win_h);
 
-var n__5762__auto___66206 = (3);
-var i_66207 = (0);
+var n__5762__auto___41797 = (3);
+var i_41798 = (0);
 while(true){
-if((i_66207 < n__5762__auto___66206)){
-(ctx.fillStyle = ((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(i_66207,(2)))?new cljs.core.Keyword("portal.colors","background2","portal.colors/background2",-2075622390).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn):new cljs.core.Keyword("portal.colors","background","portal.colors/background",-1400610375).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn)));
+if((i_41798 < n__5762__auto___41797)){
+(ctx.fillStyle = ((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(i_41798,(2)))?new cljs.core.Keyword("portal.colors","background2","portal.colors/background2",-2075622390).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn):new cljs.core.Keyword("portal.colors","background","portal.colors/background",-1400610375).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn)));
 
-ctx.fillRect((win_x + (i_66207 * (bb_web_ds_tools.components.landing.animations.fast_io.win_w / (3)))),(win_y - (10)),(bb_web_ds_tools.components.landing.animations.fast_io.win_w / (3)),(10));
+ctx.fillRect((win_x + (i_41798 * (bb_web_ds_tools.components.landing.animations.fast_io.win_w / (3)))),(win_y - (10)),(bb_web_ds_tools.components.landing.animations.fast_io.win_w / (3)),(10));
 
-var G__66208 = (i_66207 + (1));
-i_66207 = G__66208;
+var G__41813 = (i_41798 + (1));
+i_41798 = G__41813;
 continue;
 } else {
 }
@@ -68,14 +68,14 @@ break;
 
 (ctx.fillStyle = new cljs.core.Keyword("portal.colors","text","portal.colors/text",1967472969).cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.components.landing.animations.common.zenburn));
 
-var n__5762__auto___66209 = (4);
-var i_66210 = (0);
+var n__5762__auto___41814 = (4);
+var i_41815 = (0);
 while(true){
-if((i_66210 < n__5762__auto___66209)){
-ctx.fillRect((win_x + (10)),((win_y + (15)) + (i_66210 * (15))),(50),(8));
+if((i_41815 < n__5762__auto___41814)){
+ctx.fillRect((win_x + (10)),((win_y + (15)) + (i_41815 * (15))),(50),(8));
 
-var G__66211 = (i_66210 + (1));
-i_66210 = G__66211;
+var G__41816 = (i_41815 + (1));
+i_41815 = G__41816;
 continue;
 } else {
 }
@@ -144,17 +144,17 @@ var toks = tokens;
 var cur_x = start_x;
 while(true){
 if(cljs.core.seq(toks)){
-var vec__66197 = cljs.core.first(toks);
-var text = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66197,(0),null);
-var color = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__66197,(1),null);
+var vec__41761 = cljs.core.first(toks);
+var text = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41761,(0),null);
+var color = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41761,(1),null);
 (ctx.fillStyle = color);
 
 ctx.fillText(text,cur_x,y);
 
-var G__66231 = cljs.core.rest(toks);
-var G__66232 = (cur_x + bb_web_ds_tools.components.landing.animations.fast_io.cached_text_width(ctx,text));
-toks = G__66231;
-cur_x = G__66232;
+var G__41817 = cljs.core.rest(toks);
+var G__41818 = (cur_x + bb_web_ds_tools.components.landing.animations.fast_io.cached_text_width(ctx,text));
+toks = G__41817;
+cur_x = G__41818;
 continue;
 } else {
 return null;

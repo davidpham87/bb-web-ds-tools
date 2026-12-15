@@ -28,13 +28,10 @@ var edamame=$CLJS.edamame || ($CLJS.edamame = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution = {});
-var datascript=$CLJS.datascript || ($CLJS.datascript = {});
 var module$shadow_js_shim_module$$bokuweb$zstd_wasm=$CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm || ($CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm = {});
 var malli=$CLJS.malli || ($CLJS.malli = {});
 var module$shadow_js_shim_module$$duckdb$duckdb_wasm=$CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm || ($CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm = {});
-var me=$CLJS.me || ($CLJS.me = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api = {});
-var extend_clj=$CLJS.extend_clj || ($CLJS.extend_clj = {});
 var com=$CLJS.com || ($CLJS.com = {});
 
 $CLJS.SHADOW_ENV.setLoaded("bb_web_ds_tools.components.landing.animations.changelog.js");
@@ -58,53 +55,53 @@ var scroll_y = cljs.core.mod((t * 0.05),(200));
 
 (ctx.textAlign = "left");
 
-var seq__25659 = cljs.core.seq(cljs.core.range.cljs$core$IFn$_invoke$arity$1((10)));
-var chunk__25660 = null;
-var count__25661 = (0);
-var i__25662 = (0);
+var seq__21384 = cljs.core.seq(cljs.core.range.cljs$core$IFn$_invoke$arity$1((10)));
+var chunk__21385 = null;
+var count__21386 = (0);
+var i__21387 = (0);
 while(true){
-if((i__25662 < count__25661)){
-var i = chunk__25660.cljs$core$IIndexed$_nth$arity$2(null,i__25662);
+if((i__21387 < count__21386)){
+var i = chunk__21385.cljs$core$IIndexed$_nth$arity$2(null,i__21387);
 bb_web_ds_tools.components.landing.animations.changelog.draw_log_entry(ctx,i,scroll_y);
 
 
-var G__25663 = seq__25659;
-var G__25664 = chunk__25660;
-var G__25665 = count__25661;
-var G__25666 = (i__25662 + (1));
-seq__25659 = G__25663;
-chunk__25660 = G__25664;
-count__25661 = G__25665;
-i__25662 = G__25666;
+var G__21393 = seq__21384;
+var G__21394 = chunk__21385;
+var G__21395 = count__21386;
+var G__21396 = (i__21387 + (1));
+seq__21384 = G__21393;
+chunk__21385 = G__21394;
+count__21386 = G__21395;
+i__21387 = G__21396;
 continue;
 } else {
-var temp__5825__auto__ = cljs.core.seq(seq__25659);
+var temp__5825__auto__ = cljs.core.seq(seq__21384);
 if(temp__5825__auto__){
-var seq__25659__$1 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(seq__25659__$1)){
-var c__5694__auto__ = cljs.core.chunk_first(seq__25659__$1);
-var G__25667 = cljs.core.chunk_rest(seq__25659__$1);
-var G__25668 = c__5694__auto__;
-var G__25669 = cljs.core.count(c__5694__auto__);
-var G__25670 = (0);
-seq__25659 = G__25667;
-chunk__25660 = G__25668;
-count__25661 = G__25669;
-i__25662 = G__25670;
+var seq__21384__$1 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(seq__21384__$1)){
+var c__5694__auto__ = cljs.core.chunk_first(seq__21384__$1);
+var G__21397 = cljs.core.chunk_rest(seq__21384__$1);
+var G__21398 = c__5694__auto__;
+var G__21399 = cljs.core.count(c__5694__auto__);
+var G__21400 = (0);
+seq__21384 = G__21397;
+chunk__21385 = G__21398;
+count__21386 = G__21399;
+i__21387 = G__21400;
 continue;
 } else {
-var i = cljs.core.first(seq__25659__$1);
+var i = cljs.core.first(seq__21384__$1);
 bb_web_ds_tools.components.landing.animations.changelog.draw_log_entry(ctx,i,scroll_y);
 
 
-var G__25671 = cljs.core.next(seq__25659__$1);
-var G__25672 = null;
-var G__25673 = (0);
-var G__25674 = (0);
-seq__25659 = G__25671;
-chunk__25660 = G__25672;
-count__25661 = G__25673;
-i__25662 = G__25674;
+var G__21401 = cljs.core.next(seq__21384__$1);
+var G__21402 = null;
+var G__21403 = (0);
+var G__21404 = (0);
+seq__21384 = G__21401;
+chunk__21385 = G__21402;
+count__21386 = G__21403;
+i__21387 = G__21404;
 continue;
 }
 } else {

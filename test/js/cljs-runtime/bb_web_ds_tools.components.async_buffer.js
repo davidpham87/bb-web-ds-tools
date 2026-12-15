@@ -2,510 +2,263 @@ import "./cljs_env.js";
 import "./cljs.core.js";
 import "./cljs.core.async.js";
 goog.provide('bb_web_ds_tools.components.async_buffer');
+bb_web_ds_tools.components.async_buffer.safe_flush_BANG_ = (function bb_web_ds_tools$components$async_buffer$safe_flush_BANG_(on_flush,on_error,buffer){
+if(cljs.core.seq(buffer)){
+try{return (on_flush.cljs$core$IFn$_invoke$arity$1 ? on_flush.cljs$core$IFn$_invoke$arity$1(buffer) : on_flush.call(null,buffer));
+}catch (e37530){var e = e37530;
+if(cljs.core.truth_(on_error)){
+return (on_error.cljs$core$IFn$_invoke$arity$1 ? on_error.cljs$core$IFn$_invoke$arity$1(e) : on_error.call(null,e));
+} else {
+return console.error("async-buffer flush error:",e);
+}
+}} else {
+return null;
+}
+});
+bb_web_ds_tools.components.async_buffer.handle_input = (function bb_web_ds_tools$components$async_buffer$handle_input(v,buffer,timer_ch,flush_ch,flush_interval_ms,max_buffer_size,on_flush,on_error){
+if((v == null)){
+bb_web_ds_tools.components.async_buffer.safe_flush_BANG_(on_flush,on_error,buffer);
+
+cljs.core.async.close_BANG_(flush_ch);
+
+return new cljs.core.Keyword("bb-web-ds-tools.components.async-buffer","stop","bb-web-ds-tools.components.async-buffer/stop",-595674224);
+} else {
+var new_buffer = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(buffer,v);
+if(cljs.core.truth_((function (){var and__5160__auto__ = max_buffer_size;
+if(cljs.core.truth_(and__5160__auto__)){
+return (cljs.core.count(new_buffer) >= max_buffer_size);
+} else {
+return and__5160__auto__;
+}
+})())){
+bb_web_ds_tools.components.async_buffer.safe_flush_BANG_(on_flush,on_error,new_buffer);
+
+return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [cljs.core.PersistentVector.EMPTY,null], null);
+} else {
+return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new_buffer,(cljs.core.truth_((function (){var and__5160__auto__ = flush_interval_ms;
+if(cljs.core.truth_(and__5160__auto__)){
+return (timer_ch == null);
+} else {
+return and__5160__auto__;
+}
+})())?cljs.core.async.timeout(flush_interval_ms):timer_ch)], null);
+}
+}
+});
 /**
  * Creates a buffered message processor.
  * Arguments:
  * - `input-chan`: Channel to read messages from.
- * - `flush-interval-ms`: (Optional) Interval in ms to auto-flush after the first message arrives.
+ * - `flush-interval-ms`: (Optional) Interval in ms to auto-flush after first message.
+ * - `max-buffer-size`: (Optional) Max items before forcing an immediate flush.
  * - `on-flush`: Function called with a vector of buffered messages.
- * 
- * Returns:
- * - A function that, when called, triggers a manual flush.
- * 
+ * - `on-error`: (Optional) Error handler called if `on-flush` throws.
  */
-bb_web_ds_tools.components.async_buffer.create = (function bb_web_ds_tools$components$async_buffer$create(p__60172){
-var map__60173 = p__60172;
-var map__60173__$1 = cljs.core.__destructure_map(map__60173);
-var input_chan = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__60173__$1,new cljs.core.Keyword(null,"input-chan","input-chan",-1487255360));
-var flush_interval_ms = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__60173__$1,new cljs.core.Keyword(null,"flush-interval-ms","flush-interval-ms",825614360));
-var on_flush = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__60173__$1,new cljs.core.Keyword(null,"on-flush","on-flush",1802855488));
-var flush_ch = cljs.core.async.chan.cljs$core$IFn$_invoke$arity$0();
-var c__51332__auto___60315 = cljs.core.async.chan.cljs$core$IFn$_invoke$arity$1((1));
+bb_web_ds_tools.components.async_buffer.create = (function bb_web_ds_tools$components$async_buffer$create(p__37541){
+var map__37542 = p__37541;
+var map__37542__$1 = cljs.core.__destructure_map(map__37542);
+var input_chan = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__37542__$1,new cljs.core.Keyword(null,"input-chan","input-chan",-1487255360));
+var flush_interval_ms = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__37542__$1,new cljs.core.Keyword(null,"flush-interval-ms","flush-interval-ms",825614360));
+var max_buffer_size = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__37542__$1,new cljs.core.Keyword(null,"max-buffer-size","max-buffer-size",-1981088886));
+var on_flush = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__37542__$1,new cljs.core.Keyword(null,"on-flush","on-flush",1802855488));
+var on_error = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__37542__$1,new cljs.core.Keyword(null,"on-error","on-error",1728533530));
+var flush_ch = cljs.core.async.chan.cljs$core$IFn$_invoke$arity$1(cljs.core.async.sliding_buffer((1)));
+var c__37319__auto___37659 = cljs.core.async.chan.cljs$core$IFn$_invoke$arity$1((1));
 cljs.core.async.impl.dispatch.run((function (){
-var f__51333__auto__ = (function (){var switch__51259__auto__ = (function (state_60259){
-var state_val_60260 = (state_60259[(1)]);
-if((state_val_60260 === (7))){
-var inst_60197 = (state_60259[(7)]);
-var inst_60193 = (state_60259[(8)]);
-var inst_60191 = (state_60259[(2)]);
-var inst_60192 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(inst_60191,(0),null);
-var inst_60193__$1 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(inst_60191,(1),null);
-var inst_60197__$1 = cljs.core._EQ_;
-var inst_60198 = (inst_60197__$1.cljs$core$IFn$_invoke$arity$2 ? inst_60197__$1.cljs$core$IFn$_invoke$arity$2(input_chan,inst_60193__$1) : inst_60197__$1.call(null,input_chan,inst_60193__$1));
-var state_60259__$1 = (function (){var statearr_60261 = state_60259;
-(statearr_60261[(9)] = inst_60192);
+var f__37320__auto__ = (function (){var switch__37294__auto__ = (function (state_37595){
+var state_val_37596 = (state_37595[(1)]);
+if((state_val_37596 === (7))){
+var inst_37572 = (state_37595[(2)]);
+var inst_37573 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(inst_37572,(0),null);
+var inst_37574 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(inst_37572,(1),null);
+var inst_37575 = cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(inst_37574,input_chan);
+var state_37595__$1 = (function (){var statearr_37603 = state_37595;
+(statearr_37603[(7)] = inst_37573);
 
-(statearr_60261[(8)] = inst_60193__$1);
-
-(statearr_60261[(7)] = inst_60197__$1);
-
-return statearr_60261;
+return statearr_37603;
 })();
-if(cljs.core.truth_(inst_60198)){
-var statearr_60262_60316 = state_60259__$1;
-(statearr_60262_60316[(1)] = (8));
+if(inst_37575){
+var statearr_37604_37662 = state_37595__$1;
+(statearr_37604_37662[(1)] = (8));
 
 } else {
-var statearr_60263_60317 = state_60259__$1;
-(statearr_60263_60317[(1)] = (9));
+var statearr_37605_37663 = state_37595__$1;
+(statearr_37605_37663[(1)] = (9));
 
 }
 
 return new cljs.core.Keyword(null,"recur","recur",-437573268);
 } else {
-if((state_val_60260 === (20))){
-var inst_60217 = cljs.core.async.timeout(flush_interval_ms);
-var state_60259__$1 = state_60259;
-var statearr_60264_60318 = state_60259__$1;
-(statearr_60264_60318[(2)] = inst_60217);
+if((state_val_37596 === (1))){
+var inst_37549 = cljs.core.PersistentVector.EMPTY;
+var inst_37550 = inst_37549;
+var inst_37551 = null;
+var state_37595__$1 = (function (){var statearr_37606 = state_37595;
+(statearr_37606[(8)] = inst_37550);
 
-(statearr_60264_60318[(1)] = (22));
+(statearr_37606[(9)] = inst_37551);
 
-
-return new cljs.core.Keyword(null,"recur","recur",-437573268);
-} else {
-if((state_val_60260 === (27))){
-var state_60259__$1 = state_60259;
-var statearr_60265_60319 = state_60259__$1;
-(statearr_60265_60319[(2)] = null);
-
-(statearr_60265_60319[(1)] = (28));
-
-
-return new cljs.core.Keyword(null,"recur","recur",-437573268);
-} else {
-if((state_val_60260 === (1))){
-var inst_60174 = cljs.core.PersistentVector.EMPTY;
-var inst_60175 = inst_60174;
-var inst_60176 = null;
-var state_60259__$1 = (function (){var statearr_60266 = state_60259;
-(statearr_60266[(10)] = inst_60175);
-
-(statearr_60266[(11)] = inst_60176);
-
-return statearr_60266;
+return statearr_37606;
 })();
-var statearr_60267_60320 = state_60259__$1;
-(statearr_60267_60320[(2)] = null);
+var statearr_37607_37664 = state_37595__$1;
+(statearr_37607_37664[(2)] = null);
 
-(statearr_60267_60320[(1)] = (2));
-
-
-return new cljs.core.Keyword(null,"recur","recur",-437573268);
-} else {
-if((state_val_60260 === (24))){
-var inst_60197 = (state_60259[(7)]);
-var inst_60176 = (state_60259[(11)]);
-var inst_60193 = (state_60259[(8)]);
-var inst_60236 = (inst_60197.cljs$core$IFn$_invoke$arity$2 ? inst_60197.cljs$core$IFn$_invoke$arity$2(inst_60176,inst_60193) : inst_60197.call(null,inst_60176,inst_60193));
-var state_60259__$1 = state_60259;
-if(cljs.core.truth_(inst_60236)){
-var statearr_60268_60321 = state_60259__$1;
-(statearr_60268_60321[(1)] = (29));
-
-} else {
-var statearr_60269_60322 = state_60259__$1;
-(statearr_60269_60322[(1)] = (30));
-
-}
-
-return new cljs.core.Keyword(null,"recur","recur",-437573268);
-} else {
-if((state_val_60260 === (4))){
-var inst_60184 = (state_60259[(12)]);
-var inst_60176 = (state_60259[(11)]);
-var inst_60186 = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(inst_60184,inst_60176);
-var state_60259__$1 = state_60259;
-var statearr_60270_60323 = state_60259__$1;
-(statearr_60270_60323[(2)] = inst_60186);
-
-(statearr_60270_60323[(1)] = (6));
+(statearr_37607_37664[(1)] = (2));
 
 
 return new cljs.core.Keyword(null,"recur","recur",-437573268);
 } else {
-if((state_val_60260 === (15))){
-var state_60259__$1 = state_60259;
-var statearr_60271_60324 = state_60259__$1;
-(statearr_60271_60324[(2)] = null);
+if((state_val_37596 === (4))){
+var inst_37559 = (state_37595[(10)]);
+var inst_37551 = (state_37595[(9)]);
+var inst_37561 = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(inst_37559,inst_37551);
+var state_37595__$1 = state_37595;
+var statearr_37608_37665 = state_37595__$1;
+(statearr_37608_37665[(2)] = inst_37561);
 
-(statearr_60271_60324[(1)] = (16));
-
-
-return new cljs.core.Keyword(null,"recur","recur",-437573268);
-} else {
-if((state_val_60260 === (21))){
-var inst_60176 = (state_60259[(11)]);
-var state_60259__$1 = state_60259;
-var statearr_60272_60325 = state_60259__$1;
-(statearr_60272_60325[(2)] = inst_60176);
-
-(statearr_60272_60325[(1)] = (22));
+(statearr_37608_37665[(1)] = (6));
 
 
 return new cljs.core.Keyword(null,"recur","recur",-437573268);
 } else {
-if((state_val_60260 === (31))){
-var inst_60251 = (state_60259[(2)]);
-var state_60259__$1 = state_60259;
-var statearr_60273_60326 = state_60259__$1;
-(statearr_60273_60326[(2)] = inst_60251);
+if((state_val_37596 === (13))){
+var inst_37585 = (state_37595[(2)]);
+var state_37595__$1 = state_37595;
+var statearr_37609_37670 = state_37595__$1;
+(statearr_37609_37670[(2)] = inst_37585);
 
-(statearr_60273_60326[(1)] = (25));
-
-
-return new cljs.core.Keyword(null,"recur","recur",-437573268);
-} else {
-if((state_val_60260 === (32))){
-var inst_60175 = (state_60259[(10)]);
-var inst_60240 = (on_flush.cljs$core$IFn$_invoke$arity$1 ? on_flush.cljs$core$IFn$_invoke$arity$1(inst_60175) : on_flush.call(null,inst_60175));
-var state_60259__$1 = state_60259;
-var statearr_60274_60327 = state_60259__$1;
-(statearr_60274_60327[(2)] = inst_60240);
-
-(statearr_60274_60327[(1)] = (34));
+(statearr_37609_37670[(1)] = (10));
 
 
 return new cljs.core.Keyword(null,"recur","recur",-437573268);
 } else {
-if((state_val_60260 === (33))){
-var state_60259__$1 = state_60259;
-var statearr_60275_60328 = state_60259__$1;
-(statearr_60275_60328[(2)] = null);
-
-(statearr_60275_60328[(1)] = (34));
-
-
-return new cljs.core.Keyword(null,"recur","recur",-437573268);
+if((state_val_37596 === (6))){
+var inst_37564 = (state_37595[(2)]);
+var state_37595__$1 = state_37595;
+return cljs.core.async.ioc_alts_BANG_(state_37595__$1,(7),inst_37564);
 } else {
-if((state_val_60260 === (13))){
-var inst_60223 = (state_60259[(2)]);
-var state_60259__$1 = state_60259;
-var statearr_60276_60329 = state_60259__$1;
-(statearr_60276_60329[(2)] = inst_60223);
-
-(statearr_60276_60329[(1)] = (10));
-
-
-return new cljs.core.Keyword(null,"recur","recur",-437573268);
+if((state_val_37596 === (3))){
+var inst_37593 = (state_37595[(2)]);
+var state_37595__$1 = state_37595;
+return cljs.core.async.impl.ioc_helpers.return_chan(state_37595__$1,inst_37593);
 } else {
-if((state_val_60260 === (22))){
-var inst_60209 = (state_60259[(13)]);
-var inst_60220 = (state_60259[(2)]);
-var inst_60175 = inst_60209;
-var inst_60176 = inst_60220;
-var state_60259__$1 = (function (){var statearr_60277 = state_60259;
-(statearr_60277[(10)] = inst_60175);
+if((state_val_37596 === (12))){
+var inst_37577 = (state_37595[(11)]);
+var inst_37581 = cljs.core.first(inst_37577);
+var inst_37582 = cljs.core.second(inst_37577);
+var inst_37550 = inst_37581;
+var inst_37551 = inst_37582;
+var state_37595__$1 = (function (){var statearr_37620 = state_37595;
+(statearr_37620[(8)] = inst_37550);
 
-(statearr_60277[(11)] = inst_60176);
+(statearr_37620[(9)] = inst_37551);
 
-return statearr_60277;
+return statearr_37620;
 })();
-var statearr_60278_60330 = state_60259__$1;
-(statearr_60278_60330[(2)] = null);
+var statearr_37621_37671 = state_37595__$1;
+(statearr_37621_37671[(2)] = null);
 
-(statearr_60278_60330[(1)] = (2));
+(statearr_37621_37671[(1)] = (2));
 
-
-return new cljs.core.Keyword(null,"recur","recur",-437573268);
-} else {
-if((state_val_60260 === (29))){
-var inst_60175 = (state_60259[(10)]);
-var inst_60238 = cljs.core.seq(inst_60175);
-var state_60259__$1 = state_60259;
-if(inst_60238){
-var statearr_60279_60331 = state_60259__$1;
-(statearr_60279_60331[(1)] = (32));
-
-} else {
-var statearr_60280_60332 = state_60259__$1;
-(statearr_60280_60332[(1)] = (33));
-
-}
 
 return new cljs.core.Keyword(null,"recur","recur",-437573268);
 } else {
-if((state_val_60260 === (6))){
-var inst_60189 = (state_60259[(2)]);
-var state_60259__$1 = state_60259;
-return cljs.core.async.ioc_alts_BANG_(state_60259__$1,(7),inst_60189);
-} else {
-if((state_val_60260 === (28))){
-var inst_60232 = (state_60259[(2)]);
-var inst_60233 = cljs.core.PersistentVector.EMPTY;
-var inst_60175 = inst_60233;
-var inst_60176 = null;
-var state_60259__$1 = (function (){var statearr_60281 = state_60259;
-(statearr_60281[(14)] = inst_60232);
+if((state_val_37596 === (2))){
+var inst_37551 = (state_37595[(9)]);
+var inst_37557 = cljs.core.PersistentVector.EMPTY_NODE;
+var inst_37558 = [input_chan,flush_ch];
+var inst_37559 = (new cljs.core.PersistentVector(null,2,(5),inst_37557,inst_37558,null));
+var state_37595__$1 = (function (){var statearr_37626 = state_37595;
+(statearr_37626[(10)] = inst_37559);
 
-(statearr_60281[(10)] = inst_60175);
-
-(statearr_60281[(11)] = inst_60176);
-
-return statearr_60281;
+return statearr_37626;
 })();
-var statearr_60282_60333 = state_60259__$1;
-(statearr_60282_60333[(2)] = null);
+if(cljs.core.truth_(inst_37551)){
+var statearr_37628_37672 = state_37595__$1;
+(statearr_37628_37672[(1)] = (4));
 
-(statearr_60282_60333[(1)] = (2));
+} else {
+var statearr_37629_37674 = state_37595__$1;
+(statearr_37629_37674[(1)] = (5));
+
+}
+
+return new cljs.core.Keyword(null,"recur","recur",-437573268);
+} else {
+if((state_val_37596 === (11))){
+var state_37595__$1 = state_37595;
+var statearr_37630_37676 = state_37595__$1;
+(statearr_37630_37676[(2)] = null);
+
+(statearr_37630_37676[(1)] = (13));
 
 
 return new cljs.core.Keyword(null,"recur","recur",-437573268);
 } else {
-if((state_val_60260 === (25))){
-var inst_60253 = (state_60259[(2)]);
-var state_60259__$1 = state_60259;
-var statearr_60283_60334 = state_60259__$1;
-(statearr_60283_60334[(2)] = inst_60253);
+if((state_val_37596 === (9))){
+var inst_37550 = (state_37595[(8)]);
+var inst_37587 = bb_web_ds_tools.components.async_buffer.safe_flush_BANG_(on_flush,on_error,inst_37550);
+var inst_37588 = cljs.core.PersistentVector.EMPTY;
+var inst_37550__$1 = inst_37588;
+var inst_37551 = null;
+var state_37595__$1 = (function (){var statearr_37631 = state_37595;
+(statearr_37631[(12)] = inst_37587);
 
-(statearr_60283_60334[(1)] = (10));
+(statearr_37631[(8)] = inst_37550__$1);
 
+(statearr_37631[(9)] = inst_37551);
 
-return new cljs.core.Keyword(null,"recur","recur",-437573268);
-} else {
-if((state_val_60260 === (34))){
-var inst_60243 = (state_60259[(2)]);
-var inst_60244 = cljs.core.PersistentVector.EMPTY;
-var inst_60175 = inst_60244;
-var inst_60176 = null;
-var state_60259__$1 = (function (){var statearr_60284 = state_60259;
-(statearr_60284[(15)] = inst_60243);
-
-(statearr_60284[(10)] = inst_60175);
-
-(statearr_60284[(11)] = inst_60176);
-
-return statearr_60284;
+return statearr_37631;
 })();
-var statearr_60285_60335 = state_60259__$1;
-(statearr_60285_60335[(2)] = null);
+var statearr_37632_37677 = state_37595__$1;
+(statearr_37632_37677[(2)] = null);
 
-(statearr_60285_60335[(1)] = (2));
-
-
-return new cljs.core.Keyword(null,"recur","recur",-437573268);
-} else {
-if((state_val_60260 === (17))){
-var inst_60176 = (state_60259[(11)]);
-var inst_60212 = (inst_60176 == null);
-var state_60259__$1 = state_60259;
-var statearr_60286_60336 = state_60259__$1;
-(statearr_60286_60336[(2)] = inst_60212);
-
-(statearr_60286_60336[(1)] = (19));
+(statearr_37632_37677[(1)] = (2));
 
 
 return new cljs.core.Keyword(null,"recur","recur",-437573268);
 } else {
-if((state_val_60260 === (3))){
-var inst_60257 = (state_60259[(2)]);
-var state_60259__$1 = state_60259;
-return cljs.core.async.impl.ioc_helpers.return_chan(state_60259__$1,inst_60257);
+if((state_val_37596 === (5))){
+var inst_37559 = (state_37595[(10)]);
+var state_37595__$1 = state_37595;
+var statearr_37633_37678 = state_37595__$1;
+(statearr_37633_37678[(2)] = inst_37559);
+
+(statearr_37633_37678[(1)] = (6));
+
+
+return new cljs.core.Keyword(null,"recur","recur",-437573268);
 } else {
-if((state_val_60260 === (12))){
-var inst_60175 = (state_60259[(10)]);
-var inst_60192 = (state_60259[(9)]);
-var inst_60210 = (state_60259[(16)]);
-var inst_60209 = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(inst_60175,inst_60192);
-var inst_60210__$1 = flush_interval_ms;
-var state_60259__$1 = (function (){var statearr_60287 = state_60259;
-(statearr_60287[(13)] = inst_60209);
+if((state_val_37596 === (10))){
+var inst_37591 = (state_37595[(2)]);
+var state_37595__$1 = state_37595;
+var statearr_37634_37679 = state_37595__$1;
+(statearr_37634_37679[(2)] = inst_37591);
 
-(statearr_60287[(16)] = inst_60210__$1);
+(statearr_37634_37679[(1)] = (3));
 
-return statearr_60287;
+
+return new cljs.core.Keyword(null,"recur","recur",-437573268);
+} else {
+if((state_val_37596 === (8))){
+var inst_37573 = (state_37595[(7)]);
+var inst_37550 = (state_37595[(8)]);
+var inst_37551 = (state_37595[(9)]);
+var inst_37577 = (state_37595[(11)]);
+var inst_37577__$1 = bb_web_ds_tools.components.async_buffer.handle_input(inst_37573,inst_37550,inst_37551,flush_ch,flush_interval_ms,max_buffer_size,on_flush,on_error);
+var inst_37578 = cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(inst_37577__$1,new cljs.core.Keyword("bb-web-ds-tools.components.async-buffer","stop","bb-web-ds-tools.components.async-buffer/stop",-595674224));
+var state_37595__$1 = (function (){var statearr_37635 = state_37595;
+(statearr_37635[(11)] = inst_37577__$1);
+
+return statearr_37635;
 })();
-if(cljs.core.truth_(inst_60210__$1)){
-var statearr_60288_60337 = state_60259__$1;
-(statearr_60288_60337[(1)] = (17));
+if(inst_37578){
+var statearr_37636_37684 = state_37595__$1;
+(statearr_37636_37684[(1)] = (11));
 
 } else {
-var statearr_60289_60338 = state_60259__$1;
-(statearr_60289_60338[(1)] = (18));
-
-}
-
-return new cljs.core.Keyword(null,"recur","recur",-437573268);
-} else {
-if((state_val_60260 === (2))){
-var inst_60176 = (state_60259[(11)]);
-var inst_60182 = cljs.core.PersistentVector.EMPTY_NODE;
-var inst_60183 = [input_chan,flush_ch];
-var inst_60184 = (new cljs.core.PersistentVector(null,2,(5),inst_60182,inst_60183,null));
-var state_60259__$1 = (function (){var statearr_60290 = state_60259;
-(statearr_60290[(12)] = inst_60184);
-
-return statearr_60290;
-})();
-if(cljs.core.truth_(inst_60176)){
-var statearr_60291_60339 = state_60259__$1;
-(statearr_60291_60339[(1)] = (4));
-
-} else {
-var statearr_60292_60340 = state_60259__$1;
-(statearr_60292_60340[(1)] = (5));
-
-}
-
-return new cljs.core.Keyword(null,"recur","recur",-437573268);
-} else {
-if((state_val_60260 === (23))){
-var inst_60175 = (state_60259[(10)]);
-var inst_60227 = cljs.core.seq(inst_60175);
-var state_60259__$1 = state_60259;
-if(inst_60227){
-var statearr_60293_60341 = state_60259__$1;
-(statearr_60293_60341[(1)] = (26));
-
-} else {
-var statearr_60294_60342 = state_60259__$1;
-(statearr_60294_60342[(1)] = (27));
-
-}
-
-return new cljs.core.Keyword(null,"recur","recur",-437573268);
-} else {
-if((state_val_60260 === (19))){
-var inst_60215 = (state_60259[(2)]);
-var state_60259__$1 = state_60259;
-if(cljs.core.truth_(inst_60215)){
-var statearr_60295_60343 = state_60259__$1;
-(statearr_60295_60343[(1)] = (20));
-
-} else {
-var statearr_60296_60344 = state_60259__$1;
-(statearr_60296_60344[(1)] = (21));
-
-}
-
-return new cljs.core.Keyword(null,"recur","recur",-437573268);
-} else {
-if((state_val_60260 === (11))){
-var inst_60175 = (state_60259[(10)]);
-var inst_60202 = cljs.core.seq(inst_60175);
-var state_60259__$1 = state_60259;
-if(inst_60202){
-var statearr_60297_60345 = state_60259__$1;
-(statearr_60297_60345[(1)] = (14));
-
-} else {
-var statearr_60298_60346 = state_60259__$1;
-(statearr_60298_60346[(1)] = (15));
-
-}
-
-return new cljs.core.Keyword(null,"recur","recur",-437573268);
-} else {
-if((state_val_60260 === (9))){
-var inst_60197 = (state_60259[(7)]);
-var inst_60193 = (state_60259[(8)]);
-var inst_60225 = (inst_60197.cljs$core$IFn$_invoke$arity$2 ? inst_60197.cljs$core$IFn$_invoke$arity$2(flush_ch,inst_60193) : inst_60197.call(null,flush_ch,inst_60193));
-var state_60259__$1 = state_60259;
-if(cljs.core.truth_(inst_60225)){
-var statearr_60299_60347 = state_60259__$1;
-(statearr_60299_60347[(1)] = (23));
-
-} else {
-var statearr_60300_60348 = state_60259__$1;
-(statearr_60300_60348[(1)] = (24));
-
-}
-
-return new cljs.core.Keyword(null,"recur","recur",-437573268);
-} else {
-if((state_val_60260 === (5))){
-var inst_60184 = (state_60259[(12)]);
-var state_60259__$1 = state_60259;
-var statearr_60301_60349 = state_60259__$1;
-(statearr_60301_60349[(2)] = inst_60184);
-
-(statearr_60301_60349[(1)] = (6));
-
-
-return new cljs.core.Keyword(null,"recur","recur",-437573268);
-} else {
-if((state_val_60260 === (14))){
-var inst_60175 = (state_60259[(10)]);
-var inst_60204 = (on_flush.cljs$core$IFn$_invoke$arity$1 ? on_flush.cljs$core$IFn$_invoke$arity$1(inst_60175) : on_flush.call(null,inst_60175));
-var state_60259__$1 = state_60259;
-var statearr_60302_60350 = state_60259__$1;
-(statearr_60302_60350[(2)] = inst_60204);
-
-(statearr_60302_60350[(1)] = (16));
-
-
-return new cljs.core.Keyword(null,"recur","recur",-437573268);
-} else {
-if((state_val_60260 === (26))){
-var inst_60175 = (state_60259[(10)]);
-var inst_60229 = (on_flush.cljs$core$IFn$_invoke$arity$1 ? on_flush.cljs$core$IFn$_invoke$arity$1(inst_60175) : on_flush.call(null,inst_60175));
-var state_60259__$1 = state_60259;
-var statearr_60303_60351 = state_60259__$1;
-(statearr_60303_60351[(2)] = inst_60229);
-
-(statearr_60303_60351[(1)] = (28));
-
-
-return new cljs.core.Keyword(null,"recur","recur",-437573268);
-} else {
-if((state_val_60260 === (16))){
-var inst_60207 = (state_60259[(2)]);
-var state_60259__$1 = state_60259;
-var statearr_60304_60352 = state_60259__$1;
-(statearr_60304_60352[(2)] = inst_60207);
-
-(statearr_60304_60352[(1)] = (13));
-
-
-return new cljs.core.Keyword(null,"recur","recur",-437573268);
-} else {
-if((state_val_60260 === (30))){
-var inst_60193 = (state_60259[(8)]);
-var inst_60247 = (""+"No matching clause: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(inst_60193));
-var inst_60248 = (new Error(inst_60247));
-var inst_60249 = (function (){throw inst_60248})();
-var state_60259__$1 = state_60259;
-var statearr_60305_60353 = state_60259__$1;
-(statearr_60305_60353[(2)] = inst_60249);
-
-(statearr_60305_60353[(1)] = (31));
-
-
-return new cljs.core.Keyword(null,"recur","recur",-437573268);
-} else {
-if((state_val_60260 === (10))){
-var inst_60255 = (state_60259[(2)]);
-var state_60259__$1 = state_60259;
-var statearr_60306_60354 = state_60259__$1;
-(statearr_60306_60354[(2)] = inst_60255);
-
-(statearr_60306_60354[(1)] = (3));
-
-
-return new cljs.core.Keyword(null,"recur","recur",-437573268);
-} else {
-if((state_val_60260 === (18))){
-var inst_60210 = (state_60259[(16)]);
-var state_60259__$1 = state_60259;
-var statearr_60307_60355 = state_60259__$1;
-(statearr_60307_60355[(2)] = inst_60210);
-
-(statearr_60307_60355[(1)] = (19));
-
-
-return new cljs.core.Keyword(null,"recur","recur",-437573268);
-} else {
-if((state_val_60260 === (8))){
-var inst_60192 = (state_60259[(9)]);
-var inst_60200 = (inst_60192 == null);
-var state_60259__$1 = state_60259;
-if(cljs.core.truth_(inst_60200)){
-var statearr_60308_60356 = state_60259__$1;
-(statearr_60308_60356[(1)] = (11));
-
-} else {
-var statearr_60309_60357 = state_60259__$1;
-(statearr_60309_60357[(1)] = (12));
+var statearr_37638_37685 = state_37595__$1;
+(statearr_37638_37685[(1)] = (12));
 
 }
 
@@ -525,94 +278,73 @@ return null;
 }
 }
 }
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
 });
 return (function() {
-var bb_web_ds_tools$components$async_buffer$create_$_state_machine__51260__auto__ = null;
-var bb_web_ds_tools$components$async_buffer$create_$_state_machine__51260__auto____0 = (function (){
-var statearr_60310 = [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null];
-(statearr_60310[(0)] = bb_web_ds_tools$components$async_buffer$create_$_state_machine__51260__auto__);
+var bb_web_ds_tools$components$async_buffer$create_$_state_machine__37295__auto__ = null;
+var bb_web_ds_tools$components$async_buffer$create_$_state_machine__37295__auto____0 = (function (){
+var statearr_37639 = [null,null,null,null,null,null,null,null,null,null,null,null,null];
+(statearr_37639[(0)] = bb_web_ds_tools$components$async_buffer$create_$_state_machine__37295__auto__);
 
-(statearr_60310[(1)] = (1));
+(statearr_37639[(1)] = (1));
 
-return statearr_60310;
+return statearr_37639;
 });
-var bb_web_ds_tools$components$async_buffer$create_$_state_machine__51260__auto____1 = (function (state_60259){
+var bb_web_ds_tools$components$async_buffer$create_$_state_machine__37295__auto____1 = (function (state_37595){
 while(true){
-var ret_value__51261__auto__ = (function (){try{while(true){
-var result__51262__auto__ = switch__51259__auto__(state_60259);
-if(cljs.core.keyword_identical_QMARK_(result__51262__auto__,new cljs.core.Keyword(null,"recur","recur",-437573268))){
+var ret_value__37296__auto__ = (function (){try{while(true){
+var result__37297__auto__ = switch__37294__auto__(state_37595);
+if(cljs.core.keyword_identical_QMARK_(result__37297__auto__,new cljs.core.Keyword(null,"recur","recur",-437573268))){
 continue;
 } else {
-return result__51262__auto__;
+return result__37297__auto__;
 }
 break;
 }
-}catch (e60311){var ex__51263__auto__ = e60311;
-var statearr_60312_60358 = state_60259;
-(statearr_60312_60358[(2)] = ex__51263__auto__);
+}catch (e37640){var ex__37298__auto__ = e37640;
+var statearr_37641_37696 = state_37595;
+(statearr_37641_37696[(2)] = ex__37298__auto__);
 
 
-if(cljs.core.seq((state_60259[(4)]))){
-var statearr_60313_60359 = state_60259;
-(statearr_60313_60359[(1)] = cljs.core.first((state_60259[(4)])));
+if(cljs.core.seq((state_37595[(4)]))){
+var statearr_37642_37697 = state_37595;
+(statearr_37642_37697[(1)] = cljs.core.first((state_37595[(4)])));
 
 } else {
-throw ex__51263__auto__;
+throw ex__37298__auto__;
 }
 
 return new cljs.core.Keyword(null,"recur","recur",-437573268);
 }})();
-if(cljs.core.keyword_identical_QMARK_(ret_value__51261__auto__,new cljs.core.Keyword(null,"recur","recur",-437573268))){
-var G__60360 = state_60259;
-state_60259 = G__60360;
+if(cljs.core.keyword_identical_QMARK_(ret_value__37296__auto__,new cljs.core.Keyword(null,"recur","recur",-437573268))){
+var G__37698 = state_37595;
+state_37595 = G__37698;
 continue;
 } else {
-return ret_value__51261__auto__;
+return ret_value__37296__auto__;
 }
 break;
 }
 });
-bb_web_ds_tools$components$async_buffer$create_$_state_machine__51260__auto__ = function(state_60259){
+bb_web_ds_tools$components$async_buffer$create_$_state_machine__37295__auto__ = function(state_37595){
 switch(arguments.length){
 case 0:
-return bb_web_ds_tools$components$async_buffer$create_$_state_machine__51260__auto____0.call(this);
+return bb_web_ds_tools$components$async_buffer$create_$_state_machine__37295__auto____0.call(this);
 case 1:
-return bb_web_ds_tools$components$async_buffer$create_$_state_machine__51260__auto____1.call(this,state_60259);
+return bb_web_ds_tools$components$async_buffer$create_$_state_machine__37295__auto____1.call(this,state_37595);
 }
 throw(new Error('Invalid arity: ' + arguments.length));
 };
-bb_web_ds_tools$components$async_buffer$create_$_state_machine__51260__auto__.cljs$core$IFn$_invoke$arity$0 = bb_web_ds_tools$components$async_buffer$create_$_state_machine__51260__auto____0;
-bb_web_ds_tools$components$async_buffer$create_$_state_machine__51260__auto__.cljs$core$IFn$_invoke$arity$1 = bb_web_ds_tools$components$async_buffer$create_$_state_machine__51260__auto____1;
-return bb_web_ds_tools$components$async_buffer$create_$_state_machine__51260__auto__;
+bb_web_ds_tools$components$async_buffer$create_$_state_machine__37295__auto__.cljs$core$IFn$_invoke$arity$0 = bb_web_ds_tools$components$async_buffer$create_$_state_machine__37295__auto____0;
+bb_web_ds_tools$components$async_buffer$create_$_state_machine__37295__auto__.cljs$core$IFn$_invoke$arity$1 = bb_web_ds_tools$components$async_buffer$create_$_state_machine__37295__auto____1;
+return bb_web_ds_tools$components$async_buffer$create_$_state_machine__37295__auto__;
 })()
 })();
-var state__51334__auto__ = (function (){var statearr_60314 = f__51333__auto__();
-(statearr_60314[(6)] = c__51332__auto___60315);
+var state__37321__auto__ = (function (){var statearr_37643 = f__37320__auto__();
+(statearr_37643[(6)] = c__37319__auto___37659);
 
-return statearr_60314;
+return statearr_37643;
 })();
-return cljs.core.async.impl.ioc_helpers.run_state_machine_wrapped(state__51334__auto__);
+return cljs.core.async.impl.ioc_helpers.run_state_machine_wrapped(state__37321__auto__);
 }));
 
 

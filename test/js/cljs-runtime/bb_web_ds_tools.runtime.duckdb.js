@@ -89,22 +89,22 @@ return (""+"'"+cljs.core.str.cljs$core$IFn$_invoke$arity$1(clojure.string.replac
  * Builds `{:data-sql ... :count-sql ...}` for server/WASM-side filtering,
  * sorting, and pagination.
  */
-bb_web_ds_tools.runtime.duckdb.build_page_query = (function bb_web_ds_tools$runtime$duckdb$build_page_query(p__49638){
-var map__49639 = p__49638;
-var map__49639__$1 = cljs.core.__destructure_map(map__49639);
-var table = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49639__$1,new cljs.core.Keyword(null,"table","table",-564943036));
-var columns = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49639__$1,new cljs.core.Keyword(null,"columns","columns",1998437288));
-var filters = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49639__$1,new cljs.core.Keyword(null,"filters","filters",974726919));
-var sort_col = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49639__$1,new cljs.core.Keyword(null,"sort-col","sort-col",-718754882));
-var sort_dir = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49639__$1,new cljs.core.Keyword(null,"sort-dir","sort-dir",35994757));
-var page = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49639__$1,new cljs.core.Keyword(null,"page","page",849072397));
-var rows_per_page = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49639__$1,new cljs.core.Keyword(null,"rows-per-page","rows-per-page",249655959));
+bb_web_ds_tools.runtime.duckdb.build_page_query = (function bb_web_ds_tools$runtime$duckdb$build_page_query(p__35601){
+var map__35602 = p__35601;
+var map__35602__$1 = cljs.core.__destructure_map(map__35602);
+var table = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35602__$1,new cljs.core.Keyword(null,"table","table",-564943036));
+var columns = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35602__$1,new cljs.core.Keyword(null,"columns","columns",1998437288));
+var filters = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35602__$1,new cljs.core.Keyword(null,"filters","filters",974726919));
+var sort_col = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35602__$1,new cljs.core.Keyword(null,"sort-col","sort-col",-718754882));
+var sort_dir = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35602__$1,new cljs.core.Keyword(null,"sort-dir","sort-dir",35994757));
+var page = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35602__$1,new cljs.core.Keyword(null,"page","page",849072397));
+var rows_per_page = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35602__$1,new cljs.core.Keyword(null,"rows-per-page","rows-per-page",249655959));
 var quoted_table = bb_web_ds_tools.runtime.duckdb.quote_ident(bb_web_ds_tools.runtime.duckdb.sanitize_table_name(table));
 var select_cols = ((cljs.core.seq(columns))?clojure.string.join.cljs$core$IFn$_invoke$arity$2(", ",cljs.core.map.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.runtime.duckdb.quote_ident,columns)):"*");
-var where_parts = cljs.core.keep.cljs$core$IFn$_invoke$arity$2((function (p__49644){
-var vec__49645 = p__49644;
-var col = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__49645,(0),null);
-var val = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__49645,(1),null);
+var where_parts = cljs.core.keep.cljs$core$IFn$_invoke$arity$2((function (p__35609){
+var vec__35610 = p__35609;
+var col = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35610,(0),null);
+var val = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35610,(1),null);
 var v = (((!((val == null))))?(""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(val)):null);
 if(cljs.core.truth_((function (){var and__5160__auto__ = v;
 if(cljs.core.truth_(and__5160__auto__)){
@@ -141,12 +141,84 @@ return (0);
 var offset_n = (page_n * limit_n);
 return new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"data-sql","data-sql",1472239065),(""+"SELECT "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(select_cols)+" FROM "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(quoted_table)+cljs.core.str.cljs$core$IFn$_invoke$arity$1(where_sql)+cljs.core.str.cljs$core$IFn$_invoke$arity$1(order_sql)+" LIMIT "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(limit_n)+" OFFSET "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(offset_n)),new cljs.core.Keyword(null,"count-sql","count-sql",-574031723),(""+"SELECT COUNT(*) AS total FROM "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(quoted_table)+cljs.core.str.cljs$core$IFn$_invoke$arity$1(where_sql))], null);
 });
+bb_web_ds_tools.runtime.duckdb.max_arrow_depth = (16);
+bb_web_ds_tools.runtime.duckdb.arrow_coll__GT_clj = (function bb_web_ds_tools$runtime$duckdb$arrow_coll__GT_clj(v,depth){
+var next_depth = (depth + (1));
+if(cljs.core.map_QMARK_(v)){
+return cljs.core.reduce_kv((function (acc,k,val){
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(acc,((typeof k === 'string')?cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(k):k),(bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$2 ? bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$2(val,next_depth) : bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.call(null,val,next_depth)));
+}),cljs.core.PersistentArrayMap.EMPTY,v);
+} else {
+if(cljs.core.vector_QMARK_(v)){
+return cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__35624_SHARP_){
+return (bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$2 ? bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$2(p1__35624_SHARP_,next_depth) : bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.call(null,p1__35624_SHARP_,next_depth));
+}),v);
+} else {
+if(cljs.core.coll_QMARK_(v)){
+return cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentVector.EMPTY,cljs.core.map.cljs$core$IFn$_invoke$arity$1((function (p1__35625_SHARP_){
+return (bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$2 ? bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$2(p1__35625_SHARP_,next_depth) : bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.call(null,p1__35625_SHARP_,next_depth));
+})),v);
+} else {
+if(cljs.core.truth_(Array.isArray(v))){
+return cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__35626_SHARP_){
+return (bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$2 ? bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$2(p1__35626_SHARP_,next_depth) : bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.call(null,p1__35626_SHARP_,next_depth));
+}),cljs.core.array_seq.cljs$core$IFn$_invoke$arity$1(v));
+} else {
+return cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__35627_SHARP_){
+return (bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$2 ? bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$2(p1__35627_SHARP_,next_depth) : bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.call(null,p1__35627_SHARP_,next_depth));
+}),cljs.core.array_seq.cljs$core$IFn$_invoke$arity$1(Array.from(v)));
+
+}
+}
+}
+}
+});
+bb_web_ds_tools.runtime.duckdb.arrow_obj__GT_clj = (function bb_web_ds_tools$runtime$duckdb$arrow_obj__GT_clj(v,depth){
+var next_depth = (depth + (1));
+if(cljs.core.fn_QMARK_((v["toJSON"]))){
+var G__35659 = cljs.core.js_invoke(v,"toJSON");
+var G__35660 = next_depth;
+return (bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$2 ? bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$2(G__35659,G__35660) : bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.call(null,G__35659,G__35660));
+} else {
+if(cljs.core.object_QMARK_(v)){
+return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (acc,k){
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(acc,cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(k),(function (){var G__35667 = (v[k]);
+var G__35668 = next_depth;
+return (bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$2 ? bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$2(G__35667,G__35668) : bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.call(null,G__35667,G__35668));
+})());
+}),cljs.core.PersistentArrayMap.EMPTY,Object.keys(v));
+} else {
+return v;
+
+}
+}
+});
 /**
- * Recursively converts Arrow/DuckDB JS values (BigInt, Date, JS Arrays,
- * Arrow Vector/StructRow/MapRow/BigNum, TypedArrays, and plain JS Objects)
- * into immutable CLJS values.
+ * Recursively converts Arrow/DuckDB JS values into immutable CLJS values,
+ * guarded against cyclic `toJSON` objects beyond depth 16.
  */
-bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj = (function bb_web_ds_tools$runtime$duckdb$arrow_value__GT_clj(v){
+bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj = (function bb_web_ds_tools$runtime$duckdb$arrow_value__GT_clj(var_args){
+var G__35671 = arguments.length;
+switch (G__35671) {
+case 1:
+return bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
+
+break;
+case 2:
+return bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
+
+break;
+default:
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
+
+}
+});
+
+(bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$1 = (function (v){
+return bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$2(v,(0));
+}));
+
+(bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$2 = (function (v,depth){
 if((v == null)){
 return null;
 } else {
@@ -161,41 +233,35 @@ return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(v));
 if(((typeof v === 'string') || (((typeof v === 'number') || (((cljs.core.boolean_QMARK_(v)) || ((((v instanceof cljs.core.Keyword)) || ((v instanceof cljs.core.Symbol)))))))))){
 return v;
 } else {
-if(cljs.core.map_QMARK_(v)){
-return cljs.core.reduce_kv((function (acc,k,val){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(acc,((typeof k === 'string')?cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(k):k),(bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$1 ? bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$1(val) : bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.call(null,val)));
-}),cljs.core.PersistentArrayMap.EMPTY,v);
-} else {
-if(cljs.core.vector_QMARK_(v)){
-return cljs.core.mapv.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj,v);
-} else {
-if(cljs.core.coll_QMARK_(v)){
-return cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentVector.EMPTY,cljs.core.map.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj),v);
+if((depth >= bb_web_ds_tools.runtime.duckdb.max_arrow_depth)){
+return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(v));
 } else {
 if((v instanceof Date)){
 return v.toISOString();
 } else {
-if(cljs.core.truth_(Array.isArray(v))){
-return cljs.core.mapv.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj,cljs.core.array_seq.cljs$core$IFn$_invoke$arity$1(v));
-} else {
 if(cljs.core.truth_((v[Symbol["for"]("isArrowBigNum")]))){
 return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(v));
 } else {
-if(cljs.core.truth_(ArrayBuffer.isView(v))){
-return cljs.core.mapv.cljs$core$IFn$_invoke$arity$2(bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj,cljs.core.array_seq.cljs$core$IFn$_invoke$arity$1(Array.from(v)));
+if(cljs.core.truth_((function (){var or__5162__auto__ = cljs.core.map_QMARK_(v);
+if(or__5162__auto__){
+return or__5162__auto__;
 } else {
-if(cljs.core.fn_QMARK_((v["toJSON"]))){
-var G__49648 = cljs.core.js_invoke(v,"toJSON");
-return (bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$1 ? bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$1(G__49648) : bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.call(null,G__49648));
+var or__5162__auto____$1 = cljs.core.coll_QMARK_(v);
+if(or__5162__auto____$1){
+return or__5162__auto____$1;
 } else {
-if(cljs.core.object_QMARK_(v)){
-return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (acc,k){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(acc,cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(k),(function (){var G__49649 = (v[k]);
-return (bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$1 ? bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$1(G__49649) : bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.call(null,G__49649));
-})());
-}),cljs.core.PersistentArrayMap.EMPTY,Object.keys(v));
+var or__5162__auto____$2 = Array.isArray(v);
+if(cljs.core.truth_(or__5162__auto____$2)){
+return or__5162__auto____$2;
 } else {
-return v;
+return ArrayBuffer.isView(v);
+}
+}
+}
+})())){
+return bb_web_ds_tools.runtime.duckdb.arrow_coll__GT_clj(v,depth);
+} else {
+return bb_web_ds_tools.runtime.duckdb.arrow_obj__GT_clj(v,depth);
 
 }
 }
@@ -204,12 +270,10 @@ return v;
 }
 }
 }
-}
-}
-}
-}
-}
-});
+}));
+
+(bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$lang$maxFixedArity = 2);
+
 /**
  * Extracts column keywords, column names, and converted CLJS row maps from an
  * Apache Arrow Table into `{:columns :column-names :rows :row-count :elapsed-ms}`.
@@ -233,7 +297,7 @@ return cljs.core.fn_QMARK_((row["toJSON"]));
 return and__5160__auto__;
 }
 })())?cljs.core.js_invoke(row,"toJSON"):row);
-return bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj(json_obj);
+return bb_web_ds_tools.runtime.duckdb.arrow_value__GT_clj.cljs$core$IFn$_invoke$arity$1(json_obj);
 }),raw_rows);
 return new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"columns","columns",1998437288),cols,new cljs.core.Keyword(null,"column-names","column-names",1982574647),col_names,new cljs.core.Keyword(null,"rows","rows",850049680),rows,new cljs.core.Keyword(null,"row-count","row-count",1060167988),cljs.core.count(rows),new cljs.core.Keyword(null,"elapsed-ms","elapsed-ms",436005978),elapsed_ms], null);
 }
@@ -270,7 +334,7 @@ cljs.core.reset_BANG_(bb_web_ds_tools.runtime.duckdb.worker_object_url,null);
 
 if((((typeof URL !== 'undefined')) && (cljs.core.fn_QMARK_(bb_web_ds_tools.runtime.duckdb.goog$module$goog$object.get(URL,"revokeObjectURL"))))){
 try{return URL.revokeObjectURL(url);
-}catch (e49655){var _ = e49655;
+}catch (e35691){var _ = e35691;
 return null;
 }} else {
 return null;
@@ -312,8 +376,8 @@ return (new ConsoleLogger(warn_level));
  * and `:skip-instantiate?` for testing or custom hosting.
  */
 bb_web_ds_tools.runtime.duckdb.init_BANG_ = (function bb_web_ds_tools$runtime$duckdb$init_BANG_(var_args){
-var G__49657 = arguments.length;
-switch (G__49657) {
+var G__35700 = arguments.length;
+switch (G__35700) {
 case 0:
 return bb_web_ds_tools.runtime.duckdb.init_BANG_.cljs$core$IFn$_invoke$arity$0();
 
@@ -383,7 +447,7 @@ return and__5160__auto__;
 }
 })())){
 try{cljs.core.js_invoke(worker,"terminate");
-}catch (e49660){var __49692 = e49660;
+}catch (e35712){var __35837 = e35712;
 }} else {
 }
 
@@ -412,10 +476,10 @@ return p;
  * Executes a SQL query on DuckDB-WASM and resolves to an `arrow-table->result` map.
  */
 bb_web_ds_tools.runtime.duckdb.query_BANG_ = (function bb_web_ds_tools$runtime$duckdb$query_BANG_(sql){
-return bb_web_ds_tools.runtime.duckdb.init_BANG_.cljs$core$IFn$_invoke$arity$0().then((function (p__49661){
-var map__49662 = p__49661;
-var map__49662__$1 = cljs.core.__destructure_map(map__49662);
-var conn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49662__$1,new cljs.core.Keyword(null,"conn","conn",278309663));
+return bb_web_ds_tools.runtime.duckdb.init_BANG_.cljs$core$IFn$_invoke$arity$0().then((function (p__35717){
+var map__35718 = p__35717;
+var map__35718__$1 = cljs.core.__destructure_map(map__35718);
+var conn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35718__$1,new cljs.core.Keyword(null,"conn","conn",278309663));
 var t0 = bb_web_ds_tools.runtime.duckdb.now_ms();
 return cljs.core.js_invoke.cljs$core$IFn$_invoke$arity$variadic(conn,"query",cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([sql], 0)).then((function (table){
 return bb_web_ds_tools.runtime.duckdb.arrow_table__GT_result(table,(bb_web_ds_tools.runtime.duckdb.now_ms() - t0));
@@ -427,11 +491,11 @@ var safe_name = bb_web_ds_tools.runtime.duckdb.sanitize_table_name(table_name);
 var fname = (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(safe_name)+"."+cljs.core.str.cljs$core$IFn$_invoke$arity$1(ext));
 var quoted_t = bb_web_ds_tools.runtime.duckdb.quote_ident(safe_name);
 var t0 = bb_web_ds_tools.runtime.duckdb.now_ms();
-return bb_web_ds_tools.runtime.duckdb.init_BANG_.cljs$core$IFn$_invoke$arity$0().then((function (p__49664){
-var map__49665 = p__49664;
-var map__49665__$1 = cljs.core.__destructure_map(map__49665);
-var db = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49665__$1,new cljs.core.Keyword(null,"db","db",993250759));
-var conn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49665__$1,new cljs.core.Keyword(null,"conn","conn",278309663));
+return bb_web_ds_tools.runtime.duckdb.init_BANG_.cljs$core$IFn$_invoke$arity$0().then((function (p__35723){
+var map__35724 = p__35723;
+var map__35724__$1 = cljs.core.__destructure_map(map__35724);
+var db = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35724__$1,new cljs.core.Keyword(null,"db","db",993250759));
+var conn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35724__$1,new cljs.core.Keyword(null,"conn","conn",278309663));
 return cljs.core.js_invoke.cljs$core$IFn$_invoke$arity$variadic(db,"registerFileText",cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([fname,(function (){var or__5162__auto__ = text;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
@@ -496,8 +560,8 @@ return "[]";
  * Strips `:_uuid`, serializes CLJS row maps to JSON, and registers them in DuckDB.
  */
 bb_web_ds_tools.runtime.duckdb.register_rows_BANG_ = (function bb_web_ds_tools$runtime$duckdb$register_rows_BANG_(table_name,rows){
-var clean_rows = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__49667_SHARP_){
-return cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(p1__49667_SHARP_,new cljs.core.Keyword(null,"_uuid","_uuid",797900280));
+var clean_rows = cljs.core.mapv.cljs$core$IFn$_invoke$arity$2((function (p1__35761_SHARP_){
+return cljs.core.dissoc.cljs$core$IFn$_invoke$arity$2(p1__35761_SHARP_,new cljs.core.Keyword(null,"_uuid","_uuid",797900280));
 }),(function (){var or__5162__auto__ = rows;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
@@ -522,10 +586,10 @@ return bb_web_ds_tools.runtime.duckdb.register_json_BANG_(table_name,JSON.string
  * `{:page-data :total-rows :columns :elapsed-ms}`.
  */
 bb_web_ds_tools.runtime.duckdb.query_page_BANG_ = (function bb_web_ds_tools$runtime$duckdb$query_page_BANG_(opts){
-var map__49668 = bb_web_ds_tools.runtime.duckdb.build_page_query(opts);
-var map__49668__$1 = cljs.core.__destructure_map(map__49668);
-var data_sql = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49668__$1,new cljs.core.Keyword(null,"data-sql","data-sql",1472239065));
-var count_sql = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49668__$1,new cljs.core.Keyword(null,"count-sql","count-sql",-574031723));
+var map__35770 = bb_web_ds_tools.runtime.duckdb.build_page_query(opts);
+var map__35770__$1 = cljs.core.__destructure_map(map__35770);
+var data_sql = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35770__$1,new cljs.core.Keyword(null,"data-sql","data-sql",1472239065));
+var count_sql = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35770__$1,new cljs.core.Keyword(null,"count-sql","count-sql",-574031723));
 var t0 = bb_web_ds_tools.runtime.duckdb.now_ms();
 return bb_web_ds_tools.runtime.duckdb.query_BANG_(count_sql).then((function (count_res){
 var first_row = cljs.core.first(new cljs.core.Keyword(null,"rows","rows",850049680).cljs$core$IFn$_invoke$arity$1(count_res));
@@ -557,10 +621,10 @@ return bb_web_ds_tools.runtime.duckdb.query_BANG_((""+"SUMMARIZE "+cljs.core.str
  * into DuckDB-WASM.
  */
 bb_web_ds_tools.runtime.duckdb.sync_datasets_BANG_ = (function bb_web_ds_tools$runtime$duckdb$sync_datasets_BANG_(datasets_map){
-var entries = cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentVector.EMPTY,cljs.core.keep.cljs$core$IFn$_invoke$arity$1((function (p__49672){
-var vec__49673 = p__49672;
-var id = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__49673,(0),null);
-var ds = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__49673,(1),null);
+var entries = cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.PersistentVector.EMPTY,cljs.core.keep.cljs$core$IFn$_invoke$arity$1((function (p__35779){
+var vec__35780 = p__35779;
+var id = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35780,(0),null);
+var ds = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35780,(1),null);
 if(((cljs.core.map_QMARK_(ds)) && (((cljs.core.sequential_QMARK_(new cljs.core.Keyword(null,"data","data",-232669377).cljs$core$IFn$_invoke$arity$1(ds))) && (cljs.core.seq(new cljs.core.Keyword(null,"data","data",-232669377).cljs$core$IFn$_invoke$arity$1(ds))))))){
 var tname = (((!(clojure.string.blank_QMARK_((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1((function (){var or__5162__auto__ = new cljs.core.Keyword(null,"name","name",1843675177).cljs$core$IFn$_invoke$arity$1(ds);
 if(cljs.core.truth_(or__5162__auto__)){
@@ -581,10 +645,10 @@ return cljs.core.PersistentArrayMap.EMPTY;
 }
 })());
 return bb_web_ds_tools.runtime.duckdb.init_BANG_.cljs$core$IFn$_invoke$arity$0().then((function (_){
-return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (p,p__49681){
-var vec__49682 = p__49681;
-var tname = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__49682,(0),null);
-var rows = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__49682,(1),null);
+return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (p,p__35783){
+var vec__35784 = p__35783;
+var tname = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35784,(0),null);
+var rows = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__35784,(1),null);
 return p.then((function (acc){
 return bb_web_ds_tools.runtime.duckdb.register_rows_BANG_(tname,rows).then((function (info){
 return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(acc,info);
@@ -598,11 +662,11 @@ return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(acc,info);
  * revokes any lingering Blob URL, and resets state to `:idle`.
  */
 bb_web_ds_tools.runtime.duckdb.terminate_BANG_ = (function bb_web_ds_tools$runtime$duckdb$terminate_BANG_(){
-var map__49685 = cljs.core.deref(bb_web_ds_tools.runtime.duckdb.state);
-var map__49685__$1 = cljs.core.__destructure_map(map__49685);
-var conn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49685__$1,new cljs.core.Keyword(null,"conn","conn",278309663));
-var db = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49685__$1,new cljs.core.Keyword(null,"db","db",993250759));
-var worker = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__49685__$1,new cljs.core.Keyword(null,"worker","worker",938239996));
+var map__35790 = cljs.core.deref(bb_web_ds_tools.runtime.duckdb.state);
+var map__35790__$1 = cljs.core.__destructure_map(map__35790);
+var conn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35790__$1,new cljs.core.Keyword(null,"conn","conn",278309663));
+var db = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35790__$1,new cljs.core.Keyword(null,"db","db",993250759));
+var worker = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__35790__$1,new cljs.core.Keyword(null,"worker","worker",938239996));
 cljs.core.reset_BANG_(bb_web_ds_tools.runtime.duckdb.pending_init,null);
 
 bb_web_ds_tools.runtime.duckdb.revoke_worker_url_BANG_();
@@ -638,7 +702,7 @@ return and__5160__auto__;
 }
 })())){
 try{cljs.core.js_invoke(worker,"terminate");
-}catch (e49686){var __49698__$1 = e49686;
+}catch (e35792){var __35856__$1 = e35792;
 }} else {
 }
 

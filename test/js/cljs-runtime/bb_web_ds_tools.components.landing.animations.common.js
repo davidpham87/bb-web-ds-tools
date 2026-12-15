@@ -56,13 +56,13 @@ bb_web_ds_tools.components.landing.animations.common.clear_rect = bb_web_ds_tool
  *   Returns:
  *  map: {:stop! (fn []) :redraw! (fn [])}
  */
-bb_web_ds_tools.components.landing.animations.common.start_managed_loop_BANG_ = (function bb_web_ds_tools$components$landing$animations$common$start_managed_loop_BANG_(p__65957){
-var map__65958 = p__65957;
-var map__65958__$1 = cljs.core.__destructure_map(map__65958);
-var canvas = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65958__$1,new cljs.core.Keyword(null,"canvas","canvas",-1798817489));
-var on_frame = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65958__$1,new cljs.core.Keyword(null,"on-frame","on-frame",1656727698));
-var target_fps = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65958__$1,new cljs.core.Keyword(null,"target-fps","target-fps",-1759291412));
-var static_time = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__65958__$1,new cljs.core.Keyword(null,"static-time","static-time",1742801602),(1500));
+bb_web_ds_tools.components.landing.animations.common.start_managed_loop_BANG_ = (function bb_web_ds_tools$components$landing$animations$common$start_managed_loop_BANG_(p__41448){
+var map__41450 = p__41448;
+var map__41450__$1 = cljs.core.__destructure_map(map__41450);
+var canvas = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__41450__$1,new cljs.core.Keyword(null,"canvas","canvas",-1798817489));
+var on_frame = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__41450__$1,new cljs.core.Keyword(null,"on-frame","on-frame",1656727698));
+var target_fps = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__41450__$1,new cljs.core.Keyword(null,"target-fps","target-fps",-1759291412));
+var static_time = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__41450__$1,new cljs.core.Keyword(null,"static-time","static-time",1742801602),(1500));
 var raf_id = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null);
 var disposed_QMARK_ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(false);
 var in_view_QMARK_ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(true);

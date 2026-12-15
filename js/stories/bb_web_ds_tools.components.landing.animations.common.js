@@ -29,13 +29,10 @@ var edamame=$CLJS.edamame || ($CLJS.edamame = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution = {});
-var datascript=$CLJS.datascript || ($CLJS.datascript = {});
 var module$shadow_js_shim_module$$bokuweb$zstd_wasm=$CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm || ($CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm = {});
 var malli=$CLJS.malli || ($CLJS.malli = {});
 var module$shadow_js_shim_module$$duckdb$duckdb_wasm=$CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm || ($CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm = {});
-var me=$CLJS.me || ($CLJS.me = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api = {});
-var extend_clj=$CLJS.extend_clj || ($CLJS.extend_clj = {});
 var com=$CLJS.com || ($CLJS.com = {});
 
 $CLJS.SHADOW_ENV.setLoaded("bb_web_ds_tools.components.landing.animations.common.js");
@@ -94,13 +91,13 @@ bb_web_ds_tools.components.landing.animations.common.clear_rect = bb_web_ds_tool
  *   Returns:
  *  map: {:stop! (fn []) :redraw! (fn [])}
  */
-bb_web_ds_tools.components.landing.animations.common.start_managed_loop_BANG_ = (function bb_web_ds_tools$components$landing$animations$common$start_managed_loop_BANG_(p__25368){
-var map__25369 = p__25368;
-var map__25369__$1 = cljs.core.__destructure_map(map__25369);
-var canvas = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__25369__$1,new cljs.core.Keyword(null,"canvas","canvas",-1798817489));
-var on_frame = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__25369__$1,new cljs.core.Keyword(null,"on-frame","on-frame",1656727698));
-var target_fps = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__25369__$1,new cljs.core.Keyword(null,"target-fps","target-fps",-1759291412));
-var static_time = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__25369__$1,new cljs.core.Keyword(null,"static-time","static-time",1742801602),(1500));
+bb_web_ds_tools.components.landing.animations.common.start_managed_loop_BANG_ = (function bb_web_ds_tools$components$landing$animations$common$start_managed_loop_BANG_(p__21061){
+var map__21062 = p__21061;
+var map__21062__$1 = cljs.core.__destructure_map(map__21062);
+var canvas = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__21062__$1,new cljs.core.Keyword(null,"canvas","canvas",-1798817489));
+var on_frame = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__21062__$1,new cljs.core.Keyword(null,"on-frame","on-frame",1656727698));
+var target_fps = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__21062__$1,new cljs.core.Keyword(null,"target-fps","target-fps",-1759291412));
+var static_time = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__21062__$1,new cljs.core.Keyword(null,"static-time","static-time",1742801602),(1500));
 var raf_id = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null);
 var disposed_QMARK_ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(false);
 var in_view_QMARK_ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(true);

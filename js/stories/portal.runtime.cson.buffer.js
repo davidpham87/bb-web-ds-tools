@@ -27,13 +27,10 @@ var edamame=$CLJS.edamame || ($CLJS.edamame = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution = {});
-var datascript=$CLJS.datascript || ($CLJS.datascript = {});
 var module$shadow_js_shim_module$$bokuweb$zstd_wasm=$CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm || ($CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm = {});
 var malli=$CLJS.malli || ($CLJS.malli = {});
 var module$shadow_js_shim_module$$duckdb$duckdb_wasm=$CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm || ($CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm = {});
-var me=$CLJS.me || ($CLJS.me = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api = {});
-var extend_clj=$CLJS.extend_clj || ($CLJS.extend_clj = {});
 var com=$CLJS.com || ($CLJS.com = {});
 
 $CLJS.SHADOW_ENV.setLoaded("portal.runtime.cson.buffer.js");
@@ -56,34 +53,34 @@ portal.runtime.cson.buffer.__GT_reader = (function portal$runtime$cson$buffer$__
 return portal.runtime.cson.buffer.shifter(JSON.parse(data));
 });
 portal.runtime.cson.buffer.push_null = (function portal$runtime$cson$buffer$push_null(buffer){
-var G__49893 = buffer;
-G__49893.push(null);
+var G__49788 = buffer;
+G__49788.push(null);
 
-return G__49893;
+return G__49788;
 });
 portal.runtime.cson.buffer.push_bool = (function portal$runtime$cson$buffer$push_bool(buffer,value){
-var G__49895 = buffer;
-G__49895.push(value);
+var G__49789 = buffer;
+G__49789.push(value);
 
-return G__49895;
+return G__49789;
 });
 portal.runtime.cson.buffer.push_long = (function portal$runtime$cson$buffer$push_long(buffer,value){
-var G__49897 = buffer;
-G__49897.push(value);
+var G__49790 = buffer;
+G__49790.push(value);
 
-return G__49897;
+return G__49790;
 });
 portal.runtime.cson.buffer.push_double = (function portal$runtime$cson$buffer$push_double(buffer,value){
-var G__49898 = buffer;
-G__49898.push(value);
+var G__49791 = buffer;
+G__49791.push(value);
 
-return G__49898;
+return G__49791;
 });
 portal.runtime.cson.buffer.push_string = (function portal$runtime$cson$buffer$push_string(buffer,value){
-var G__49899 = buffer;
-G__49899.push(value);
+var G__49792 = buffer;
+G__49792.push(value);
 
-return G__49899;
+return G__49792;
 });
 portal.runtime.cson.buffer.push_value = (function portal$runtime$cson$buffer$push_value(buffer,value){
 if((value == null)){
@@ -127,9 +124,9 @@ portal.runtime.cson.buffer.next_value = (function portal$runtime$cson$buffer$nex
 return portal.runtime.cson.buffer._shift(buffer);
 });
 portal.runtime.cson.buffer.with_buffer = (function portal$runtime$cson$buffer$with_buffer(f,value){
-return JSON.stringify((function (){var G__49908 = (new Array());
-var G__49909 = value;
-return (f.cljs$core$IFn$_invoke$arity$2 ? f.cljs$core$IFn$_invoke$arity$2(G__49908,G__49909) : f.call(null,G__49908,G__49909));
+return JSON.stringify((function (){var G__49801 = (new Array());
+var G__49802 = value;
+return (f.cljs$core$IFn$_invoke$arity$2 ? f.cljs$core$IFn$_invoke$arity$2(G__49801,G__49802) : f.call(null,G__49801,G__49802));
 })());
 });
 

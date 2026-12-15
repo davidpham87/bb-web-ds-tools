@@ -28,13 +28,10 @@ var edamame=$CLJS.edamame || ($CLJS.edamame = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution = {});
-var datascript=$CLJS.datascript || ($CLJS.datascript = {});
 var module$shadow_js_shim_module$$bokuweb$zstd_wasm=$CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm || ($CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm = {});
 var malli=$CLJS.malli || ($CLJS.malli = {});
 var module$shadow_js_shim_module$$duckdb$duckdb_wasm=$CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm || ($CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm = {});
-var me=$CLJS.me || ($CLJS.me = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api = {});
-var extend_clj=$CLJS.extend_clj || ($CLJS.extend_clj = {});
 var com=$CLJS.com || ($CLJS.com = {});
 
 $CLJS.SHADOW_ENV.setLoaded("bb_web_ds_tools.components.landing.animations.vega_lite.js");
@@ -70,12 +67,12 @@ var n__5762__auto__ = (3);
 var i = (0);
 while(true){
 if((i < n__5762__auto__)){
-var h_25641 = ((50) + (i * (30)));
-var x_25642 = (start_x + (i * (bar_w + gap)));
-ctx.fillRect(x_25642,(cy - (h_25641 - (50))),bar_w,h_25641);
+var h_21371 = ((50) + (i * (30)));
+var x_21372 = (start_x + (i * (bar_w + gap)));
+ctx.fillRect(x_21372,(cy - (h_21371 - (50))),bar_w,h_21371);
 
-var G__25643 = (i + (1));
-i = G__25643;
+var G__21373 = (i + (1));
+i = G__21373;
 continue;
 } else {
 return null;
@@ -96,22 +93,22 @@ var alpha = (((local_t > (1500)))?(1.0 - ((local_t - (1500)) / (500))):1.0);
 
 ctx.beginPath();
 
-var points_25644 = (10);
-var step_25645 = (w / points_25644);
-var n__5762__auto___25646 = points_25644;
-var i_25647 = (0);
+var points_21374 = (10);
+var step_21375 = (w / points_21374);
+var n__5762__auto___21376 = points_21374;
+var i_21377 = (0);
 while(true){
-if((i_25647 < n__5762__auto___25646)){
-var x_25648 = (i_25647 * step_25645);
-var y_25649 = (cy + ((60) * Math.sin((i_25647 * 0.8))));
-if((i_25647 === (0))){
-ctx.moveTo(x_25648,y_25649);
+if((i_21377 < n__5762__auto___21376)){
+var x_21378 = (i_21377 * step_21375);
+var y_21379 = (cy + ((60) * Math.sin((i_21377 * 0.8))));
+if((i_21377 === (0))){
+ctx.moveTo(x_21378,y_21379);
 } else {
-ctx.lineTo(x_25648,y_25649);
+ctx.lineTo(x_21378,y_21379);
 }
 
-var G__25650 = (i_25647 + (1));
-i_25647 = G__25650;
+var G__21380 = (i_21377 + (1));
+i_21377 = G__21380;
 continue;
 } else {
 }
@@ -132,16 +129,16 @@ var n__5762__auto__ = (20);
 var i = (0);
 while(true){
 if((i < n__5762__auto__)){
-var x_25651 = ((cljs.core.mod((i * (123)),w)) + (- (w / (2))));
-var y_25652 = ((cljs.core.mod((i * (456)),h)) + (- (h / (2))));
+var x_21381 = ((cljs.core.mod((i * (123)),w)) + (- (w / (2))));
+var y_21382 = ((cljs.core.mod((i * (456)),h)) + (- (h / (2))));
 ctx.beginPath();
 
 ctx.arc((cx + (Math.cos(i) * (i * (5)))),(cy + (Math.sin(i) * (i * (3)))),(5),(0),(Math.PI * (2)));
 
 ctx.fill();
 
-var G__25653 = (i + (1));
-i = G__25653;
+var G__21383 = (i + (1));
+i = G__21383;
 continue;
 } else {
 return null;

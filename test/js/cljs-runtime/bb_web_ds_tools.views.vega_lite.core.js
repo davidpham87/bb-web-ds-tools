@@ -29,7 +29,7 @@ cljs.core.reset_BANG_(embed_handle_atom,null);
 
 if(cljs.core.truth_(res.finalize)){
 try{return res.finalize();
-}catch (e65641){var _ = e65641;
+}catch (e41174){var _ = e41174;
 return null;
 }} else {
 return null;
@@ -78,20 +78,20 @@ bb_web_ds_tools.views.vega_lite.core.vega_viz = (function bb_web_ds_tools$views$
 var el_ref = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null);
 var embed_handle = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null);
 return reagent.core.create_class.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"display-name","display-name",694513143),"vega-viz",new cljs.core.Keyword(null,"component-did-mount","component-did-mount",-1126910518),(function (this$){
-var map__65643 = reagent.core.props(this$);
-var map__65643__$1 = cljs.core.__destructure_map(map__65643);
-var spec_edn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65643__$1,new cljs.core.Keyword(null,"spec-edn","spec-edn",-357661522));
-var data = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65643__$1,new cljs.core.Keyword(null,"data","data",-232669377));
+var map__41188 = reagent.core.props(this$);
+var map__41188__$1 = cljs.core.__destructure_map(map__41188);
+var spec_edn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__41188__$1,new cljs.core.Keyword(null,"spec-edn","spec-edn",-357661522));
+var data = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__41188__$1,new cljs.core.Keyword(null,"data","data",-232669377));
 return bb_web_ds_tools.views.vega_lite.core.render_vega(cljs.core.deref(el_ref),spec_edn,data,embed_handle);
-}),new cljs.core.Keyword(null,"component-did-update","component-did-update",-1468549173),(function (this$,p__65645){
-var vec__65646 = p__65645;
-var ___$1 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__65646,(0),null);
-var old_props = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__65646,(1),null);
-var map__65649 = reagent.core.props(this$);
-var map__65649__$1 = cljs.core.__destructure_map(map__65649);
-var new_props = map__65649__$1;
-var spec_edn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65649__$1,new cljs.core.Keyword(null,"spec-edn","spec-edn",-357661522));
-var data = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65649__$1,new cljs.core.Keyword(null,"data","data",-232669377));
+}),new cljs.core.Keyword(null,"component-did-update","component-did-update",-1468549173),(function (this$,p__41189){
+var vec__41190 = p__41189;
+var ___$1 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41190,(0),null);
+var old_props = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41190,(1),null);
+var map__41193 = reagent.core.props(this$);
+var map__41193__$1 = cljs.core.__destructure_map(map__41193);
+var new_props = map__41193__$1;
+var spec_edn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__41193__$1,new cljs.core.Keyword(null,"spec-edn","spec-edn",-357661522));
+var data = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__41193__$1,new cljs.core.Keyword(null,"data","data",-232669377));
 if(((cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"spec-edn","spec-edn",-357661522).cljs$core$IFn$_invoke$arity$1(old_props),spec_edn)) || (cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"data","data",-232669377).cljs$core$IFn$_invoke$arity$1(old_props),data)))){
 return bb_web_ds_tools.views.vega_lite.core.render_vega(cljs.core.deref(el_ref),spec_edn,data,embed_handle);
 } else {
@@ -102,8 +102,8 @@ bb_web_ds_tools.views.vega_lite.core.finalize_vega_BANG_(embed_handle);
 
 return cljs.core.reset_BANG_(el_ref,null);
 }),new cljs.core.Keyword(null,"reagent-render","reagent-render",-985383853),(function (___$1){
-return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"ref","ref",1289896967),(function (p1__65642_SHARP_){
-return cljs.core.reset_BANG_(el_ref,p1__65642_SHARP_);
+return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"ref","ref",1289896967),(function (p1__41187_SHARP_){
+return cljs.core.reset_BANG_(el_ref,p1__41187_SHARP_);
 }),new cljs.core.Keyword(null,"style","style",-496642736),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"width","width",-384071477),"100%",new cljs.core.Keyword(null,"height","height",1025178622),"100%"], null)], null)], null);
 })], null));
 });
@@ -112,14 +112,14 @@ return cljs.core.reset_BANG_(el_ref,p1__65642_SHARP_);
  */
 bb_web_ds_tools.views.vega_lite.core.native_dialog = (function bb_web_ds_tools$views$vega_lite$core$native_dialog(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___65900 = arguments.length;
-var i__5898__auto___65901 = (0);
+var len__5897__auto___41394 = arguments.length;
+var i__5898__auto___41395 = (0);
 while(true){
-if((i__5898__auto___65901 < len__5897__auto___65900)){
-args__5903__auto__.push((arguments[i__5898__auto___65901]));
+if((i__5898__auto___41395 < len__5897__auto___41394)){
+args__5903__auto__.push((arguments[i__5898__auto___41395]));
 
-var G__65902 = (i__5898__auto___65901 + (1));
-i__5898__auto___65901 = G__65902;
+var G__41403 = (i__5898__auto___41395 + (1));
+i__5898__auto___41395 = G__41403;
 continue;
 } else {
 }
@@ -130,13 +130,13 @@ var argseq__5904__auto__ = ((((1) < args__5903__auto__.length))?(new cljs.core.I
 return bb_web_ds_tools.views.vega_lite.core.native_dialog.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),argseq__5904__auto__);
 });
 
-(bb_web_ds_tools.views.vega_lite.core.native_dialog.cljs$core$IFn$_invoke$arity$variadic = (function (p__65657,_children){
-var map__65658 = p__65657;
-var map__65658__$1 = cljs.core.__destructure_map(map__65658);
-var open_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65658__$1,new cljs.core.Keyword(null,"open?","open?",1238443125));
-var title_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65658__$1,new cljs.core.Keyword(null,"title-id","title-id",-1819439594));
-var on_close = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65658__$1,new cljs.core.Keyword(null,"on-close","on-close",-761178394));
-var class$ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65658__$1,new cljs.core.Keyword(null,"class","class",-2030961996));
+(bb_web_ds_tools.views.vega_lite.core.native_dialog.cljs$core$IFn$_invoke$arity$variadic = (function (p__41206,_children){
+var map__41207 = p__41206;
+var map__41207__$1 = cljs.core.__destructure_map(map__41207);
+var open_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__41207__$1,new cljs.core.Keyword(null,"open?","open?",1238443125));
+var title_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__41207__$1,new cljs.core.Keyword(null,"title-id","title-id",-1819439594));
+var on_close = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__41207__$1,new cljs.core.Keyword(null,"on-close","on-close",-761178394));
+var class$ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__41207__$1,new cljs.core.Keyword(null,"class","class",-2030961996));
 var dialog_ref = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null);
 var sync_open_BANG_ = (function (is_open_QMARK_){
 var temp__5825__auto__ = cljs.core.deref(dialog_ref);
@@ -172,15 +172,15 @@ return sync_open_BANG_(new cljs.core.Keyword(null,"open?","open?",1238443125).cl
 }),new cljs.core.Keyword(null,"component-did-update","component-did-update",-1468549173),(function (this$,_){
 return sync_open_BANG_(new cljs.core.Keyword(null,"open?","open?",1238443125).cljs$core$IFn$_invoke$arity$1(reagent.core.props(this$)));
 }),new cljs.core.Keyword(null,"reagent-render","reagent-render",-985383853),(function() { 
-var G__65909__delegate = function (p__65667,children){
-var map__65668 = p__65667;
-var map__65668__$1 = cljs.core.__destructure_map(map__65668);
-var open_QMARK___$1 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65668__$1,new cljs.core.Keyword(null,"open?","open?",1238443125));
-var title_id__$1 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65668__$1,new cljs.core.Keyword(null,"title-id","title-id",-1819439594));
-var on_close__$1 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65668__$1,new cljs.core.Keyword(null,"on-close","on-close",-761178394));
-var class$__$1 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65668__$1,new cljs.core.Keyword(null,"class","class",-2030961996));
-return cljs.core.into.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"dialog","dialog",1415150135),new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"ref","ref",1289896967),(function (p1__65654_SHARP_){
-return cljs.core.reset_BANG_(dialog_ref,p1__65654_SHARP_);
+var G__41404__delegate = function (p__41210,children){
+var map__41211 = p__41210;
+var map__41211__$1 = cljs.core.__destructure_map(map__41211);
+var open_QMARK___$1 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__41211__$1,new cljs.core.Keyword(null,"open?","open?",1238443125));
+var title_id__$1 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__41211__$1,new cljs.core.Keyword(null,"title-id","title-id",-1819439594));
+var on_close__$1 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__41211__$1,new cljs.core.Keyword(null,"on-close","on-close",-761178394));
+var class$__$1 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__41211__$1,new cljs.core.Keyword(null,"class","class",-2030961996));
+return cljs.core.into.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"dialog","dialog",1415150135),new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"ref","ref",1289896967),(function (p1__41203_SHARP_){
+return cljs.core.reset_BANG_(dialog_ref,p1__41203_SHARP_);
 }),new cljs.core.Keyword(null,"aria-labelledby","aria-labelledby",1817118667),title_id__$1,new cljs.core.Keyword(null,"on-close","on-close",-761178394),(function (){
 if(cljs.core.truth_(open_QMARK___$1)){
 return (on_close__$1.cljs$core$IFn$_invoke$arity$0 ? on_close__$1.cljs$core$IFn$_invoke$arity$0() : on_close__$1.call(null));
@@ -193,22 +193,22 @@ e.preventDefault();
 return (on_close__$1.cljs$core$IFn$_invoke$arity$0 ? on_close__$1.cljs$core$IFn$_invoke$arity$0() : on_close__$1.call(null));
 }),new cljs.core.Keyword(null,"class","class",-2030961996),(""+"m-auto p-6 rounded shadow-xl border w-full max-w-md backdrop:bg-black/60 "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_card)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_primary)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_default)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(class$__$1))], null)], null),children);
 };
-var G__65909 = function (p__65667,var_args){
+var G__41404 = function (p__41210,var_args){
 var children = null;
 if (arguments.length > 1) {
-var G__65923__i = 0, G__65923__a = new Array(arguments.length -  1);
-while (G__65923__i < G__65923__a.length) {G__65923__a[G__65923__i] = arguments[G__65923__i + 1]; ++G__65923__i;}
-  children = new cljs.core.IndexedSeq(G__65923__a,0,null);
+var G__41405__i = 0, G__41405__a = new Array(arguments.length -  1);
+while (G__41405__i < G__41405__a.length) {G__41405__a[G__41405__i] = arguments[G__41405__i + 1]; ++G__41405__i;}
+  children = new cljs.core.IndexedSeq(G__41405__a,0,null);
 } 
-return G__65909__delegate.call(this,p__65667,children);};
-G__65909.cljs$lang$maxFixedArity = 1;
-G__65909.cljs$lang$applyTo = (function (arglist__65924){
-var p__65667 = cljs.core.first(arglist__65924);
-var children = cljs.core.rest(arglist__65924);
-return G__65909__delegate(p__65667,children);
+return G__41404__delegate.call(this,p__41210,children);};
+G__41404.cljs$lang$maxFixedArity = 1;
+G__41404.cljs$lang$applyTo = (function (arglist__41406){
+var p__41210 = cljs.core.first(arglist__41406);
+var children = cljs.core.rest(arglist__41406);
+return G__41404__delegate(p__41210,children);
 });
-G__65909.cljs$core$IFn$_invoke$arity$variadic = G__65909__delegate;
-return G__65909;
+G__41404.cljs$core$IFn$_invoke$arity$variadic = G__41404__delegate;
+return G__41404;
 })()
 ], null));
 }));
@@ -216,11 +216,11 @@ return G__65909;
 (bb_web_ds_tools.views.vega_lite.core.native_dialog.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(bb_web_ds_tools.views.vega_lite.core.native_dialog.cljs$lang$applyTo = (function (seq65655){
-var G__65656 = cljs.core.first(seq65655);
-var seq65655__$1 = cljs.core.next(seq65655);
+(bb_web_ds_tools.views.vega_lite.core.native_dialog.cljs$lang$applyTo = (function (seq41204){
+var G__41205 = cljs.core.first(seq41204);
+var seq41204__$1 = cljs.core.next(seq41204);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__65656,seq65655__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__41205,seq41204__$1);
 }));
 
 bb_web_ds_tools.views.vega_lite.core.save_config_modal = (function bb_web_ds_tools$views$vega_lite$core$save_config_modal(){
@@ -238,8 +238,8 @@ e.preventDefault();
 re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.vega-lite.events","save-config","bb-web-ds-tools.views.vega-lite.events/save-config",549818302),cljs.core.deref(name_input)], null));
 
 return cljs.core.reset_BANG_(open_QMARK_,false);
-})], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"label","label",1718410804),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"for","for",-1323786319),"vega-save-config-name",new cljs.core.Keyword(null,"class","class",-2030961996),(""+"block text-sm font-medium mb-1 "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_secondary))], null),"Config Name"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.input,new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"id","id",-1388402092),"vega-save-config-name",new cljs.core.Keyword(null,"class","class",-2030961996),"w-full text-sm",new cljs.core.Keyword(null,"placeholder","placeholder",-104873083),"Enter config name",new cljs.core.Keyword(null,"auto-focus","auto-focus",1250006231),true,new cljs.core.Keyword(null,"value","value",305978217),cljs.core.deref(name_input),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__65670_SHARP_){
-return cljs.core.reset_BANG_(name_input,p1__65670_SHARP_.target.value);
+})], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"label","label",1718410804),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"for","for",-1323786319),"vega-save-config-name",new cljs.core.Keyword(null,"class","class",-2030961996),(""+"block text-sm font-medium mb-1 "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_secondary))], null),"Config Name"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.input,new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"id","id",-1388402092),"vega-save-config-name",new cljs.core.Keyword(null,"class","class",-2030961996),"w-full text-sm",new cljs.core.Keyword(null,"placeholder","placeholder",-104873083),"Enter config name",new cljs.core.Keyword(null,"auto-focus","auto-focus",1250006231),true,new cljs.core.Keyword(null,"value","value",305978217),cljs.core.deref(name_input),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__41215_SHARP_){
+return cljs.core.reset_BANG_(name_input,p1__41215_SHARP_.target.value);
 })], null)], null)], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex justify-end gap-2"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"sm","sm",-1402575065),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
 return cljs.core.reset_BANG_(open_QMARK_,false);
 })], null),"Cancel"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"type","type",1174270348),"submit",new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"sm","sm",-1402575065),new cljs.core.Keyword(null,"variant","variant",-424354234),new cljs.core.Keyword(null,"primary","primary",817773892)], null),"Save"], null)], null)], null)], null)], null);
@@ -264,24 +264,24 @@ return bb_web_ds_tools.views.vega_lite.core.load_example(new cljs.core.Keyword(n
 return bb_web_ds_tools.views.vega_lite.core.load_example(new cljs.core.Keyword(null,"edn","edn",1317840885),new cljs.core.Keyword(null,"row-maps","row-maps",-2115135284));
 })], null),"EDN Maps"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"sm","sm",-1402575065),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
 return bb_web_ds_tools.views.vega_lite.core.load_example(new cljs.core.Keyword(null,"edn","edn",1317840885),new cljs.core.Keyword(null,"columnar","columnar",-1122999701));
-})], null),"EDN Col"], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"relative ml-auto"], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"sm","sm",-1402575065),new cljs.core.Keyword(null,"popovertarget","popovertarget",2018537531),popover_id,new cljs.core.Keyword(null,"aria-controls","aria-controls",-1872379154),popover_id,new cljs.core.Keyword(null,"class","class",-2030961996),"border-dashed border-white/50"], null),"Import Dataset ",new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"aria-hidden","aria-hidden",399337029),"true"], null),"\u25BC"], null)], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"id","id",-1388402092),popover_id,new cljs.core.Keyword(null,"popover","popover",-1809582136),"auto",new cljs.core.Keyword(null,"class","class",-2030961996),(""+"m-auto "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_input)+" border "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_default)+" p-1 rounded shadow-lg z-50 w-56 max-h-60 overflow-y-auto")], null),((cljs.core.seq(datasets))?new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex flex-col gap-0.5"], null),(function (){var iter__5649__auto__ = (function bb_web_ds_tools$views$vega_lite$core$data_tab_content_$_iter__65680(s__65681){
+})], null),"EDN Col"], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"relative ml-auto"], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"sm","sm",-1402575065),new cljs.core.Keyword(null,"popovertarget","popovertarget",2018537531),popover_id,new cljs.core.Keyword(null,"aria-controls","aria-controls",-1872379154),popover_id,new cljs.core.Keyword(null,"class","class",-2030961996),"border-dashed border-white/50"], null),"Import Dataset ",new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"aria-hidden","aria-hidden",399337029),"true"], null),"\u25BC"], null)], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"id","id",-1388402092),popover_id,new cljs.core.Keyword(null,"popover","popover",-1809582136),"auto",new cljs.core.Keyword(null,"class","class",-2030961996),(""+"m-auto "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_input)+" border "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_default)+" p-1 rounded shadow-lg z-50 w-56 max-h-60 overflow-y-auto")], null),((cljs.core.seq(datasets))?new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex flex-col gap-0.5"], null),(function (){var iter__5649__auto__ = (function bb_web_ds_tools$views$vega_lite$core$data_tab_content_$_iter__41220(s__41221){
 return (new cljs.core.LazySeq(null,(function (){
-var s__65681__$1 = s__65681;
+var s__41221__$1 = s__41221;
 while(true){
-var temp__5825__auto__ = cljs.core.seq(s__65681__$1);
+var temp__5825__auto__ = cljs.core.seq(s__41221__$1);
 if(temp__5825__auto__){
-var s__65681__$2 = temp__5825__auto__;
-if(cljs.core.chunked_seq_QMARK_(s__65681__$2)){
-var c__5647__auto__ = cljs.core.chunk_first(s__65681__$2);
+var s__41221__$2 = temp__5825__auto__;
+if(cljs.core.chunked_seq_QMARK_(s__41221__$2)){
+var c__5647__auto__ = cljs.core.chunk_first(s__41221__$2);
 var size__5648__auto__ = cljs.core.count(c__5647__auto__);
-var b__65683 = cljs.core.chunk_buffer(size__5648__auto__);
-if((function (){var i__65682 = (0);
+var b__41223 = cljs.core.chunk_buffer(size__5648__auto__);
+if((function (){var i__41222 = (0);
 while(true){
-if((i__65682 < size__5648__auto__)){
-var vec__65684 = cljs.core._nth(c__5647__auto__,i__65682);
-var id = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__65684,(0),null);
-var ds = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__65684,(1),null);
-cljs.core.chunk_append(b__65683,cljs.core.with_meta(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"button","button",1456579943),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"class","class",-2030961996),(""+"w-full text-left px-2 py-1.5 min-h-6 text-xs rounded "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_primary)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_item_hover)+" truncate focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"),new cljs.core.Keyword(null,"on-click","on-click",1632826543),((function (i__65682,vec__65684,id,ds,c__5647__auto__,size__5648__auto__,b__65683,s__65681__$2,temp__5825__auto__,data_input,format,datasets,popover_id){
+if((i__41222 < size__5648__auto__)){
+var vec__41225 = cljs.core._nth(c__5647__auto__,i__41222);
+var id = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41225,(0),null);
+var ds = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41225,(1),null);
+cljs.core.chunk_append(b__41223,cljs.core.with_meta(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"button","button",1456579943),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"class","class",-2030961996),(""+"w-full text-left px-2 py-1.5 min-h-6 text-xs rounded "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_primary)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_item_hover)+" truncate focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"),new cljs.core.Keyword(null,"on-click","on-click",1632826543),((function (i__41222,vec__41225,id,ds,c__5647__auto__,size__5648__auto__,b__41223,s__41221__$2,temp__5825__auto__,data_input,format,datasets,popover_id){
 return (function (){
 re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.vega-lite.events","import-dataset","bb-web-ds-tools.views.vega-lite.events/import-dataset",-1293640811),id], null));
 
@@ -296,11 +296,11 @@ return null;
 } else {
 return null;
 }
-});})(i__65682,vec__65684,id,ds,c__5647__auto__,size__5648__auto__,b__65683,s__65681__$2,temp__5825__auto__,data_input,format,datasets,popover_id))
+});})(i__41222,vec__41225,id,ds,c__5647__auto__,size__5648__auto__,b__41223,s__41221__$2,temp__5825__auto__,data_input,format,datasets,popover_id))
 ], null),new cljs.core.Keyword(null,"name","name",1843675177).cljs$core$IFn$_invoke$arity$1(ds)], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"key","key",-1516042587),id], null)));
 
-var G__65925 = (i__65682 + (1));
-i__65682 = G__65925;
+var G__41413 = (i__41222 + (1));
+i__41222 = G__41413;
 continue;
 } else {
 return true;
@@ -308,15 +308,15 @@ return true;
 break;
 }
 })()){
-return cljs.core.chunk_cons(cljs.core.chunk(b__65683),bb_web_ds_tools$views$vega_lite$core$data_tab_content_$_iter__65680(cljs.core.chunk_rest(s__65681__$2)));
+return cljs.core.chunk_cons(cljs.core.chunk(b__41223),bb_web_ds_tools$views$vega_lite$core$data_tab_content_$_iter__41220(cljs.core.chunk_rest(s__41221__$2)));
 } else {
-return cljs.core.chunk_cons(cljs.core.chunk(b__65683),null);
+return cljs.core.chunk_cons(cljs.core.chunk(b__41223),null);
 }
 } else {
-var vec__65689 = cljs.core.first(s__65681__$2);
-var id = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__65689,(0),null);
-var ds = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__65689,(1),null);
-return cljs.core.cons(cljs.core.with_meta(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"button","button",1456579943),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"class","class",-2030961996),(""+"w-full text-left px-2 py-1.5 min-h-6 text-xs rounded "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_primary)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_item_hover)+" truncate focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"),new cljs.core.Keyword(null,"on-click","on-click",1632826543),((function (vec__65689,id,ds,s__65681__$2,temp__5825__auto__,data_input,format,datasets,popover_id){
+var vec__41230 = cljs.core.first(s__41221__$2);
+var id = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41230,(0),null);
+var ds = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__41230,(1),null);
+return cljs.core.cons(cljs.core.with_meta(new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"button","button",1456579943),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"class","class",-2030961996),(""+"w-full text-left px-2 py-1.5 min-h-6 text-xs rounded "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_primary)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_item_hover)+" truncate focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"),new cljs.core.Keyword(null,"on-click","on-click",1632826543),((function (vec__41230,id,ds,s__41221__$2,temp__5825__auto__,data_input,format,datasets,popover_id){
 return (function (){
 re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.vega-lite.events","import-dataset","bb-web-ds-tools.views.vega-lite.events/import-dataset",-1293640811),id], null));
 
@@ -331,8 +331,8 @@ return null;
 } else {
 return null;
 }
-});})(vec__65689,id,ds,s__65681__$2,temp__5825__auto__,data_input,format,datasets,popover_id))
-], null),new cljs.core.Keyword(null,"name","name",1843675177).cljs$core$IFn$_invoke$arity$1(ds)], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"key","key",-1516042587),id], null)),bb_web_ds_tools$views$vega_lite$core$data_tab_content_$_iter__65680(cljs.core.rest(s__65681__$2)));
+});})(vec__41230,id,ds,s__41221__$2,temp__5825__auto__,data_input,format,datasets,popover_id))
+], null),new cljs.core.Keyword(null,"name","name",1843675177).cljs$core$IFn$_invoke$arity$1(ds)], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"key","key",-1516042587),id], null)),bb_web_ds_tools$views$vega_lite$core$data_tab_content_$_iter__41220(cljs.core.rest(s__41221__$2)));
 }
 } else {
 return null;
@@ -342,17 +342,17 @@ break;
 }),null,null));
 });
 return iter__5649__auto__(datasets);
-})()], null):new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"text-xs "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_muted)+" p-2")], null),"No datasets created."], null))], null)], null)], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex-grow relative"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.editor.monaco_editor,new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"value","value",305978217),data_input,new cljs.core.Keyword(null,"language","language",-1591107564),((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(format,new cljs.core.Keyword(null,"json","json",1279968570)))?"json":"clojure"),new cljs.core.Keyword(null,"options","options",99638489),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"rulers","rulers",756731282),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [(80)], null),new cljs.core.Keyword(null,"minimap","minimap",-1428643929),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"enabled","enabled",1195909756),false], null)], null),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__65677_SHARP_){
-return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.vega-lite.events","update-data-input","bb-web-ds-tools.views.vega-lite.events/update-data-input",1369440052),p1__65677_SHARP_], null));
+})()], null):new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"text-xs "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_muted)+" p-2")], null),"No datasets created."], null))], null)], null)], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex-grow relative"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.editor.monaco_editor,new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"value","value",305978217),data_input,new cljs.core.Keyword(null,"language","language",-1591107564),((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(format,new cljs.core.Keyword(null,"json","json",1279968570)))?"json":"clojure"),new cljs.core.Keyword(null,"options","options",99638489),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"rulers","rulers",756731282),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [(80)], null),new cljs.core.Keyword(null,"minimap","minimap",-1428643929),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"enabled","enabled",1195909756),false], null)], null),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__41218_SHARP_){
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.vega-lite.events","update-data-input","bb-web-ds-tools.views.vega-lite.events/update-data-input",1369440052),p1__41218_SHARP_], null));
 })], null)], null)], null)], null);
 });
 bb_web_ds_tools.views.vega_lite.core.config_tab_content = (function bb_web_ds_tools$views$vega_lite$core$config_tab_content(){
-var with_let65696 = reagent.ratom.with_let_values(new cljs.core.Keyword(null,"with-let65696","with-let65696",1948057731));
-var temp__5829__auto___65926 = reagent.ratom._STAR_ratom_context_STAR_;
-if((temp__5829__auto___65926 == null)){
+var with_let41245 = reagent.ratom.with_let_values(new cljs.core.Keyword(null,"with-let41245","with-let41245",358423669));
+var temp__5829__auto___41414 = reagent.ratom._STAR_ratom_context_STAR_;
+if((temp__5829__auto___41414 == null)){
 } else {
-var c__23895__auto___65927 = temp__5829__auto___65926;
-if((with_let65696.generation === c__23895__auto___65927.ratomGeneration)){
+var c__21670__auto___41415 = temp__5829__auto___41414;
+if((with_let41245.generation === c__21670__auto___41415.ratomGeneration)){
 if(reagent.debug.has_console){
 ((reagent.debug.tracking)?reagent.debug.track_console:console).error((""+"Warning: The same with-let is being used more "+"than once in the same reactive context."));
 } else {
@@ -360,12 +360,12 @@ if(reagent.debug.has_console){
 } else {
 }
 
-(with_let65696.generation = c__23895__auto___65927.ratomGeneration);
+(with_let41245.generation = c__21670__auto___41415.ratomGeneration);
 }
 
-var init65697 = (with_let65696.length === (0));
-var confirm_delete_QMARK_ = ((((init65697) || (cljs.core.not(with_let65696.hasOwnProperty((0))))))?(with_let65696[(0)] = reagent.core.atom.cljs$core$IFn$_invoke$arity$1(false)):(with_let65696[(0)]));
-var res65698 = (function (){var config_input = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.vega-lite.subs","config-input","bb-web-ds-tools.views.vega-lite.subs/config-input",120073368)], null)));
+var init41246 = (with_let41245.length === (0));
+var confirm_delete_QMARK_ = ((((init41246) || (cljs.core.not(with_let41245.hasOwnProperty((0))))))?(with_let41245[(0)] = reagent.core.atom.cljs$core$IFn$_invoke$arity$1(false)):(with_let41245[(0)]));
+var res41247 = (function (){var config_input = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.vega-lite.subs","config-input","bb-web-ds-tools.views.vega-lite.subs/config-input",120073368)], null)));
 var config_mode = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.vega-lite.subs","config-mode","bb-web-ds-tools.views.vega-lite.subs/config-mode",-220878037)], null)));
 var saved_configs = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.vega-lite.subs","saved-configs","bb-web-ds-tools.views.vega-lite.subs/saved-configs",-1955417371)], null)));
 var active_config_name = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.vega-lite.subs","active-config-name","bb-web-ds-tools.views.vega-lite.subs/active-config-name",1399037625)], null)));
@@ -392,17 +392,17 @@ return or__5162__auto__;
 } else {
 return "";
 }
-})(),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__65694_SHARP_){
-return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.vega-lite.events","load-config","bb-web-ds-tools.views.vega-lite.events/load-config",1873202338),p1__65694_SHARP_.target.value], null));
+})(),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__41243_SHARP_){
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.vega-lite.events","load-config","bb-web-ds-tools.views.vega-lite.events/load-config",1873202338),p1__41243_SHARP_.target.value], null));
 })], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"option","option",65132272),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"value","value",305978217),""], null),"Select Config..."], null)], null),cljs.core.map.cljs$core$IFn$_invoke$arity$1((function (name){
 return new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"option","option",65132272),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"key","key",-1516042587),name,new cljs.core.Keyword(null,"value","value",305978217),name], null),name], null);
 })),cljs.core.keys(saved_configs))], null):null),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.views.vega_lite.core.save_config_modal], null),((cljs.core.seq(active_config_name))?new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"sm","sm",-1402575065),new cljs.core.Keyword(null,"aria-label","aria-label",455891514),(""+"Delete config "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(active_config_name)),new cljs.core.Keyword(null,"title","title",636505583),(""+"Delete config "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(active_config_name)),new cljs.core.Keyword(null,"class","class",-2030961996),"text-red-400 !px-2 min-w-6 min-h-6",new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
 return cljs.core.reset_BANG_(confirm_delete_QMARK_,true);
-})], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.dustbin_icon,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"aria-hidden","aria-hidden",399337029),"true"], null)], null)], null):null)], null)], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex-grow relative"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.editor.monaco_editor,new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"value","value",305978217),config_input,new cljs.core.Keyword(null,"language","language",-1591107564),((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(config_mode,new cljs.core.Keyword(null,"json","json",1279968570)))?"json":"clojure"),new cljs.core.Keyword(null,"options","options",99638489),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"rulers","rulers",756731282),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [(80)], null),new cljs.core.Keyword(null,"minimap","minimap",-1428643929),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"enabled","enabled",1195909756),false], null)], null),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__65695_SHARP_){
-return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.vega-lite.events","set-config-input","bb-web-ds-tools.views.vega-lite.events/set-config-input",-195817504),p1__65695_SHARP_], null));
+})], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.dustbin_icon,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"aria-hidden","aria-hidden",399337029),"true"], null)], null)], null):null)], null)], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex-grow relative"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.editor.monaco_editor,new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"value","value",305978217),config_input,new cljs.core.Keyword(null,"language","language",-1591107564),((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(config_mode,new cljs.core.Keyword(null,"json","json",1279968570)))?"json":"clojure"),new cljs.core.Keyword(null,"options","options",99638489),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"rulers","rulers",756731282),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [(80)], null),new cljs.core.Keyword(null,"minimap","minimap",-1428643929),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"enabled","enabled",1195909756),false], null)], null),new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__41244_SHARP_){
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.vega-lite.events","set-config-input","bb-web-ds-tools.views.vega-lite.events/set-config-input",-195817504),p1__41244_SHARP_], null));
 })], null)], null)], null)], null);
 })();
-return res65698;
+return res41247;
 });
 bb_web_ds_tools.views.vega_lite.core.left_panel = (function bb_web_ds_tools$views$vega_lite$core$left_panel(){
 var active_left_tab = (function (){var or__5162__auto__ = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.vega-lite.subs","active-left-tab","bb-web-ds-tools.views.vega-lite.subs/active-left-tab",728986835)], null)));
@@ -412,11 +412,11 @@ return or__5162__auto__;
 return new cljs.core.Keyword(null,"data","data",-232669377);
 }
 })();
-return new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"h-1/2 md:h-full overflow-auto border-b md:border-b-0 md:border-r "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_main)+" w-full md:max-w-3xl flex-shrink-0")], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.layout.flex_col,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"h-full"], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex-grow overflow-hidden relative"], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.layout.flex_row,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"items-center gap-1"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.tabs.tabs,new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"tabs","tabs",-779855354),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"id","id",-1388402092),new cljs.core.Keyword(null,"data","data",-232669377),new cljs.core.Keyword(null,"label","label",1718410804),"Data"], null),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"id","id",-1388402092),new cljs.core.Keyword(null,"config","config",994861415),new cljs.core.Keyword(null,"label","label",1718410804),"Config"], null)], null),new cljs.core.Keyword(null,"active-tab-id","active-tab-id",1961631694),active_left_tab,new cljs.core.Keyword(null,"class","class",-2030961996),"border-b-0 bg-transparent px-0",new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__65726_SHARP_){
-return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.vega-lite.events","set-active-left-tab","bb-web-ds-tools.views.vega-lite.events/set-active-left-tab",-880549579),p1__65726_SHARP_], null));
-})], null)], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.help_button,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"href","href",-793805698),bb_web_ds_tools.components.navigation.get_wiki_url(new cljs.core.Keyword(null,"vega-lite","vega-lite",-650304770)),new cljs.core.Keyword(null,"title","title",636505583),"Help: Vega-Lite",new cljs.core.Keyword(null,"class","class",-2030961996),"!p-1 min-w-6 min-h-6 opacity-50 hover:opacity-100"], null)], null)], null),(function (){var G__65733 = active_left_tab;
-var G__65733__$1 = (((G__65733 instanceof cljs.core.Keyword))?G__65733.fqn:null);
-switch (G__65733__$1) {
+return new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"h-1/2 md:h-full overflow-auto border-b md:border-b-0 md:border-r "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_main)+" w-full md:max-w-3xl flex-shrink-0")], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.layout.flex_col,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"h-full"], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex-grow overflow-hidden relative"], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.layout.flex_row,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"items-center gap-1"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.tabs.tabs,new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"tabs","tabs",-779855354),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"id","id",-1388402092),new cljs.core.Keyword(null,"data","data",-232669377),new cljs.core.Keyword(null,"label","label",1718410804),"Data"], null),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"id","id",-1388402092),new cljs.core.Keyword(null,"config","config",994861415),new cljs.core.Keyword(null,"label","label",1718410804),"Config"], null)], null),new cljs.core.Keyword(null,"active-tab-id","active-tab-id",1961631694),active_left_tab,new cljs.core.Keyword(null,"class","class",-2030961996),"border-b-0 bg-transparent px-0",new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__41269_SHARP_){
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.vega-lite.events","set-active-left-tab","bb-web-ds-tools.views.vega-lite.events/set-active-left-tab",-880549579),p1__41269_SHARP_], null));
+})], null)], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.help_button,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"href","href",-793805698),bb_web_ds_tools.components.navigation.get_wiki_url(new cljs.core.Keyword(null,"vega-lite","vega-lite",-650304770)),new cljs.core.Keyword(null,"title","title",636505583),"Help: Vega-Lite",new cljs.core.Keyword(null,"class","class",-2030961996),"!p-1 min-w-6 min-h-6 opacity-50 hover:opacity-100"], null)], null)], null),(function (){var G__41270 = active_left_tab;
+var G__41270__$1 = (((G__41270 instanceof cljs.core.Keyword))?G__41270.fqn:null);
+switch (G__41270__$1) {
 case "data":
 return new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.views.vega_lite.core.data_tab_content], null);
 
@@ -433,12 +433,12 @@ return null;
 });
 bb_web_ds_tools.views.vega_lite.core.log_tab_content = (function bb_web_ds_tools$views$vega_lite$core$log_tab_content(){
 var logs = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.vega-lite.subs","logs","bb-web-ds-tools.views.vega-lite.subs/logs",1770003458)], null)));
-return new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"h-full w-full p-2 overflow-auto "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_page))], null),((cljs.core.seq(logs))?cljs.core.into.cljs$core$IFn$_invoke$arity$3(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"space-y-1"], null)], null),cljs.core.map_indexed.cljs$core$IFn$_invoke$arity$1((function (idx,p__65735){
-var map__65736 = p__65735;
-var map__65736__$1 = cljs.core.__destructure_map(map__65736);
-var type = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65736__$1,new cljs.core.Keyword(null,"type","type",1174270348));
-var text = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65736__$1,new cljs.core.Keyword(null,"text","text",-1790561697));
-var timestamp = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65736__$1,new cljs.core.Keyword(null,"timestamp","timestamp",579478971));
+return new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"h-full w-full p-2 overflow-auto "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_page))], null),((cljs.core.seq(logs))?cljs.core.into.cljs$core$IFn$_invoke$arity$3(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"space-y-1"], null)], null),cljs.core.map_indexed.cljs$core$IFn$_invoke$arity$1((function (idx,p__41281){
+var map__41282 = p__41281;
+var map__41282__$1 = cljs.core.__destructure_map(map__41282);
+var type = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__41282__$1,new cljs.core.Keyword(null,"type","type",1174270348));
+var text = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__41282__$1,new cljs.core.Keyword(null,"text","text",-1790561697));
+var timestamp = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__41282__$1,new cljs.core.Keyword(null,"timestamp","timestamp",579478971));
 return cljs.core.with_meta(new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"text-xs font-mono border-b "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_subtle)+" pb-1 [content-visibility:auto] [contain-intrinsic-size:auto_none_auto_32px]")], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"text-gray-500 mr-2"], null),timestamp.toLocaleTimeString()], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"span","span",1394872991),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(type,new cljs.core.Keyword(null,"error","error",-978969032)))?"text-red-400":"text-green-400")], null),text], null)], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"key","key",-1516042587),idx], null));
 })),logs):new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"text-xs text-gray-500"], null),"No logs available."], null))], null);
 });
@@ -476,12 +476,12 @@ return new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMP
 }
 });
 bb_web_ds_tools.views.vega_lite.core.right_panel = (function bb_web_ds_tools$views$vega_lite$core$right_panel(){
-var with_let65777 = reagent.ratom.with_let_values(new cljs.core.Keyword(null,"with-let65777","with-let65777",-27919331));
-var temp__5829__auto___65931 = reagent.ratom._STAR_ratom_context_STAR_;
-if((temp__5829__auto___65931 == null)){
+var with_let41329 = reagent.ratom.with_let_values(new cljs.core.Keyword(null,"with-let41329","with-let41329",-572155922));
+var temp__5829__auto___41447 = reagent.ratom._STAR_ratom_context_STAR_;
+if((temp__5829__auto___41447 == null)){
 } else {
-var c__23895__auto___65932 = temp__5829__auto___65931;
-if((with_let65777.generation === c__23895__auto___65932.ratomGeneration)){
+var c__21670__auto___41449 = temp__5829__auto___41447;
+if((with_let41329.generation === c__21670__auto___41449.ratomGeneration)){
 if(reagent.debug.has_console){
 ((reagent.debug.tracking)?reagent.debug.track_console:console).error((""+"Warning: The same with-let is being used more "+"than once in the same reactive context."));
 } else {
@@ -489,12 +489,12 @@ if(reagent.debug.has_console){
 } else {
 }
 
-(with_let65777.generation = c__23895__auto___65932.ratomGeneration);
+(with_let41329.generation = c__21670__auto___41449.ratomGeneration);
 }
 
-var init65778 = (with_let65777.length === (0));
-var show_data_table_QMARK_ = ((((init65778) || (cljs.core.not(with_let65777.hasOwnProperty((0))))))?(with_let65777[(0)] = reagent.core.atom.cljs$core$IFn$_invoke$arity$1(false)):(with_let65777[(0)]));
-var res65779 = (function (){var active_right_tab = (function (){var or__5162__auto__ = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.vega-lite.subs","active-right-tab","bb-web-ds-tools.views.vega-lite.subs/active-right-tab",810687396)], null)));
+var init41330 = (with_let41329.length === (0));
+var show_data_table_QMARK_ = ((((init41330) || (cljs.core.not(with_let41329.hasOwnProperty((0))))))?(with_let41329[(0)] = reagent.core.atom.cljs$core$IFn$_invoke$arity$1(false)):(with_let41329[(0)]));
+var res41331 = (function (){var active_right_tab = (function (){var or__5162__auto__ = cljs.core.deref(re_frame.core.subscribe.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.vega-lite.subs","active-right-tab","bb-web-ds-tools.views.vega-lite.subs/active-right-tab",810687396)], null)));
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
@@ -524,11 +524,11 @@ return null;
 }
 })();
 var row_count = ((cljs.core.sequential_QMARK_(parsed_data))?cljs.core.count(parsed_data):null);
-return new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"h-1/2 md:h-full overflow-auto flex-grow"], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.layout.flex_col,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"h-full"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.tabs.tabs,new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"tabs","tabs",-779855354),new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"id","id",-1388402092),new cljs.core.Keyword(null,"plot","plot",2086832225),new cljs.core.Keyword(null,"label","label",1718410804),"Plot"], null),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"id","id",-1388402092),new cljs.core.Keyword(null,"parsed","parsed",-819589156),new cljs.core.Keyword(null,"label","label",1718410804),"Parsed Data"], null),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"id","id",-1388402092),new cljs.core.Keyword(null,"schema","schema",-1582001791),new cljs.core.Keyword(null,"label","label",1718410804),"Schema"], null),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"id","id",-1388402092),new cljs.core.Keyword(null,"portal","portal",2002989957),new cljs.core.Keyword(null,"label","label",1718410804),"Portal"], null),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"id","id",-1388402092),new cljs.core.Keyword(null,"log","log",-1595516004),new cljs.core.Keyword(null,"label","label",1718410804),"Log"], null)], null),new cljs.core.Keyword(null,"active-tab-id","active-tab-id",1961631694),active_right_tab,new cljs.core.Keyword(null,"class","class",-2030961996),"border-b-0 bg-transparent px-0",new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__65776_SHARP_){
-return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.vega-lite.events","set-active-right-tab","bb-web-ds-tools.views.vega-lite.events/set-active-right-tab",688298150),p1__65776_SHARP_], null));
-})], null)], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex-grow overflow-hidden relative bg-white"], null),(function (){var G__65789 = active_right_tab;
-var G__65789__$1 = (((G__65789 instanceof cljs.core.Keyword))?G__65789.fqn:null);
-switch (G__65789__$1) {
+return new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"h-1/2 md:h-full overflow-auto flex-grow"], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.layout.flex_col,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"h-full"], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.tabs.tabs,new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"tabs","tabs",-779855354),new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"id","id",-1388402092),new cljs.core.Keyword(null,"plot","plot",2086832225),new cljs.core.Keyword(null,"label","label",1718410804),"Plot"], null),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"id","id",-1388402092),new cljs.core.Keyword(null,"parsed","parsed",-819589156),new cljs.core.Keyword(null,"label","label",1718410804),"Parsed Data"], null),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"id","id",-1388402092),new cljs.core.Keyword(null,"schema","schema",-1582001791),new cljs.core.Keyword(null,"label","label",1718410804),"Schema"], null),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"id","id",-1388402092),new cljs.core.Keyword(null,"portal","portal",2002989957),new cljs.core.Keyword(null,"label","label",1718410804),"Portal"], null),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"id","id",-1388402092),new cljs.core.Keyword(null,"log","log",-1595516004),new cljs.core.Keyword(null,"label","label",1718410804),"Log"], null)], null),new cljs.core.Keyword(null,"active-tab-id","active-tab-id",1961631694),active_right_tab,new cljs.core.Keyword(null,"class","class",-2030961996),"border-b-0 bg-transparent px-0",new cljs.core.Keyword(null,"on-change","on-change",-732046149),(function (p1__41312_SHARP_){
+return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.views.vega-lite.events","set-active-right-tab","bb-web-ds-tools.views.vega-lite.events/set-active-right-tab",688298150),p1__41312_SHARP_], null));
+})], null)], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex-grow overflow-hidden relative bg-white"], null),(function (){var G__41367 = active_right_tab;
+var G__41367__$1 = (((G__41367 instanceof cljs.core.Keyword))?G__41367.fqn:null);
+switch (G__41367__$1) {
 case "plot":
 return new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"h-full w-full overflow-auto p-2"], null),new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"mb-2 flex flex-wrap items-center gap-2"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.common.button,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"size","size",1098693007),new cljs.core.Keyword(null,"sm","sm",-1402575065),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
 if(cljs.core.truth_(parsed_config)){
@@ -549,20 +549,20 @@ return "Vega-Lite visualization";
 break;
 case "parsed":
 return new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"h-full w-full "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_page))], null),cljs.core.with_meta(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.editor.monaco_editor,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"value","value",305978217),(function (){var sb__5816__auto__ = (new goog.string.StringBuffer());
-var _STAR_print_newline_STAR__orig_val__65810_65935 = cljs.core._STAR_print_newline_STAR_;
-var _STAR_print_fn_STAR__orig_val__65811_65936 = cljs.core._STAR_print_fn_STAR_;
-var _STAR_print_newline_STAR__temp_val__65812_65937 = true;
-var _STAR_print_fn_STAR__temp_val__65813_65938 = (function (x__5817__auto__){
+var _STAR_print_newline_STAR__orig_val__41368_41464 = cljs.core._STAR_print_newline_STAR_;
+var _STAR_print_fn_STAR__orig_val__41369_41465 = cljs.core._STAR_print_fn_STAR_;
+var _STAR_print_newline_STAR__temp_val__41370_41466 = true;
+var _STAR_print_fn_STAR__temp_val__41371_41467 = (function (x__5817__auto__){
 return sb__5816__auto__.append(x__5817__auto__);
 });
-(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__temp_val__65812_65937);
+(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__temp_val__41370_41466);
 
-(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__temp_val__65813_65938);
+(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__temp_val__41371_41467);
 
 try{cljs.pprint.pprint.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.views.vega_lite.common.limit_preview(parsed_data));
-}finally {(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__orig_val__65811_65936);
+}finally {(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__orig_val__41369_41465);
 
-(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__orig_val__65810_65935);
+(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__orig_val__41368_41464);
 }
 return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sb__5816__auto__));
 })(),new cljs.core.Keyword(null,"language","language",-1591107564),"clojure",new cljs.core.Keyword(null,"options","options",99638489),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"readOnly","readOnly",-1749118317),true,new cljs.core.Keyword(null,"minimap","minimap",-1428643929),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"enabled","enabled",1195909756),false], null)], null)], null)], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"key","key",-1516042587),active_right_tab], null))], null);
@@ -571,20 +571,20 @@ break;
 case "schema":
 if(cljs.core.seq(parsed_data)){
 return new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"h-full w-full "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_page))], null),cljs.core.with_meta(new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.editor.monaco_editor,new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"value","value",305978217),(function (){var sb__5816__auto__ = (new goog.string.StringBuffer());
-var _STAR_print_newline_STAR__orig_val__65825_65939 = cljs.core._STAR_print_newline_STAR_;
-var _STAR_print_fn_STAR__orig_val__65826_65940 = cljs.core._STAR_print_fn_STAR_;
-var _STAR_print_newline_STAR__temp_val__65827_65941 = true;
-var _STAR_print_fn_STAR__temp_val__65828_65942 = (function (x__5817__auto__){
+var _STAR_print_newline_STAR__orig_val__41384_41468 = cljs.core._STAR_print_newline_STAR_;
+var _STAR_print_fn_STAR__orig_val__41385_41469 = cljs.core._STAR_print_fn_STAR_;
+var _STAR_print_newline_STAR__temp_val__41386_41470 = true;
+var _STAR_print_fn_STAR__temp_val__41387_41471 = (function (x__5817__auto__){
 return sb__5816__auto__.append(x__5817__auto__);
 });
-(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__temp_val__65827_65941);
+(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__temp_val__41386_41470);
 
-(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__temp_val__65828_65942);
+(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__temp_val__41387_41471);
 
 try{cljs.pprint.pprint.cljs$core$IFn$_invoke$arity$1(inferred_schema);
-}finally {(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__orig_val__65826_65940);
+}finally {(cljs.core._STAR_print_fn_STAR_ = _STAR_print_fn_STAR__orig_val__41385_41469);
 
-(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__orig_val__65825_65939);
+(cljs.core._STAR_print_newline_STAR_ = _STAR_print_newline_STAR__orig_val__41384_41468);
 }
 return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sb__5816__auto__));
 })(),new cljs.core.Keyword(null,"language","language",-1591107564),"clojure",new cljs.core.Keyword(null,"options","options",99638489),new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"readOnly","readOnly",-1749118317),true,new cljs.core.Keyword(null,"minimap","minimap",-1428643929),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"enabled","enabled",1195909756),false], null)], null)], null)], null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"key","key",-1516042587),active_right_tab], null))], null);
@@ -609,7 +609,7 @@ return null;
 }
 })()], null)], null)], null);
 })();
-return res65779;
+return res41331;
 });
 bb_web_ds_tools.views.vega_lite.core.panel_render = (function bb_web_ds_tools$views$vega_lite$core$panel_render(){
 return new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.layout.flex_col,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"h-full w-full"], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"flex flex-col md:flex-row h-full w-full overflow-hidden"], null),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.views.vega_lite.core.left_panel], null),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.views.vega_lite.core.right_panel], null)], null)], null);

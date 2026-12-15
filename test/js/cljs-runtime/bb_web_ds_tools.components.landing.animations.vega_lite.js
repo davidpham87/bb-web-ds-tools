@@ -32,12 +32,12 @@ var n__5762__auto__ = (3);
 var i = (0);
 while(true){
 if((i < n__5762__auto__)){
-var h_66315 = ((50) + (i * (30)));
-var x_66316 = (start_x + (i * (bar_w + gap)));
-ctx.fillRect(x_66316,(cy - (h_66315 - (50))),bar_w,h_66315);
+var h_41913 = ((50) + (i * (30)));
+var x_41914 = (start_x + (i * (bar_w + gap)));
+ctx.fillRect(x_41914,(cy - (h_41913 - (50))),bar_w,h_41913);
 
-var G__66317 = (i + (1));
-i = G__66317;
+var G__41915 = (i + (1));
+i = G__41915;
 continue;
 } else {
 return null;
@@ -58,22 +58,22 @@ var alpha = (((local_t > (1500)))?(1.0 - ((local_t - (1500)) / (500))):1.0);
 
 ctx.beginPath();
 
-var points_66318 = (10);
-var step_66319 = (w / points_66318);
-var n__5762__auto___66320 = points_66318;
-var i_66321 = (0);
+var points_41916 = (10);
+var step_41917 = (w / points_41916);
+var n__5762__auto___41918 = points_41916;
+var i_41919 = (0);
 while(true){
-if((i_66321 < n__5762__auto___66320)){
-var x_66322 = (i_66321 * step_66319);
-var y_66323 = (cy + ((60) * Math.sin((i_66321 * 0.8))));
-if((i_66321 === (0))){
-ctx.moveTo(x_66322,y_66323);
+if((i_41919 < n__5762__auto___41918)){
+var x_41920 = (i_41919 * step_41917);
+var y_41921 = (cy + ((60) * Math.sin((i_41919 * 0.8))));
+if((i_41919 === (0))){
+ctx.moveTo(x_41920,y_41921);
 } else {
-ctx.lineTo(x_66322,y_66323);
+ctx.lineTo(x_41920,y_41921);
 }
 
-var G__66324 = (i_66321 + (1));
-i_66321 = G__66324;
+var G__41922 = (i_41919 + (1));
+i_41919 = G__41922;
 continue;
 } else {
 }
@@ -94,16 +94,16 @@ var n__5762__auto__ = (20);
 var i = (0);
 while(true){
 if((i < n__5762__auto__)){
-var x_66325 = ((cljs.core.mod((i * (123)),w)) + (- (w / (2))));
-var y_66326 = ((cljs.core.mod((i * (456)),h)) + (- (h / (2))));
+var x_41923 = ((cljs.core.mod((i * (123)),w)) + (- (w / (2))));
+var y_41924 = ((cljs.core.mod((i * (456)),h)) + (- (h / (2))));
 ctx.beginPath();
 
 ctx.arc((cx + (Math.cos(i) * (i * (5)))),(cy + (Math.sin(i) * (i * (3)))),(5),(0),(Math.PI * (2)));
 
 ctx.fill();
 
-var G__66327 = (i + (1));
-i = G__66327;
+var G__41925 = (i + (1));
+i = G__41925;
 continue;
 } else {
 return null;

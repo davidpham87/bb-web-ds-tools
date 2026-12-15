@@ -32,13 +32,10 @@ var edamame=$CLJS.edamame || ($CLJS.edamame = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution = {});
-var datascript=$CLJS.datascript || ($CLJS.datascript = {});
 var module$shadow_js_shim_module$$bokuweb$zstd_wasm=$CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm || ($CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm = {});
 var malli=$CLJS.malli || ($CLJS.malli = {});
 var module$shadow_js_shim_module$$duckdb$duckdb_wasm=$CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm || ($CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm = {});
-var me=$CLJS.me || ($CLJS.me = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api = {});
-var extend_clj=$CLJS.extend_clj || ($CLJS.extend_clj = {});
 var com=$CLJS.com || ($CLJS.com = {});
 
 $CLJS.SHADOW_ENV.setLoaded("sci.impl.copy_vars.js");
@@ -50,8 +47,8 @@ return cljs.analyzer.api.resolve;
 }),cljs.core.with_meta(new cljs.core.Symbol("cljs.analyzer.api","resolve","cljs.analyzer.api/resolve",498213843,null),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword("cljs.analyzer","no-resolve","cljs.analyzer/no-resolve",-1872351017),true], null)),null)):null);
 sci.impl.copy_vars.elide_vars = false;
 sci.impl.copy_vars.macrofy_STAR_ = (function sci$impl$copy_vars$macrofy_STAR_(var_args){
-var G__39829 = arguments.length;
-switch (G__39829) {
+var G__41134 = arguments.length;
+switch (G__41134) {
 case 1:
 return sci.impl.copy_vars.macrofy_STAR_.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -75,8 +72,8 @@ throw (new Error(["Invalid arity: ",arguments.length].join("")));
 });
 
 (sci.impl.copy_vars.macrofy_STAR_.cljs$core$IFn$_invoke$arity$1 = (function (f){
-return cljs.core.vary_meta.cljs$core$IFn$_invoke$arity$2(f,(function (p1__39824_SHARP_){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(p1__39824_SHARP_,new cljs.core.Keyword("sci","macro","sci/macro",-868536151),true);
+return cljs.core.vary_meta.cljs$core$IFn$_invoke$arity$2(f,(function (p1__41132_SHARP_){
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(p1__41132_SHARP_,new cljs.core.Keyword("sci","macro","sci/macro",-868536151),true);
 }));
 }));
 
@@ -96,7 +93,7 @@ return or__5162__auto__;
 return sci.impl.utils.clojure_core_ns;
 }
 })();
-return sci.impl.utils.new_var.cljs$core$IFn$_invoke$arity$3(sym,f,(function (){var G__39847 = new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"ns","ns",441598760),ns__$1,new cljs.core.Keyword(null,"macro","macro",-867863404),true,new cljs.core.Keyword("sci","built-in","sci/built-in",1244659599),true], null);
+return sci.impl.utils.new_var.cljs$core$IFn$_invoke$arity$3(sym,f,(function (){var G__41137 = new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"ns","ns",441598760),ns__$1,new cljs.core.Keyword(null,"macro","macro",-867863404),true,new cljs.core.Keyword("sci","built-in","sci/built-in",1244659599),true], null);
 if(cljs.core.truth_((function (){var and__5160__auto__ = (!(sci.impl.copy_vars.elide_vars));
 if(and__5160__auto__){
 return extra_meta;
@@ -104,9 +101,9 @@ return extra_meta;
 return and__5160__auto__;
 }
 })())){
-return cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([G__39847,extra_meta], 0));
+return cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([G__41137,extra_meta], 0));
 } else {
-return G__39847;
+return G__41137;
 }
 })());
 }));
@@ -114,8 +111,8 @@ return G__39847;
 (sci.impl.copy_vars.macrofy_STAR_.cljs$lang$maxFixedArity = 4);
 
 sci.impl.copy_vars.new_var = (function sci$impl$copy_vars$new_var(var_args){
-var G__39853 = arguments.length;
-switch (G__39853) {
+var G__41139 = arguments.length;
+switch (G__41139) {
 case 2:
 return sci.impl.copy_vars.new_var.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -155,7 +152,7 @@ if((((!(cljs.core.boolean_QMARK_(ns__$1)))) && ((ns__$1 instanceof sci.lang.Name
 throw (new Error((""+"Assert failed: "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(sym)+"\n"+"(and (not (boolean? ns)) (instance? sci.lang.Namespace ns))")));
 }
 
-return sci.impl.utils.new_var.cljs$core$IFn$_invoke$arity$3(sym,f,(function (){var G__39862 = new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"ns","ns",441598760),ns__$1,new cljs.core.Keyword("sci","built-in","sci/built-in",1244659599),true], null);
+return sci.impl.utils.new_var.cljs$core$IFn$_invoke$arity$3(sym,f,(function (){var G__41142 = new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"ns","ns",441598760),ns__$1,new cljs.core.Keyword("sci","built-in","sci/built-in",1244659599),true], null);
 if(cljs.core.truth_((function (){var and__5160__auto__ = (!(sci.impl.copy_vars.elide_vars));
 if(and__5160__auto__){
 return extra_meta;
@@ -163,9 +160,9 @@ return extra_meta;
 return and__5160__auto__;
 }
 })())){
-return cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([G__39862,extra_meta], 0));
+return cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([G__41142,extra_meta], 0));
 } else {
-return G__39862;
+return G__41142;
 }
 })());
 }));

@@ -31,13 +31,10 @@ var edamame=$CLJS.edamame || ($CLJS.edamame = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution = {});
-var datascript=$CLJS.datascript || ($CLJS.datascript = {});
 var module$shadow_js_shim_module$$bokuweb$zstd_wasm=$CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm || ($CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm = {});
 var malli=$CLJS.malli || ($CLJS.malli = {});
 var module$shadow_js_shim_module$$duckdb$duckdb_wasm=$CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm || ($CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm = {});
-var me=$CLJS.me || ($CLJS.me = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api = {});
-var extend_clj=$CLJS.extend_clj || ($CLJS.extend_clj = {});
 var com=$CLJS.com || ($CLJS.com = {});
 
 $CLJS.SHADOW_ENV.setLoaded("bb_web_ds_tools.events.theme.js");
@@ -56,15 +53,36 @@ return and__5160__auto____$1;
 } else {
 return and__5160__auto__;
 }
-}catch (e25254){var _ = e25254;
+}catch (e20871){var _ = e20871;
 return true;
 }});
 /**
  * Resolves :system to :zenburn or :nord-light based on OS color scheme preference.
  */
-bb_web_ds_tools.events.theme.resolve_theme_name = (function bb_web_ds_tools$events$theme$resolve_theme_name(theme_name){
+bb_web_ds_tools.events.theme.resolve_theme_name = (function bb_web_ds_tools$events$theme$resolve_theme_name(var_args){
+var G__20876 = arguments.length;
+switch (G__20876) {
+case 1:
+return bb_web_ds_tools.events.theme.resolve_theme_name.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
+
+break;
+case 2:
+return bb_web_ds_tools.events.theme.resolve_theme_name.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
+
+break;
+default:
+throw (new Error(["Invalid arity: ",arguments.length].join("")));
+
+}
+});
+
+(bb_web_ds_tools.events.theme.resolve_theme_name.cljs$core$IFn$_invoke$arity$1 = (function (theme_name){
+return bb_web_ds_tools.events.theme.resolve_theme_name.cljs$core$IFn$_invoke$arity$2(theme_name,bb_web_ds_tools.events.theme.prefers_dark_QMARK_());
+}));
+
+(bb_web_ds_tools.events.theme.resolve_theme_name.cljs$core$IFn$_invoke$arity$2 = (function (theme_name,dark_QMARK_){
 if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(theme_name,new cljs.core.Keyword(null,"system","system",-29381724))){
-if(cljs.core.truth_(bb_web_ds_tools.events.theme.prefers_dark_QMARK_())){
+if(cljs.core.truth_(dark_QMARK_)){
 return new cljs.core.Keyword(null,"zenburn","zenburn",-688714384);
 } else {
 return new cljs.core.Keyword(null,"nord-light","nord-light",647278355);
@@ -77,7 +95,10 @@ return new cljs.core.Keyword(null,"zenburn","zenburn",-688714384);
 
 }
 }
-});
+}));
+
+(bb_web_ds_tools.events.theme.resolve_theme_name.cljs$lang$maxFixedArity = 2);
+
 /**
  * Reads the persisted theme keyword from localStorage, returning nil if unavailable or invalid.
  */
@@ -104,7 +125,7 @@ return null;
 } else {
 return null;
 }
-}catch (e25259){var _ = e25259;
+}catch (e20878){var _ = e20878;
 return null;
 }});
 bb_web_ds_tools.events.theme.persist_theme_BANG_ = (function bb_web_ds_tools$events$theme$persist_theme_BANG_(theme_name){
@@ -119,43 +140,54 @@ return window.localStorage.setItem(bb_web_ds_tools.events.theme.storage_key,cljs
 } else {
 return null;
 }
-}catch (e25260){var _ = e25260;
+}catch (e20881){var _ = e20881;
 return null;
 }});
-re_frame.core.reg_event_fx.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("bb-web-ds-tools.events.theme","set-theme","bb-web-ds-tools.events.theme/set-theme",607625894),(function (p__25261,p__25262){
-var map__25263 = p__25261;
-var map__25263__$1 = cljs.core.__destructure_map(map__25263);
-var db = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__25263__$1,new cljs.core.Keyword(null,"db","db",993250759));
-var vec__25265 = p__25262;
-var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25265,(0),null);
-var theme_name = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25265,(1),null);
-var opts = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25265,(2),null);
+re_frame.core.reg_cofx(new cljs.core.Keyword("theme","prefers-dark?","theme/prefers-dark?",-1898591620),(function (cofx,_){
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(cofx,new cljs.core.Keyword("theme","prefers-dark?","theme/prefers-dark?",-1898591620),bb_web_ds_tools.events.theme.prefers_dark_QMARK_());
+}));
+re_frame.core.reg_cofx(new cljs.core.Keyword("theme","persisted","theme/persisted",-1283203622),(function (cofx,_){
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(cofx,new cljs.core.Keyword("theme","persisted","theme/persisted",-1283203622),bb_web_ds_tools.events.theme.get_persisted_theme());
+}));
+re_frame.core.reg_event_fx.cljs$core$IFn$_invoke$arity$3(new cljs.core.Keyword("bb-web-ds-tools.events.theme","set-theme","bb-web-ds-tools.events.theme/set-theme",607625894),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [re_frame.core.inject_cofx.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword("theme","prefers-dark?","theme/prefers-dark?",-1898591620))], null),(function (p__20885,p__20886){
+var map__20893 = p__20885;
+var map__20893__$1 = cljs.core.__destructure_map(map__20893);
+var db = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__20893__$1,new cljs.core.Keyword(null,"db","db",993250759));
+var prefers_dark_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__20893__$1,new cljs.core.Keyword("theme","prefers-dark?","theme/prefers-dark?",-1898591620));
+var vec__20894 = p__20886;
+var _ = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__20894,(0),null);
+var theme_name = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__20894,(1),null);
+var opts = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__20894,(2),null);
 var selected = ((((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(theme_name,new cljs.core.Keyword(null,"system","system",-29381724))) || (cljs.core.contains_QMARK_(bb_web_ds_tools.utils.themes.themes,theme_name))))?theme_name:new cljs.core.Keyword(null,"zenburn","zenburn",-688714384));
-var resolved_name = bb_web_ds_tools.events.theme.resolve_theme_name(selected);
+var resolved_name = bb_web_ds_tools.events.theme.resolve_theme_name.cljs$core$IFn$_invoke$arity$2(selected,prefers_dark_QMARK_);
 var theme = bb_web_ds_tools.utils.themes.get_theme(resolved_name);
 var persist_QMARK_ = ((cljs.core.contains_QMARK_(opts,new cljs.core.Keyword(null,"persist?","persist?",-1772568760)))?new cljs.core.Keyword(null,"persist?","persist?",-1772568760).cljs$core$IFn$_invoke$arity$1(opts):true);
 return new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"db","db",993250759),cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(db,new cljs.core.Keyword("bb-web-ds-tools.events.theme","current-theme","bb-web-ds-tools.events.theme/current-theme",-1882747906),selected),new cljs.core.Keyword("theme","apply","theme/apply",1476395918),new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"selected","selected",574897764),selected,new cljs.core.Keyword(null,"name","name",1843675177),cljs.core.name(resolved_name),new cljs.core.Keyword(null,"data","data",-232669377),theme,new cljs.core.Keyword(null,"css-vars","css-vars",57967357),bb_web_ds_tools.theme.resolve_theme_colors(theme),new cljs.core.Keyword(null,"persist?","persist?",-1772568760),persist_QMARK_], null)], null);
 }));
-re_frame.core.reg_event_fx.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("bb-web-ds-tools.events.theme","init-theme","bb-web-ds-tools.events.theme/init-theme",1036413984),(function (_,___$1){
-var initial = (function (){var or__5162__auto__ = bb_web_ds_tools.events.theme.get_persisted_theme();
+re_frame.core.reg_event_fx.cljs$core$IFn$_invoke$arity$3(new cljs.core.Keyword("bb-web-ds-tools.events.theme","init-theme","bb-web-ds-tools.events.theme/init-theme",1036413984),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [re_frame.core.inject_cofx.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword("theme","persisted","theme/persisted",-1283203622))], null),(function (p__20911,_){
+var map__20912 = p__20911;
+var map__20912__$1 = cljs.core.__destructure_map(map__20912);
+var persisted = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__20912__$1,new cljs.core.Keyword("theme","persisted","theme/persisted",-1283203622));
+var initial = (function (){var or__5162__auto__ = persisted;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;
 } else {
 return new cljs.core.Keyword(null,"system","system",-29381724);
 }
 })();
-return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"dispatch","dispatch",1319337009),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.events.theme","set-theme","bb-web-ds-tools.events.theme/set-theme",607625894),initial,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"persist?","persist?",-1772568760),false], null)], null)], null);
+return new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"dispatch","dispatch",1319337009),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.events.theme","set-theme","bb-web-ds-tools.events.theme/set-theme",607625894),initial,new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"persist?","persist?",-1772568760),false], null)], null),new cljs.core.Keyword("theme","install-listeners","theme/install-listeners",-27142442),true], null);
 }));
-re_frame.core.reg_event_fx.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword("bb-web-ds-tools.events.theme","sync-system-theme","bb-web-ds-tools.events.theme/sync-system-theme",-1003094443),(function (p__25294,_){
-var map__25295 = p__25294;
-var map__25295__$1 = cljs.core.__destructure_map(map__25295);
-var db = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__25295__$1,new cljs.core.Keyword(null,"db","db",993250759));
+re_frame.core.reg_event_fx.cljs$core$IFn$_invoke$arity$3(new cljs.core.Keyword("bb-web-ds-tools.events.theme","sync-system-theme","bb-web-ds-tools.events.theme/sync-system-theme",-1003094443),new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [re_frame.core.inject_cofx.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword("theme","prefers-dark?","theme/prefers-dark?",-1898591620))], null),(function (p__20923,_){
+var map__20924 = p__20923;
+var map__20924__$1 = cljs.core.__destructure_map(map__20924);
+var db = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__20924__$1,new cljs.core.Keyword(null,"db","db",993250759));
+var prefers_dark_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__20924__$1,new cljs.core.Keyword("theme","prefers-dark?","theme/prefers-dark?",-1898591620));
 if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(cljs.core.get.cljs$core$IFn$_invoke$arity$2(db,new cljs.core.Keyword("bb-web-ds-tools.events.theme","current-theme","bb-web-ds-tools.events.theme/current-theme",-1882747906)),new cljs.core.Keyword(null,"system","system",-29381724))){
-var resolved_name = bb_web_ds_tools.events.theme.resolve_theme_name(new cljs.core.Keyword(null,"system","system",-29381724));
+var resolved_name = bb_web_ds_tools.events.theme.resolve_theme_name.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"system","system",-29381724),prefers_dark_QMARK_);
 var theme = bb_web_ds_tools.utils.themes.get_theme(resolved_name);
 return new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword("theme","apply","theme/apply",1476395918),new cljs.core.PersistentArrayMap(null, 5, [new cljs.core.Keyword(null,"selected","selected",574897764),new cljs.core.Keyword(null,"system","system",-29381724),new cljs.core.Keyword(null,"name","name",1843675177),cljs.core.name(resolved_name),new cljs.core.Keyword(null,"data","data",-232669377),theme,new cljs.core.Keyword(null,"css-vars","css-vars",57967357),bb_web_ds_tools.theme.resolve_theme_colors(theme),new cljs.core.Keyword(null,"persist?","persist?",-1772568760),false], null)], null);
 } else {
-return null;
+return cljs.core.PersistentArrayMap.EMPTY;
 }
 }));
 re_frame.core.reg_sub.cljs$core$IFn$_invoke$arity$variadic(new cljs.core.Keyword("bb-web-ds-tools.events.theme","current-theme","bb-web-ds-tools.events.theme/current-theme",-1882747906),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([(function (db){
@@ -172,14 +204,14 @@ return "vs";
 return "vs-dark";
 }
 });
-re_frame.core.reg_fx(new cljs.core.Keyword("theme","apply","theme/apply",1476395918),(function (p__25304){
-var map__25305 = p__25304;
-var map__25305__$1 = cljs.core.__destructure_map(map__25305);
-var selected = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__25305__$1,new cljs.core.Keyword(null,"selected","selected",574897764));
-var name = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__25305__$1,new cljs.core.Keyword(null,"name","name",1843675177));
-var data = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__25305__$1,new cljs.core.Keyword(null,"data","data",-232669377));
-var css_vars = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__25305__$1,new cljs.core.Keyword(null,"css-vars","css-vars",57967357));
-var persist_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__25305__$1,new cljs.core.Keyword(null,"persist?","persist?",-1772568760));
+re_frame.core.reg_fx(new cljs.core.Keyword("theme","apply","theme/apply",1476395918),(function (p__20934){
+var map__20935 = p__20934;
+var map__20935__$1 = cljs.core.__destructure_map(map__20935);
+var selected = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__20935__$1,new cljs.core.Keyword(null,"selected","selected",574897764));
+var name = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__20935__$1,new cljs.core.Keyword(null,"name","name",1843675177));
+var data = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__20935__$1,new cljs.core.Keyword(null,"data","data",-232669377));
+var css_vars = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__20935__$1,new cljs.core.Keyword(null,"css-vars","css-vars",57967357));
+var persist_QMARK_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__20935__$1,new cljs.core.Keyword(null,"persist?","persist?",-1772568760));
 if(cljs.core.truth_((function (){var and__5160__auto__ = selected;
 if(cljs.core.truth_(and__5160__auto__)){
 return (!(persist_QMARK_ === false));
@@ -192,8 +224,8 @@ bb_web_ds_tools.events.theme.persist_theme_BANG_(selected);
 }
 
 if((typeof document !== 'undefined')){
-var root_25324 = document.documentElement;
-var base_theme_25325 = (function (){var temp__5825__auto__ = new cljs.core.Keyword("portal.colors","background","portal.colors/background",-1400610375).cljs$core$IFn$_invoke$arity$1(data);
+var root_20973 = document.documentElement;
+var base_theme_20974 = (function (){var temp__5825__auto__ = new cljs.core.Keyword("portal.colors","background","portal.colors/background",-1400610375).cljs$core$IFn$_invoke$arity$1(data);
 if(cljs.core.truth_(temp__5825__auto__)){
 var bg = temp__5825__auto__;
 return bb_web_ds_tools.events.theme.get_base_theme(bg);
@@ -201,58 +233,58 @@ return bb_web_ds_tools.events.theme.get_base_theme(bg);
 return null;
 }
 })();
-var scheme_25326 = ((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(base_theme_25325,"vs"))?"light":"dark");
-var seq__25306_25327 = cljs.core.seq(css_vars);
-var chunk__25307_25328 = null;
-var count__25308_25329 = (0);
-var i__25309_25330 = (0);
+var scheme_20975 = ((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(base_theme_20974,"vs"))?"light":"dark");
+var seq__20940_20976 = cljs.core.seq(css_vars);
+var chunk__20941_20977 = null;
+var count__20942_20978 = (0);
+var i__20943_20979 = (0);
 while(true){
-if((i__25309_25330 < count__25308_25329)){
-var vec__25316_25331 = chunk__25307_25328.cljs$core$IIndexed$_nth$arity$2(null,i__25309_25330);
-var k_25332 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25316_25331,(0),null);
-var v_25333 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25316_25331,(1),null);
-root_25324.style.setProperty(k_25332,v_25333);
+if((i__20943_20979 < count__20942_20978)){
+var vec__20950_20980 = chunk__20941_20977.cljs$core$IIndexed$_nth$arity$2(null,i__20943_20979);
+var k_20981 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__20950_20980,(0),null);
+var v_20982 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__20950_20980,(1),null);
+root_20973.style.setProperty(k_20981,v_20982);
 
 
-var G__25335 = seq__25306_25327;
-var G__25336 = chunk__25307_25328;
-var G__25337 = count__25308_25329;
-var G__25338 = (i__25309_25330 + (1));
-seq__25306_25327 = G__25335;
-chunk__25307_25328 = G__25336;
-count__25308_25329 = G__25337;
-i__25309_25330 = G__25338;
+var G__20983 = seq__20940_20976;
+var G__20984 = chunk__20941_20977;
+var G__20985 = count__20942_20978;
+var G__20986 = (i__20943_20979 + (1));
+seq__20940_20976 = G__20983;
+chunk__20941_20977 = G__20984;
+count__20942_20978 = G__20985;
+i__20943_20979 = G__20986;
 continue;
 } else {
-var temp__5825__auto___25339 = cljs.core.seq(seq__25306_25327);
-if(temp__5825__auto___25339){
-var seq__25306_25340__$1 = temp__5825__auto___25339;
-if(cljs.core.chunked_seq_QMARK_(seq__25306_25340__$1)){
-var c__5694__auto___25341 = cljs.core.chunk_first(seq__25306_25340__$1);
-var G__25342 = cljs.core.chunk_rest(seq__25306_25340__$1);
-var G__25343 = c__5694__auto___25341;
-var G__25344 = cljs.core.count(c__5694__auto___25341);
-var G__25345 = (0);
-seq__25306_25327 = G__25342;
-chunk__25307_25328 = G__25343;
-count__25308_25329 = G__25344;
-i__25309_25330 = G__25345;
+var temp__5825__auto___20987 = cljs.core.seq(seq__20940_20976);
+if(temp__5825__auto___20987){
+var seq__20940_20988__$1 = temp__5825__auto___20987;
+if(cljs.core.chunked_seq_QMARK_(seq__20940_20988__$1)){
+var c__5694__auto___20989 = cljs.core.chunk_first(seq__20940_20988__$1);
+var G__20990 = cljs.core.chunk_rest(seq__20940_20988__$1);
+var G__20991 = c__5694__auto___20989;
+var G__20992 = cljs.core.count(c__5694__auto___20989);
+var G__20993 = (0);
+seq__20940_20976 = G__20990;
+chunk__20941_20977 = G__20991;
+count__20942_20978 = G__20992;
+i__20943_20979 = G__20993;
 continue;
 } else {
-var vec__25319_25346 = cljs.core.first(seq__25306_25340__$1);
-var k_25347 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25319_25346,(0),null);
-var v_25348 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__25319_25346,(1),null);
-root_25324.style.setProperty(k_25347,v_25348);
+var vec__20955_20994 = cljs.core.first(seq__20940_20988__$1);
+var k_20995 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__20955_20994,(0),null);
+var v_20996 = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__20955_20994,(1),null);
+root_20973.style.setProperty(k_20995,v_20996);
 
 
-var G__25349 = cljs.core.next(seq__25306_25340__$1);
-var G__25350 = null;
-var G__25351 = (0);
-var G__25352 = (0);
-seq__25306_25327 = G__25349;
-chunk__25307_25328 = G__25350;
-count__25308_25329 = G__25351;
-i__25309_25330 = G__25352;
+var G__20999 = cljs.core.next(seq__20940_20988__$1);
+var G__21000 = null;
+var G__21001 = (0);
+var G__21002 = (0);
+seq__20940_20976 = G__20999;
+chunk__20941_20977 = G__21000;
+count__20942_20978 = G__21001;
+i__20943_20979 = G__21002;
 continue;
 }
 } else {
@@ -261,12 +293,12 @@ continue;
 break;
 }
 
-(root_25324.style.colorScheme = scheme_25326);
+(root_20973.style.colorScheme = scheme_20975);
 
-var temp__5825__auto___25353 = document.querySelector("meta[name=\"color-scheme\"]");
-if(cljs.core.truth_(temp__5825__auto___25353)){
-var meta_el_25354 = temp__5825__auto___25353;
-(meta_el_25354.content = ((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(selected,new cljs.core.Keyword(null,"system","system",-29381724)))?"light dark":scheme_25326));
+var temp__5825__auto___21003 = document.querySelector("meta[name=\"color-scheme\"]");
+if(cljs.core.truth_(temp__5825__auto___21003)){
+var meta_el_21004 = temp__5825__auto___21003;
+(meta_el_21004.content = ((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(selected,new cljs.core.Keyword(null,"system","system",-29381724)))?"light dark":scheme_20975));
 } else {
 }
 } else {
@@ -279,21 +311,25 @@ return shadow.js.shim.module$monaco_editor$esm$vs$editor$editor_api.editor.setTh
 } else {
 return null;
 }
-}catch (e25322){if((e25322 instanceof Error)){
-var e = e25322;
+}catch (e20958){if((e20958 instanceof Error)){
+var e = e20958;
 return console.error("Failed to apply Monaco theme",e);
 } else {
-throw e25322;
+throw e20958;
 
 }
 }}));
-if((typeof bb_web_ds_tools !== 'undefined') && (typeof bb_web_ds_tools.events !== 'undefined') && (typeof bb_web_ds_tools.events.theme !== 'undefined') && (typeof bb_web_ds_tools.events.theme._theme_listeners_installed !== 'undefined')){
+if((typeof bb_web_ds_tools !== 'undefined') && (typeof bb_web_ds_tools.events !== 'undefined') && (typeof bb_web_ds_tools.events.theme !== 'undefined') && (typeof bb_web_ds_tools.events.theme.listeners_installed_QMARK_ !== 'undefined')){
 } else {
-bb_web_ds_tools.events.theme._theme_listeners_installed = (function (){try{if((typeof window !== 'undefined')){
+bb_web_ds_tools.events.theme.listeners_installed_QMARK_ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(false);
+}
+re_frame.core.reg_fx(new cljs.core.Keyword("theme","install-listeners","theme/install-listeners",-27142442),(function (_){
+if(cljs.core.compare_and_set_BANG_(bb_web_ds_tools.events.theme.listeners_installed_QMARK_,false,true)){
+try{if((typeof window !== 'undefined')){
 if(cljs.core.truth_(window.matchMedia)){
-var mql_25357 = window.matchMedia("(prefers-color-scheme: dark)");
-if(cljs.core.truth_(mql_25357.addEventListener)){
-mql_25357.addEventListener("change",(function (_){
+var mql_21010 = window.matchMedia("(prefers-color-scheme: dark)");
+if(cljs.core.truth_(mql_21010.addEventListener)){
+mql_21010.addEventListener("change",(function (___$1){
 return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.events.theme","sync-system-theme","bb-web-ds-tools.events.theme/sync-system-theme",-1003094443)], null));
 }));
 } else {
@@ -301,7 +337,7 @@ return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 1, 5, cljs.co
 } else {
 }
 
-window.addEventListener("storage",(function (e){
+return window.addEventListener("storage",(function (e){
 if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(e.key,bb_web_ds_tools.events.theme.storage_key)){
 var temp__5825__auto__ = e.newValue;
 if(cljs.core.truth_(temp__5825__auto__)){
@@ -314,14 +350,14 @@ return null;
 return null;
 }
 }));
-
-return true;
 } else {
 return null;
 }
-}catch (e25323){var _ = e25323;
-return false;
-}})();
+}catch (e20961){var ___$1 = e20961;
+return cljs.core.reset_BANG_(bb_web_ds_tools.events.theme.listeners_installed_QMARK_,false);
+}} else {
+return null;
 }
+}));
 
 //# sourceMappingURL=bb_web_ds_tools.events.theme.js.map

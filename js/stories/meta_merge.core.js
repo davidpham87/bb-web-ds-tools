@@ -28,13 +28,10 @@ var edamame=$CLJS.edamame || ($CLJS.edamame = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution = {});
-var datascript=$CLJS.datascript || ($CLJS.datascript = {});
 var module$shadow_js_shim_module$$bokuweb$zstd_wasm=$CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm || ($CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm = {});
 var malli=$CLJS.malli || ($CLJS.malli = {});
 var module$shadow_js_shim_module$$duckdb$duckdb_wasm=$CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm || ($CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm = {});
-var me=$CLJS.me || ($CLJS.me = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api = {});
-var extend_clj=$CLJS.extend_clj || ($CLJS.extend_clj = {});
 var com=$CLJS.com || ($CLJS.com = {});
 
 $CLJS.SHADOW_ENV.setLoaded("meta_merge.core.js");
@@ -162,8 +159,8 @@ return null;
  * Recursively merge values based on the information in their metadata.
  */
 meta_merge.core.meta_merge = (function meta_merge$core$meta_merge(var_args){
-var G__25771 = arguments.length;
-switch (G__25771) {
+var G__25704 = arguments.length;
+switch (G__25704) {
 case 0:
 return meta_merge.core.meta_merge.cljs$core$IFn$_invoke$arity$0();
 
@@ -178,14 +175,14 @@ return meta_merge.core.meta_merge.cljs$core$IFn$_invoke$arity$2((arguments[(0)])
 break;
 default:
 var args_arr__5922__auto__ = [];
-var len__5897__auto___25783 = arguments.length;
-var i__5898__auto___25784 = (0);
+var len__5897__auto___25725 = arguments.length;
+var i__5898__auto___25726 = (0);
 while(true){
-if((i__5898__auto___25784 < len__5897__auto___25783)){
-args_arr__5922__auto__.push((arguments[i__5898__auto___25784]));
+if((i__5898__auto___25726 < len__5897__auto___25725)){
+args_arr__5922__auto__.push((arguments[i__5898__auto___25726]));
 
-var G__25785 = (i__5898__auto___25784 + (1));
-i__5898__auto___25784 = G__25785;
+var G__25728 = (i__5898__auto___25726 + (1));
+i__5898__auto___25726 = G__25728;
 continue;
 } else {
 }
@@ -242,13 +239,13 @@ return cljs.core.reduce.cljs$core$IFn$_invoke$arity$3(meta_merge.core.meta_merge
 }));
 
 /** @this {Function} */
-(meta_merge.core.meta_merge.cljs$lang$applyTo = (function (seq25768){
-var G__25769 = cljs.core.first(seq25768);
-var seq25768__$1 = cljs.core.next(seq25768);
-var G__25770 = cljs.core.first(seq25768__$1);
-var seq25768__$2 = cljs.core.next(seq25768__$1);
+(meta_merge.core.meta_merge.cljs$lang$applyTo = (function (seq25701){
+var G__25702 = cljs.core.first(seq25701);
+var seq25701__$1 = cljs.core.next(seq25701);
+var G__25703 = cljs.core.first(seq25701__$1);
+var seq25701__$2 = cljs.core.next(seq25701__$1);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__25769,G__25770,seq25768__$2);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__25702,G__25703,seq25701__$2);
 }));
 
 (meta_merge.core.meta_merge.cljs$lang$maxFixedArity = (2));

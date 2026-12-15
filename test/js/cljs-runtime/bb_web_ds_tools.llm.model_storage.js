@@ -82,8 +82,8 @@ return null;
  * Returns a Promise resolving to the OPFS `bb-gemma-models` directory handle.
  */
 bb_web_ds_tools.llm.model_storage.get_models_dir = (function bb_web_ds_tools$llm$model_storage$get_models_dir(var_args){
-var G__65294 = arguments.length;
-switch (G__65294) {
+var G__40912 = arguments.length;
+switch (G__40912) {
 case 0:
 return bb_web_ds_tools.llm.model_storage.get_models_dir.cljs$core$IFn$_invoke$arity$0();
 
@@ -151,8 +151,17 @@ return (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(err_msg));
 }
 }
 });
+bb_web_ds_tools.llm.model_storage.part_suffix = ".part";
+bb_web_ds_tools.llm.model_storage.manifest_suffix = ".manifest.json";
 /**
- * Lists cached model files in OPFS `bb-gemma-models`.
+ * Returns true for staging `.part` or `.manifest.json` files.
+ */
+bb_web_ds_tools.llm.model_storage.internal_artifact_QMARK_ = (function bb_web_ds_tools$llm$model_storage$internal_artifact_QMARK_(filename){
+return ((clojure.string.ends_with_QMARK_((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(filename)),bb_web_ds_tools.llm.model_storage.part_suffix)) || (clojure.string.ends_with_QMARK_((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(filename)),bb_web_ds_tools.llm.model_storage.manifest_suffix)));
+});
+/**
+ * Lists completed cached model files in OPFS `bb-gemma-models`, ignoring `.part`
+ * and `.manifest.json` staging/metadata files.
  * Returns a Promise resolving to a sorted vector of
  * `{:name string :size-bytes number :last-modified number}`.
  */
@@ -169,17 +178,18 @@ if(cljs.core.truth_(step.done)){
 return Promise.all(cljs.core.clj__GT_js(cljs.core.deref(pending)));
 } else {
 var handle = step.value;
+var fname = (cljs.core.truth_(handle)?handle.name:null);
 if(cljs.core.truth_((function (){var and__5160__auto__ = handle;
 if(cljs.core.truth_(and__5160__auto__)){
-return cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("file",handle.kind);
+return ((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("file",handle.kind)) && ((!(bb_web_ds_tools.llm.model_storage.internal_artifact_QMARK_(fname)))));
 } else {
 return and__5160__auto__;
 }
 })())){
 cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$3(pending,cljs.core.conj,handle.getFile().then((function (f){
-return new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"name","name",1843675177),handle.name,new cljs.core.Keyword(null,"size-bytes","size-bytes",2109643324),f.size,new cljs.core.Keyword(null,"last-modified","last-modified",1593411791),f.lastModified], null);
+return new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"name","name",1843675177),fname,new cljs.core.Keyword(null,"size-bytes","size-bytes",2109643324),f.size,new cljs.core.Keyword(null,"last-modified","last-modified",1593411791),f.lastModified], null);
 })).catch((function (_){
-return new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"name","name",1843675177),handle.name,new cljs.core.Keyword(null,"size-bytes","size-bytes",2109643324),(0),new cljs.core.Keyword(null,"last-modified","last-modified",1593411791),(0)], null);
+return new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"name","name",1843675177),fname,new cljs.core.Keyword(null,"size-bytes","size-bytes",2109643324),(0),new cljs.core.Keyword(null,"last-modified","last-modified",1593411791),(0)], null);
 })));
 } else {
 }
@@ -195,13 +205,19 @@ return cljs.core.vec(cljs.core.sort_by.cljs$core$IFn$_invoke$arity$2(new cljs.co
 }
 });
 /**
- * Deletes a cached model file from OPFS `bb-gemma-models`.
- * Returns a Promise resolving to `{:ok? true :filename ...}`.
+ * Deletes a cached model file (and any `.part`/`.manifest.json` artifacts)
+ * from OPFS `bb-gemma-models`. Returns a Promise resolving to `{:ok? true :filename ...}`.
  */
 bb_web_ds_tools.llm.model_storage.delete_cached_model = (function bb_web_ds_tools$llm$model_storage$delete_cached_model(filename){
 var clean = bb_web_ds_tools.llm.model_storage.sanitize_filename(filename);
 return bb_web_ds_tools.llm.model_storage.get_models_dir.cljs$core$IFn$_invoke$arity$1(true).then((function (dir){
-return dir.removeEntry(clean);
+return dir.removeEntry(clean).then((function (_){
+return Promise.all([dir.removeEntry((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(clean)+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.llm.model_storage.part_suffix))).catch((function (___$1){
+return null;
+})),dir.removeEntry((""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(clean)+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.llm.model_storage.manifest_suffix))).catch((function (___$1){
+return null;
+}))]);
+}));
 })).then((function (_){
 return new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"ok?","ok?",447310304),true,new cljs.core.Keyword(null,"filename","filename",-1428840783),clean], null);
 }));
@@ -257,24 +273,61 @@ return (0);
 })(),new cljs.core.Keyword(null,"speed-bps","speed-bps",1035729816),speed_bps], null);
 });
 /**
- * Streams a model file from `url` into OPFS `bb-gemma-models/<filename>`
- * chunk-by-chunk using backpressure (`FileSystemFileHandle.createWritable()`),
- * reporting `:loaded-bytes`, `:total-bytes`, `:percent`, and `:speed-bps`.
+ * Atomically moves `part-handle` to `clean-name`, falling back to streaming
+ * copy + `.part` removal when `FileSystemFileHandle.move()` is unavailable.
+ */
+bb_web_ds_tools.llm.model_storage.promote_part_file_BANG_ = (function bb_web_ds_tools$llm$model_storage$promote_part_file_BANG_(dir,part_handle,part_name,clean_name){
+if(cljs.core.fn_QMARK_(part_handle.move)){
+return part_handle.move(clean_name);
+} else {
+return part_handle.getFile().then((function (file){
+return dir.getFileHandle(clean_name,({"create": true})).then((function (final_handle){
+return final_handle.createWritable().then((function (final_writable){
+return file.stream().pipeTo(final_writable);
+}));
+}));
+})).then((function (_){
+return dir.removeEntry(part_name);
+}));
+}
+});
+/**
+ * Records an immutable completion manifest for `clean-name` in OPFS.
+ */
+bb_web_ds_tools.llm.model_storage.write_completion_manifest_BANG_ = (function bb_web_ds_tools$llm$model_storage$write_completion_manifest_BANG_(dir,clean_name,clean_url,size_bytes){
+var manifest_name = (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(clean_name)+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.llm.model_storage.manifest_suffix));
+var payload = JSON.stringify(({"filename": clean_name, "url": clean_url, "size_bytes": size_bytes, "completed_at": (new Date()).toISOString()}));
+return dir.getFileHandle(manifest_name,({"create": true})).then((function (handle){
+return handle.createWritable();
+})).then((function (w){
+return w.write(payload).then((function (_){
+return w.close();
+}));
+})).catch((function (_){
+return null;
+}));
+});
+/**
+ * Streams a model file from `url` into OPFS `bb-gemma-models/<filename>.part`,
+ * verifies byte count, closes, atomically promotes to `<filename>`, and writes
+ * a completion manifest, reporting `:loaded-bytes`, `:total-bytes`, `:percent`,
+ * and `:speed-bps`.
  * 
  * Returns a Promise resolving to `{:ok? true :filename ... :size-bytes ...}`
  * or `{:ok? false :error ...}` (after invoking `:on-complete` / `:on-error`).
  */
-bb_web_ds_tools.llm.model_storage.download_model_BANG_ = (function bb_web_ds_tools$llm$model_storage$download_model_BANG_(p__65330){
-var map__65331 = p__65330;
-var map__65331__$1 = cljs.core.__destructure_map(map__65331);
-var url = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65331__$1,new cljs.core.Keyword(null,"url","url",276297046));
-var filename = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65331__$1,new cljs.core.Keyword(null,"filename","filename",-1428840783));
-var abort_controller = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65331__$1,new cljs.core.Keyword(null,"abort-controller","abort-controller",1036109818));
-var on_progress = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65331__$1,new cljs.core.Keyword(null,"on-progress","on-progress",1196110410));
-var on_complete = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65331__$1,new cljs.core.Keyword(null,"on-complete","on-complete",-1531183971));
-var on_error = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__65331__$1,new cljs.core.Keyword(null,"on-error","on-error",1728533530));
+bb_web_ds_tools.llm.model_storage.download_model_BANG_ = (function bb_web_ds_tools$llm$model_storage$download_model_BANG_(p__40928){
+var map__40929 = p__40928;
+var map__40929__$1 = cljs.core.__destructure_map(map__40929);
+var url = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__40929__$1,new cljs.core.Keyword(null,"url","url",276297046));
+var filename = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__40929__$1,new cljs.core.Keyword(null,"filename","filename",-1428840783));
+var abort_controller = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__40929__$1,new cljs.core.Keyword(null,"abort-controller","abort-controller",1036109818));
+var on_progress = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__40929__$1,new cljs.core.Keyword(null,"on-progress","on-progress",1196110410));
+var on_complete = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__40929__$1,new cljs.core.Keyword(null,"on-complete","on-complete",-1531183971));
+var on_error = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__40929__$1,new cljs.core.Keyword(null,"on-error","on-error",1728533530));
 var clean_url = ((typeof url === 'string')?clojure.string.trim(url):null);
 var clean_name = (((!(clojure.string.blank_QMARK_(filename))))?bb_web_ds_tools.llm.model_storage.sanitize_filename(filename):bb_web_ds_tools.llm.model_storage.filename_from_url(clean_url));
+var part_name = (""+cljs.core.str.cljs$core$IFn$_invoke$arity$1(clean_name)+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.llm.model_storage.part_suffix));
 if((!(bb_web_ds_tools.llm.model_storage.opfs_supported_QMARK_()))){
 var msg = "Origin Private File System (OPFS) is not supported in this browser. Load a local file or direct URL instead.";
 if(cljs.core.truth_(on_error)){
@@ -294,6 +347,7 @@ if(cljs.core.truth_(on_error)){
 return Promise.resolve(new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"ok?","ok?",447310304),false,new cljs.core.Keyword(null,"error","error",-978969032),msg], null));
 } else {
 var dir_ref = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null);
+var part_handle_ref = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null);
 var writable_ref = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null);
 var reader_ref = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(null);
 var completed_QMARK_ = cljs.core.atom.cljs$core$IFn$_invoke$arity$1(false);
@@ -302,12 +356,14 @@ var start_ms = Date.now();
 return bb_web_ds_tools.llm.model_storage.get_models_dir.cljs$core$IFn$_invoke$arity$1(true).then((function (dir){
 cljs.core.reset_BANG_(dir_ref,dir);
 
-return dir.getFileHandle(clean_name,({"create": true}));
+return dir.getFileHandle(part_name,({"create": true}));
 })).then((function (file_handle){
 if(cljs.core.fn_QMARK_(file_handle.createWritable)){
 } else {
 throw (new Error("This browser does not support OPFS createWritable(). Use a Chromium-based browser or select a local model file directly."));
 }
+
+cljs.core.reset_BANG_(part_handle_ref,file_handle);
 
 return file_handle.createWritable().then((function (writable){
 cljs.core.reset_BANG_(writable_ref,writable);
@@ -346,11 +402,26 @@ var pump = (function bb_web_ds_tools$llm$model_storage$download_model_BANG__$_pu
 return reader.read().then((function (chunk_res){
 if(cljs.core.truth_(chunk_res.done)){
 return writable.close().then((function (_){
+if(cljs.core.truth_((function (){var and__5160__auto__ = total_bytes;
+if(cljs.core.truth_(and__5160__auto__)){
+return cljs.core.not_EQ_.cljs$core$IFn$_invoke$arity$2(cljs.core.deref(loaded_bytes),total_bytes);
+} else {
+return and__5160__auto__;
+}
+})())){
+throw (new Error((""+"Incomplete download: expected "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(total_bytes)+" bytes, got "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(cljs.core.deref(loaded_bytes)))));
+} else {
+}
+
+return bb_web_ds_tools.llm.model_storage.promote_part_file_BANG_(cljs.core.deref(dir_ref),cljs.core.deref(part_handle_ref),part_name,clean_name);
+})).then((function (_){
+return bb_web_ds_tools.llm.model_storage.write_completion_manifest_BANG_(cljs.core.deref(dir_ref),clean_name,clean_url,cljs.core.deref(loaded_bytes));
+})).then((function (_){
 cljs.core.reset_BANG_(completed_QMARK_,true);
 
 if(cljs.core.truth_(on_progress)){
-var G__65343_65350 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(bb_web_ds_tools.llm.model_storage.compute_progress(cljs.core.deref(loaded_bytes),total_bytes,start_ms),new cljs.core.Keyword(null,"percent","percent",2031453817),(100));
-(on_progress.cljs$core$IFn$_invoke$arity$1 ? on_progress.cljs$core$IFn$_invoke$arity$1(G__65343_65350) : on_progress.call(null,G__65343_65350));
+var G__40945_41002 = cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(bb_web_ds_tools.llm.model_storage.compute_progress(cljs.core.deref(loaded_bytes),total_bytes,start_ms),new cljs.core.Keyword(null,"percent","percent",2031453817),(100));
+(on_progress.cljs$core$IFn$_invoke$arity$1 ? on_progress.cljs$core$IFn$_invoke$arity$1(G__40945_41002) : on_progress.call(null,G__40945_41002));
 } else {
 }
 
@@ -377,8 +448,8 @@ return and__5160__auto__;
 })())){
 cljs.core.reset_BANG_(last_report_ms,now);
 
-var G__65345_65353 = bb_web_ds_tools.llm.model_storage.compute_progress(new_loaded,total_bytes,start_ms);
-(on_progress.cljs$core$IFn$_invoke$arity$1 ? on_progress.cljs$core$IFn$_invoke$arity$1(G__65345_65353) : on_progress.call(null,G__65345_65353));
+var G__40946_41003 = bb_web_ds_tools.llm.model_storage.compute_progress(new_loaded,total_bytes,start_ms);
+(on_progress.cljs$core$IFn$_invoke$arity$1 ? on_progress.cljs$core$IFn$_invoke$arity$1(G__40946_41003) : on_progress.call(null,G__40946_41003));
 } else {
 }
 
@@ -424,7 +495,7 @@ return cljs.core.deref(dir_ref);
 return and__5160__auto__;
 }
 })())){
-return cljs.core.deref(dir_ref).removeEntry(clean_name).catch((function (___$1){
+return cljs.core.deref(dir_ref).removeEntry(part_name).catch((function (___$1){
 return null;
 }));
 } else {

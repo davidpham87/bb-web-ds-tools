@@ -16,14 +16,14 @@ goog.provide('bb_web_ds_tools.components.layout');
  */
 bb_web_ds_tools.components.layout.page_container = (function bb_web_ds_tools$components$layout$page_container(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___27985 = arguments.length;
-var i__5898__auto___27986 = (0);
+var len__5897__auto___23254 = arguments.length;
+var i__5898__auto___23255 = (0);
 while(true){
-if((i__5898__auto___27986 < len__5897__auto___27985)){
-args__5903__auto__.push((arguments[i__5898__auto___27986]));
+if((i__5898__auto___23255 < len__5897__auto___23254)){
+args__5903__auto__.push((arguments[i__5898__auto___23255]));
 
-var G__27987 = (i__5898__auto___27986 + (1));
-i__5898__auto___27986 = G__27987;
+var G__23256 = (i__5898__auto___23255 + (1));
+i__5898__auto___23255 = G__23256;
 continue;
 } else {
 }
@@ -41,11 +41,11 @@ return cljs.core.into.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVect
 (bb_web_ds_tools.components.layout.page_container.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(bb_web_ds_tools.components.layout.page_container.cljs$lang$applyTo = (function (seq27875){
-var G__27876 = cljs.core.first(seq27875);
-var seq27875__$1 = cljs.core.next(seq27875);
+(bb_web_ds_tools.components.layout.page_container.cljs$lang$applyTo = (function (seq23177){
+var G__23178 = cljs.core.first(seq23177);
+var seq23177__$1 = cljs.core.next(seq23177);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__27876,seq27875__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__23178,seq23177__$1);
 }));
 
 /**
@@ -60,14 +60,14 @@ return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__27876,seq27875
  */
 bb_web_ds_tools.components.layout.container = (function bb_web_ds_tools$components$layout$container(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___27988 = arguments.length;
-var i__5898__auto___27989 = (0);
+var len__5897__auto___23259 = arguments.length;
+var i__5898__auto___23260 = (0);
 while(true){
-if((i__5898__auto___27989 < len__5897__auto___27988)){
-args__5903__auto__.push((arguments[i__5898__auto___27989]));
+if((i__5898__auto___23260 < len__5897__auto___23259)){
+args__5903__auto__.push((arguments[i__5898__auto___23260]));
 
-var G__27990 = (i__5898__auto___27989 + (1));
-i__5898__auto___27989 = G__27990;
+var G__23261 = (i__5898__auto___23260 + (1));
+i__5898__auto___23260 = G__23261;
 continue;
 } else {
 }
@@ -85,11 +85,11 @@ return cljs.core.into.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVect
 (bb_web_ds_tools.components.layout.container.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(bb_web_ds_tools.components.layout.container.cljs$lang$applyTo = (function (seq27883){
-var G__27884 = cljs.core.first(seq27883);
-var seq27883__$1 = cljs.core.next(seq27883);
+(bb_web_ds_tools.components.layout.container.cljs$lang$applyTo = (function (seq23182){
+var G__23183 = cljs.core.first(seq23182);
+var seq23182__$1 = cljs.core.next(seq23182);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__27884,seq27883__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__23183,seq23182__$1);
 }));
 
 /**
@@ -104,14 +104,14 @@ return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__27884,seq27883
  */
 bb_web_ds_tools.components.layout.section = (function bb_web_ds_tools$components$layout$section(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___27991 = arguments.length;
-var i__5898__auto___27992 = (0);
+var len__5897__auto___23264 = arguments.length;
+var i__5898__auto___23265 = (0);
 while(true){
-if((i__5898__auto___27992 < len__5897__auto___27991)){
-args__5903__auto__.push((arguments[i__5898__auto___27992]));
+if((i__5898__auto___23265 < len__5897__auto___23264)){
+args__5903__auto__.push((arguments[i__5898__auto___23265]));
 
-var G__27995 = (i__5898__auto___27992 + (1));
-i__5898__auto___27992 = G__27995;
+var G__23266 = (i__5898__auto___23265 + (1));
+i__5898__auto___23265 = G__23266;
 continue;
 } else {
 }
@@ -129,11 +129,11 @@ return cljs.core.into.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVect
 (bb_web_ds_tools.components.layout.section.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(bb_web_ds_tools.components.layout.section.cljs$lang$applyTo = (function (seq27893){
-var G__27894 = cljs.core.first(seq27893);
-var seq27893__$1 = cljs.core.next(seq27893);
+(bb_web_ds_tools.components.layout.section.cljs$lang$applyTo = (function (seq23187){
+var G__23188 = cljs.core.first(seq23187);
+var seq23187__$1 = cljs.core.next(seq23187);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__27894,seq27893__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__23188,seq23187__$1);
 }));
 
 /**
@@ -148,14 +148,14 @@ return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__27894,seq27893
  */
 bb_web_ds_tools.components.layout.grid = (function bb_web_ds_tools$components$layout$grid(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___27996 = arguments.length;
-var i__5898__auto___27997 = (0);
+var len__5897__auto___23267 = arguments.length;
+var i__5898__auto___23268 = (0);
 while(true){
-if((i__5898__auto___27997 < len__5897__auto___27996)){
-args__5903__auto__.push((arguments[i__5898__auto___27997]));
+if((i__5898__auto___23268 < len__5897__auto___23267)){
+args__5903__auto__.push((arguments[i__5898__auto___23268]));
 
-var G__27998 = (i__5898__auto___27997 + (1));
-i__5898__auto___27997 = G__27998;
+var G__23269 = (i__5898__auto___23268 + (1));
+i__5898__auto___23268 = G__23269;
 continue;
 } else {
 }
@@ -173,11 +173,11 @@ return cljs.core.into.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVect
 (bb_web_ds_tools.components.layout.grid.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(bb_web_ds_tools.components.layout.grid.cljs$lang$applyTo = (function (seq27896){
-var G__27897 = cljs.core.first(seq27896);
-var seq27896__$1 = cljs.core.next(seq27896);
+(bb_web_ds_tools.components.layout.grid.cljs$lang$applyTo = (function (seq23191){
+var G__23192 = cljs.core.first(seq23191);
+var seq23191__$1 = cljs.core.next(seq23191);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__27897,seq27896__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__23192,seq23191__$1);
 }));
 
 /**
@@ -192,14 +192,14 @@ return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__27897,seq27896
  */
 bb_web_ds_tools.components.layout.flex_row = (function bb_web_ds_tools$components$layout$flex_row(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___27999 = arguments.length;
-var i__5898__auto___28000 = (0);
+var len__5897__auto___23272 = arguments.length;
+var i__5898__auto___23273 = (0);
 while(true){
-if((i__5898__auto___28000 < len__5897__auto___27999)){
-args__5903__auto__.push((arguments[i__5898__auto___28000]));
+if((i__5898__auto___23273 < len__5897__auto___23272)){
+args__5903__auto__.push((arguments[i__5898__auto___23273]));
 
-var G__28001 = (i__5898__auto___28000 + (1));
-i__5898__auto___28000 = G__28001;
+var G__23274 = (i__5898__auto___23273 + (1));
+i__5898__auto___23273 = G__23274;
 continue;
 } else {
 }
@@ -217,11 +217,11 @@ return cljs.core.into.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVect
 (bb_web_ds_tools.components.layout.flex_row.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(bb_web_ds_tools.components.layout.flex_row.cljs$lang$applyTo = (function (seq27903){
-var G__27904 = cljs.core.first(seq27903);
-var seq27903__$1 = cljs.core.next(seq27903);
+(bb_web_ds_tools.components.layout.flex_row.cljs$lang$applyTo = (function (seq23197){
+var G__23198 = cljs.core.first(seq23197);
+var seq23197__$1 = cljs.core.next(seq23197);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__27904,seq27903__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__23198,seq23197__$1);
 }));
 
 /**
@@ -236,14 +236,14 @@ return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__27904,seq27903
  */
 bb_web_ds_tools.components.layout.flex_col = (function bb_web_ds_tools$components$layout$flex_col(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___28004 = arguments.length;
-var i__5898__auto___28005 = (0);
+var len__5897__auto___23275 = arguments.length;
+var i__5898__auto___23276 = (0);
 while(true){
-if((i__5898__auto___28005 < len__5897__auto___28004)){
-args__5903__auto__.push((arguments[i__5898__auto___28005]));
+if((i__5898__auto___23276 < len__5897__auto___23275)){
+args__5903__auto__.push((arguments[i__5898__auto___23276]));
 
-var G__28006 = (i__5898__auto___28005 + (1));
-i__5898__auto___28005 = G__28006;
+var G__23277 = (i__5898__auto___23276 + (1));
+i__5898__auto___23276 = G__23277;
 continue;
 } else {
 }
@@ -261,11 +261,11 @@ return cljs.core.into.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVect
 (bb_web_ds_tools.components.layout.flex_col.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(bb_web_ds_tools.components.layout.flex_col.cljs$lang$applyTo = (function (seq27914){
-var G__27916 = cljs.core.first(seq27914);
-var seq27914__$1 = cljs.core.next(seq27914);
+(bb_web_ds_tools.components.layout.flex_col.cljs$lang$applyTo = (function (seq23199){
+var G__23200 = cljs.core.first(seq23199);
+var seq23199__$1 = cljs.core.next(seq23199);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__27916,seq27914__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__23200,seq23199__$1);
 }));
 
 /**
@@ -280,14 +280,14 @@ return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__27916,seq27914
  */
 bb_web_ds_tools.components.layout.header = (function bb_web_ds_tools$components$layout$header(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___28007 = arguments.length;
-var i__5898__auto___28008 = (0);
+var len__5897__auto___23280 = arguments.length;
+var i__5898__auto___23281 = (0);
 while(true){
-if((i__5898__auto___28008 < len__5897__auto___28007)){
-args__5903__auto__.push((arguments[i__5898__auto___28008]));
+if((i__5898__auto___23281 < len__5897__auto___23280)){
+args__5903__auto__.push((arguments[i__5898__auto___23281]));
 
-var G__28009 = (i__5898__auto___28008 + (1));
-i__5898__auto___28008 = G__28009;
+var G__23282 = (i__5898__auto___23281 + (1));
+i__5898__auto___23281 = G__23282;
 continue;
 } else {
 }
@@ -305,11 +305,11 @@ return cljs.core.into.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVect
 (bb_web_ds_tools.components.layout.header.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(bb_web_ds_tools.components.layout.header.cljs$lang$applyTo = (function (seq27925){
-var G__27926 = cljs.core.first(seq27925);
-var seq27925__$1 = cljs.core.next(seq27925);
+(bb_web_ds_tools.components.layout.header.cljs$lang$applyTo = (function (seq23208){
+var G__23210 = cljs.core.first(seq23208);
+var seq23208__$1 = cljs.core.next(seq23208);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__27926,seq27925__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__23210,seq23208__$1);
 }));
 
 /**
@@ -324,14 +324,14 @@ return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__27926,seq27925
  */
 bb_web_ds_tools.components.layout.main = (function bb_web_ds_tools$components$layout$main(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___28012 = arguments.length;
-var i__5898__auto___28013 = (0);
+var len__5897__auto___23283 = arguments.length;
+var i__5898__auto___23284 = (0);
 while(true){
-if((i__5898__auto___28013 < len__5897__auto___28012)){
-args__5903__auto__.push((arguments[i__5898__auto___28013]));
+if((i__5898__auto___23284 < len__5897__auto___23283)){
+args__5903__auto__.push((arguments[i__5898__auto___23284]));
 
-var G__28014 = (i__5898__auto___28013 + (1));
-i__5898__auto___28013 = G__28014;
+var G__23285 = (i__5898__auto___23284 + (1));
+i__5898__auto___23284 = G__23285;
 continue;
 } else {
 }
@@ -349,11 +349,11 @@ return cljs.core.into.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVect
 (bb_web_ds_tools.components.layout.main.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(bb_web_ds_tools.components.layout.main.cljs$lang$applyTo = (function (seq27957){
-var G__27958 = cljs.core.first(seq27957);
-var seq27957__$1 = cljs.core.next(seq27957);
+(bb_web_ds_tools.components.layout.main.cljs$lang$applyTo = (function (seq23226){
+var G__23227 = cljs.core.first(seq23226);
+var seq23226__$1 = cljs.core.next(seq23226);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__27958,seq27957__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__23227,seq23226__$1);
 }));
 
 /**
@@ -368,14 +368,14 @@ return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__27958,seq27957
  */
 bb_web_ds_tools.components.layout.row = (function bb_web_ds_tools$components$layout$row(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___28015 = arguments.length;
-var i__5898__auto___28016 = (0);
+var len__5897__auto___23288 = arguments.length;
+var i__5898__auto___23289 = (0);
 while(true){
-if((i__5898__auto___28016 < len__5897__auto___28015)){
-args__5903__auto__.push((arguments[i__5898__auto___28016]));
+if((i__5898__auto___23289 < len__5897__auto___23288)){
+args__5903__auto__.push((arguments[i__5898__auto___23289]));
 
-var G__28017 = (i__5898__auto___28016 + (1));
-i__5898__auto___28016 = G__28017;
+var G__23290 = (i__5898__auto___23289 + (1));
+i__5898__auto___23289 = G__23290;
 continue;
 } else {
 }
@@ -393,11 +393,11 @@ return cljs.core.into.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVect
 (bb_web_ds_tools.components.layout.row.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(bb_web_ds_tools.components.layout.row.cljs$lang$applyTo = (function (seq27959){
-var G__27960 = cljs.core.first(seq27959);
-var seq27959__$1 = cljs.core.next(seq27959);
+(bb_web_ds_tools.components.layout.row.cljs$lang$applyTo = (function (seq23239){
+var G__23240 = cljs.core.first(seq23239);
+var seq23239__$1 = cljs.core.next(seq23239);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__27960,seq27959__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__23240,seq23239__$1);
 }));
 
 /**
@@ -412,14 +412,14 @@ return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__27960,seq27959
  */
 bb_web_ds_tools.components.layout.col = (function bb_web_ds_tools$components$layout$col(var_args){
 var args__5903__auto__ = [];
-var len__5897__auto___28018 = arguments.length;
-var i__5898__auto___28019 = (0);
+var len__5897__auto___23291 = arguments.length;
+var i__5898__auto___23292 = (0);
 while(true){
-if((i__5898__auto___28019 < len__5897__auto___28018)){
-args__5903__auto__.push((arguments[i__5898__auto___28019]));
+if((i__5898__auto___23292 < len__5897__auto___23291)){
+args__5903__auto__.push((arguments[i__5898__auto___23292]));
 
-var G__28022 = (i__5898__auto___28019 + (1));
-i__5898__auto___28019 = G__28022;
+var G__23293 = (i__5898__auto___23292 + (1));
+i__5898__auto___23292 = G__23293;
 continue;
 } else {
 }
@@ -437,13 +437,14 @@ return cljs.core.into.cljs$core$IFn$_invoke$arity$2(new cljs.core.PersistentVect
 (bb_web_ds_tools.components.layout.col.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(bb_web_ds_tools.components.layout.col.cljs$lang$applyTo = (function (seq27969){
-var G__27970 = cljs.core.first(seq27969);
-var seq27969__$1 = cljs.core.next(seq27969);
+(bb_web_ds_tools.components.layout.col.cljs$lang$applyTo = (function (seq23243){
+var G__23244 = cljs.core.first(seq23243);
+var seq23243__$1 = cljs.core.next(seq23243);
 var self__5882__auto__ = this;
-return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__27970,seq27969__$1);
+return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__23244,seq23243__$1);
 }));
 
+bb_web_ds_tools.components.layout.split_ratios = new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"1-1","1-1",-1600804368),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, ["w-full md:w-1/2","w-full md:w-1/2"], null),new cljs.core.Keyword(null,"2-1","2-1",-1516160630),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, ["w-full md:w-2/3","w-full md:w-1/3"], null),new cljs.core.Keyword(null,"1-2","1-2",969982443),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, ["w-full md:w-1/3","w-full md:w-2/3"], null),new cljs.core.Keyword(null,"1-3","1-3",-870297994),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, ["w-full md:w-1/4","w-full md:w-3/4"], null)], null);
 /**
  * Renders a split view layout (left/right).
  * 
@@ -456,63 +457,36 @@ return self__5882__auto__.cljs$core$IFn$_invoke$arity$variadic(G__27970,seq27969
  *   Returns:
  *  vector: A hiccup vector.
  */
-bb_web_ds_tools.components.layout.split_view = (function bb_web_ds_tools$components$layout$split_view(p__27973,left,right){
-var map__27974 = p__27973;
-var map__27974__$1 = cljs.core.__destructure_map(map__27974);
-var props = map__27974__$1;
-var ratio = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__27974__$1,new cljs.core.Keyword(null,"ratio","ratio",-926560044),new cljs.core.Keyword(null,"2-1","2-1",-1516160630));
-var left_width = (function (){var G__27975 = ratio;
-var G__27975__$1 = (((G__27975 instanceof cljs.core.Keyword))?G__27975.fqn:null);
-switch (G__27975__$1) {
-case "1-1":
-return "w-full md:w-1/2";
-
-break;
-case "2-1":
-return "w-full md:w-2/3";
-
-break;
-case "1-2":
-return "w-full md:w-1/3";
-
-break;
-case "1-3":
-return "w-full md:w-1/4";
-
-break;
-default:
-return "w-full md:w-1/3";
-
-}
-})();
-var right_width = (function (){var G__27976 = ratio;
-var G__27976__$1 = (((G__27976 instanceof cljs.core.Keyword))?G__27976.fqn:null);
-switch (G__27976__$1) {
-case "1-1":
-return "w-full md:w-1/2";
-
-break;
-case "2-1":
-return "w-full md:w-1/3";
-
-break;
-case "1-2":
-return "w-full md:w-2/3";
-
-break;
-case "1-3":
-return "w-full md:w-3/4";
-
-break;
-default:
-return "w-full md:w-2/3";
-
-}
-})();
+bb_web_ds_tools.components.layout.split_view = (function bb_web_ds_tools$components$layout$split_view(p__23247,left,right){
+var map__23248 = p__23247;
+var map__23248__$1 = cljs.core.__destructure_map(map__23248);
+var props = map__23248__$1;
+var ratio = cljs.core.get.cljs$core$IFn$_invoke$arity$3(map__23248__$1,new cljs.core.Keyword(null,"ratio","ratio",-926560044),new cljs.core.Keyword(null,"2-1","2-1",-1516160630));
+var vec__23249 = cljs.core.get.cljs$core$IFn$_invoke$arity$3(bb_web_ds_tools.components.layout.split_ratios,ratio,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, ["w-full md:w-1/3","w-full md:w-2/3"], null));
+var left_width = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__23249,(0),null);
+var right_width = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__23249,(1),null);
 return new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"[container-type:inline-size] flex flex-col md:flex-row h-full w-full overflow-hidden "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(new cljs.core.Keyword(null,"class","class",-2030961996).cljs$core$IFn$_invoke$arity$1(props)))], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"h-1/2 md:h-full overflow-auto border-b md:border-b-0 md:border-r "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_main)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(left_width))], null),left], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"h-1/2 md:h-full overflow-auto "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(right_width))], null),right], null)], null);
 });
+bb_web_ds_tools.components.layout.panel_wrapper = reagent.core.create_class.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"display-name","display-name",694513143),"panel-wrapper",new cljs.core.Keyword(null,"component-did-mount","component-did-mount",-1126910518),(function (this$){
+var temp__5825__auto__ = new cljs.core.Keyword(null,"init-event","init-event",-2064696416).cljs$core$IFn$_invoke$arity$1(reagent.core.props(this$));
+if(cljs.core.truth_(temp__5825__auto__)){
+var init_event = temp__5825__auto__;
+return re_frame.core.dispatch(init_event);
+} else {
+return null;
+}
+}),new cljs.core.Keyword(null,"reagent-render","reagent-render",-985383853),(function (p__23252){
+var map__23253 = p__23252;
+var map__23253__$1 = cljs.core.__destructure_map(map__23253);
+var render_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__23253__$1,new cljs.core.Keyword(null,"render-fn","render-fn",398796518));
+if(cljs.core.truth_(render_fn)){
+return new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [render_fn], null);
+} else {
+return null;
+}
+})], null));
 /**
- * Creates a React component that dispatches an initialization event on mount.
+ * Renders a panel using a static Form-3 wrapper that dispatches :init-event on mount.
  * 
  *   Args:
  *  props (map): Properties. Keys:
@@ -521,23 +495,10 @@ return new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMP
  *    - :render-fn (fn): Render function returning hiccup.
  * 
  *   Returns:
- *  React component.
+ *  vector: Hiccup vector for the static panel-wrapper component.
  */
-bb_web_ds_tools.components.layout.create_panel = (function bb_web_ds_tools$components$layout$create_panel(p__27981){
-var map__27982 = p__27981;
-var map__27982__$1 = cljs.core.__destructure_map(map__27982);
-var display_name = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27982__$1,new cljs.core.Keyword(null,"display-name","display-name",694513143));
-var init_event = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27982__$1,new cljs.core.Keyword(null,"init-event","init-event",-2064696416));
-var render_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__27982__$1,new cljs.core.Keyword(null,"render-fn","render-fn",398796518));
-return reagent.core.create_class.cljs$core$IFn$_invoke$arity$1(new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"display-name","display-name",694513143),(function (){var or__5162__auto__ = display_name;
-if(cljs.core.truth_(or__5162__auto__)){
-return or__5162__auto__;
-} else {
-return "panel";
-}
-})(),new cljs.core.Keyword(null,"component-did-mount","component-did-mount",-1126910518),(cljs.core.truth_(init_event)?(function (){
-return re_frame.core.dispatch(init_event);
-}):null),new cljs.core.Keyword(null,"reagent-render","reagent-render",-985383853),render_fn], null));
+bb_web_ds_tools.components.layout.create_panel = (function bb_web_ds_tools$components$layout$create_panel(props){
+return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [bb_web_ds_tools.components.layout.panel_wrapper,props], null);
 });
 
 //# sourceMappingURL=bb_web_ds_tools.components.layout.js.map

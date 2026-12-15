@@ -31,13 +31,10 @@ var edamame=$CLJS.edamame || ($CLJS.edamame = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution = {});
-var datascript=$CLJS.datascript || ($CLJS.datascript = {});
 var module$shadow_js_shim_module$$bokuweb$zstd_wasm=$CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm || ($CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm = {});
 var malli=$CLJS.malli || ($CLJS.malli = {});
 var module$shadow_js_shim_module$$duckdb$duckdb_wasm=$CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm || ($CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm = {});
-var me=$CLJS.me || ($CLJS.me = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api = {});
-var extend_clj=$CLJS.extend_clj || ($CLJS.extend_clj = {});
 var com=$CLJS.com || ($CLJS.com = {});
 
 $CLJS.SHADOW_ENV.setLoaded("bb_web_ds_tools.components.landing.js");
@@ -72,14 +69,14 @@ return ctx;
  *    - :id (string): Unique identifier for the card.
  *   
  */
-bb_web_ds_tools.components.landing.canvas_card = (function bb_web_ds_tools$components$landing$canvas_card(p__25423){
-var map__25424 = p__25423;
-var map__25424__$1 = cljs.core.__destructure_map(map__25424);
-var label = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__25424__$1,new cljs.core.Keyword(null,"label","label",1718410804));
-var description = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__25424__$1,new cljs.core.Keyword(null,"description","description",-1428560544));
-var route = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__25424__$1,new cljs.core.Keyword(null,"route","route",329891309));
-var draw_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__25424__$1,new cljs.core.Keyword(null,"draw-fn","draw-fn",-1155888705));
-var id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__25424__$1,new cljs.core.Keyword(null,"id","id",-1388402092));
+bb_web_ds_tools.components.landing.canvas_card = (function bb_web_ds_tools$components$landing$canvas_card(p__21197){
+var map__21198 = p__21197;
+var map__21198__$1 = cljs.core.__destructure_map(map__21198);
+var label = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__21198__$1,new cljs.core.Keyword(null,"label","label",1718410804));
+var description = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__21198__$1,new cljs.core.Keyword(null,"description","description",-1428560544));
+var route = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__21198__$1,new cljs.core.Keyword(null,"route","route",329891309));
+var draw_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__21198__$1,new cljs.core.Keyword(null,"draw-fn","draw-fn",-1155888705));
+var id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__21198__$1,new cljs.core.Keyword(null,"id","id",-1388402092));
 var canvas_ref = reagent.core.atom.cljs$core$IFn$_invoke$arity$1(null);
 var loop_ctrl = reagent.core.atom.cljs$core$IFn$_invoke$arity$1(null);
 var resize_observer = reagent.core.atom.cljs$core$IFn$_invoke$arity$1(null);
@@ -98,9 +95,9 @@ bb_web_ds_tools.components.landing.setup_canvas(canvas,w,h);
 
 var temp__5825__auto____$1 = cljs.core.deref(loop_ctrl);
 if(cljs.core.truth_(temp__5825__auto____$1)){
-var map__25451 = temp__5825__auto____$1;
-var map__25451__$1 = cljs.core.__destructure_map(map__25451);
-var redraw_BANG_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__25451__$1,new cljs.core.Keyword(null,"redraw!","redraw!",11312610));
+var map__21203 = temp__5825__auto____$1;
+var map__21203__$1 = cljs.core.__destructure_map(map__21203);
+var redraw_BANG_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__21203__$1,new cljs.core.Keyword(null,"redraw!","redraw!",11312610));
 return (redraw_BANG_.cljs$core$IFn$_invoke$arity$0 ? redraw_BANG_.cljs$core$IFn$_invoke$arity$0() : redraw_BANG_.call(null));
 } else {
 return null;
@@ -116,10 +113,10 @@ cljs.core.reset_BANG_(resize_observer,observer);
 update_size();
 
 return cljs.core.reset_BANG_(loop_ctrl,bb_web_ds_tools.components.landing.animations.common.start_managed_loop_BANG_(new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"canvas","canvas",-1798817489),canvas,new cljs.core.Keyword(null,"on-frame","on-frame",1656727698),(function (elapsed){
-var map__25466 = cljs.core.deref(dimensions);
-var map__25466__$1 = cljs.core.__destructure_map(map__25466);
-var width = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__25466__$1,new cljs.core.Keyword(null,"width","width",-384071477));
-var height = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__25466__$1,new cljs.core.Keyword(null,"height","height",1025178622));
+var map__21204 = cljs.core.deref(dimensions);
+var map__21204__$1 = cljs.core.__destructure_map(map__21204);
+var width = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__21204__$1,new cljs.core.Keyword(null,"width","width",-384071477));
+var height = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__21204__$1,new cljs.core.Keyword(null,"height","height",1025178622));
 if((((width > (0))) && ((height > (0))))){
 return (draw_fn.cljs$core$IFn$_invoke$arity$4 ? draw_fn.cljs$core$IFn$_invoke$arity$4(ctx,width,height,elapsed) : draw_fn.call(null,ctx,width,height,elapsed));
 } else {
@@ -130,12 +127,12 @@ return null;
 return null;
 }
 }),new cljs.core.Keyword(null,"component-will-unmount","component-will-unmount",-2058314698),(function (){
-var temp__5825__auto___25482 = cljs.core.deref(loop_ctrl);
-if(cljs.core.truth_(temp__5825__auto___25482)){
-var map__25467_25483 = temp__5825__auto___25482;
-var map__25467_25484__$1 = cljs.core.__destructure_map(map__25467_25483);
-var stop_BANG__25485 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__25467_25484__$1,new cljs.core.Keyword(null,"stop!","stop!",726634923));
-(stop_BANG__25485.cljs$core$IFn$_invoke$arity$0 ? stop_BANG__25485.cljs$core$IFn$_invoke$arity$0() : stop_BANG__25485.call(null));
+var temp__5825__auto___21237 = cljs.core.deref(loop_ctrl);
+if(cljs.core.truth_(temp__5825__auto___21237)){
+var map__21205_21238 = temp__5825__auto___21237;
+var map__21205_21239__$1 = cljs.core.__destructure_map(map__21205_21238);
+var stop_BANG__21240 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__21205_21239__$1,new cljs.core.Keyword(null,"stop!","stop!",726634923));
+(stop_BANG__21240.cljs$core$IFn$_invoke$arity$0 ? stop_BANG__21240.cljs$core$IFn$_invoke$arity$0() : stop_BANG__21240.call(null));
 } else {
 }
 
@@ -149,16 +146,16 @@ return null;
 }),new cljs.core.Keyword(null,"reagent-render","reagent-render",-985383853),(function (){
 return new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"button","button",1456579943),new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"type","type",1174270348),"button",new cljs.core.Keyword(null,"id","id",-1388402092),id,new cljs.core.Keyword(null,"class","class",-2030961996),(""+"flex flex-col h-auto w-full text-left overflow-hidden rounded-xl shadow-lg motion-safe:transition-all duration-300 motion-safe:transform motion-safe:hover:scale-[1.01] cursor-pointer border "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_subtle)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_hover)+" "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_card)+" focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring-focus)]"),new cljs.core.Keyword(null,"on-click","on-click",1632826543),(function (){
 return re_frame.core.dispatch(new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("bb-web-ds-tools.core","navigate","bb-web-ds-tools.core/navigate",-787989557),route,null,null], null));
-})], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"relative w-full h-64 "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_sidebar)+" border-b "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_main))], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"canvas","canvas",-1798817489),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"ref","ref",1289896967),(function (p1__25422_SHARP_){
-return cljs.core.reset_BANG_(canvas_ref,p1__25422_SHARP_);
+})], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"relative w-full h-64 "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.bg_sidebar)+" border-b "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.border_main))], null),new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"canvas","canvas",-1798817489),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"ref","ref",1289896967),(function (p1__21196_SHARP_){
+return cljs.core.reset_BANG_(canvas_ref,p1__21196_SHARP_);
 }),new cljs.core.Keyword(null,"aria-hidden","aria-hidden",399337029),"true",new cljs.core.Keyword(null,"class","class",-2030961996),"w-full h-full block"], null)], null)], null),new cljs.core.PersistentVector(null, 4, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"div","div",1057191632),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),"p-6 flex flex-col justify-center w-full"], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"h3","h3",2067611163),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"text-2xl font-bold mb-4 "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_accent))], null),label], null),new cljs.core.PersistentVector(null, 3, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"p","p",151049309),new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"class","class",-2030961996),(""+"text-base leading-relaxed "+cljs.core.str.cljs$core$IFn$_invoke$arity$1(bb_web_ds_tools.theme.text_primary)+" opacity-90")], null),description], null)], null)], null);
 })], null));
 });
-bb_web_ds_tools.components.landing.animated_icon = (function bb_web_ds_tools$components$landing$animated_icon(p__25473){
-var map__25474 = p__25473;
-var map__25474__$1 = cljs.core.__destructure_map(map__25474);
-var draw_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__25474__$1,new cljs.core.Keyword(null,"draw-fn","draw-fn",-1155888705));
-var class$ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__25474__$1,new cljs.core.Keyword(null,"class","class",-2030961996));
+bb_web_ds_tools.components.landing.animated_icon = (function bb_web_ds_tools$components$landing$animated_icon(p__21207){
+var map__21208 = p__21207;
+var map__21208__$1 = cljs.core.__destructure_map(map__21208);
+var draw_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__21208__$1,new cljs.core.Keyword(null,"draw-fn","draw-fn",-1155888705));
+var class$ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__21208__$1,new cljs.core.Keyword(null,"class","class",-2030961996));
 var canvas_ref = reagent.core.atom.cljs$core$IFn$_invoke$arity$1(null);
 var loop_ctrl = reagent.core.atom.cljs$core$IFn$_invoke$arity$1(null);
 var resize_observer = reagent.core.atom.cljs$core$IFn$_invoke$arity$1(null);
@@ -177,9 +174,9 @@ bb_web_ds_tools.components.landing.setup_canvas(canvas,w,h);
 
 var temp__5825__auto____$1 = cljs.core.deref(loop_ctrl);
 if(cljs.core.truth_(temp__5825__auto____$1)){
-var map__25475 = temp__5825__auto____$1;
-var map__25475__$1 = cljs.core.__destructure_map(map__25475);
-var redraw_BANG_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__25475__$1,new cljs.core.Keyword(null,"redraw!","redraw!",11312610));
+var map__21209 = temp__5825__auto____$1;
+var map__21209__$1 = cljs.core.__destructure_map(map__21209);
+var redraw_BANG_ = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__21209__$1,new cljs.core.Keyword(null,"redraw!","redraw!",11312610));
 return (redraw_BANG_.cljs$core$IFn$_invoke$arity$0 ? redraw_BANG_.cljs$core$IFn$_invoke$arity$0() : redraw_BANG_.call(null));
 } else {
 return null;
@@ -195,10 +192,10 @@ cljs.core.reset_BANG_(resize_observer,observer);
 update_size();
 
 return cljs.core.reset_BANG_(loop_ctrl,bb_web_ds_tools.components.landing.animations.common.start_managed_loop_BANG_(new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"canvas","canvas",-1798817489),canvas,new cljs.core.Keyword(null,"on-frame","on-frame",1656727698),(function (elapsed){
-var map__25476 = cljs.core.deref(dimensions);
-var map__25476__$1 = cljs.core.__destructure_map(map__25476);
-var width = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__25476__$1,new cljs.core.Keyword(null,"width","width",-384071477));
-var height = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__25476__$1,new cljs.core.Keyword(null,"height","height",1025178622));
+var map__21213 = cljs.core.deref(dimensions);
+var map__21213__$1 = cljs.core.__destructure_map(map__21213);
+var width = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__21213__$1,new cljs.core.Keyword(null,"width","width",-384071477));
+var height = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__21213__$1,new cljs.core.Keyword(null,"height","height",1025178622));
 if((((width > (0))) && ((height > (0))))){
 return (draw_fn.cljs$core$IFn$_invoke$arity$4 ? draw_fn.cljs$core$IFn$_invoke$arity$4(ctx,width,height,elapsed) : draw_fn.call(null,ctx,width,height,elapsed));
 } else {
@@ -209,12 +206,12 @@ return null;
 return null;
 }
 }),new cljs.core.Keyword(null,"component-will-unmount","component-will-unmount",-2058314698),(function (){
-var temp__5825__auto___25486 = cljs.core.deref(loop_ctrl);
-if(cljs.core.truth_(temp__5825__auto___25486)){
-var map__25477_25487 = temp__5825__auto___25486;
-var map__25477_25488__$1 = cljs.core.__destructure_map(map__25477_25487);
-var stop_BANG__25489 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__25477_25488__$1,new cljs.core.Keyword(null,"stop!","stop!",726634923));
-(stop_BANG__25489.cljs$core$IFn$_invoke$arity$0 ? stop_BANG__25489.cljs$core$IFn$_invoke$arity$0() : stop_BANG__25489.call(null));
+var temp__5825__auto___21241 = cljs.core.deref(loop_ctrl);
+if(cljs.core.truth_(temp__5825__auto___21241)){
+var map__21227_21242 = temp__5825__auto___21241;
+var map__21227_21243__$1 = cljs.core.__destructure_map(map__21227_21242);
+var stop_BANG__21244 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__21227_21243__$1,new cljs.core.Keyword(null,"stop!","stop!",726634923));
+(stop_BANG__21244.cljs$core$IFn$_invoke$arity$0 ? stop_BANG__21244.cljs$core$IFn$_invoke$arity$0() : stop_BANG__21244.call(null));
 } else {
 }
 
@@ -226,8 +223,8 @@ return obs.disconnect();
 return null;
 }
 }),new cljs.core.Keyword(null,"reagent-render","reagent-render",-985383853),(function (){
-return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"canvas","canvas",-1798817489),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"ref","ref",1289896967),(function (p1__25472_SHARP_){
-return cljs.core.reset_BANG_(canvas_ref,p1__25472_SHARP_);
+return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword(null,"canvas","canvas",-1798817489),new cljs.core.PersistentArrayMap(null, 3, [new cljs.core.Keyword(null,"ref","ref",1289896967),(function (p1__21206_SHARP_){
+return cljs.core.reset_BANG_(canvas_ref,p1__21206_SHARP_);
 }),new cljs.core.Keyword(null,"aria-hidden","aria-hidden",399337029),"true",new cljs.core.Keyword(null,"class","class",-2030961996),(function (){var or__5162__auto__ = class$;
 if(cljs.core.truth_(or__5162__auto__)){
 return or__5162__auto__;

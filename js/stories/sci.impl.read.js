@@ -32,13 +32,10 @@ var edamame=$CLJS.edamame || ($CLJS.edamame = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$python$python_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$r$r_contribution = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$basic_languages$clojure$clojure_contribution = {});
-var datascript=$CLJS.datascript || ($CLJS.datascript = {});
 var module$shadow_js_shim_module$$bokuweb$zstd_wasm=$CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm || ($CLJS.module$shadow_js_shim_module$$bokuweb$zstd_wasm = {});
 var malli=$CLJS.malli || ($CLJS.malli = {});
 var module$shadow_js_shim_module$$duckdb$duckdb_wasm=$CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm || ($CLJS.module$shadow_js_shim_module$$duckdb$duckdb_wasm = {});
-var me=$CLJS.me || ($CLJS.me = {});
 var module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api=$CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api || ($CLJS.module$shadow_js_shim_module$monaco_editor$esm$vs$editor$editor_api = {});
-var extend_clj=$CLJS.extend_clj || ($CLJS.extend_clj = {});
 var com=$CLJS.com || ($CLJS.com = {});
 
 $CLJS.SHADOW_ENV.setLoaded("sci.impl.read.js");
@@ -71,8 +68,8 @@ return opts;
 }
 });
 sci.impl.read.read = (function sci$impl$read$read(var_args){
-var G__45814 = arguments.length;
-switch (G__45814) {
+var G__45895 = arguments.length;
+switch (G__45895) {
 case 0:
 return sci.impl.read.read.cljs$core$IFn$_invoke$arity$0();
 
@@ -112,11 +109,11 @@ return sci.impl.read.read.cljs$core$IFn$_invoke$arity$4(stream,eof_error_QMARK_,
 }));
 
 (sci.impl.read.read.cljs$core$IFn$_invoke$arity$4 = (function (stream,eof_error_QMARK_,eof_value,_recursive_QMARK_){
-var opts = (function (){var G__45818 = cljs.core.PersistentArrayMap.EMPTY;
+var opts = (function (){var G__45900 = cljs.core.PersistentArrayMap.EMPTY;
 if(cljs.core.not(eof_error_QMARK_)){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__45818,new cljs.core.Keyword(null,"eof","eof",-489063237),eof_value);
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__45900,new cljs.core.Keyword(null,"eof","eof",-489063237),eof_value);
 } else {
-return G__45818;
+return G__45900;
 }
 })();
 var v = sci.impl.parser.parse_next.cljs$core$IFn$_invoke$arity$3(sci.ctx_store.get_ctx(),stream,sci.impl.read.with_suppressed(sci.impl.read.with_resolver(opts)));
@@ -133,8 +130,8 @@ return sci.impl.read.eof_or_throw(opts__$2,v);
 (sci.impl.read.read.cljs$lang$maxFixedArity = 4);
 
 sci.impl.read.read_string = (function sci$impl$read$read_string(var_args){
-var G__45829 = arguments.length;
-switch (G__45829) {
+var G__45909 = arguments.length;
+switch (G__45909) {
 case 1:
 return sci.impl.read.read_string.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
