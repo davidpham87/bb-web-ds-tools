@@ -42,15 +42,6 @@
     (when (contains? malli-supported-input-formats resolved)
       resolved)))
 
-(defn- monaco-lang-for-input-format
-  "Maps a Malli input format keyword to its Monaco editor language ID."
-  [input-format]
-  (case input-format
-    :edn  "clojure"
-    :json "json"
-    :yaml "yaml"
-    "plaintext"))
-
 (defn- vfs-file-entry
   "Returns the VFS `:file` entry for `path` in the active workspace, or nil."
   [db path]
@@ -59,7 +50,7 @@
       (when-let [ws-id (vfs/active-workspace-id v)]
         (let [entry (get (vfs/workspace-files v ws-id) path)]
           (when (= :file (:file/kind entry))
-            (assoc entry :path path)))))))
+            entry))))))
 
 (defn- current-malli-tab-path
   "Returns the active VFS tab path for `:malli` if it exists as a file, else nil."
@@ -353,8 +344,15 @@
 (rf/reg-sub
  :malli/schema-text
  :<- [:malli/user-input-root]
- (fn [root _]
-   (:schema-text root)))
+ :<- [::vfs-state/active-tab-file :malli]
+ :<- [:malli/active-tab]
+ :<- [::vfs-bind-target]
+ (fn [[root active-file active-tab bind-target] _]
+   (if (and active-file
+            (or (#{:generation :json-schema} active-tab)
+                (and (= active-tab :validation) (not= bind-target :data))))
+     (or (:file/content active-file) "")
+     (:schema-text root))))
 
 (rf/reg-sub
  :malli/generated-data
@@ -365,8 +363,15 @@
 (rf/reg-sub
  :malli/inference-input
  :<- [:malli/user-input-root]
- (fn [root _]
-   (:inference-input root)))
+ :<- [::vfs-state/active-tab-file :malli]
+ :<- [:malli/active-tab]
+ :<- [::vfs-bind-target]
+ (fn [[root active-file active-tab bind-target] _]
+   (if (and active-file
+            (or (= (or active-tab :inference) :inference)
+                (and (= active-tab :validation) (= bind-target :data))))
+     (or (:file/content active-file) "")
+     (:inference-input root))))
 
 (rf/reg-sub
  :malli/max-enum-values
@@ -389,8 +394,16 @@
 (rf/reg-sub
  :malli/input-format
  :<- [:malli/component-root]
- (fn [root _]
-   (get root :input-format :edn)))
+ :<- [::vfs-state/active-tab-file :malli]
+ :<- [:malli/active-tab]
+ :<- [::vfs-bind-target]
+ (fn [[root active-file active-tab bind-target] _]
+   (if (and active-file
+            (or (= (or active-tab :inference) :inference)
+                (and (= active-tab :validation) (= bind-target :data))))
+     (or (inferred-input-format (:file/path active-file) (:file/format active-file))
+         (get root :input-format :edn))
+     (get root :input-format :edn))))
 
 (rf/reg-sub
  :malli/generation-samples
@@ -521,13 +534,13 @@
   Returns:
     vector: A hiccup vector."
   [_]
-  (r/with-let [path-input   (r/atom nil)
-               last-default (atom nil)]
+  (r/with-let [path-state (r/atom {:for-default nil :value nil})]
     (fn [{:keys [title output default-path]}]
-      (when (not= @last-default default-path)
-        (reset! last-default default-path)
-        (reset! path-input (or default-path "")))
-      (let [save-path (str/trim (or @path-input default-path ""))
+      (let [{:keys [for-default value]} @path-state
+            cur-input (if (= for-default default-path)
+                        (or value default-path "")
+                        (or default-path ""))
+            save-path (str/trim cur-input)
             out-str   (cond
                         (nil? output) ""
                         (string? output) output
@@ -554,8 +567,9 @@
                     :class (str "w-44 text-xs py-0.5 px-2 min-h-[24px] font-mono rounded border "
                                 t/bg-input " " t/text-primary " " t/border-default " "
                                 t/border-focus " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2")
-                    :value (or @path-input default-path "")
-                    :on-change #(reset! path-input (.. % -target -value))}]
+                    :value cur-input
+                    :on-change #(reset! path-state {:for-default default-path
+                                                    :value (.. % -target -value)})}]
            [c/button {:type "submit"
                       :size :xs
                       :disabled disabled?
@@ -657,7 +671,7 @@
      :editor ^{:key editor-key}
      [editor/monaco-editor
       {:value editor-val
-       :language (monaco-lang-for-input-format fmt)
+       :language (formats/monaco-language fmt)
        :options {:rulers [80] :lineNumbers "off"}
        :on-change (fn [val]
                     (when active-path
@@ -791,7 +805,7 @@
                 ^{:key data-key}
                 [editor/monaco-editor
                  {:value data-val
-                  :language (monaco-lang-for-input-format fmt)
+                  :language (formats/monaco-language fmt)
                   :options {:rulers [80]}
                   :on-change (fn [val]
                                (when data-vfs?
@@ -878,65 +892,6 @@
             :json-schema "EDN"
             "EDN"))]))
 
-(defn- vfs-sync-bridge
-  "Lifecycle watcher syncing active VFS file content and format into Malli
-   app-db state on tab switches, Malli tab changes, or external VFS updates."
-  [_]
-  (let [last-path (atom ::uninitialized)
-        last-tab  (atom nil)
-        last-bind (atom nil)]
-    (letfn [(sync-if-needed! [props]
-              (let [{:keys [active-file active-tab bind-target bind-path
-                            schema-text inference-input]} props
-                    cur-path      (or (:path active-file) (:file/path active-file))
-                    cur-content   (:file/content active-file)
-                    cur-fmt       (when cur-path
-                                    (or (:file/format active-file)
-                                        (formats/format-from-filename cur-path :text)))
-                    path-changed? (not= @last-path cur-path)
-                    tab-changed?  (not= @last-tab active-tab)
-                    bind-changed? (not= @last-bind bind-target)
-                    expected-buf  (case active-tab
-                                    :inference   inference-input
-                                    :generation  schema-text
-                                    :json-schema schema-text
-                                    :validation  (if (= bind-target :data)
-                                                   inference-input
-                                                   schema-text)
-                                    nil)
-                    needs-sync?   (and cur-path
-                                       (or (not= bind-path cur-path)
-                                           path-changed?
-                                           tab-changed?
-                                           bind-changed?
-                                           (not= cur-content expected-buf)))
-                    cleared-tab?  (and (not= @last-path ::uninitialized)
-                                       (some? @last-path)
-                                       (nil? cur-path))]
-                (reset! last-path cur-path)
-                (reset! last-tab active-tab)
-                (reset! last-bind bind-target)
-                (cond
-                  needs-sync?
-                  (rf/dispatch [::sync-vfs-file {:path        cur-path
-                                                 :content     cur-content
-                                                 :format      cur-fmt
-                                                 :tab         active-tab
-                                                 :reset-bind? path-changed?}])
-
-                  cleared-tab?
-                  (rf/dispatch [::clear-vfs-bind]))))]
-      (r/create-class
-       {:display-name "malli-vfs-sync-bridge"
-        :component-did-mount
-        (fn [this]
-          (sync-if-needed! (r/props this)))
-        :component-did-update
-        (fn [this _]
-          (sync-if-needed! (r/props this)))
-        :reagent-render
-        (fn [_] nil)}))))
-
 (defn panel-render
   "Renders the main malli panel content including tabs and workspace shell.
 
@@ -947,8 +902,6 @@
         active-path  @(rf/subscribe [::vfs-state/active-tab-path :malli])
         active-file  @(rf/subscribe [::vfs-state/active-tab-file :malli])
         bind-target  @(rf/subscribe [::vfs-bind-target])
-        comp-root    @(rf/subscribe [:malli/component-root])
-        bind-path    (:vfs-bind-path comp-root)
         tabs         [{:id :inference :label "Inference"}
                       {:id :generation :label "Generation"}
                       {:id :validation :label "Validation"}
@@ -980,12 +933,6 @@
                        :json-schema (get-json-schema-props (assoc view-state :vfs-file active-file))
                        (get-inference-props (assoc view-state :vfs-file active-file)))]
     [l/flex-col {:class "h-full w-full overflow-hidden"}
-     [vfs-sync-bridge {:active-file     active-file
-                       :active-tab      active-tab
-                       :bind-target     bind-target
-                       :bind-path       bind-path
-                       :schema-text     schema-text
-                       :inference-input inf-input}]
      ;; Tabs Navigation (Portaled to Top Bar)
      [nav/portal-to-top-bar
       [c/nav-tabs {:tabs tabs

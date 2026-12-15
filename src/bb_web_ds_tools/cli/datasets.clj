@@ -60,23 +60,25 @@
 (defn convert
   [{:keys [opts]}]
   (let [in-format (or (:format opts) (infer-format (:file opts)))
-        out-format (:to opts "json")]
+        out-format (:to opts "json")
+        in-fmt (normalize-cli-format in-format)
+        out-fmt (normalize-cli-format out-format)]
     (try
       (when-not in-format
         (throw (ex-info "Could not infer input format from filename. Please use --format."
                         {})))
-      (when-not (contains? supported-cli-formats (normalize-cli-format in-format))
+      (when-not (contains? supported-cli-formats in-fmt)
         (throw (ex-info (str "Unknown input format: " in-format) {})))
-      (when-not (contains? supported-cli-formats (normalize-cli-format out-format))
+      (when-not (contains? supported-cli-formats out-fmt)
         (throw (ex-info (str "Unknown output format: " out-format) {})))
       (let [text (read-input opts)
-            raw-data (io/parse-string in-format text)
+            raw-data (io/parse-string in-fmt text)
             input-struct (or (keyword (:input-struct opts))
                              (impl/detect-structure raw-data))
             output-struct (or (keyword (:output-struct opts)) input-struct)
             processed-data (impl/transform raw-data input-struct output-struct)
-            output (io/write-string out-format processed-data)]
-        (write-output opts output out-format)
+            output (io/write-string out-fmt processed-data)]
+        (write-output opts output (name out-fmt))
         {:ok? true})
       (catch Exception e
         (let [msg (.getMessage e)]

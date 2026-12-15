@@ -165,60 +165,54 @@
 
 (declare annotate-schema)
 
-(defn- annotate-map-entry [entry maps]
-  (if (vector? entry)
-    (let [has-props? (map? (second entry))
-          k (first entry)
-          [p v-schema] (if has-props?
-                         [(second entry) (nth entry 2)]
-                         [nil (second entry)])
-          col-vals (mapv #(get % k) maps)]
-      {:type :entry
-       :key k
-       :props p
-       :child (annotate-schema v-schema col-vals)})
-    {:type :entry-raw :original entry}))
+(defn- annotate-map-entry [[k entry-props child-s] maps]
+  (let [col-vals (into []
+                       (comp (filter #(contains? % k))
+                             (map #(get % k)))
+                       maps)]
+    {:type  :entry
+     :key   k
+     :props entry-props
+     :child (annotate-schema child-s col-vals)}))
 
 (defn- annotate-schema
-  "Recursively builds a tree of {:type ... :data ...} to align data with schema."
+  "Recursively builds a tree of {:type ... :data ...} using Malli AST to align data with schema."
   [schema data]
-  (cond
-    ;; Map
-    (and (vector? schema) (= :map (first schema)))
-    (let [[type & tail] schema
-          [props entries] (if (map? (first tail))
-                            [(first tail) (rest tail)]
-                            [nil tail])
-          maps (cond
-                 (map? data) [data]
-                 (and (vector? data) (every? map? data)) data
-                 :else (into [] (filter map?) data))]
-      {:type :map
-       :schema-type type
-       :props props
-       :children (mapv #(annotate-map-entry % maps) entries)})
+  (let [parsed   (try (m/schema schema) (catch #?(:clj Exception :cljs :default) _ nil))
+        s-type   (when parsed (m/type parsed))
+        props    (when parsed (m/properties parsed))
+        children (when parsed (m/children parsed))]
+    (cond
+      (= :map s-type)
+      (let [maps (cond
+                   (map? data) [data]
+                   (and (vector? data) (every? map? data)) data
+                   :else (into [] (filter map?) data))]
+        {:type        :map
+         :schema-type :map
+         :props       props
+         :children    (mapv #(annotate-map-entry % maps) children)})
 
-    ;; Collection
-    (and (vector? schema) (#{:vector :sequential :set} (first schema)))
-    (let [[type child-schema] schema
-          child-data (if (every? coll? data) (into [] cat data) data)]
-      {:type :collection
-       :collection-type type
-       :child (annotate-schema child-schema child-data)})
+      (#{:vector :sequential :set} s-type)
+      (let [child-schema (first children)
+            child-data   (if (every? coll? data) (into [] cat data) data)]
+        {:type            :collection
+         :collection-type s-type
+         :props           props
+         :child           (annotate-schema child-schema child-data)})
 
-    ;; Wrapper (Maybe)
-    (and (vector? schema) (= :maybe (first schema)))
-    (let [[type child-schema] schema
-          child-data (into [] (remove nil?) data)]
-      {:type :wrapper
-       :wrapper-type type
-       :child (annotate-schema child-schema child-data)})
+      (= :maybe s-type)
+      (let [child-schema (first children)
+            child-data   (into [] (remove nil?) data)]
+        {:type         :wrapper
+         :wrapper-type :maybe
+         :props        props
+         :child        (annotate-schema child-schema child-data)})
 
-    ;; Leaf
-    :else
-    {:type :leaf
-     :schema schema
-     :data data}))
+      :else
+      {:type   :leaf
+       :schema (if parsed (m/form parsed) schema)
+       :data   data})))
 
 (defn- min-max-by
   "Single-pass O(N) [min max] using comparator `cmp` over values matching `pred`."
@@ -253,8 +247,8 @@
             total (count d)]
         (if (and (pos? unique-count)
                  (<= unique-count max-values)
-                 (or (< unique-count (* 0.1 total))
-                     (< max-len 60)))
+                 (and (<= unique-count (* 0.15 total))
+                      (< max-len 60)))
           (assoc node :schema (into [:enum] (sort seen)))
           node)))))
 
@@ -328,12 +322,16 @@
       (:original node)
 
       :collection
-      [(:collection-type node)
-       (refine-annotated-tree (:child node) max-values sampled?)]
+      (let [child-s (refine-annotated-tree (:child node) max-values sampled?)]
+        (if (seq (:props node))
+          [(:collection-type node) (:props node) child-s]
+          [(:collection-type node) child-s]))
 
       :wrapper
-      [(:wrapper-type node)
-       (refine-annotated-tree (:child node) max-values sampled?)]
+      (let [child-s (refine-annotated-tree (:child node) max-values sampled?)]
+        (if (seq (:props node))
+          [(:wrapper-type node) (:props node) child-s]
+          [(:wrapper-type node) child-s]))
 
       :leaf
       (:schema (refine-leaf node max-values sampled?))
