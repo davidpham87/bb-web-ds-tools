@@ -215,18 +215,19 @@
   [rows]
   (if (empty? rows)
     {}
-    (let [ks   (all-columns rows)
-          init (persistent!
-                (reduce (fn [m k] (assoc! m k (transient [])))
-                        (transient {})
-                        ks))]
-      (doseq [row rows
-              k   ks]
-        (conj! (get init k) (get row k)))
+    (let [ks     (all-columns rows)
+          init   (reduce (fn [m k] (assoc! m k (transient []))) (transient {}) ks)
+          filled (reduce (fn [acc row]
+                           (reduce (fn [a k]
+                                     (assoc! a k (conj! (get a k) (get row k))))
+                                   acc
+                                   ks))
+                         init
+                         rows)]
       (persistent!
        (reduce-kv (fn [m k v] (assoc! m k (persistent! v)))
                   (transient {})
-                  init)))))
+                  (persistent! filled))))))
 
 (defn- to-row-arrays
   "Converts a sequence of row maps to row-array format (with header)."

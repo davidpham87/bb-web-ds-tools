@@ -46,18 +46,19 @@
   [data _ _]
   (if (empty? data)
     {}
-    (let [cols (all-columns data)
-          init (persistent!
-                (reduce (fn [m col] (assoc! m col (transient [])))
-                        (transient {})
-                        cols))]
-      (doseq [row data
-              col cols]
-        (conj! (get init col) (get row col)))
+    (let [cols   (all-columns data)
+          init   (reduce (fn [m col] (assoc! m col (transient []))) (transient {}) cols)
+          filled (reduce (fn [acc row]
+                           (reduce (fn [a col]
+                                     (assoc! a col (conj! (get a col) (get row col))))
+                                   acc
+                                   cols))
+                         init
+                         data)]
       (persistent!
        (reduce-kv (fn [m k v] (assoc! m k (persistent! v)))
                   (transient {})
-                  init)))))
+                  (persistent! filled))))))
 
 ;; Row Maps -> Rows (header + value rows)
 (defmethod transform [:row-maps :rows]

@@ -75,14 +75,13 @@
 
     :else
     (let [cleaned  (str/replace (str/trim raw-path) #"\\" "/")
-          segments (remove #(or (str/blank? %) (= "." %))
-                           (str/split cleaned #"/"))
           resolved (reduce (fn [stack seg]
-                             (if (= ".." seg)
-                               (if (seq stack) (pop stack) stack)
-                               (conj stack seg)))
+                             (cond
+                               (or (str/blank? seg) (= "." seg)) stack
+                               (= ".." seg) (if (seq stack) (pop stack) stack)
+                               :else (conj stack seg)))
                            []
-                           segments)]
+                           (str/split cleaned #"/"))]
       {:ok (if (empty? resolved)
              "/"
              (str "/" (str/join "/" resolved)))})))
@@ -124,11 +123,11 @@
   (let [segs (split-path path)]
     (if (empty? segs)
       []
-      (loop [i 1
-             acc ["/"]]
-        (if (< i (count segs))
-          (recur (inc i) (conj acc (str "/" (str/join "/" (subvec segs 0 i)))))
-          acc)))))
+      (vec (reductions
+            (fn [p seg]
+              (if (= "/" p) (str "/" seg) (str p "/" seg)))
+            "/"
+            (pop segs))))))
 
 (defn descendant-path?
   "Returns true if `candidate` is strictly inside directory `dir-path`."
