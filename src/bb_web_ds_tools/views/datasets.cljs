@@ -1,6 +1,7 @@
 (ns bb-web-ds-tools.views.datasets
   (:require [reagent.core :as r]
             [re-frame.core :as rf]
+            [cljs.reader :as reader]
             [clojure.string :as str]
             [bb-web-ds-tools.components.common :as c]
             [bb-web-ds-tools.components.editor :as editor]
@@ -15,11 +16,50 @@
             [bb-web-ds-tools.utils.dataset-processing :as dp]
             [bb-web-ds-tools.vfs.core :as vfs]
             [bb-web-ds-tools.vfs.state :as vfs-state]
-            [bb-web-ds-tools.workspaces.persistence :as wp]
             [bb-web-ds-tools.utils.io :as io]
             [bb-web-ds-tools.runtime.duckdb :as duckdb]
             [goog.object :as gobj]
             ["monaco-editor/esm/vs/basic-languages/sql/sql.contribution.js"]))
+
+;; --- LocalStorage Persistence Adapter ---
+
+(def ^:private datasets-storage-key "bb-web-ds-tools/datasets-v1")
+
+(rf/reg-fx
+ ::save-datasets-fx
+ (fn [items]
+   (when (exists? js/localStorage)
+     (try
+       (.setItem js/localStorage datasets-storage-key (pr-str (or items {})))
+       (catch :default _ nil)))))
+
+(rf/reg-fx
+ ::load-datasets-fx
+ (fn [on-loaded-event]
+   (let [items (when (exists? js/localStorage)
+                 (try
+                   (when-let [raw (.getItem js/localStorage datasets-storage-key)]
+                     (let [parsed (reader/read-string raw)]
+                       (when (map? parsed) parsed)))
+                   (catch :default _ nil)))]
+     (rf/dispatch [on-loaded-event items]))))
+
+(rf/reg-event-fx
+ ::save-datasets
+ (fn [{:keys [db]} _]
+   {:fx [[::save-datasets-fx (get-in db [:user-input :datasets :items] {})]]}))
+
+(rf/reg-event-fx
+ ::load-datasets
+ (fn [_ _]
+   {:fx [[::load-datasets-fx ::datasets-loaded]]}))
+
+(rf/reg-event-db
+ ::datasets-loaded
+ (fn [db [_ items]]
+   (if (map? items)
+     (update-in db [:user-input :datasets :items] merge items)
+     db)))
 
 ;; --- Utilities ---
 
@@ -73,15 +113,17 @@
                  matches)))))
 
 (defn- find-dataset-for-vfs-path
-  "Finds an existing `[id item]` pair in `items` matching `norm-path` by `:vfs-path`,
+  "Finds an existing `[id item]` pair in `items` scoped to `ws-id` and `norm-path`,
    or falling back to an unlinked item with matching `:name`."
-  [items norm-path file-name]
+  [items ws-id norm-path file-name]
   (or (some (fn [[id item]]
-              (when (= (:vfs-path item) norm-path)
+              (when (and (= (:vfs-workspace-id item) ws-id)
+                         (= (:vfs-path item) norm-path))
                 [id item]))
             items)
       (some (fn [[id item]]
               (when (and (nil? (:vfs-path item))
+                         (nil? (:vfs-workspace-id item))
                          (= (:name item) file-name))
                 [id item]))
             items)))
@@ -100,7 +142,7 @@
           (and (coll? parsed)
                (empty? parsed)
                (not (str/blank? text))
-               (not (contains? (set formats/dataset-import-formats) fmt)))
+               (not (contains? formats/dataset-import-format-set fmt)))
           [{:raw text}]
 
           :else parsed))
@@ -113,7 +155,7 @@
   [dataset path]
   (let [rows (or (:data dataset) [])
         fmt  (formats/format-from-filename path :csv)]
-    (if (contains? (set formats/dataset-export-formats) fmt)
+    (if (contains? formats/dataset-export-format-set fmt)
       (dp/convert-data rows fmt (formats/default-structure fmt))
       (dp/convert-data rows :csv :columnar))))
 
@@ -363,7 +405,7 @@
          res     (when vfs-val (vfs/read-file vfs-val path))]
      (if-not (and res (vfs/ok? res))
        {}
-       (let [{:file/keys [name content format] norm-path :file/path} (:ok res)
+       (let [{:file/keys [name content format rev] norm-path :file/path} (:ok res)
              file-name      (or name (vfs/file-name norm-path))
              fmt            (or format (formats/format-from-filename norm-path :text))
              ws-id          (vfs/active-workspace-id vfs-val)
@@ -380,12 +422,22 @@
                     (assoc-in [::datasets :active-sub-tab] :sql))
             :fx open-tab-fx}
            (let [items    (get-in db [:user-input :datasets :items] {})
-                 existing (find-dataset-for-vfs-path items norm-path file-name)]
+                 existing (find-dataset-for-vfs-path items ws-id norm-path file-name)]
              (if existing
                (let [[ds-id ds-item] existing
-                     updated-item    (cond-> ds-item
-                                       (nil? (:vfs-path ds-item))
-                                       (assoc :vfs-path norm-path))]
+                     stale?          (or (not= (:vfs-workspace-id ds-item) ws-id)
+                                         (not= (:vfs-path ds-item) norm-path)
+                                         (not= (:vfs-rev ds-item) rev))
+                     updated-item    (if stale?
+                                       (let [parsed (parse-vfs-dataset-content fmt (or content ""))
+                                             {:keys [rows columns]} (prepare-dataset-rows parsed nil)]
+                                         (assoc ds-item
+                                                :vfs-workspace-id ws-id
+                                                :vfs-path norm-path
+                                                :vfs-rev rev
+                                                :data rows
+                                                :columns columns))
+                                       ds-item)]
                  {:db (-> db
                           (assoc-in [:user-input :datasets :items ds-id] updated-item)
                           (assoc-in [::datasets :active-dataset-id] ds-id)
@@ -395,12 +447,14 @@
                (let [parsed (parse-vfs-dataset-content fmt (or content ""))
                      {:keys [rows columns]} (prepare-dataset-rows parsed nil)
                      ds-id  (str (random-uuid))
-                     new-ds {:id         ds-id
-                             :name       file-name
-                             :vfs-path   norm-path
-                             :data       rows
-                             :columns    columns
-                             :view-state (default-view-state)}]
+                     new-ds {:id               ds-id
+                             :name             file-name
+                             :vfs-workspace-id ws-id
+                             :vfs-path         norm-path
+                             :vfs-rev          rev
+                             :data             rows
+                             :columns          columns
+                             :view-state       (default-view-state)}]
                  {:db (-> db
                           (assoc-in [:user-input :datasets :items ds-id] new-ds)
                           (assoc-in [::datasets :active-dataset-id] ds-id)
@@ -515,31 +569,47 @@
                           (let [ds-name-str (if (keyword? ds-name) (name ds-name) (str ds-name))
                                 existing-id (get name-to-id ds-name-str)
                                 id          (or existing-id (str (random-uuid)))
+                                prev        (get current-items id)
                                 raw-rows    (cond
                                               (map? data) (dp/normalize-columnar data)
                                               (sequential? data) (vec data)
                                               :else [])
-                                {:keys [rows columns]} (prepare-dataset-rows raw-rows nil)]
-                            (assoc acc id {:id id
-                                           :name ds-name-str
-                                           :data rows
-                                           :columns columns
-                                           :view-state (get-in current-items [id :view-state]
-                                                               (default-view-state))})))
+                                {:keys [rows columns]} (prepare-dataset-rows raw-rows nil)
+                                entry       (cond-> {:id id
+                                                     :name ds-name-str
+                                                     :data rows
+                                                     :columns columns
+                                                     :view-state (get prev :view-state (default-view-state))}
+                                              (:vfs-path prev)
+                                              (assoc :vfs-path (:vfs-path prev))
+                                              (:vfs-workspace-id prev)
+                                              (assoc :vfs-workspace-id (:vfs-workspace-id prev))
+                                              (:vfs-rev prev)
+                                              (assoc :vfs-rev (:vfs-rev prev)))]
+                            (assoc acc id entry)))
                         {}
                         r-datasets)]
      (update-in db [:user-input :datasets :items] merge updates))))
 
-(rf/reg-event-db
+(rf/reg-event-fx
  ::update-cell
- (fn [db [_ dataset-id row-uuid col-key value]]
-   (update-in db [:user-input :datasets :items dataset-id :data]
-              (fn [data]
-                (mapv (fn [row]
-                        (if (= (:_uuid row) row-uuid)
-                          (assoc row col-key value)
-                          row))
-                      data)))))
+ (fn [{:keys [db]} [_ dataset-id row-uuid col-key value]]
+   (let [db'        (update-in db [:user-input :datasets :items dataset-id :data]
+                               (fn [data]
+                                 (mapv (fn [row]
+                                         (if (= (:_uuid row) row-uuid)
+                                           (assoc row col-key value)
+                                           row))
+                                       data)))
+         updated-ds (get-in db' [:user-input :datasets :items dataset-id])
+         vfs-path   (:vfs-path updated-ds)
+         ws-id      (:vfs-workspace-id updated-ds)]
+     (cond-> {:db db'}
+       vfs-path
+       (assoc :fx [[:dispatch [::vfs-state/write-file
+                               vfs-path
+                               (serialize-dataset-for-path updated-ds vfs-path)
+                               (when ws-id {:workspace-id ws-id})]]])))))
 
 (rf/reg-event-db
  ::update-view-state
@@ -705,6 +775,35 @@
  :<- [::component-root]
  (fn [root]
    (merge default-duckdb-state (:duckdb root))))
+
+(rf/reg-sub
+ ::dataset-by-id
+ :<- [::items]
+ (fn [items [_ id]]
+   (get items id)))
+
+(rf/reg-sub
+ ::processed-active-table
+ (fn [[_ id] _]
+   (if id
+     (rf/subscribe [::dataset-by-id id])
+     (rf/subscribe [::active-dataset])))
+ (fn [dataset _]
+   (when dataset
+     (dp/process-table-data (:data dataset)
+                            (assoc (:view-state dataset) :columns (:columns dataset))))))
+
+(rf/reg-sub
+ ::active-export-text
+ (fn [[_ id _fmt _struct] _]
+   (if id
+     (rf/subscribe [::dataset-by-id id])
+     (rf/subscribe [::active-dataset])))
+ (fn [dataset [_ _id fmt struct]]
+   (when dataset
+     (try
+       (dp/convert-data (:data dataset) fmt struct)
+       (catch :default e (str "Error: " e))))))
 
 (rf/reg-event-fx
  ::duckdb-set-sql
@@ -1016,16 +1115,17 @@
                         [:span "Loading datasets..."]]
                        [:div {:class "flex items-center space-x-1.5"}
                         [:label {:for "datasets-vega-example-select" :class "sr-only"} "Example Dataset"]
-                        [:select {:id "datasets-vega-example-select"
-                                  :aria-label "Example Dataset"
-                                  :class (str "text-sm border rounded p-1 max-w-[160px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 "
-                                              t/bg-input " " t/text-primary " " t/border-default)
-                                  :value @selected-vega
-                                  :on-change #(reset! selected-vega (.. % -target -value))}
-                         [:option {:value ""} "Select Example Data..."]
-                         (for [ds @vega-list]
-                           ^{:key ds}
-                           [:option {:value ds} ds])]
+                        (into [:select {:id "datasets-vega-example-select"
+                                        :aria-label "Example Dataset"
+                                        :class (str "text-sm border rounded p-1 max-w-[160px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 "
+                                                    t/bg-input " " t/text-primary " " t/border-default)
+                                        :value @selected-vega
+                                        :on-change #(reset! selected-vega (.. % -target -value))}
+                               [:option {:value ""} "Select Example Data..."]]
+                              (map (fn [ds]
+                                     ^{:key ds}
+                                     [:option {:value ds} ds]))
+                              @vega-list)
                         [c/button {:type "button"
                                    :size :xs
                                    :disabled (str/blank? @selected-vega)
@@ -1034,15 +1134,16 @@
                                                  (rf/dispatch [::fetch-vega-dataset @selected-vega])))}
                          "Load"]])]
 
-                    [:div {:role "group" :aria-label "Import format" :class "flex flex-row space-x-2"}
-                     (for [f formats/dataset-import-formats]
-                       ^{:key f}
-                       [c/button {:type "button"
-                                  :size :xs
-                                  :aria-pressed (= fmt f)
-                                  :class (if (= fmt f) (str t/bg-button-primary " text-white") "")
-                                  :on-click #(rf/dispatch [::select-import-format f])}
-                        (formats/label f)])]]
+                    (into [:div {:role "group" :aria-label "Import format" :class "flex flex-row space-x-2"}]
+                          (map (fn [f]
+                                 ^{:key f}
+                                 [c/button {:type "button"
+                                            :size :xs
+                                            :aria-pressed (= fmt f)
+                                            :class (if (= fmt f) (str t/bg-button-primary " text-white") "")
+                                            :on-click #(rf/dispatch [::select-import-format f])}
+                                  (formats/label f)]))
+                          formats/dataset-import-formats)]
           :editor [:div {:class "flex flex-col space-y-4 h-full"}
                    [:div
                     [:label {:for "datasets-new-name" :class "sr-only"} "Dataset Name"]
@@ -1052,19 +1153,20 @@
                               :on-change #(set-state :name (.. % -target -value))}]]
 
                    [l/flex-row {:class "items-center space-x-4 flex-wrap gap-y-2"}
-                    [:div {:role "group" :aria-label "Data structure" :class "flex flex-row items-baseline space-x-2"}
-                     [:span {:class (str "text-sm " t/text-primary)} "Structure:"]
-                     (for [s [:columnar :row-maps :row-arrays :tree :lines :raw]]
-                       ^{:key s}
-                       [c/button {:type "button"
-                                  :size :xs
-                                  :aria-pressed (= structure s)
-                                  :disabled (not (contains? supported-structures s))
-                                  :class (if (= structure s)
-                                           (str t/bg-button-primary " text-white")
-                                           (if (not (contains? supported-structures s)) "hidden" ""))
-                                  :on-click #(set-state :structure s)}
-                        (get struct-labels s)])]
+                    (into [:div {:role "group" :aria-label "Data structure" :class "flex flex-row items-baseline space-x-2"}
+                           [:span {:class (str "text-sm " t/text-primary)} "Structure:"]]
+                          (map (fn [s]
+                                 ^{:key s}
+                                 [c/button {:type "button"
+                                            :size :xs
+                                            :aria-pressed (= structure s)
+                                            :disabled (not (contains? supported-structures s))
+                                            :class (if (= structure s)
+                                                     (str t/bg-button-primary " text-white")
+                                                     (if (not (contains? supported-structures s)) "hidden" ""))
+                                            :on-click #(set-state :structure s)}
+                                  (get struct-labels s)]))
+                          [:columnar :row-maps :row-arrays :tree :lines :raw])
 
                     (when (= fmt :text)
                       [:div {:class "text-xs text-gray-400 p-2 bg-black/10 rounded space-y-1"}
@@ -1110,22 +1212,24 @@
                       [l/flex-row {:class "items-center space-x-4"}
                        [:div
                         [:label {:for "datasets-norm-case" :class "text-xs block mb-1 text-gray-400"} "Case"]
-                        [:select {:id "datasets-norm-case"
-                                  :class (str "text-sm border rounded p-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 " t/bg-input " " t/text-primary " " t/border-default)
-                                  :value (name (:case norm-config))
-                                  :on-change #(set-state :norm-case (keyword (.. % -target -value)))}
-                         (for [c [:snake_case :CamelCase :kebab-case]]
-                           ^{:key c}
-                           [:option {:value (name c)} (name c)])]]
+                        (into [:select {:id "datasets-norm-case"
+                                        :class (str "text-sm border rounded p-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 " t/bg-input " " t/text-primary " " t/border-default)
+                                        :value (name (:case norm-config))
+                                        :on-change #(set-state :norm-case (keyword (.. % -target -value)))}]
+                              (map (fn [c]
+                                     ^{:key c}
+                                     [:option {:value (name c)} (name c)]))
+                              [:snake_case :CamelCase :kebab-case])]
                        [:div
                         [:label {:for "datasets-norm-output" :class "text-xs block mb-1 text-gray-400"} "Output"]
-                        [:select {:id "datasets-norm-output"
-                                  :class (str "text-sm border rounded p-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 " t/bg-input " " t/text-primary " " t/border-default)
-                                  :value (name (:output norm-config))
-                                  :on-change #(set-state :norm-output (keyword (.. % -target -value)))}
-                         (for [o [:string :keyword :symbol]]
-                           ^{:key o}
-                           [:option {:value (name o)} (name o)])]]])]
+                        (into [:select {:id "datasets-norm-output"
+                                        :class (str "text-sm border rounded p-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 " t/bg-input " " t/text-primary " " t/border-default)
+                                        :value (name (:output norm-config))
+                                        :on-change #(set-state :norm-output (keyword (.. % -target -value)))}]
+                              (map (fn [o]
+                                     ^{:key o}
+                                     [:option {:value (name o)} (name o)]))
+                              [:string :keyword :symbol])]])]
 
                    [:div {:class (str "flex-grow " t/bg-input " rounded overflow-hidden shadow-inner border " t/border-default)}
                     [editor/monaco-editor
@@ -1163,7 +1267,8 @@
       (let [{:keys [id data columns view-state]} dataset
             {:keys [page rows-per-page filters hidden-columns sort-col sort-dir]} view-state
             {:keys [page-data total-rows start-idx end-idx visible-columns filtered-data]}
-            (dp/process-table-data data (assoc view-state :columns columns))
+            (or @(rf/subscribe [::processed-active-table id])
+                (dp/process-table-data data (assoc view-state :columns columns)))
             caption-id (str "datasets-table-caption-" (str/replace (str id) #"[^a-zA-Z0-9_-]+" "-"))
             rows-select-id (str "datasets-rows-per-page-" (str/replace (str id) #"[^a-zA-Z0-9_-]+" "-"))
             save-title-id "datasets-save-filtered-title"
@@ -1298,7 +1403,8 @@
     (fn [dataset]
       (let [{:keys [fmt struct]} @export-state
             supported-structures (formats/supported-structures fmt)
-            preview (try (dp/convert-data (:data dataset) fmt struct) (catch :default e (str "Error: " e)))
+            preview (or @(rf/subscribe [::active-export-text (:id dataset) fmt struct])
+                        (try (dp/convert-data (:data dataset) fmt struct) (catch :default e (str "Error: " e))))
             filename (str (:name dataset) "." (get-in formats/formats [fmt :format/default-ext] (name fmt)))]
         [tool-view
          {:title "Export / Download"
@@ -1403,7 +1509,6 @@
               col-names       (or (seq (:column-names result)) (mapv name cols))
               rows            (:rows result)
               max-preview     200
-              shown-rows      (take max-preview rows)
               caption-id      "datasets-duckdb-result-caption"]
           [l/flex-col {:class "space-y-3 p-4 flex-grow overflow-hidden"}
            ;; Toolbar
@@ -1461,17 +1566,18 @@
 
            ;; Registered tables bar
            (when (seq tables)
-             [l/flex-row {:class "flex-wrap items-center gap-1.5 text-xs"}
-              [:span {:class t/text-muted} "Registered:"]
-              (for [[tname info] tables]
-                ^{:key tname}
-                [:button {:type "button"
-                          :class (str "px-2 py-0.5 rounded font-mono border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 " t/border-subtle " "
-                                      t/bg-card " hover:opacity-90")
-                          :title "Load SELECT preview for this table"
-                          :on-click #(rf/dispatch [::duckdb-set-sql
-                                                   (str "SELECT * FROM " (duckdb/quote-ident tname) " LIMIT 25")])}
-                 (str tname " (" (:row-count info 0) ")")])])
+             (into [l/flex-row {:class "flex-wrap items-center gap-1.5 text-xs"}
+                    [:span {:class t/text-muted} "Registered:"]]
+                   (map (fn [[tname info]]
+                          ^{:key tname}
+                          [:button {:type "button"
+                                    :class (str "px-2 py-0.5 rounded font-mono border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 " t/border-subtle " "
+                                                t/bg-card " hover:opacity-90")
+                                    :title "Load SELECT preview for this table"
+                                    :on-click #(rf/dispatch [::duckdb-set-sql
+                                                             (str "SELECT * FROM " (duckdb/quote-ident tname) " LIMIT 25")])}
+                           (str tname " (" (:row-count info 0) ")")]))
+                   tables))
 
            ;; SQL Editor
            [:div {:class (str "h-44 shrink-0 " t/bg-input " rounded overflow-hidden border " t/border-default)}
@@ -1521,19 +1627,20 @@
                  (into [c/tr {}]
                        (map-indexed (fn [idx cname]
                                       ^{:key idx}
-                                      [c/th {:scope "col"} cname])
-                                    col-names))]
+                                      [c/th {:scope "col"} cname]))
+                       col-names)]
                 (into [c/tbody {}]
-                      (map-indexed
-                       (fn [ridx row]
-                         ^{:key ridx}
-                         (into [c/tr {:class "[content-visibility:auto] [contain-intrinsic-size:auto_none_auto_32px]"}]
-                               (map-indexed (fn [cidx col]
-                                              ^{:key cidx}
-                                              [c/td {:class "font-mono text-xs"}
-                                               (format-sql-cell (get row col))])
-                                            cols)))
-                       shown-rows))]]])]))})))
+                      (comp (take max-preview)
+                            (map-indexed
+                             (fn [ridx row]
+                               ^{:key ridx}
+                               (into [c/tr {:class "[content-visibility:auto] [contain-intrinsic-size:auto_none_auto_32px]"}]
+                                     (map-indexed (fn [cidx col]
+                                                    ^{:key cidx}
+                                                    [c/td {:class "font-mono text-xs"}
+                                                     (format-sql-cell (get row col))]))
+                                     cols))))
+                      rows)]]])]))})))
 
 (defn dataset-view
   "Renders the main view for a single dataset (table or portal).
@@ -1745,13 +1852,13 @@
                      :size :xs
                      :class (str "flex-1 " t/bg-button " " t/bg-button-hover)
                      :title "Save all datasets to browser storage"
-                     :on-click #(rf/dispatch [::wp/save-datasets])}
+                     :on-click #(rf/dispatch [::save-datasets])}
            "Save All"]
           [c/button {:type "button"
                      :size :xs
                      :class (str "flex-1 " t/bg-button " " t/bg-button-hover)
                      :title "Load datasets from browser storage"
-                     :on-click #(rf/dispatch [::wp/load-datasets])}
+                     :on-click #(rf/dispatch [::load-datasets])}
            "Load All"]]
 
          [c/button {:type "button"
@@ -1761,9 +1868,10 @@
           "+ New Dataset"]
 
          (if (seq items)
-           [:ul {:class "space-y-1"}
-            (for [[id ds] items]
-              ^{:key id} [dataset-list-item id ds active-id #(reset! delete-target [%1 %2])])]
+           (into [:ul {:class "space-y-1"}]
+                 (map (fn [[id ds]]
+                        ^{:key id} [dataset-list-item id ds active-id #(reset! delete-target [%1 %2])]))
+                 items)
            [:div {:class (str "text-xs " t/text-muted " italic px-1 py-1")} "No datasets"])]))))
 
 (defn dataset-list
@@ -1814,13 +1922,13 @@
                       :size :xs
                       :class (str "flex-1 " t/bg-button " " t/bg-button-hover)
                       :title "Save all datasets to browser storage"
-                      :on-click #(rf/dispatch [::wp/save-datasets])}
+                      :on-click #(rf/dispatch [::save-datasets])}
             "Save All"]
            [c/button {:type "button"
                       :size :xs
                       :class (str "flex-1 " t/bg-button " " t/bg-button-hover)
                       :title "Load datasets from browser storage"
-                      :on-click #(rf/dispatch [::wp/load-datasets])}
+                      :on-click #(rf/dispatch [::load-datasets])}
             "Load All"]]
 
           [c/button {:type "button"
@@ -1830,9 +1938,10 @@
            "+ New Dataset"]]
          [:div {:class "flex-grow overflow-y-auto pt-4"}
           (if (seq items)
-            [:ul {:class "space-y-1"}
-             (for [[id ds] items]
-               ^{:key id} [dataset-list-item id ds active-id #(reset! delete-target [%1 %2])])]
+            (into [:ul {:class "space-y-1"}]
+                  (map (fn [[id ds]]
+                         ^{:key id} [dataset-list-item id ds active-id #(reset! delete-target [%1 %2])]))
+                  items)
             [:div {:class (str "text-sm " t/text-muted " italic p-2")} "No datasets"])]]))))
 
 (defn- sql-standalone-view
@@ -1863,9 +1972,10 @@
         new-ds-sub     (rf/subscribe [::new-dataset-state])
         items-sub      (rf/subscribe [::items])
         last-vfs-path  (r/atom nil)
-        latest-state   (atom nil)
         sync-vfs-tab!  (fn []
-                         (let [{:keys [curr-path active-id active-dataset active-sub-tab]} @latest-state
+                         (let [curr-path @active-vfs-sub
+                               {:keys [active-id active-dataset]} @state-sub
+                               active-sub-tab @view-tab-sub
                                prev-path @last-vfs-path]
                            (cond
                              (and (some? curr-path) (not= curr-path prev-path))
@@ -1895,7 +2005,7 @@
               duck-state     @duck-sub
               new-ds-state   @new-ds-sub
               items          @items-sub
-              curr-vfs-path  @active-vfs-sub
+              _              @active-vfs-sub
               sql-mode?      (or (= active-sub-tab :sql)
                                  (and active-dataset
                                       (not= active-id :new)
@@ -1905,10 +2015,6 @@
                                                     :sql-mode?      sql-mode?
                                                     :duck-state     duck-state
                                                     :new-ds-state   new-ds-state})]
-          (reset! latest-state {:curr-path      curr-vfs-path
-                                :active-id      active-id
-                                :active-dataset active-dataset
-                                :active-sub-tab active-sub-tab})
           [ws-shell/workspace-shell
            {:view-key                :datasets
             :scratch-label           "+ New Dataset"
