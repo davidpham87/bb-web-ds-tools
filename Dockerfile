@@ -54,7 +54,7 @@ WORKDIR /opt/app
 
 # Cache Clojure deps
 COPY deps.edn /opt/app/deps.edn
-RUN clojure -P
+RUN clojure -P -M:webapp:cli:dev:cljs:cljs-test:test
 
 # Cache npm deps
 COPY package.json /opt/app/package.json

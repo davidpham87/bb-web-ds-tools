@@ -1,7 +1,7 @@
 {:source-paths
  ["src" "test" "src/stories"]
 
- :deps true
+ :deps {:aliases [:webapp :dev :cljs-test]}
 
  :dev-http {8080 {:root "docs"
                   :headers {"Cross-Origin-Opener-Policy" "same-origin"
