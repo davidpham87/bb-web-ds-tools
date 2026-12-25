@@ -1,58 +1,77 @@
 (ns bb-web-ds-tools.utils.worker
-  (:require [clojure.core.async :as a]
+  "Transit JSON codec + compatibility facade over cljs-worker."
+  (:require [cljs-worker.browser :as wb]
+            [clojure.core.async :as a]
             [cognitect.transit :as t]))
 
 (def ^:private shared-reader (t/reader :json))
 (def ^:private shared-writer (t/writer :json))
 
-(defn- dispatch-msg
-  [on-message out-chan data]
-  (cond
-    on-message (on-message data)
-    out-chan   (a/put! out-chan data)))
+(def transit-codec
+  "Shared Transit JSON codec reusing single reader/writer instances."
+  {:encode #(t/write shared-writer %)
+   :decode #(t/read shared-reader %)})
 
-(defn- handle-message [reader on-message out-chan e]
-  (try
-    (let [data (t/read reader (.-data e))]
-      (dispatch-msg on-message out-chan data))
-    (catch :default err
-      (dispatch-msg on-message out-chan
-                    {:type :error :text (str "Worker decode error: " err)}))))
-
-(defn- handle-error [on-message out-chan e]
-  (let [err {:type :error :text (str "Worker Error: " (.-message e))}]
-    (js/console.error "Worker Error" e)
-    (dispatch-msg on-message out-chan err)))
+(defn- make-event-router
+  [handler-atom out-chan-atom]
+  (fn [msg]
+    (let [norm (if (= :worker/decode-error (:msg/op msg))
+                 {:type :error
+                  :text (str "Worker decode error: "
+                             (get-in msg [:msg/error :error/message]))}
+                 msg)]
+      (if-let [cb @handler-atom]
+        (cb norm)
+        (when-let [ch @out-chan-atom]
+          (a/put! ch norm))))))
 
 (defn create-worker
-  "Creates a web worker from the given URL.
-   If on-message is provided, it is called with each message.
-   Returns a map with the worker instance and optionally a bounded channel if no callback provided."
+  "Creates a Web Worker via cljs-worker with Transit JSON codec.
+
+   If on-message is provided, it receives each decoded message. Otherwise
+   returns :out-chan backed by a sliding-buffer of 256 messages."
   ([url]
    (create-worker url nil))
   ([url on-message]
-   (let [worker   (js/Worker. url)
-         out-chan (when-not on-message (a/chan (a/sliding-buffer 256)))]
-     (set! (.-onmessage worker) #(handle-message shared-reader on-message out-chan %))
-     (set! (.-onerror worker) #(handle-error on-message out-chan %))
-     (cond-> {:worker worker}
+   (let [handler-atom  (atom on-message)
+         out-chan      (when-not on-message (a/chan (a/sliding-buffer 256)))
+         out-chan-atom (atom out-chan)
+         on-ev         (make-event-router handler-atom out-chan-atom)
+         handle        (wb/spawn-worker!
+                        {:worker/source   {:source/type :url :source/url url}
+                         :worker/codec    transit-codec
+                         :worker/on-event on-ev
+                         :worker/on-status
+                         (fn [st err]
+                           (when (= st :error)
+                             (on-ev {:type :error
+                                     :text (str "Worker Error: "
+                                                (:error/message err))})))})]
+     (cond-> {:worker        (:worker/instance handle)
+              :handle        handle
+              :handler-atom  handler-atom
+              :out-chan-atom out-chan-atom}
        out-chan (assoc :out-chan out-chan)))))
 
 (defn set-handler
-  "Updates the message handler for an existing worker."
-  [{:keys [worker out-chan]} on-message]
-  (when out-chan
-    (a/close! out-chan))
-  (set! (.-onmessage worker) #(handle-message shared-reader on-message nil %))
-  (set! (.-onerror worker) #(handle-error on-message nil %)))
+  "Updates the message handler for an existing worker without mutating DOM."
+  [{:keys [handler-atom out-chan-atom]} on-message]
+  (when-let [ch @out-chan-atom]
+    (reset! out-chan-atom nil)
+    (a/close! ch))
+  (reset! handler-atom on-message))
 
 (defn post-message
-  "Sends a message to the worker."
-  [{:keys [worker]} message]
-  (.postMessage worker (t/write shared-writer message)))
+  "Sends a Transit-encoded message (supporting Transferables) to the worker."
+  [{:keys [worker handle]} message]
+  (let [target (or worker (:worker/instance handle))]
+    (wb/post-frame! target transit-codec message)))
 
 (defn terminate
-  "Terminates the worker."
-  [{:keys [worker out-chan]}]
-  (.terminate worker)
-  (when out-chan (a/close! out-chan)))
+  "Terminates the worker and closes its event channel if open."
+  [{:keys [handle out-chan-atom]}]
+  (when-let [ch @out-chan-atom]
+    (reset! out-chan-atom nil)
+    (a/close! ch))
+  (when handle
+    (wb/terminate! handle)))

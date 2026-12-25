@@ -7,20 +7,21 @@
 (def last-worker-mock (atom nil))
 (def original-worker js/Worker)
 
-(defn mock-worker [url]
+(defn mock-worker [_url]
   (let [listeners (atom {})
         mock (reify
                Object
-               (postMessage [this msg]
-                 (when-let [handler (:message @listeners)]
-                   ;; Echo back with a slight transformation to verify round trip
+               (addEventListener [_ ev f]
+                 (swap! listeners update ev (fnil conj []) f))
+               (removeEventListener [_ ev f]
+                 (swap! listeners update ev
+                        (fn [xs] (vec (remove #(= % f) xs)))))
+               (postMessage [_ msg]
+                 (doseq [handler (get @listeners "message")]
                    (js/setTimeout #(handler #js {:data msg}) 0)))
-               (terminate [this]
+               (terminate [_]
                  (reset! listeners {})))]
     (reset! last-worker-mock {:mock mock :listeners listeners})
-    (js/Object.defineProperties mock
-                                #js {:onmessage #js {:set (fn [f] (swap! listeners assoc :message f))}
-                                     :onerror   #js {:set (fn [f] (swap! listeners assoc :error f))}})
     mock))
 
 (use-fixtures :each

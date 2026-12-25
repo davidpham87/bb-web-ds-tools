@@ -27,7 +27,10 @@
                          org.clojure/tools.reader            {:mvn/version "1.6.0"}
                          re-frame/re-frame                   {:mvn/version "1.4.7"}
                          reagent/reagent                     {:mvn/version "2.0.1"}
-                         thheller/shadow-cljs                {:mvn/version "3.5.15"}}}
+                         thheller/shadow-cljs                {:mvn/version "3.5.15"}
+                         io.github.davidpham87/cljs-worker
+                         {:git/url "https://github.com/davidpham87/cljs-worker"
+                          :git/sha "609fcf637c3d83d2055827dc2c3d6e33c6c10600"}}}
 
   :dev {:extra-deps {cider/cider-nrepl             {:mvn/version "0.64.1"}
                      refactor-nrepl/refactor-nrepl {:mvn/version "3.16.0"}}}

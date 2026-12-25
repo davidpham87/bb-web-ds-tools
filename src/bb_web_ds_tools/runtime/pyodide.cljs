@@ -1,5 +1,6 @@
 (ns bb-web-ds-tools.runtime.pyodide
   (:require [bb-web-ds-tools.utils.worker :as worker]
+            [cljs-worker.browser :as wb]
             [portal.web :as p]
             [re-frame.core :as rf]
             [goog.object :as gobj]))
@@ -129,7 +130,7 @@
   []
   (when-let [url (:blob-url @pyodide-worker)]
     (swap! pyodide-worker dissoc :blob-url)
-    (try (js/URL.revokeObjectURL url) (catch :default _ nil))))
+    (wb/revoke-blob-url! url)))
 
 (defn- wire-esm-handlers!
   "Binds message and error handlers onto an ES Module worker wrapper."
@@ -151,8 +152,7 @@
 (defn create-esm-worker
   "Creates an ES Module Web Worker from `pyodide-esm-worker-source`."
   [on-message]
-  (let [blob     (js/Blob. #js [pyodide-esm-worker-source] #js {:type "application/javascript"})
-        blob-url (js/URL.createObjectURL blob)
+  (let [blob-url (wb/create-blob-url! pyodide-esm-worker-source)
         worker   (js/Worker. blob-url #js {:type "module"})]
     (wire-esm-handlers! worker on-message)
     {:worker worker :blob-url blob-url :esm? true}))

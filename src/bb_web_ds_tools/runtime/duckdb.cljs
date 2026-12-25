@@ -2,6 +2,7 @@
   "DuckDB-WASM worker lifecycle, pure SQL/Arrow conversion helpers, and dataset
    registration/query API."
   (:require ["@duckdb/duckdb-wasm" :as duckdb]
+            [cljs-worker.browser :as wb]
             [clojure.string :as str]
             [goog.object :as gobj]))
 
@@ -213,18 +214,14 @@
 (defn- revoke-worker-url! []
   (when-let [url @worker-object-url]
     (reset! worker-object-url nil)
-    (when (and (exists? js/URL) (fn? (gobj/get js/URL "revokeObjectURL")))
-      (try
-        (.revokeObjectURL js/URL url)
-        (catch :default _ nil)))))
+    (wb/revoke-blob-url! url)))
 
 (defn- create-browser-worker [^js bundle]
   (let [main-worker (gobj/get bundle "mainWorker")]
     (when (str/blank? (str (or main-worker "")))
       (throw (js/Error. "DuckDB bundle does not define mainWorker")))
     (let [script     (str "importScripts(" (js/JSON.stringify main-worker) ");")
-          blob       (js/Blob. #js [script] #js {:type "application/javascript"})
-          worker-url (.createObjectURL js/URL blob)
+          worker-url (wb/create-blob-url! script)
           worker     (js/Worker. worker-url)]
       (reset! worker-object-url worker-url)
       worker)))
