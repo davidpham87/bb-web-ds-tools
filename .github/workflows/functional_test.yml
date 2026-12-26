@@ -16,13 +16,13 @@ jobs:
         password: ${{ secrets.GITHUB_TOKEN }}
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
 
     - name: Link node_modules
       run: ln -s /opt/app/node_modules .
 
     - name: Cache .shadow-cljs and node modules
-      uses: actions/cache@v3
+      uses: actions/cache@v6
       with:
         path: |
           .shadow-cljs
